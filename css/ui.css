@@ -1121,3 +1121,8 @@ html.booting body>:not(#boot){visibility:hidden!important}
 #boot.off{animation:crt .25s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
 @keyframes crt{0%{transform:scale(1,1);filter:brightness(1)}55%{transform:scale(1,.004);filter:brightness(4)}100%{transform:scale(0,.004);filter:brightness(8);opacity:0}}
 @media(prefers-reduced-motion:reduce){#boot.off{animation:none;opacity:0;transition:opacity .25s}}
+/* "Vì sao mạnh" list in the student popup: bigger and roomier on desktop (the sheet has free space below); phone keeps the base size */
+@media(min-width:901px){
+ #gm .ginfo .why.wy{font-size:15.5px;line-height:1.75;padding:12px 16px}
+ #gm .ginfo .why.wy>b:first-child{font-size:16.5px;color:var(--accent,inherit)}
+}

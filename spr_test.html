@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thu Spine _spr</title>
+<!-- TEST PAGE ONLY (do not push): opens a story sprite downloaded by tai_spr_thu.ps1 and lists its animations,
+     so we can see whether it has loose numbered faces for the cheek poke / pinch reactions -->
+<style>
+ body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#eef4fb;color:#13243b;display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100vh}
+ @media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}}
+ @media(prefers-color-scheme:dark){body{background:#1e222d;color:#e6e8f2}#side{background:#272c3a!important}button,select{background:#323849!important;color:#e6e8f2!important}}
+ #stage{position:relative;min-height:300px;height:100%}#stage .p{position:absolute;inset:0}
+ /* the player's own stylesheet is not loaded here: without it its control bar (with a big Spine logo) shows unstyled
+    under the canvas and squeezes it. Hide every player overlay and let the canvas fill the stage */
+ #stage .spine-player{position:relative;width:100%;height:100%}
+ #stage .spine-player>*:not(canvas){display:none!important}
+ #stage .spine-player canvas{display:block;width:100%;height:100%}
+ #side{background:#fff;padding:14px;overflow:auto}
+ h1{font-size:16px;margin:0 0 8px}h2{font-size:13px;margin:14px 0 6px;opacity:.75}
+ select,button{font:inherit}button{border:0;border-radius:8px;padding:5px 9px;margin:2px;background:#e3edf8;color:#13243b;cursor:pointer}
+ button.on{outline:2px solid #2f7de1}#msg{white-space:pre-wrap;font-size:12.5px;opacity:.85}
+</style></head><body>
+<div id="stage"></div>
+<div id="side">
+ <h1>Thu Spine <code>_spr</code></h1>
+ <label>Nhan vat: <select id="who"><option>rin</option><option>sora</option><option>momoka</option></select></label>
+ <button id="zoom" class="on" type="button">🔍 Can mat (bam: toan than)</button>
+ <label title="Bat/tat che do mau premultiplied de so sanh, roi tai lai nhan vat"><input type="checkbox" id="pma"> PMA</label>
+ <p id="msg">Dang tai…</p>
+ <h2>Gan cam xuc cho mat dang xem</h2>
+ <p id="cur" style="margin:0 0 4px;font-weight:600"></p><div id="moods"></div>
+ <p style="margin:6px 0"><input id="newM" placeholder="Them cam xuc khac (vd: Buon)" style="font:inherit;width:62%"> <button id="addM" type="button">+ Them</button></p>
+ <p style="margin:6px 0"><span id="cnt"></span> · <button id="exp" type="button">Xuat danh sach</button><button id="clr" type="button">Xoa nhan</button></p>
+ <textarea id="out" rows="3" style="width:100%;box-sizing:border-box;font:12px monospace" readonly placeholder="Bam Xuat, roi dan noi dung nay vao chat"></textarea>
+ <h2>Bieu cam (bam de dat len mat, track 1)</h2><div id="faces"></div>
+ <h2>Animation khac (track 0)</h2><div id="others"></div>
+</div>
+<script>
+// pick the player that matches the .skel version (same rule as js/app.js), then list + play the animations
+const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
+const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+let lib=null;
+async function open(w){const n=w+'_spr',dir=`Spine/spr_test/${n}/`;$('stage').innerHTML='';$('faces').innerHTML=$('others').innerHTML='';msg('Dang tai '+n+'…');
+ try{const r=await fetch(dir+n+'.skel');if(!r.ok)throw 'Chua co file '+dir+n+'.skel (chay tai_spr_thu.ps1 truoc)';
+  const v=(String.fromCharCode(...new Uint8Array((await r.arrayBuffer()).slice(0,80))).match(/\d\.\d+\.\d+/)||[''])[0];
+  const want=v.startsWith('3.')?'Spine/spine-player-3.8.js':'Spine/spine-player.min.js';
+  if(lib&&lib!==want){msg(`File ${n} la Spine ${v}, khac doi voi file vua mo. Tai lai trang roi chon lai.`);return;}
+  if(!lib){await js(want);lib=want;
+   // switch the built-in loading screen (the big "spine" logo) off for good: its draw() becomes a no-op
+   [spine.LoadingScreen,spine.webgl&&spine.webgl.LoadingScreen].forEach(L=>{if(L&&L.prototype)L.prototype.draw=function(){};});}
+  const el=document.createElement('div');el.className='p';$('stage').appendChild(el);
+  new spine.SpinePlayer(el,{skelUrl:dir+n+'.skel',atlasUrl:dir+n+'.atlas',skeleton:dir+n+'.skel',atlas:dir+n+'.atlas',
+   // story-sprite PNGs are plain (not premultiplied): reading them as premultiplied paints the hidden colour of
+   // transparent pixels, which showed as white / coloured blocks around Rin's face and hair. The PMA box flips this to compare
+   showControls:false,alpha:true,backgroundColor:'#00000000',premultipliedAlpha:$('pma').checked,
+   success(p){const A=p.skeleton.data.animations.map(a=>a.name),st=p.animationState,sk=p.skeleton;
+    // numbered faces: "03", "07"... or prefixed "S2_07" (same test as app.js)
+    const isFace=a=>/^(?:[A-Za-z]\d*_)?\d+$/.test(a),F=A.filter(isFace),O=A.filter(a=>!isFace(a));
+    const idle=O.find(a=>/^idle/i.test(a))||O[0];
+    // camera: the whole body, or zoomed on the head (top third of the setup-pose bounds). The player sizes its own canvas
+    // every frame; we only hand it the area to frame, then setAnimation applies it
+    sk.setToSetupPose();sk.updateWorldTransform();const o=new spine.Vector2(),s=new spine.Vector2();sk.getBounds(o,s,[]);
+    const cam=face=>{p.config.viewport=Object.assign(p.config.viewport||{},face?{x:o.x+s.x*.15,y:o.y+s.y*.62,width:s.x*.7,height:s.y*.38}:{x:o.x,y:o.y,width:s.x,height:s.y},
+      {padLeft:0,padRight:0,padTop:0,padBottom:0,transitionTime:0});p.setAnimation(idle,true);};
+    cam(true);
+    $('zoom').onclick=()=>{const z=!$('zoom').classList.contains('on');$('zoom').classList.toggle('on',z);$('zoom').textContent=z?'🔍 Can mat (bam: toan than)':'🧍 Toan than (bam: can mat)';cam(z);};
+    const btn=(host,a,fn)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{host.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(a);};host.appendChild(b);};
+    F.forEach(a=>btn($('faces'),a,x=>{st.setAnimation(1,x,true);tagAt(n,x);}));
+    O.forEach(a=>btn($('others'),a,x=>st.setAnimation(0,x,true)));
+    tagInit(n,F);
+    msg(`${n} · Spine ${v||'?'} · ${A.length} animation\n${F.length?`CO ${F.length} bieu cam danh so -> dung duoc cho keo / choc ma.`:'KHONG co bieu cam danh so.'}\nDanh sach: ${A.join(', ')}`);},
+   error(p,e){msg('Loi mo file: '+e);}});
+ }catch(e){msg(String(e));}}
+$('who').onchange=e=>open(e.target.value);$('pma').onchange=()=>open($('who').value);open($('who').value);
+
+// mood tagging: same 5 moods as the poke / pinch lines in js/app.js, plus "skip" (face not used).
+// Tags are kept in localStorage per sprite, so a reload does not lose them; "Xuat" gives the text to send back
+// base list = the 5 moods of js/app.js + confused / smug asked for by the user; extra moods typed in the box are kept in localStorage
+const PAL=['#7fd18b','#c58af0','#f0a35e','#5ed1c8','#e0e36a','#8f9cf5'];
+const MOODS=[['shy','Nguong','#f39ac0'],['happy','Vui','#f3c44d'],['annoyed','Gian','#ef6b5b'],['surprised','Bat ngo','#62b6f0'],['calm','Binh thuong','#9aa6b8'],
+ ['confused','Hoang mang','#b48a5a'],['smug','Cuoi nham hiem','#6c3fb5'],
+ ...JSON.parse(localStorage.getItem('sprMoods')||'[]'),['skip','Bo','#555']];
+let TAG={},cur=null,who='',faceList=[];
+const tagKey=n=>'sprTags:'+n,save=()=>localStorage.setItem(tagKey(who),JSON.stringify(TAG));
+function tagInit(n,F){who=n;faceList=F;cur=null;try{TAG=JSON.parse(localStorage.getItem(tagKey(n))||'{}');}catch(_){TAG={};}paint();}
+function tagAt(n,f){cur=f;paint();}
+// colour each face button by its mood and refresh the counter / current-face line
+function paint(){const M=Object.fromEntries(MOODS.map(m=>[m[0],m]));
+ $('faces').querySelectorAll('button').forEach(b=>{const m=M[TAG[b.textContent]];b.style.boxShadow=m?`inset 0 -4px 0 ${m[2]}`:'';});
+ $('cur').textContent=cur?`Mat dang xem: ${cur}${TAG[cur]?' = '+M[TAG[cur]][1]:' (chua gan)'}`:'Bam 1 mat ben duoi de bat dau.';
+ $('cnt').textContent=`Da gan ${faceList.filter(f=>TAG[f]).length}/${faceList.length}`;}
+// one button per mood: tag the current face, then jump to the next untagged one so tagging goes quickly
+function moodBtns(){$('moods').innerHTML='';MOODS.forEach(([k,label,c])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.boxShadow=`inset 0 -4px 0 ${c}`;
+ b.onclick=()=>{if(!cur)return;TAG[cur]=k;save();const i=faceList.indexOf(cur),nx=faceList.slice(i+1).find(f=>!TAG[f]);
+  const nb=nx&&[...$('faces').querySelectorAll('button')].find(x=>x.textContent===nx);nb?nb.click():paint();};$('moods').appendChild(b);});}
+moodBtns();
+// add a custom mood from the text box (kept before "Bo"; key = label without accents/spaces)
+$('addM').onclick=()=>{const label=$('newM').value.trim();if(!label)return;
+ const k=label.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'_');
+ if(MOODS.some(m=>m[0]===k)){$('newM').value='';return;}
+ const extra=JSON.parse(localStorage.getItem('sprMoods')||'[]'),m=[k,label,PAL[extra.length%PAL.length]];extra.push(m);
+ localStorage.setItem('sprMoods',JSON.stringify(extra));MOODS.splice(MOODS.length-1,0,m);$('newM').value='';moodBtns();paint();};
+// export grouped by mood, e.g. {"shy":["03","S2_07"],...}
+$('exp').onclick=()=>{const g={};MOODS.forEach(m=>g[m[0]]=faceList.filter(f=>TAG[f]===m[0]));const t=who+' '+JSON.stringify(g);$('out').value=t;$('out').select();
+ navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>$('exp').textContent='Da chep! Dan vao chat',()=>{});};
+$('clr').onclick=()=>{if(confirm('Xoa het nhan da gan cua '+who+'?')){TAG={};save();paint();}};
+</script></body></html>

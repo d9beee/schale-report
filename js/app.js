@@ -37,50 +37,159 @@ const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${avFile(n)}.webp" alt
 // Every file is named by the boss key (Fandom wiki banners / icons, 24/11/2026)
 function bimgErr(el){if(!el.dataset.f){el.dataset.f=1;el.src=el.src.replace(/\.png$/,'.webp')}else{(el.closest('.bhero,.lbg')||el).remove()}}
 const bossImg=(k,kind,c)=>`<img class="${c}" src="BlueArchive_TA_GA_Bosses_HD/Boss_${kind}/${k}.png" alt="" loading="lazy" onerror="bimgErr(this)">`;
+// Tiers = Game8 JP 最強ランキング (game8.jp/blue-archive/635287, updated 30/11/2026); JP runs ~6 months ahead of Global.
+// SS+ / SS rows: [name, UE, slot, ammo, why]; S / A / B–C rows: [name, UE], their "why" lives in WHY below.
+// "why" = Game8's 評価点 bullets in Vietnamese, points split by ' · ' (shown as a list in the student popup)
 const SSP=[
- ['Hina (Dress)',3,'Striker','E','Đánh giáp Light, AoE; PvP S'],
- ['Hanako (Swimsuit)',3,'Striker','S','Đánh giáp Elastic, AoE; PvP SS; map SS'],
- ['Neru (School)',3,'Striker','P','Đánh giáp Heavy, đơn mục tiêu'],
- ['Hoshino (Armed)',2,'Striker','M','Đánh giáp Special, Perorodzilla; PvP SS'],
- ['Hoshino (Swimsuit)',2,'Striker','E','Buff Explosive + tank phụ; top raid JP'],
- ['Mika (Swimsuit)',2,'Striker','S','Đánh giáp Elastic, đơn mục tiêu; top raid JP'],
- ['Aris (Armed)',2,'Striker','M','Đánh giáp Special; map SS'],
- ['Kei',2,'Striker','M','Support Mystic 2 cost; giáp Composite chịu tốt Mystic, Sonic'],
- ['Mari (Pop Idol)',2,'Striker','E','Healer 2 cost; Hieronymus'],
- ['Kisaki',2,'Special','S','Buff EX, dùng ở mọi raid'],
- ['Rio',2,'Special','M','Copy EX, có mặt gần như mọi raid'],
- ['Nagisa (Swimsuit)',2,'Special','S','Cost Over, bắt buộc ở độ khó cao'],
- ['Himari (Armed)',2,'Special','P','T.S cho đội Heavy: hồi máu, buff, debuff'],
- ['Shiroko (Swimsuit)',2,'Special','M','Raid SS+, PvP SS, map SS'],
- ['Michiru (Dress)',2,'Special','E','Giảm cost mở màn; map SS+; PvP SS'],
- ['Iroha (Swimsuit)',2,'Striker','E','DPS Explosive, đánh giáp Light'],
- ['Ibuki (Swimsuit)',0,'Special','E','Buff chí mạng cho 2 đồng đội']];
+ ['Hina (Dress)',3,'Striker','E','EX damage cực cao, chọn được hướng bắn · Hiệu quả Explosive rất lớn, càn quét boss giáp Light · Hiếm hoi có chỉ số xuyên DEF'],
+ ['Hanako (Swimsuit)',3,'Striker','S','Thanh nước đầy bao nhiêu thì tung EX liên tiếp bấy nhiêu lần · EX chỉ 2 cost mà AoE rộng, damage cao · Vùng giảm DEF của BS rất tốt · Mạnh khắp nơi: raid, map, PvP'],
+ ['Neru (School)',3,'Striker','P','DPS Piercing đơn mục tiêu thuộc hàng mạnh nhất game · Mỗi lần dùng EX damage lại tăng thêm · Có mặt ở gần như mọi boss giáp Heavy'],
+ ['Hoshino (Armed)',2,'Striker','M','Dạng Tank: khiên vật cản của EX rất trâu, đòn đánh giảm DEF địch · Dạng Attacker: EX AoE rộng, damage cao, mọi đòn bỏ qua 85% DEF · DPS hợp nhất cho Perorodzilla'],
+ ['Hoshino (Swimsuit)',2,'Striker','E','EX buff hiệu quả Explosive + ATK rất mạnh · Trong lúc EX còn hiệu lực, cả đội hồi cost nhanh hơn · Là Support mà vẫn rất trâu'],
+ ['Mika (Swimsuit)',2,'Striker','S','EX chọn mục tiêu, damage cực cao · Mọi đòn chắc chắn chí mạng nên damage ổn định · Hiệu quả Sonic cao, rất mạnh với boss giáp Elastic'],
+ ['Aris (Armed)',2,'Striker','M','Dùng EX lên chính mình để tích năng lượng, damage nhân lên · Mọi damage của Aris đều tính là damage EX (ăn trọn buff EX của Kisaki, Niko…) · Có 2 buff damage vĩnh viễn'],
+ ['Kei',2,'Striker','M','EX đặt vùng cho đồng đội 3 buff cùng lúc · EX chỉ 2 cost, xoay vòng dễ · Tích damage của đồng đội rồi bắn ra, tự góp damage'],
+ ['Iroha (Swimsuit)',2,'Striker','E','Chọn đồng đội có Crit DMG cao nhất làm Partner · EX gắn "Vali" tích damage của Partner rồi nổ ra · Đi cặp rất hợp với Ibuki (Swimsuit)'],
+ ['Shiroko (Swimsuit)',2,'Special','M','EX vừa giảm DEF vừa gây damage hệ số cao · Đầu trận buff tỉ lệ chí mạng cả đội + giảm cost EX đầu · SS tăng hồi cost, cả đội tung EX nhiều hơn hẳn'],
+ ['Kisaki',2,'Special','S','EX tăng damage EX cho DPS · SS tăng hồi cost cho cả đội · Dùng được ở gần như mọi nội dung'],
+ ['Rio',2,'Special','M','Support duy nhất chép được EX của đồng đội · BS giảm DEF địch rất tốt · Có mặt ở gần như mọi nội dung'],
+ ['Nagisa (Swimsuit)',2,'Special','S','Cho đồng đội Cost Over (dùng EX khi chưa đủ cost) · BS giảm kháng Crit DMG của địch · Gần như bắt buộc ở mọi độ khó cao'],
+ ['Michiru (Dress)',2,'Special','E','Giảm cost đầu trận mạnh nhất game · SS tăng hồi cost, xoay skill thoải mái · Hồi máu đơn 2 cost, dễ dùng'],
+ ['Ibuki (Swimsuit)',0,'Special','E','EX tăng Crit DMG cho 2 đồng đội · Buff thêm theo vai trò từng người (Tank, Attacker, Support, Healer) · Cực hợp với Iroha (Swimsuit)']];
 const SS=[
- ['Mika',3,'Striker','P','DPS Piercing, đánh giáp Heavy'],
- ['Shiroko*Terror',2,'Striker','M','DPS Mystic; PvP SS'],
- ['Wakamo',2,'Striker','M','DPS Mystic đơn mục tiêu'],
- ['Kokona',1,'Striker','P','Healer 2 cost; Hieronymus'],
- ['Hikari',1,'Striker','S','Buff Sonic cho đội đánh giáp Elastic'],
- ['Satsuki (Swimsuit)',2,'Striker','S','Healer + giảm giáp; Hieronymus, Gevurah'],
- ['Fuuka (New Year)',1,'Special','P','Giảm nửa cost EX + buff chí mạng'],
- ['Hare (Camp)',1,'Striker','E','Buff ATK hiếm hoi ở slot Striker'],
- ['Kayoko (New Year)',0,'Striker','M','Buff Mystic'],
- ['Aru (Dress)',0,'Striker','P','Buff sát thương chí mạng'],
- ['Seia',0,'Striker','P','Buff Piercing + giảm cost'],
- ['Seia (Swimsuit)',0,'Striker','P','Buff EX lâu hơn Kisaki'],
- ['Suzumi (Magical)',0,'Striker','S','Buff summon, giảm né tránh của địch'],
- ['Himari',0,'Special','P','+105% ATK'],
- ['Ako',0,'Special','M','Buff chí mạng + hồi máu'],
- ['Reisa (Magical)',0,'Special','S','Buff chí mạng, đội Sonic']];
+ ['Wakamo',2,'Striker','M','EX đơn mục tiêu thuộc hàng mạnh nhất · BS cũng gây damage cao · Rất mạnh khi đánh boss'],
+ ['Mika',3,'Striker','P','EX hệ số cực lớn · Mọi đòn chí mạng nên damage ổn định · Là DPS mà trâu bất ngờ'],
+ ['Hare (Camp)',1,'Striker','E','EX 2 cost buff ATK mạnh · BS cũng buff ATK cho cả vùng · Buffer ở slot Striker rất hiếm'],
+ ['Shiroko*Terror',2,'Striker','M','EX tự buff cực mạnh (tỉ lệ chí mạng + Crit DMG) · Sau EX đòn thường mạnh lên · SS tăng hiệu quả Mystic và giúp trụ lại khi sắp gục'],
+ ['Kokona',1,'Striker','P','EX 2 cost hồi máu lớn · Cứ 100 đòn chí mạng của đội lại hồi máu · SS giảm cost EX cho cả đội'],
+ ['Kayoko (New Year)',0,'Striker','M','EX cộng thêm hiệu quả Mystic rất lớn · BS buff tỉ lệ chí mạng mạnh · SS khó canh nhưng mạnh'],
+ ['Aru (Dress)',0,'Striker','P','EX tăng mạnh Crit DMG · BS có hồi máu nhẹ · Dùng được ở nhiều nội dung'],
+ ['Mari (Pop Idol)',2,'Striker','E','EX 2 cost hồi máu, hồi dư thành máu ảo · Dùng EX 3 lần thì cả đội giảm cost · BS hồi máu nhiều'],
+ ['Seia',0,'Striker','P','EX giảm cost EX cho đồng đội · BS cộng hiệu quả Piercing mạnh · Dùng EX 3 lần thì có khiên cho mình và đồng đội'],
+ ['Hikari',1,'Striker','S','EX buff hiệu quả Sonic và giảm cost phụ của EX · BS cũng buff Sonic · Cực mạnh với boss giáp Elastic'],
+ ['Seia (Swimsuit)',0,'Striker','P','Buff damage EX kéo dài hơn Kisaki · Hồi máu cho mình và 1 đồng đội · Dùng thay phiên với Kisaki tùy trận'],
+ ['Suzumi (Magical)',0,'Striker','S','EX đầu tiên buff được vật triệu hồi · BS giảm né tránh của địch · Dùng EX xong hồi cost rất nhanh'],
+ ['Satsuki (Swimsuit)',2,'Striker','S','EX hồi máu đồng đội và chính mình · Là healer mà còn giảm DEF địch · Mạnh ở Hieronymus và Geburah'],
+ ['Fuuka (New Year)',1,'Special','P','EX 2 cost giảm nửa cost EX kế tiếp, cực mạnh · Kèm buff Crit DMG · BS cấp khiên giúp đội trụ'],
+ ['Himari',0,'Special','P','EX tăng mạnh ATK cho DPS · SS tăng hồi cost cho cả đội · Dùng được ở mọi nội dung'],
+ ['Ako',0,'Special','M','EX tăng damage DPS (tỉ lệ chí mạng + Crit DMG) · BS hồi máu nhiều · Dùng được ở mọi nội dung'],
+ ['Reisa (Magical)',0,'Special','S','EX triệu hồi phân thân để buff và hồi máu · Buff Crit DMG mạnh · Chỉ cần có trong đội là cả đội +ATK'],
+ ['Himari (Armed)',2,'Special','P','Gặp boss giáp Heavy, EX làm được cả hồi máu, buff lẫn debuff · Còn buff Crit DMG cho 1 người · SS tăng hồi cost']];
 const z=s=>s.split('|').map(n=>[n,0]);
-const S=[['Tsubaki',3],['Koharu',3],['Iori',3],['Aru',2],['Nozomi',2],['Maki',2],['Rio (Armed)',2],['Shun',1],['Kurumi',1],['Niko',1],['Makoto (Swimsuit)',1],['Tsukuyo (Dress)',1],
- ...z('Yuuka (Track)|Mine|Midori (Maid)|Cherino|Kanna (Swimsuit)|Ui|Aris (Maid)|Atsuko|Sakurako (Pop Idol)|Yuuka (Pajamas)|Sena (Casual)|Kanoe|Haruka (Dress)|Haruka (New Year)|Takane|Misaki (Swimsuit)')];
-const A=[['Yuuka',3],['Momoi',3],['Utaha',3],['Koharu (Swimsuit)',2],['Serina',2],['Eimi',2],['Hanako',2],['Mari',2],['Ibuki',2],
- ['Hibiki',1],['Iroha',1],['Haruna (New Year)',1],['Tsurugi',1],['Toki (Armed)',1],['Mine (Pop Idol)',1],['Konoka',1],['Natsu',1],['Akane',1],['Kotama',1],['Shigure (Hot Spring)',1],
- ...z('Noa|Kaede|Saki|Miyo|Reisa|Neru|Miyako|Miyako (Swimsuit)|Hinata|Tsukuyo|Kazusa|Natsu (Band)|Juri (Part-Timer)|Asuna (School)|Rabu|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Chinatsu (Hot Spring)|Serina (Christmas)|Nodoka (Hot Spring)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Ayane (Swimsuit)|Akari (New Year)|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika|Tomoe (Qipao)|Saya (Casual)')];
-const BC=[['Hasumi (Track)',3],['Hifumi',2],['Mutsuki',2],['Midori',2],['Haruka',2],['Kayoko',2],['Junko',2],['Azusa',2],
- ...'Airi|Yoshimi|Momiji|Pina|Chinatsu|Chise|Hina|Hasumi|Akari|Fuuka|Ayane|Hanae|Shizuko|Suzumi|Sumire|Serika|Asuna (Bunny)|Kotori|Shimiko|Haruna|Hoshino'.split('|').map(n=>[n,1]),
- ...z('Izuna|Shun (Small)|Aoba|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Saori (Swimsuit)|Sena|Juri|Hare|Mashiro|Renge|Kanna|Chiaki|Reijo|Meru|Mina|Rumi|Nonomi (Swimsuit)|Ichika|Megu|Miyu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Miyu (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hiyori (Swimsuit)|Hifumi (Swimsuit)|Toki (Bunny)|Kotama (Camp)|Sakurako|Nodoka|Shigure|Serika (New Year)|Hiyori|Yuzu (Maid)|Saori|Umika|Yuzu|Mimori (Swimsuit)|Saya|Karin|Misaki|Momoi (Maid)|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Saori (Dress)|Shiroko (Cycling)|Aris|Chihiro|Yukari (Swimsuit)|Moe (Swimsuit)|Kasumi|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Tomoe|Fubuki|Michiru|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi|Cherino (Hot Spring)')];
+const S=[['Tsubaki',3],['Koharu',3],['Iori',3],['Aru',2],['Nozomi',2],['Maki',2],['Rio (Armed)',2],['Shun',1],['Kurumi',1],['Niko',1],['Makoto (Swimsuit)',1],['Hibiki',1],['Kotama',1],
+ ...z('Yuuka (Track)|Mine|Midori (Maid)|Cherino|Kanna (Swimsuit)|Ui|Aris (Maid)|Atsuko|Sakurako (Pop Idol)|Yuuka (Pajamas)|Sena (Casual)|Kanoe|Haruka (Dress)|Haruka (New Year)|Tomoe (Qipao)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Akari (New Year)|Misaki (Swimsuit)')];
+const A=[['Yuuka',3],['Momoi',3],['Utaha',3],['Koharu (Swimsuit)',2],['Serina',2],['Eimi',2],['Hanako',2],['Ibuki',2],['Kayoko',2],['Azusa',2],
+ ['Iroha',1],['Haruna (New Year)',1],['Toki (Armed)',1],['Mine (Pop Idol)',1],['Konoka',1],['Natsu',1],['Akane',1],['Shigure (Hot Spring)',1],['Hina',1],['Tsukuyo (Dress)',1],
+ ...z('Noa|Kaede|Saki|Miyo|Reisa|Neru|Miyako|Miyako (Swimsuit)|Hinata|Tsukuyo|Kazusa|Natsu (Band)|Juri (Part-Timer)|Asuna (School)|Rabu|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Chinatsu (Hot Spring)|Serina (Christmas)|Nodoka (Hot Spring)|Ayane (Swimsuit)|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika'
+  +'|Takane|Kasumi|Aoba|Saori (Dress)|Saori (Swimsuit)|Chiaki|Reijo|Meru|Nonomi (Swimsuit)|Miyu|Miyu (Swimsuit)|Hiyori (Swimsuit)|Toki (Bunny)|Kotama (Camp)|Sakurako|Yuzu (Maid)|Yuzu|Momoi (Maid)|Mimori (Swimsuit)|Otogi|Yukari (Swimsuit)|Chiaki (Swimsuit)|Tomoe')];
+const BC=[['Hasumi (Track)',3],['Hifumi',2],['Mutsuki',2],['Midori',2],['Haruka',2],['Junko',2],['Mari',2],['Tsurugi',1],
+ ...'Airi|Yoshimi|Momiji|Pina|Chinatsu|Chise|Hasumi|Akari|Fuuka|Ayane|Hanae|Shizuko|Suzumi|Sumire|Serika|Asuna (Bunny)|Kotori|Shimiko|Haruna|Hoshino'.split('|').map(n=>[n,1]),
+ ...z('Izuna|Shun (Small)|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Sena|Juri|Hare|Mashiro|Renge|Kanna|Mina|Rumi|Ichika|Megu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hifumi (Swimsuit)|Nodoka|Shigure|Serika (New Year)|Hiyori|Saori|Umika|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Shiroko (Cycling)|Aris|Chihiro|Moe (Swimsuit)|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Fubuki|Michiru|Renge (Swimsuit)|Cherino (Hot Spring)|Saya (Casual)')];
+// why tier S / A students are strong (Game8 評価点, 30/11/2026)
+const WHY={
+ 'Yuuka (Track)':'EX dời cả đội trên vùng rộng và cấp khiên · BS giúp tự trụ · Rất hợp Goz và Shiro & Kuro',
+ 'Mine':'EX lao tới gom địch, gắn 2 debuff · BS giảm DEF và né tránh của địch · Mạnh ở nội dung khó',
+ 'Midori (Maid)':'EX 5 cost nặng nhưng hệ số trên 1700% · SS tự buff chí mạng cùng lúc tung EX · BS tự buff ATK thường xuyên',
+ 'Maki':'BS giảm DEF rất mạnh · Vừa giảm DEF vừa gây damage · Đổi được bằng xu Total Assault',
+ 'Tsubaki':'Tank né tránh cao, dùng được rất nhiều nơi · Tự hồi máu khi máu thấp · Học sinh 2★ nên dễ có',
+ 'Cherino':'SS tăng hồi cost cho đội · EX đánh vùng siêu rộng · BS gắn Focus Fire và giảm kháng chí mạng',
+ 'Shun':'BS cho 3,8 cost ngay đầu trận, thuộc hàng mạnh nhất · SS tăng damage lên địch cỡ vừa · Rất mạnh ở PvP',
+ 'Koharu':'EX vừa hồi máu vùng vừa gây damage vùng · BS hồi nhiều, ra nhanh · Healer ở slot Striker rất hiếm',
+ 'Kanna (Swimsuit)':'EX 2 cost đánh đơn kèm giảm DEF mạnh · Giảm damage nhận và tăng HP nên trụ tốt · Có mặt là mình và slot Special +ATK',
+ 'Ui':'EX giảm nửa cost, cực mạnh · BS tăng tỉ lệ chí mạng · Hợp với DPS có EX đắt như Mika',
+ 'Iori':'EX rẻ mà damage rất cao · SS đánh thêm, ăn khớp với EX · Chính xác cao nên đánh tốt cả tank né',
+ 'Aru':'EX đánh 1 địch và vùng quanh nó rất mạnh · Dùng được từ map tới Total Assault · Tự buff, là DPS chí mạng hoàn chỉnh',
+ 'Aris (Maid)':'EX đơn mục tiêu damage cao · UE làm BS mạnh hẳn · DPS Mystic tốt ở địa hình đô thị',
+ 'Atsuko':'EX hồi máu vùng quanh mình · BS tăng né tránh cho đồng đội trong vùng · Passive và SS tự tăng né',
+ 'Sakurako (Pop Idol)':'EX buff chí mạng cho mình và học sinh slot Special · SS buff thêm Crit DMG · Mạnh ở Gregorius và Joint Firing Drill',
+ 'Yuuka (Pajamas)':'EX giảm DEF rất mạnh lên địch giáp Light · BS tự hồi máu · Mỗi lần được hồi lại tăng DEF',
+ 'Sena (Casual)':'EX hồi máu liên tục trên vùng rộng · BS tăng lượng hồi · Cực mạnh ở Kurokage',
+ 'Nozomi':'EX tiêu thêm cost để tăng damage · SS: mọi đòn chắc chắn chí mạng · DPS hợp nhất cho Tiphareth (Final Restriction Release)',
+ 'Kanoe':'EX hồi máu liên tục và giải debuff · SS tăng hồi cost, hợp nhiều đội · Rất mạnh ở Perorodzilla',
+ 'Rio (Armed)':'Debuff mới: địch nhận thêm damage hiệu quả · EX 4 cost đánh đơn rất mạnh · BS tăng Crit DMG',
+ 'Niko':'EX và SS tăng mạnh damage EX của đồng đội · EX còn giải 1 debuff · BS đốt cháy 3 địch',
+ 'Kurumi':'Skill tăng hồi cost rất mạnh · Rất trâu · Làm choáng được 1 địch',
+ 'Haruka (Dress)':'DPS Explosive tự mất máu để đổi lấy damage · EX bỏ qua phần lớn DEF · DPS hợp nhất cho Drum Crab',
+ 'Makoto (Swimsuit)':'EX rất mạnh khi trúng từ 3 địch · Giảm DEF địch giáp Special · Mạnh ở Chesed (Grand Assault) và Perorodzilla',
+ 'Hibiki':'EX AoE rộng, damage cao · UE làm BS mạnh hẳn · Dùng tốt ở map lẫn PvP',
+ 'Haruka (New Year)':'SS tăng hồi cost, đây là điểm mạnh nhất · BS giảm kháng chí mạng của địch',
+ 'Tomoe (Qipao)':'EX kéo 5 mục tiêu lại gần, kèm buff hoặc debuff · BS và SS buff ATK lớn · Mạnh ở nội dung khó',
+ 'Shizuko (Swimsuit)':'EX dời chỗ và cấp khiên · BS buff DPS chính · SS buff ATK cả đội',
+ 'Kotama':'EX buff nhiều đồng đội cùng lúc · SS buff ATK cả đội · Dùng được ở nhiều nội dung',
+ 'Atsuko (Swimsuit)':'EX 2 cost hồi máu đơn mạnh · SS tăng tốc đánh · Hồi nhiều, dễ dùng',
+ 'Akari (New Year)':'EX buff hiệu quả Mystic và tốc đánh · SS cũng buff Mystic · Mạnh ở nội dung khó',
+ 'Misaki (Swimsuit)':'EX vùng tròn, địch càng nhiều debuff damage càng cao · Cả đội +hiệu quả Explosive · DPS hợp nhất cho Gregorius',
+ 'Reisa':'EX 3 cost đánh vùng và tự giải debuff · BS tự hồi máu liên tục · Dùng EX thì giảm DEF và khiêu khích địch',
+ 'Yuzu':'EX ra chí mạng là damage rất cao · Mạnh ở Binah và nhiều raid khác · Rất hợp với học sinh buff tỉ lệ chí mạng',
+ 'Yuuka':'Tank HP và né tránh cao · EX tự cấp khiên · Tự hồi máu, không cần healer slot Special',
+ 'Momoi (Maid)':'EX tăng sức đòn thường, damage bền · Dùng EX được thêm đạn · Tăng Crit DMG',
+ 'Momoi':'EX 3 cost dọn lính rất tốt · Đi cùng Midori thì EX mạnh hơn · Nhiều skill tự buff',
+ 'Meru':'EX 5 cost đánh đơn và gây damage theo thời gian · Tính cả damage cộng thêm thì tổng damage cao · Mạnh ở Binah, Hovercraft',
+ 'Miyu':'EX tăng damage tức thời lên 1 địch · Passive và SS tăng Crit DMG · BS cũng đánh thêm lên 1 địch',
+ 'Miyako (Swimsuit)':'Tank Explosive HP và né cao · EX 2 cost giảm kháng Crit DMG của địch · Hợp nhiều raid: Gregorius, Chesed',
+ 'Miyako':'EX 3 cost đánh đơn kèm làm choáng · Tăng HP, giảm damage nhận nên rất trâu · Hợp với Kayoko',
+ 'Hiyori (Swimsuit)':'EX 4 cost hệ số trên 1400% · SS cho tung EX 2 lần liền · BS và Passive tự buff chí mạng',
+ 'Hinata':'EX AoE rộng, damage cao · Mạnh ở nội dung khó · UE gần như bắt buộc',
+ 'Hina':'EX 7 cost nặng nhưng mạnh và rộng · UE thêm buff ATK · Cực mạnh ở Kurokage (giáp Light)',
+ 'Haruna (New Year)':'EX tốt cả đánh đơn lẫn đánh vùng · Mở ES được thêm hiệu quả Explosive · Mạnh ở Kaiten và PvP; có tỉ lệ giảm DEF',
+ 'Nonomi (Swimsuit)':'DPS đánh thường, dễ dùng · Tăng tốc đánh cho vùng quanh mình · Mạnh ở Hieronymus (đô thị)',
+ 'Noa':'Focus Fire kéo dài + giảm DEF hệ số cao · SS kéo dài thời gian EX · Mạnh ở Goz',
+ 'Neru':'EX 2 cost, dễ xoay skill · EX 60 hit mạnh trong vài tình huống · UE T2 tăng thêm sức đánh',
+ 'Natsu':'Tank Striker hồi được máu và giải debuff · Hợp nhất với Perorodzilla · BS buff ATK đồng đội',
+ 'Tomoe':'EX 3 cost buff Crit DMG và tỉ lệ chí mạng · EX còn tăng tốc chạy · Đánh thêm lên địch có khiên',
+ 'Toki (Bunny)':'EX 2 cost đánh đơn, dễ dùng · BS gây damage và giảm kháng chí mạng · Dùng EX thì có thêm hiệu quả Explosive',
+ 'Tsukuyo':'EX: mỗi lần bị đánh lại hồi máu · BS giảm DEF địch cỡ vừa · Bị CC thì tự hồi máu',
+ 'Sakurako':'EX 4 cost đánh đơn kèm Focus Fire · Đòn thường được cộng damage · Có tăng tốc đánh nên sau EX damage rất cao',
+ 'Saki (Swimsuit)':'EX 4 cost đánh đơn kèm 3 debuff (DEF, ATK, kháng chí mạng) trong 50 giây · Có mặt là mình và slot Special +ATK',
+ 'Saori (Swimsuit)':'EX gây Chill (damage theo thời gian) trên vùng rộng · Nhiều buff ATK tự có · Rất mạnh ở Chokmah (Final Restriction Release)',
+ 'Koharu (Swimsuit)':'EX 3 cost đánh vùng, rộng và mạnh · Đánh thêm lên địch cỡ vừa · Học sinh sự kiện, có miễn phí',
+ 'Kotama (Camp)':'EX 6 cost đánh đơn kèm hỗn loạn · Có UE thì CC kéo rất lâu · Mạnh ở Hod, Hovercraft',
+ 'Kayoko':'Support gây được trạng thái Sợ hãi · EX damage vùng rộng kèm Sợ hãi · Rất mạnh ở Hovercraft',
+ 'Kasumi':'EX đánh vùng kèm debuff · SS damage mạnh · Mạnh ở Kurokage (vừa damage vừa debuff)',
+ 'Kazusa':'EX 4 cost đánh đơn và nạp đạn · Nạp đạn kích hoạt SS · Khi nạp đạn: tăng ATK, đổi lại giảm tốc đánh',
+ 'Eimi':'EX hồi máu nhiều · UE T2 làm BS mạnh hẳn · Tank chính cho Binah',
+ 'Ui (Swimsuit)':'EX +70,1% hiệu quả Piercing · BS +28,9% hiệu quả Piercing · Dùng EX 2 lần thì tăng ATK',
+ 'Ibuki':'Đi cùng Iroha, EX thành đòn AoE cực rộng · EX tự hồi máu (khi không ngồi xe tăng) · BS giảm ATK địch',
+ 'Azusa':'EX 5 cost nặng nhưng hệ số trên 2000% · BS giảm DEF, kiêm hỗ trợ · Thuộc nhóm hợp nhất cho Hieronymus',
+ 'Akane':'EX 2 cost giảm DEF tốt · Chỉ cần nâng EX, dễ nuôi · Mạnh ở Binah',
+ 'Reijo':'Tăng mạnh damage Chill (lạnh) · Tăng cả damage Poison (trúng độc) · Dùng EX thì tăng hồi cost',
+ 'Chiaki':'EX hệ số cực lớn (không chí mạng) · SS tự buff damage EX · BS tăng hiệu quả Sonic',
+ 'Asuna (School)':'EX buff ATK cho slot Special, rất hiếm · BS hồi máu vùng mạnh · SS buff ATK slot Special vĩnh viễn',
+ 'Juri (Part-Timer)':'EX gây Chill và CC · Bị CC thì tự hồi máu · Mạnh ở Hovercraft phase 1',
+ 'Saori (Dress)':'EX vùng rộng, dễ dùng · Vừa tăng hồi cost vừa buff tốc đánh · Rất mạnh ở Tiphareth (Final Restriction Release)',
+ 'Aoba':'EX vừa di chuyển vừa đánh · BS và SS tăng DEF · Tank hợp nhất cho Tiphareth (Final Restriction Release)',
+ 'Natsu (Band)':'EX hồi máu liên tục trên vùng rộng · Giảm ATK địch giúp đội trụ · Rất hợp với các thành viên Band khác',
+ 'Yukari (Swimsuit)':'EX vùng tròn hệ Piercing, khá hiếm · BS tăng hiệu quả Piercing · Dùng EX nhiều lần thì tăng hồi cost',
+ 'Miyo':'Buff tốc đánh cho nhiều người, rất hiếm · Tự gây damage khá · Mạnh ở Yesod phase 2',
+ 'Rabu':'EX gọi tới 3 lính Helmet Gang · Càng nhiều lính càng mạnh · EX đánh kèm làm choáng',
+ 'Takane':'EX 2 cost, dễ dùng và mạnh · Giảm kháng chí mạng của địch · Khác biệt rõ với các healer khác',
+ 'Tsukuyo (Dress)':'EX dời chỗ và dựng vật cản · Máu thấp tự bật khiên · Có khiên thì hồi máu liên tục',
+ 'Toki (Armed)':'EX chọn được: làm choáng hoặc giải debuff · Gặp giáp Heavy còn góp damage · Mạnh ở Hovercraft, Hod',
+ 'Konoka':'Bị đánh thì tự hồi máu · Khiêu khích được 1 địch · Mạnh ở PvP',
+ 'Otogi':'DPS Explosive chủ yếu bằng đòn thường · Nhiều buff tự có · Mạnh ở Set (giáp Light)',
+ 'Yuzu (Maid)':'EX AoE Explosive rộng và mạnh · DPS hợp với Gregorius · Mạnh ở PvP như DPS vùng',
+ 'Miyu (Swimsuit)':'EX vùng rộng, chắc chắn chí mạng · Học sinh sự kiện · SS tăng Crit DMG',
+ 'Mimori (Swimsuit)':'EX dựng vật cản tốt · Hợp với DPS đánh thường · Mạnh ở nội dung khó',
+ 'Hanako':'Có UE T2 thành healer "đặt đó là xong" · Toàn skill thiên về giúp đội trụ',
+ 'Nodoka (Hot Spring)':'EX hồi máu liên tục, đơn hay vùng đều được · Mạnh ở nội dung khó cần trụ · SS buff ATK',
+ 'Serina':'EX dời 1 đồng đội và hồi máu · Học sinh 1★, dễ có · Rất mạnh khi mới chơi',
+ 'Shigure (Hot Spring)':'EX hồi máu liên tục cả vùng 30 giây · BS hồi 4 người · SS tăng Crit DMG đồng đội',
+ 'Saki':'EX 5 cost đánh vùng · Damage lớn lên địch cỡ to · Địch càng nhiều debuff damage càng cao',
+ 'Kirino (Swimsuit)':'Dựng vật cản đỡ đòn · BS buff ATK đồng đội · SS buff ATK cả đội',
+ 'Kaede':'EX 4 cost cấp khiên · Mỗi 40 giây tăng DEF cho 1 người · UE T2 giảm cost EX',
+ 'Eimi (Swimsuit)':'EX dời nhiều đồng đội · Chủ yếu dùng để né ở Goz · BS và SS tăng tốc đánh',
+ 'Utaha':'EX và BS gọi tháp pháo, damage bền · UE T2 gọi được 3 tháp · Mạnh ở PvP và Hovercraft',
+ 'Iroha':'EX mạnh ở map và Bounty · BS dọn lính tốt · Đi cùng Ibuki thì mạnh hẳn',
+ 'Ayane (Swimsuit)':'EX gọi tàu bay "Amagumo" bắn địch · SS tăng Crit DMG cả đội · Dùng được ở nhiều nội dung',
+ 'Karin (School)':'EX đánh đơn, địch càng ít máu damage càng cao · SS buff ATK cả đội · Mạnh ở Geburah',
+ 'Akane (School)':'EX gây debuff tăng damage hiệu quả địch nhận, khá hiếm · BS hệ số cao · Mạnh ở Geburah',
+ 'Erika':'Giải tới 3 debuff kèm hồi máu ít · Buff Crit DMG mạnh · Hợp nhất cho Drum Crab phase 2',
+ 'Chiaki (Swimsuit)':'DPS Piercing cho Geburah giáp Heavy (Grand Assault) · EX 2 đòn, xuyên khiên · Có thể dùng ở PvP',
+ // these four are only in Game8's Total Assault table; points taken from their own Game8 pages (25/11/2026)
+ 'Mine (Pop Idol)':'EX chỉ 3 cost dời mình + 3 đồng đội tới sân khấu, kèm +tốc đánh · BS giảm ATK địch (ít nhất ~20%, 20 giây) · Gần như bắt buộc ở Geburah từ Insane trở lên; điểm yếu: không tự hồi máu, trụ kém hơn tank thường',
+ 'Chinatsu (Hot Spring)':'EX chỉ 2 cost: +60% tốc đánh cho 1 đồng đội · BS thêm +35% tốc đánh · Hợp DPS đánh thường; xếp S ở Shiro & Kuro và Set',
+ 'Serina (Christmas)':'Buffer Crit DMG hiếm ở slot Striker (EX + BS) · Không tăng tỉ lệ chí mạng nên hợp DPS luôn chí mạng (Mika, Saori) · Thay được Aru/Ako (Dress)',
+ 'Ichika (Swimsuit)':'EX 2 cost giảm kháng Crit DMG + gắn Focus Fire, rất hiếm · BS giảm thêm kháng chí mạng, cộng dồn với EX · Mạnh ở Goz, Yesod và Set'};
 
 // saved progress (this browser only): UE overrides the player marked in the growth popup
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -903,21 +1012,84 @@ const GROW={
  'Aris (Maid)':[[3,3,2,1],[['hat',2],['hairpin',1],['watch',3]],2],'Atsuko':[[3,2,3,1],[['shoes',1],['badge',2],['necklace',3]],2],
  'Sakurako (Pop Idol)':[[3,1,2,3],[['gloves',2],['hairpin',1],['watch',3]],1],'Yuuka (Pajamas)':[[3,2,1,3],[['shoes',2],['bag',3],['necklace',1]],1],
  'Haruka (New Year)':[[1,2,1,3],[['shoes',3],['bag',2],['watch',1]],1]};
+// tier A and B–C students from the same Game8 早見表 (game8.jp/blue-archive/669424, updated 21/11/2025), same format as GROW
+Object.assign(GROW,{
+ 'Kayoko':[[3,2,3,1],[['shoes',1],['hairpin',2],['necklace',3]],2],'Eimi (Swimsuit)':[[3,1,3,2],[['shoes',1],['bag',2],['necklace',3]],1],
+ 'Kasumi':[[3,3,1,2],[['gloves',2],['hairpin',1],['watch',3]],1],'Kazusa':[[3,2,1,3],[['gloves',2],['hairpin',1],['watch',3]],2],
+ 'Kotama (Camp)':[[3,2,3,1],[['gloves',1],['badge',2],['necklace',3]],1],'Saki (Swimsuit)':[[3,2,1,3],[['gloves',3],['hairpin',1],['watch',2]],1],
+ 'Sakurako':[[3,2,3,2],[['hat',2],['hairpin',1],['watch',3]],2],'Hasumi (Track)':[[3,1,2,3],[['hat',2],['hairpin',1],['watch',3]],1],
+ 'Shigure (Hot Spring)':[[3,2,1,3],[['shoes',1],['badge',2],['necklace',3]],2],'Ibuki':[[3,3,1,2],[['gloves',1],['hairpin',3],['necklace',2]],1],
+ 'Atsuko (Swimsuit)':[[3,1,3,2],[['shoes',1],['badge',2],['necklace',3]],2],'Kotori (Cheer Squad)':[[3,2,1,3],[['hat',2],['hairpin',1],['watch',3]],1],
+ 'Tsukuyo':[[2,2,1,3],[['shoes',1],['badge',3],['charm',2]],1],'Utaha (Cheer Squad)':[[2,3,1,2],[['hat',2],['hairpin',1],['watch',3]],1],
+ 'Ichika':[[3,3,1,2],[['hat',2],['hairpin',1],['watch',3]],1],'Iroha':[[3,2,1,3],[['hat',2],['badge',1],['watch',3]],2],
+ 'Miyako (Swimsuit)':[[3,2,1,3],[['gloves',1],['badge',3],['charm',2]],1],'Miyu':[[3,1,1,2],[['gloves',2],['hairpin',1],['watch',3]],1],
+ 'Megu':[[3,2,1,3],[['gloves',1],['bag',2],['watch',3]],1],'Meru':[[3,2,3,1],[['shoes',2],['hairpin',1],['watch',3]],1],
+ 'Kotama':[[3,2,1,3],[['shoes',1],['hairpin',3],['necklace',2]],1],'Ayane (Swimsuit)':[[3,2,1,3],[['gloves',2],['bag',1],['watch',3]],2],
+ 'Koharu (Swimsuit)':[[3,1,2,3],[['gloves',2],['hairpin',1],['watch',3]],2],'Yuzu (Maid)':[[3,2,2,3],[['gloves',2],['badge',1],['watch',3]],1],
+ 'Momoi (Maid)':[[3,1,2,3],[['hat',2],['hairpin',1],['watch',3]],2],'Yuuka':[[3,2,3,1],[['shoes',1],['badge',3],['charm',2]],2],
+ 'Momoi':[[3,1,2,3],[['shoes',2],['hairpin',1],['watch',3]],2],'Ui (Swimsuit)':[[3,3,1,2],[['shoes',1],['hairpin',2],['charm',3]],1],
+ 'Yuzu':[[3,1,3,2],[['hat',2],['hairpin',1],['watch',3]],1],'Reisa':[[1,2,1,3],[['shoes',2],['bag',3],['charm',1]],1],
+ 'Akane':[[3,1,2,1],[['shoes',2],['hairpin',3],['necklace',1]],1],'Hanako':[[1,3,2,1],[['shoes',1],['hairpin',2],['necklace',3]],2],
+ 'Utaha':[[2,3,2,1],[['gloves',2],['hairpin',1],['watch',3]],2],'Nonomi':[[3,3,2,1],[['hat',2],['hairpin',1],['watch',3]],1],
+ 'Hiyori (Swimsuit)':[[3,3,2,1],[['hat',2],['hairpin',1],['watch',3]],2],'Azusa':[[3,3,1,2],[['gloves',2],['hairpin',1],['watch',3]],2],
+ 'Serina':[[3,2,3,1],[['shoes',1],['hairpin',2],['necklace',3]],2],'Akari (New Year)':[[3,1,3,2],[['shoes',2],['bag',3],['watch',1]],1],
+ 'Hinata':[[3,1,2,3],[['hat',2],['hairpin',1],['watch',3]],2],'Haruna (Track)':[[3,2,1,3],[['shoes',2],['bag',1],['necklace',3]],1],
+ 'Shizuko (Swimsuit)':[[3,3,1,2],[['shoes',1],['badge',2],['necklace',3]],2],'Nonomi (Swimsuit)':[[3,1,3,2],[['hat',2],['hairpin',1],['watch',3]],2],
+ 'Nodoka (Hot Spring)':[[2,1,2,3],[['shoes',1],['hairpin',2],['necklace',3]],1],'Noa':[[3,1,2,3],[['shoes',1],['hairpin',3],['charm',2]],1],
+ 'Neru':[[2,3,2,1],[['hat',3],['badge',2],['charm',1]],2],'Tomoe (Qipao)':[[3,2,1,3],[['shoes',1],['badge',2],['necklace',3]],1],
+ 'Natsu':[[2,3,1,2],[['shoes',1],['bag',3],['charm',2]],2],'Toki (Bunny)':[[3,3,1,2],[['hat',2],['hairpin',1],['watch',3]],2],
+ 'Eimi':[[3,3,2,1],[['shoes',1],['bag',3],['charm',2]],2],'Haruna (New Year)':[[3,1,3,2],[['gloves',2],['hairpin',1],['watch',3]],2],
+ 'Miyu (Swimsuit)':[[3,1,2,3],[['hat',2],['hairpin',1],['watch',3]],1],'Mine (Pop Idol)':[[3,2,3,1],[['shoes',1],['bag',3],['charm',2]],1],
+ 'Chiaki':[[3,2,1,3],[['hat',3],['hairpin',2],['charm',1]],2],
+ 'Asuna (School)':[[3,2,1,3],[['gloves',1],['hairpin',2],['necklace',3]],1],'Karin (School)':[[3,1,2,3],[['hat',2],['hairpin',1],['watch',3]],1]});
 // newer students missing from the 早見表: Game8 individual pages (10–11/2026) give skill stars + equipment slot types only (no equipment stars)
-// [EX,BS,ES,SS], slots or null (not listed), UE advice, extra note, Game8 page id
+// [EX,BS,ES,SS], slots or null (not listed), UE advice, extra note, Game8 page id.
+// Slots Game8 left out were filled from Blue Archive Wiki (bluearchive.wiki / fandom, 01/12/2026): Suzumi (Magical), Nozomi, Niko.
+// Reisa (Magical), Rio (Armed), Makoto (Swimsuit), Tsukuyo (Dress), Haruka (Dress), Takane: slots now listed on Game8 (25/11/2026)
 const G2={
  'Mika (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'giá trị rất cao','',706928],'Aris (Armed)':[[3,2,1,3],['hat','hairpin','watch'],'4★','',757167],
  'Kei':[[3,2,1,3],['shoes','hairpin','watch'],'2★','',699441],'Nagisa (Swimsuit)':[[3,2,1,3],['shoes','bag','watch'],'2★','',706927],
  'Himari (Armed)':[[3,2,1,3],['shoes','hairpin','necklace'],'2★ khi cần','',757165],'Michiru (Dress)':[[3,2,1,3],['shoes','hairpin','necklace'],'khi cần','',751066],
  'Iroha (Swimsuit)':[[3,2,1,3],['hat','badge','watch'],'4★','',801837],'Ibuki (Swimsuit)':[[3,2,1,3],['shoes','badge','necklace'],'ít nhất 2★','',801836],
  'Hikari':[[3,3,1,2],['gloves','hairpin','charm'],'2★','',683935],'Satsuki (Swimsuit)':[[3,2,1,3],['gloves','hairpin','necklace'],'khi cần','',801835],
- 'Seia (Swimsuit)':[[3,3,2,1],['gloves','hairpin','necklace'],'2★','',706926],'Suzumi (Magical)':[[3,2,1,3],null,'2★ nếu nuôi','',731506],
- 'Reisa (Magical)':[[3,3,2,1],null,'khi cần','',731510],'Nozomi':[[3,2,1,3],null,'khi cần','',683934],
- 'Rio (Armed)':[[3,2,1,3],null,'4★ cho nội dung khó (khi cần)','',757164],'Kurumi':[[3,2,1,3],['shoes','bag','necklace'],'1★','Game8 khuyên nâng SS trước tiên.',748225],
- 'Niko':[[3,2,1,3],null,'2★','',748223],'Makoto (Swimsuit)':[[3,2,1,3],null,'khi cần','',801832],
- 'Tsukuyo (Dress)':[[3,2,1,3],null,'khi cần','',751063],'Sena (Casual)':[[3,3,1,2],['gloves','hairpin','necklace'],'khi cần','',670864],
- 'Kanoe':[[3,2,1,3],['shoes','bag','charm'],'khi cần','Game8 khuyên nâng SS trước tiên.',710950],'Haruka (Dress)':[[3,2,1,3],null,'từ 2★, lý tưởng 4★ cho Drum','',785273],
- 'Takane':[[3,2,1,3],null,'khi cần','',743682],'Misaki (Swimsuit)':[[3,2,1,3],['hat','bag','watch'],'khi cần (Gregorius Lunatic)','',714198]};
+ 'Seia (Swimsuit)':[[3,3,2,1],['gloves','hairpin','necklace'],'2★','',706926],'Suzumi (Magical)':[[3,2,1,3],['gloves','hairpin','watch'],'2★ nếu nuôi','',731506],
+ 'Reisa (Magical)':[[3,3,2,1],['shoes','bag','necklace'],'khi cần','',731510],'Nozomi':[[3,2,1,3],['hat','hairpin','watch'],'khi cần','',683934],
+ 'Rio (Armed)':[[3,2,1,3],['hat','hairpin','watch'],'4★ cho nội dung khó (khi cần)','',757164],'Kurumi':[[3,2,1,3],['shoes','bag','necklace'],'1★','Game8 khuyên nâng SS trước tiên.',748225],
+ 'Niko':[[3,2,1,3],['shoes','hairpin','watch'],'2★','',748223],'Makoto (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khi cần','',801832],
+ 'Tsukuyo (Dress)':[[3,2,1,3],['shoes','badge','necklace'],'khi cần','',751063],'Sena (Casual)':[[3,3,1,2],['gloves','hairpin','necklace'],'khi cần','',670864],
+ 'Kanoe':[[3,2,1,3],['shoes','bag','charm'],'khi cần','Game8 khuyên nâng SS trước tiên.',710950],'Haruka (Dress)':[[3,2,1,3],['gloves','hairpin','watch'],'từ 2★, lý tưởng 4★ cho Drum','',785273],
+ 'Takane':[[3,2,1,3],['shoes','hairpin','necklace'],'khi cần','',743682],'Misaki (Swimsuit)':[[3,2,1,3],['hat','bag','watch'],'khi cần (Gregorius Lunatic)','',714198]};
+// tier S / A students added after the 30/11/2026 re-tier: Game8 individual pages (updated 25/11/2026), same format as G2.
+// UE advice = Game8's 星上げ優先度 (S high → "cao", A/B medium → "khi cần")
+Object.assign(G2,{
+ 'Hibiki':[[3,2,1,3],['hat','hairpin','watch'],'cao (dùng nhiều nơi, mảnh lấy ở Hard 22-3)','',643653],
+ 'Toki (Armed)':[[3,2,1,3],['hat','hairpin','necklace'],'khi cần','',757166],
+ 'Konoka':[[3,2,1,3],['shoes','bag','charm'],'khi cần (PvP thì nên nâng)','',769924],
+ 'Hina':[[3,3,2,1],['hat','hairpin','watch'],'cao nếu dùng ở Kurokage (Striker cần sao để trụ)','Game8: EX 7 cost nên cần người giảm cost (Nagisa (Swimsuit), Fuuka (New Year), Seia, Ui).',643648],
+ 'Kaede':[null,['shoes','bag','necklace'],'không gấp','',643556],
+ 'Saki':[[3,2,1,3],['hat','bag','necklace'],'không gấp (chỉ cần nếu dùng ở PvP)','Game8: chủ yếu dùng ở Yesod để CC cả vùng.',643582],
+ 'Miyo':[[3,2,1,3],['gloves','hairpin','watch'],'không gấp','Game8: SS giúp Miyo tự gây damage; mạnh nhất ở Yesod phase 2.',722292],
+ 'Miyako':[[3,3,1,2],['shoes','badge','charm'],'khi cần (mảnh đổi ở shop PvP)','Game8: có UE T2 thì BS lên ngang EX.',643687],
+ 'Natsu (Band)':[[3,2,1,3],['gloves','hairpin','necklace'],'khi cần','Game8: mạnh nhất ở Set (Final Restriction Release), đi cùng các thành viên Band.',694251],
+ 'Juri (Part-Timer)':[[3,2,1,3],['shoes','bag','charm'],'khi cần','Game8: EX gây Chill + Sợ hãi; dùng Hovercraft thì nâng SS sớm.',670865],
+ 'Rabu':[[3,2,1,3],['gloves','hairpin','watch'],'cao (mảnh lấy từ sự kiện, cố gom khi có)','Game8: gọi đủ 3 lính Helmet Gang trước rồi mới tung EX vào địch.',731512],
+ 'Kirino (Swimsuit)':[[3,2,1,3],['shoes','badge','watch'],'khá cao (mảnh lấy từ sự kiện); Game8 gợi ý ít nhất 3★','Game8: mạnh nhất ở Chokmah (Final Restriction Release) và Shiro & Kuro.',643571],
+ 'Akane (School)':[[3,3,1,2],['hat','bag','watch'],'khi cần','Game8: damage chính nằm ở BS (bắn ngay khi tung EX); mạnh ở Geburah và Set (giáp Light).',768016],
+ 'Erika':[[3,2,1,3],['shoes','bag','necklace'],'không gấp','Game8: EX Lv1 chỉ giải 1 debuff, Lv5 giải 3, nên nâng EX đầu tiên. Hợp với DPS chắc chắn chí mạng (Mika (Swimsuit), Nozomi).',784613],
+ 'Aoba':[[2,2,1,3],['shoes','bag','charm'],'khá cao (ít nhất 3★ để mở đủ skill; mảnh lấy từ sự kiện)','Game8: tank nên nâng skill trụ trước, EX để sau. Không tự hồi máu, luôn mang healer.',683936],
+ 'Saori (Dress)':[[3,3,1,2],['hat','hairpin','watch'],'không gấp (ít nội dung dùng tới)','Game8: hạ đủ 8 địch thì BS hồi cost; mạnh ở Tiphareth (FRR) và Chesed (Grand Assault).',681179],
+ 'Saori (Swimsuit)':[[3,2,1,3],['gloves','hairpin','watch'],'khi cần (lúc đánh Chokmah)','Game8: EX 7 cost gây damage vùng rộng + Chill (damage theo thời gian) 40s; tự buff ATK nhiều tầng. Gần như bắt buộc ở Chokmah giáp Đặc biệt (FRR, SS).',643581],
+ 'Reijo':[[3,1,1,2],['gloves','hairpin','watch'],'thấp (vai trò chỉ là buff DoT)','Game8: EX 3 cost đặt trạng thái tăng damage Chill/Poison lên 1 địch (phải dùng TRƯỚC khi gắn Chill/Poison); SS tăng hồi cost 5s. Support tối ưu cho Chokmah (FRR, SS cả 2 loại giáp).',643518],
+ 'Mimori (Swimsuit)':[[3,2,1,3],['shoes','badge','necklace'],'thấp (chỉ cần ở độ khó cao)','Game8: Special duy nhất đặt vật che (EX 3 cost) + tăng tốc đánh cả đội trong vùng; SS +tốc đánh toàn đội. Hợp attacker đánh thường như Shiroko*Terror; SS ở Shiro&Kuro.',643686],
+ 'Otogi':[[3,2,1,3],['gloves','hairpin','watch'],'cao (nhân vật event 1★, farm mảnh lên UE 2)','Game8: EX 4 cost vào tư thế bắn tỉa (+ATK, +tốc đánh, +tầm), đánh dấu địch ưu tiên; SS biến buff EX thành sát thương đánh thường (hợp Niko/Kisaki). Mạnh ở Drum Crab (Total Assault), Set giáp Light (FRR, S).',748224],
+ 'Yukari (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khi cần (lúc làm main DPS)','Game8: EX (6 cost) AoE tròn hệ Piercing, khá hiếm; NS cộng hiệu quả Piercing; SS +ATK, cứ 2 lần EX lại +hồi cost. Hợp Seia; mạnh ở Grand Assault (S), Chesed (SS), Joint Firing Drill.',699888],
+ 'Chiaki (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khi cần (nhân vật event 1★, farm mảnh lên 3★+)','Game8: Special hệ Piercing; EX bắn 2 rocket xuyên khiên; NS giảm kháng Crit DMG của địch; SS cộng hiệu quả Piercing cho cả đội. Mạnh ở PvP (gặp Yuuka có khiên) và dự kiến Geburah giáp Heavy.',801830],
+ 'Tomoe':[[3,2,1,3],['gloves','badge','watch'],'thấp (đổi mảnh bằng xu Truy nã, đừng dùng Eleph chung)','Game8: EX chỉ 3 cost buff vùng +Crit DMG, +Crit Rate, +tốc chạy (nhưng giảm tầm đánh thường); SS đánh thêm damage lên địch đang có khiên. Hợp Hanako (Swimsuit), Saori (Dress), Hoshino (Armed).',643623],
+ 'Chinatsu (Hot Spring)':[[3,2,1,3],['shoes','badge','charm'],'thấp (mảnh farm ở Hard 27-3)','Game8: EX chỉ 2 cost +60% tốc đánh cho 1 đồng đội (30s), NS thêm +35%; SS tạo khiên cho bản thân khi dùng EX. Hợp attacker đánh thường (Shiroko*Terror, Momoi (Maid), Maki). Trang riêng chấm tổng C nhưng Total Assault/Grand Assault/FRR đều A; S ở Shiro&Kuro và Set.',643614],
+ 'Serina (Christmas)':[[3,3,2,1],['shoes','hairpin','charm'],'không gấp (support, chỉ cần khi thiếu máu)','Game8: Striker hiếm buff Crit DMG; EX 4 cost buff vùng +Crit DMG 50s kèm hiệu quả Piercing cộng dồn; NS ném quà buff Crit DMG. Không tăng Crit Rate nên hợp attacker chí mạng chắc chắn (Mika, Saori). Thay thế Aru/Ako (Dress); S ở Set (FRR).',643608],
+ 'Ichika (Swimsuit)':[[3,3,1,2],['gloves','bag','watch'],'không gấp (nhân vật event 1★, đừng dùng Eleph chung)','Game8: Special hệ Sonic; EX chỉ 2 cost giảm kháng Crit DMG của 1 địch + gắn Focus Fire (hiếm có); NS giảm thêm kháng Crit/kháng Crit DMG, cộng dồn với EX. Mạnh ở Goz (né phân thân), Yesod (SS), Set (FRR, S).',706921],
+ //G2B-END
+});
 const EQ={hat:['Hat','ATK + Crit DMG (tăng damage nhiều nhất)'],gloves:['Gloves','ATK + Crit Rate + Accuracy'],shoes:['Shoes','ATK + HP'],
  bag:['Bag','HP + DEF'],badge:['Badge','HP + lượng hồi máu nhận được + né tránh'],hairpin:['Hairpin','HP + kháng CC + chút Crit Rate'],
  charm:['Charm','kháng chí mạng + chút Crit Rate'],watch:['Watch','Crit Rate + Crit DMG + HP%'],necklace:['Necklace','sức hồi máu + tăng CC + chút ATK']};
@@ -1007,9 +1179,11 @@ function stuInfo(n){const own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),
   T?`<span class="tag ${T[0]}">${T[1]}</span>`:'',
   st?`<span class="slot">${st.k?'Striker':'Special'}</span>${posIc(st.p)}${roleIc(RLV[st.r])}${st.r2?roleIc(RLV[st.r2]):''}`:row&&row[2]?`<span class="slot">${row[2]}</span>`:bs?`<span class="slot">${bs[3]}</span>${roleIc(ROLE[bs[4]])}`:'',
   armChip(n)||(bs?`<span class="ar ${AR[bs[2]][0]}">${AR[bs[2]][1]}</span>`:'')].join(' ');
- const d=row&&row[4]?row[4]:bs?bs[8]:'';
+ // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
+ const why=(row&&row[4])||WHY[n];
+ const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
  const ban=bn.map(([s,b])=>`🎟 Banner ${dshort(b.S)} → ${dshort(b.E)}${own?'':` · ${VD[s[7]]}`}`).join('<br>');
- return `<div class="bs ginfo"><div class="nr">${tags}</div>${d?`<div class="why">${d}</div>`:''}${bkLine(n)}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
+ return `<div class="bs ginfo"><div class="nr">${tags}</div>${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${bkLine(n)}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
 function uePick(n){const u=OWN[n],r=rget(n);
  return n in OWN?`<p class="gnote">Lv ${r.l} · ${r.s}★ · Kỹ năng EX ${r.k[0]} / ${r.k[1]} / ${r.k[2]} / ${r.k[3]} · <a href="#roster">sửa trong Roster</a></p>
   <h5>Mốc UE của bạn${n in UEX?' · đã sửa trên máy này':''}</h5><div class="uepick" data-n="${n}">${[0,1,2,3,4].map(v=>
@@ -1028,10 +1202,11 @@ function growBody(n){const g=GROW[n],u=OWN[n];
 function grow2(n,u){const [s,e,ue,x,id]=G2[n];
  const eq=e?e.map((k,i)=>`<div class="grw"><span>Ô ${i+1} · <b>${EQ[k][0]}</b> <small>${EQ[k][1]}</small></span><span class="lv p0">nâng đều</span></div>`).join('')
   :`<p class="gnote">Trang Game8 chưa ghi loại trang bị cho học sinh này.</p>`;
- const why=`Skill: <b>${skLine(s)}</b>.${x?' '+x:''}${e?` Trang bị: ${e.map(k=>EQ[k][0]).join(', ')}; nguồn chưa xếp ô nào trước, nên nâng đều cả 3 ô.`:''}`;
- return `<p class="gwhy">${why}</p><h5>Skill · nâng theo số thứ tự</h5>${skRows(s,u,n)}<h5>Trang bị (Equipment)</h5>${eq}
+ // s = null: Game8 gives no skill order for this student, so only the equipment part is shown
+ const why=`${s?`Skill: <b>${skLine(s)}</b>.`:'Game8 chưa ghi thứ tự nâng skill.'}${x?' '+x:''}${e?` Trang bị: ${e.map(k=>EQ[k][0]).join(', ')}; nguồn chưa xếp ô nào trước, nên nâng đều cả 3 ô.`:''}`;
+ return `<p class="gwhy">${why}</p>${s?`<h5>Skill · nâng theo số thứ tự</h5>${skRows(s,u,n)}`:''}<h5>Trang bị (Equipment)</h5>${eq}
   <p class="gnote">Game8 khuyên UE: <b>${ue}</b>; bạn đang ${u>0?`UE ${u}★`:'chưa mở UE'}.</p>
-  <p class="gnote">Học sinh mới, chưa có trong bảng tổng hợp: dữ liệu lấy từ <a href="https://game8.jp/blue-archive/${id}" target="_blank" rel="noopener">trang riêng trên Game8</a> (cập nhật 10–11/2026).</p>`;}
+  <p class="gnote">Chưa có trong bảng tổng hợp: dữ liệu lấy từ <a href="https://game8.jp/blue-archive/${id}" target="_blank" rel="noopener">trang riêng trên Game8</a> (cập nhật 10–11/2026).</p>`;}
 (document.getElementById('q').closest('.tools')||document.getElementById('q')).insertAdjacentHTML('afterend','<p class="ghint">🛠 Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup. Thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.</p>');
 document.querySelectorAll('#tier .scard').forEach(el=>{const n=NAMEOF[el.dataset.n];
  if(GROW[n]||G2[n])el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gico" title="Có thứ tự nâng skill & trang bị">🛠</span>');});

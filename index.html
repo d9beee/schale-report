@@ -20,7 +20,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=202611281405">
-<link rel="stylesheet" href="css/ui.css?v=20261128-dbg-1">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -80,15 +80,15 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
     <section class="notice">
       <div class="nhead"><span class="ntag">Thông báo</span><span class="kicker">Schale Tactical Report · 17/11/2026</span></div>
-      <h2>216 học sinh, đủ <em>17/17 SS+</em>. Giờ chỉ cần tiêu Eligma cho đúng.</h2>
+      <h2>216 học sinh, có <em>15/16 SS+</em>. Giờ chỉ cần tiêu Eligma cho đúng.</h2>
       <p class="lede"><strong>Bạn không cần quay gacha thêm. Bạn đã nâng xong Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ và Hare (Camp) lên UE 1★.</strong> Với 2.595 Eligma còn lại, nên chi theo đúng lịch raid sắp tới: Seia UE 1★ trước Grand Assault Binah (1/12), Kayoko (New Year) UE 1★ trước Perorodzilla (15/12), rồi Kokona UE 2★. Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE.</p>
       <div class="metrics">
-        <div class="metric"><b>17/17</b><span>SS+ đã sở hữu</span><small id="m1">16 em đã có UE 2★ trở lên</small></div>
+        <div class="metric"><b>15/16</b><span>SS+ đã sở hữu</span><small id="m1">14 em đã có UE 2★ trở lên · thiếu Urara (mới ở JP)</small></div>
         <div class="metric"><b id="m2">9</b><span>SS+/SS chưa mở UE</span><small>chưa lên 5★</small></div>
         <div class="metric"><b id="m3">2.595</b><span>Eligma còn lại</span><small id="m3s">đủ cho 3 bước ở mục ②, dư khoảng 195</small></div>
         <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
       </div>
-      <p class="meta-line">Tier theo Game8 JP (17/11/2026), đối chiếu BlueStacks KR (11/2026) và gacha.gg Global (12/11/2026). Nguồn đầy đủ ở cuối màn Học sinh.</p>
+      <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ ở cuối màn Học sinh.</p>
     </section>
   </div>
 </div>
@@ -254,7 +254,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <!-- III -->
   <section class="block" id="tier">
-    <div class="sec-head"><div class="sec-num">3</div><div><h2>Tier list roster của bạn</h2><p>216 học sinh, kèm mốc UE hiện tại. Tier S trở lên lấy trực tiếp từ Game8 JP; A và B–C là tổng hợp từ cả 3 nguồn.</p></div></div>
+    <div class="sec-head"><div class="sec-num">3</div><div><h2>Tier list roster của bạn</h2><p>216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng Game8 JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
 
     <div class="card">
       <h3>Phân bố tier × UE</h3>
@@ -278,20 +278,20 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       </div>
     </div>
 
-    <div class="tier"><div class="tier-badge tb-ssp">SS+<small>17 em</small></div>
+    <div class="tier"><div class="tier-badge tb-ssp">SS+<small>15 em</small></div>
       <div class="tier-body"><p class="desc">Tier 1 JP. Nhóm dùng được ở gần như mọi nội dung endgame.</p><div class="cards" id="ssp"></div></div></div>
 
-    <div class="tier"><div class="tier-badge tb-ss">SS<small>16 em</small></div>
-      <div class="tier-body"><p class="desc">Tier 2 JP. Chủ lực theo từng loại giáp hoặc buffer khó thay.</p><div class="cards" id="ss"></div></div></div>
+    <div class="tier"><div class="tier-badge tb-ss">SS<small>18 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 2 JP. Chủ lực theo từng loại giáp hoặc buffer khó thay. Mari (Pop Idol) và Himari (Armed) mới bị Game8 hạ từ SS+ xuống đây.</p><div class="cards" id="ss"></div></div></div>
 
-    <div class="tier"><div class="tier-badge tb-s">S<small>28 em</small></div>
-      <div class="tier-body"><p class="desc">Tier 3 JP. Mạnh theo boss hoặc cơ chế cụ thể. Theo Game8: Yuuka (Track) cho Goz / Shiro &amp; Kuro, Kanoe cho Perorodzilla, Sena (Casual) cho Kurokage, Haruka (Dress) cho Drum Crab.</p><div class="chips" id="s"></div></div></div>
+    <div class="tier"><div class="tier-badge tb-s">S<small>32 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 3 JP. Mạnh theo boss hoặc cơ chế cụ thể. Theo Game8: Yuuka (Track) cho Goz / Shiro &amp; Kuro, Kanoe cho Perorodzilla, Sena (Casual) cho Kurokage, Haruka (Dress) cho Drum Crab, Misaki (Swimsuit) cho Gregorius.</p><div class="chips" id="s"></div></div></div>
 
-    <div class="tier"><div class="tier-badge tb-a">A<small>52 em</small></div>
-      <div class="tier-body"><p class="desc">Có công dụng rõ nhưng có bản thay thế tốt hơn. Đáng chú ý: Atsuko (Swimsuit) được Game8 xếp tier S cho healer, mission và PvP.</p><div class="chips" id="a"></div></div></div>
+    <div class="tier"><div class="tier-badge tb-a">A<small>70 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 4 JP. Có công dụng rõ ở vài boss hoặc chế độ, nhưng thường có bản thay thế tốt hơn.</p><div class="chips" id="a"></div></div></div>
 
-    <div class="tier"><div class="tier-badge tb-bc">B–C<small>102 em</small></div>
-      <div class="tier-body"><p class="desc">Không có tên trong top của 3 nguồn, nuôi theo sở thích. Ngoại lệ PvP: Game8 xếp Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
+    <div class="tier"><div class="tier-badge tb-bc">B–C<small>81 em</small></div>
+      <div class="tier-body"><p class="desc">Không có trong bảng tổng của Game8 (từ A trở lên), nuôi theo sở thích. Ngoại lệ PvP: Game8 xếp Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
   </section>
 
   <!-- sources of the whole report + footer (moved here from the removed JP · KR · Global screen; the footer also gets the SS+ avatar row from JS) -->
@@ -299,7 +299,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="card">
       <h3>Nguồn</h3>
       <ol>
-        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 17/11/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 30/11/2026)</a></li>
         <li><a href="https://www.bluestacks.com/ko/blog/game-guides/blue-archive/ba-tier-list-ko.html" target="_blank" rel="noopener">BlueStacks KR: 블루 아카이브 티어 리스트 (11/2026)</a></li>
         <li><a href="https://www.gacha.gg/blue-archive/tier-list" target="_blank" rel="noopener">gacha.gg: Blue Archive tier list (12/11/2026)</a></li>
         <li><a href="https://www.gamsgo.com/ja/blog/blue-archive-character-tier-list" target="_blank" rel="noopener">GamsGo JP: ブルアカ最強キャラTier表 2026</a></li>
@@ -480,7 +480,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="hpop" id="hpop" role="dialog" aria-label="Hướng dẫn"><h4 id="hpopT"></h4><ul id="hpopB"></ul></div>
 <button class="hud-tg" id="hudTg" type="button" aria-label="Ẩn các ô chức năng để ngắm học sinh" title="Ẩn / hiện các ô chức năng">›</button>
 
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4"></script>
 <script src="js/icons.js?v=202611281405"></script>
 <script src="js/compact.js?v=202611281405"></script>
 <script src="js/a11y.js?v=202611281405"></script>
