@@ -1,22 +1,27 @@
 # Daily jobs: (1) data/live.js = Global TA / GA / JFD schedule + upcoming banners, pushed straight to main
 #             (2) Game8 JP tier change log watch: opens one Pull Request for review when it changes
+# Repo rule: every action must be pinned to a full commit SHA (tag kept in the comment).
+# The runner image already ships Node.js, so no setup-node action is needed.
 name: Update live data
+
 on:
   schedule:
     - cron: '0 0 * * *'   # 00:00 UTC = 07:00 Viet Nam
   workflow_dispatch:       # "Run workflow" button on the Actions tab
+
 permissions:
   contents: write          # lets the jobs push to the repo
+
 concurrency: live-data     # never two runs at once
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # log the preinstalled Node version (scripts need 18+ for fetch)
+      - run: node --version
       - run: node scripts/update_live.mjs
       # commit only if the script changed the file
       - name: Commit and push
@@ -37,16 +42,13 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main          # start from the newest main (the job above may have just pushed)
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - run: node scripts/watch_tier.mjs
       # only when the log changed (the script wrote the PR text); reuses the same branch / PR every time
       - if: hashFiles('tier_pr.md') != ''
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
           add-paths: data/tier_g8.json
           branch: tier-watch
