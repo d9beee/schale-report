@@ -906,7 +906,11 @@ const BAN=[
  {s:'2027-02-23T02:00:00Z',e:'2027-03-02T01:59:59Z',st:[
   ['Miyo','S','elastic','Striker','Buffer','A','','skip','Buff tốc đánh cho Yesod phase 2.'],
   ['Fuyu','S','special','Striker','Buffer','S','','maybe','Giảm DEF chỉ 2 cost và buff tốc đánh; dùng ở Hieronymus, Binah.'],
-  ['Ritsu','M','special','Special','Buffer','A','','skip','Buff tốc đánh cho 1 người, chủ yếu dùng ở Set (FRR).']]}
+  ['Ritsu','M','special','Special','Buffer','A','','skip','Buff tốc đánh cho 1 người, chủ yếu dùng ở Set (FRR).']]},
+ // Manami / Urara: Game8 JP reviews (game8.jp/blue-archive/844626, 844627, updated 25/11/2026); window dates from ba.joexyz.online
+ {s:'2027-03-09T02:00:00Z',e:'2027-03-23T01:59:59Z',st:[
+  ['Urara','P','special','Special','Buffer','SS+','','go','Game8 JP 10/10, SS ở gần như mọi boss TA/GA, JFD và FRR (chỉ Geburah C). EX 2 cost: cho 1 đồng đội Cost Over (dùng EX khi chưa đủ cost, nợ tối đa 5 cost) + ATK +75,5% trong 25 giây. SS +17,3% ATK cả đội, BS cấp khiên cho người máu thấp nhất. Là người thứ 2 có Cost Over sau Nagisa (Swimsuit) bạn đã có, nên 2 người thay phiên được. Lưu ý: Cost Over chỉ chạy khi đội đủ người và chưa ai gục.'],
+  ['Manami','S','special','Striker','Tank','S','','maybe','Game8 JP 9/10. Tank giáp Special kiêm DPS phụ: EX tích damage cả đội gây lên boss trong 10 giây rồi nổ thành damage Sonic (giống Wakamo), BS tự nạp đạn và hồi máu. Tier SS ở Yesod, cùng đội với Mika (Swimsuit), Hanako (Swimsuit) bạn đã có. Ngoài Yesod chỉ ở mức C–B, nên quay khi Global sắp có Yesod.']]}
 ].map(b=>({...b,S:new Date(b.s),E:new Date(b.e)}));
 // banners from data/live.js: students written by hand keep their review; a new student gets verdict 'new' until reviewed
 if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
