@@ -80,7 +80,7 @@ const A=[['Yuuka',3],['Momoi',3],['Utaha',3],['Koharu (Swimsuit)',2],['Serina',2
  ...z('Noa|Kaede|Saki|Miyo|Reisa|Neru|Miyako|Miyako (Swimsuit)|Hinata|Tsukuyo|Kazusa|Natsu (Band)|Juri (Part-Timer)|Asuna (School)|Rabu|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Chinatsu (Hot Spring)|Serina (Christmas)|Nodoka (Hot Spring)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Ayane (Swimsuit)|Akari (New Year)|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika|Tomoe (Qipao)|Saya (Casual)')];
 const BC=[['Hasumi (Track)',3],['Hifumi',2],['Mutsuki',2],['Midori',2],['Haruka',2],['Kayoko',2],['Junko',2],['Azusa',2],
  ...'Airi|Yoshimi|Momiji|Pina|Chinatsu|Chise|Hina|Hasumi|Akari|Fuuka|Ayane|Hanae|Shizuko|Suzumi|Sumire|Serika|Asuna (Bunny)|Kotori|Shimiko|Haruna|Hoshino'.split('|').map(n=>[n,1]),
- ...z('Izuna|Shun (Small)|Aoba|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Saori (Swimsuit)|Sena|Juri|Hare|Mashiro|Renge|Kanna|Chiaki|Reijo|Meru|Mina|Rumi|Nonomi (Swimsuit)|Ichika|Megu|Miyu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Miyu (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hiyori (Swimsuit)|Hifumi (Swimsuit)|Toki (Bunny)|Kotama (Camp)|Sakurako|Nodoka|Shigure|Serika (New Year)|Hiyori|Yuzu (Maid)|Saori|Umika|Yuzu|Mimori (Swimsuit)|Saya|Karin|Misaki|Momoi (Maid)|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Saori (Dress)|Shiroko (Cycling)|Aris|Chihiro|Yukari (Swimsuit)|Moe (Swimsuit)|Kasumi|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Tomoe|Fubuki|Michiru|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi')];
+ ...z('Izuna|Shun (Small)|Aoba|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Saori (Swimsuit)|Sena|Juri|Hare|Mashiro|Renge|Kanna|Chiaki|Reijo|Meru|Mina|Rumi|Nonomi (Swimsuit)|Ichika|Megu|Miyu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Miyu (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hiyori (Swimsuit)|Hifumi (Swimsuit)|Toki (Bunny)|Kotama (Camp)|Sakurako|Nodoka|Shigure|Serika (New Year)|Hiyori|Yuzu (Maid)|Saori|Umika|Yuzu|Mimori (Swimsuit)|Saya|Karin|Misaki|Momoi (Maid)|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Saori (Dress)|Shiroko (Cycling)|Aris|Chihiro|Yukari (Swimsuit)|Moe (Swimsuit)|Kasumi|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Tomoe|Fubuki|Michiru|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi|Cherino (Hot Spring)')];
 
 // saved progress (this browser only): UE overrides the player marked in the growth popup
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -101,7 +101,7 @@ const STAT={};('Hina (Dress):AEe1|Hanako (Swimsuit):ASh1|Neru (School):APe1|Hosh
  +'|Tsubaki:TPs1|Koharu:HEh1|Iori:APh1|Aru:AEl1|Nozomi:ASl1|Maki:APl1|Rio (Armed):AEs1|Shun:AEl1|Kurumi:TEl1|Niko:SEe1|Makoto (Swimsuit):AMh1|Tsukuyo (Dress):TPl1|Yuuka (Track):TMs1|Mine:TEl1|Midori (Maid):ASl1|Cherino:APl1|Kanna (Swimsuit):SEl1|Ui:SEl1|Aris (Maid):AMl1|Atsuko:TEs1|Sakurako (Pop Idol):SEh1|Yuuka (Pajamas):TEh1|Sena (Casual):HSh1|Kanoe:TMh1|Haruka (Dress):AEl1|Haruka (New Year):SEl0|Takane:HMl1|Misaki (Swimsuit):AEs0'
  +'|Yuuka:TEh1|Momoi:APl1|Utaha:APh0|Koharu (Swimsuit):AMh1|Serina:HMl0|Eimi:TEl1|Hanako:HPs0|Mari:SMs0|Ibuki:SMh1|Hibiki:AEh0|Iroha:XMh0|Haruna (New Year):AEl1|Tsurugi:APh1|Toki (Armed):SPl1|Mine (Pop Idol):TEh1|Konoka:TMl1|Natsu:TMh1|Akane:SPl1|Kotama:SEl0|Shigure (Hot Spring):HPs0|Noa:SMs1|Kaede:SEs0|Saki:APs0|Miyo:SSe1|Reisa:TPh1|Neru:APl1|Miyako:TPh1|Miyako (Swimsuit):TEh1|Hinata:AMh1|Tsukuyo:TMl1|Kazusa:APh1|Natsu (Band):HEs1|Juri (Part-Timer):TMl1|Asuna (School):SEh1|Rabu:ASs1|Ui (Swimsuit):SPe1|Saki (Swimsuit):SEh1|Eimi (Swimsuit):SMs0|Chinatsu (Hot Spring):SMl1|Serina (Christmas):SPs1|Nodoka (Hot Spring):HEs0|Shizuko (Swimsuit):SMh0|Atsuko (Swimsuit):HSs0|Ayane (Swimsuit):XPl0|Akari (New Year):XMs0|Kirino (Swimsuit):SMh0|Karin (School):AEh0|Akane (School):AEl0|Ichika (Swimsuit):SSs0|Erika:SSl0|Tomoe (Qipao):SMs0|Saya (Casual):APs0'
  +'|Hasumi (Track):AMs1|Hifumi:SPl1|Mutsuki:AEl1|Midori:APl1|Haruka:TEl1|Kayoko:SEh1|Junko:APl1|Azusa:AEh1|Airi:SEl0|Yoshimi:APh0|Momiji:ASh1|Pina:APl1|Chinatsu:HPl0|Chise:AMh1|Hina:AEh1|Hasumi:APh1|Akari:AEh1|Fuuka:HEh0|Ayane:HPl0|Hanae:HEh0|Shizuko:SMs0|Suzumi:SEh1|Sumire:APs1|Serika:AEl1|Asuna (Bunny):SMl1|Kotori:SPl1|Shimiko:SEl0|Haruna:AMh1|Hoshino:TPh1'
- +'|Izuna:AMl1|Shun (Small):AEl1|Aoba:TSl1|Kirino:SEs1|Nonomi:APl1|Mimori:SMl1|Airi (Band):AEs1|Shiroko:AEl1|Asuna:AMl1|Saori (Swimsuit):AMh1|Sena:XMl0|Juri:SEl0|Hare:SEl0|Mashiro:AEh0|Renge:ASh1|Kanna:APh0|Chiaki:ASs1|Reijo:SMh1|Meru:APl1|Mina:SEh1|Rumi:HEh1|Nonomi (Swimsuit):AEs1|Ichika:ASh1|Megu:AEs1|Miyu:SPl1|Kotori (Cheer Squad):AEs1|Haruna (Track):HSh0|Wakamo (Swimsuit):APh1|Miyu (Swimsuit):AEl0|Akane (Bunny):AMh0|Izumi:AEl1|Junko (New Year):AMh1|Kaho:AMh1|Hiyori (Swimsuit):APh1|Hifumi (Swimsuit):XPh0|Toki (Bunny):AEl1|Kotama (Camp):SPh1|Sakurako:AMs1|Nodoka:SEh0|Shigure:AEh1|Serika (New Year):SPs0|Hiyori:SEl0|Yuzu (Maid):AEe0|Saori:AEs1|Umika:AMs1|Yuzu:APs1|Mimori (Swimsuit):SMs0|Saya:AEl0|Karin:APh0|Misaki:AEs1|Momoi (Maid):ASl1|Moe:APl0|Serika (Swimsuit):AMh0|Yukari:ASh1|Tsubaki (Guide):SPh0|Saori (Dress):ASl1|Shiroko (Cycling):AMh1|Aris:AMs1|Chihiro:APh0|Yukari (Swimsuit):APl1|Moe (Swimsuit):ASs1|Kasumi:ASh1|Nagusa:ASe1|Koyuki:AMh1|Utaha (Cheer Squad):AMs1|Izumi (Swimsuit):SEl1|Tsurugi (Swimsuit):AMs1|Tomoe:SPs1|Fubuki:APh1|Michiru:AMl1|Renge (Swimsuit):ASs1|Chiaki (Swimsuit):APh0|Otogi:AEs1')
+ +'|Izuna:AMl1|Shun (Small):AEl1|Aoba:TSl1|Kirino:SEs1|Nonomi:APl1|Mimori:SMl1|Airi (Band):AEs1|Shiroko:AEl1|Asuna:AMl1|Saori (Swimsuit):AMh1|Sena:XMl0|Juri:SEl0|Hare:SEl0|Mashiro:AEh0|Renge:ASh1|Kanna:APh0|Chiaki:ASs1|Reijo:SMh1|Meru:APl1|Mina:SEh1|Rumi:HEh1|Nonomi (Swimsuit):AEs1|Ichika:ASh1|Megu:AEs1|Miyu:SPl1|Kotori (Cheer Squad):AEs1|Haruna (Track):HSh0|Wakamo (Swimsuit):APh1|Miyu (Swimsuit):AEl0|Akane (Bunny):AMh0|Izumi:AEl1|Junko (New Year):AMh1|Kaho:AMh1|Hiyori (Swimsuit):APh1|Hifumi (Swimsuit):XPh0|Toki (Bunny):AEl1|Kotama (Camp):SPh1|Sakurako:AMs1|Nodoka:SEh0|Shigure:AEh1|Serika (New Year):SPs0|Hiyori:SEl0|Yuzu (Maid):AEe0|Saori:AEs1|Umika:AMs1|Yuzu:APs1|Mimori (Swimsuit):SMs0|Saya:AEl0|Karin:APh0|Misaki:AEs1|Momoi (Maid):ASl1|Moe:APl0|Serika (Swimsuit):AMh0|Yukari:ASh1|Tsubaki (Guide):SPh0|Saori (Dress):ASl1|Shiroko (Cycling):AMh1|Aris:AMs1|Chihiro:APh0|Yukari (Swimsuit):APl1|Moe (Swimsuit):ASs1|Kasumi:ASh1|Nagusa:ASe1|Koyuki:AMh1|Utaha (Cheer Squad):AMs1|Izumi (Swimsuit):SEl1|Tsurugi (Swimsuit):AMs1|Tomoe:SPs1|Fubuki:APh1|Michiru:AMl1|Renge (Swimsuit):ASs1|Chiaki (Swimsuit):APh0|Otogi:AEs1|Cherino (Hot Spring):XEh0')
  .split('|').forEach(p=>{const i=p.lastIndexOf(':'),c=p.slice(i+1);STAT[p.slice(0,i)]={r:c[0],a:c[1],m:c[2],k:c[3]==='1'};});
 STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
 // battle position (Blue Archive Wiki "Characters" table, 11/2026; wiki JP-style names mapped to the Global ones used here)
@@ -111,7 +111,7 @@ STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
   +'|Nozomi|Rio (Armed)|Cherino|Kanna (Swimsuit)|Sakurako (Pop Idol)|Sena (Casual)|Takane|Momoi|Ibuki|Toki (Armed)|Akane|Noa|Hinata|Asuna (School)|Chinatsu (Hot Spring)|Serina (Christmas)'
   +'|Hifumi|Kayoko|Junko|Azusa|Chise|Akari|Suzumi|Serika|Asuna (Bunny)|Kirino|Mimori|Shiroko|Asuna|Saori (Swimsuit)|Chiaki|Reijo|Meru|Mina|Ichika|Junko (New Year)|Kaho|Toki (Bunny)'
   +'|Kotama (Camp)|Sakurako|Shigure|Saori|Umika|Yuzu|Momoi (Maid)|Saori (Dress)|Shiroko (Cycling)|Moe (Swimsuit)|Kasumi',
- B:'Hina (Dress)|Kei|Kisaki|Rio|Nagisa (Swimsuit)|Himari (Armed)|Shiroko (Swimsuit)|Michiru (Dress)|Ibuki (Swimsuit)|Wakamo|Fuuka (New Year)|Aru (Dress)|Himari|Ako|Reisa (Magical)'
+ B:'Cherino (Hot Spring)|Hina (Dress)|Kei|Kisaki|Rio|Nagisa (Swimsuit)|Himari (Armed)|Shiroko (Swimsuit)|Michiru (Dress)|Ibuki (Swimsuit)|Wakamo|Fuuka (New Year)|Aru (Dress)|Himari|Ako|Reisa (Magical)'
   +'|Koharu|Iori|Aru|Maki|Shun|Makoto (Swimsuit)|Midori (Maid)|Ui|Aris (Maid)|Haruka (New Year)|Misaki (Swimsuit)|Utaha|Koharu (Swimsuit)|Serina|Hanako|Mari|Hibiki|Iroha|Haruna (New Year)'
   +'|Kotama|Shigure (Hot Spring)|Kaede|Saki|Miyo|Kazusa|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Nodoka (Hot Spring)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Ayane (Swimsuit)|Akari (New Year)'
   +'|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika|Tomoe (Qipao)|Saya (Casual)|Hasumi (Track)|Mutsuki|Midori|Airi|Yoshimi|Momiji|Pina|Chinatsu|Hina|Hasumi|Fuuka'
@@ -663,12 +663,15 @@ document.querySelectorAll('#bf button').forEach(btn=>btn.addEventListener('click
  BF=btn.dataset.a;const v=visible();showBoss(v.some(b=>keyOf(b)===CUR)?CUR:keyOf(v[0]));}));
 showBoss(CUR);
 
-// click a boss name (or a tracker button) -> open that boss page and highlight it
-document.addEventListener('click',e=>{const l=e.target.closest('.bl,.go');if(!l)return;e.preventDefault();
+// click a boss name (or a tracker button) -> open that boss page and highlight it.
+// Only links that carry a boss key (data-k): other yellow .go buttons (Nhiệm vụ "Đi tới") keep their normal link
+document.addEventListener('click',e=>{const l=e.target.closest('.bl[data-k],.go[data-k]');if(!l)return;e.preventDefault();
  const b=BOSSES3.find(x=>keyOf(x)===l.dataset.k);if(!b)return;
  if(BF!=='all'&&!b.a.includes(BF))document.querySelector('#bf button[data-a="all"]').click();
  if(location.hash!=='#teams')location.hash='#teams';
- setTimeout(()=>showBoss(l.dataset.k,true),60);});
+ // wait for the screen zoom to end: when it ends it puts the page back where it started (top of Cơ chế),
+ // which used to undo the scroll to the boss
+ const go=()=>ZM.live?setTimeout(go,80):showBoss(l.dataset.k,true);setTimeout(go,60);});
 
 // TA/GA Global tracker: embedded schedule (server time UTC+9), picks active or next season
 const SCHED=[
@@ -1065,12 +1068,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GM.classList.contai
 const saveRoster=m=>{if(!LS.set('ba_ue',m)){alert('Trình duyệt đang chặn lưu dữ liệu, nên mốc UE không được lưu.');return;}
  try{sessionStorage.setItem('ba_y',String(scrollY))}catch(e){}location.reload();};
 document.getElementById('gmb').addEventListener('click',e=>{const b=e.target.closest('.uepick button');if(!b)return;
- const n=b.parentElement.dataset.n;saveRoster({...UEX,[n]:+b.dataset.ue});});
+ const n=b.parentElement.dataset.n,u=+b.dataset.ue;if(spendEli(n,u))saveRoster({...UEX,[n]:u});});
 try{const y=sessionStorage.getItem('ba_y');if(y!==null){sessionStorage.removeItem('ba_y');addEventListener('load',()=>scrollTo(0,+y));}}catch(e){}
 // a link inside the student sheet (e.g. "sửa trong Roster") opens another screen: the sheet must not stay on top of it
 addEventListener('hashchange',()=>GM.classList.remove('on'));
 
-// ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of the 215 default students, then Save = reload =====
+// ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of the 216 default students, then Save = reload =====
 // D = the working copy (one entry per student, every field filled); only Save / Import write it to the browser.
 (function(){const L=document.getElementById('rlist');if(!L)return;
  const TN=['SS+','SS','S','A','B–C'],D={},dirty=new Set();
@@ -1202,11 +1205,20 @@ function planFor(eli){let left=eli,blocked=false;
  return {rows,left};}
 const eliIn=document.getElementById('eli'),pyrIn=document.getElementById('pyr');
 eliIn.value=LS.get('ba_eli',2595);pyrIn.value=LS.get('ba_pyr','');
+// raising a UE level spends Eligma: ask how much was used (default = the plan's max; less if the student's own shards
+// covered part of it) and take it off the saved stock before the page reloads. false = the player cancelled
+const spendEli=(n,t)=>{const cur=OWN[n]||0;if(t<=cur)return true;const max=CUM[t]-CUM[cur];
+ const a=prompt(`${n} lên UE ${t}★: bạn đã dùng bao nhiêu Eligma?\nTối đa ${fmt(max)}; ít hơn nếu đã có sẵn mảnh của em ấy. Nhập 0 nếu không muốn trừ.`,max);
+ if(a===null)return false;const used=+String(a).replace(/\D/g,'')||0;
+ LS.set('ba_eli',Math.max(0,(+eliIn.value||0)-used));return true;};
 function renderCalc(){const eli=Math.max(0,+eliIn.value||0),pyr=Math.max(0,+pyrIn.value||0),p=planFor(eli);
  LS.set('ba_eli',eli);LS.set('ba_pyr',pyrIn.value===''?'':pyr);
- document.getElementById('cplan').innerHTML=p.rows.map((r,i)=>`<div class="calc-row ${r.st}"><span class="i">${i+1}</span>
-  <div><span class="n">${r.n} → UE ${r.t}★</span><small>${r.why}${r.st!=='done'?` · tối đa ${fmt(r.cost)} Eligma`:''}</small></div>
-  <span class="k">${r.st==='done'?'✓ Đã xong':r.st==='ok'?'Nâng được':r.st==='short'?`Thiếu ${fmt(r.short)}`:'Chờ'}</span></div>`).join('');
+ // steps already in the roster leave the numbered list; one line under it still names them
+ const todo=p.rows.filter(r=>r.st!=='done'),fin=p.rows.filter(r=>r.st==='done');
+ document.getElementById('cplan').innerHTML=(todo.length?todo.map((r,i)=>`<div class="calc-row ${r.st}"><span class="i">${i+1}</span>
+  <div><span class="n">${r.n} → UE ${r.t}★</span><small>${r.why} · tối đa ${fmt(r.cost)} Eligma</small></div>
+  <span class="k">${r.st==='ok'?'Nâng được':r.st==='short'?`Thiếu ${fmt(r.short)}`:'Chờ'}</span></div>`).join(''):'<p class="lnote">Đã nâng xong mọi bước trong kế hoạch.</p>')
+  +(fin.length?`<p class="lnote">✓ Đã xong: ${fin.map(r=>`${r.n} UE ${r.t}★`).join(', ')}</p>`:'');
  const nOk=p.rows.filter(r=>r.st==='ok').length;
  document.getElementById('csum').innerHTML=`Với <b>${fmt(eli)}</b> Eligma: nâng được <b>${nOk}</b> bước, còn dư <b>${fmt(p.left)}</b>.`;
  document.getElementById('m3').textContent=fmt(eli);document.getElementById('rEli').textContent=fmt(eli);
@@ -1229,9 +1241,10 @@ const vnDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Min
 const TKC={daily:'Hằng ngày',raid:'Raid',banner:'Banner',ue:'Kế hoạch UE',jfd:'Joint Firing Drill'};
 function taskList(){const now=new Date(),out=[];
  out.push({id:'pvp-'+vnDay(),c:'daily',t:'Đánh hết 5 vé Tactical Challenge',s:'Trước 12:00 trưa, lúc phát thưởng hạng ngày.',h:'#pvp'});
- // the two daily modes Momoka (GSC Transportation Office) hands to Sensei in the game
- out.push({id:'bounty-'+vnDay(),c:'daily',t:'Truy nã tội phạm (Bounty): dùng hết vé',s:'Momoka giao. Đánh màn cao nhất đã mở, hoặc quét nhanh; nguồn đá nâng cấp vũ khí của học sinh.',h:'#tasks'});
- out.push({id:'comm-'+vnDay(),c:'daily',t:'Ủy thác đặc biệt (Commissions): dùng hết vé',s:'Momoka giao. Ưu tiên màn tín dụng hoặc màn báo cáo kinh nghiệm, tùy bạn đang thiếu thứ nào.',h:'#tasks'});
+ // the two daily modes Momoka (GSC Transportation Office) hands to Sensei in the game. No h: the site has no screen for them
+ // (they used to point at #tasks = the screen already open, so "Đi tới" did nothing); the row then shows no button
+ out.push({id:'bounty-'+vnDay(),c:'daily',t:'Truy nã tội phạm (Bounty): dùng hết vé',s:'Momoka giao. Đánh màn cao nhất đã mở, hoặc quét nhanh; nguồn đá nâng cấp vũ khí của học sinh.'});
+ out.push({id:'comm-'+vnDay(),c:'daily',t:'Ủy thác đặc biệt (Commissions): dùng hết vé',s:'Momoka giao. Ưu tiên màn tín dụng hoặc màn báo cáo kinh nghiệm, tùy bạn đang thiếu thứ nào.'});
  MODES.forEach(([md,,lab])=>{const b=pick(md,now);if(!b||now>b.E)return;const k=`${md}-${b.n}-${dshort(b.S)}`;
   if(now<b.S)out.push({id:k+'-prep',c:'raid',t:`Chuẩn bị đội cho ${lab} ${b.n}`,s:`Mở ${dshort(b.S)}, sau ${days(b.S-now)} ngày. Đọc cơ chế boss và cài thẻ mở đầu trước.`,h:'#teams'});
   else out.push({id:k+'-run',c:'raid',t:`Đánh ${lab} ${b.n}`,s:`Đang mở, còn ${days(b.E-now)} ngày.`,h:'#live'});});
@@ -1251,7 +1264,7 @@ function renderTasks(){const list=document.getElementById('tkList');if(!list)ret
  const L=taskList(),m=tkGet(),done=x=>x.lock||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat),n=L.filter(done).length;
  list.innerHTML=v.length?v.map(x=>`<div class="tk${done(x)?' done':''}" data-id="${x.id}">
   <button type="button" class="tk-ck" aria-label="${done(x)?'Bỏ đánh dấu':'Đánh dấu hoàn thành'}"${x.lock?' disabled':''}>✓</button>
-  <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div><a class="tk-go go" href="${x.h}">Đi tới</a></div>`).join('')
+  <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
   :'<p class="lnote">Mục này không còn việc nào.</p>';
  document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
  document.getElementById('rTask').textContent=`${n}/${L.length}`;
@@ -1263,7 +1276,7 @@ document.getElementById('tkTabs').addEventListener('click',e=>{const b=e.target.
 document.getElementById('tkList').addEventListener('click',e=>{const b=e.target.closest('.tk-ck');if(!b||b.disabled)return;
  const id=b.closest('.tk').dataset.id,x=taskList().find(y=>y.id===id);if(!x)return;
  // a UE step is real roster data: ticking it records the new UE level and recomputes the whole report
- if(x.ue){if(confirm(`Đánh dấu ${x.ue[0]} đã lên UE ${x.ue[1]}★?\nRoster và kế hoạch UE sẽ được tính lại.`))saveRoster({...UEX,[x.ue[0]]:x.ue[1]});return;}
+ if(x.ue){if(confirm(`Đánh dấu ${x.ue[0]} đã lên UE ${x.ue[1]}★?\nRoster và kế hoạch UE sẽ được tính lại.`)&&spendEli(x.ue[0],x.ue[1]))saveRoster({...UEX,[x.ue[0]]:x.ue[1]});return;}
  const m=tkGet(),on=!m[id];if(on)m[id]=1;else delete m[id];tkPut(m);renderTasks();window.tkSay&&tkSay(on?'done':'undo',x);});
 document.getElementById('tkAll').addEventListener('click',()=>{const m=tkGet(),v=taskList().filter(x=>(tkCat==='all'||x.c===tkCat)&&!x.ue&&!x.lock&&!m[x.id]);
  if(!v.length)return;v.forEach(x=>m[x.id]=1);tkPut(m);renderTasks();window.tkSay&&tkSay('all',v);});
@@ -1308,7 +1321,7 @@ const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mì
  pvp:['Shiroko (Swimsuit)','...Đánh hết 5 vé rồi hãy bấm nhận thưởng ngày.'],
  ue:['Seia','Eligma có hạn, Sensei. Chi theo đúng lịch raid sắp tới.'],
  tasks:['Iwabitsu Ayumu','S-Sensei… danh sách việc cần làm em xếp sẵn rồi ạ. Xong việc nào Sensei cứ bấm dấu tích nhé.'],
- students:['Hanako (Swimsuit)','Cả 215 học sinh đều ở đây. Bấm vào ai cũng xem được hồ sơ ạ.'],
+ students:['Hanako (Swimsuit)','Cả 216 học sinh đều ở đây. Bấm vào ai cũng xem được hồ sơ ạ.'],
  boss:['Hoshino (Armed)','Đọc kỹ mấy dòng "Bắt buộc" rồi hẵng vào trận nhé~']};
 document.querySelectorAll('.screen').forEach(s=>{const k=s.dataset.cast||'home',[n,t]=CAST[k]||[],c=s.querySelector('.cast');
  // TA/GA: Rin, Kế hoạch UE: Aoi (Spine, loaded later) beside the game's dialogue box; the CAST portrait only shows if the Spine files fail
@@ -2095,6 +2108,16 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  // one-shot reaction from the rig (Ayumu: Complete_0N when a task is done, Get_0N when rewards come in): _M on track 1, _A on track 2
  const act=n=>{if(!S||!has2(n+'_M'))return false;S.setEmptyAnimation(1,.1);S.setEmptyAnimation(2,.1);
   S.addAnimation(1,n+'_M',false,0);if(has2(n+'_A'))S.addAnimation(2,n+'_A',false,0);S.addEmptyAnimation(1,.4,0);S.addEmptyAnimation(2,.4,0);return true;};
+ // cheek poke / pinch: lobby-style rigs (Rin, Sora, Momoka, Aoi, Ayumu) have no loose numbered faces like Arona / Plana, so the face
+ // never changed. Instead play one of the rig's own Talk_0N animations, muted (the voice says another line), picked by MOOD:
+ // K.vm[i] = mood of Talk_0(i+1) (guessed from its own subtitle), each poke / pinch line = [text, mood]. No Talk with that mood:
+ // the nearest mood, else any Talk. Moods: shy / annoyed / surprised / calm / happy.
+ const VM=K.vm||[],NEAR={shy:['surprised','happy'],annoyed:['calm','surprised'],surprised:['shy','annoyed'],calm:['annoyed','happy'],happy:['shy','calm']};
+ const react=m=>{if(AN.some(n=>/^(?:[A-Za-z]\d*_)?\d+$/.test(n)&&!/(^|_)00$/.test(n)))return;
+  const all=VM.length?VM.map((_,i)=>i):AN.filter(n=>/^Talk_\d+_M$/.test(n)).map(n=>+n.slice(5,-2)-1),of=k=>all.filter(i=>VM[i]===k);
+  const pool=[m,...(NEAR[m]||[])].map(of).find(a=>a.length)||all;if(pool.length)act(`Talk_0${rnd(pool)+1}`);};
+ // a poke / pinch line: [text, mood] (a plain string = no mood)
+ const line=a=>{const x=rnd(a);return Array.isArray(x)?x:[x,''];};
  const audio=f=>{try{au&&au.pause();au=new Audio(RD+'audio/'+f);au.volume=.6;au.play().catch(er=>{if(blocked(er))UNLOCK.q=()=>{if(on())audio(f);};});}catch(_){}};
  const voice=()=>{if(!S||!has2('Talk_01_M'))return false;const n=vi%VO.length+1;vi++;
   S.setEmptyAnimation(1,.2);S.setEmptyAnimation(2,.2);S.addAnimation(1,`Talk_0${n}_M`,false,0);S.addAnimation(2,`Talk_0${n}_A`,false,0);S.addEmptyAnimation(1,.5,0);S.addEmptyAnimation(2,.5,0);
@@ -2120,8 +2143,8 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  const end=e=>{if(!st)return;const s=st;st=null;L.classList.add('spring');L.style.transform='';
   if(s.z==='head'&&H)H.patEnd();if(s.z==='body'&&s.drag)gazeEnd();if(e.type==='pointercancel')return;
   if(s.z==='body'){if(!s.drag){bounce('hop');pop(560);if(!voice()){H&&H.poke();say(rnd(TOUCH));}}return;}
-  if(s.drag){pop(760);H&&H.pinch();say(rnd(PINCH));}
-  else if(s.z==='cheek'){fxAt('rip',s.x,s.y);fxAt('blush',s.x,s.y);bounce('poke');pop(880);H&&H.poke();say(rnd(POKE));}
+  if(s.drag){pop(760);H&&H.pinch();const [t,m]=line(PINCH);react(m);say(t);}
+  else if(s.z==='cheek'){fxAt('rip',s.x,s.y);fxAt('blush',s.x,s.y);bounce('poke');pop(880);H&&H.poke();const [t,m]=line(POKE);react(m);say(t);}
   else if(s.z==='head'){hearts(s.x,s.y);bounce('pat');pop(640);say(rnd(PAT));}};
  L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);
  // hint button: dashed boxes over head / cheek (same as the lobby)
@@ -2177,10 +2200,11 @@ stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',rd:'Spine/rin_wp/assets/',
  touch:['…Sensei. Xin đừng chạm vào tôi khi đang báo cáo.','Đây là hành vi không cần thiết. Tôi sẽ coi như chưa có chuyện gì.',
   '…Sensei có việc gì cần tôi xử lý sao?','Nếu Sensei rảnh như vậy, tôi có thể gửi thêm hồ sơ.'],
  pat:['……Sensei. Tôi không phải học sinh cần được dỗ dành.','…Lần này tôi bỏ qua. Xin Sensei quay lại với lịch raid.','Tóc tôi sẽ rối mất… Nhưng, tôi không phản đối.'],
- poke:['Sensei. Chọc má Trưởng ban Hành chính không có trong quy trình nào cả.','…? Sensei vừa làm gì vậy?','Xin dừng lại. Tôi đang làm việc.'],
- pinch:['S-Sensei… xin buông ra. Như vậy rất mất thể diện.','…Tôi sẽ ghi việc này vào biên bản.','Má tôi không phải đồ chơi, Sensei.'],
+ poke:[['Sensei. Chọc má Trưởng ban Hành chính không có trong quy trình nào cả.','annoyed'],['…? Sensei vừa làm gì vậy?','surprised'],['Xin dừng lại. Tôi đang làm việc.','annoyed']],
+ pinch:[['S-Sensei… xin buông ra. Như vậy rất mất thể diện.','shy'],['…Tôi sẽ ghi việc này vào biên bản.','annoyed'],['Má tôi không phải đồ chơi, Sensei.','annoyed']],
  vo:['Chúng ta bắt đầu thôi.','Những tình huống như thế này lúc nào cũng khó mà chấp nhận được.','Không còn nhiều cách nữa. Schale là lựa chọn duy nhất còn lại.',
   'Tôi biết mình đã làm phiền Sensei rất nhiều.','…Sensei đang làm việc chăm chỉ.','Quan sát cách Sensei làm việc giúp tôi học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
+ vm:['calm','annoyed','calm','shy','happy','happy'],
  in:['Tôi đã đợi Sensei.','Sensei biết điều gì khiến tôi vui không? Là Schale lo liệu giúp các vấn đề của Kivotos.'],id:[2500,3500],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Rin_RaidLobby_In_${n}.ogg`,talkFile:n=>`Rin_RaidLobby_Talk_${n}.ogg`});
 // Aoi (GSC Finance Office chief, runs Schale's financial statement in the game): reports from the live Eligma plan
@@ -2198,10 +2222,11 @@ stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',rd:'Spine/aoi_wp/asse
  touch:['…Sensei. Tôi đang đối chiếu sổ sách.','Hành động này không có trong ngân sách, Sensei.',
   'Nếu Sensei rảnh, tôi có thể gửi thêm bảng quyết toán.','…Xin Sensei tập trung vào công việc.'],
  pat:['…Sensei. Tôi đâu phải trẻ con mà cần được xoa đầu.','Ư… tóc tôi rối mất. …Nhưng thôi, để vậy một chút cũng được.','…Khoản này tôi sẽ không ghi vào sổ.'],
- poke:['Sensei. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','…? Sensei vừa làm gì vậy?','Xin dừng lại. Tôi đang tính số dư.'],
- pinch:['S-Sensei… buông ra. Như vậy rất mất thể diện.','…Tôi sẽ ghi việc này vào biên bản quyết toán.','Má tôi không co giãn như ngân sách đâu, Sensei.'],
+ poke:[['Sensei. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','annoyed'],['…? Sensei vừa làm gì vậy?','surprised'],['Xin dừng lại. Tôi đang tính số dư.','annoyed']],
+ pinch:[['S-Sensei… buông ra. Như vậy rất mất thể diện.','shy'],['…Tôi sẽ ghi việc này vào biên bản quyết toán.','annoyed'],['Má tôi không co giãn như ngân sách đâu, Sensei.','annoyed']],
  vo:['Hửm? Có chuyện gì vậy? Nếu có vấn đề gì, Sensei cứ nói với tôi. Tôi ở đây để hỗ trợ Sensei.','Đừng xa cách như vậy chứ. …Tôi cũng biết tổn thương đấy.',
   'Này… tôi ổn mà. Sensei nên kiểm tra chỗ kia thì hơn.','Ừm… tôi ổn.','Sensei tập trung giúp tôi được không? Không, không phải vào tôi… vào công việc ấy.'],vd:[1000,1000,1000,1000,1000],
+ vm:['surprised','shy','shy','shy','annoyed'],
  in:['Tôi đã đợi Sensei. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Tôi rất mong được thấy Sensei làm việc.'],id:[1500,1600],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0032_MiniEventLogin_${n}.ogg`,talkFile:n=>`NP0032_MiniEventLobby_${n}.ogg`});
 // Ayumu (GSC, the game's Tasks screen guide): timid, reads out what's left on the to-do list
@@ -2215,10 +2240,11 @@ const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',rd:'
   'Rin-senpai dặn là việc nào có hạn chót thì làm trước ạ.'],
  touch:['Ơ… S-Sensei cần gì ạ?','Em… em chỉ đang kiểm tra lại danh sách thôi ạ.','Xin lỗi, em hơi giật mình…','N-nếu Sensei rảnh thì… còn mấy việc chưa xong đó ạ.'],
  pat:['Ư… S-Sensei… em ngại lắm…','…Được Sensei khen thế này, em sẽ cố gắng hơn ạ.','Rin-senpai mà thấy thì… nhưng mà… thêm một chút nữa cũng được ạ.'],
- poke:['Á! S-Sensei?','Má em… có dính gì sao ạ?','Đ-đừng trêu em mà…'],
- pinch:['S-Sensei… không đau đâu, nhưng mà ngại lắm ạ…','Ư… em đâu phải bánh mochi…','Em… em sẽ không mách Rin-senpai đâu ạ…'],
+ poke:[['Á! S-Sensei?','surprised'],['Má em… có dính gì sao ạ?','surprised'],['Đ-đừng trêu em mà…','shy']],
+ pinch:[['S-Sensei… không đau đâu, nhưng mà ngại lắm ạ…','shy'],['Ư… em đâu phải bánh mochi…','annoyed'],['Em… em sẽ không mách Rin-senpai đâu ạ…','shy']],
  vo:['Em mong mình cũng tích lũy được kinh nghiệm như Sensei.','Haa… em thật sự làm được không đây?','C-còn thiếu thông tin gì không ạ?','Nhiều việc quá…',
   'Haa… Rin-senpai giỏi mấy việc này thật. Chị ấy tuyệt quá.'],vd:[1000,1000,1000,1000,1000],
+ vm:['happy','shy','shy','annoyed','happy'],
  in:['Đây là những việc Sensei cần hoàn thành ạ.','Những việc này đang chờ Sensei đó… Chúc Sensei may mắn.'],id:[500,2800],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0013_Mission_Login_${n}.ogg`,talkFile:n=>`NP0013_Mission_${n}.ogg`});
 // ticking a task: Ayumu plays the game's reward reaction, Get_0N animation with its own voice NP0013_Mission_Get_N.ogg (same N so the
@@ -2248,12 +2274,12 @@ stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',rd:'Spine/ws
   'Banner Global là dự đoán theo lịch JP, có thể bị gộp hoặc rút ngắn ạ.'],
  touch:['Ơ… Sensei cần mua gì ạ?','S-Sensei nhìn em chằm chằm vậy… em bồn chồn quá…','Hôm nay có khuyến mãi đó ạ!','…Em đang trực quầy mà Sensei.'],
  pat:['Á… S-Sensei… đầu em không phải hàng trưng bày đâu…','…Ehehe, được xoa đầu cũng thích ạ.','Trán! Sensei đừng đụng vào trán em nha!'],
- poke:['Á! Sensei?','Má em không có mã vạch đâu ạ…','Đ-đừng chọc nữa, khách nhìn kìa…'],
- pinch:['Ư… S-Sensei, em không phải bánh mochi trong tủ lạnh đâu…','Buông ra đi mà… em còn phải tính tiền…','Hu… má em dài ra mất…'],
+ poke:[['Á! Sensei?','surprised'],['Má em không có mã vạch đâu ạ…','annoyed'],['Đ-đừng chọc nữa, khách nhìn kìa…','shy']],
+ pinch:[['Ư… S-Sensei, em không phải bánh mochi trong tủ lạnh đâu…','shy'],['Buông ra đi mà… em còn phải tính tiền…','annoyed'],['Hu… má em dài ra mất…','shy']],
  // the wallpaper's own subtitles, in order of the Talk_0N animation (its playlist runs 7-2-3-4-1-5-6)
  vo:['N-này! Coi chừng cái trán!','Chuẩn bị trước nhiệm vụ thì chẳng thiệt gì đâu ạ!','Thế nên… mua sỉ mới khôn đó! Mua ở đây là lời ngay!',
   'S-Sensei nhìn em chằm chằm… làm em bồn chồn quá…','Thẻ tín dụng… em xem thử được không ạ?','N-nhưng mà… giá ở cửa hàng em CẠNH TRANH lắm đó.','Tụi em mở cửa 24/7. Ngày hay đêm Sensei cứ ghé nhé.'],
- vd:[500,500,500,500,500,500,500],
+ vd:[500,500,500,500,500,500,500],vm:['surprised','happy','happy','shy','happy','shy','happy'],
  in:['Chán quá… Ơ-Ơ! Sensei tới từ lúc nào vậy?','C-c-chào mừng quý khách! …Sensei!'],id:[500,1000],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Sora_Shop_In_${[2,1][n-1]}.ogg`,talkFile:n=>`Sora_Shop_Talk_${n}.ogg`});
 // PvP: Momoka (GSC, lazy, hands Sensei the daily Bounty / Commissions): nags about today's tickets from the to-do list
@@ -2268,12 +2294,12 @@ stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_295
   'Có ai thấy gói snack trứng cá tuyết của em không…?'],
  touch:['Hửm? Có chuyện gì vậy?','Đang giờ nghỉ của em mà Sensei~','Muốn xin snack thì quên đi nhé.','Sensei với Rin đúng là bận rộn ghê.'],
  pat:['Ê ê! Đừng đụng sừng em! Nhạy cảm lắm đó!','…Hừm, xoa đầu thì được. Né cái sừng ra là được.','Sensei tưởng em là con nít hả?'],
- poke:['Ơ? Chọc má em làm gì?','…Sensei rảnh quá ha.','Chọc nữa là em mách Rin-senpai đó.'],
- pinch:['Ư-ư! Buông ra, em đang nhai snack mà!','Má em đâu phải bánh gạo…','Được rồi được rồi, em làm việc đây… buông ra đi~'],
+ poke:[['Ơ? Chọc má em làm gì?','surprised'],['…Sensei rảnh quá ha.','annoyed'],['Chọc nữa là em mách Rin-senpai đó.','annoyed']],
+ pinch:[['Ư-ư! Buông ra, em đang nhai snack mà!','annoyed'],['Má em đâu phải bánh gạo…','annoyed'],['Được rồi được rồi, em làm việc đây… buông ra đi~','shy']],
  // the wallpaper's own subtitles for Talk_01..07, translated
  vo:['Hửm? Có chuyện gì vậy?','Không có bánh trứng cá tuyết cho Sensei đâu! Đừng có năn nỉ!','Đừng đụng sừng em! Nhạy cảm lắm đó!','Sensei với Rin đúng là bận rộn ghê.',
   'Sao? Sensei tưởng em chỉ là con nít… đúng không?','Cảm ơn đã xử lý mấy việc này nha. Đây, thêm việc cho Sensei nè.','Hahaha! Phải ngốc lắm mới vì học sinh mà làm tới mức đó.'],
- vd:[500,500,500,500,500,500,500],
+ vd:[500,500,500,500,500,500,500],vm:['surprised','annoyed','shy','calm','annoyed','happy','happy'],
  in:['Chào mừng, Sensei.','Haha. Em đợi Sensei nãy giờ đó.'],id:[5000,5800],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Momoka_WeekDungeon_In_${n}.ogg`,talkFile:n=>`Momoka_WeekDungeon_Talk_${n}.ogg`});
 // "?" next to the screen title: short how-to for whichever screen is open (game: mechanic guide button)
