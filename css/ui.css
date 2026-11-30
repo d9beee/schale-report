@@ -1126,3 +1126,6 @@ html.booting body>:not(#boot){visibility:hidden!important}
  #gm .ginfo .why.wy{font-size:15.5px;line-height:1.75;padding:12px 16px}
  #gm .ginfo .why.wy>b:first-child{font-size:16.5px;color:var(--accent,inherit)}
 }
+/* banner student added automatically from data/live.js, not reviewed yet: neutral chip (same look as "Đã kết thúc") */
+.vd.new{background:#eef3f8;color:var(--muted)}
+html[data-theme="dark"] .vd.new{background:rgba(139,124,246,.16);color:inherit}

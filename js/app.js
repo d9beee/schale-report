@@ -791,6 +791,16 @@ const SCHED=[
  {m:'TA',k:'Perorodzilla',n:'Perorodzilla',a:['special'],s:'2026-12-15T11:00:00+09:00',e:'2026-12-22T03:59:59+09:00',x:'Trong nhà · lịch dự đoán theo JP'},
  {m:'GA',k:'Shiro',n:'Shiro & Kuro',a:['light','special','elastic'],s:'2026-12-29T11:00:00+09:00',e:'2027-01-05T03:59:59+09:00',x:'Đô thị · Light và Special tới Torment · lịch dự đoán theo JP'},
  {m:'TA',k:'Drum',n:'Drum Crab',a:['light','special'],s:'2027-01-12T11:00:00+09:00',e:'2027-01-19T03:59:59+09:00',x:'Đô thị · lịch dự đoán theo JP'}];
+// Daily data from data/live.js (GitHub Actions, scripts/update_live.mjs; source ba.joexyz.online). If the file is missing the
+// hand-written lists are used as they are. A hand-written season keeps its note and only takes the newer dates;
+// a season not written by hand is added with a short note. Armor the site has no chip for (Composite) is dropped.
+const LV=window.LIVE&&window.LIVE.d;
+const near=(p,q)=>Math.abs(new Date(p)-new Date(q))<3*864e5;
+const bkey=b=>BOSS_KEYS.find(k=>b.toLowerCase().startsWith(k.toLowerCase()))||b;
+if(LV)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find(x=>x.m===r.m&&x.k===k&&near(x.s,r.s));
+ if(o){o.s=r.s;o.e=r.e;return;}
+ if(!a.length)return;const B=BOSSES3.find(b=>keyOf(b)===k);
+ SCHED.push({m:r.m,k,n:B?B.n:r.b,a,s:r.s,e:r.e,x:'Tự thêm theo lịch dự đoán của ba.joexyz.online'});});
 // modes shown as cards / ranked for the lobby: key -> card title, short label for text. Only TA and GA: Set belongs to
 // Final Restriction Release, a separate mode, so it is not scheduled here (its guide stays in Cơ chế boss)
 const MODES=[['TA','TOTAL ASSAULT','Total Assault'],['GA','GRAND ASSAULT','Grand Assault']];
@@ -818,6 +828,13 @@ const JFD=[
  {m:'JFD',t:'Escort',a:'heavy',g:'urban',s:'2027-01-19T11:00:00+09:00',e:'2027-01-26T03:59:59+09:00',p:1,u:1}];
 // terrain -> name (card tooltip, guide screen, task text)
 const JFDG={indoor:'Trong nhà',outdoor:'Ngoài trời',urban:'Đô thị'};
+// JFD seasons from data/live.js: a hand-written season keeps its rules and only takes the newer dates; a new one is
+// added as predicted (p:1) and not checked (u:1). The API calls Assault "Destruction" (assumed, Game8 突破演習).
+// The 4 type names are written here because JTYPE is defined further down (it cannot be read yet at this point).
+if(LV&&LV.jfd){LV.jfd.forEach(j=>{const t=j.t==='Destruction'?'Assault':j.t,o=JFD.find(x=>near(x.s,j.s));
+  if(o){o.s=j.s;o.e=j.e;return;}
+  if(AR[j.a]&&JFDG[j.g]&&['Shooting','Defense','Assault','Escort'].includes(t))JFD.push({m:'JFD',t,a:j.a,g:j.g,s:j.s,e:j.e,p:1,u:1});});
+ JFD.sort((p,q)=>new Date(p.s)-new Date(q.s));}
 function renderLive(){const now=new Date();
  // quick prep inside each card, from the boss page: sample team (or the roster's keys) + the first "must" rules
  const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
@@ -891,7 +908,13 @@ const BAN=[
   ['Fuyu','S','special','Striker','Buffer','S','','maybe','Giảm DEF chỉ 2 cost và buff tốc đánh; dùng ở Hieronymus, Binah.'],
   ['Ritsu','M','special','Special','Buffer','A','','skip','Buff tốc đánh cho 1 người, chủ yếu dùng ở Set (FRR).']]}
 ].map(b=>({...b,S:new Date(b.s),E:new Date(b.e)}));
-const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua'};
+// banners from data/live.js: students written by hand keep their review; a new student gets verdict 'new' until reviewed
+if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
+  if(!b)BAN.push(b={s:g.s,e:g.e,S:new Date(g.s),E:new Date(g.e),st:[]});
+  g.st.forEach(([n,am,ar,slot,role,lim])=>{if(!b.st.some(x=>x[0]===n))
+   b.st.push([n,am,ar,slot,role,'chưa xếp',lim,'new','Tự thêm từ lịch banner dự đoán (ba.joexyz.online), chưa có nhận xét riêng.']);});});
+ BAN.sort((p,q)=>p.S-q.S);}
+const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
 const dshort=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
 let BSEL=null;
@@ -899,7 +922,7 @@ function curBan(now){return BAN.findIndex(b=>b.S<=now&&now<=b.E)>=0?BAN.findInde
 function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[am],A=AR[ar];
  const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
-  <div class="nr"><span class="tag ${T[0]}">${T[1]}</span><span class="ar ${A[0]}">${A[1]}</span><span class="slot">${slot} · ${ROLE[role]}</span><span class="tierb">Tier ${tier}</span></div>
+  <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot">${slot} · ${ROLE[role]||role}</span><span class="tierb">Tier ${tier}</span></div>
   <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div></div>`;}
 function renderBan(){const now=new Date(),cur=curBan(now);if(BSEL===null)BSEL=cur;
  document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}">${i===cur?'● ':''}${dshort(b.S)}</button>`).join('');

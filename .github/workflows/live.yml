@@ -1,0 +1,56 @@
+# Daily jobs: (1) data/live.js = Global TA / GA / JFD schedule + upcoming banners, pushed straight to main
+#             (2) Game8 JP tier change log watch: opens one Pull Request for review when it changes
+name: Update live data
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 00:00 UTC = 07:00 Viet Nam
+  workflow_dispatch:       # "Run workflow" button on the Actions tab
+permissions:
+  contents: write          # lets the jobs push to the repo
+concurrency: live-data     # never two runs at once
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update_live.mjs
+      # commit only if the script changed the file
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain -- data/live.js)" ]; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/live.js
+          git commit -m "data: live schedule $(date -u +%F)"
+          git push
+
+  tier:
+    needs: update
+    if: always()           # still watch tiers when the schedule job failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # start from the newest main (the job above may have just pushed)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/watch_tier.mjs
+      # only when the log changed (the script wrote the PR text); reuses the same branch / PR every time
+      - if: hashFiles('tier_pr.md') != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: data/tier_g8.json
+          branch: tier-watch
+          delete-branch: true
+          commit-message: 'data: Game8 tier change log'
+          title: 'Game8 JP đổi tier, cần duyệt'
+          body-path: tier_pr.md
