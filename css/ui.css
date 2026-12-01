@@ -361,7 +361,8 @@ body.hud-off :is(.aro-btn,.totop){display:none}
 #lobbyCast .l2d .spn{transition:opacity .6s ease}
 @media (min-width:901px){html body #home.screen.on{grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr)}}
 /* ===== LOBBY LAYOUT (confirmed on the 20×12 screen grid): the room fills the screen, every tile sits inside cells L2→S10
-   = columns 12-19 (left 55%, width 40%) × rows 2-10 (top 1/12, height 9/12). Card sizes: see the 12-column grid in the LOBBY TILES block */
+   = columns 12-19 (left 55%, width 40%) × rows 2-10 (top 1/12, height 9/12). Inside, an 8×9 grid, one track per screen cell:
+   big 4×3 = TA/GA, Banner, PvP, Kế hoạch UE, Học sinh · medium 2×2 = Cơ chế boss, Nhiệm vụ · small 2×1 = Thẻ EX, locked slot */
 #home .notice{display:none}
 @media (min-width:901px){
  html body #home.screen.on{display:block;position:relative;height:calc(100vh - var(--tb,56px));height:calc(100dvh - var(--tb,56px));min-height:0;overflow:hidden}
@@ -404,7 +405,7 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
   radial-gradient(1px 1px at 63% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff,transparent),radial-gradient(1px 1px at 90% 6%,#cfe6ff,transparent),
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
   linear-gradient(180deg,#0b1030 0%,#1a2150 45%,#2e3470 56%,#1b2a5c 57%,#121a44 80%,#0b1030 100%) fixed}
-:is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
+:is(#s-raid,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
 /* Kế hoạch UE (desktop): the room behind Aoi fades into the glass tint toward the right edge of her column, so the clear room
    and the tinted glass frame no longer meet in a hard vertical line (the tint is drawn under Aoi, she stays bright) */
 @media (min-width:901px){
@@ -420,12 +421,12 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
 html[data-theme=dark] .screen[data-cast="banner"]{background:linear-gradient(180deg,#1d2650 0%,#26306a 52%,#161c3f 53%,#0f1430 100%) fixed}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::before,:is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::after{display:none!important}
-:is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::before,:is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::after{display:none!important}
+:is(#s-raid,.screen[data-cast="ue"],#home) .cast::before,:is(#s-raid,.screen[data-cast="ue"],#home) .cast::after{display:none!important}
 /* screens without a student get the same backdrops as their lobby cards (wiki "Background images", local copies in BG/):
-   Cơ chế boss + Final Restriction Release = Abydos ruins (Binah's desert, same picture as their lobby cards); night versions in dark mode.
+   Cơ chế boss = Abydos ruins (Binah's desert); night versions in dark mode.
    Thẻ EX is a section inside the boss screen: its card gets the arcade under a frosted veil so the text stays readable. */
-:is(#s-boss,#s-frr).screen{background:#1e2b3e url(../BG/BG_AbydosRuinArea.jpg) center/cover no-repeat fixed}
-html[data-theme=dark] :is(#s-boss,#s-frr).screen{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
+#s-boss.screen{background:#1e2b3e url(../BG/BG_AbydosRuinArea.jpg) center/cover no-repeat fixed}
+html[data-theme=dark] #s-boss.screen{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
 #s-stu.screen,#s-roster.screen{background:#1e2b3e url(../BG/BG_ClassRoom.jpg) center/cover no-repeat fixed}
 html[data-theme=dark] :is(#s-stu,#s-roster).screen{background-image:url(../BG/BG_ClassRoom_Night.jpg)}
 :is(#s-boss,#s-stu,#s-roster,#s-jfd) .pane{background:transparent!important}
@@ -474,22 +475,9 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 @media (max-width:600px){.tk{grid-template-columns:36px minmax(0,1fr)}:is(.tk-go,.tk-ok){grid-column:2;justify-self:start!important}}
 /* TA/GA: the two boss cards always match in height; the "Xem cơ chế" button sits at the bottom of each card at full width;
    quick prep (sample team + must rules) folded inside each card, season list underneath */
-#live,#frr{display:flex;flex-direction:column}
-#live .lgrid,#frr .lgrid{flex:1 0 auto;align-items:stretch}
-#live .lc .go,#frr .lc .go{margin-top:auto;align-self:stretch;text-align:center}
-/* FRR screen: compact 1-screen desktop layout; detailed rules & team notes stay collapsed behind <details class="lqk"> */
-#frr .lc>.sub{margin:auto 0 0;font-size:var(--fs-sm,13px);color:var(--muted-on-glass,var(--muted))}
-#s-frr .lgrid{gap:10px}
-#s-frr .lc{padding:12px 14px;gap:6px}
-#s-frr .frule .rl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;line-height:1.45}
-#s-frr .frule .rl b{color:var(--navy)}
-html[data-theme=dark] #s-frr .frule .rl b{color:var(--ink)}
-#s-frr .frule .lqk{margin-top:auto}
-#s-frr .fteam{margin-top:10px}
-#s-frr .fteam>h4{margin:0 0 8px;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#s-frr .fteam .lqk{margin-top:8px}
-#s-frr .lsched{margin-top:10px}
-@media (min-width:901px){#s-frr .lsched .lsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+#live{display:flex;flex-direction:column}
+#live .lgrid{flex:1 0 auto;align-items:stretch}
+#live .lc .go{margin-top:auto;align-self:stretch;text-align:center}
 .lprep{display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.7);border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px}
 .lprep .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lprep .keys{display:flex;flex-wrap:wrap;gap:6px}
@@ -538,7 +526,7 @@ html[data-theme=dark] .lsched h4{color:var(--ink)}
 /* any window width (desktop window dragged narrow, tablet, phone): a screen's panel may shrink below the widest thing inside it.
    Without this the grid column grew to fit e.g. the one-row TA/GA season list, so the panel ran past the right edge of the
    window and the TA/GA frame looked cut on the right. Wide rows scroll inside themselves instead. */
-.screen>.pane,.screen>.pane>*,#live,#live>*,#frr>*,.lgrid>*,.lsched,.lsg{min-width:0;max-width:100%;box-sizing:border-box}
+.screen>.pane,.screen>.pane>*,#live,#live>*,.lgrid>*,.lsched,.lsg{min-width:0;max-width:100%;box-sizing:border-box}
 html,body{overflow-x:clip}
 /* every sub-frame scales with its window: card rows re-flow into as many columns as fit (each column at least ~150px or the
    full width when even that doesn't fit), long words / codes break instead of pushing the frame wider */
@@ -832,7 +820,7 @@ html[data-theme=dark] .lqk>summary{color:var(--ink)}
  .gbox .gid .gstar{opacity:calc(1 - var(--sh,0));max-height:calc(40px - 40px*var(--sh,0));overflow:hidden}
 }
 /* dark mode check, every surface that keeps a light fill in light mode gets light text on a dark fill:
-   the flat lobby tile (Roster) had navy text on the dark paper = nearly invisible */
+   the flat lobby tiles (Thẻ EX, locked slot) had navy text on the dark paper = nearly invisible */
 html[data-theme=dark] .tile.flat{background:linear-gradient(135deg,#2a2d52,#1b1d38)!important;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.35)}
 html[data-theme=dark] .tile.flat :is(b,small){color:var(--ink)!important}
 html[data-theme=dark] .tile.flat small{opacity:.8}
@@ -933,15 +921,15 @@ html[data-theme=dark] #home .tile:hover .tbg{box-shadow:0 0 0 1.5px rgba(220,220
 html[data-theme=dark] #home .tile .tlab :is(b,small){color:#fff!important}
 #home .tile b{font-style:normal;font-weight:800;letter-spacing:-.01em}
 #home .tile .tlab small{opacity:.78}
-/* small cards (Roster, Joint Firing Drill, Final Restriction Release): same layout as every other card = title bottom-left over
-   the bottom-up progressive blur, only a tighter padding. Roster hides its sub line; JFD and FRR keep it (boss / time left) */
-#home .tile:is(#tSrv,#tLock,#tFrr){padding:8px 16px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;text-align:left!important}
+/* small cards (Thẻ EX, locked slot, Joint Firing Drill): same layout as every other card = title bottom-left over the bottom-up
+   progressive blur, only a tighter padding. Thẻ EX hides its sub line; Joint Firing Drill keeps it ("mở sau X ngày") */
+#home .tile:is(#tOrd,#tSrv,#tLock){padding:8px 16px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;text-align:left!important}
 /* older .tile.flat / breakpoint rules laid these cards out as a ROW (icon beside text), so "flex-end" pushed the label to the
    right on some window sizes: always a column, label pinned to the bottom-left like the big cards */
-#home .tile:is(#tSrv,#tLock,#tFrr) .tlab{align-items:flex-start!important;align-self:flex-start!important;text-align:left!important;margin:0!important}
-#home .tile#tSrv small{display:none!important}
+#home .tile:is(#tOrd,#tSrv,#tLock) .tlab{align-items:flex-start!important;align-self:flex-start!important;text-align:left!important;margin:0!important}
+#home .tile:is(#tOrd,#tSrv) small{display:none!important}
 #home .tile.lock:after{--scrim:rgba(24,30,46,.5)!important}
-#home .tile:is(#tSrv,#tLock,#tFrr) b{white-space:normal!important;font-size:14px!important;line-height:1.2}
+#home .tile:is(#tOrd,#tSrv,#tLock) b{white-space:normal!important;font-size:14px!important;line-height:1.2}
 /* scene picture behind the portrait (or alone), day / night by theme */
 #home .tile .tbg img.bgi{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;
  object-fit:cover!important;object-position:50% 50%!important;z-index:-1!important;margin:0!important}
@@ -960,9 +948,7 @@ html[data-theme=dark] #home .tile.lock{--glass:rgba(40,44,62,.55)}
 #home .tile.lock .lk{position:static;width:28px;height:28px;margin:0 0 4px;color:#fff;opacity:.95}
 #home #tLock.open .lk{display:none}
 #home .tile.lock .tlab :is(b,small){color:#fff!important}
-#home :is(#tLock,#tFrr) small{font-variant-numeric:tabular-nums;opacity:.85}
-/* Final Restriction Release card (#tFrr, js frrTile): the same .lock / .open states and padlock as Joint Firing Drill */
-#home #tFrr.open .lk{display:none}
+#home #tLock small{font-variant-numeric:tabular-nums;opacity:.85}
 /* ===== Joint Firing Drill guide (#s-jfd): no student on duty, so one full-width glass panel. The room picture follows the
    season's terrain (data-g, set by JS): indoor = classroom, outdoor = Abydos ruins, urban = downtown; night pictures in dark mode
    (same BG/ files as the lobby cards) ===== */
@@ -974,48 +960,43 @@ html[data-theme=dark] #s-jfd.screen[data-g=indoor]{background-image:url(../BG/BG
 html[data-theme=dark] #s-jfd.screen[data-g=outdoor]{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
 html[data-theme=dark] #s-jfd.screen[data-g=urban]{background-image:url(../BG/BG_CityDowntown_Night.jpg)}
 #s-jfd .ttabs{margin:0 0 var(--s4)}
-/* cards: auto-fit columns, one column on a phone (shared by JFD and FRR) */
-:is(#s-jfd,#s-frr) .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
-#s-frr .jgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+/* cards: auto-fit columns, one column on a phone */
+#s-jfd .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
 /* every card in a row as tall as the tallest one (an older "cards grow with their text" rule set them to their own height) */
-:is(#s-jfd,#s-frr) .jgrid>.jk{align-self:stretch!important;height:auto!important;margin:0!important}
-:is(#s-jfd,#s-frr) .jk{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-#s-frr .jk{padding:10px 12px}
-html[data-theme=dark] :is(#s-jfd,#s-frr) .jk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+#s-jfd .jgrid>.jk{align-self:stretch!important;height:auto!important;margin:0!important}
+#s-jfd .jk{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+html[data-theme=dark] #s-jfd .jk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 #s-jfd .jk.now{border:2px solid var(--sky)}
-:is(#s-jfd,#s-frr) .jk h4{margin:0 0 var(--s1);font-size:var(--fs-md);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-:is(#s-jfd,#s-frr) .jk :is(p,li){margin:0;font-size:var(--fs-sm);line-height:1.5}
+#s-jfd .jk h4{margin:0 0 var(--s1);font-size:var(--fs-md);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#s-jfd .jk :is(p,li){margin:0;font-size:var(--fs-sm);line-height:1.5}
 #s-jfd .jk ul{margin:0;padding-left:18px}
 /* stacked blocks (outside a grid) get a top gap; inside a grid the grid gap does it */
 #s-jfd .jk+.jk,#s-jfd .jgrid+.jk,#s-jfd .jk+.jgrid,#jfdTeam{margin-top:var(--s3)}
-/* student chips with role icon + terrain grade badge (aligned as one pill group) */
-:is(#s-jfd,#s-frr) .chips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-:is(#s-jfd,#s-frr) .jc{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:var(--r-pill);background:rgba(255,255,255,.55);border:1px solid rgba(20,40,70,.08);line-height:1}
-html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
-:is(#s-jfd,#s-frr) .jc .rlic{vertical-align:0;display:block}
-:is(#s-jfd,#s-frr) .jc .chip{margin:0}
-:is(#s-jfd,#s-frr) :is(.jgr,.jsb){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);font-size:11px;font-weight:800;font-style:normal;color:#fff;background:#64748b;
+/* "Mùa này" tab: the team groups sit right under the season card. Each student chip carries its terrain grade badge (S orange,
+   A green) and, when the season has one, the school bonus mark (pink) */
+#s-jfd .jc{display:inline-flex;align-items:center;gap:3px}
+#s-jfd :is(.jgr,.jsb){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);font-size:11px;font-weight:800;font-style:normal;color:#fff;
  flex:none;white-space:nowrap;overflow-wrap:normal!important;word-break:keep-all}
-:is(#s-jfd,#s-frr) .jgr.gS{background:#e8930c}:is(#s-jfd,#s-frr) .jgr.gA{background:#21b37f}
+#s-jfd .jgr.gS{background:#e8930c}#s-jfd .jgr.gA{background:#21b37f}
 #s-jfd .jsb{background:#ff7fa6}
 #s-jfd .jrw td,#s-jfd .jrw th{text-align:center;padding:6px 8px;font-variant-numeric:tabular-nums}
 @media (min-width:901px){
  /* 12 equal columns, one gap, rows 1 : 1 : .55 → every card edge sits on a shared column line
     row 1: TA·GA (6, ≈ 2:1 for the wide boss banners) | Banner (3) | Học sinh (3)
     row 2: PvP | Kế hoạch UE | Cơ chế boss (4 each)
-    row 3: Nhiệm vụ | Joint Firing Drill | Final Restriction Release | Roster (3 each: room for the boss / exercise name + time left) */
+    row 3: Nhiệm vụ (5) | Joint Firing Drill (3, room for the exercise name + time left) | Thẻ EX | locked slot (2 each) */
  #home .tiles{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:1fr 1fr .55fr!important;gap:16px 14px!important;position:relative}
- #home .tiles .tile:not(#tSrv,#tLock,#tFrr) b{font-size:clamp(15px,1.3vw,22px)!important}
- #home .tiles .tile:not(#tSrv,#tLock,#tFrr) small{font-size:12px}
+ #home .tiles .tile:not(#tOrd,#tSrv,#tLock) b{font-size:clamp(15px,1.3vw,22px)!important}
+ #home .tiles .tile:not(#tOrd,#tSrv,#tLock) small{font-size:12px}
  #home .tiles #tRaid{grid-area:1/1/2/7!important}#home .tiles #tBan{grid-area:1/7/2/10!important}#home .tiles #tStu{grid-area:1/10/2/13!important}
  #home .tiles #tPvp{grid-area:2/1/3/5!important}#home .tiles #tUe{grid-area:2/5/3/9!important}#home .tiles #tBoss{grid-area:2/9/3/13!important}
- #home .tiles #tTask{grid-area:3/1/4/4!important}#home .tiles #tLock{grid-area:3/4/4/7!important}#home .tiles #tFrr{grid-area:3/7/4/10!important}
- #home .tiles #tSrv{grid-area:3/10/4/13!important}
+ #home .tiles #tTask{grid-area:3/1/4/6!important}#home .tiles #tLock{grid-area:3/6/4/9!important}
+ #home .tiles #tOrd{grid-area:3/9/4/11!important}#home .tiles #tSrv{grid-area:3/11/4/13!important}
  /* the controller-button marks the game prints above its menu */
  #home .tiles::before{content:"△ ✕ ＋ ○";position:absolute;right:6px;top:-24px;font-size:12px;font-weight:700;letter-spacing:.35em;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(20,40,70,.5)}
 }
-/* phone: the Joint Firing Drill / Final Restriction Release cards show only while a season is open, as small cells (size: LOBBY · PHONE BENTO) */
-@media (max-width:900px){#home :is(#tLock,#tFrr):not(.open){display:none!important}}
+/* phone: the Joint Firing Drill card shows only while a season is open, as a small cell (size: LOBBY · PHONE BENTO) */
+@media (max-width:900px){#home #tLock:not(.open){display:none!important}}
 /* ===== AUTO-COMPACT (desktop, JS adds .cmp only when the text doesn't fit; full text stays in the hover tooltip) =====
    top bar pills -> round icons · lobby card title -> round icon · ammo / armor filter chips -> icon only */
 .tb-res.cmp{gap:6px}
@@ -1025,6 +1006,7 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
 #home .tile.cmp .tlab{display:none}
 #home .tile.cmp .tic{display:grid;place-items:center;align-self:flex-start;width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1;
  background:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,45,80,.25)}
+#home .tile.cmp#tOrd .tic{width:38px;height:38px}
 #home .tile.cmp .tic img.bai{width:28px!important;height:28px!important;margin:0!important;vertical-align:middle}
 html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.45)}
 .sfil .fr.cmp .fb:has(.tag,.ar){padding:4px!important;min-width:40px;justify-content:center}
@@ -1149,9 +1131,9 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
  #home :is(#tRaid,#tBan,#tPvp,#tStu,#tUe) .tbg img[src*="Portrait_Full/"]{position:absolute!important;left:auto!important;right:0!important;top:0!important;
   width:45%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 8%!important;margin:0!important}
  /* small cells: title only, bottom-left, same frosted scrim as before */
- #home :is(#tBoss,#tTask,#tSrv,#tLock,#tFrr){grid-column:auto!important;min-height:84px!important}
+ #home :is(#tBoss,#tOrd,#tTask,#tSrv,#tLock){grid-column:auto!important;min-height:84px!important}
  #home :is(#tBoss,#tTask) .tlab small{display:none!important}
- #home :is(#tLock,#tFrr).open{min-height:84px!important}
+ #home #tLock.open{min-height:84px!important}
 }
 /* ===== BOOT SCREEN (#boot, js/boot.js): loading video over the lobby while it and the Spine load, then a 0.25s CRT switch-off ===== */
 /* touches the real top edge (top:0) and covers the LARGE viewport (lvh), so iOS 26 runs it under the floating Liquid Glass bars;
@@ -1181,6 +1163,40 @@ html.booting body>:not(#boot){visibility:hidden!important}
 }
 /* coin flip: hold, one full turn around the vertical axis, hold */
 @keyframes bflip{0%,25%{transform:perspective(700px) rotateY(0)}75%,100%{transform:perspective(700px) rotateY(360deg)}}
+/* ===== BGM PLAYER (#bgmCtl): desktop in #topbar next to theme button (hover for volume), phone bottom-right above Dock ===== */
+.bgm-ctl{position:relative;flex:none}
+.bgm-btn{position:relative;overflow:visible}
+.bgm-vis{display:flex;align-items:flex-end;justify-content:center;gap:2.5px;height:16px}
+.bgm-vis i{display:block;width:3px;height:6px;border-radius:2px;background:var(--sky);transform-origin:bottom;transition:opacity .2s}
+html[data-theme=dark] .bgm-vis i{background:#a79bff}
+.bgm-ctl:not(.playing) .bgm-vis i{opacity:.42}
+.bgm-ctl.playing .bgm-vis i:nth-child(1){animation:bgmBar .66s ease-in-out infinite alternate}
+.bgm-ctl.playing .bgm-vis i:nth-child(2){animation:bgmBar .48s .15s ease-in-out infinite alternate}
+.bgm-ctl.playing .bgm-vis i:nth-child(3){animation:bgmBar .76s .08s ease-in-out infinite alternate}
+.bgm-ctl.playing .bgm-vis i:nth-child(4){animation:bgmBar .56s .22s ease-in-out infinite alternate}
+.bgm-off{display:none;font-size:17px;line-height:1}
+.bgm-ctl.muted .bgm-vis{display:none}
+.bgm-ctl.muted .bgm-off{display:block}
+@keyframes bgmBar{0%{height:4px}100%{height:16px}}
+.bgm-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:80;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;
+ background:var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),var(--lg-drop);
+ opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .16s,transform .16s;white-space:nowrap}
+.bgm-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.bgm-ctl:hover .bgm-pop,.bgm-ctl:focus-within .bgm-pop,.bgm-ctl.open .bgm-pop{opacity:1;pointer-events:auto;transform:none}
+.bgm-pct{min-width:34px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+#bgmVol{width:104px;margin:0;accent-color:var(--sky);cursor:pointer}
+html[data-theme=dark] #bgmVol{accent-color:#a79bff}
+@media (max-width:900px){
+ .bgm-ctl{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:46;transition:opacity .2s}
+ .bgm-btn{width:44px;height:44px;background:var(--lg-bg)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;
+  box-shadow:var(--lg-rim),var(--lg-drop)!important;border:0!important}
+ .bgm-pop{top:50%;right:calc(100% + 10px);bottom:auto;transform:translate(4px,-50%)}
+ .bgm-pop::before{top:0;bottom:0;left:auto;right:-12px;width:12px;height:auto}
+ .bgm-ctl:hover .bgm-pop{opacity:0;pointer-events:none;transform:translate(4px,-50%)}
+ .bgm-ctl.open .bgm-pop{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+ .hud-tg{bottom:calc(136px + env(safe-area-inset-bottom))!important}
+ body.hud-off .bgm-ctl{opacity:.55}
+}
 @media(prefers-reduced-motion:reduce){#boot .lg{animation:none}}
 /* CRT off: squash to a bright line, then to a dot, then gone */
 #boot.off{animation:crt .25s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}

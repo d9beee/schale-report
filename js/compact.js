@@ -12,9 +12,9 @@
   {sel:'.topbar .tb-res',test:over,
    tip:el=>el.querySelectorAll('.res').forEach(a=>{if(a.dataset.t==null)a.dataset.t=a.title||'';
     const v=[...a.querySelectorAll('b,small')].map(txt).join(' ');a.title=a.dataset.t?`${a.dataset.t}: ${v}`:v;})},
-  // lobby cards (not Joint Firing Drill / Final Restriction Release: their title + time line must stay as text, they have no icon
-  // to swap to): title or sub line cut, or the text taller than the card -> the card's icon in a circle
-  {sel:'#home .tile:not(#tLock,#tFrr)',test:t=>{const l=t.querySelector('.tlab');if(!l||!shown(t))return false;
+  // lobby cards (not Joint Firing Drill: its short title + time line must stay as text, no icon swap): title or sub line cut, or
+  // the text taller than the card -> the card's icon in a circle
+  {sel:'#home .tile:not(#tLock)',test:t=>{const l=t.querySelector('.tlab');if(!l||!shown(t))return false;
     const cs=getComputedStyle(t),room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
     return [...l.children].some(over)||l.offsetHeight>room+1;},
    prep:t=>{if(!t.querySelector('.tic')&&t.dataset.ic)t.insertAdjacentHTML('beforeend',`<span class="tic" aria-hidden="true">${t.dataset.ic}</span>`);},
