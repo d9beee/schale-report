@@ -1740,7 +1740,7 @@ function bossLobby(k){return bossImg(k,'Portrait','').replace(/<img\b/,'<img dat
 // (get_bg.ps1 downloads them, needed for GitHub Pages), the wiki's image server as fallback (hash path read from each file page).
 const LBG={tStu:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],tBoss:['4/41/BG_AbydosRuinArea','0/04/BG_AbydosRuinArea_Night'],
  tTask:['2/29/BG_CityOffice','c/c7/BG_CityOffice_Night'],tLock:['5/59/BG_183LabRoom_Night_Off'],tSrv:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],
- tFrr:['4/41/BG_AbydosRuinArea','0/04/BG_AbydosRuinArea_Night']};
+ tFrr:['BG_AronaRoom_Night2']};
 const bgI=(f,c)=>`<img class="bgi${c}" alt="" loading="lazy" decoding="async" src="BG/${f.split('/').pop()}.jpg" onerror="this.onerror=null;this.src='https://static.wikitide.net/bluearchivewiki/${f}.jpg'">`;
 function lobbyBG(){for(const id in LBG){const g=document.querySelector('#'+id+' .tbg');if(!g||g.querySelector('.bgi'))continue;
  const[d,n]=LBG[id];g.insertAdjacentHTML('afterbegin',n?bgI(d,' day')+bgI(n,' night'):bgI(d,''));}}
@@ -1769,6 +1769,8 @@ jfdTile();
 const frrTile=(()=>{const t=document.getElementById('tFrr');if(!t)return ()=>{};const tag=t.querySelector('.ttag'),sm=t.querySelector('.tlab small');
  const put=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v;};
  return ()=>{const now=new Date(),b=pick('FRR',now,FRR),on=now>=b.S&&now<=b.E,soon=now<b.S;
+  const g=t.querySelector('.tbg'),bk=b.k||b.n;
+  if(g&&g.dataset.p!==bk){g.dataset.p=bk;g.querySelectorAll('img[data-strip]').forEach(x=>x.remove());g.insertAdjacentHTML('beforeend',bossLobby(bk));}
   t.classList.toggle('lock',!on);t.classList.toggle('open',on);
   const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g];
   put(tag,on?'Đang mở':'');

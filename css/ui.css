@@ -424,8 +424,9 @@ html[data-theme=dark] .screen[data-cast="banner"]{background:linear-gradient(180
 /* screens without a student get the same backdrops as their lobby cards (wiki "Background images", local copies in BG/):
    Cơ chế boss + Final Restriction Release = Abydos ruins (Binah's desert, same picture as their lobby cards); night versions in dark mode.
    Thẻ EX is a section inside the boss screen: its card gets the arcade under a frosted veil so the text stays readable. */
-:is(#s-boss,#s-frr).screen{background:#1e2b3e url(../BG/BG_AbydosRuinArea.jpg) center/cover no-repeat fixed}
-html[data-theme=dark] :is(#s-boss,#s-frr).screen{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
+#s-boss.screen{background:#1e2b3e url(../BG/BG_AbydosRuinArea.jpg) center/cover no-repeat fixed}
+html[data-theme=dark] #s-boss.screen{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
+#s-frr.screen{background:#1e2b3e url(../BG/BG_AronaRoom_Night2.jpg) center/cover no-repeat fixed}
 #s-stu.screen,#s-roster.screen{background:#1e2b3e url(../BG/BG_ClassRoom.jpg) center/cover no-repeat fixed}
 html[data-theme=dark] :is(#s-stu,#s-roster).screen{background-image:url(../BG/BG_ClassRoom_Night.jpg)}
 :is(#s-boss,#s-stu,#s-roster,#s-jfd) .pane{background:transparent!important}
@@ -921,7 +922,7 @@ html[data-theme=dark] #home .tile:hover .tbg{box-shadow:0 0 0 1.5px rgba(220,220
 #home .tile .tbg img{transform:skewX(var(--usk)) scale(1.2)}
 /* boss cards (TA·GA, Cơ chế boss): size and place of the Boss_Portrait picture are set per card by fit() (last script, BFACE
    table: the marked face box stays visible, the picture covers the card). Here only what holds before the picture has loaded. */
-#home :is(#tRaid,#tBoss) .tbg img[data-strip]{position:absolute!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none}
+#home :is(#tRaid,#tBoss,#tFrr) .tbg img[data-strip]{position:absolute!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none}
 #home #tRaid .tbg{background:#1e2b3e url(../Spine/rin_wp/assets/Raid_Bg.png) center/cover no-repeat}
 /* text scrim = Apple's progressive blur: the bottom of the picture is frosted (blur + light / dark tint) under the title and the
    frost fades out upward through a gradient mask, no solid colour band */

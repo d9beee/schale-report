@@ -7,7 +7,7 @@
    The SAME table is copied into face_grid.html (BFACE there): marked bosses show "Xong" + their box on that page. */
 const BFACE={Binah:'D I 1 10',Chesed:'G L 1 9',Hod:'E J 2 9',Hovercraft:'G P 2 10',Kaiten:'E Q 2 9',Hieronymus:'F O 2 9',
  Gregorius:'E M 2 9',Geburah:'D L 2 9',Nightmare:'F O 2 9',Shiro:'F P 2 9',Perorodzilla:'F K 1 10',Goz:'G P 1 10',Kurokage:'C I 2 9',
- Yesod:'G O 1 7',Drum:'G L 4 8',Set:'F O 2 5'};
+ Yesod:'G O 1 7',Drum:'G L 4 8',Set:'F O 2 5',Chokmah:'B H 1 8',Tiphareth:'G M 2 8'};
 {const COL='ABCDEFGHIJKLMNOPQRST';
  // box in fractions of the picture: x0 x1 y0 y1
  const box=k=>{const s=BFACE[k];if(!s||s==='full')return[0,1,0,1];const[a,b,t,u]=s.split(' ');
