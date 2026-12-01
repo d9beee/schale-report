@@ -406,12 +406,6 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
   linear-gradient(180deg,#0b1030 0%,#1a2150 45%,#2e3470 56%,#1b2a5c 57%,#121a44 80%,#0b1030 100%) fixed}
 :is(#s-raid,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
-/* Kế hoạch UE (desktop): the room behind Aoi fades into the glass tint toward the right edge of her column, so the clear room
-   and the tinted glass frame no longer meet in a hard vertical line (the tint is drawn under Aoi, she stays bright) */
-@media (min-width:901px){
- #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.38) 92%,rgba(255,255,255,.5))!important}
- html[data-theme=dark] #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(18,20,40,.62) 92%,rgba(18,20,40,.74))!important}
-}
 /* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 (her wallpaper ships no room picture, so a
    bright shop counter in CSS: shelves of light at the top, cool floor below) */
 .screen[data-cast="pvp"]{background:#1e2b3e url(../Spine/ws_2959842788/assets/Week_Bg.png) center/cover no-repeat fixed}
@@ -630,7 +624,9 @@ html:has(.gm.on){overflow:hidden}
  /* the room is shifted up, and its height must not follow the browser toolbar: 100dvh grew / shrank while Safari's bar collapsed
     on a swipe, and the Spine camera is a fixed 1620 units tall, so the room and Arona / Plana zoomed with it. lvh (vh on older browsers)
     is the fallback; js/app.js then locks the height + offset in pixels (re-measured only when the width changes) */
- #lobbyScene{top:-18vh;height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px))}
+ #lobbyScene{top:-18vh;height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px));
+  /* the room ends one screenful down: its last 22% fades into the page colour (same fade as the other rooms), no hard edge */
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
  /* room picture = a layer INSIDE the page (like the lobby room), not a fixed overlay: iOS Safari resized / clipped fixed layers
