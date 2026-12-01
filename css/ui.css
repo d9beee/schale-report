@@ -627,7 +627,9 @@ html:has(.gm.on){overflow:hidden}
  .cast.talk .l2d{left:0;right:0;top:0;height:100%}
  .cast.talk .dlg,#home .cast.lobby .dlg{left:10px;right:10px;bottom:10px}
  #home .cast.lobby{height:58vh}
- #lobbyScene{top:-18vh}
+ /* the room is shifted up, and its height must not follow the browser toolbar: 100dvh grew / shrank while Safari's bar collapsed
+    on a swipe, and the Spine camera is a fixed 1620 units tall, so the room and Arona / Plana zoomed with it. lvh (vh on older browsers) never changes */
+ #lobbyScene{top:-18vh;height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px))}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
  .screen:not(#home)::before{content:"";position:fixed;left:0;right:0;top:var(--tb);bottom:0;z-index:-1;pointer-events:none;

@@ -1921,7 +1921,8 @@ function drawGrid(FX,cast,el,g){if(!g||!el)return;const r=el.getBoundingClientRe
  window.lobbySay=t=>say(t);
  // neither Arona nor Plana could load: Hina's static portrait covers the lobby
  window.lobbyFallback=()=>{if(L.querySelector('.cpor'))return;L.insertAdjacentHTML('afterbegin',porImg(who,'cpor'));
-  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${who.split(' ')[0]} · giữ &amp; kéo ở má để véo`;say(P.login[0]);};
+  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${who.split(' ')[0]} · giữ &amp; kéo ở má để véo`;say(P.login[0]);
+  window.lobbyReady&&lobbyReady();};
  say('Đang kết nối Shittim Chest…');
  addEventListener('hashchange',()=>{if(document.getElementById('home').classList.contains('on'))say(draw('body'));});
 })();
@@ -2229,6 +2230,8 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
+   // tell the boot screen the room is on screen (two frames = the player has drawn once)
+   requestAnimationFrame(()=>requestAnimationFrame(()=>window.lobbyReady&&lobbyReady()));
    const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.day?3:4),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?4:k];
    st.clearTracks();st.setAnimation(0,'Idle_background_00',true);if(has(`Idle_0${k}`))st.setAnimation(1,`Idle_0${k}`,true);
    const side=S.day&&k===0?`Idle_1${k2+1}`:peek?'Idle_11':null;if(side&&has(side))st.setAnimation(4,side,true);
@@ -2239,7 +2242,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    tok.wake=()=>{if(tok.out)return;tok.out=true;clearInterval(loop);au&&au.pause();
     const T=(t,n)=>{if(has(n))st.addAnimation(t,n,false,0);};T(2,`Idle_0${k}_Touch_M`);T(3,`Idle_0${k}_Touch_A`);if(side){T(5,`${side}_Touch_M`);T(6,`${side}_Touch_A`);}
     seq(ent.exit[rnd(ent.exit.length)],()=>{st.setAnimation(0,'Idle_background_00',true);[1,2,3,4,5,6].forEach(t=>st.setEmptyAnimation(t,0));setTimeout(reveal,500);});};})
-  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();});
+  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();window.lobbyReady&&lobbyReady();});
   return true;}
  // lobby touch handler asks first: while a scene intro is waiting, the touch wakes the room instead of the (hidden) student
  window.sceneWake=()=>{if(!SW)return false;if(SW.wake)SW.wake();return true;};
