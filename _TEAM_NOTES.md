@@ -12,16 +12,7 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 
 ## Việc còn dở (01/12, sau 5 lượt sửa giao diện theo `artifacts/opti`)
 
-- **Dọn code lượt 1 (01/12, `clean1`):** đã xóa CSS MomoTalk (`.aro*`, `.msg*`), CSS `.hero*` + dark `.hero`, mục lục `nav.toc` (CSS dark + JS IntersectionObserver), mọi `clip-path` góc cắt ở khối CSS cũ (đã bị `body *:not(.zmove){clip-path:none!important}` tắt; rule đó GIỮ vì chặn clip-path lạ, `.zmove` vẫn dùng clip-path khi phóng màn), lưới đỏ A1…T16 (`drawGrid`, `L2D[].grid`, CSS `.zb.zgrid`; phần tính vùng chạm Sora `C.gz` giữ lại), ghi chú TEMP Safari. Người dùng chọn giữ các file `ui.css.backup-…`, `spr_test.html`, `face_grid.html` trên repo.
-- **Dọn code lượt 2 (01/12, `clean2`, chỉ `ui.css`):** `--navy/--ylw/--ylw2` chỉ khai báo 1 lần (khối BA DESIGN LANGUAGE); gộp `.go`, `.bpick` (sáng + tối), `.tile .ttag`, `.gid .pin` về một chỗ với đúng giá trị đang có hiệu lực; bỏ `border-radius:999px` của `.ttag/.ntag/.gid .pin/.res` và `.tile .ttag{transform}` (bị rule nghiêng `!important` / khối LOBBY TILES đè); bỏ `.cast.lobby{height:210px}` (bị `#home .cast.lobby{58vh}` đè) và nền `.cast.day .l2d .spn` (bị `background:transparent!important` của sảnh đè). Chưa kiểm `.cast .bubble` (không tìm được trong JS vì công cụ tìm kiếm bị chặn) nên giữ. CODEMAP cần chạy lại `make_map.ps1` (người dùng chạy).
-- `clean3`: nhãn trạng thái ô sảnh (`#home .tile .ttag`, `--bb`) đổi từ `#ffd84a` (vàng bộ cũ) sang `var(--ylw)` để cùng màu vàng với mọi chỗ khác (người dùng báo lệch). Mọi màu vàng mới phải dùng `var(--ylw)`, không viết mã màu riêng.
-- ~~Màn Kế hoạch UE: nền phòng dừng đột ngột~~ đã sửa 01/12 bằng dải chuyển màu sau Aoi, rồi **người dùng bỏ (01/12): thấy không hợp, xóa hẳn dải đó**. Không thêm lại.
-- Nền mờ lúc mở trang (01/12, đã sửa, máy tính người dùng xác nhận): `js/boot.js` tắt màn chờ khi `#lobbyCast` có canvas, mà canvas đó được tạo ẩn và cảnh phòng Spine không được đợi → lộ nền trời CSS + ô kính mờ. Giờ `boot.js` định nghĩa `window.lobbyReady()`, `app.js` gọi nó khi cảnh phòng vẽ xong khung đầu (hoặc lỗi / ảnh tĩnh dự phòng); vẫn giữ mốc tối đa 6 s.
-- Sảnh điện thoại phóng to khi vuốt (01/12, đã sửa, chờ thử trên iPhone sau khi đẩy lên): `#lobbyScene` cao `100dvh` đổi theo thanh Safari, camera Spine cố định 1620 đơn vị chiều cao → phòng và Arona/Plana to ra. Rin/Sora không bị vì khung `.cast.talk` cao `min(56vh,520px)` (vh không đổi). Sửa: trên ≤900px `#lobbyScene` cao `100lvh - --tb`. **Lượt 1 (lvh) FAIL trên iPhone** (người dùng: vẫn phóng to, chỉ bình thường khi thanh địa chỉ để thu nhỏ cố định). Lượt 2: `js/app.js` (ngay sau chỗ tạo `#lobbyScene`) khóa `height` + `top` bằng px, chỉ đo lại khi chiều rộng đổi; CSS lvh giữ làm dự phòng. **PASS trên iPhone (người dùng xác nhận 01/12, mở bằng `?t=2` để tránh cache).** Chưa rõ lượt 1 fail do lvh hay do Safari giữ `index.html` cũ (GitHub Pages cache ~10 phút); không cần thử lại vì lượt 2 chạy được.
-- Nền phòng các màn khác (≤900px) phóng to theo thanh địa chỉ (01/12, đã sửa, chờ thử): `.screen:not(#home)::before` fixed `top:var(--tb);bottom:0` + `cover` → đổi `bottom:0` thành `height:calc(var(--rh,100lvh) - var(--tb))`; `--rh` do khối khóa sảnh trong `js/app.js` đặt = chiều dài màn hình thiết bị theo hướng hiện tại (≥ cửa sổ), chỉ đo lại khi chiều rộng đổi. Lớp vẫn chạm đáy để Safari lấy mẫu như cũ.
-- Hở dải đáy ở cả sảnh lẫn màn khác (01/12, người dùng báo): khóa cũ lấy chiều cao lúc thanh địa chỉ đang to, thanh thu lại thì lộ nền. Giờ sảnh và `--rh` cùng dùng H = max(cửa sổ, chiều dài màn hình thiết bị theo hướng hiện tại) → phòng sảnh hơi to hơn trước một chút nhưng cố định. Chờ thử.
-- **Lượt `rh1` (lớp fixed + height px) FAIL trên iPhone** (đã xác nhận commit fefd074 có trên Pages): hình vẫn to/nhỏ theo thanh địa chỉ ở mọi màn có phòng, kèm vạch trắng ở thanh địa chỉ (giống lỗi loading cũ). Kết luận: Safari iOS 27 beta tự đổi kích thước / cắt lớp `position:fixed` theo thanh địa chỉ, đặt px cũng không giữ được. Sảnh không bị vì phòng ở đó là lớp absolute trong trang.
-- **Lượt `rh2` (người dùng chọn):** `.screen:not(#home)::before` đổi sang `position:absolute` trong `.screen` (position:relative), cao `--rh - --tb`, mask mờ dần 78%→100%. Phòng cuộn theo trang như sảnh; cuộn sâu thấy nền trang. Không còn lớp fixed chạm đáy → thanh Safari lấy màu nền `body`. **PASS trên iPhone (người dùng xác nhận 01/12): hết scale.** Người dùng giữ mức mờ 78%→100%. Sảnh (≤900px) cũng được thêm cùng mask đó trên `#lobbyScene` (`rh3`); Arona/Plana ở lớp `#lobbyCast` riêng nên không bị mờ.
+- ~~Màn Kế hoạch UE: nền phòng dừng đột ngột~~ đã sửa 01/12 (dải chuyển màu ở mép phải cột Aoi, `#s-ue.screen .cast`).
 - Hình Neru (Bunny) (Meta PvP S11, nhóm Tank): đã kiểm 01/12. API ghi đúng tên `Neru (Bunny)`, mã `neru_bunnygirl`, SchaleDB `10026`, cả 2 hình `collection/10026.webp` và `portrait/10026.webp` đều có. Không cần sửa tên. Hình sẽ tự tải khi bản `scripts/fetch_images.mjs` mới (quét tên trong `js/app.js`) được đẩy lên và workflow chạy. Ghi chú cũ "API đặt tên khác" là SAI: lúc đó Dia tự đoán mã `neru_bunny` thay vì tra trang học sinh.
 
 ## Quy tắc nguồn dữ liệu game (người dùng chốt 01/12/2026)
@@ -402,3 +393,37 @@ Không nhận các câu “chỉ cần đổi CSS là được” nếu không c
 ## Codex: lưu ý bộ bắt link boss (01/12/2026)
 
 Bộ bắt click link boss phải lọc theo `[data-k]`, nếu không sẽ chặn mọi nút `.go` (đã gây lỗi nút Đi tới ở Nhiệm vụ).
+
+## Dia: ô Final Restriction Release ở sảnh (01/12/2026)
+
+- Người dùng báo "mất card FRR". Bản làm việc và bản `main` (commit manami-2) đều chỉ còn ô TA/GA; ghi chú trong `fillShell` vẫn nhắc "TA, GA and Limit Break Raid", tức FRR đã bị gỡ từ trước. Không rõ lượt nào gỡ.
+- Người dùng chọn: **ô FRR riêng ở sảnh**, KHÔNG thêm thẻ FRR vào màn TA/GA.
+- `index.html`: ô `#tFrr` (cạnh `#tLock`, cùng kiểu .lock/.open + ổ khoá). `js/app.js`: mảng `FRR` (cạnh `JFDG`) + `frrTile()` (sau `jfdTile()`, kiểm mỗi phút). Ô có `data-k="Set"` khi mùa Set mở → bấm mở thẳng trang Set (bộ bắt click boss đã thêm `#tFrr[data-k]`); Chokmah / Tiphareth chưa có trang boss nên mở danh sách Cơ chế boss.
+- Lịch: ba.joexyz.online/global/roadmap (UTC, đọc 01/12): Set Light Ngoài trời 11/11→07/12 18:59 · Chokmah Special Ngoài trời 09/12→04/01 18:59 · Tiphareth Heavy Trong nhà 06/01→08/02 18:59. Dự đoán theo JP, chưa xác nhận trong game (ghi trong tooltip). `update_live.mjs` CHƯA lấy FRR: hết lịch thì phải thêm tay.
+- `css/ui.css`: hàng 3 desktop = Nhiệm vụ 3 · JFD 3 · FRR 3 · Roster 3 (người dùng yêu cầu **xoá ô Thẻ EX** ở sảnh, FRR to bằng Nhiệm vụ / JFD); phone = ô nhỏ, ẩn khi không có mùa (giống JFD). Màn `#order` (Thẻ EX) vẫn còn, vào từ link "cách đọc" trong trang boss. `compact.js` bỏ qua `#tFrr` như `#tLock`. Cache key `ui …-frr2`, `app …-frr2`, `compact 20261201-frr2`.
+
+## Dia: lời thoại Arona/Plana so với Blue Archive Wiki (01/12/2026)
+
+- Nguồn: https://bluearchive.wiki/wiki/Arona/audio và https://bluearchive.wiki/wiki/Plana/audio (người dùng gửi).
+- Sảnh (`VO_A`, `VO_P`, `SCN_A`, `SCN_SPOIL`, `SCN_P` trong `js/app.js`) đã dùng HẾT các câu `Work_*` có tiếng trên 2 trang này.
+- Lỗi đã sửa: cảnh Plana mở tủ (`SCN_P[0].talk`), câu thứ 2 "Ra là cấu trúc như thế" phát nhầm file `Cabinet_Talk_1`, giờ trỏ về `NP0035_Work_Cabinet_Talk_2`. Cache key app.js `…-opti6-cab2`.
+- Chưa chắc máy có file `np0035_work_cabinet_talk_2.mp3` (wallpaper có thể thiếu): `check_cabinet_voice.ps1` (ở `work/`) kiểm tra, chỉ khi thiếu mới đọc link thật trên trang wiki rồi tải mp3; log `check_cabinet_voice.log`.
+- Câu chưa dùng (người dùng chọn CHƯA thêm): Arona `Attendance_Enter_1–4`, `AttendanceEvent*` (lễ / kỷ niệm, nhiều câu chỉ có tiếng Nhật), `Academy_*`, `EventArchive_*`, `SchoolDungeon_*`; Plana `MultiFloorRaid_*` = 制約解除決戦 = **Final Restriction Release (FRR)** trên Global (wiki EN gọi "Limit Break Assault"); web đã viết tắt FRR ở các chỗ khác (Set, Tiphareth). Các câu `R53_*` trên wiki để trống, không dùng được.
+
+## Dia: màn Final Restriction Release riêng (#s-frr, 01/12/2026, khung đợt 1)
+
+- Người dùng chọn: màn riêng như TA/GA, **Plana trực**, làm khung trước. Đợt này: thẻ mùa + lịch, luật riêng FRR. Đợt sau: đội gợi ý theo roster, cơ chế Chokmah / Tiphareth (tra Game8 JP trước).
+- **Thay mục trên:** ô `#tFrr` giờ là `href="#frr"` mở màn FRR, KHÔNG còn `data-k`; bộ bắt click boss trở lại `.bl[data-k],.go[data-k]` (bỏ `#tFrr`).
+- `index.html`: màn `#s-frr` (`data-cast="frr"`) ngay sau `#s-raid`; khung `#fgrid` (2 thẻ), `#fsched` (lịch), `#fupd`.
+- `js/app.js`: `FRR_RULE` + `renderFrr()` (sau `frrTile`), đếm ngược mỗi giây chỉ khi màn mở. `CAST.frr`, `TK.frr='Plana'`, `CH.PlanaF` (cùng rig NP0035_spr của sảnh, `host:'#s-frr .l2d'`). `stageTalk({sc:'#s-frr'…})` sau Momoka: thoại dùng 5 câu `NP0035_Work_Talk_*` đã có trên máy (câu `MultiFloorRaid_*` chưa tải), không có cảnh mở đầu. `HELP['s-frr']` cho nút "?".
+- `css/ui.css`: nền Abydos (ngày / đêm) chung với `#s-boss`; `#s-frr` vào 2 luật khung trong suốt + ẩn `::before/::after` như `#s-raid`; `#frr` thẻ cao bằng nhau, nút `.go` / dòng "đang tra" dính đáy; `.frule .rl`.
+- Cache key: `ui …-frr3`, `app …-frr3`.
+
+## Tiếp nối FRR đợt 2: cơ chế Chokmah & Tiphareth (01/12/2026)
+
+- Đã tra **Game8 JP** (`670860` Chokmah Special, `661479` Chokmah Heavy, `707231` Tiphareth Heavy, `684454` Tiphareth Elastic) và bổ sung đầy đủ vào `js/app.js`:
+  - `BOSS_KEYS`: thêm `'Chokmah'`, `'Tiphareth'`; bổ sung `BK` cho `Saori (Swimsuit)`, `Reijo`, `Aoba`.
+  - `BOSSES3`: thêm mục **Chokmah** (Reactor & DoT, vật cản chặn đòn, phá Ballista phía sau bằng EX để trói + chắc chắn chí mạng + hồi Cost) và **Tiphareth** (Tank di chuyển, bom dính Lõi trái, khóa mục tiêu Lõi giữa, khiên cả đội phản tên lửa Lõi phải, DPS AoE + đơn mục tiêu).
+  - `GUIDE`: thêm diễn biến trận (`fl`) và vai trò từng học sinh (`ro`) cho `Chokmah` và `Tiphareth`.
+  - `FRR`: gắn `k:'Chokmah'` và `k:'Tiphareth'` để bấm từ thẻ mùa/lịch FRR mở thẳng trang cơ chế boss.
+- Đã nâng cache key `js/app.js` ở `index.html` lên `…-frr4` và chạy `make_map.ps1` cập nhật `CODEMAP_lines.md`.

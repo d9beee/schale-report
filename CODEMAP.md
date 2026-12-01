@@ -15,8 +15,9 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 |---|---|---|
 | Thanh trên cùng | `id="topbar"` | logo, tiêu đề, nút ?, ô số liệu, sáng/tối, nút nhà |
 | Dock điện thoại | `id="dock"` | 5 nút dưới cùng |
-| Sảnh + các ô | `id="home"` | ô: `tRaid` `tBan` `tPvp` `tStu` `tUe` `tBoss` `tOrd` (Thẻ EX) `tTask` `tSrv` (Roster) `tLock` (JFD) |
+| Sảnh + các ô | `id="home"` | ô: `tRaid` `tBan` `tPvp` `tStu` `tUe` `tBoss` `tTask` `tSrv` (Roster) `tLock` (JFD) `tFrr` (FRR) |
 | TA / GA | `id="s-raid"` | |
+| Final Restriction Release | `id="s-frr"` | dữ liệu `const FRR=` · `FRR_RULE` · `function renderFrr` · Plana `stageTalk({sc:'#s-frr'` |
 | Banner | `id="s-banner"` | |
 | PvP | `id="s-pvp"` | |
 | Kế hoạch UE | `id="s-ue"` | |

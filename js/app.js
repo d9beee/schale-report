@@ -411,8 +411,8 @@ const BK={
  'Eimi (Swimsuit)':'Shiro (né Kuro)','Eimi':'Drum Crab (tank)','Mimori':'Geburah (di chuyển)','Kirino (Swimsuit)':'Shiro (vật cản)',
  'Mine':'Gregorius (tank)','Mine (Pop Idol)':'Geburah (di chuyển)','Asuna (School)':'Geburah','Niko':'Drum Crab (giải debuff)',
  'Erika':'Drum Crab (giải debuff)','Mari':'Drum Crab (giải debuff)','Cherino':'Chesed','Kotama (Camp)':'Hod','Kanna (Swimsuit)':'Binah',
- 'Hina':'Kurokage (AoE giáp Light)','Shun':'Binah'};
-const BOSS_KEYS=['Binah','Chesed','Hod','Hovercraft','Kaiten','Hieronymus','Gregorius','Geburah','Nightmare','Shiro','Perorodzilla','Goz','Kurokage','Yesod','Drum','Set'];
+ 'Hina':'Kurokage (AoE giáp Light)','Shun':'Binah','Saori (Swimsuit)':'Chokmah (DoT Chill)','Reijo':'Chokmah (buff DoT)','Aoba':'Tiphareth (tank di chuyển)'};
+const BOSS_KEYS=['Binah','Chesed','Hod','Hovercraft','Kaiten','Hieronymus','Gregorius','Geburah','Nightmare','Shiro','Perorodzilla','Goz','Kurokage','Yesod','Drum','Set','Chokmah','Tiphareth'];
 const bkLinks=s=>s.split(' · ').map(p=>{const k=p.trim().split(' ')[0];
  return BOSS_KEYS.includes(k)?`<a class="bl" data-k="${k}" title="Xem boss ${k}">${p}</a>`:p}).join(' · ');
 const bkLine=n=>BK[n]?`<div class="bk">🎯 ${bkLinks(BK[n])}</div>`:'';
@@ -597,7 +597,25 @@ const BOSSES3=[
       ['warn','Vortex of Blue Lightning (tầng 75+)','390% ATK cả đội (trừ cột), thanh sét tăng mạnh. Từ tầng 100: khi ATG từ 66%, đòn này và Roar of Blue Thunder đánh thêm 450% vào cột nhiều máu nhất.','Healer AoE hồi liên tục; giữ máu cột.'],
       ['tip','Đánh thường nảy 6 lần','Mỗi đòn 170% ATK, nảy sang người chưa bị trúng, tối đa 6 người. Từ tầng 50 nên mang Striker giáp Special / Elastic.','']],
   k:['Kokona','Hoshino (Swimsuit)','Suzumi (Magical)','Shiroko (Swimsuit)'],
-  s:'Healer AoE nguồn gợi ý: Atsuko, Shigure (Hot Spring), Hanako, Natsu (Band). Mùa Light mang DPS Explosive, mùa Special mang DPS Mystic.'}];
+  s:'Healer AoE nguồn gợi ý: Atsuko, Shigure (Hot Spring), Hanako, Natsu (Band). Mùa Light mang DPS Explosive, mùa Special mang DPS Mystic.'},
+ // Final Restriction Release: Chokmah (Game8 JP 670860 Special / 661479 Heavy, read 01/12/2026)
+ {n:'Chokmah',a:['special','heavy'],v:1,atk:'M',t:'Ngoài trời',d:5,time:'4:30',
+  ph:'Final Restriction Release (chế độ riêng, không thuộc TA/GA): leo tầng 1 → 124, giáp đổi giữa Special và Heavy theo mùa. Từ tầng 50 (Heavy) / 75 (Special) boss bắn Mystic.',
+  sk:[['must','Thanh Reactor & Sát thương theo thời gian (DoT)','Dưới thanh máu là thanh Reactor: <b>chỉ giảm khi trúng DoT</b> (Chill, Burn, Poison, Electrocute…). Giảm Reactor giúp boss <b>tăng sát thương và tỉ lệ chí mạng nhận vào</b>.','Bắt buộc mang người gây DoT: mùa Special dùng <b>Saori (Swimsuit)</b>, Azusa (Swimsuit), Chise, Saya; mùa Heavy dùng Marina (Qipao), Meru, Iori (Swimsuit). <b>Reijo</b> tăng mạnh damage Chill/Poison (dùng trước khi gắn DoT).'],
+      ['must','Vật cản (Cover) chặn đòn','Đòn đánh của Chokmah gây sát thương chí mạng nếu trúng trực tiếp vào học sinh. Vật cản <b>chặn hoàn toàn</b> các đòn này.','Đặt vật cản bằng <b>Hoshino (Armed)</b>, <b>Kirino (Swimsuit)</b>, Mimori (Swimsuit) hoặc Shizuko.'],
+      ['must','Phá máy bắn đá (Ballista) phía sau đội','Giữa trận xuất hiện Ballista ở phía sau đội (bên trái màn hình); <b>chỉ skill EX mới đánh trúng được</b>.','Phá Ballista để <b>trói Chokmah</b>, nhận <b>100% chắc chắn chí mạng</b> cả đội và <b>hồi lượng lớn Cost</b> — dồn hết EX vào lúc này.']],
+  k:['Saori (Swimsuit)','Reijo','Hoshino (Armed)','Kirino (Swimsuit)'],
+  s:'Mùa Special dùng DPS Mystic (Shiroko*Terror); mùa Heavy dùng DPS Piercing (Neru (School), Mika).'},
+ // Final Restriction Release: Tiphareth (Game8 JP 707231 Heavy / 684454 Elastic, read 01/12/2026)
+ {n:'Tiphareth',a:['heavy','elastic'],v:1,atk:'P',t:'Trong nhà',d:5,time:'4:30',
+  ph:'Final Restriction Release (chế độ riêng, không thuộc TA/GA): leo tầng 1 → 124, giáp đổi giữa Heavy và Elastic theo mùa. Từ tầng 50 boss bắn Piercing.',
+  sk:[['must','Tank có kỹ năng di chuyển','Cần liên tục dời đội giữa <b>lõi trái và lõi phải</b> để xử lý bom dính và khóa mục tiêu.','Bắt buộc mang tank di chuyển: <b>Aoba</b> (giáp Light rất hợp), Mine, <b>Yuuka (Track)</b> hoặc Hoshino (Armed).'],
+      ['must','Bom dính (Lõi trái)','Lõi trái thả bom dính lên học sinh tầm bắn ngắn nhất rồi bật khiên xanh.','Dời người bị dính bom <b>về phía Lõi trái</b>: bom nổ gây sát thương lớn và <b>dọn sạch lính</b>.'],
+      ['warn','Khóa mục tiêu (Lõi giữa)','Lõi giữa khóa mục tiêu lên 1 học sinh và chuẩn bị tung đòn diện rộng.','Dời học sinh bị khóa mục tiêu <b>sang Lõi trái hoặc Lõi phải</b> để chuyển sát thương sang lõi đó.'],
+      ['must','Khiên cả đội phản tên lửa (Lõi phải)','Lõi phải phóng loạt tên lửa vào đội.','<b>Bật khiên cả đội trước khi tên lửa chạm</b> để phản sát thương ngược lại (<b>Yuuka (Track)</b>, Erina, Eimi (Swimsuit), Kaede).'],
+      ['tip','Cần cả DPS AoE và đơn mục tiêu','Trận gọi nhiều đợt lính cùng lúc với boss chính.','Mang ít nhất 2 DPS đúng hệ: mùa Heavy dùng <b>Mika</b>, Yukari (Swimsuit), Momoi; mùa Elastic dùng <b>Nozomi</b>, <b>Mika (Swimsuit)</b>, <b>Saori (Dress)</b>, Hanako (Swimsuit).']],
+  k:['Aoba','Yuuka (Track)','Nozomi','Mika'],
+  s:'Từ tầng 50 boss bắn Piercing: ưu tiên Striker giáp Light hoặc Elastic.'}];
 
 // damage multiplier: attacker ammo -> defender armor
 const MTX={E:{light:200,heavy:100,special:50,elastic:50,composite:100},P:{light:50,heavy:200,special:100,elastic:100,composite:100},
@@ -716,7 +734,22 @@ const GUIDE={
   'Kéo thanh sét về 0 để có cầu xanh (+30% damage cả đội). Giữ máu cả đội vì ATG từ 66% boss đánh mạnh thêm 80%.',
   'ATG đầy: Thunder Spear of Rage rồi boss choáng 24 giây, cả trận chỉ 1 lần. Xả toàn bộ buff vào lúc này.'],
   ro:{'Kokona':'Healer đơn mục tiêu số 1: EX hồi đầy cột ngay; giáp Special hợp từ tầng 50.','Hoshino (Swimsuit)':'Buff ATK vùng và hiệu quả Explosive (mùa Light).',
-  'Suzumi (Magical)':'Buff ATK và Basics Proficiency (đánh thường, Normal Skill) đúng thứ Set nhận đủ damage.','Shiroko (Swimsuit)':'Sub skill Cost Recovery, giảm DEF, phá cầu đỏ bằng EX.'}}};
+  'Suzumi (Magical)':'Buff ATK và Basics Proficiency (đánh thường, Normal Skill) đúng thứ Set nhận đủ damage.','Shiroko (Swimsuit)':'Sub skill Cost Recovery, giảm DEF, phá cầu đỏ bằng EX.'}},
+ Chokmah:{fl:['Mang người gây DoT (Chill, Burn, Poison…) để kéo thanh Reactor xuống, giúp boss nhận nhiều sát thương và dễ chí mạng hơn.',
+  'Dùng Reijo trước khi gắn Chill/Poison để tăng mạnh sát thương DoT.',
+  'Đặt vật cản (Cover) chắn trước đội hình: vật cản chặn hoàn toàn đòn đánh chí mạng của Chokmah.',
+  'Khi máy bắn đá (Ballista) xuất hiện phía sau đội, dùng skill EX phá ngay (đòn thường không trúng).',
+  'Phá xong Ballista: Chokmah bị trói, cả đội chắc chắn chí mạng và hồi nhiều Cost — dồn toàn bộ buff và EX vào lúc này.'],
+  ro:{'Saori (Swimsuit)':'Gây Chill diện rộng kéo thanh Reactor (gần như bắt buộc ở mùa Special).','Reijo':'EX tăng damage Chill/Poison (dùng trước khi gắn DoT) + SS tăng hồi Cost.',
+   'Hoshino (Armed)':'Đặt vật cản chặn đòn cho cả đội (dạng tank).','Kirino (Swimsuit)':'Đặt vật cản từ slot Special (nhiều tầng).','Shiroko*Terror':'DPS Mystic chính ở mùa Special.','Neru (School)':'DPS Piercing chính ở mùa Heavy.'}},
+ Tiphareth:{fl:['Mang tank có kỹ năng di chuyển để dời đội giữa Lõi trái và Lõi phải.',
+  'Khi Lõi trái thả bom dính lên người tầm bắn ngắn nhất: dời người đó về phía Lõi trái để bom nổ dọn sạch lính.',
+  'Khi Lõi giữa khóa mục tiêu lên 1 học sinh: dời người đó sang Lõi trái hoặc Lõi phải để chuyển sát thương sang lõi.',
+  'Khi Lõi phải chuẩn bị phóng tên lửa: bật khiên cả đội trước lúc chạm để phản sát thương.',
+  'Mang đủ cả DPS AoE (dọn lính) lẫn DPS đơn mục tiêu (dồn boss) đúng hệ đạn của mùa.'],
+  ro:{'Aoba':'Tank di chuyển giáp Light, hợp nhất cho Tiphareth.','Yuuka (Track)':'Vừa dời đội né đòn/chạy lõi vừa cấp khiên cả đội phản tên lửa.',
+   'Nozomi':'DPS Sonic đơn mục tiêu hàng đầu cho mùa Elastic.','Mika':'DPS Piercing đơn mục tiêu chính cho mùa Heavy.',
+   'Saori (Dress)':'DPS AoE Sonic rất mạnh ở mùa Elastic.','Erina':'Cấp khiên và buff ATK cho Tiphareth.'}}};
 function guide(b){const g=GUIDE[b.n.split(' ')[0]]||{fl:[],ro:{}};const A=AM[b.atk];
  const off=b.a.map(a=>`<div class="gr"><span class="ar ${AR[a][0]}">${AR[a][1]}</span><span class="arrow">nhận</span><div class="gl">${Object.keys(AM).map(k=>`<span class="gi"><span class="tag ${AM[k][0]}">${AM[k][1]}</span>${pcA(MTX[k][a])}</span>`).join('')}</div></div>`).join('');
  const arms=['light','heavy','special','elastic','composite'];
@@ -804,7 +837,7 @@ if(LV)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find
  if(!a.length)return;const B=BOSSES3.find(b=>keyOf(b)===k);
  SCHED.push({m:r.m,k,n:B?B.n:r.b,a,s:r.s,e:r.e,x:'Tự thêm theo lịch dự đoán của ba.joexyz.online'});});
 // modes shown as cards / ranked for the lobby: key -> card title, short label for text. Only TA and GA: Set belongs to
-// Final Restriction Release, a separate mode, so it is not scheduled here (its guide stays in Cơ chế boss)
+// Final Restriction Release, a separate mode: it has its own lobby card (FRR / frrTile), its guide stays in Cơ chế boss
 const MODES=[['TA','TOTAL ASSAULT','Total Assault'],['GA','GRAND ASSAULT','Grand Assault']];
 const VN=d=>d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const left=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=s%60;
@@ -830,6 +863,13 @@ const JFD=[
  {m:'JFD',t:'Escort',a:'heavy',g:'urban',s:'2027-01-19T11:00:00+09:00',e:'2027-01-26T03:59:59+09:00',p:1,u:1}];
 // terrain -> name (card tooltip, guide screen, task text)
 const JFDG={indoor:'Trong nhà',outdoor:'Ngoài trời',urban:'Đô thị'};
+// ===== Final Restriction Release (Global name of 制約解除決戦, wiki EN "Limit Break Assault"), lobby card #tFrr =====
+// Global schedule: ba.joexyz.online/global/roadmap, "Final Restriction Release" row (read 01/12/2026), times UTC. Predicted from the
+// JP order, not confirmed in game. k = BOSSES3 key when the site has a boss page (only Set), a = armor (AR key), g = terrain (JFDG key).
+const FRR=[
+ {m:'FRR',k:'Set',n:'The Fury of Set',a:'light',g:'outdoor',s:'2026-11-11T02:00:00Z',e:'2026-12-07T18:59:00Z'},
+ {m:'FRR',k:'Chokmah',n:'Chokmah',a:'special',g:'outdoor',s:'2026-12-09T02:00:00Z',e:'2027-01-04T18:59:00Z'},
+ {m:'FRR',k:'Tiphareth',n:'Tiphareth',a:'heavy',g:'indoor',s:'2027-01-06T02:00:00Z',e:'2027-02-08T18:59:00Z'}];
 // JFD seasons from data/live.js: a hand-written season keeps its rules and only takes the newer dates; a new one is
 // added as predicted (p:1) and not checked (u:1). The API calls Assault "Destruction" (assumed, Game8 突破演習).
 // The 4 type names are written here because JTYPE is defined further down (it cannot be read yet at this point).
@@ -1525,6 +1565,7 @@ const stuMO=new MutationObserver(ms=>ms.forEach(m=>wrapStu(m.target)));
 // ===== game shell: one screen at a time (hash = screen or a section inside it), student + line on the left =====
 const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mình bắt đầu từ đâu?'],
  raid:['Kisaki','Lịch Total Assault và Grand Assault đã có. Xem cơ chế boss trước khi vào trận nhé.'],
+ frr:['Plana','Xác thực hoàn tất. Chào mừng Sensei đến Final Restriction Release.'],
  banner:['Ibuki (Swimsuit)','Banner mới nè Sensei! Xem có nên quay không rồi hẵng tiêu pyroxene nha~'],
  pvp:['Shiroko (Swimsuit)','...Đánh hết 5 vé rồi hãy bấm nhận thưởng ngày.'],
  ue:['Seia','Eligma có hạn, Sensei. Chi theo đúng lịch raid sắp tới.'],
@@ -1532,8 +1573,8 @@ const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mì
  students:['Hanako (Swimsuit)','Cả 216 học sinh đều ở đây. Bấm vào ai cũng xem được hồ sơ ạ.'],
  boss:['Hoshino (Armed)','Đọc kỹ mấy dòng "Bắt buộc" rồi hẵng vào trận nhé~']};
 document.querySelectorAll('.screen').forEach(s=>{const k=s.dataset.cast||'home',[n,t]=CAST[k]||[],c=s.querySelector('.cast');
- // TA/GA: Rin, Kế hoạch UE: Aoi (Spine, loaded later) beside the game's dialogue box; the CAST portrait only shows if the Spine files fail
- const TK={raid:'Nanagami Rin',ue:'Oki Aoi',tasks:'Iwabitsu Ayumu',banner:'Sora',pvp:'Yuraki Momoka'}[k];
+ // TA/GA: Rin, Kế hoạch UE: Aoi, FRR: Plana (Spine, loaded later) beside the game's dialogue box; the CAST portrait only shows if the Spine files fail
+ const TK={raid:'Nanagami Rin',frr:'Plana',ue:'Oki Aoi',tasks:'Iwabitsu Ayumu',banner:'Sora',pvp:'Yuraki Momoka'}[k];
  if(TK){c.classList.add('talk');c.innerHTML=`<div class="l2d"></div><div class="dlg"><b>${TK}</b><p></p><i>▼</i></div><div class="fx"></div><button type="button" class="l2hint" title="Bấm để hiện / ẩn vùng chạm">👆 Hiện vùng chạm của ${TK.split(' ').pop()}</button>`;return;}
  // screens without a Live2D student on duty (Học sinh, Cơ chế boss, Joint Firing Drill): no static portrait any more, the content takes
  // the full width. To put a student here later: add a Spine entry in CH and the screen's key to TK above.
@@ -1660,7 +1701,7 @@ function lbStuErr(el){const t=+(el.dataset.t||0);if(t>=5){el.remove();return;}el
 function fillShell(){const now=new Date();
  document.getElementById('rStu').textContent=Object.keys(OWN).length;
  const when=(b,on)=>on?`còn ${days(b.E-now)} ngày`:now<b.S?`mở sau ${days(b.S-now)} ngày`:'đã kết thúc';
- // the raid the lobby card / top bar feature: whichever of TA, GA and Limit Break Raid comes first for the player. Open beats
+ // the raid the lobby card / top bar feature: whichever of TA and GA comes first for the player (FRR has its own card). Open beats
  // coming, coming beats ended; between two of the same kind, the nearer date wins. The runner-up goes in the card's sub line.
  const rk=(b,on)=>on?[0,b.E]:now<b.S?[1,b.S]:[2,-b.E];
  const RAIDS=MODES.map(([m])=>{const b=pick(m,now);return b&&[b,now>=b.S&&now<=b.E,m];}).filter(Boolean)
@@ -1697,7 +1738,8 @@ function bossLobby(k){return bossImg(k,'Portrait','').replace(/<img\b/,'<img dat
 // scene behind the lobby cards (wiki "Background images"): [day, night]; night shows in dark mode. Local copy BG/<file>.jpg first
 // (get_bg.ps1 downloads them, needed for GitHub Pages), the wiki's image server as fallback (hash path read from each file page).
 const LBG={tStu:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],tBoss:['4/41/BG_AbydosRuinArea','0/04/BG_AbydosRuinArea_Night'],
- tTask:['2/29/BG_CityOffice','c/c7/BG_CityOffice_Night'],tLock:['5/59/BG_183LabRoom_Night_Off'],tOrd:['6/63/BG_Arcade'],tSrv:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night']};
+ tTask:['2/29/BG_CityOffice','c/c7/BG_CityOffice_Night'],tLock:['5/59/BG_183LabRoom_Night_Off'],tSrv:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],
+ tFrr:['4/41/BG_AbydosRuinArea','0/04/BG_AbydosRuinArea_Night']};
 const bgI=(f,c)=>`<img class="bgi${c}" alt="" loading="lazy" decoding="async" src="BG/${f.split('/').pop()}.jpg" onerror="this.onerror=null;this.src='https://static.wikitide.net/bluearchivewiki/${f}.jpg'">`;
 function lobbyBG(){for(const id in LBG){const g=document.querySelector('#'+id+' .tbg');if(!g||g.querySelector('.bgi'))continue;
  const[d,n]=LBG[id];g.insertAdjacentHTML('afterbegin',n?bgI(d,' day')+bgI(n,' night'):bgI(d,''));}}
@@ -1721,6 +1763,45 @@ const jfdTile=(()=>{const t=document.getElementById('tLock');if(!t)return ()=>{}
   // left() = "6 ngày 17:06:12"; the seconds are cut (see above)
   put(lab.querySelector('small'),on?'còn '+left(b.E-now).slice(0,-3):soon?`mở sau ${days(b.S-now)} ngày`:'chưa có lịch');};})();
 jfdTile();
+// ===== Final Restriction Release card on the lobby (#tFrr, opens the FRR screen): same two states as the Joint Firing Drill card
+// (.open / .lock). Text is to the day, so a check once a minute is enough; the DOM is only written when a string changes.
+const frrTile=(()=>{const t=document.getElementById('tFrr');if(!t)return ()=>{};const tag=t.querySelector('.ttag'),sm=t.querySelector('.tlab small');
+ const put=(el,v)=>{if(el&&el.textContent!==v)el.textContent=v;};
+ return ()=>{const now=new Date(),b=pick('FRR',now,FRR),on=now>=b.S&&now<=b.E,soon=now<b.S;
+  t.classList.toggle('lock',!on);t.classList.toggle('open',on);
+  const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g];
+  put(tag,on?'Đang mở':'');
+  put(sm,on?`${b.n} · còn ${days(b.E-now)} ngày`:soon?`${b.n} · mở sau ${days(b.S-now)} ngày`:'chưa có lịch');
+  t.title=`Final Restriction Release · ${b.n} · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)\nLịch dự đoán theo JP (ba.joexyz.online), chưa xác nhận trong game`;
+  const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();};})();
+// ===== Final Restriction Release screen (#s-frr): the open (or next) season card + the mode's own rules side by side, the
+// season list underneath. Same building blocks as the TA/GA screen (.lc card, .lbg picture band, armor → ammo pairs, .lsched list).
+// Rules: bluearchive.wiki "Limit Break Assault" + Fandom "Unrestricted Decisive Battle" (read 01/12/2026).
+const FRR_RULE=['Đội <b>10 người: 6 Striker + 4 Special</b>, trần cost <b>20</b>, cầm <b>5 thẻ EX</b> cùng lúc.',
+ 'Chỉ <b>1 đội, 1 trận</b>: không đổi đội giữa chừng như TA/GA, boss hồi đầy mỗi lần đánh lại.',
+ 'Được <b>mượn 1 học sinh</b> của bạn bè / câu lạc bộ (chỉ mất lượt mượn khi thắng).',
+ 'Không tốn AP, đánh lại thoải mái. Mở sau khi xong Mission 5-1.',
+ '<b>5 khu</b>, mỗi khu nhiều tầng: thắng tầng cao nhận luôn thưởng các tầng thấp hơn; xong tầng cuối mở khu sau.',
+ 'Tầng càng cao boss càng mạnh và có thêm skill; từ khu 3 boss đổi hệ tấn công.',
+ 'Nguồn chính của <b>Training WB</b> (mở Potential). Mỗi mùa khoảng 1 tháng, tiến độ reset khi mùa mới mở.'];
+function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const now=new Date(),b=pick('FRR',now,FRR);
+ const st=now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'],T=st[0]==='soon'?b.S:b.E,A=AR[b.a];
+ const page=b.k&&BOSSES3.some(x=>keyOf(x)===b.k);
+ g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(b.k||b.n,'Portrait','')}</div><div class="mode">FINAL RESTRICTION RELEASE<span class="st ${st[0]}">${st[1]}</span></div>
+  <h3>${bossImg(b.k||b.n,'Icon','lci')}${b.n}</h3>
+  <div class="row arps"><span class="arl">Giáp → đạn nên mang</span><span class="arp" title="${A[1]} nhận nhiều damage nhất từ đạn ${A[3]}"><span class="ar ${A[0]}">${A[1]}</span><span class="arrow">→</span><span class="tag ${A[2]}">${A[3]}</span></span></div>
+  <div class="when">Mở: <b>${VN(b.S)}</b><br>Kết thúc: <b>${VN(b.E)}</b><br>
+   ${st[0]==='off'?'Chưa có lịch mùa tiếp theo.':`${st[0]==='soon'?'Mở sau':'Còn lại'}: <span class="cd" data-t="${T.getTime()}">${left(T-now)}</span>`}</div>
+  <div class="row">${JFDG[b.g]} · lịch dự đoán theo JP</div>
+  ${page?`<button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button>`:`<p class="sub">Cơ chế ${b.n} đang được tra (Game8 JP trước), sẽ có ở mục Cơ chế boss.</p>`}</div>
+  <div class="lc frule"><div class="mode">LUẬT RIÊNG CỦA FRR</div><h3>Khác TA / GA ở đâu</h3><ul class="rl">${FRR_RULE.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
+ document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
+  .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k),tg=k?'a':'div';
+   return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'}</span><b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b>
+   <span class="ld">${dd(x.S)} → ${dd(x.E)} · ${JFDG[x.g]}</span><span class="la"><span class="ar ${a[0]}">${a[1].replace('Giáp ','')}</span></span></${tg}>`;}).join('')+'</div>';
+ document.getElementById('fteam').innerHTML=frrTeam(b);
+ document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
 // ===== Joint Firing Drill guide screen (#jfd, opened from the lobby card) =====
 // Terrain grade of every roster student: Blue Archive Wiki "Characters" table (read 24/11/2026), wiki names mapped to the Global
 // ones used here. 3 letters = Đô thị · Ngoài trời · Trong nhà (the table's three terrain columns, in that order).
@@ -1795,6 +1876,27 @@ const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};
   if(cd.textContent!==v)cd.textContent=v;};})();
 jfdScr();
 setInterval(()=>{if(document.hidden)return;if(document.querySelector('#home.on'))jfdTile();else if(document.querySelector('#s-jfd.on'))jfdScr();},1000);
+// FRR suggested team: ONE team of 6 Striker + 4 Special (every student fights once). Roster students ranked by terrain grade
+// (wiki table JTR), then tier, then UE. Damage dealers must carry the ammo that counters the season's armor; tank / healer /
+// supports only need the terrain. Strikers: 1 tank + 4 damage + 1 damage-or-support; Specials: 1 healer + 2 support + 1 damage.
+function frrTeam(b){const am=jAmmo(b.a),gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'',TI={};RALL.forEach(([n,t])=>TI[n]=t);
+ const val=n=>(JGR[grade(n)]??1)*10+(4-(TI[n]??4))*2+(OWN[n]||0),used=new Set();
+ const L=Object.keys(STAT).filter(n=>n in OWN).sort((x,y)=>val(y)-val(x)||x.localeCompare(y));
+ const take=(k,f,c)=>c>0?L.filter(n=>!used.has(n)&&!!STAT[n].k===k&&f(n)).slice(0,c).map(n=>(used.add(n),n)):[];
+ const dps=n=>STAT[n].a===am&&STAT[n].r==='A',sup=n=>'SX'.includes(STAT[n].r);
+ const st=[...take(true,n=>STAT[n].r==='T',1),...take(true,dps,4)];st.push(...take(true,n=>dps(n)||sup(n),6-st.length));
+ const sp=[...take(false,n=>STAT[n].r==='H',1),...take(false,sup,2),...take(false,dps,1)];sp.push(...take(false,()=>true,4-sp.length));
+ const chip=n=>{const g=grade(n);return `<span class="jc">${roleIc(RLV[STAT[n].r])}${pnm(n)}<i class="jgr g${g}" title="Địa hình ${JFDG[b.g]}: ${g||'chưa có dữ liệu'}">${g||'?'}</i></span>`;};
+ const box=(h,X,c)=>`<div class="jk"><h4>${h} <small>${X.length}/${c}</small></h4><div class="chips">${X.length?X.map(chip).join(''):'<span class="lnote">Roster chưa có ai hợp.</span>'}</div></div>`;
+ return `<h4>👥 Đội gợi ý cho ${b.n} · mang đạn <span class="tag ${AM[am][0]}">${AM[am][1]}</span> · ${JFDG[b.g]}</h4><div class="jgrid">${box('6 Striker',st,6)}${box('4 Special',sp,4)}</div>
+  <p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage đạn ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Từ khu 3 boss đổi hệ tấn công, nên xem lại giáp của đội trước khi đánh.</p>`;}
+// first draw of the FRR screen (here, after JTR / JGI / jAmmo exist). Lobby card checked once a minute; the screen's countdown
+// ticks once a second only while the FRR screen is open and the tab visible
+renderFrr();
+frrTile();setInterval(()=>{if(!document.hidden)frrTile();},60000);
+setInterval(()=>{if(document.hidden||!document.querySelector('#s-frr.on'))return;const now=Date.now();let flip=false;
+ document.querySelectorAll('#fgrid .cd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
+ if(flip){renderFrr();frrTile();}},1000);
 route();
 
 // ===== lobby student you can touch (static image, so the "pinch" is a squash-and-stretch, not a real Live2D mesh) =====
@@ -1921,8 +2023,7 @@ function drawGrid(FX,cast,el,g){if(!g||!el)return;const r=el.getBoundingClientRe
  window.lobbySay=t=>say(t);
  // neither Arona nor Plana could load: Hina's static portrait covers the lobby
  window.lobbyFallback=()=>{if(L.querySelector('.cpor'))return;L.insertAdjacentHTML('afterbegin',porImg(who,'cpor'));
-  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${who.split(' ')[0]} · giữ &amp; kéo ở má để véo`;say(P.login[0]);
-  window.lobbyReady&&lobbyReady();};
+  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${who.split(' ')[0]} · giữ &amp; kéo ở má để véo`;say(P.login[0]);};
  say('Đang kết nối Shittim Chest…');
  addEventListener('hashchange',()=>{if(document.getElementById('home').classList.contains('on'))say(draw('body'));});
 })();
@@ -1974,7 +2075,7 @@ const SCN_SPOIL=[[[['NP0035/NP0035_Work_AronaSleepSit_In_1_2'],['Sữa dâu…?'
 const SCN_P=[
  {in:[[['NP0035/NP0035_Work_Cabinet_In_1'],['Ra là thứ này…'],'p'],[['NP0035/NP0035_Work_Cabinet_In_2'],['…Ra là vậy.'],'p']],
   exit:[[['NP0035/NP0035_Work_Cabinet_Exit_1'],['…A.'],'p']],
-  talk:[[['NP0035/NP0035_Work_Cabinet_Talk_1'],['Hừm… Plana hiểu rồi.'],'p'],[['NP0035/NP0035_Work_Cabinet_Talk_1'],['Hừm… Ra là cấu trúc như thế.'],'p']]},
+  talk:[[['NP0035/NP0035_Work_Cabinet_Talk_1'],['Hừm… Plana hiểu rồi.'],'p'],[['NP0035/NP0035_Work_Cabinet_Talk_2'],['Hừm… Ra là cấu trúc như thế.'],'p']]},
  {in:[[['NP0035/NP0035_Work_Sit_In_1'],['Ưm…'],'p'],[['NP0035/NP0035_Work_Sit_In_2'],['Hừm…'],'p']],
   exit:[[['NP0035/NP0035_Work_Sit_Exit_1'],['A.'],'p']],talk:[[['NP0035/NP0035_Work_Sit_Talk_1'],['…'],'p']]},
  {in:[[['NP0035/NP0035_Work_Umbrella_In_1'],['Nếu trời mưa…'],'p']],
@@ -2003,6 +2104,9 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   // zones = skeleton coords [x1,y1,x2,y2] (y up): head from the wallpaper's HITBOX.headpat (screen 1300-1600 × 350-535 on its
   // 2880×1620 view centred at 0,900 → x -140..160, y 1175..1360); cheek sits between that and the voice hitbox (y ≤ 900)
   Rin:{dir:D+'rin_wp/assets/',file:'Rin_raiddungeon',host:'#s-raid .l2d',zones:{head:[-140,1175,160,1360],cheek:[-95,1005,105,1100]}},
+  // FRR screen: the same Plana rig as the lobby (NP0035_spr), a second player of its own; with a host it takes the screen-rig camera
+  // (anchored on its head box = the lobby's WZ zones) instead of following the lobby room scene. She guides this mode in the game.
+  PlanaF:{dir:D+'ap_wp/assets/',file:'NP0035_spr',host:'#s-frr .l2d',zones:WZ},
   // Kế hoạch UE: Oki Aoi (GSC Finance Office), Wallpaper Engine item 3120377842 → Spine/aoi_wp. Same rig layout as Rin.
   // head = HITBOX.headpat (screen 1350-1660 × 410-550 → x -90..220, y 1160..1300); cheek just under it, above the voice box (y ≤ 895)
   Aoi:{dir:D+'aoi_wp/assets/',file:'NP0032_npc',host:'.screen[data-cast="ue"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
@@ -2037,19 +2141,6 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  const cache={},made={};let cur=null,pending=null;
  // lobby room layer: behind the whole home screen (tiles float over it, like the game's Campaign / Work screen)
  {const h=document.getElementById('home');if(h&&!document.getElementById('lobbyScene'))h.insertAdjacentHTML('afterbegin','<div id="lobbyScene" aria-hidden="true"></div>');}
- // phone: the room layer gets a pixel height + offset that change only with the window WIDTH (rotation). Safari's address bar
- // shrinking / growing on a swipe is a height-only resize; it used to resize the layer, and the Spine camera (a fixed 1620 units
- // tall) then zoomed the room and Arona / Plana with it. Desktop: the CSS sizes stay (inline values cleared).
- // --rh = the same idea for the other screens' room pictures (css: .screen:not(#home)::before): the device screen's length in the
- // current orientation, never shorter than the window, so the picture always reaches the bottom edge and "cover" never rescales.
- {const S=document.getElementById('lobbyScene'),R=document.documentElement.style,mq=matchMedia('(max-width:900px)');let w=0;
-  const lock=()=>{if(!S)return;if(!mq.matches){w=0;S.style.height=S.style.top='';R.removeProperty('--rh');return;}if(innerWidth===w)return;w=innerWidth;
-   const sw=screen.width||0,sh=screen.height||0,len=innerWidth<innerHeight?Math.max(sw,sh):Math.min(sw,sh);
-   // H = the tallest the window can get (device screen length): measured with the address bar big, the room ended above the
-   // bottom edge once the bar shrank and a strip of plain sky showed
-   const H=Math.max(innerHeight,document.documentElement.clientHeight,len),tb=(document.getElementById('topbar')||{}).offsetHeight||56;
-   S.style.height=(H-tb)+'px';S.style.top=Math.round(-.18*H)+'px';R.setProperty('--rh',H+'px');};
-  lock();addEventListener('resize',lock);}
  // the wallpaper's camera: a 2880×1620 view centred at (0,900), scaled to COVER the layer (crop the long side)
  // phone (narrow layer): the crop is centred on the student's spot (world x -720) instead of the room's middle, kept inside the room
  function sceneVP(w,h){const a=w/h;if(a>2880/1620)return {x:-1440,width:2880,height:2880/a,y:900-1440/a};const W=1620*a;let x=-W/2;
@@ -2243,8 +2334,6 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
-   // tell the boot screen the room is on screen (two frames = the player has drawn once)
-   requestAnimationFrame(()=>requestAnimationFrame(()=>window.lobbyReady&&lobbyReady()));
    const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.day?3:4),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?4:k];
    st.clearTracks();st.setAnimation(0,'Idle_background_00',true);if(has(`Idle_0${k}`))st.setAnimation(1,`Idle_0${k}`,true);
    const side=S.day&&k===0?`Idle_1${k2+1}`:peek?'Idle_11':null;if(side&&has(side))st.setAnimation(4,side,true);
@@ -2255,7 +2344,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    tok.wake=()=>{if(tok.out)return;tok.out=true;clearInterval(loop);au&&au.pause();
     const T=(t,n)=>{if(has(n))st.addAnimation(t,n,false,0);};T(2,`Idle_0${k}_Touch_M`);T(3,`Idle_0${k}_Touch_A`);if(side){T(5,`${side}_Touch_M`);T(6,`${side}_Touch_A`);}
     seq(ent.exit[rnd(ent.exit.length)],()=>{st.setAnimation(0,'Idle_background_00',true);[1,2,3,4,5,6].forEach(t=>st.setEmptyAnimation(t,0));setTimeout(reveal,500);});};})
-  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();window.lobbyReady&&lobbyReady();});
+  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();});
   return true;}
  // lobby touch handler asks first: while a scene intro is waiting, the touch wakes the room instead of the (hidden) student
  window.sceneWake=()=>{if(!SW)return false;if(SW.wake)SW.wake();return true;};
@@ -2526,6 +2615,25 @@ stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_295
  vd:[500,500,500,500,500,500,500],vm:['surprised','annoyed','shy','calm','annoyed','happy','happy'],
  in:['Chào mừng, Sensei.','Haha. Em đợi Sensei nãy giờ đó.'],id:[5000,5800],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Momoka_WeekDungeon_In_${n}.ogg`,talkFile:n=>`Momoka_WeekDungeon_Talk_${n}.ogg`});
+// FRR: Plana (the mode's in-game guide) reads the current season from the FRR schedule. Same rig as the lobby night shift;
+// its voice = the game's Work lines already on disk (the FRR voice files are not downloaded yet). No Start intro on this rig.
+stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
+ login:'Xác thực hoàn tất. Chào mừng Sensei. Giới hạn đã được gỡ bỏ. Plana sẽ hướng dẫn Final Restriction Release.',
+ status:()=>{const now=new Date(),b=pick('FRR',now,FRR);if(!b)return ['Chưa có dữ liệu mùa Final Restriction Release. Plana sẽ cập nhật sau.'];
+  const ar=AR[b.a],tip=ar?`Giáp ${ar[1].replace('Giáp ','')}, Sensei nên mang đạn ${ar[3]}.`:'';
+  return now<b.S?[`${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. ${tip}`,'Đây là lịch dự đoán theo JP. Ngày thật có thể lệch.']
+   :[`${b.n} đang mở, còn ${days(b.E-now)} ngày. ${tip}`,'Đội có 10 người: 6 Striker và 4 Special. Xin Sensei kiểm tra đội hình.'];},
+ tips:['Mỗi học sinh chỉ vào được một đội và một trận. Xin Sensei phân bổ cẩn thận.','Chế độ này không tốn AP. Sensei có thể đánh lại nhiều lần.',
+  'Từ khu 3, boss đổi hệ tấn công. Plana khuyên Sensei đọc kỹ luật ở bảng bên cạnh.',
+  'Có thể mượn một học sinh từ bạn bè. Thông tin này đã được xác nhận.'],
+ touch:['…Sensei. Plana đang làm việc.','Đã ghi nhận. Sensei có cần gì không?','Khó hiểu. Hành động này không có trong hướng dẫn.','…Plana vẫn ở đây, Sensei.'],
+ pat:['…Đã xác nhận. Cảm giác này… không tệ.','Plana không hiểu lý do. Nhưng Sensei có thể tiếp tục.','…Nhiệt độ đầu tăng nhẹ. Không có vấn đề gì.'],
+ poke:[['Khó hiểu. Xin đừng chọc Plana.','annoyed'],['…? Phát hiện tác động không rõ nguồn gốc.','surprised'],['Làm vậy sẽ gây hư hại, Sensei.','annoyed']],
+ pinch:[['S-Sensei… Plana yêu cầu dừng lại.','shy'],['…Má Plana không phải đối tượng thử nghiệm.','annoyed'],['Lỗi… Plana không xử lý được tình huống này.','shy']],
+ vo:['Sensei có thể thực hiện các nhiệm vụ tại đây.','Sensei. Xin hãy chọn nhiệm vụ mà Sensei muốn làm.','Có nhiều nhiệm vụ cần giải quyết. Vậy, mời Sensei.',
+  'Khó hiểu. Đây là hành động vô nghĩa. Xin đừng chọc Plana. Làm vậy sẽ gây hư hại.','Đã hiểu. Hiện tại Sensei không có việc gì đặc biệt, nên Sensei được tự do.'],
+ vd:[500,500,500,500,500],vm:['calm','calm','calm','annoyed','calm'],in:[],id:[],
+ start:()=>'',inFile:()=>'',talkFile:n=>`NP0035/np0035_work_talk_${n}.mp3`});
 // "?" next to the screen title: short how-to for whichever screen is open (game: mechanic guide button)
 (function(){const btn=document.getElementById('tbHelp'),pop=document.getElementById('hpop'),T=document.getElementById('hpopT'),B=document.getElementById('hpopB');if(!btn||!pop)return;
  const HELP={
@@ -2533,6 +2641,7 @@ stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_295
   's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|🔄 Refresh tính lại theo đồng hồ máy trên lịch đã lưu sẵn, không tải dữ liệu mới.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
   's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
+  's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam. Lịch Global là dự đoán theo JP.|Thẻ bên phải tóm tắt luật riêng của chế độ này: đội 10 người, mỗi học sinh chỉ dùng một lần.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm thẻ để mở hồ sơ: thông tin cơ bản và thứ tự nâng kỹ năng, trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],

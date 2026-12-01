@@ -20,7 +20,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261201-opti5">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-lvh2-rh4-clean3">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr3">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -30,7 +30,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="></video>
   <img class="lg" src="Icons/schale.png" alt="">
   <p class="bt">Đang tải · chạm để vào</p></div>
-<script src="js/boot.js?v=20261201-ready1"></script>
+<script src="js/boot.js?v=202611281730"></script>
 
 <header class="topbar" id="topbar">
   <button class="tb-back" id="tbBack" type="button" aria-label="Về sảnh" hidden>‹</button>
@@ -70,13 +70,16 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <a class="tile" href="#tier" id="tStu" data-ic="👥"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Học sinh</b><small>Tier list roster</small></span></a>
       <a class="tile" href="#ue" id="tUe" data-ic="💠"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Kế hoạch UE</b><small>Máy tính Eligma · thứ tự nâng</small></span></a>
       <a class="tile" href="#teams" id="tBoss" data-ic="🎯"><div class="tbg"></div><span class="tlab"><b>Cơ chế boss</b><small>15 boss · khắc hệ · đội hình</small></span></a>
-      <a class="tile flat" href="#order" id="tOrd" data-ic="🃏"><div class="tbg"></div><span class="tlab"><b>Thẻ EX</b><small>Cách xếp đội vào trận</small></span></a>
       <a class="tile" href="#tasks" id="tTask" data-ic="📋"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Nhiệm vụ</b><small>Việc cần làm · tích nhanh</small></span></a>
       <!-- Roster (the former empty slot; id tSrv kept so the grid rules of that cell stay as they are) -->
       <a class="tile flat" href="#roster" id="tSrv" data-ic="🧩"><div class="tbg"></div><span class="tlab"><b>Roster</b><small>Sửa học sinh, UE, level</small></span></a>
       <a class="tile lock" href="#jfd" id="tLock" title="Joint Firing Drill"><div class="tbg"></div><span class="ttag"></span>
         <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.5" r="1.8" fill="#5b6b82"/></svg>
         <span class="tlab"><b>Joint Firing Drill</b><small></small></span></a>
+      <!-- Final Restriction Release (Global name of 制約解除決戦): small card like Joint Firing Drill (frrTile in app.js), opens #s-frr -->
+      <a class="tile lock" href="#frr" id="tFrr" title="Final Restriction Release"><div class="tbg"></div><span class="ttag"></span>
+        <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.5" r="1.8" fill="#5b6b82"/></svg>
+        <span class="tlab"><b>Final Restriction Release</b><small></small></span></a>
     </div>
     <section class="notice">
       <div class="nhead"><span class="ntag">Thông báo</span><span class="kicker">Schale Tactical Report · 17/11/2026</span></div>
@@ -108,6 +111,25 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
     <div class="lgrid" id="lgrid"></div>
     <div class="lsched" id="lsched"></div>
+  </section>
+  </div>
+</div>
+
+<!-- Final Restriction Release (Global name of 制約解除決戦): Plana on duty (she guides this mode in the game), filled by renderFrr() -->
+<div class="screen" id="s-frr" data-title="Final Restriction Release" data-cast="frr">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="live block" id="frr">
+    <div class="live-top">
+      <div><div class="hrow"><h2>Final Restriction Release · Global</h2>
+        <details class="qh"><summary aria-label="Nguồn lịch FRR" title="Nguồn">?</summary>
+          <p class="qhp">Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p>
+        </details></div>
+        <small id="fupd">Giờ Việt Nam (UTC+7)</small></div>
+    </div>
+    <div class="lgrid" id="fgrid"></div>
+    <div class="fteam" id="fteam"></div>
+    <div class="lsched" id="fsched"></div>
   </section>
   </div>
 </div>
@@ -491,9 +513,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 
 <!-- daily schedule / banners written by GitHub Actions; no ?v key because the file changes on its own (site still works without it) -->
 <script src="data/live.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-ready1-lock3-clean1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr4"></script>
 <script src="js/icons.js?v=202611281405"></script>
-<script src="js/compact.js?v=202611281405"></script>
+<script src="js/compact.js?v=20261201-frr2"></script>
 <script src="js/a11y.js?v=202611281405"></script>
 <script src="js/bossfit.js?v=202611281405"></script>
 </body>
