@@ -176,7 +176,6 @@ html[data-theme=dark] .live .rwt,html[data-theme=dark] .pbar{background:#22253f;
 .bw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .bw button{background:rgba(255,255,255,.16);color:#fff;padding:5px 11px;font-size:12px}
 .bw button.on{background:#fff;color:#4a1d6b}
-.bw button.past{opacity:.55}
 .bcard{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;flex:1}
 .bcard .bh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .bcard .bh b{font-size:15px}
@@ -192,7 +191,7 @@ html[data-theme=dark] .live .rwt,html[data-theme=dark] .pbar{background:#22253f;
 .tierb{font-size:11px;font-weight:700;color:var(--muted)}
 .vd{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .vd.go{background:#e7f8f0;color:#178a5f}.vd.pvp{background:#e3f2ff;color:#0f6fb5}.vd.maybe{background:#fff3d6;color:#a36b00}
-.vd.skip{background:#eef3f8;color:var(--muted)}.vd.own{background:#f1e8ff;color:#6a2fb8}
+.vd.skip{background:#e1e7ef;color:#33465c}.vd.own{background:#f1e8ff;color:#6a2fb8}
 .bpick{margin-top:10px;font-size:13px;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;line-height:1.5}
 .opn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sky);color:#fff;font-size:11px;font-weight:800;align-self:center;margin-right:-2px}
 .opn.x{background:#fff;color:var(--sky);border:1.5px dashed var(--sky)}

@@ -19,8 +19,8 @@ html.booting{--bc:#6CC4FF}html.booting[data-theme="dark"]{--bc:#1E222D}
 html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?v=202611281405">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1">
+<link rel="stylesheet" href="css/base.css?v=20261201-opti5">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -98,12 +98,16 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <section class="live block" id="live">
     <div class="live-top">
-      <div><h2>⓪ Boss TA / GA đang mở · Global</h2><small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
+      <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
+        <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
+        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch">?</summary>
+          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Refresh tính lại theo giờ máy bạn trên lịch đã lưu sẵn, không tải dữ liệu mới. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
+        </details></div>
+        <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
       <button class="rf" id="lrf">🔄 Refresh: tìm boss hôm nay</button>
     </div>
     <div class="lgrid" id="lgrid"></div>
     <div class="lsched" id="lsched"></div>
-    <p class="lnote">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Refresh tính lại theo giờ máy bạn trên lịch đã lưu sẵn, không tải dữ liệu mới. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
   </section>
   </div>
 </div>
@@ -113,12 +117,16 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <section class="live bn block" id="banners">
     <div class="live-top">
-      <div><h2>🎟️ Upcoming Global Banners</h2><small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
+      <div><div class="hrow"><h2>🎟️ Upcoming Global Banners</h2>
+        <!-- source note behind a "?" next to the title, same as TA/GA -->
+        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch">?</summary>
+          <p class="qhp">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a>. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
+        </details></div>
+        <small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
     </div>
     <div class="bw" id="bw"></div>
     <div class="bcard" id="bcard"></div>
     <div class="bpick"><b>Đáng dành pyroxene nhất:</b> <span id="bpick"></span></div>
-    <p class="lnote">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a> (17/11/2026). Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
   </section>
   </div>
 </div>
@@ -172,6 +180,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       </div>
       <div class="card">
         <h3>Điểm dừng cho từng học sinh</h3>
+        <p class="sub lgd"><b>✓</b> = học sinh trong roster của bạn đã tới mốc của hàng đó</p>
         <div class="lanes">
           <div class="lane"><div class="lab">Không cần UE<small>buffer Special</small></div><div class="names"><span class="nm">Ibuki (Swimsuit)</span><span class="nm">Ako</span><span class="nm">Himari</span><span class="nm">Fuuka (New Year)</span><span class="nm">Reisa (Magical)</span></div></div>
           <div class="lane" data-t="1"><div class="lab">UE 1★ rồi dừng<small>900 Eligma</small></div><div class="names"><span class="nm">Hare (Camp)</span><span class="nm">Seia</span><span class="nm">Kayoko (New Year)</span><span class="nm">Aru (Dress)</span><span class="nm">Seia (Swimsuit)</span><span class="nm">Hikari</span></div></div>
@@ -482,7 +491,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 
 <!-- daily schedule / banners written by GitHub Actions; no ?v key because the file changes on its own (site still works without it) -->
 <script src="data/live.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6"></script>
 <script src="js/icons.js?v=202611281405"></script>
 <script src="js/compact.js?v=202611281405"></script>
 <script src="js/a11y.js?v=202611281405"></script>

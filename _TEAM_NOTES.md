@@ -3,11 +3,25 @@
 Cập nhật lần cuối: 2026-11-28 (Asia/Saigon)
 Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Claude và Codex tiếp tục cùng một mạch.
 
+## Quy tắc giao diện (người dùng nhắc lần 3, 01/12/2026)
+
+- **Các khung nằm cạnh nhau trên cùng một hàng phải luôn cao bằng nhau**, kể cả khi một khung mở rộng hay thu gọn (ví dụ 2 thẻ boss TA/GA khi mở "Xem nhanh"). Dùng `align-items:stretch`, nút chính đặt ở đáy thẻ bằng `margin-top:auto`. Không bao giờ đổi sang `align-items:start` hay cho thẻ cao theo nội dung riêng.
+- Khung bị kéo dài mà trống thì xử lý bằng nội dung hoặc bố cục, không bằng cách làm khung thấp hơn khung bên cạnh.
+- Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
+- Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
+
+## Việc còn dở (01/12, sau 5 lượt sửa giao diện theo `artifacts/opti`)
+
+- ~~Màn Kế hoạch UE: nền phòng dừng đột ngột~~ đã sửa 01/12 (dải chuyển màu ở mép phải cột Aoi, `#s-ue.screen .cast`).
+- Hình Neru (Bunny) (Meta PvP S11, nhóm Tank): đã kiểm 01/12. API ghi đúng tên `Neru (Bunny)`, mã `neru_bunnygirl`, SchaleDB `10026`, cả 2 hình `collection/10026.webp` và `portrait/10026.webp` đều có. Không cần sửa tên. Hình sẽ tự tải khi bản `scripts/fetch_images.mjs` mới (quét tên trong `js/app.js`) được đẩy lên và workflow chạy. Ghi chú cũ "API đặt tên khác" là SAI: lúc đó Dia tự đoán mã `neru_bunny` thay vì tra trang học sinh.
+
 ## Quy tắc nguồn dữ liệu game (người dùng chốt 01/12/2026)
 
 - Bản JP đi trước Global khoảng **nửa năm**, nên meta JP là nguồn tham khảo chính cho Global (tier, đội, thứ tự nâng skill/trang bị, UE).
 - Thứ tự ưu tiên: **1. nguồn JP** (Game8 JP…) → **2. nguồn khác** (Blue Archive Wiki, bluearchive.fandom, SchaleDB…) → **3. nguồn Global** khi hai nguồn trên không có.
 - Ghi rõ nguồn và ngày lấy trong code; chưa kiểm chứng được thì nói thẳng là chưa kiểm chứng.
+- **Cách tra học sinh mới (người dùng chốt 01/12):** tìm theo `tên học sinh + Blue Archive + server + tên trang`, ví dụ `Urara Blue Archive JP Game8`, `ウララ ブルアカ ゲームエイト`. Mỗi học sinh mới bot thêm vào lịch banner phải được tra ngay. Chỉ ghi "Chưa đánh giá" khi đã tra mà JP thật sự chưa có bài.
+- Lỗi đã gặp (01/12): Manami và Urara đã có bài Game8 JP (25/11) nhưng web vẫn ghi "Chưa đánh giá", vì chỉ dựa vào nhãn script tự gắn mà không tra.
 - Lỗi đã gặp (01/12): bộ bắt click link boss phải lọc theo `[data-k]`, nếu không sẽ chặn mọi nút `.go` (từng làm nút "Đi tới" ở Nhiệm vụ không chạy).
 
 ## Trạng thái hiện tại

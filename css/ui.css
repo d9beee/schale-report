@@ -79,15 +79,12 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 .lc h3{display:flex;align-items:center;gap:10px}
 .lci{width:46px;height:46px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.7);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 @media (max-width:820px){.bhero{max-height:130px}}
-/* boss portrait as TA/GA card background, faded toward the text */
+/* boss portrait = its own picture band across the top of the TA/GA card (bleeds to the card edges); no text sits on it */
 .lc{position:relative;overflow:hidden}
-.lc>*:not(.lbg){position:relative;z-index:1}
-.lbg{position:absolute;left:0;right:0;top:0;height:64%;z-index:0;pointer-events:none}
+.lbg{position:relative;flex:none;height:150px;margin:calc(-1*var(--s4)) calc(-1*var(--s4)) 0;pointer-events:none}
 .lbg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
-.lbg:after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,var(--paper) 6%,color-mix(in srgb,var(--paper) 72%,transparent) 42%,color-mix(in srgb,var(--paper) 10%,transparent) 85%),
-  linear-gradient(0deg,var(--paper) 2%,transparent 50%)}
-.lc h3{text-shadow:0 1px 8px var(--paper)}
+.lbg:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,var(--paper),transparent)}
+@media (max-width:900px){.lbg{height:120px}}
 /* ===== STUDENT PORTRAITS (Portrait_Full) ===== */
 .hero-cast{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 600px));width:min(560px,50%);display:flex;justify-content:flex-end;align-items:flex-start;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
@@ -117,7 +114,7 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
 /* banner card: portrait of the top pick */
 .bcard{position:relative;overflow:hidden}
 .bcard>*:not(.bpg){position:relative}
-.bcard .bpg{position:absolute;right:-30px;top:30px;height:520px;width:auto;opacity:.18;pointer-events:none;
+.bcard .bpg{position:absolute;right:-30px;top:150px;height:520px;width:auto;opacity:.18;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 85%);mask-image:linear-gradient(180deg,#000 45%,transparent 85%)}
 /* footer cast */
 .fcast{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}
@@ -328,14 +325,24 @@ html[data-theme=dark] .bpick{background:#22253f}
 .rf:active,.go:active,.bnav button:active{transform:skewX(var(--skw)) scale(.96)}
 /* round only for universal controls: Back, Home, theme, help */
 .tb-ic{border-radius:50%!important}
-.tb-help{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
-.tb-help[aria-expanded=true]{background:var(--navy);color:#fff}
+.tb-help,.qh>summary{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+.tb-help[aria-expanded=true],.qh[open]>summary{background:var(--navy);color:#fff}
+/* "?" beside a section title: the same round help button; its note opens as a small card under it (native <details>) */
+.hrow{display:flex;align-items:center;gap:10px}
+.qh{position:relative;flex:none}
+.qh>summary{list-style:none;width:24px;height:24px;font-size:13px;user-select:none}
+.qh>summary::-webkit-details-marker{display:none}
+.qhp{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(420px,calc(100vw - 40px));margin:0;padding:12px 14px;border-radius:12px;
+ background:#fff;color:var(--navy);font-size:13px;font-weight:500;line-height:1.5;box-shadow:0 14px 36px rgba(30,43,62,.28)}
+@media (max-width:900px){.qhp{left:auto;right:-60px}}
 .hpop{position:fixed;top:calc(var(--tb) + 8px);left:14px;z-index:70;width:min(380px,calc(100vw - 28px));background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(30,43,62,.28);overflow:hidden;display:none}
 .hpop.on{display:block;animation:scrIn .2s ease}
 .hpop h4{margin:0;background:var(--navy);color:#fff;font-size:14px;font-weight:800;padding:9px 14px}
 .hpop ul{margin:0;padding:10px 14px 12px 30px;font-size:13.5px;line-height:1.5;color:var(--navy)}
 .hpop li{margin:4px 0}
-html[data-theme=dark] .tb-help{background:#22253f;border-color:var(--ink);color:var(--ink)}
+html[data-theme=dark] :is(.tb-help,.qh>summary){background:#22253f;border-color:var(--ink);color:var(--ink)}
+html[data-theme=dark] .qh[open]>summary{background:var(--ink);color:#22253f}
+html[data-theme=dark] .qhp{background:var(--paper);color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.5)}
 html[data-theme=dark] .hpop{background:var(--paper)}html[data-theme=dark] .hpop ul{color:var(--ink)}
 /* lobby: collapse every tile to look at the Live2D student, like the game's "<" arrow */
 .hud-tg{position:fixed;right:0;top:50%;z-index:45;transform:translateY(-50%);width:30px;height:64px;border:0;border-radius:10px 0 0 10px;background:var(--navy);color:#fff;font-size:22px;font-weight:800;cursor:pointer;display:none;place-items:center;padding:0;box-shadow:-2px 2px 10px rgba(30,43,62,.25)}
@@ -399,6 +406,12 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
   linear-gradient(180deg,#0b1030 0%,#1a2150 45%,#2e3470 56%,#1b2a5c 57%,#121a44 80%,#0b1030 100%) fixed}
 :is(#s-raid,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
+/* Kế hoạch UE (desktop): the room behind Aoi fades into the glass tint toward the right edge of her column, so the clear room
+   and the tinted glass frame no longer meet in a hard vertical line (the tint is drawn under Aoi, she stays bright) */
+@media (min-width:901px){
+ #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.38) 92%,rgba(255,255,255,.5))!important}
+ html[data-theme=dark] #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(18,20,40,.62) 92%,rgba(18,20,40,.74))!important}
+}
 /* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 (her wallpaper ships no room picture, so a
    bright shop counter in CSS: shelves of light at the top, cool floor below) */
 .screen[data-cast="pvp"]{background:#1e2b3e url(../Spine/ws_2959842788/assets/Week_Bg.png) center/cover no-repeat fixed}
@@ -425,31 +438,43 @@ html[data-theme=dark] #order.card{background:linear-gradient(rgba(20,22,42,.86),
 .tk-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .tk-prog{display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:baseline;min-width:190px}
 .tk-prog b{font-size:22px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
-.tk-prog small{color:var(--muted);font-size:12px}
+.tk-prog small{color:var(--muted-on-glass);font-size:var(--fs-sm);font-weight:700}
 .tk-prog .pbar{grid-column:1/-1}.tk-prog .pbar i{background:var(--cy);transition:width .3s}
 .tk-list{display:grid;gap:8px}
 .tk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid #d3dde9;border-left:5px solid var(--cy);border-radius:10px;padding:10px 14px;transition:opacity .2s}
-.tk-ck{width:36px;height:36px;border-radius:50%;border:2px solid #b8c6d6;background:#fff;color:transparent;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:.15s}
+/* empty tick circle: a clear mid-grey ring that stands out from the row */
+.tk-ck{width:36px;height:36px;border-radius:50%;border:2.5px solid #7f93ab;background:#fff;color:transparent;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:.15s}
 .tk-ck:hover:not(:disabled){border-color:var(--cy);color:var(--cy)}
 .tk.done .tk-ck{background:var(--cy);border-color:var(--cy);color:#fff}
 .tk-ck:disabled{cursor:default}
-.tk.done{opacity:.6;border-left-color:#b8c6d6}
-.tk.done .tk-t b{text-decoration:line-through;text-decoration-color:rgba(30,43,62,.4)}
+/* done row: calmer (grey stripe, soft fill, struck title) but full-strength text so it stays readable */
+.tk.done{background:#f3f6fa;border-left-color:#b8c6d6}
+.tk.done .tk-t b{text-decoration:line-through;text-decoration-color:rgba(30,43,62,.45);color:var(--muted-on-glass)}
 .tk-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tk-t b{font-size:15px;color:var(--navy);line-height:1.3}
-.tk-t small{font-size:12.5px;color:var(--muted);line-height:1.4}
-.tk-c{align-self:flex-start;font-size:10.5px;font-weight:800;color:#fff;background:var(--navy);padding:0 8px;border-radius:5px;transform:skewX(var(--skw))}
-/* "Đi tới" of a task = the page's main action button (.go: yellow, slant, 40px); here only no underline */
+.tk-t small{font-size:var(--fs-sm);color:var(--muted-on-glass);line-height:1.45}
+.tk-c{align-self:flex-start;font-size:11.5px;font-weight:800;color:#fff;background:var(--navy);padding:1px 9px;border-radius:5px;transform:skewX(var(--skw))}
+/* "Xong" in place of "Đi tới" on a done task; the count on each tab */
+.tk-ok{font-size:var(--fs-sm);font-weight:800;color:#178a5f;background:#e7f8f0;border-radius:var(--r-pill);padding:4px 14px}
+.tkn{font-size:11.5px;font-weight:700;opacity:.8;margin-left:2px}
+/* "Đi tới" of a task = the page's main action button (.go: yellow, slant, 40px); no underline, and (like "Xong") centred
+   vertically at the right end of the row (.go's own align-self:flex-start pushed it to the top) */
 .tk-go{text-decoration:none}
+:is(.tk-go,.tk-ok){align-self:center!important;justify-self:end;margin:0!important}
 .tk-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
 .tk-foot .lnote{margin:0;flex:1 1 280px}
 .tk-all{font-size:15px!important;padding:10px 26px!important}
 .tk-all:disabled{filter:grayscale(1);opacity:.5;cursor:default}
 html[data-theme=dark] :is(.tasks,.tk,.tk-ck){background:var(--paper);border-color:#2c2f52}
+html[data-theme=dark] .tk-ck{border-color:#9aa1d6}
+html[data-theme=dark] .tk.done{background:#1b1d36}
+html[data-theme=dark] .tk.done .tk-t b{text-decoration-color:rgba(255,255,255,.45)}
+html[data-theme=dark] .tk-ok{background:rgba(33,179,127,.18);color:#7fe0b8}
+html[data-theme=dark] .tk.done .tk-ck{background:var(--cy);border-color:var(--cy);color:#fff}
 html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
-@media (max-width:600px){.tk{grid-template-columns:36px minmax(0,1fr)}.tk-go{grid-column:2;justify-self:start}}
-/* TA/GA: both cards the same height, the "Xem cơ chế" buttons pinned to the bottom of each card at full width; the cards absorb
-   the free height of the panel; quick prep (sample team + must rules) inside each card, season list underneath */
+@media (max-width:600px){.tk{grid-template-columns:36px minmax(0,1fr)}:is(.tk-go,.tk-ok){grid-column:2;justify-self:start!important}}
+/* TA/GA: the two boss cards always match in height; the "Xem cơ chế" button sits at the bottom of each card at full width;
+   quick prep (sample team + must rules) folded inside each card, season list underneath */
 #live{display:flex;flex-direction:column}
 #live .lgrid{flex:1 0 auto;align-items:stretch}
 #live .lc .go{margin-top:auto;align-self:stretch;text-align:center}
@@ -464,7 +489,14 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 .lsched .ls:hover{border-color:var(--sky);border-left-color:var(--c)}
 .lsched .ls.on{background:var(--sky-soft)}
 .lsched .lm{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.lsched .ls b{font-size:14px;display:flex;align-items:center}
+/* one line per name (long names end in "…", full name on hover) so every season card has the same height */
+.lsched .ls b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsched .ls b .bsi{vertical-align:middle}
+/* armor → ammo pairs: each pair stays on one line; the row starts with a short label saying what the arrow means */
+.lc .arps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.lc .arl{flex-basis:100%;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+.lc .arp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lc .arp .arrow{font-weight:800;color:var(--ink)}
 .lsched .ld{font-size:12.5px;color:var(--muted)}
 .lsched .la{display:flex;flex-wrap:wrap;gap:4px}
 html[data-theme=dark] :is(.lprep,.lsched .ls){background:var(--paper);border-color:#2c2f52}
@@ -501,7 +533,7 @@ html,body{overflow-x:clip}
 #s-raid .lsched .lsg,.lsg{grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important;gap:6px}
 .lsched .ls{min-width:0}
-.lsched .ls b,.lsched .ld{overflow-wrap:anywhere}
+.lsched .ld{overflow-wrap:anywhere}
 .pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important}
 .metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))!important}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
@@ -515,29 +547,42 @@ html,body{overflow-x:clip}
 .pane .tbl-wrap{overflow-x:auto}
 .pane td .ue{white-space:nowrap}
 @media (min-width:901px){
- #s-raid .lsched .lsg{max-height:22vh;overflow-y:auto!important;scrollbar-width:thin}
+ /* TA/GA season list on desktop: 4 even columns, every card shown (no height cap, no inner scroll) */
+ #s-raid .lsched .lsg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ /* PvP meta block: Luật / chưa có / mùa tới side by side on one row, then Meta and the suggested teams across the full width
+    (Meta's Tank / DPS / Special groups sit side by side), so no column is left empty and every row keeps one height */
+ .pmeta>.pmm{order:4;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s2) var(--s5);align-content:start}
+ .pmeta>.pmm>h4{grid-column:1/-1}
+ .pmeta>.pmm .ptier{border-bottom:0;padding:0}
+ /* the 3 role columns share one row grid (subgrid): group name / chips / notes start at the same height in every column, and
+    one student per line so chip rows line up across Tank, DPS and Special */
+ .pmeta>.pmm .ptier{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
+ .pmeta>.pmm .ptier>div{display:contents}
+ .pmeta>.pmm .ptier .chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:start}
+ .pmeta>.pmm .ptier .pwhy{align-self:start;margin:0}
+ .pmeta>.lc.wide{order:5}
+ /* Kế hoạch UE: the four rules become a full-width strip (2 text columns) and the stop lanes sit 2 per row underneath */
+ #ue .grid2{grid-template-columns:minmax(0,1fr)!important}
+ #ue .grid2>.card:first-child ul{columns:2 320px;column-gap:var(--s5)}
+ #ue .grid2>.card:first-child li{break-inside:avoid}
+ #ue .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--s2) var(--s4)}
  .screen.on:not(#home)>.pane{min-height:calc(100vh - var(--tb));min-height:calc(100dvh - var(--tb));display:flex;flex-direction:column;padding-bottom:18px}
  .screen.on:not(#home)>.pane>.block:last-child{flex:1 0 auto}
 }
-/* desktop TA/GA fits one screen, no page scroll: the panel is exactly the window height, the two boss cards share the free
-   height (a card scrolls inside itself only on a very short window), season list = one row, notes smaller */
+/* desktop TA/GA: nothing is cut; the two boss cards are ALWAYS the same height (open or closed "Xem nhanh": the other card
+   stretches to match, its button stays at the bottom), season list = 4 even columns */
 @media (min-width:901px){
- #s-raid.screen.on>.pane{height:calc(100vh - var(--tb));height:calc(100dvh - var(--tb));min-height:0;padding:14px 22px}
- #s-raid #live{flex:1 1 auto;min-height:0;margin:0}
+ #s-raid.screen.on>.pane{padding:14px 22px}
+ #s-raid #live{margin:0}
  #s-raid #live .live-top{margin:0 0 10px}
  #s-raid #live .live-top h2{font-size:18px}
- #s-raid #live .lgrid{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);gap:10px}
- #s-raid #live .lc{min-height:0;overflow-y:auto;scrollbar-width:thin;gap:6px;padding:12px 14px}
- #s-raid .lc .lbg{height:46%}
+ #s-raid #live .lgrid{gap:10px;align-items:stretch}
  #s-raid .lc h3{font-size:20px}
  #s-raid .lc .when{padding:5px 10px;line-height:1.4}
  #s-raid .lprep{padding:6px 10px;gap:4px}
- #s-raid .lprep .rl li{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  #s-raid .lsched{margin-top:10px;flex:none}
  #s-raid .lsched h4{font-size:13.5px;margin-bottom:6px}
- #s-raid .lsg{grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);grid-template-columns:none;overflow-x:auto;scrollbar-width:thin}
  #s-raid .lsched .ls{padding:5px 10px;gap:1px}
- #s-raid .lnote{font-size:11.5px;line-height:1.45;margin-top:8px;flex:none}
 }
 /* ===== Apple-style open / close: the new screen grows out of the tapped tile or dock icon, and shrinks back into it on close.
    The old screen stays pinned behind (zleave) and dims; the moving one (zmove) gets a solid background so nothing shows through. */
@@ -628,11 +673,13 @@ html:has(.gm.on){overflow:hidden}
 /* ===== LIQUID GLASS (phone + desktop): the big frames (TA/GA, PvP, banners), the section panels of the room screens, the top bar
    and the Dock become one material: a clear, slightly tinted pane with a strong blur + saturation of the room behind it,
    a bright rim of light along the top edge, a softer one along the bottom, and a moving-looking sheen across the upper half. */
-:root{--pad:clamp(14px,2.2vw,22px);--lg-bg:linear-gradient(135deg,rgba(255,255,255,.40),rgba(255,255,255,.16) 55%,rgba(255,255,255,.26));
+/* glass tint is strong enough that the frame's own text (title, subtitle, links) stays readable over a bright room picture
+   (light: navy text on milky glass; dark: light text on deep navy glass) */
+:root{--pad:clamp(14px,2.2vw,22px);--lg-bg:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.48) 55%,rgba(255,255,255,.58));
  --lg-blur:blur(20px) saturate(1.9) brightness(1.04);
  --lg-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.25);
  --lg-drop:0 12px 32px rgba(20,45,80,.18),0 2px 6px rgba(20,45,80,.08)}
-html[data-theme=dark]{--lg-bg:linear-gradient(135deg,rgba(60,64,110,.42),rgba(20,22,42,.30) 55%,rgba(40,42,80,.38));
+html[data-theme=dark]{--lg-bg:linear-gradient(135deg,rgba(34,37,72,.82),rgba(18,20,40,.74) 55%,rgba(30,32,64,.80));
  --lg-blur:blur(20px) saturate(1.6) brightness(.95);
  --lg-rim:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.10),inset -1px 0 0 rgba(255,255,255,.06);
  --lg-drop:0 12px 32px rgba(0,0,0,.45)}
@@ -661,10 +708,10 @@ html[data-theme=dark] .live .live-top h2{color:#eef0ff!important;text-shadow:non
 /* cards inside the glass: almost solid so the text stays easy to read, with the same rim of light */
 .live :is(.lc,.bcard){background:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(20,45,80,.10);border:1px solid rgba(255,255,255,.7)}
 html[data-theme=dark] .live :is(.lc,.bcard){background:rgba(24,26,46,.80);border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-/* top bar and Dock: the same glass */
-.topbar{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.42))!important;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
- box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px rgba(20,45,80,.12)!important}
-html[data-theme=dark] .topbar{background:linear-gradient(180deg,rgba(30,32,58,.70),rgba(22,24,44,.55))!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.4)!important}
+/* top bar: one fixed, almost solid colour on every screen (it used to take the tint of each room picture behind it) */
+.topbar{background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+ box-shadow:inset 0 -1px 0 rgba(30,52,86,.10),0 6px 20px rgba(20,45,80,.12)!important}
+html[data-theme=dark] .topbar{background:rgba(20,22,40,.94)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.4)!important}
 @media (max-width:900px){
  /* lighter blur on phones: hardly visible difference, much less GPU work while scrolling */
  :root{--lg-blur:blur(14px) saturate(1.8) brightness(1.04)}
@@ -711,8 +758,8 @@ html[data-theme=dark] .topbar{background:linear-gradient(180deg,rgba(30,32,58,.7
 :root{--fs-xs:11.5px;--fs-sm:13px;--fs-md:14.5px;--fs-lg:17px;--fs-xl:22px;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
  --r-lg:22px;--r-md:14px;--r-pill:999px;
- --muted-on-glass:#46586e}
-html[data-theme=dark]{--muted-on-glass:#b4b9dc}
+ --muted-on-glass:#3a4b61}
+html[data-theme=dark]{--muted-on-glass:#cfd3f0}
 /* radii: big frames 22 · cards 14 · every chip / tag / badge fully round */
 :is(.card,.lc,.bcard,.guide,.armor,.sc,.metric,.calc-row,.boss,.tasks,.tk,.lprep,.ls,.pair,.lane,.scard,.tier){border-radius:var(--r-md)!important}
 :is(.ue,.tag,.ar,.slot,.dif,.st,.vd,.lim,.pill,.tierb,.chip,.nm,.ttag,.ntag){border-radius:var(--r-pill)!important}
@@ -754,7 +801,7 @@ html[data-theme=dark] .lprep{background:rgba(255,255,255,.05)!important;border-c
  .sec-head h2,.live .live-top h2{font-size:var(--fs-lg)}
  .lc .when .cd,.bcard .bcd{font-size:26px}
 }
-/* boss card: team + must-rules folded behind "Xem nhanh" (open by default only on a big desktop window) */
+/* boss card: team + must-rules folded behind "Xem nhanh", closed until the player taps it (every window size) */
 .lqk{border-radius:var(--r-md);background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.65)}
 .lqk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);min-height:40px;padding:0 var(--s3);
  font-size:var(--fs-sm);font-weight:800;color:var(--navy);user-select:none}
@@ -995,7 +1042,7 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
    Lemon yellow stays for the one main action ".go" (open / go there). Tabs that sit in a track (Tier list, student sheet) are
    34px inside a 3px track = 40px. Icon-only filters (role / position / ammo / armor) keep their bare game icon. */
 :root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:var(--navy)}
-html[data-theme=dark]{--btn-bg:rgba(255,255,255,.08);--btn-bd:rgba(255,255,255,.14);--btn-ink:var(--ink);--btn-on:#8b7cf6}
+html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#8b7cf6}
 /* size + text */
 :is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttabs button,.gtabs .seg button){
  font:inherit;font-size:13.5px!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
@@ -1129,3 +1176,26 @@ html.booting body>:not(#boot){visibility:hidden!important}
 /* banner student added automatically from data/live.js, not reviewed yet: neutral chip (same look as "Đã kết thúc") */
 .vd.new{background:#eef3f8;color:var(--muted)}
 html[data-theme="dark"] .vd.new{background:rgba(139,124,246,.16);color:inherit}
+/* ===== CONTRAST PASS (01/12): small text on the glass frames and banner cards reaches about 4.5:1 in both themes ===== */
+/* links inside frame notes: bold, underlined, a colour that reads on the glass */
+:is(.live .lnote,.sec-head p,.qhp) a{color:#0b5fa8!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+html[data-theme=dark] :is(.live .lnote,.sec-head p,.qhp) a{color:#c9c1ff!important}
+/* banner: "slot · role" and "Tier X" under each name use the readable grey, normal size */
+.bs :is(.slot,.tierb){font-size:var(--fs-sm);color:var(--muted-on-glass);opacity:1}
+/* "Bỏ qua" chip in dark mode: a clear light-grey pill (light mode colours live in base.css .vd.skip) */
+html[data-theme=dark] .vd.skip{background:rgba(255,255,255,.16);color:#e3e6fa}
+/* a banner window that is over: full-strength text with a ✓ ("đã qua"), so it doesn't look like a disabled button */
+.bw button.past{color:var(--muted-on-glass)!important}
+.bw button.past::before{content:"✓";margin-right:4px;font-weight:800}
+/* ===== LEGENDS & PLACEHOLDERS (01/12) ===== */
+/* missing avatar: a soft round of the same size (span from avErr), so a chip without a picture lines up with the others */
+.noav{display:inline-block;background:linear-gradient(135deg,#cfe0f2,#eef4fb)}
+html[data-theme=dark] .noav{background:linear-gradient(135deg,#3a3f6e,#262946)}
+/* PvP meta notes: one line per student under the chips, instead of one block of text */
+.pone{display:inline-flex;align-items:center;gap:4px}
+.pwhy{margin:6px 0 0;padding-left:16px}
+.pwhy li{margin:2px 0}
+/* PvP "change reward hour" switch: a real small button, readable */
+.live .rwt{display:inline-flex;margin-top:6px;min-height:30px;align-items:center;font-size:var(--fs-sm)!important;font-weight:700;border:1px solid var(--btn-bd)!important;cursor:pointer}
+/* one-line legend under a card title (Kế hoạch UE "✓") */
+.lgd{margin:-4px 0 var(--s2);color:var(--muted-on-glass)}

@@ -31,7 +31,9 @@ const TYPE={E:['t-exp','Explosive','var(--exp)'],P:['t-pie','Piercing','var(--pi
 const ueChip=u=>u>0?`<span class="ue u${u}">UE${u}</span>`:`<span class="ue u0">Chưa UE</span>`;
 // avatar from Avatar_Collection; file names are web-safe: "Hina (Dress)" -> "Hina_Dress.webp". Hidden if the file is missing
 const avFile=n=>n.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
-const avImg=(n,c)=>`<img class="${c}" data-stu="${n}" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+const avImg=(n,c)=>`<img class="${c}" data-stu="${n}" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">`;
+// avatar file missing (student not downloaded yet): an empty round placeholder of the same size takes its place, so rows stay aligned
+function avErr(el){const s=document.createElement('span');s.className=el.className+' noav';s.dataset.stu=el.dataset.stu||'';s.setAttribute('aria-hidden','true');el.replaceWith(s);}
 const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${avFile(n)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
 // boss art: BlueArchive_TA_GA_Bosses_HD/Boss_Icon|Boss_Portrait/{key}.png, falls back to .webp, hidden if both are missing.
 // Every file is named by the boss key (Fandom wiki banners / icons, 24/11/2026)
@@ -846,12 +848,12 @@ function renderLive(){const now=new Date();
   const target=st[0]==='soon'?b.S:b.E;
   return `<div class="lc"><div class="lbg">${bossImg(b.k,'Portrait','')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
    <h3>${bossImg(b.k,'Icon','lci')}${b.n}</h3>
-   <div class="row">${b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span><span class="arrow">←</span><span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join('&nbsp;&nbsp;')}</div>
+   <div class="row arps"><span class="arl">Giáp → đạn nên mang</span>${b.a.map(a=>`<span class="arp" title="${AR[a][1]} nhận nhiều damage nhất từ đạn ${AR[a][3]}"><span class="ar ${AR[a][0]}">${AR[a][1]}</span><span class="arrow">→</span><span class="tag ${AR[a][2]}">${AR[a][3]}</span></span>`).join('')}</div>
    <div class="when">Mở: <b>${VN(b.S)}</b><br>Kết thúc: <b>${VN(b.E)}</b><br>
     ${st[0]==='off'?'Chưa có lịch mùa tiếp theo trên wiki.':`${st[0]==='soon'?'Mở sau':'Còn lại'}: <span class="cd" data-t="${target.getTime()}">${left(target-now)}</span>`}</div>
    <div class="row">${b.x}</div>
-   <details class="lqk"${matchMedia('(min-width:1200px) and (min-height:820px)').matches?' open':''}><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
-   <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} ở mục ④ →</button></div>`}).join('');
+   <details class="lqk"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
+   <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: every TA / GA still to come, tap one to open its boss page
  const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S)
@@ -934,7 +936,7 @@ function renderBan(){const now=new Date(),cur=curBan(now);if(BSEL===null)BSEL=cu
  // background: best not-yet-owned pick of this window, else its first student
  const top=b.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||b.st.find(s=>!(s[0] in OWN)&&s[7]!=='skip')||b.st[0];
  document.getElementById('bcard').innerHTML=porImg(top[0],'bpg')+`<div class="bh"><b>${dshort(b.S)} → ${dshort(b.E)}</b><span class="st ${live?'on':soon?'soon':'off'}">${live?'Đang mở':soon?'Sắp mở':'Đã kết thúc'}</span></div>
-  <div class="bt">${live||soon?`${soon?'Mở sau':'Còn lại'}: <span class="bcd" data-t="${t.getTime()}">${left(t-now)}</span> · `:''}Giờ VN: ${VN(b.S)} → ${VN(b.E)}</div>
+  <div class="bt">${live||soon?`${soon?'Mở sau':'Còn lại'}: <span class="bcd" data-t="${t.getTime()}">${left(t-now)}</span>`:''}Giờ VN: ${VN(b.S)} → ${VN(b.E)}</div>
   ${b.st.map(stuRow).join('')}`;
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
  document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';}
@@ -967,7 +969,7 @@ const PVN={n:12,bgm:'Noble Hallway',t:'Trong nhà',jp:'11/11/2026',
  rule:['+200% HP (S11 là +400%); theo wiki EN, đòn <b>không khắc hệ bị giảm 50% damage</b>.','Đầu trận hai đội đứng xa nhau hơn; mỗi bên có một <b>Sweeper</b> với HP tự giảm dần.','FEVER giống S11.'],
  top:['Iroha','Marina','Shiroko*Terror','Shiroko (Swimsuit)','Hasumi (Swimsuit)','Michiru (Dress)'],
  team:[['Shiroko*Terror','Marina','Atsuko','Hasumi (Swimsuit)'],['Iroha','Michiru (Dress)']]};
-const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}<span class="ue u0">chưa có</span></span>`;
+const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}<span class="ue u0">Chưa có</span></span>`;
 // daily timers in UTC: tickets reset 04:00 server (UTC+9) = 19:00 UTC; daily reward from 14:00 server = 05:00 UTC
 let PRW=LS.get('ba_pvp_rw','srv');
 function nextUTC(h,now){const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(t<=now)t.setUTCDate(t.getUTCDate()+1);return t;}
@@ -985,7 +987,7 @@ function renderPvp(){const now=new Date(),s=PVS,run=Math.floor((now-s.S)/864e5),
   <h3>${vnHM(rw)} giờ VN</h3><div class="row">Pyroxene + Tactical Coin theo hạng lúc bạn bấm nhận</div>
   <div class="when">Mốc tiếp theo: <span class="cd pcd" data-t="${rw.getTime()}">${left(rw-now)}</span></div>
   <div class="row">Đánh hết vé để leo hạng rồi mới bấm nhận. ${PRW==='srv'?'Mình đang tính 14:00 giờ server (12:00 VN). Wiki EN ghi 14:00 UTC (21:00 VN).':'Đang tính theo 14:00 UTC (21:00 VN) như wiki EN.'}
-   <button class="rwt" id="prw" type="button">${PRW==='srv'?'Game sáng nút lúc 21:00? Đổi':'Đổi về 12:00 VN'}</button></div></div>
+   <button class="rwt" id="prw" type="button">${PRW==='srv'?'Game của bạn mở nhận lúc 21:00? Bấm để đổi giờ':'Bấm để đổi về 12:00 VN'}</button></div></div>
  <div class="lc"><div class="mode">VÉ ĐÁNH<span class="st on">5 vé / ngày</span></div>
   <h3>Hồi vé lúc ${vnHM(tk)}</h3><div class="row">04:00 giờ server · nạp thêm 5 vé tốn 60 pyroxene</div>
   <div class="when">Hồi vé sau: <span class="cd pcd" data-t="${tk.getTime()}">${left(tk-now)}</span></div>
@@ -997,9 +999,9 @@ function renderPvpMeta(){const now=new Date(),s=PVS,N=PVN;
  document.getElementById('pmeta').innerHTML=`
  <div class="lc"><h4>📜 Luật Season ${s.n}</h4><ul class="rl">${s.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4>💡 Nghĩa là gì khi xếp đội</h4><ul class="rl">${s.mean.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="lc"><h4>🏆 Meta S${s.n} <span class="tierb">· <span class="pstar">★</span> = mạnh nhất mỗi vai trò</span></h4>
-  ${PVM.map(([g,L])=>`<div class="ptier"><b>${g}</b><div><div class="chips">${L.map(([n,,t])=>pnm(n)+(t?'<span class="pstar">★</span>':'')).join('')}</div>
-   <div class="why">${L.map(([n,w])=>`<b>${n}</b>: ${w}`).join(' ')}</div></div></div>`).join('')}</div>
+ <div class="lc pmm"><h4>🏆 Meta S${s.n} <span class="tierb">· <span class="pstar">★</span> = mạnh nhất mỗi vai trò</span></h4>
+  ${PVM.map(([g,L])=>`<div class="ptier"><b>${g}</b><div><div class="chips">${L.map(([n,,t])=>`<span class="pone">${pnm(n)}${t?'<span class="pstar">★</span>':''}</span>`).join('')}</div>
+   <ul class="why pwhy">${L.map(([n,w])=>`<li><b>${n}</b>: ${w}</li>`).join('')}</ul></div></div>`).join('')}</div>
  <div class="lc wide"><h4>🧩 Đội gợi ý từ roster của bạn</h4>
   ${PVT.map(([t,st,sp,w])=>`<div class="pteam"><div class="k">${t}</div><div class="chips">${st.map(pnm).join('')}<span class="plus">+</span>${sp.map(pnm).join('')}</div><div class="why">${w}</div></div>`).join('')}
   <p class="sub" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">PvP đánh tự động: EX được dùng lần lượt theo thứ tự ô <b>trái → giữa → phải</b> khi đủ cost, nên xếp người cần ra EX trước vào ô bên trái. Các đội trên là mình ghép từ meta JP S11 và roster của bạn, chưa phải đội đã có người kiểm chứng trên Global. Ở hạng cao, bạn chỉ thấy Striker đầu tiên và 2 Special của đối thủ; xem đủ đội của họ trong lịch sử trận sau khi đánh.</p></div>
@@ -1463,11 +1465,15 @@ function taskList(){const now=new Date(),out=[];
  return out;}
 let tkCat='all';
 function renderTasks(){const list=document.getElementById('tkList');if(!list)return;
- const L=taskList(),m=tkGet(),done=x=>x.lock||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat),n=L.filter(done).length;
+ // to-do first, done at the bottom (stable sort keeps each group in its own order); a done task shows "Xong" instead of "Đi tới"
+ const L=taskList(),m=tkGet(),done=x=>x.lock||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat).sort((a,b)=>done(a)-done(b)),n=L.filter(done).length;
  list.innerHTML=v.length?v.map(x=>`<div class="tk${done(x)?' done':''}" data-id="${x.id}">
   <button type="button" class="tk-ck" aria-label="${done(x)?'Bỏ đánh dấu':'Đánh dấu hoàn thành'}"${x.lock?' disabled':''}>✓</button>
-  <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
+  <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
   :'<p class="lnote">Mục này không còn việc nào.</p>';
+ // done / total on every tab (label kept in data-l the first time)
+ document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c);b.dataset.l??=b.textContent;
+  b.innerHTML=`${b.dataset.l} <small class="tkn">${a.filter(done).length}/${a.length}</small>`;});
  document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
  document.getElementById('rTask').textContent=`${n}/${L.length}`;
  {const d=document.getElementById('dTask');if(d){d.textContent=n<L.length?L.length-n:'';d.title=`Còn ${L.length-n} việc`;}}
