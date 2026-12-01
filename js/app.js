@@ -2040,10 +2040,15 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  // phone: the room layer gets a pixel height + offset that change only with the window WIDTH (rotation). Safari's address bar
  // shrinking / growing on a swipe is a height-only resize; it used to resize the layer, and the Spine camera (a fixed 1620 units
  // tall) then zoomed the room and Arona / Plana with it. Desktop: the CSS sizes stay (inline values cleared).
- {const S=document.getElementById('lobbyScene'),mq=matchMedia('(max-width:900px)');let w=0;
-  const lock=()=>{if(!S)return;if(!mq.matches){w=0;S.style.height=S.style.top='';return;}if(innerWidth===w)return;w=innerWidth;
-   const H=Math.max(innerHeight,document.documentElement.clientHeight),tb=(document.getElementById('topbar')||{}).offsetHeight||56;
-   S.style.height=(H-tb)+'px';S.style.top=Math.round(-.18*H)+'px';};
+ // --rh = the same idea for the other screens' room pictures (css: .screen:not(#home)::before): the device screen's length in the
+ // current orientation, never shorter than the window, so the picture always reaches the bottom edge and "cover" never rescales.
+ {const S=document.getElementById('lobbyScene'),R=document.documentElement.style,mq=matchMedia('(max-width:900px)');let w=0;
+  const lock=()=>{if(!S)return;if(!mq.matches){w=0;S.style.height=S.style.top='';R.removeProperty('--rh');return;}if(innerWidth===w)return;w=innerWidth;
+   const sw=screen.width||0,sh=screen.height||0,len=innerWidth<innerHeight?Math.max(sw,sh):Math.min(sw,sh);
+   // H = the tallest the window can get (device screen length): measured with the address bar big, the room ended above the
+   // bottom edge once the bar shrank and a strip of plain sky showed
+   const H=Math.max(innerHeight,document.documentElement.clientHeight,len),tb=(document.getElementById('topbar')||{}).offsetHeight||56;
+   S.style.height=(H-tb)+'px';S.style.top=Math.round(-.18*H)+'px';R.setProperty('--rh',H+'px');};
   lock();addEventListener('resize',lock);}
  // the wallpaper's camera: a 2880×1620 view centred at (0,900), scaled to COVER the layer (crop the long side)
  // phone (narrow layer): the crop is centred on the student's spot (world x -720) instead of the room's middle, kept inside the room

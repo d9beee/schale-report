@@ -633,7 +633,10 @@ html:has(.gm.on){overflow:hidden}
  #lobbyScene{top:-18vh;height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px))}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
- .screen:not(#home)::before{content:"";position:fixed;left:0;right:0;top:var(--tb);bottom:0;z-index:-1;pointer-events:none;
+ .screen:not(#home)::before{content:"";position:fixed;left:0;right:0;top:var(--tb);z-index:-1;pointer-events:none;
+  /* fixed height instead of bottom:0: bottom:0 followed Safari's collapsing address bar and "cover" zoomed the picture.
+     --rh (js/app.js) = device screen length, so the layer always reaches past the bottom edge; lvh before the JS runs */
+  height:calc(var(--rh,100lvh) - var(--tb));
   background:inherit;background-size:cover!important;background-attachment:scroll!important;background-repeat:no-repeat!important}
  .topbar .tb-res{display:none}
  .topbar .tb-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
