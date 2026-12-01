@@ -1787,6 +1787,9 @@ const FRR_RULE=['Đội <b>10 người: 6 Striker + 4 Special</b>, trần cost <
 function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const now=new Date(),b=pick('FRR',now,FRR);
  const st=now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'],T=st[0]==='soon'?b.S:b.E,A=AR[b.a];
  const page=b.k&&BOSSES3.some(x=>keyOf(x)===b.k);
+ const FRR_SHORT=['Đội <b>10 người (6 Striker + 4 Special)</b>, trần cost <b>20</b>, cầm <b>5 thẻ EX</b>.',
+  '<b>1 đội, 1 trận</b> (không đổi đội giữa chừng); được <b>mượn 1 học sinh</b>.',
+  '<b>Không tốn AP</b>; từ khu 3 boss đổi hệ tấn công.'];
  g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(b.k||b.n,'Portrait','')}</div><div class="mode">FINAL RESTRICTION RELEASE<span class="st ${st[0]}">${st[1]}</span></div>
   <h3>${bossImg(b.k||b.n,'Icon','lci')}${b.n}</h3>
   <div class="row arps"><span class="arl">Giáp → đạn nên mang</span><span class="arp" title="${A[1]} nhận nhiều damage nhất từ đạn ${A[3]}"><span class="ar ${A[0]}">${A[1]}</span><span class="arrow">→</span><span class="tag ${A[2]}">${A[3]}</span></span></div>
@@ -1794,7 +1797,8 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
    ${st[0]==='off'?'Chưa có lịch mùa tiếp theo.':`${st[0]==='soon'?'Mở sau':'Còn lại'}: <span class="cd" data-t="${T.getTime()}">${left(T-now)}</span>`}</div>
   <div class="row">${JFDG[b.g]} · lịch dự đoán theo JP</div>
   ${page?`<button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button>`:`<p class="sub">Cơ chế ${b.n} đang được tra (Game8 JP trước), sẽ có ở mục Cơ chế boss.</p>`}</div>
-  <div class="lc frule"><div class="mode">LUẬT RIÊNG CỦA FRR</div><h3>Khác TA / GA ở đâu</h3><ul class="rl">${FRR_RULE.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  <div class="lc frule"><div class="mode">LUẬT RIÊNG CỦA FRR</div><h3>Khác TA / GA ở đâu</h3><ul class="rl">${FRR_SHORT.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <details class="lqk"><summary>Xem chi tiết luật FRR &amp; thưởng</summary><ul class="rl">${FRR_RULE.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`;
  const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
  document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
   .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k),tg=k?'a':'div';
@@ -1889,7 +1893,7 @@ function frrTeam(b){const am=jAmmo(b.a),gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'
  const chip=n=>{const g=grade(n);return `<span class="jc">${roleIc(RLV[STAT[n].r])}${pnm(n)}<i class="jgr g${g}" title="Địa hình ${JFDG[b.g]}: ${g||'chưa có dữ liệu'}">${g||'?'}</i></span>`;};
  const box=(h,X,c)=>`<div class="jk"><h4>${h} <small>${X.length}/${c}</small></h4><div class="chips">${X.length?X.map(chip).join(''):'<span class="lnote">Roster chưa có ai hợp.</span>'}</div></div>`;
  return `<h4>👥 Đội gợi ý cho ${b.n} · mang đạn <span class="tag ${AM[am][0]}">${AM[am][1]}</span> · ${JFDG[b.g]}</h4><div class="jgrid">${box('6 Striker',st,6)}${box('4 Special',sp,4)}</div>
-  <p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage đạn ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Từ khu 3 boss đổi hệ tấn công, nên xem lại giáp của đội trước khi đánh.</p>`;}
+  <details class="lqk"><summary>Xem chi tiết cách lọc đội &amp; lưu ý khu 3+</summary><p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage đạn ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Từ khu 3 boss đổi hệ tấn công, nên xem lại giáp của đội trước khi đánh.</p></details>`;}
 // first draw of the FRR screen (here, after JTR / JGI / jAmmo exist). Lobby card checked once a minute; the screen's countdown
 // ticks once a second only while the FRR screen is open and the tab visible
 renderFrr();

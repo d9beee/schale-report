@@ -477,11 +477,19 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 #live,#frr{display:flex;flex-direction:column}
 #live .lgrid,#frr .lgrid{flex:1 0 auto;align-items:stretch}
 #live .lc .go,#frr .lc .go{margin-top:auto;align-self:stretch;text-align:center}
-/* FRR screen: the "mechanics coming" note sits at the bottom like the button would; the rules card = a roomy list */
+/* FRR screen: compact 1-screen desktop layout; detailed rules & team notes stay collapsed behind <details class="lqk"> */
 #frr .lc>.sub{margin:auto 0 0;font-size:var(--fs-sm,13px);color:var(--muted-on-glass,var(--muted))}
-.frule .rl{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.5}
-.frule .rl b{color:var(--navy)}
-html[data-theme=dark] .frule .rl b{color:var(--ink)}
+#s-frr .lgrid{gap:10px}
+#s-frr .lc{padding:12px 14px;gap:6px}
+#s-frr .frule .rl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;line-height:1.45}
+#s-frr .frule .rl b{color:var(--navy)}
+html[data-theme=dark] #s-frr .frule .rl b{color:var(--ink)}
+#s-frr .frule .lqk{margin-top:auto}
+#s-frr .fteam{margin-top:10px}
+#s-frr .fteam>h4{margin:0 0 8px;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#s-frr .fteam .lqk{margin-top:8px}
+#s-frr .lsched{margin-top:10px}
+@media (min-width:901px){#s-frr .lsched .lsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .lprep{display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.7);border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px}
 .lprep .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lprep .keys{display:flex;flex-wrap:wrap;gap:6px}
@@ -966,24 +974,29 @@ html[data-theme=dark] #s-jfd.screen[data-g=indoor]{background-image:url(../BG/BG
 html[data-theme=dark] #s-jfd.screen[data-g=outdoor]{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
 html[data-theme=dark] #s-jfd.screen[data-g=urban]{background-image:url(../BG/BG_CityDowntown_Night.jpg)}
 #s-jfd .ttabs{margin:0 0 var(--s4)}
-/* cards: auto-fit columns, one column on a phone */
-#s-jfd .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
+/* cards: auto-fit columns, one column on a phone (shared by JFD and FRR) */
+:is(#s-jfd,#s-frr) .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
+#s-frr .jgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 /* every card in a row as tall as the tallest one (an older "cards grow with their text" rule set them to their own height) */
-#s-jfd .jgrid>.jk{align-self:stretch!important;height:auto!important;margin:0!important}
-#s-jfd .jk{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-html[data-theme=dark] #s-jfd .jk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+:is(#s-jfd,#s-frr) .jgrid>.jk{align-self:stretch!important;height:auto!important;margin:0!important}
+:is(#s-jfd,#s-frr) .jk{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+#s-frr .jk{padding:10px 12px}
+html[data-theme=dark] :is(#s-jfd,#s-frr) .jk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 #s-jfd .jk.now{border:2px solid var(--sky)}
-#s-jfd .jk h4{margin:0 0 var(--s1);font-size:var(--fs-md);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#s-jfd .jk :is(p,li){margin:0;font-size:var(--fs-sm);line-height:1.5}
+:is(#s-jfd,#s-frr) .jk h4{margin:0 0 var(--s1);font-size:var(--fs-md);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+:is(#s-jfd,#s-frr) .jk :is(p,li){margin:0;font-size:var(--fs-sm);line-height:1.5}
 #s-jfd .jk ul{margin:0;padding-left:18px}
 /* stacked blocks (outside a grid) get a top gap; inside a grid the grid gap does it */
 #s-jfd .jk+.jk,#s-jfd .jgrid+.jk,#s-jfd .jk+.jgrid,#jfdTeam{margin-top:var(--s3)}
-/* "Mùa này" tab: the team groups sit right under the season card. Each student chip carries its terrain grade badge (S orange,
-   A green) and, when the season has one, the school bonus mark (pink) */
-#s-jfd .jc{display:inline-flex;align-items:center;gap:3px}
-#s-jfd :is(.jgr,.jsb){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);font-size:11px;font-weight:800;font-style:normal;color:#fff;
+/* student chips with role icon + terrain grade badge (aligned as one pill group) */
+:is(#s-jfd,#s-frr) .chips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+:is(#s-jfd,#s-frr) .jc{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:var(--r-pill);background:rgba(255,255,255,.55);border:1px solid rgba(20,40,70,.08);line-height:1}
+html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+:is(#s-jfd,#s-frr) .jc .rlic{vertical-align:0;display:block}
+:is(#s-jfd,#s-frr) .jc .chip{margin:0}
+:is(#s-jfd,#s-frr) :is(.jgr,.jsb){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);font-size:11px;font-weight:800;font-style:normal;color:#fff;background:#64748b;
  flex:none;white-space:nowrap;overflow-wrap:normal!important;word-break:keep-all}
-#s-jfd .jgr.gS{background:#e8930c}#s-jfd .jgr.gA{background:#21b37f}
+:is(#s-jfd,#s-frr) .jgr.gS{background:#e8930c}:is(#s-jfd,#s-frr) .jgr.gA{background:#21b37f}
 #s-jfd .jsb{background:#ff7fa6}
 #s-jfd .jrw td,#s-jfd .jrw th{text-align:center;padding:6px 8px;font-variant-numeric:tabular-nums}
 @media (min-width:901px){
