@@ -427,3 +427,8 @@ Bộ bắt click link boss phải lọc theo `[data-k]`, nếu không sẽ chặ
   - `GUIDE`: thêm diễn biến trận (`fl`) và vai trò từng học sinh (`ro`) cho `Chokmah` và `Tiphareth`.
   - `FRR`: gắn `k:'Chokmah'` và `k:'Tiphareth'` để bấm từ thẻ mùa/lịch FRR mở thẳng trang cơ chế boss.
 - Đã nâng cache key `js/app.js` ở `index.html` lên `…-frr4` và chạy `make_map.ps1` cập nhật `CODEMAP_lines.md`.
+- **Cập nhật voice FRR cho Plana (`#s-frr`, 01/12/2026):**
+  - Đã nối 5 file `NP0035_MultiFloorRaid_*.ogg.mp3` trong `Spine/ap_wp/assets/audio/NP0035/` vào `stageTalk` (`introSeq` + `seq` cho rig `NP0035_spr`, vì rig này dùng biểu cảm số `02`/`03`/`09` thay vì `Talk_0N_M`):
+    - Mở màn (`introSeq`): `Enter_1_1` ("Xác thực hoàn tất.", mặt `02`) → `Enter_1_2` ("Chào mừng, Sensei.", mặt `03`).
+    - Chạm người (`seq`): `Idle_2` ("Đang chờ lệnh. Xin Sensei ra chỉ thị.", mặt `02`), `Idle_3` ("Hiện tại Plana đang bất khả chiến bại, mạnh gấp đôi bình thường đấy ạ.", mặt `09`), `Idle_4` ("Plana sẽ hợp lực cùng Senpai Arona để hỗ trợ Sensei.", mặt `03`).
+  - Nâng cache key `js/app.js` ở `index.html` lên `…-frr5`.

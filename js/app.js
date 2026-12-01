@@ -2432,7 +2432,17 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  // a poke / pinch line: [text, mood] (a plain string = no mood)
  const line=a=>{const x=rnd(a);return Array.isArray(x)?x:[x,''];};
  const audio=f=>{try{au&&au.pause();au=new Audio(RD+'audio/'+f);au.volume=.6;au.play().catch(er=>{if(blocked(er))UNLOCK.q=()=>{if(on())audio(f);};});}catch(_){}};
- const voice=()=>{if(!S||!has2('Talk_01_M'))return false;const n=vi%VO.length+1;vi++;
+ let seqTok=0;
+ const playSeq=items=>{const tok=++seqTok;let i=0;
+  const step=()=>{if(tok!==seqTok||!on())return;if(i>=items.length){S&&S.setEmptyAnimation(1,.3);return;}
+   const [f,t,fc]=items[i++];if(S&&fc&&has2(fc))S.setAnimation(1,fc,true);say(t);
+   let done=0;const nx=()=>{if(!done){done=1;step();}};
+   try{au&&au.pause();au=new Audio(RD+'audio/'+f);au.volume=.6;au.onended=nx;au.onerror=()=>setTimeout(nx,1200);
+    au.play().catch(er=>{if(i===1&&blocked(er)){seqTok++;UNLOCK.q=()=>{if(on())playSeq(items);};return;}setTimeout(nx,1500);});}catch(_){setTimeout(nx,1500);}};
+  step();};
+ const voice=()=>{if(!S)return false;
+  if(K.seq&&K.seq.length){const item=K.seq[vi%K.seq.length];vi++;playSeq([item]);return true;}
+  if(!has2('Talk_01_M'))return false;const n=vi%VO.length+1;vi++;
   S.setEmptyAnimation(1,.2);S.setEmptyAnimation(2,.2);S.addAnimation(1,`Talk_0${n}_M`,false,0);S.addAnimation(2,`Talk_0${n}_A`,false,0);S.addEmptyAnimation(1,.5,0);S.addEmptyAnimation(2,.5,0);
   setTimeout(()=>{if(on()){audio(K.talkFile(n));say(VO[n-1]);}},VD[n-1]);return true;};
  const gaze=(x,y)=>{if(!S||!TE)return;
@@ -2474,7 +2484,9 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  let tried=false,introQ=null;
  // intro like the game: one of the Start animations, then idle, with its voice line. A rig loaded ahead of time (screen not open)
  // keeps its intro for the first time the screen is actually opened.
- const intro=o=>{const st=o.p.animationState,k=Math.random()*IN.length|0;
+ const intro=o=>{const st=o.p.animationState;
+  if(K.introSeq&&K.introSeq.length){playSeq(K.introSeq);return;}
+  const k=Math.random()*IN.length|0;
   if(has2(K.start(k))){st.setAnimation(0,K.start(k),false);st.addAnimation(0,'Idle_01',true,0);
    setTimeout(()=>{if(on()){audio(K.inFile(k+1));say(IN[k]);}},ID[k]);}};
  function wake(){if(P){if(on()){P.play&&P.play();if(introQ){const o=introQ;introQ=null;intro(o);}}return;}if(tried||!window.spineLoad)return;tried=true;
@@ -2615,8 +2627,8 @@ stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_295
  vd:[500,500,500,500,500,500,500],vm:['surprised','annoyed','shy','calm','annoyed','happy','happy'],
  in:['Chào mừng, Sensei.','Haha. Em đợi Sensei nãy giờ đó.'],id:[5000,5800],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Momoka_WeekDungeon_In_${n}.ogg`,talkFile:n=>`Momoka_WeekDungeon_Talk_${n}.ogg`});
-// FRR: Plana (the mode's in-game guide) reads the current season from the FRR schedule. Same rig as the lobby night shift;
-// its voice = the game's Work lines already on disk (the FRR voice files are not downloaded yet). No Start intro on this rig.
+// FRR: Plana (the mode's in-game guide) reads the current season from the FRR schedule. Same rig as the lobby night shift (NP0035_spr);
+// uses the downloaded MultiFloorRaid_* voice lines with numbered facial expressions (02, 03, 09) via introSeq / seq.
 stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  login:'Xác thực hoàn tất. Chào mừng Sensei. Giới hạn đã được gỡ bỏ. Plana sẽ hướng dẫn Final Restriction Release.',
  status:()=>{const now=new Date(),b=pick('FRR',now,FRR);if(!b)return ['Chưa có dữ liệu mùa Final Restriction Release. Plana sẽ cập nhật sau.'];
@@ -2630,10 +2642,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  pat:['…Đã xác nhận. Cảm giác này… không tệ.','Plana không hiểu lý do. Nhưng Sensei có thể tiếp tục.','…Nhiệt độ đầu tăng nhẹ. Không có vấn đề gì.'],
  poke:[['Khó hiểu. Xin đừng chọc Plana.','annoyed'],['…? Phát hiện tác động không rõ nguồn gốc.','surprised'],['Làm vậy sẽ gây hư hại, Sensei.','annoyed']],
  pinch:[['S-Sensei… Plana yêu cầu dừng lại.','shy'],['…Má Plana không phải đối tượng thử nghiệm.','annoyed'],['Lỗi… Plana không xử lý được tình huống này.','shy']],
- vo:['Sensei có thể thực hiện các nhiệm vụ tại đây.','Sensei. Xin hãy chọn nhiệm vụ mà Sensei muốn làm.','Có nhiều nhiệm vụ cần giải quyết. Vậy, mời Sensei.',
-  'Khó hiểu. Đây là hành động vô nghĩa. Xin đừng chọc Plana. Làm vậy sẽ gây hư hại.','Đã hiểu. Hiện tại Sensei không có việc gì đặc biệt, nên Sensei được tự do.'],
- vd:[500,500,500,500,500],vm:['calm','calm','calm','annoyed','calm'],in:[],id:[],
- start:()=>'',inFile:()=>'',talkFile:n=>`NP0035/np0035_work_talk_${n}.mp3`});
+ introSeq:[['NP0035/NP0035_MultiFloorRaid_Enter_1_1.ogg.mp3','Xác thực hoàn tất.','02'],
+  ['NP0035/NP0035_MultiFloorRaid_Enter_1_2.ogg.mp3','Chào mừng, Sensei.','03']],
+ seq:[['NP0035/NP0035_MultiFloorRaid_Idle_2.ogg.mp3','Đang chờ lệnh. Xin Sensei ra chỉ thị.','02'],
+  ['NP0035/NP0035_MultiFloorRaid_Idle_3.ogg.mp3','Hiện tại Plana đang bất khả chiến bại, mạnh gấp đôi bình thường đấy ạ.','09'],
+  ['NP0035/NP0035_MultiFloorRaid_Idle_4.ogg.mp3','Plana sẽ hợp lực cùng Senpai Arona để hỗ trợ Sensei.','03']],
+ vo:[],vd:[],vm:[],in:[],id:[],start:()=>'',inFile:()=>'',talkFile:()=>''});
 // "?" next to the screen title: short how-to for whichever screen is open (game: mechanic guide button)
 (function(){const btn=document.getElementById('tbHelp'),pop=document.getElementById('hpop'),T=document.getElementById('hpopT'),B=document.getElementById('hpopB');if(!btn||!pop)return;
  const HELP={
