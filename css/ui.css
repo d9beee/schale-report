@@ -633,10 +633,13 @@ html:has(.gm.on){overflow:hidden}
  #lobbyScene{top:-18vh;height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px))}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
- .screen:not(#home)::before{content:"";position:fixed;left:0;right:0;top:var(--tb);z-index:-1;pointer-events:none;
-  /* fixed height instead of bottom:0: bottom:0 followed Safari's collapsing address bar and "cover" zoomed the picture.
-     --rh (js/app.js) = device screen length, so the layer always reaches past the bottom edge; lvh before the JS runs */
+ /* room picture = a layer INSIDE the page (like the lobby room), not a fixed overlay: iOS Safari resized / clipped fixed layers
+    with its collapsing address bar (picture zoomed, white strip at the bar). It covers the first screenful under the top bar
+    (--rh from js/app.js = device screen length, so it never changes on a swipe), scrolls away with the page and fades into the page colour */
+ .screen:not(#home){position:relative}
+ .screen:not(#home)::before{content:"";position:absolute;left:0;right:0;top:0;z-index:-1;pointer-events:none;
   height:calc(var(--rh,100lvh) - var(--tb));
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent);
   background:inherit;background-size:cover!important;background-attachment:scroll!important;background-repeat:no-repeat!important}
  .topbar .tb-res{display:none}
  .topbar .tb-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
