@@ -2037,6 +2037,14 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  const cache={},made={};let cur=null,pending=null;
  // lobby room layer: behind the whole home screen (tiles float over it, like the game's Campaign / Work screen)
  {const h=document.getElementById('home');if(h&&!document.getElementById('lobbyScene'))h.insertAdjacentHTML('afterbegin','<div id="lobbyScene" aria-hidden="true"></div>');}
+ // phone: the room layer gets a pixel height + offset that change only with the window WIDTH (rotation). Safari's address bar
+ // shrinking / growing on a swipe is a height-only resize; it used to resize the layer, and the Spine camera (a fixed 1620 units
+ // tall) then zoomed the room and Arona / Plana with it. Desktop: the CSS sizes stay (inline values cleared).
+ {const S=document.getElementById('lobbyScene'),mq=matchMedia('(max-width:900px)');let w=0;
+  const lock=()=>{if(!S)return;if(!mq.matches){w=0;S.style.height=S.style.top='';return;}if(innerWidth===w)return;w=innerWidth;
+   const H=Math.max(innerHeight,document.documentElement.clientHeight),tb=(document.getElementById('topbar')||{}).offsetHeight||56;
+   S.style.height=(H-tb)+'px';S.style.top=Math.round(-.18*H)+'px';};
+  lock();addEventListener('resize',lock);}
  // the wallpaper's camera: a 2880×1620 view centred at (0,900), scaled to COVER the layer (crop the long side)
  // phone (narrow layer): the crop is centred on the student's spot (world x -720) instead of the room's middle, kept inside the room
  function sceneVP(w,h){const a=w/h;if(a>2880/1620)return {x:-1440,width:2880,height:2880/a,y:900-1440/a};const W=1620*a;let x=-W/2;
