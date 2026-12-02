@@ -432,3 +432,12 @@ Bộ bắt click link boss phải lọc theo `[data-k]`, nếu không sẽ chặ
     - Mở màn (`introSeq`): `Enter_1_1` ("Xác thực hoàn tất.", mặt `02`) → `Enter_1_2` ("Chào mừng, Sensei.", mặt `03`).
     - Chạm người (`seq`): `Idle_2` ("Đang chờ lệnh. Xin Sensei ra chỉ thị.", mặt `02`), `Idle_3` ("Hiện tại Plana đang bất khả chiến bại, mạnh gấp đôi bình thường đấy ạ.", mặt `09`), `Idle_4` ("Plana sẽ hợp lực cùng Senpai Arona để hỗ trợ Sensei.", mặt `03`).
   - Nâng cache key `js/app.js` ở `index.html` lên `…-frr5`.
+
+## Dia: icon đạn / giáp / Role đổi sang bộ SchaleDB (02/12/2026)
+
+- **Quy ước người dùng chốt:** hình chỉ cho biết LOẠI (kiếm `Type_Attack` = đạn, khiên `Type_Defense` = giáp); MÀU NỀN hình tròn cho biết GIÁ TRỊ. Đỏ = Explosive / Light, cam nâu = Piercing / Heavy, xanh dương = Mystic / Special, tím = Sonic / Elastic, xanh ngọc = Composite (Corrosive dùng chung xanh ngọc). Role (`Role_Tanker/DamageDealer/Healer/Supporter/Vehicle`) = hình trắng không nền, navy ở nền sáng, trắng ở nền tối. Mẫu: SchaleDB filter (`artifacts/opti/mẫu.png`).
+- Người dùng đã duyệt: nền hình tròn, 5 màu, icon Role; kích thước 24px cạnh chữ / 40px ở bộ lọc / 26px ở góc thẻ.
+- Nguồn file: `schaledb.com/images/ui/<tên>.png`, tải bằng `work/get_sdb_icons.ps1` vào `Icons/` (giữ nguyên tên SchaleDB, 9 file).
+- Đã đổi: khối GAME ICONS trong `css/base.css` (màu ở biến `--ic-red/org/blu/pur/tea`), `RIC`/`roleIc` trong `js/app.js`, 5 nút lọc Vai trò trong `index.html`. Cache key `base 20261202-sdbic2`, `app …-bgm2-sdbic2`.
+- File cũ `Icons/atk-*.png`, `def-*.png`, `role-*.png` không còn được dùng; theo quy tắc không xoá, người dùng tự chuyển vào `_old` khi đã duyệt.
+- **Bài học 02/12:** thư mục làm việc của Dia từng bị trả về bản cũ (mất FRR + BGM). Trước khi sửa, đối chiếu cache key trong `index.html` với bản `main` trên GitHub; lệch thì nhờ người dùng chép repo vào trước.

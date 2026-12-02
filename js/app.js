@@ -235,9 +235,9 @@ const PLV={F:'Front',M:'Middle',B:'Back'};
 // position badge = the game's FRONT / MIDDLE / BACK plate (Icons/pos-*.png), text if the file is missing
 const posIc=p=>PLV[p]?`<img class="psic" src="Icons/pos-${PLV[p].toLowerCase()}.png" alt="${PLV[p]}" title="Vị trí: ${PLV[p]}" onerror="this.replaceWith('${PLV[p]}')">`:'';
 const RLV={T:'Tank',A:'Dealer',H:'Healer',S:'Support',X:'T.S.'},ARMK={l:'light',h:'heavy',s:'special',e:'elastic',c:'composite'};
-// role label -> game icon (Icons/role-*.png); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
-const RIC={Tank:'tank',Dealer:'dealer',Attacker:'dealer',Healer:'healer',Support:'support','T.S.':'tactical-support','T.S':'tactical-support','Tactical Support':'tactical-support'};
-const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/role-${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
+// role label -> SchaleDB role icon (Icons/Role_*.png, white line art tinted by css/base.css); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
+const RIC={Tank:'Tanker',Dealer:'DamageDealer',Attacker:'DamageDealer',Healer:'Healer',Support:'Supporter','T.S.':'Vehicle','T.S':'Vehicle','Tactical Support':'Vehicle'};
+const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/Role_${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
 // student profile (Blue Archive Wiki "Characters trivia list", 11/2026) + short Vietnamese intro from the in-game profile.
 // key = base name (costumes share it); [JP name, reading, school, age, birthday d/m, height cm, hobbies, voice, intro]
 const BIO={};

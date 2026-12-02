@@ -348,21 +348,27 @@ html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:f
 @media (prefers-reduced-motion: reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-/* ===== GAME ICONS for ammo / armor / role (Icons/atk-*, def-*, role-*, cut from the game UI).
-   Keyed on the chip classes the page already prints (.tag.t-exp…, .ar.ar-light…), so every chip (profile, tier cards, banners,
-   boss guide, matrix, filters) gets its icon with no template change. Corrosive = the sword icon in the Composite teal. */
-.t-exp{--ic:url(../Icons/atk-explosive.png)}.t-pie{--ic:url(../Icons/atk-piercing.png)}.t-mys{--ic:url(../Icons/atk-mystic.png)}.t-son{--ic:url(../Icons/atk-sonic.png)}.t-cor{--ic:url(../Icons/atk-corrosive.png)}
-.ar-light{--ic:url(../Icons/def-light.png)}.ar-heavy{--ic:url(../Icons/def-heavy.png)}.ar-special{--ic:url(../Icons/def-special.png)}
-.ar-elastic{--ic:url(../Icons/def-elastic.png)}.ar-comp{--ic:url(../Icons/def-teal.png)}
-/* no chip frame any more: the game icon itself is the badge (square, Apple-style rounded corners ≈ 27% of its size), the
-   name follows as plain bold text. background-size 116% crops the icon's own small corners so only the rounding here shows. */
-:root{--icr:27%}
+/* ===== GAME ICONS for ammo / armor / role (SchaleDB images/ui, white line art: Icons/Type_Attack, Type_Defense, Role_*).
+   The picture only says WHAT it is (sword = ammo, shield = armor); the COLOUR of the round disc behind it says WHICH one
+   (red = Explosive / Light, orange = Piercing / Heavy, blue = Mystic / Special, purple = Sonic / Elastic, teal = Composite;
+   Corrosive ammo = teal too). Colours picked from the SchaleDB filter (artifacts/opti/mẫu.png, 02/12/2026).
+   Keyed on the chip classes the page already prints (.tag.t-exp…, .ar.ar-light…), so every chip gets it with no template change. */
+:root{--icr:27%;--ic-red:#a3242a;--ic-org:#b0733a;--ic-blu:#3a6ea5;--ic-pur:#8c3aa3;--ic-tea:#2e7f78}
+.t-exp,.t-pie,.t-mys,.t-son,.t-cor{--ic:url(../Icons/Type_Attack.png)}
+.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp{--ic:url(../Icons/Type_Defense.png)}
+.t-exp,.ar-light{--icc:var(--ic-red)}.t-pie,.ar-heavy{--icc:var(--ic-org)}.t-mys,.ar-special{--icc:var(--ic-blu)}
+.t-son,.ar-elastic{--icc:var(--ic-pur)}.t-cor,.ar-comp{--icc:var(--ic-tea)}
+/* no chip frame: the disc is the badge, the name follows as plain bold text */
 .tag:is(.t-exp,.t-pie,.t-mys,.t-son,.t-cor),.ar:is(.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp){display:inline-flex;align-items:center;gap:5px;
  vertical-align:middle;line-height:1.2;background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:var(--ink)!important;font-weight:700}
 .tag:is(.t-exp,.t-pie,.t-mys,.t-son,.t-cor)::before,.ar:is(.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp)::before{
- content:"";flex:none;width:20px;height:20px;border-radius:var(--icr);background:var(--ic) center/116% no-repeat;box-shadow:0 1px 2px rgba(15,40,70,.2)}
-/* role = icon only (name in the tooltip and for screen readers); object-view-box crops the icon's own corners the same way */
-.rlic{width:20px;height:20px;border-radius:var(--icr);object-fit:cover;object-view-box:inset(7%);vertical-align:-5px;flex:none;box-shadow:0 1px 2px rgba(15,40,70,.2)}
+ content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--ic) center/62% no-repeat,var(--icc);box-shadow:0 1px 2px rgba(15,40,70,.25)}
+/* dark mode: a faint light rim so the dark discs don't sink into the dark glass */
+html[data-theme=dark] :is(.tag:is(.t-exp,.t-pie,.t-mys,.t-son,.t-cor),.ar:is(.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp))::before{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+/* role = white line art with no disc (name in the tooltip / for screen readers): navy in light mode, kept white in dark mode */
+.rlic{width:24px;height:24px;object-fit:contain;vertical-align:-7px;flex:none;border-radius:0;box-shadow:none;
+ filter:brightness(0) invert(15%) sepia(35%) saturate(1700%) hue-rotate(185deg) brightness(92%)}
+html[data-theme=dark] .rlic{filter:none}
 /* position = the game's FRONT / MIDDLE / BACK plate, its own shape (a wide rectangle), corners rounded the same Apple way
    (≈27% of its height) */
 .psic{height:18px;width:auto;border-radius:5px;object-fit:cover;object-view-box:inset(4%);vertical-align:-4px;flex:none;box-shadow:0 1px 2px rgba(15,40,70,.2)}
@@ -371,11 +377,11 @@ html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:f
 .fb:has(.rlic,.psic,.tag,.ar){background:none!important;border:0!important;box-shadow:none!important;padding:2px!important;line-height:0;border-radius:var(--icr)!important}
 .fb:has(.psic){border-radius:7px!important}
 .fb:has(.tag,.ar){line-height:1.2;padding:2px 6px 2px 2px!important;opacity:.7}
-.fb .rlic{width:34px;height:34px;display:block;opacity:.7}
+.fb .rlic{width:40px;height:40px;display:block;opacity:.7;padding:4px;border-radius:50%}
 .fb .psic{height:28px;border-radius:7px;display:block;opacity:.7}
 .fb:is(:hover,.on) :is(.rlic,.psic),.fb:has(.tag,.ar):is(:hover,.on){opacity:1}
 .fb.on :is(.rlic,.psic),.fb.on :is(.tag,.ar)::before{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--sky-strong)}
-/* student grid card: the ammo corner shows the ammo icon instead of a plain colour square */
-.scard .ph .am.ai{width:22px!important;height:22px!important;border:0!important;border-radius:var(--icr)!important;
- background:var(--ic) center/116% no-repeat!important;box-shadow:0 1px 3px rgba(0,0,0,.35)!important}
+/* student grid card: the ammo corner = the same sword-on-disc */
+.scard .ph .am.ai{width:26px!important;height:26px!important;border:0!important;border-radius:50%!important;
+ background:var(--ic) center/62% no-repeat,var(--icc)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.35)!important}
 .scard .ph .am.ai::before,.scard .ph .am.ai::after{content:none!important}
