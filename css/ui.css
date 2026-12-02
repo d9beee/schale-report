@@ -667,12 +667,13 @@ html:has(.gm.on){overflow:hidden}
  #lobbyScene{top:-18vh}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
- /* the room picture of the open screen is drawn ONCE on #roomBg (js: "phone room backdrop"), a page-level fixed layer sized to
-    the LARGE viewport (lvh): Safari's address bar growing / shrinking no longer rescales it, and it never scrolls away.
-    It fades a little as you scroll down (opacity set by JS) into the page colour behind it. */
- #roomBg{display:block;position:fixed;left:0;right:0;top:var(--tb,56px);height:calc(100vh - var(--tb,56px));height:calc(100lvh - var(--tb,56px));
+ /* the room picture of the open screen is drawn ONCE on #roomBg (js: "phone room backdrop"), a page-level fixed layer from the
+    very top edge with a PIXEL height (--rbh, set by JS from the device screen, re-read only when the width changes = rotation):
+    Safari's address bar growing / shrinking can't rescale it (lvh did not hold on iOS), and it never scrolls away.
+    Scrolling down fades it (opacity set by JS) into the page colour behind it. */
+ #roomBg{display:block;position:fixed;left:0;top:0;width:100%;height:var(--rbh,100lvh);
   z-index:-1;pointer-events:none;background:center/cover no-repeat;transition:opacity .12s linear;will-change:opacity}
- #lobbyScene{height:calc(100lvh - var(--tb,56px))}
+ #lobbyScene{height:calc(var(--rbh,100lvh) - var(--tb,56px))}
  .topbar .tb-res{display:none}
  .topbar .tb-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
  .dock{display:flex;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:48;
