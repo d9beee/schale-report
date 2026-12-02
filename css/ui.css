@@ -219,10 +219,27 @@ section.block{scroll-margin-top:calc(var(--tb) + 12px)}
 .scard .ph{position:relative;aspect-ratio:1/1.08;overflow:hidden;background:linear-gradient(160deg,#dcecfb,#a9cff2)}
 .scard .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 .scard .am{position:absolute;right:0;bottom:0;border-left:24px solid transparent;border-bottom:24px solid var(--c)}
-.scard .us{position:absolute;left:0;right:0;bottom:0;padding:12px 6px 3px;background:linear-gradient(0deg,rgba(18,34,60,.8),transparent);color:var(--ylw);font-size:12.5px;letter-spacing:1px}
+.scard .us{position:absolute;left:0;right:0;bottom:0;padding:12px 6px 3px;color:var(--ylw);font-size:12.5px;letter-spacing:1px}
 .scard .us .no{color:#fff;font-size:10.5px;letter-spacing:0;font-weight:700;opacity:.9}
-.scard .sl{position:absolute;top:4px;right:5px;font-size:9.5px;font-weight:800;color:#fff;background:#e5484d;padding:0 5px;border-radius:3px}
-.scard .sl.sp{background:#2b74e0}
+/* card text on frosted glass like the lobby tiles (#home .tile::after): the picture fills the whole card, the name sits ON it
+   at the bottom, and behind name + UE stars the picture is blurred + tinted, the frost fading out upward (mask). No solid band.
+   Stars, ammo / role discs move up by the name's height (--nh); everything above the frost has z-index 2 */
+.scard{--nh:27px;--scrim:rgba(255,255,255,.5)}
+html[data-theme=dark] .scard{--scrim:rgba(14,15,30,.5)}
+.scard .ph{aspect-ratio:1/1.3}
+.scard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;pointer-events:none;background:var(--scrim);
+ -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+ -webkit-mask-image:linear-gradient(0deg,#000 0%,#000 42%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,#000 42%,transparent 100%)}
+.scard>b{position:absolute;left:0;right:0;bottom:0;z-index:2;height:var(--nh);line-height:calc(var(--nh) - 10px);background:none!important;color:var(--navy)}
+.scard .us{bottom:var(--nh);z-index:2;padding:0 7px 2px;color:var(--ylw2);text-shadow:0 1px 2px rgba(255,255,255,.7)}
+.scard .us .no{color:var(--navy);opacity:1}
+.scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + 2px)!important;z-index:2}
+.scard .ph .am.ai{right:4px!important}
+html[data-theme=dark] .scard>b{color:#fff}
+html[data-theme=dark] .scard .us{color:var(--ylw);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+html[data-theme=dark] .scard .us .no{color:#fff}
+.scard .sl{position:absolute;top:4px;right:5px;font-size:9.5px;font-weight:800;color:#fff;background:#BB302E;padding:0 5px;border-radius:3px}
+.scard .sl.sp{background:#2D69F6}
 .scard .gico{position:absolute;top:4px;left:4px;background:#fff;border-radius:5px;padding:0 3px;font-size:11px;opacity:1}
 .scard>b{display:block;font-size:12px;font-weight:700;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
 /* student profile: two columns like the in-game Student screen */
@@ -494,12 +511,40 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 .avo,.avo :is(.jgrid,.jk,.chips,.keys){overflow:visible!important;contain:none}
 .avo :is(.chips,.keys){display:flex;flex-wrap:wrap;gap:8px}
 .avo .jc{position:relative;display:inline-flex;padding:0;background:none;border:0;box-shadow:none}
-.avo .jc .rlic{display:none}
+/* student badges (js stuBd): role disc tinted by the student's armor (T.S. by its ammo), ammo disc = the ammo's sword-on-disc.
+   Name chips: two small discs right after the name. Avatar-only lists (.avo): on the avatar corners, role top-left, ammo
+   bottom-right; the FRR terrain grade .jgr moves to bottom-left */
+.sbd{display:inline-flex;align-items:center;gap:2px;margin-left:4px;vertical-align:middle;flex:none}
+.sbd i,.scard .ph .rd{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--icc);
+ box-shadow:0 1px 2px rgba(15,40,70,.25);pointer-events:none}
+.sbd .ad{background:var(--ic) center/62% no-repeat,var(--icc)}
+:is(.sbd,.scard .ph) .rd img{width:72%!important;height:72%!important;object-fit:contain;display:block;margin:0;border-radius:0;filter:none;box-shadow:none}
+html[data-theme=dark] .sbd i{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.avo .sbd{display:contents}
+.avo .sbd i{position:absolute;z-index:2;width:19px;height:19px;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 1px 3px rgba(15,40,70,.3)}
+html[data-theme=dark] .avo .sbd i{box-shadow:0 0 0 1.5px rgba(20,22,40,.9),0 1px 3px rgba(0,0,0,.4)}
+.avo .sbd .rd{left:-4px;top:-4px}
+.avo .sbd .ad{right:-4px;bottom:-4px}
+/* student sheet facts (js stuInfo): one row of equal labelled cells in a fixed order Type · Role · ATK · DEF · Position;
+   on a narrow sheet the cells wrap but keep that order */
+.sfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin:8px 0 4px}
+.sf{display:flex;flex-direction:column;gap:3px;min-width:0;padding:6px 10px;border-radius:var(--r-md);background:rgba(255,255,255,.6);border:1px solid rgba(30,52,86,.1)}
+html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.sf small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+.sf .sv{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:24px;font-size:13.5px;color:var(--ink)}
+.sf .sv .rlic{width:20px;height:20px;vertical-align:0}
+.sf .sl2{font-style:normal;opacity:.5}
+/* Type = the same label as the Học sinh grid card (.scard .sl): UPPERCASE, weight 800, white text on a coloured pill;
+   colours user-picked: Striker red #BB302E, Special blue #2D69F6 (white text reads on both themes, no dark-mode variant) */
+.sf .ty{display:inline-block;padding:1px 8px;border-radius:var(--r-pill);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.6}
+.sf .ty.st{background:#BB302E}.sf .ty.sp{background:#2D69F6}
+/* Học sinh grid: the role disc sits just left of the ammo corner disc (base.css .scard .ph .am.ai), same size and rim */
+.scard .ph .rd{position:absolute;right:33px;bottom:0;z-index:1;width:26px;height:26px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.35)}
 .avo .chip{position:relative;font-size:0;gap:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0}
 .avo .chip .ue{display:none}
 .avo .chip :is(img,.noav){width:42px!important;height:42px!important;margin:0!important;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 6px rgba(15,40,70,.2)}
 .avo .chip.no :is(img,.noav){opacity:.55;outline:2px dashed var(--muted);outline-offset:1px}
-.avo .jc .jgr{position:absolute;right:-4px;bottom:-4px;z-index:2;margin:0;min-width:18px;height:18px;padding:0 4px;font-size:10.5px;line-height:18px;text-align:center;border-radius:99px}
+.avo .jc .jgr{position:absolute;left:-4px;bottom:-4px;z-index:3;margin:0;min-width:18px;height:18px;padding:0 4px;font-size:10.5px;line-height:18px;text-align:center;border-radius:99px}
 .avo .chip::after{content:attr(data-stu);position:absolute;left:50%;bottom:calc(100% + 8px);z-index:6;pointer-events:none;opacity:0;
  transform:translate(-50%,5px) scale(.85);transform-origin:50% 100%;transition:opacity .14s ease,transform .22s cubic-bezier(.2,1.4,.4,1);
  background:#ffd84a;color:#1e2b3e;font-size:12px;font-weight:800;line-height:1.2;padding:4px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(20,40,70,.25);white-space:nowrap}

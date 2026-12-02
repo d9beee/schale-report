@@ -238,6 +238,13 @@ const RLV={T:'Tank',A:'Dealer',H:'Healer',S:'Support',X:'T.S.'},ARMK={l:'light',
 // role label -> SchaleDB role icon (Icons/Role_*.png, white line art tinted by css/base.css); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
 const RIC={Tank:'Tanker',Dealer:'DamageDealer',Attacker:'DamageDealer',Healer:'Healer',Support:'Supporter','T.S.':'Vehicle','T.S':'Vehicle','Tactical Support':'Vehicle'};
 const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/Role_${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
+// student badges (02/12): role disc in the colour of the student's ARMOR (T.S. = its AMMO colour instead) + ammo disc in the ammo
+// colour, the shared 5-colour set of css/base.css. Avatar-only lists put them on the avatar corners (role top-left, ammo
+// bottom-right), name chips show them small after the name, the Học sinh grid next to its ammo corner (css .sbd / .scard .rd)
+const ARC={l:'var(--exp)',h:'var(--pie)',s:'var(--mys)',e:'var(--son)',c:'var(--cor)'};
+const rDisc=n=>{const s=STAT[n];if(!s||!RIC[RLV[s.r]])return '';const l=RLV[s.r];
+ return `<i class="rd" title="${l}" style="--icc:${s.r==='X'?TYPE[s.a][2]:ARC[s.m]}"><img src="Icons/Role_${RIC[l]}.png" alt="" onerror="this.remove()"></i>`;};
+const stuBd=n=>{const s=STAT[n];return s?`<span class="sbd" aria-hidden="true">${rDisc(n)}<i class="ad ${TYPE[s.a][0]}" title="${TYPE[s.a][1]}"></i></span>`:'';};
 // student profile (Blue Archive Wiki "Characters trivia list", 11/2026) + short Vietnamese intro from the in-game profile.
 // key = base name (costumes share it); [JP name, reading, school, age, birthday d/m, height cm, hobbies, voice, intro]
 const BIO={};
@@ -419,12 +426,12 @@ const bkLinks=s=>s.split(' · ').map(p=>{const k=p.trim().split(' ')[0];
 const bkLine=n=>BK[n]?`<div class="bk">🎯 ${bkLinks(BK[n])}</div>`:'';
 function cards(id,arr){document.getElementById(id).innerHTML=arr.map(([n,u,slot,t,d])=>{const T=TYPE[t];
  return `<div class="sc" data-n="${n.toLowerCase()}" style="--c:${T[2]}">${porImg(n,'pbg')}<div class="n">${avImg(n,'av-c')}<span>${n}</span></div><div class="row">${ueChip(u)}<span class="tag ${T[0]}">${T[1]}</span><span class="slot">${slot}</span>${armChip(n)}</div><div class="d">${d}</div>${bkLine(n)}</div>`}).join('');}
-function chips(id,arr){document.getElementById(id).innerHTML=arr.map(([n,u])=>`<span class="chip" data-n="${n.toLowerCase()}">${avImg(n,'av-s')}${n}${ueChip(u)}${BK[n]?`<span class="bk2">🎯 ${bkLinks(BK[n])}</span>`:''}</span>`).join('');}
+function chips(id,arr){document.getElementById(id).innerHTML=arr.map(([n,u])=>`<span class="chip" data-n="${n.toLowerCase()}">${avImg(n,'av-s')}${n}${stuBd(n)}${ueChip(u)}${BK[n]?`<span class="bk2">🎯 ${bkLinks(BK[n])}</span>`:''}</span>`).join('');}
 // student list as a grid of cards (like the in-game Student List): avatar, UE stars, ammo corner, Striker/Special badge
 const TIERROW={};[SSP,SS].forEach(g=>g.forEach(x=>TIERROW[x[0]]=x));
 function gridCards(id,arr){const el=document.getElementById(id);el.className='sgrid';
  el.innerHTML=arr.map(([n,u,slot,t])=>{const st=STAT[n];if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
-  return `<div class="scard" data-n="${n.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(n,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}</div><b>${n}</b></div>`}).join('');}
+  return `<div class="scard" data-n="${n.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(n,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(n):''}</div><b>${n}</b></div>`}).join('');}
 gridCards('ssp',SSP);gridCards('ss',SS);gridCards('s',S);gridCards('a',A);gridCards('bc',BC);
 // tier headers count what is really listed (the Roster screen can remove students)
 document.querySelectorAll('#tier .tier-badge small').forEach((s,i)=>s.textContent=[SSP,SS,S,A,BC][i].length+' em');
@@ -441,7 +448,7 @@ const DIFF=['','Dễ','Hơi dễ','Trung bình','Hơi khó','Khó','Rất khó',
 const OWN={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>OWN[x[0]]=x[1]));
 // student chip; data-stu = the exact name, so a click anywhere on it opens the right profile (reading the chip's text failed:
 // the UE badge right after the name, "KokonaUE2", broke the name match)
-const nm=n=>n in OWN?`<span class="chip" data-stu="${n}">${avImg(n,'av-s')}${n}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}<span class="ue u0">chưa có · mượn</span></span>`;
+const nm=n=>n in OWN?`<span class="chip" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
 const MX={must:'Bắt buộc',warn:'Cẩn thận',tip:'Mẹo'};
 const BOSSES3=[
  {n:'Binah',a:['heavy'],atk:'P',t:'Đô thị · Ngoài trời',d:1,time:'3:00',
@@ -932,6 +939,7 @@ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('span.lpill');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.click();}});
 function renderLive(){const now=new Date();
  // quick prep inside each card, from the boss page: sample team (or the roster's keys) + the first "must" rules
+ // (avatars carry their own role / ammo badges from nm)
  const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
   return `<div class="lprep avo">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
    :`<div class="k">Chìa khóa trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
@@ -1059,7 +1067,7 @@ const PVN={n:12,bgm:'Noble Hallway',t:'Trong nhà',jp:'11/11/2026',
  rule:['+200% HP (S11 là +400%); theo wiki EN, đòn <b>không khắc hệ bị giảm 50% damage</b>.','Đầu trận hai đội đứng xa nhau hơn; mỗi bên có một <b>Sweeper</b> với HP tự giảm dần.','FEVER giống S11.'],
  top:['Iroha','Marina','Shiroko*Terror','Shiroko (Swimsuit)','Hasumi (Swimsuit)','Michiru (Dress)'],
  team:[['Shiroko*Terror','Marina','Atsuko','Hasumi (Swimsuit)'],['Iroha','Michiru (Dress)']]};
-const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}<span class="ue u0">Chưa có</span></span>`;
+const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}<span class="ue u0">Chưa có</span></span>`;
 // daily timers in UTC: tickets reset 04:00 server (UTC+9) = 19:00 UTC; daily reward from 14:00 server = 05:00 UTC
 let PRW=LS.get('ba_pvp_rw','srv');
 function nextUTC(h,now){const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(t<=now)t.setUTCDate(t.getUTCDate()+1);return t;}
@@ -1294,15 +1302,22 @@ const TIERG=[[SSP,'SS+'],[SS,'SS'],[S,'S'],[A,'A'],[BC,'B–C']];
 const BANOF={};BAN.forEach(b=>b.st.forEach(s=>(BANOF[s[0]]=BANOF[s[0]]||[]).push([s,b])));
 function stuInfo(n){const own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
  const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0],st=STAT[n],T=row&&row[3]?TYPE[row[3]]:st?TYPE[st.a]:bs?TYPE[bs[1]]:null;
- const tags=[own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?bs[7]:'skip'}">Bạn chưa có</span>`,
-  T?`<span class="tag ${T[0]}">${T[1]}</span>`:'',
-  st?`<span class="slot">${st.k?'Striker':'Special'}</span>${posIc(st.p)}${roleIc(RLV[st.r])}${st.r2?roleIc(RLV[st.r2]):''}`:row&&row[2]?`<span class="slot">${row[2]}</span>`:bs?`<span class="slot">${bs[3]}</span>${roleIc(ROLE[bs[4]])}`:'',
-  armChip(n)||(bs?`<span class="ar ${AR[bs[2]][0]}">${AR[bs[2]][1]}</span>`:'')].join(' ');
+ const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?bs[7]:'skip'}">Bạn chưa có</span>`;
+ // fact row in ONE fixed order: Type · Role · ATK · DEF · Position, each in its own labelled cell (STAT first, banner data as fallback)
+ const slot=st?(st.k?'Striker':'Special'):(row&&row[2])||(bs&&bs[3])||'';
+ const rl=st?[RLV[st.r],st.r2&&RLV[st.r2]].filter(Boolean):bs&&ROLE[bs[4]]?[ROLE[bs[4]]]:[];
+ const arm=armOf(n)||(bs&&bs[2]),A=arm&&AR[arm];
+ const cell=(l,v)=>v?`<span class="sf"><small>${l}</small><span class="sv">${v}</span></span>`:'';
+ const facts=[cell('Type',slot&&`<b class="ty ${/^sp/i.test(slot)?'sp':'st'}">${slot}</b>`),
+  cell('Role',rl.map(l=>`${RIC[l]?roleIc(l):''}<b>${l}</b>`).join('<i class="sl2">/</i>')),
+  cell('ATK',T&&`<span class="tag ${T[0]}">${T[1]}</span>`),
+  cell('DEF',A&&`<span class="ar ${A[0]}">${A[1].replace('Giáp ','')}</span>`),
+  cell('Position',st&&PLV[st.p]&&`${posIc(st.p)}<b>${PLV[st.p]}</b>`)].join('');
  // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
  const why=(row&&row[4])||WHY[n];
  const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
  const ban=bn.map(([s,b])=>`🎟 Banner ${dshort(b.S)} → ${dshort(b.E)}${own?'':` · ${VD[s[7]]}`}`).join('<br>');
- return `<div class="bs ginfo"><div class="nr">${tags}</div>${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${bkLine(n)}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
+ return `<div class="bs ginfo"><div class="nr">${tags}</div>${facts?`<div class="sfacts">${facts}</div>`:''}${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${bkLine(n)}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
 function uePick(n){const u=OWN[n],r=rget(n);
  return n in OWN?`<p class="gnote">Lv ${r.l} · ${r.s}★ · Kỹ năng EX ${r.k[0]} / ${r.k[1]} / ${r.k[2]} / ${r.k[3]} · <a href="#roster">sửa trong Roster</a></p>
   <h5>Mốc UE của bạn${n in UEX?' · đã sửa trên máy này':''}</h5><div class="uepick" data-n="${n}">${[0,1,2,3,4].map(v=>
@@ -1940,7 +1955,7 @@ function frrTeam(b){const am=jAmmo(b.a),gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'
  const dps=n=>STAT[n].a===am&&STAT[n].r==='A',sup=n=>'SX'.includes(STAT[n].r);
  const st=[...take(true,n=>STAT[n].r==='T',1),...take(true,dps,4)];st.push(...take(true,n=>dps(n)||sup(n),6-st.length));
  const sp=[...take(false,n=>STAT[n].r==='H',1),...take(false,sup,2),...take(false,dps,1)];sp.push(...take(false,()=>true,4-sp.length));
- const chip=n=>{const g=grade(n);return `<span class="jc">${roleIc(RLV[STAT[n].r])}${pnm(n)}<i class="jgr g${g}" title="Địa hình ${JFDG[b.g]}: ${g||'chưa có dữ liệu'}">${g||'?'}</i></span>`;};
+ const chip=n=>{const g=grade(n);return `<span class="jc">${pnm(n)}<i class="jgr g${g}" title="Địa hình ${JFDG[b.g]}: ${g||'chưa có dữ liệu'}">${g||'?'}</i></span>`;};
  const box=(h,X,c)=>`<div class="jk"><h4>${h} <small>${X.length}/${c}</small></h4><div class="chips">${X.length?X.map(chip).join(''):'<span class="lnote">Roster chưa có ai hợp.</span>'}</div></div>`;
  return `<h4>👥 Đội gợi ý cho ${b.n} · mang đạn <span class="tag ${AM[am][0]}">${AM[am][1]}</span> · ${JFDG[b.g]}</h4><div class="jgrid">${box('6 Striker',st,6)}${box('4 Special',sp,4)}</div>
   <details class="lqk"><summary>Xem chi tiết cách lọc đội &amp; lưu ý khu 3+</summary><p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage đạn ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Từ khu 3 boss đổi hệ tấn công, nên xem lại giáp của đội trước khi đánh.</p></details>`;}
