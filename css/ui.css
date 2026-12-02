@@ -667,12 +667,12 @@ html:has(.gm.on){overflow:hidden}
  #lobbyScene{top:-18vh}
  .pane{position:relative;z-index:2;padding:12px 12px calc(104px + env(safe-area-inset-bottom))}
  .screen:not(#home){background-size:0 0!important;background-color:transparent!important}
- /* the room picture of the open screen is drawn ONCE on #roomBg (js: "phone room backdrop"), a page-level fixed layer from the
-    very top edge with a PIXEL height (--rbh, set by JS from the device screen, re-read only when the width changes = rotation):
-    Safari's address bar growing / shrinking can't rescale it (lvh did not hold on iOS), and it never scrolls away.
-    Scrolling down fades it (opacity set by JS) into the page colour behind it. */
- #roomBg{display:block;position:fixed;left:0;top:0;width:100%;height:var(--rbh,100lvh);
-  z-index:-1;pointer-events:none;background:center/cover no-repeat;transition:opacity .12s linear;will-change:opacity}
+ /* the room picture of the open screen is drawn ONCE on #roomBg (js: "phone room backdrop"). NOT position:fixed: iOS 26 Safari
+    clips fixed layers to the small viewport, so the picture stopped above the toolbar and its edge moved with the address bar.
+    It is part of the page instead (absolute, top of the document) with a PIXEL height (--rbh = device screen, re-read only on
+    rotation), so the bars can't resize it, and its lower part fades out into the page colour as you scroll down. */
+ #roomBg{display:block;position:absolute;left:0;top:0;width:100%;height:var(--rbh,100lvh);z-index:-1;pointer-events:none;
+  background:center top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
  #lobbyScene{height:calc(var(--rbh,100lvh) - var(--tb,56px))}
  .topbar .tb-res{display:none}
  .topbar .tb-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}

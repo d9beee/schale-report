@@ -2864,23 +2864,21 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
 })();
 
 // ===== phone room backdrop (#roomBg, ≤900px): the open screen's room picture (its own CSS background, read back here) is copied
-// onto ONE page-level fixed layer sized to the large viewport (css/ui.css PHONE LAYOUT), so Safari's toolbar can't rescale it and
-// it never scrolls away. Scrolling down fades it toward the page colour (down to 40% at 80% of a screen). Re-read on screen change
-// and on theme change (day / night pictures).
+// onto ONE layer at the top of the page (css/ui.css PHONE LAYOUT: not fixed, since iOS 26 clips fixed layers above its toolbar),
+// one device-screen tall in pixels, its lower part fading out (CSS mask) as you scroll down. Re-read on screen change and on theme
+// change (day / night pictures).
 (function(){const bg=document.createElement('div');bg.id='roomBg';bg.setAttribute('aria-hidden','true');document.body.prepend(bg);
- const mq=matchMedia('(max-width:900px)');let raf=0,w0=0;
+ let w0=0;
  // pixel height = the tallest the page can get (device screen, or the window if larger); only a width change (rotation) re-reads it,
  // so the address bar sliding in / out (height-only resize) never touches it
  const size=()=>{if(innerWidth===w0)return;w0=innerWidth;const tall=innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
   document.documentElement.style.setProperty('--rbh',Math.max(tall,innerHeight)+'px');};
- const fade=()=>{raf=0;if(!mq.matches)return;const k=Math.min(1,Math.max(0,scrollY)/innerHeight);bg.style.opacity=(1-k*.75).toFixed(3);};
  const set=()=>{const sc=document.querySelector('.screen.on'),img=sc&&sc.id!=='home'?getComputedStyle(sc).backgroundImage:'none';
-  if(bg.dataset.i!==img){bg.dataset.i=img;bg.style.backgroundImage=img;}fade();};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(fade);},{passive:true});
+  if(bg.dataset.i!==img){bg.dataset.i=img;bg.style.backgroundImage=img;}};
  addEventListener('resize',size);size();
  addEventListener('hashchange',()=>requestAnimationFrame(set));
  new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- mq.addEventListener('change',set);set();})();
+ matchMedia('(max-width:900px)').addEventListener('change',set);set();})();
 // ===== Background Music (BGM) per screen + quick mute + volume slider (default 50%) + voice ducking (to 10% at 50%) =====
 (function(){
  const ctl=document.getElementById('bgmCtl'),btn=document.getElementById('bgmBtn'),rng=document.getElementById('bgmVol'),pct=document.getElementById('bgmPct');
