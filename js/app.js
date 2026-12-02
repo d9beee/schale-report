@@ -2909,7 +2909,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  // iPhone / iPad Safari ignore <audio>.volume (it stays 100%), so the 50% default and the 10% duck did nothing there. When the
  // browser locks it, the music is routed through a Web Audio gain node (made on the first tap, the only moment iOS allows it);
  // audioSession 'playback' keeps it audible with the silent switch on, like a plain <audio>.
- const volLocked=(()=>{const t=new NA();t.volume=.5;return t.volume!==.5;})();
+ // newer iOS reads the value back as set yet still plays at 100%, so iPhone / iPad (iPadOS reports as a Mac with touch) always
+ // take the gain route; other browsers only when the read-back test shows the lock
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const volLocked=iOS||(()=>{const t=new NA();t.volume=.5;return t.volume!==.5;})();
  let ac=null,gn=null;
  const gainOn=()=>{if(!volLocked)return;
   if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
