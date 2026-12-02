@@ -2906,11 +2906,23 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  if(!Number.isFinite(vol))vol=50;
  let muted=localStorage.getItem('ba_bgm_mute')==='1';
  let raf=0,needTap=false;
+ // iPhone / iPad Safari ignore <audio>.volume (it stays 100%), so the 50% default and the 10% duck did nothing there. When the
+ // browser locks it, the music is routed through a Web Audio gain node (made on the first tap, the only moment iOS allows it);
+ // audioSession 'playback' keeps it audible with the silent switch on, like a plain <audio>.
+ const volLocked=(()=>{const t=new NA();t.volume=.5;return t.volume!==.5;})();
+ let ac=null,gn=null;
+ const gainOn=()=>{if(!volLocked)return;
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+   try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new C();gn=ac.createGain();gn.gain.value=targetVol();
+    ac.createMediaElementSource(au).connect(gn).connect(ac.destination);}catch(e){ac=gn=null;return;}}
+  if(ac.state!=='running')ac.resume().catch(()=>{});};
+ const getV=()=>gn?gn.gain.value:au.volume;
+ const setV=v=>{if(gn)gn.gain.value=v;else au.volume=v;};
  const talking=()=>[...MEDIA].some(a=>!a.paused&&!a.ended&&!a.__hid&&a.src&&!a.src.startsWith('data:'));
  const targetVol=()=>muted?0:(vol/100)*(talking()?0.2:1);
- const ramp=(to,ms=220)=>{cancelAnimationFrame(raf);const from=au.volume,t0=performance.now();
-  if(document.hidden||ms<=0||Math.abs(to-from)<0.005){au.volume=to;return;}
-  const step=t=>{const k=Math.min(1,(t-t0)/ms);au.volume=from+(to-from)*k;if(k<1)raf=requestAnimationFrame(step);};
+ const ramp=(to,ms=220)=>{cancelAnimationFrame(raf);const from=getV(),t0=performance.now();
+  if(document.hidden||ms<=0||Math.abs(to-from)<0.005){setV(to);return;}
+  const step=t=>{const k=Math.min(1,(t-t0)/ms);setV(from+(to-from)*k);if(k<1)raf=requestAnimationFrame(step);};
   raf=requestAnimationFrame(step);};
  const syncUI=()=>{const isMute=muted||vol===0;
   ctl.classList.toggle('muted',isMute);
@@ -2918,7 +2930,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   btn.setAttribute('aria-pressed',isMute?'false':'true');
   rng.value=String(vol);pct.textContent=vol+'%';};
  const tryPlay=()=>{if(muted||vol===0||document.hidden){au.pause();syncUI();return;}
-  au.volume=targetVol();
+  setV(targetVol());
   const p=au.play();
   if(p&&p.then)p.then(()=>{needTap=false;syncUI();},()=>{needTap=true;syncUI();});
   else syncUI();};
@@ -2935,7 +2947,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   if(muted){au.pause();syncUI();}else tryPlay();});
  rng.addEventListener('input',()=>{vol=+rng.value;localStorage.setItem('ba_bgm_vol',String(vol));
   if(vol>0&&muted){muted=false;localStorage.setItem('ba_bgm_mute','0');}
-  if(vol===0)au.pause();else if(au.paused)tryPlay();else au.volume=targetVol();
+  if(vol===0)au.pause();else if(au.paused)tryPlay();else setV(targetVol());
   syncUI();});
  // mobile one-handed: long-press (~350ms) opens the horizontal volume slider; tapping outside closes it
  let lp=0,skipClick=0;
@@ -2943,10 +2955,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   lp=setTimeout(()=>{lp=0;skipClick=1;ctl.classList.toggle('open');},350);},{passive:true});
  ['pointerup','pointercancel','pointermove'].forEach(ev=>btn.addEventListener(ev,()=>{if(lp){clearTimeout(lp);lp=0;}},{passive:true}));
  document.addEventListener('pointerdown',e=>{if(!ctl.contains(e.target))ctl.classList.remove('open');},{passive:true});
- // unlock autoplay on first user interaction anywhere on the page
- const unlock=()=>{if(needTap&&!muted&&vol>0&&!document.hidden)tryPlay();};
+ // unlock autoplay on first user interaction anywhere on the page (and, where volume is locked, build / wake the gain node)
+ const unlock=e=>{if(e.type!=='pointerdown')gainOn();if(needTap&&!muted&&vol>0&&!document.hidden)tryPlay();};
  ['pointerdown','touchend','keydown','click'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
- document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();syncUI();}else if(!muted&&vol>0&&!needTap)tryPlay();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();syncUI();}else{if(ac)gainOn();if(!muted&&vol>0&&!needTap)tryPlay();}});
  // safety net in case a voice clip finishes without firing pause/ended
  setInterval(()=>{if(!muted&&!au.paused&&MEDIA.size)window.__bgmDuck();},450);
  syncUI();

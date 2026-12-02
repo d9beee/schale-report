@@ -1368,14 +1368,10 @@ html[data-theme=dark] .bgm-vis i{background:#a79bff}
 .bgm-pct{min-width:34px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
 #bgmVol{width:104px;margin:0;accent-color:var(--sky);cursor:pointer}
 html[data-theme=dark] #bgmVol{accent-color:#a79bff}
+/* phone: the button stays in the top bar like on desktop, always in view with its 4 moving bars (a fixed button above the Dock
+   hid behind Safari's toolbar on iOS 26, and the top bar's blur made it a containing block). No hover on touch: the volume slider
+   opens only on a long press (.open) */
 @media (max-width:900px){
- .bgm-ctl{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:46;transition:opacity .2s}
- .bgm-btn{width:44px;height:44px;background:var(--lg-bg)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;
-  box-shadow:var(--lg-rim),var(--lg-drop)!important;border:0!important}
- .bgm-pop{top:50%;right:calc(100% + 10px);bottom:auto;transform:translate(4px,-50%)}
- .bgm-pop::before{top:0;bottom:0;left:auto;right:-12px;width:12px;height:auto}
- .bgm-ctl:hover .bgm-pop{opacity:0;pointer-events:none;transform:translate(4px,-50%)}
- .bgm-ctl.open .bgm-pop{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+ .bgm-ctl:not(.open) .bgm-pop{opacity:0;pointer-events:none;transform:translateY(-4px)}
  .hud-tg{bottom:calc(136px + env(safe-area-inset-bottom))!important}
- body.hud-off .bgm-ctl{opacity:.55}
 }
