@@ -878,28 +878,77 @@ if(LV&&LV.jfd){LV.jfd.forEach(j=>{const t=j.t==='Destruction'?'Assault':j.t,o=JF
   if(o){o.s=j.s;o.e=j.e;return;}
   if(AR[j.a]&&JFDG[j.g]&&['Shooting','Defense','Assault','Escort'].includes(t))JFD.push({m:'JFD',t,a:j.a,g:j.g,s:j.s,e:j.e,p:1,u:1});});
  JFD.sort((p,q)=>new Date(p.s)-new Date(q.s));}
+// ===== Matchup popup (#apop) + shared quick-card parts, used by TA/GA, FRR and JFD (one look everywhere, 02/12):
+// tap an armor pill = which ammo to bring, tap the boss ammo pill = which armor your Strikers should wear.
+// % from MTX (attacker ammo -> defender armor), students from your roster (owned, tier order, max 10).
+const bossAtk=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);return B&&AM[B.atk]?B.atk:'';};
+// short VN date for the one-line open → close row: "Th 3 01/12 09:00"
+const VNs=d=>{const p={};new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+ .formatToParts(d).forEach(x=>{p[x.type]=x.value;});return `${p.weekday} ${p.day}/${p.month} ${p.hour}:${p.minute}`;};
+// icon pills: armor list A (+ the boss ammo when the site knows it). sm = small frameless span for list rows that are links.
+// bk = boss key (popup picture + name); without a boss (JFD) the popup shows no picture
+function pills(A,bk,sm){const at=bk?bossAtk(bk):'',tg=sm?'span':'button',ex=sm?' sm" role="button" tabindex="0':'" type="button';
+ return A.map(a=>`<${tg} class="lpill${ex}" data-pa="${a}" data-bk="${bk||''}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span></${tg}>`).join('')
+  +(at?`<${tg} class="lpill${ex}" data-pt="${at}" data-bk="${bk}" data-tip="Boss bắn ${AM[at][1]}" aria-label="Boss bắn ${AM[at][1]}: Striker nên mặc giáp gì"><span class="tag ${AM[at][0]}">${AM[at][1]}</span></${tg}>`:'');}
+// card status + the one-line open → close band with the countdown on the right
+const stOf=(b,now)=>now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'];
+function whenHTML(b,now,none){const st=stOf(b,now),T=st[0]==='soon'?b.S:b.E;
+ return `<div class="when"><span class="wl"><b>${VNs(b.S)}</b><span class="wto">→</span><b>${VNs(b.E)}</b></span>
+  ${st[0]==='off'?`<span class="wc">${none}</span>`:`<span class="wc">${st[0]==='soon'?'Mở sau':'Còn lại'} <span class="cd" data-t="${T.getTime()}">${left(T-now)}</span></span>`}</div>`;}
+const ARS=['light','heavy','special','elastic','composite'];
+const hasStu=n=>n in OWN&&rget(n).o!==0;
+const apop=document.createElement('div');apop.className='apop';apop.id='apop';apop.hidden=true;
+apop.innerHTML='<div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
+document.body.appendChild(apop);
+let apFrom=null;
+function apClose(){if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
+function apOpen(html,from){document.getElementById('apC').innerHTML=html;apFrom=from;apop.hidden=false;
+ requestAnimationFrame(()=>{apop.classList.add('in');apop.querySelector('.apx').focus({preventScroll:true});});}
+// popup header: boss picture + name, or (no boss) the mode name only
+const apName=k=>{const B=[...SCHED,...FRR].find(x=>x.k===k);return B?B.n:k;};
+const apHead=(k,col,lab,chip,who)=>`<div class="aph" style="--c:${col}">${k?bossImg(k,'Icon','apic'):''}<div><small>${k?apName(k):who} ${lab}</small><h4 id="apT">${chip}</h4></div></div>`;
+// one bar row: icon chip · bar (length = %/200) · % · verdict
+const apRow=(chip,col,v,cls,lab)=>`<li class="apr ${cls}"><span class="apn">${chip}</span><span class="apbar"><i style="width:${Math.min(100,v/2)}%;--c:${col}"></i></span><b class="apv">${v}%</b><span class="apl">${lab}</span></li>`;
+// student chips: owned students that fit, best tier first (first(n) = true moves a student to the front); "+N" when there are more
+const apStu=(list,none,first)=>{let L=RALL.map(x=>x[0]).filter(list);if(first)L=[...L.filter(first),...L.filter(n=>!first(n))];
+ return L.length?`<div class="aps">${L.slice(0,10).map(nm).join('')}${L.length>10?`<span class="apmore">+${L.length-10}</span>`:''}</div>`:`<p class="apnone">${none}</p>`;};
+function armorPop(a,k,from){const rows=Object.keys(AM).sort((p,q)=>MTX[q][a]-MTX[p][a]);const best=rows.filter(t=>MTX[t][a]>=200);
+ apOpen(`${apHead(k,AR[a][4],'mặc',`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`,'Địch')}
+  <p class="apq">Mang đạn gì? <span>% = damage đội bạn gây lên ${k?'boss':'địch'}</span></p>
+  <ul class="apl0">${rows.map(t=>{const v=MTX[t][a];return apRow(`<span class="tag ${AM[t][0]}">${AM[t][1]}</span>`,TYPE[t][2],v,v>=200?'w':v>100?'e':v<100?'r':'n',v>=200?'Khắc':v>100?'Mạnh':v<100?'Tránh':'Thường');}).join('')}</ul>
+  <h5 class="aph5">DPS ${best.map(t=>`<span class="tag ${AM[t][0]}">${AM[t][1]}</span>`).join(' ')} bạn có</h5>
+  ${apStu(n=>STAT[n]&&best.includes(STAT[n].a)&&(STAT[n].r==='A'||STAT[n].r2==='A')&&hasStu(n),'Roster chưa có DPS hệ này: mang DPS hệ 100% thay thế.')}`,from);}
+function ammoPop(t,k,from){const rows=ARS.slice().sort((p,q)=>MTX[t][p]-MTX[t][q]);const good=rows.filter(a=>MTX[t][a]<100);
+ apOpen(`${apHead(k,TYPE[t][2],'bắn',`<span class="tag ${AM[t][0]}">${AM[t][1]}</span>`,'Địch')}
+  <p class="apq">Striker nên mặc giáp gì? <span>% = damage học sinh của bạn nhận vào</span></p>
+  <ul class="apl0">${rows.map(a=>{const v=MTX[t][a];return apRow(`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`,AR[a][4],v,v<100?'w':v>100?'r':'n',v<100?'Chịu tốt':v>100?'Tránh':'Thường');}).join('')}</ul>
+  <h5 class="aph5">Striker giáp ${good.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`).join(' ')} bạn có <span>(Tank trước)</span></h5>
+  ${apStu(n=>STAT[n]&&STAT[n].k&&good.includes(armOf(n))&&hasStu(n),'Roster chưa có Striker giáp này: cho Tank hoặc healer đứng đầu.',n=>STAT[n].r==='T')}`,from);}
+apop.addEventListener('click',e=>{if(e.target===apop||e.target.closest('.apx'))apClose();else if(e.target.closest('[data-stu]'))apClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClose();});
+// one listener for every pill on the page, capture phase: a pill inside a link row opens the popup, the link doesn't fire
+document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.lpill');if(!p)return;e.preventDefault();e.stopPropagation();
+ if(p.dataset.pa)armorPop(p.dataset.pa,p.dataset.bk,p);else ammoPop(p.dataset.pt,p.dataset.bk,p);},true);
+document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('span.lpill');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.click();}});
 function renderLive(){const now=new Date();
  // quick prep inside each card, from the boss page: sample team (or the roster's keys) + the first "must" rules
  const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
-  return `<div class="lprep">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
+  return `<div class="lprep avo">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
    :`<div class="k">Chìa khóa trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
    ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${s[3]}`:''}</li>`).join('')}</ul>`:''}</div>`;};
- document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';
-  const st=now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'];
-  const target=st[0]==='soon'?b.S:b.E;
+ document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
   return `<div class="lc"><div class="lbg">${bossImg(b.k,'Portrait','')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
-   <h3>${bossImg(b.k,'Icon','lci')}${b.n}</h3>
-   <div class="row arps"><span class="arl">Giáp → đạn nên mang</span>${b.a.map(a=>`<span class="arp" title="${AR[a][1]} nhận nhiều damage nhất từ đạn ${AR[a][3]}"><span class="ar ${AR[a][0]}">${AR[a][1]}</span><span class="arrow">→</span><span class="tag ${AR[a][2]}">${AR[a][3]}</span></span>`).join('')}</div>
-   <div class="when">Mở: <b>${VN(b.S)}</b><br>Kết thúc: <b>${VN(b.E)}</b><br>
-    ${st[0]==='off'?'Chưa có lịch mùa tiếp theo trên wiki.':`${st[0]==='soon'?'Mở sau':'Còn lại'}: <span class="cd" data-t="${target.getTime()}">${left(target-now)}</span>`}</div>
-   <div class="row">${b.x}</div>
+   <h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills(b.a,b.k)}</span></h3>
+   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}
    <details class="lqk"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: every TA / GA still to come, tap one to open its boss page
  const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S)
-  .map(x=>{const on=x.S<=now;return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b>
-   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span><span class="la">${x.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`).join(' ')}</span></a>`;}).join('')+'</div>';
+  .map(x=>{const on=x.S<=now;
+   return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
+   <span class="lrw"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b><span class="la">${pills(x.a,x.k,1)}</span></span>
+   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></a>`;}).join('')+'</div>';
  document.getElementById('lupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
 renderLive();
 document.getElementById('lrf').addEventListener('click',renderLive);
@@ -1779,8 +1828,8 @@ const frrTile=(()=>{const t=document.getElementById('tFrr');if(!t)return ()=>{};
   put(sm,on?`${b.n} · còn ${days(b.E-now)} ngày`:soon?`${b.n} · mở sau ${days(b.S-now)} ngày`:'chưa có lịch');
   t.title=`Final Restriction Release · ${b.n} · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)\nLịch dự đoán theo JP (ba.joexyz.online), chưa xác nhận trong game`;
   const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();};})();
-// ===== Final Restriction Release screen (#s-frr): the open (or next) season card + the mode's own rules side by side, the
-// season list underneath. Same building blocks as the TA/GA screen (.lc card, .lbg picture band, armor → ammo pairs, .lsched list).
+// ===== Final Restriction Release screen (#s-frr): the open (or next) season card + the suggested team side by side, the
+// season list underneath, the mode's rules in the "?" note. Same building blocks as TA/GA (.lc card, pills(), whenHTML(), .lsched).
 // Rules: bluearchive.wiki "Limit Break Assault" + Fandom "Unrestricted Decisive Battle" (read 01/12/2026).
 const FRR_RULE=['Đội <b>10 người: 6 Striker + 4 Special</b>, trần cost <b>20</b>, cầm <b>5 thẻ EX</b> cùng lúc.',
  'Chỉ <b>1 đội, 1 trận</b>: không đổi đội giữa chừng như TA/GA, boss hồi đầy mỗi lần đánh lại.',
@@ -1790,26 +1839,22 @@ const FRR_RULE=['Đội <b>10 người: 6 Striker + 4 Special</b>, trần cost <
  'Tầng càng cao boss càng mạnh và có thêm skill; từ khu 3 boss đổi hệ tấn công.',
  'Nguồn chính của <b>Training WB</b> (mở Potential). Mỗi mùa khoảng 1 tháng, tiến độ reset khi mùa mới mở.'];
 function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const now=new Date(),b=pick('FRR',now,FRR);
- const st=now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'],T=st[0]==='soon'?b.S:b.E,A=AR[b.a];
+ const st=stOf(b,now),bk=b.k||b.n;
  const page=b.k&&BOSSES3.some(x=>keyOf(x)===b.k);
- const FRR_SHORT=['Đội <b>10 người (6 Striker + 4 Special)</b>, trần cost <b>20</b>, cầm <b>5 thẻ EX</b>.',
-  '<b>1 đội, 1 trận</b> (không đổi đội giữa chừng); được <b>mượn 1 học sinh</b>.',
-  '<b>Không tốn AP</b>; từ khu 3 boss đổi hệ tấn công.'];
- g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(b.k||b.n,'Portrait','')}</div><div class="mode">FINAL RESTRICTION RELEASE<span class="st ${st[0]}">${st[1]}</span></div>
-  <h3>${bossImg(b.k||b.n,'Icon','lci')}${b.n}</h3>
-  <div class="row arps"><span class="arl">Giáp → đạn nên mang</span><span class="arp" title="${A[1]} nhận nhiều damage nhất từ đạn ${A[3]}"><span class="ar ${A[0]}">${A[1]}</span><span class="arrow">→</span><span class="tag ${A[2]}">${A[3]}</span></span></div>
-  <div class="when">Mở: <b>${VN(b.S)}</b><br>Kết thúc: <b>${VN(b.E)}</b><br>
-   ${st[0]==='off'?'Chưa có lịch mùa tiếp theo.':`${st[0]==='soon'?'Mở sau':'Còn lại'}: <span class="cd" data-t="${T.getTime()}">${left(T-now)}</span>`}</div>
-  <div class="row">${JFDG[b.g]} · lịch dự đoán theo JP</div>
+ // same card as TA/GA: name + icon pills, one-line dates; terrain sits in the status line ("lịch dự đoán" + rules live in the ? note).
+ // Right of it, the suggested team (the old "Khác TA / GA ở đâu" card is gone: its rules are listed in the ? note)
+ g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(bk,'Portrait','')}</div><div class="mode">FINAL RESTRICTION RELEASE · ${JFDG[b.g]}<span class="st ${st[0]}">${st[1]}</span></div>
+  <h3 class="lch">${bossImg(bk,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills([b.a],bk)}</span></h3>
+  ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo.')}
   ${page?`<button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button>`:`<p class="sub">Cơ chế ${b.n} đang được tra (Game8 JP trước), sẽ có ở mục Cơ chế boss.</p>`}</div>
-  <div class="lc frule"><div class="mode">LUẬT RIÊNG CỦA FRR</div><h3>Khác TA / GA ở đâu</h3><ul class="rl">${FRR_SHORT.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <details class="lqk"><summary>Xem chi tiết luật FRR &amp; thưởng</summary><ul class="rl">${FRR_RULE.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`;
+  <div class="lc fteam avo">${frrTeam(b)}</div>`;
+ const rl=document.getElementById('frrRules');if(rl&&!rl.children.length)rl.innerHTML=FRR_RULE.map(x=>`<li>${x}</li>`).join('');
  const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
  document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
   .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k),tg=k?'a':'div';
-   return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'}</span><b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b>
-   <span class="ld">${dd(x.S)} → ${dd(x.E)} · ${JFDG[x.g]}</span><span class="la"><span class="ar ${a[0]}">${a[1].replace('Giáp ','')}</span></span></${tg}>`;}).join('')+'</div>';
- document.getElementById('fteam').innerHTML=frrTeam(b);
+   return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
+   <span class="lrw"><b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b><span class="la">${pills([x.a],x.k||x.n,1)}</span></span>
+   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></${tg}>`;}).join('')+'</div>';
  document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
 // ===== Joint Firing Drill guide screen (#jfd, opened from the lobby card) =====
 // Terrain grade of every roster student: Blue Archive Wiki "Characters" table (read 24/11/2026), wiki names mapped to the Global
@@ -1864,11 +1909,11 @@ function jfdTeam(b,am){const gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'',sc=n=>JGR
 function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
  $('jfdType').innerHTML=JTYPE.map(([k,v,d])=>`<div class="jk${k===b.t?' now':''}"><h4>${k} Exercise · ${v}${k===b.t?` <span class="st ${on?'on':'soon'}">${on?'Đang mở':'Đợt sau'}</span>`:''}</h4><p>${d}</p></div>`).join('')
   +'<div class="jk"><h4>📜 Luật chung</h4><ul><li>Mỗi đợt cố định <b>1 địa hình</b> và <b>1 loại giáp địch</b>.</li><li>Phase càng cao càng có thêm luật đặc biệt (tối đa 2 luật), có thể buff hoặc phạt đội bạn.</li></ul></div>';
- $('jfdNow').innerHTML=`<div class="jk now"><h4>${JGE[b.g]} ${on?'Đang mở':'Đợt sau'}: ${b.t} Exercise${b.n?' '+b.n:''} · <span class="ar ${AR[b.a][0]}">${AR[b.a][1]}</span> · ${JFDG[b.g]}</h4>
+ $('jfdNow').innerHTML=`<div class="jk now"><h4 class="lch">${JGE[b.g]} ${on?'Đang mở':'Đợt sau'}: ${b.t} Exercise${b.n?' '+b.n:''} · ${JFDG[b.g]}<span class="lpills">${pills([b.a],'')}</span></h4>
    <p>Mang đạn <span class="tag ${AM[am][0]}">${AM[am][1]}</span> (200% lên giáp ${AR[b.a][1].replace('Giáp ','')}) và học sinh bậc <b>S / A</b> ở địa hình ${JFDG[b.g].toLowerCase()}. Cần <b>3 đội riêng</b> cho 3 màn, nên chia đều người mạnh ra 3 đội.</p>
    ${b.r?`<ul>${b.r.map(x=>`<li>${x}</li>`).join('')}</ul>${b.tm?`<p>Giới hạn giờ: phase 1–4 lần lượt <b>${b.tm.join(' · ')}</b>.</p>`:''}`:'<p>Chưa có luật chi tiết của đợt này trên wiki.</p>'}
    ${b.sch?`<p>Ô hồng <i class="jsb">+100%</i> trong đội gợi ý = học sinh ${b.sch.join(' / ')}, được buff Mystic ở phase 3–4.</p>`:''}</div>`;
- $('jfdTeam').innerHTML=on?jfdTeam(b,am):`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VN(b.S)} (giờ VN)${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
+ $('jfdTeam').innerHTML=on?jfdTeam(b,am):`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VNs(b.S)}${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
  let sum=0;$('jfdRw').innerHTML=`<div class="jgrid"><div class="jk"><h4>🪙 Nhận gì</h4><p>Xong một lượt là nhận <b>Firepower Exercise Coin</b> theo tổng điểm: xong lượt là có ít nhất 40 coin, tối đa <b>140 coin</b> ở 241.500 điểm.</p></div>
   <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết học sinh nào đang bán.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
@@ -1881,7 +1926,7 @@ const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};
   P.forEach(p=>p.hidden=p.dataset.p!==t.dataset.p);});
  return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E,k=b.s+on;
   if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);}
-  const v=on?`${b.t} Exercise đang mở · còn ${left(b.E-now)} · đóng ${VN(b.E)} (giờ VN)`:now<b.S?`Đợt sau: ${b.t} Exercise · mở ${VN(b.S)} (giờ VN) · còn ${days(b.S-now)} ngày`:'Chưa có lịch đợt mới';
+  const v=on?`${b.t} Exercise đang mở · ${VNs(b.S)} → ${VNs(b.E)} · còn ${left(b.E-now)}`:now<b.S?`Đợt sau: ${b.t} Exercise · ${VNs(b.S)} → ${VNs(b.E)} · mở sau ${days(b.S-now)} ngày`:'Chưa có lịch đợt mới';
   if(cd.textContent!==v)cd.textContent=v;};})();
 jfdScr();
 setInterval(()=>{if(document.hidden)return;if(document.querySelector('#home.on'))jfdTile();else if(document.querySelector('#s-jfd.on'))jfdScr();},1000);
@@ -2664,7 +2709,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|🔄 Refresh tính lại theo đồng hồ máy trên lịch đã lưu sẵn, không tải dữ liệu mới.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
   's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
-  's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam. Lịch Global là dự đoán theo JP.|Thẻ bên phải tóm tắt luật riêng của chế độ này: đội 10 người, mỗi học sinh chỉ dùng một lần.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
+  's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm thẻ để mở hồ sơ: thông tin cơ bản và thứ tự nâng kỹ năng, trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],

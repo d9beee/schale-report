@@ -2,8 +2,10 @@
   --bg:#f3f8fd; --paper:#ffffff; --ink:#15304d; --muted:#5d7088; --line:#dbe6f2;
   --sky:#1597f0; --sky-soft:#e3f2ff; --cyan:#35c6f4;
   --t-ssp:#f5a400; --t-ss:#ff5c8a; --t-s:#1597f0; --t-a:#21b37f; --t-bc:#94a3b5;
-  --exp:#e5484d; --pie:#e8930c; --mys:#2b74e0; --son:#9354e0; --cor:#1f9d63;
-  --radius:18px;
+  /* ammo / armor colours = ONE set, the SchaleDB icon discs (02/12): red Explosive·Light, orange Piercing·Heavy,
+     blue Mystic·Special, purple Sonic·Elastic, teal Corrosive·Composite. Chips, armor cards, bars and icon discs all read these */
+  --exp:#a3242a; --pie:#b0733a; --mys:#3a6ea5; --son:#8c3aa3; --cor:#2e7f78;
+  --radius:14px;
   --font: "Segoe UI Variable Display","Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -353,7 +355,7 @@ html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:f
    (red = Explosive / Light, orange = Piercing / Heavy, blue = Mystic / Special, purple = Sonic / Elastic, teal = Composite;
    Corrosive ammo = teal too). Colours picked from the SchaleDB filter (artifacts/opti/mẫu.png, 02/12/2026).
    Keyed on the chip classes the page already prints (.tag.t-exp…, .ar.ar-light…), so every chip gets it with no template change. */
-:root{--icr:27%;--ic-red:#a3242a;--ic-org:#b0733a;--ic-blu:#3a6ea5;--ic-pur:#8c3aa3;--ic-tea:#2e7f78}
+:root{--icr:27%;--ic-red:var(--exp);--ic-org:var(--pie);--ic-blu:var(--mys);--ic-pur:var(--son);--ic-tea:var(--cor)}
 .t-exp,.t-pie,.t-mys,.t-son,.t-cor{--ic:url(../Icons/Type_Attack.png)}
 .ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp{--ic:url(../Icons/Type_Defense.png)}
 .t-exp,.ar-light{--icc:var(--ic-red)}.t-pie,.ar-heavy{--icc:var(--ic-org)}.t-mys,.ar-special{--icc:var(--ic-blu)}

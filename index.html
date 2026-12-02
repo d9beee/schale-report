@@ -19,8 +19,8 @@ html.booting{--bc:#6CC4FF}html.booting[data-theme="dark"]{--bc:#1E222D}
 html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1">
+<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -132,13 +132,14 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="live block" id="frr">
     <div class="live-top">
       <div><div class="hrow"><h2>Final Restriction Release · Global</h2>
-        <details class="qh"><summary aria-label="Nguồn lịch FRR" title="Nguồn">?</summary>
-          <p class="qhp">Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p>
+        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn">?</summary>
+          <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
+          <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
+          <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
         </details></div>
         <small id="fupd">Giờ Việt Nam (UTC+7)</small></div>
     </div>
     <div class="lgrid" id="fgrid"></div>
-    <div class="fteam" id="fteam"></div>
     <div class="lsched" id="fsched"></div>
   </section>
   </div>
@@ -523,7 +524,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 
 <!-- daily schedule / banners written by GitHub Actions; no ?v key because the file changes on its own (site still works without it) -->
 <script src="data/live.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1"></script>
 <script src="js/icons.js?v=202611281405"></script>
 <script src="js/compact.js?v=20261201-frr2"></script>
 <script src="js/a11y.js?v=202611281405"></script>

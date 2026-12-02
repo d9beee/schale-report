@@ -77,7 +77,7 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 .bico{width:40px;height:40px;object-fit:cover;flex:none;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
 .bsi{width:20px;height:20px;object-fit:cover;border-radius:4px;vertical-align:middle;margin:-3px 6px 0 -4px}
 .lc h3{display:flex;align-items:center;gap:10px}
-.lci{width:46px;height:46px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.7);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.lci{width:46px;height:46px;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.7);border-radius:var(--r-md)}
 @media (max-width:820px){.bhero{max-height:130px}}
 /* boss portrait = its own picture band across the top of the TA/GA card (bleeds to the card edges); no text sits on it */
 .lc{position:relative;overflow:hidden}
@@ -332,10 +332,10 @@ html[data-theme=dark] .bpick{background:#22253f}
 .qh{position:relative;flex:none}
 .qh>summary{list-style:none;width:24px;height:24px;font-size:13px;user-select:none}
 .qh>summary::-webkit-details-marker{display:none}
-.qhp{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(420px,calc(100vw - 40px));margin:0;padding:12px 14px;border-radius:12px;
+.qhp{position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(420px,calc(100vw - 40px));margin:0;padding:12px 14px;border-radius:var(--r-md);
  background:#fff;color:var(--navy);font-size:13px;font-weight:500;line-height:1.5;box-shadow:0 14px 36px rgba(30,43,62,.28)}
 @media (max-width:900px){.qhp{left:auto;right:-60px}}
-.hpop{position:fixed;top:calc(var(--tb) + 8px);left:14px;z-index:70;width:min(380px,calc(100vw - 28px));background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(30,43,62,.28);overflow:hidden;display:none}
+.hpop{position:fixed;top:calc(var(--tb) + 8px);left:14px;z-index:70;width:min(380px,calc(100vw - 28px));background:#fff;border-radius:var(--r-md);box-shadow:0 14px 36px rgba(30,43,62,.28);overflow:hidden;display:none}
 .hpop.on{display:block;animation:scrIn .2s ease}
 .hpop h4{margin:0;background:var(--navy);color:#fff;font-size:14px;font-weight:800;padding:9px 14px}
 .hpop ul{margin:0;padding:10px 14px 12px 30px;font-size:13.5px;line-height:1.5;color:var(--navy)}
@@ -472,17 +472,42 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 #live,#frr{display:flex;flex-direction:column}
 #live .lgrid,#frr .lgrid{flex:1 0 auto;align-items:stretch}
 #live .lc .go,#frr .lc .go{margin-top:auto;align-self:stretch;text-align:center}
-/* FRR screen: compact 1-screen desktop layout; detailed rules & team notes stay collapsed behind <details class="lqk"> */
+/* FRR screen: compact 1-screen desktop layout = boss card + suggested team side by side (same height), season list below;
+   the mode's rules sit in the "?" note next to the title (#frrRules) */
 #frr .lc>.sub{margin:auto 0 0;font-size:var(--fs-sm,13px);color:var(--muted-on-glass,var(--muted))}
 #s-frr .lgrid{gap:10px}
 #s-frr .lc{padding:12px 14px;gap:6px}
-#s-frr .frule .rl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px;line-height:1.45}
-#s-frr .frule .rl b{color:var(--navy)}
-html[data-theme=dark] #s-frr .frule .rl b{color:var(--ink)}
-#s-frr .frule .lqk{margin-top:auto}
-#s-frr .fteam{margin-top:10px}
-#s-frr .fteam>h4{margin:0 0 8px;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#s-frr .fteam .lqk{margin-top:8px}
+#s-frr .fteam>h4{margin:0;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#s-frr .fteam .lqk{margin-top:auto}
+/* FRR team: 6 Striker and 4 Special side by side, so the whole screen fits one window (chips: the .avo block below) */
+#s-frr .fteam .jgrid{gap:8px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important}
+#s-frr .fteam .jk{padding:8px 10px}
+#s-frr .fteam .jk h4{margin:0 0 6px;font-size:13px}
+/* ===== AVATAR-ONLY student lists (.avo: FRR team, TA/GA "Xem nhanh"): avatar 42px + optional badge on the corner,
+   name in the yellow bubble on hover (attr(data-stu), same look as .lpill), tap still opens the student sheet.
+   Nothing around them may clip (the bubble rises above the box) ===== */
+.avo,.avo :is(.jgrid,.jk,.chips,.keys){overflow:visible!important;contain:none}
+.avo :is(.chips,.keys){display:flex;flex-wrap:wrap;gap:8px}
+.avo .jc{position:relative;display:inline-flex;padding:0;background:none;border:0;box-shadow:none}
+.avo .jc .rlic{display:none}
+.avo .chip{position:relative;font-size:0;gap:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0}
+.avo .chip .ue{display:none}
+.avo .chip :is(img,.noav){width:42px!important;height:42px!important;margin:0!important;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 2px 6px rgba(15,40,70,.2)}
+.avo .chip.no :is(img,.noav){opacity:.55;outline:2px dashed var(--muted);outline-offset:1px}
+.avo .jc .jgr{position:absolute;right:-4px;bottom:-4px;z-index:2;margin:0;min-width:18px;height:18px;padding:0 4px;font-size:10.5px;line-height:18px;text-align:center;border-radius:99px}
+.avo .chip::after{content:attr(data-stu);position:absolute;left:50%;bottom:calc(100% + 8px);z-index:6;pointer-events:none;opacity:0;
+ transform:translate(-50%,5px) scale(.85);transform-origin:50% 100%;transition:opacity .14s ease,transform .22s cubic-bezier(.2,1.4,.4,1);
+ background:#ffd84a;color:#1e2b3e;font-size:12px;font-weight:800;line-height:1.2;padding:4px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(20,40,70,.25);white-space:nowrap}
+.avo .chip:hover::after{opacity:1;transform:translate(-50%,0) scale(1)}
+.avo :is(.jc,.chip):hover{z-index:8}
+.avo .plus{align-self:center;font-weight:800;opacity:.6}
+@media (hover:none){.avo .chip::after{display:none}}
+/* cards that hold an .avo list: clip only the boss picture band, not the whole card, so the bubble isn't cut */
+.lc:has(.avo),.lqk:has(.avo){overflow:visible}
+.lc:has(.avo) .lbg{overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0}
+.qhp>b{display:block;margin-bottom:4px}
+.qhp .rl{margin:0 0 10px;padding-left:18px;display:grid;gap:3px}
+.qhp p{margin:0}
 #s-frr .lsched{margin-top:10px}
 @media (min-width:901px){#s-frr .lsched .lsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .lprep{display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.7);border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px}
@@ -499,11 +524,6 @@ html[data-theme=dark] #s-frr .frule .rl b{color:var(--ink)}
 /* one line per name (long names end in "…", full name on hover) so every season card has the same height */
 .lsched .ls b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lsched .ls b .bsi{vertical-align:middle}
-/* armor → ammo pairs: each pair stays on one line; the row starts with a short label saying what the arrow means */
-.lc .arps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.lc .arl{flex-basis:100%;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
-.lc .arp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.lc .arp .arrow{font-weight:800;color:var(--ink)}
 .lsched .ld{font-size:12.5px;color:var(--muted)}
 .lsched .la{display:flex;flex-wrap:wrap;gap:4px}
 html[data-theme=dark] :is(.lprep,.lsched .ls){background:var(--paper);border-color:#2c2f52}
@@ -1205,6 +1225,110 @@ html[data-theme=dark] .noav{background:linear-gradient(135deg,#3a3f6e,#262946)}
 .live .rwt{display:inline-flex;margin-top:6px;min-height:30px;align-items:center;font-size:var(--fs-sm)!important;font-weight:700;border:1px solid var(--btn-bd)!important;cursor:pointer}
 /* one-line legend under a card title (Kế hoạch UE "✓") */
 .lgd{margin:-4px 0 var(--s2);color:var(--muted-on-glass)}
+/* ===== TA/GA COMPACT CARD (02/12): boss armor + boss ammo as pills after the name, open → close on one line;
+   tapping a pill opens the matchup popup #apop (js armorPop / ammoPop) ===== */
+.lch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lch .lnm{min-width:0}
+.lpills{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lpill{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:3px;border-radius:999px;cursor:pointer;font:inherit;line-height:1;
+ color:var(--ink);background:rgba(255,255,255,.74);border:1px solid rgba(30,52,86,.14);box-shadow:0 1px 2px rgba(15,40,70,.12);
+ transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,background .16s}
+.lpill:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,40,70,.18);background:#fff}
+.lpill:active{transform:scale(.94)}
+/* icon only: the name is in the button's aria-label and in a yellow bubble on hover / keyboard focus, the same look as the
+   lobby status labels (#home .tile .ttag): pill + small tail pointing at the icon, pops up with a little spring */
+.lpill :is(.tag,.ar){font-size:0!important;gap:0!important}
+.lpill :is(.tag,.ar)::before{width:22px!important;height:22px!important}
+.lpill{position:relative}
+/* season list: same pill, smaller, no frame (the row is already a card) */
+.lpill.sm{padding:1px;background:none;border:0;box-shadow:none}
+.lpill.sm:hover{background:none;box-shadow:none}
+.lpill.sm :is(.tag,.ar)::before{width:18px!important;height:18px!important}
+.lsched .lrw{display:flex;align-items:center;gap:6px;min-width:0}
+.lsched .lrw b{flex:1 1 auto;min-width:0}
+.lsched .la{flex:none;display:inline-flex;gap:2px}
+.lpill::after,.lpill::before{position:absolute;left:50%;z-index:6;pointer-events:none;opacity:0;
+ transition:opacity .14s ease,transform .22s cubic-bezier(.2,1.4,.4,1)}
+.lpill::after{content:attr(data-tip);bottom:calc(100% + 9px);transform:translate(-50%,5px) scale(.85);transform-origin:50% 100%;
+ background:#ffd84a;color:#1e2b3e;font-size:12px;font-weight:800;line-height:1.2;padding:4px 12px;border-radius:999px;
+ box-shadow:0 3px 10px rgba(20,40,70,.25);white-space:nowrap}
+.lpill::before{content:"";bottom:calc(100% + 3px);transform:translate(-50%,5px);border:6px solid transparent;border-top-color:#ffd84a;border-bottom:0}
+.lpill:is(:hover,:focus-visible)::after{opacity:1;transform:translate(-50%,0) scale(1)}
+.lpill:is(:hover,:focus-visible)::before{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.lpill::after,.lpill::before{display:none}}
+html[data-theme=dark] .lpill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);box-shadow:none}
+html[data-theme=dark] .lpill:hover{background:rgba(255,255,255,.18)}
+/* both dates stay on ONE line (never wrap between them); if the box is narrow only the countdown drops below */
+.lc .when .wl{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc .when .wl b{white-space:nowrap}
+.lc .when .wto{font-weight:800;opacity:.55}
+/* dates on the left, countdown on the right of the same box: one band instead of three stacked lines */
+.lc .when{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.lc .when .wc{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-weight:700;color:var(--muted-on-glass,var(--muted))}
+.lc .when .wc .cd{display:inline;margin:0;font-size:clamp(18px,1.7vw,22px)}
+/* desktop: the whole TA/GA and FRR screens (cards + season list) fit one window without scrolling */
+@media (min-width:901px){
+ :is(#s-raid,#s-frr) .lbg{height:112px}
+ :is(#s-raid,#s-frr) .lc{padding:12px 14px!important;gap:7px!important}
+ :is(#s-raid,#s-frr) .lc h3{font-size:18px}
+ :is(#s-raid,#s-frr) .lc .lci{width:38px;height:38px}
+ :is(#s-raid,#s-frr) .lc .when{padding:6px 10px!important}
+ :is(#s-raid,#s-frr) .lc .go{min-height:36px}
+ #s-raid .lsched .lsg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+ :is(#s-raid,#s-frr) .lsched .ls{padding:5px 10px;gap:0}
+ :is(#s-raid,#s-frr) .lsched .ls b{font-size:13.5px}
+}
+/* the popup: dimmed page, one glass card in the middle (bottom sheet on a phone), springs in */
+.apop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;
+ background:rgba(10,18,35,0);transition:background .18s ease}
+.apop[hidden]{display:none}
+.apop.in{background:rgba(10,18,35,.38)}
+.apb{position:relative;width:min(400px,100%);max-height:min(86vh,640px);overflow:auto;overscroll-behavior:contain;padding:18px 18px 16px;border-radius:22px;
+ background:var(--lg-bg,rgba(255,255,255,.86));-webkit-backdrop-filter:var(--lg-blur,blur(24px) saturate(1.6));backdrop-filter:var(--lg-blur,blur(24px) saturate(1.6));
+ box-shadow:var(--lg-rim,inset 0 1px 0 rgba(255,255,255,.7)),0 24px 60px rgba(10,18,35,.35);
+ opacity:0;transform:translateY(10px) scale(.96);transition:opacity .18s ease,transform .26s cubic-bezier(.2,1.25,.3,1)}
+.apop.in .apb{opacity:1;transform:none}
+html[data-theme=dark] .apb{background:rgba(26,29,52,.9)}
+.apx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;font-size:20px;line-height:1;
+ color:var(--ink);background:rgba(30,52,86,.08)}
+.apx:hover{background:rgba(30,52,86,.16)}
+html[data-theme=dark] .apx{background:rgba(255,255,255,.1)}
+.aph{display:flex;align-items:center;gap:12px;padding:0 40px 12px 0;margin-bottom:12px;border-bottom:3px solid var(--c)}
+.aph .apic{width:52px;height:52px;flex:none;border-radius:14px;object-fit:cover;background:rgba(30,52,86,.08);box-shadow:0 2px 6px rgba(15,40,70,.2)}
+.aph small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+.aph h4{margin:2px 0 0;font-size:19px}
+.aph h4 :is(.tag,.ar){font-size:19px}
+.aph h4 :is(.tag,.ar)::before{width:30px!important;height:30px!important}
+.apq{margin:0 0 8px;font-weight:800;color:var(--ink)}
+.apq span{display:block;font-size:12px;font-weight:600;color:var(--muted-on-glass,var(--muted))}
+.apl0{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.apr{display:grid;grid-template-columns:118px minmax(0,1fr) 44px 64px;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.5)}
+html[data-theme=dark] .apr{background:rgba(255,255,255,.05)}
+.apr.w{background:rgba(22,163,98,.13);box-shadow:inset 0 0 0 1.5px rgba(22,163,98,.45)}
+.apr .apn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apr .apn :is(.tag,.ar){font-size:13px}
+.apbar{height:8px;border-radius:99px;background:rgba(30,52,86,.1);overflow:hidden}
+html[data-theme=dark] .apbar{background:rgba(255,255,255,.1)}
+.apbar i{display:block;height:100%;border-radius:inherit;background:var(--c);transform-origin:left;animation:apGrow .5s cubic-bezier(.2,.8,.2,1) both}
+.apr:nth-child(2) .apbar i{animation-delay:.04s}.apr:nth-child(3) .apbar i{animation-delay:.08s}.apr:nth-child(4) .apbar i{animation-delay:.12s}.apr:nth-child(5) .apbar i{animation-delay:.16s}
+@keyframes apGrow{from{transform:scaleX(0)}}
+.apv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.apl{justify-self:start;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;background:rgba(30,52,86,.08);color:var(--muted-on-glass,var(--muted))}
+.apr.w .apl{background:#16a362;color:#fff}
+.apr.e .apl{background:rgba(22,163,98,.16);color:#0f7a49}
+.apr.r .apl{background:rgba(208,38,60,.13);color:#b4192f}
+html[data-theme=dark] .apr.e .apl{color:#5fe0a0}
+html[data-theme=dark] .apr.r .apl{color:#ff8a98}
+.aph5{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--ink)}
+.aph5>span:last-child:not(.tag):not(.ar){font-size:12px;font-weight:600;color:var(--muted-on-glass,var(--muted))}
+.aps{display:flex;flex-wrap:wrap;gap:6px}
+.apmore{display:inline-flex;align-items:center;padding:0 10px;min-height:30px;border-radius:99px;font-weight:800;font-size:13px;background:rgba(30,52,86,.08);color:var(--ink)}
+.apnone{margin:0;font-size:13px;color:var(--muted-on-glass,var(--muted))}
+@media (max-width:900px){
+ .apop{align-items:flex-end;padding:0}
+ .apb{width:100%;max-height:82vh;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));transform:translateY(40px)}
+ .apr{grid-template-columns:104px minmax(0,1fr) 40px 58px;gap:6px}
+}
 /* ===== BGM PLAYER (#bgmCtl): desktop in #topbar next to theme button (hover for volume), phone bottom-right above Dock ===== */
 .bgm-ctl{position:relative;flex:none}
 .bgm-btn{position:relative;overflow:visible}
