@@ -1738,10 +1738,12 @@ function fillShell(){const now=new Date();
 function bossLobby(k){return bossImg(k,'Portrait','').replace(/<img\b/,'<img data-strip="1"');}
 // scene behind the lobby cards (wiki "Background images"): [day, night]; night shows in dark mode. Local copy BG/<file>.jpg first
 // (get_bg.ps1 downloads them, needed for GitHub Pages), the wiki's image server as fallback (hash path read from each file page).
+// An entry with its own extension (BG_Joint_Firing_Drill.webp, the user's own picture) is local only: no .jpg, no wiki fallback.
+const bgI=(f,c)=>{const n=f.split('/').pop(),own=/\.\w+$/.test(n);
+ return `<img class="bgi${c}" alt="" loading="lazy" decoding="async" src="BG/${own?n:n+'.jpg'}"${own?'':` onerror="this.onerror=null;this.src='https://static.wikitide.net/bluearchivewiki/${f}.jpg'"`}>`;};
 const LBG={tStu:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],tBoss:['4/41/BG_AbydosRuinArea','0/04/BG_AbydosRuinArea_Night'],
- tTask:['2/29/BG_CityOffice','c/c7/BG_CityOffice_Night'],tLock:['5/59/BG_183LabRoom_Night_Off'],tSrv:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],
+ tTask:['2/29/BG_CityOffice','c/c7/BG_CityOffice_Night'],tLock:['BG_Joint_Firing_Drill.webp'],tSrv:['4/4b/BG_ClassRoom','9/94/BG_ClassRoom_Night'],
  tFrr:['BG_AronaRoom_Night2']};
-const bgI=(f,c)=>`<img class="bgi${c}" alt="" loading="lazy" decoding="async" src="BG/${f.split('/').pop()}.jpg" onerror="this.onerror=null;this.src='https://static.wikitide.net/bluearchivewiki/${f}.jpg'">`;
 function lobbyBG(){for(const id in LBG){const g=document.querySelector('#'+id+' .tbg');if(!g||g.querySelector('.bgi'))continue;
  const[d,n]=LBG[id];g.insertAdjacentHTML('afterbegin',n?bgI(d,' day')+bgI(n,' night'):bgI(d,''));}}
 fillShell();eliIn.addEventListener('input',fillShell);
@@ -2668,7 +2670,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm thẻ để mở hồ sơ: thông tin cơ bản và thứ tự nâng kỹ năng, trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|Về mặc định xoá mọi chỉnh sửa roster và mốc UE đã lưu trên máy này.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
-  's-jfd':['Joint Firing Drill','Tab "Mùa này" mở sẵn: giáp, địa hình, luật từng phase của đợt đang mở và đội gợi ý ngay bên dưới. Các tab sau: Cách chơi, Kiểu đề, Thưởng.|Dòng dưới tiêu đề đếm giờ đợt đang mở (hoặc ngày mở đợt sau) theo giờ Việt Nam; nền đổi theo địa hình của đợt.|Đội gợi ý lọc từ roster của bạn: đúng hệ đạn khắc giáp địch và bậc địa hình S / A, 6 người mỗi nhóm, chỉ hiện khi có đợt đang mở.']};
+  's-jfd':['Joint Firing Drill','Tab "Mùa này" mở sẵn: giáp, địa hình, luật từng phase của đợt đang mở và đội gợi ý ngay bên dưới. Các tab sau: Cách chơi, Kiểu đề, Thưởng.|Dòng dưới tiêu đề đếm giờ đợt đang mở (hoặc ngày mở đợt sau) theo giờ Việt Nam.|Đội gợi ý lọc từ roster của bạn: đúng hệ đạn khắc giáp địch và bậc địa hình S / A, 6 người mỗi nhóm, chỉ hiện khi có đợt đang mở.']};
  const cur=()=>{const s=document.querySelector('.screen.on');return s?s.id:'home';};
  const close=()=>{pop.classList.remove('on');btn.setAttribute('aria-expanded','false');};
  btn.addEventListener('click',e=>{e.stopPropagation();if(pop.classList.contains('on'))return close();
@@ -2822,12 +2824,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  if(!ctl||!btn||!rng||!pct)return;
  const TR={
   home:'BGM/Track_337_KARUT_Step_by_Step_(Night_Arrange).ogg.mp3',
-  's-task':'BGM/Track_337_KARUT_Step_by_Step_(Night_Arrange).ogg.mp3',
-  's-banner':'BGM/Track_11_KARUT Connected Sky(Night_Arrange).ogg.mp3',
+  's-task':'BGM/Track_14_KARUT_Step_by_Step.ogg.mp3',
+  's-banner':'BGM/Track_11_KARUT_Connected_Sky(Night_Arrange)ogg.mp3',
   's-stu':'BGM/Track_25_Mitsukiyo_Future_Bossa.ogg.mp3',
   's-ue':'BGM/Track_33_Nor_Vivid_Night.ogg.mp3',
   's-pvp':'BGM/Track_61_Mitsukiyo_Rolling_beat.ogg.mp3',
-  's-jfd':'BGM/Track_107_Nor NERINERI_CHALLENGE.ogg.mp3',
+  's-jfd':'BGM/Track_107_Nor_NERINERI_CHALLENGE.ogg.mp3',
   's-frr':'BGM/Track_219_KARUT_Our_Oath.ogg.mp3'
  };
  const TA_TR='BGM/Track_65_KARUT_Accelerator.ogg.mp3',GA_TR='BGM/Track_129_KARUT_Let_me_think_about_it.ogg.mp3';
@@ -2861,6 +2863,9 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   else syncUI();};
  ['play','pause','ended'].forEach(ev=>au.addEventListener(ev,syncUI));
  window.__bgmDuck=()=>{if(!muted&&!au.paused)ramp(targetVol(),200);};
+ // file names must match BGM/ exactly; no spaces (a space broke Track_11 / Track_107 in the preview, 02/12).
+ // A file that fails to load is named in the console.
+ au.addEventListener('error',()=>console.warn('BGM failed to load:',curSrc,au.error&&au.error.code));
  window.__bgmSync=id=>{const src=trackFor(id);if(src===curSrc){if(!muted&&au.paused&&!needTap)tryPlay();return;}
   curSrc=src;au.src=src;tryPlay();};
  btn.addEventListener('click',()=>{if(skipClick){skipClick=0;return;}

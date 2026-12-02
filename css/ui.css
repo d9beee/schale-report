@@ -405,12 +405,6 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
   linear-gradient(180deg,#0b1030 0%,#1a2150 45%,#2e3470 56%,#1b2a5c 57%,#121a44 80%,#0b1030 100%) fixed}
 :is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
-/* Kế hoạch UE (desktop): the room behind Aoi fades into the glass tint toward the right edge of her column, so the clear room
-   and the tinted glass frame no longer meet in a hard vertical line (the tint is drawn under Aoi, she stays bright) */
-@media (min-width:901px){
- #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.38) 92%,rgba(255,255,255,.5))!important}
- html[data-theme=dark] #s-ue.screen .cast{background:linear-gradient(90deg,transparent 45%,rgba(18,20,40,.62) 92%,rgba(18,20,40,.74))!important}
-}
 /* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 (her wallpaper ships no room picture, so a
    bright shop counter in CSS: shelves of light at the top, cool floor below) */
 .screen[data-cast="pvp"]{background:#1e2b3e url(../Spine/ws_2959842788/assets/Week_Bg.png) center/cover no-repeat fixed}
@@ -964,16 +958,9 @@ html[data-theme=dark] #home .tile.lock{--glass:rgba(40,44,62,.55)}
 #home :is(#tLock,#tFrr) small{font-variant-numeric:tabular-nums;opacity:.85}
 /* Final Restriction Release card (#tFrr, js frrTile): the same .lock / .open states and padlock as Joint Firing Drill */
 #home #tFrr.open .lk{display:none}
-/* ===== Joint Firing Drill guide (#s-jfd): no student on duty, so one full-width glass panel. The room picture follows the
-   season's terrain (data-g, set by JS): indoor = classroom, outdoor = Abydos ruins, urban = downtown; night pictures in dark mode
-   (same BG/ files as the lobby cards) ===== */
-#s-jfd.screen{background:#1e2b3e center/cover no-repeat fixed}
-#s-jfd.screen[data-g=indoor]{background-image:url(../BG/BG_ClassRoom.jpg)}
-#s-jfd.screen[data-g=outdoor]{background-image:url(../BG/BG_AbydosRuinArea.jpg)}
-#s-jfd.screen[data-g=urban]{background-image:url(../BG/BG_CityDowntown.jpg)}
-html[data-theme=dark] #s-jfd.screen[data-g=indoor]{background-image:url(../BG/BG_ClassRoom_Night.jpg)}
-html[data-theme=dark] #s-jfd.screen[data-g=outdoor]{background-image:url(../BG/BG_AbydosRuinArea_Night.jpg)}
-html[data-theme=dark] #s-jfd.screen[data-g=urban]{background-image:url(../BG/BG_CityDowntown_Night.jpg)}
+/* ===== Joint Firing Drill guide (#s-jfd): no student on duty, so one full-width glass panel. One picture for every season,
+   terrain and theme: BG/BG_Joint_Firing_Drill.webp (the city map), the same file as the lobby card #tLock ===== */
+#s-jfd.screen{background:#1e2b3e url(../BG/BG_Joint_Firing_Drill.webp) center/cover no-repeat fixed}
 #s-jfd .ttabs{margin:0 0 var(--s4)}
 /* cards: auto-fit columns, one column on a phone (shared by JFD and FRR) */
 :is(#s-jfd,#s-frr) .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
