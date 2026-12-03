@@ -878,7 +878,7 @@ html[data-theme=dark] .tile.flat small{opacity:.8}
 html[data-theme=dark] :is(.lc .mode,.lm,.k){color:#b4b9dc}
 html[data-theme=dark] .lc .when .cd,html[data-theme=dark] .bcard .bcd{color:#b6a8ff}
 html[data-theme=dark] :is(.lsched .ls,.tk,.tk-ck,.pair,.lane,.calc-row){border-color:var(--line)}
-/* ===== game icons (Icons/<key>.png, Blue Archive wiki "Game Icons") in place of emoji: sized to the text they sit in ===== */
+/* ===== game icons (Icons/badge/<key>.png, Blue Archive wiki "Game Icons") in place of emoji: sized to the text they sit in ===== */
 img.bai{display:inline-block;width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin:0 .1em;
  filter:drop-shadow(0 1px 1px rgba(20,40,70,.25));user-select:none;-webkit-user-drag:none;pointer-events:none}
 /* an icon inside a picture box must not take the picture rules (.scard .ph img = 100% × 100% covered the whole student card) */
@@ -891,7 +891,7 @@ img.bai:is([data-k=rp-urban],[data-k=rp-outdoor],[data-k=rp-indoor]){width:auto;
 .res i img.bai{width:20px;height:20px;margin:0;vertical-align:middle}
 .tb-ic img.bai{width:28px;height:28px;margin:0}
 .dock a i img.bai{width:26px;height:26px;margin:0;vertical-align:middle}
-/* vector icons: theme toggle (moon in light mode = go dark, sun in dark mode = go light); home uses the game icon (Icons/home.png) */
+/* vector icons: theme toggle (moon in light mode = go dark, sun in dark mode = go light); home uses the game icon (Icons/badge/home.png) */
 svg.vi{display:block;width:22px;height:22px;margin:auto;pointer-events:none;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .25s}
 #thm{position:relative;color:#5b4fc4}
 #thm .i-sun{display:none;color:#ffb02e}
@@ -1029,6 +1029,64 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
 :is(#s-jfd,#s-frr) .jgr.gS{background:#e8930c}:is(#s-jfd,#s-frr) .jgr.gA{background:#21b37f}
 #s-jfd .jsb{background:#ff7fa6}
 #s-jfd .jrw td,#s-jfd .jrw th{text-align:center;padding:6px 8px;font-variant-numeric:tabular-nums}
+/* ===== JFD MAP (03-04/12, content from the game's exercise select, look = this site's): the city map (square picture) fills the
+   whole screen like a cover background; one frosted-glass card per location, its tail on the building. The map square is
+   W = max(width, height) of the frame and is slid so the point (--fx, --fy) sits in the middle, never showing its own edge.
+   All card sizes follow W (--fz = W/100), so the cards stay on their buildings at every window size. js: jfdMap / jfdPop */
+#s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(100dvh - var(--tb,56px));min-height:320px;margin:0;
+ border-radius:0;background:#9fd3f5;--fx:.43;--fy:.52}
+/* the map IS the screen (owner 04/12): no room picture behind, no side cast, no panel padding / width cap / glass around it */
+#s-jfd.screen{background:none!important;padding:0!important}
+/* block (not the cast + pane grid) ONLY while open: an unscoped display:block kept the map under every screen (bug 04/12) */
+#s-jfd.screen.on{display:block!important}
+#s-jfd>.cast{display:none!important}
+#s-jfd>.pane{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#s-jfd .jmap-in{--W:max(100cqw,100cqh);--fz:calc(var(--W) / 100);--cw:calc(var(--W) * .125);position:absolute;width:var(--W);height:var(--W);
+ left:clamp(calc(100cqw - var(--W)),calc(50cqw - var(--fx) * var(--W)),0px);top:clamp(calc(100cqh - var(--W)),calc(50cqh - var(--fy) * var(--W)),0px)}
+#s-jfd .jmbg{display:block;width:100%;height:100%;object-fit:cover}
+#s-jfd .jloc{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:var(--cw);transform:translate(-50%,calc(-100% - var(--fz) * 1.4))}
+#s-jfd .jl1{--x:.19;--y:.47}#s-jfd .jl2{--x:.46;--y:.58}#s-jfd .jl3{--x:.66;--y:.53}
+/* the card = lobby-tile glass: frosted white (night blue in dark mode), light rim, soft shadow; the tail takes the same tint */
+#s-jfd .jcard{--g:rgba(255,255,255,.74);position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--fz) * .5);
+ padding:calc(var(--fz) * 1.3) calc(var(--fz) * .8) calc(var(--fz) * 1.1);border-radius:calc(var(--fz) * 1.2);text-align:center;color:var(--navy);
+ background:var(--g);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+ border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(20,45,80,.25)}
+html[data-theme=dark] #s-jfd .jcard{--g:rgba(28,30,56,.8);border-color:rgba(200,200,255,.28);color:#fff}
+#s-jfd .jcard::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:calc(var(--fz) * 1.3) solid transparent;border-bottom:0;border-top-color:var(--g)}
+#s-jfd .jcard b{font-size:calc(var(--fz) * 1.55);font-weight:800;line-height:1.15;color:inherit}
+#s-jfd .jic{position:relative;width:72%;aspect-ratio:1;display:grid;place-items:center}
+#s-jfd .jic img{width:100%;height:100%;object-fit:contain}
+#s-jfd .jcard.lk .jic img{filter:grayscale(.4) brightness(.6)}
+#s-jfd .jlk{width:32%;fill:currentColor;stroke:currentColor;stroke-width:2.4}
+#s-jfd .jlk path{fill:none}
+#s-jfd .jic .jlk{position:absolute;left:50%;top:58%;translate:-50% -50%;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+/* season label = the lobby status bubble (yellow = next season, pink = open now), tail pointing into the card */
+#s-jfd .jtag{--bb:#ffd84a;position:absolute;left:calc(var(--fz) * 1);bottom:calc(100% - var(--fz) * .7);z-index:2;white-space:nowrap;
+ padding:calc(var(--fz) * .3) calc(var(--fz) * 1.1);border-radius:var(--r-pill);background:var(--bb);color:#1e2b3e;
+ font-size:calc(var(--fz) * 1.2);font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(20,40,70,.25)}
+#s-jfd .jtag::after{content:"";position:absolute;left:calc(var(--fz) * 1.2);top:100%;border:calc(var(--fz) * .55) solid transparent;border-top-color:var(--bb);border-bottom:0}
+#s-jfd .jtag.on{--bb:#ff7fa6;color:#fff}
+/* "Thông tin" = the site's lemon-yellow main action (.go, BUTTONS & TABS block); only its width / gap are set here */
+#s-jfd .jinfo{align-self:center!important;width:86%!important;margin:calc(var(--fz) * .3) auto 0!important;min-height:calc(var(--fz) * 3.4)!important;padding:0 6px!important}
+/* "Coming soon ???" = the locked lobby glass (grey, white text) */
+#s-jfd .jcard.cs{--g:rgba(120,132,150,.62);color:#fff;border-color:rgba(255,255,255,.45);padding-top:calc(var(--fz) * 1.6);padding-bottom:calc(var(--fz) * 1.9)}
+html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
+#s-jfd .jcard.cs i{font-style:italic;font-weight:900;font-size:calc(var(--fz) * 2.2);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;opacity:.9}
+#s-jfd .jcard.cs .jlk{width:24%;margin-top:calc(var(--fz) * -.4)}
+#s-jfd .jcard.cs b{font-weight:600}
+@media (max-width:900px){
+ /* phone (portrait): the square is as tall as the frame, so only its middle ~55% shows: points pulled in, cards a bit bigger */
+ #s-jfd .jmap{--fx:.42}
+ #s-jfd .jmap-in{--fz:calc(var(--W) / 78);--cw:calc(var(--W) * .11)}
+ #s-jfd .jl1{--x:.2}#s-jfd .jl3{--x:.64}
+}
+/* season popup (js jfdPop) inside the shared matchup popup #apop: its header / date band / section titles come from that popup;
+   only the rule rows are new = game icon + plain text, the same glass row as the matchup bars */
+#apop .jrl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#apop .jrl li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:var(--r-md);background:rgba(255,255,255,.6);border:1px solid rgba(30,52,86,.1);font-size:var(--fs-sm);line-height:1.35}
+#apop .jrl img{width:36px;height:36px;object-fit:contain;flex:none}
+html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 @media (min-width:901px){
  /* 12 equal columns, one gap, rows 1 : 1 : .55 → every card edge sits on a shared column line
     row 1: TA·GA (6, ≈ 2:1 for the wide boss banners) | Banner (3) | Học sinh (3)

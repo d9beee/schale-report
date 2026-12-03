@@ -8,10 +8,10 @@
 <!-- Schale Report · © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved. Do not copy or republish without permission. -->
 <meta name="author" content="d9beee">
 <meta name="copyright" content="© 2026 d9beee. All rights reserved.">
-<link rel="icon" type="image/png" href="Icons/stu.png">
+<link rel="icon" type="image/png" href="Icons/brand/stu.png">
 <!-- tab icon: stu.png is only the fallback, js/app.js setFav swaps in the black & white SCHALE logo of the shift.
      iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile version saved from icon_export.html -->
-<link rel="apple-touch-icon" href="Icons/apple-touch-icon-white.png">
+<link rel="apple-touch-icon" href="Icons/brand/apple-touch-icon-white.png">
 <!-- theme before paint = the lobby shift by Vietnam time (06:00-18:00 Arona / light, else Plana / dark), the SAME rule as byTime()
      in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
      Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
@@ -25,20 +25,20 @@ html.booting{--bc:#6CC4FF}html.booting[data-theme="dark"]{--bc:#1E222D}
 html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1">
+<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap6">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
 <!-- boot screen (js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo on every window size (the desktop video was dropped 03/12) -->
 <div id="boot" aria-hidden="true">
-  <img class="lg" src="Icons/schale.png" alt="">
+  <img class="lg" src="Icons/brand/schale.png" alt="">
   <p class="bt">Đang tải · chạm để vào</p></div>
 <script src="js/boot.js?v=20261203-novid-spn1"></script>
 
 <header class="topbar" id="topbar">
   <button class="tb-back" id="tbBack" type="button" aria-label="Về sảnh" hidden>‹</button>
-  <img class="tb-logo" src="Icons/ba-logo.png" alt="Blue Archive" onerror="this.remove()">
+  <img class="tb-logo" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()">
   <h1 class="tb-title" id="tbTitle">Schale Report</h1>
   <button class="tb-help" id="tbHelp" type="button" aria-label="Hướng dẫn màn này" aria-expanded="false" aria-controls="hpop">?</button>
   <div class="tb-res">
@@ -317,11 +317,11 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <span class="tag t-exp">Explosive</span><span class="tag t-pie">Piercing</span><span class="tag t-mys">Mystic</span><span class="tag t-son">Sonic</span><span class="tag t-cor">Corrosive</span>        <span>· icon góc thẻ = hệ đạn · <b style="color:#e8a800">★</b> = số mốc UE</span>
       </div>
       <div class="sfil" id="sfil">
-        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img class="rlic" src="Icons/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img class="rlic" src="Icons/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img class="rlic" src="Icons/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img class="rlic" src="Icons/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img class="rlic" src="Icons/Role_Vehicle.png" alt=""></button></div>
+        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img class="rlic" src="Icons/game/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img class="rlic" src="Icons/game/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img class="rlic" src="Icons/game/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img class="rlic" src="Icons/game/Role_Vehicle.png" alt=""></button></div>
         <div class="fr"><b>Hệ đạn</b><button type="button" class="fb" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div>
         <div class="fr"><b>Giáp</b><button type="button" class="fb" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div>
         <div class="fr"><b>Loại</b><button type="button" class="fb" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" data-g="k" data-v="0">SPECIAL</button></div>
-        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img class="psic" src="Icons/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img class="psic" src="Icons/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img class="psic" src="Icons/pos-back.png" alt=""></button>
+        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img class="psic" src="Icons/game/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img class="psic" src="Icons/game/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img class="psic" src="Icons/game/pos-back.png" alt=""></button>
           <span class="fcnt" id="fcnt"></span><button type="button" class="fclr" id="fclr" hidden>✕ Xóa lọc</button></div>
       </div>
     </div>
@@ -373,7 +373,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
   </section>
 
-  <footer><div class="flogo"><img src="Icons/schale.png" alt="SCHALE" onerror="this.remove()"><img src="Icons/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại.</small></footer>
+  <footer><div class="flogo"><img src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại.</small></footer>
   </div>
 </div>
 
@@ -493,7 +493,10 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="screen" id="s-jfd" data-title="Joint Firing Drill" data-cast="jfd">
   <aside class="cast"></aside>
   <div class="pane">
-  <section class="block" id="jfd">
+  <!-- the game's exercise select screen: city map + location cards (js jfdMap, css "JFD MAP") -->
+  <div class="jmap" id="jfdMap"></div>
+  <!-- hidden for now (owner 04/12: "tạm thời bỏ", rethinking it); js still fills it, remove "hidden" to bring it back -->
+  <section class="block" id="jfd" hidden>
     <div class="sec-head"><div class="sec-num">J</div><div><h2>Joint Firing Drill · cho người mới</h2><p id="jfdCd"></p></div></div>
     <div class="ttabs" id="jfdTabs" role="tablist"><button type="button" role="tab" data-p="s" class="on">Mùa này</button><button type="button" role="tab" data-p="a">Cách chơi</button><button type="button" role="tab" data-p="b">Kiểu đề</button><button type="button" role="tab" data-p="d">Thưởng</button></div>
     <div class="jp" data-p="s"><div id="jfdNow"></div><div id="jfdTeam"></div></div>
@@ -535,8 +538,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1"></script>
-<script src="js/icons.js?v=20261203-jfd1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1"></script>
+<script src="js/icons.js?v=20261203-jfd1-icf1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
 <script src="js/bossfit.js?v=20261202-frr1-aud3c-pA2"></script>

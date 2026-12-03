@@ -351,14 +351,14 @@ html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:f
 @media (prefers-reduced-motion: reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-/* ===== GAME ICONS for ammo / armor / role (SchaleDB images/ui, white line art: Icons/Type_Attack, Type_Defense, Role_*).
+/* ===== GAME ICONS for ammo / armor / role (SchaleDB images/ui, white line art: Icons/game/Type_Attack, Type_Defense, Role_*).
    The picture only says WHAT it is (sword = ammo, shield = armor); the COLOUR of the round disc behind it says WHICH one
    (red = Explosive / Light, orange = Piercing / Heavy, blue = Mystic / Special, purple = Sonic / Elastic, teal = Composite;
    Corrosive ammo = teal too). Colours picked from the SchaleDB filter (artifacts/opti/mẫu.png, 02/12/2026).
    Keyed on the chip classes the page already prints (.tag.t-exp…, .ar.ar-light…), so every chip gets it with no template change. */
 :root{--icr:27%;--ic-red:var(--exp);--ic-org:var(--pie);--ic-blu:var(--mys);--ic-pur:var(--son);--ic-tea:var(--cor)}
-.t-exp,.t-pie,.t-mys,.t-son,.t-cor{--ic:url(../Icons/Type_Attack.png)}
-.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp{--ic:url(../Icons/Type_Defense.png)}
+.t-exp,.t-pie,.t-mys,.t-son,.t-cor{--ic:url(../Icons/game/Type_Attack.png)}
+.ar-light,.ar-heavy,.ar-special,.ar-elastic,.ar-comp{--ic:url(../Icons/game/Type_Defense.png)}
 .t-exp,.ar-light{--icc:var(--ic-red)}.t-pie,.ar-heavy{--icc:var(--ic-org)}.t-mys,.ar-special{--icc:var(--ic-blu)}
 .t-son,.ar-elastic{--icc:var(--ic-pur)}.t-cor,.ar-comp{--icc:var(--ic-tea)}
 /* no chip frame: the disc is the badge, the name follows as plain bold text */

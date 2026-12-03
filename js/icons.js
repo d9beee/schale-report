@@ -1,5 +1,5 @@
 // (own <script> tag on purpose: an error anywhere in the big script above used to stop everything after it, icons included)
-// ===== game icons instead of emoji. ONE table (emoji -> Icons/<key>.png, from the Blue Archive wiki "Game Icons" category, fetched by
+// ===== game icons instead of emoji. ONE table (emoji -> Icons/badge/<key>.png, from the Blue Archive wiki "Game Icons" category, fetched by
 // get_icons.ps1) and ONE pass over the page's text, run again on whatever re-renders (cards, timers, theme button, dialogue), so no
 // template has to know about icons. An icon file that is missing turns back into its emoji, and that key isn't tried again.
 (function(){
@@ -16,7 +16,7 @@
  const SKIP='script,style,textarea,option,select,title,svg,canvas,.bai-fb';
  const ok=v=>v.split('|').filter(f=>!BAD.has(f));
  const mk=(ch,L)=>{const i=new Image();i.className='bai';i.alt=ch;i.draggable=false;i.decoding='async';
-  const go=()=>{const f=L.shift();if(!f){const s=document.createElement('span');s.className='bai-fb';s.textContent=ch;i.replaceWith(s);return;}i.dataset.k=f;i.src='Icons/'+f+'.png';};
+  const go=()=>{const f=L.shift();if(!f){const s=document.createElement('span');s.className='bai-fb';s.textContent=ch;i.replaceWith(s);return;}i.dataset.k=f;i.src='Icons/badge/'+f+'.png';};
   i.onerror=()=>{BAD.add(i.dataset.k);go();};go();return i;};
  const one=t=>{const p=t.parentElement,s=t.nodeValue;if(!p||!s||p.closest(SKIP))return;RE.lastIndex=0;if(!RE.test(s))return;
   const f=document.createDocumentFragment();let i=0;RE.lastIndex=0; // matchAll starts where test() stopped: reset, or the first emoji is skipped

@@ -251,18 +251,18 @@ STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
 // each form card: the student's facts with that form's single role
 for(const f in FORM){const s={...STAT[FORM[f][0]],r:FORM[f][1]};delete s.r2;STAT[f]=s;}
 const PLV={F:'Front',M:'Middle',B:'Back'};
-// position badge = the game's FRONT / MIDDLE / BACK plate (Icons/pos-*.png), text if the file is missing
-const posIc=p=>PLV[p]?`<img class="psic" src="Icons/pos-${PLV[p].toLowerCase()}.png" alt="${PLV[p]}" title="Vị trí: ${PLV[p]}" onerror="this.replaceWith('${PLV[p]}')">`:'';
+// position badge = the game's FRONT / MIDDLE / BACK plate (Icons/game/pos-*.png), text if the file is missing
+const posIc=p=>PLV[p]?`<img class="psic" src="Icons/game/pos-${PLV[p].toLowerCase()}.png" alt="${PLV[p]}" title="Vị trí: ${PLV[p]}" onerror="this.replaceWith('${PLV[p]}')">`:'';
 const RLV={T:'Tank',A:'Dealer',H:'Healer',S:'Support',X:'T.S.'},ARMK={l:'light',h:'heavy',s:'special',e:'elastic',c:'composite'};
-// role label -> SchaleDB role icon (Icons/Role_*.png, white line art tinted by css/base.css); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
+// role label -> SchaleDB role icon (Icons/game/Role_*.png, white line art tinted by css/base.css); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
 const RIC={Tank:'Tanker',Dealer:'DamageDealer',Attacker:'DamageDealer',Healer:'Healer',Support:'Supporter','T.S.':'Vehicle','T.S':'Vehicle','Tactical Support':'Vehicle'};
-const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/Role_${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
+const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/game/Role_${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
 // student badges (02/12): role disc in the colour of the student's ARMOR (T.S. = its AMMO colour instead) + ammo disc in the ammo
 // colour, the shared 5-colour set of css/base.css. Avatar-only lists put them on the avatar corners (role top-left, ammo
 // bottom-right), name chips show them small after the name, the Học sinh grid next to its ammo corner (css .sbd / .scard .rd)
 const ARC={l:'var(--exp)',h:'var(--pie)',s:'var(--mys)',e:'var(--son)',c:'var(--cor)'};
 const rDisc=n=>{const s=STAT[n];if(!s||!RIC[RLV[s.r]])return '';const l=RLV[s.r];
- return `<i class="rd" title="${l}" style="--icc:${s.r==='X'?TYPE[s.a][2]:ARC[s.m]}"><img src="Icons/Role_${RIC[l]}.png" alt="" onerror="this.remove()"></i>`;};
+ return `<i class="rd" title="${l}" style="--icc:${s.r==='X'?TYPE[s.a][2]:ARC[s.m]}"><img src="Icons/game/Role_${RIC[l]}.png" alt="" onerror="this.remove()"></i>`;};
 const stuBd=n=>{const s=STAT[n];return s?`<span class="sbd" aria-hidden="true">${rDisc(n)}<i class="ad ${TYPE[s.a][0]}" title="${TYPE[s.a][1]}"></i></span>`:'';};
 // student profile (Blue Archive Wiki "Characters trivia list", 11/2026) + short Vietnamese intro from the in-game profile.
 // key = base name (costumes share it); [JP name, reading, school, age, birthday d/m, height cm, hobbies, voice, intro]
@@ -894,7 +894,13 @@ const JFD=[
   tm:['3:00','3:00','2:00','2:30'],sch:['Trinity','Gehenna'],
   r:['Phase 1–2: không có luật thêm.','Phase 3: học sinh <b>Trinity</b> và <b>Gehenna</b> được <b>+100% hiệu quả Mystic</b>.',
    'Phase 4: như phase 3, thêm: Avant Garde-kun còn <b>từ 80% HP</b> thì cả đội <b>+900 hồi cost</b> và <b>+30% damage EX</b>; địch <b>+100% HP tối đa</b>.']},
- {m:'JFD',t:'Shooting',a:'special',g:'outdoor',s:'2026-12-22T11:00:00+09:00',e:'2026-12-29T03:59:59+09:00',u:1},
+ // Shooting Exercise 16 (bluearchive.wiki, read 03/12/2026); Special / Outdoor + the two rule icons confirmed by the owner's
+ // in-game "Next Season Information" screenshot (03/12). ri = rule icons (JRI keys) shown in the map popup
+ {m:'JFD',t:'Shooting',a:'special',g:'outdoor',s:'2026-12-22T11:00:00+09:00',e:'2026-12-29T03:59:59+09:00',n:16,
+  tm:['3:00','3:00','3:00','2:30'],ri:['cost','exdown'],
+  r:['Phase 1–2: không có luật thêm. Boss là <b>Box Cat</b>.',
+   'Phase 3: Box Cat <b>+100% HP tối đa</b>; đội có <b>từ 2 Damage Dealer</b> thì cả đội được tăng hồi cost.',
+   'Phase 4: như phase 3, hồi cost <b>+900</b>; Box Cat còn <b>từ 60% HP</b> thì nhận ít hơn <b>80% damage EX</b> (dưới 60% thì hết).']},
  {m:'JFD',t:'Escort',a:'heavy',g:'urban',s:'2027-01-19T11:00:00+09:00',e:'2027-01-26T03:59:59+09:00',p:1,u:1}];
 // terrain -> name (card tooltip, guide screen, task text)
 const JFDG={indoor:'Trong nhà',outdoor:'Ngoài trời',urban:'Đô thị'};
@@ -960,6 +966,9 @@ function ammoPop(t,k,from){const rows=ARS.slice().sort((p,q)=>MTX[t][p]-MTX[t][q
   ${apStu(n=>STAT[n]&&STAT[n].k&&good.includes(armOf(n))&&hasStu(n),'Roster chưa có Striker giáp này: cho Tank hoặc healer đứng đầu.',n=>STAT[n].r==='T')}`,from);}
 apop.addEventListener('click',e=>{if(e.target===apop||e.target.closest('.apx'))apClose();else if(e.target.closest('[data-stu]'))apClose();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClose();});
+// countdowns inside the popup (whenHTML band, e.g. the JFD season popup) tick once a second, only while it is open and the tab shows
+setInterval(()=>{if(apop.hidden||document.hidden)return;const now=Date.now();
+ apop.querySelectorAll('.cd').forEach(el=>{const v=left(Math.max(0,+el.dataset.t-now));if(el.textContent!==v)el.textContent=v;});},1000);
 // one listener for every pill on the page, capture phase: a pill inside a link row opens the popup, the link doesn't fire
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.lpill');if(!p)return;e.preventDefault();e.stopPropagation();
  if(p.dataset.pa)armorPop(p.dataset.pa,p.dataset.bk,p);else ammoPop(p.dataset.pt,p.dataset.bk,p);},true);
@@ -1628,8 +1637,8 @@ renderCalc();
 // ===== theme toggle (Arona light / Plana dark) =====
 const thm=document.getElementById('thm');
 // tab icon = the SCHALE logo, black & white (light: black schale.png on white, dark: white schale2.png on black),
-// drawn once per theme on a canvas and cached; the static Icons/stu.png in <head> is only the fallback before this runs
-const FAV={light:['Icons/schale.png','#FFFFFF','#111111'],dark:['Icons/schale2.png','#111111','#FFFFFF']},favLink=document.querySelector('link[rel="icon"]');
+// drawn once per theme on a canvas and cached; the static Icons/brand/stu.png in <head> is only the fallback before this runs
+const FAV={light:['Icons/brand/schale.png','#FFFFFF','#111111'],dark:['Icons/brand/schale2.png','#111111','#FFFFFF']},favLink=document.querySelector('link[rel="icon"]');
 const setFav=t=>{const f=FAV[t];if(!favLink||!f)return;if(f[3]){favLink.href=f[3];return;}
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),x=c.getContext('2d'),m=document.createElement('canvas'),y=m.getContext('2d'),
   k=Math.min(46/img.width,46/img.height),w=img.width*k,h=img.height*k;
@@ -1856,12 +1865,13 @@ const jfdTile=(()=>{const t=document.getElementById('tLock');if(!t)return ()=>{}
  return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E,soon=now<b.S;
   // rebuild the card only when the season or its state changes
   const k=b.s+(on?1:soon?0:2);
-  if(k!==key){key=k;t.classList.toggle('lock',!on);t.classList.toggle('open',on);t.setAttribute('aria-disabled',String(!on));
+  // always open (owner 03/12: "mở khoá hẳn"): between seasons the card still enters the guide screen, which shows the next season
+  if(k!==key){key=k;t.classList.remove('lock');t.classList.add('open');t.removeAttribute('aria-disabled');
    const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g],pr=b.p?' (dự đoán theo lịch JP)':'';
    lab.innerHTML=`<b>${on?b.t:'Joint Firing Drill'}</b><small></small>`;
    t.title=on?`Joint Firing Drill · ${b.t} Exercise · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)`
     :soon?`Joint Firing Drill · đợt sau: ${b.t} Exercise, mở ${VN(b.S)} (giờ VN)${pr}`:'Joint Firing Drill · chưa có lịch đợt mới';
-   tag.textContent=on?'Đang mở':'';
+   tag.textContent=on?'Đang mở':soon?'Sắp mở':'';
    const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();}
   // left() = "6 ngày 17:06:12"; the seconds are cut (see above)
   put(lab.querySelector('small'),on?'còn '+left(b.E-now).slice(0,-3):soon?`mở sau ${days(b.S-now)} ngày`:'chưa có lịch');};})();
@@ -1973,6 +1983,31 @@ function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
   <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết học sinh nào đang bán.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
    ${JRW.map(([s,c])=>`<tr><td>${fmt(s)}</td><td>+${c}</td><td><b>${sum+=c}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
+// ===== JFD map (#jfdMap, 03/12, owner: "y chang" the game's exercise select): the city map with one card per location.
+// Stadium = this / next season (tag, enemy, name, "Thông tin" opens the season popup like the game's Info), the other two
+// are "Coming soon ???" like in game. Icons: Icons/jfd/wiki/ = the wiki's own file names (get_jfd_assets.ps1); a missing file just hides.
+const JFE={Shooting:'EnemyInfo_Boxcat_Terror',Escort:'EnemyInfo_Avantgardekun_Millenium_AR',Defense:'EnemyInfo_Sweeper_Decagram_Taser_White',Assault:'EnemyInfo_Totem03_TimeAttack'};
+const JG_='TimeAttackGeas_Icon_';
+const JRI={cost:[JG_+'Ally_Buff_RegenCost','Tăng hồi cost cả đội'],exdown:[JG_+'Enemy_Buff_ReduceExDamagedRate','Địch nhận ít damage EX hơn']};
+const JARI={special:JG_+'ArmorType_Unarmed',light:JG_+'ArmorType_LightArmor',heavy:JG_+'ArmorType_HeavyArmor',elastic:JG_+'ArmorType_ElasticArmor'};
+const JTER={indoor:JG_+'Terrain_Indoor',outdoor:JG_+'Terrain_Outdoor',urban:JG_+'Terrain_Street'};
+const jIc=(f,t,c='')=>`<img${c?` class="${c}"`:''} src="Icons/jfd/wiki/${f}.png" alt="${t}" title="${t}" onerror="this.remove()">`;
+const JLK='<svg class="jlk" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3"/><rect x="5" y="10" width="14" height="11" rx="2.5"/></svg>';
+// season popup in the site's own matchup-popup language (owner 03/12: the game screenshot was only a reference for the content):
+// apHead-style header tinted by the enemy armor, the shared date band (whenHTML), then rule / reward rows with the game's icons
+function jfdPop(b,on){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JARI[b.a],'Địch mặc '+AR[b.a][1].toLowerCase()],...(b.ri||[]).map(k=>JRI[k])];
+ const row=([f,t])=>`<li>${jIc(f,'')}<span>${t}</span></li>`;
+ return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${b.t} Exercise${b.n?' '+b.n:''}</h4></div></div>
+  ${whenHTML(b,new Date(),'')}
+  <h5 class="aph5">Luật đặc biệt</h5><ul class="jrl">${ru.map(row).join('')}</ul>
+  <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
+function jfdMap(b,on){const m=document.getElementById('jfdMap');if(!m)return;
+ const cs=c=>`<div class="jloc ${c}"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
+ m.innerHTML=`<div class="jmap-in"><img class="jmbg" src="BG/BG_Joint_Firing_Drill.webp" alt="">
+  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag${on?' on':''}">${on?'Đang mở':'Mùa tới'}</span>
+   <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${b.t} Drill</b>
+   <button type="button" class="go jinfo">Thông tin</button></div></div>${cs('jl2')}${cs('jl3')}</div>`;
+ m.querySelector('.jinfo').addEventListener('click',e=>apOpen(jfdPop(b,on),e.currentTarget));}
 // the screen: rebuilt when the season or its state changes, the line under the title ticks every second while it is open
 const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};const cd=document.getElementById('jfdCd');let key='';
  const tabs=document.getElementById('jfdTabs'),P=[...s.querySelectorAll('.jp')];
@@ -1980,7 +2015,7 @@ const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};
   tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t);});
   P.forEach(p=>p.hidden=p.dataset.p!==t.dataset.p);});
  return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E,k=b.s+on;
-  if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);}
+  if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);jfdMap(b,on);}
   const v=on?`${b.t} Exercise đang mở · ${VNs(b.S)} → ${VNs(b.E)} · còn ${left(b.E-now)}`:now<b.S?`Đợt sau: ${b.t} Exercise · ${VNs(b.S)} → ${VNs(b.E)} · mở sau ${days(b.S-now)} ngày`:'Chưa có lịch đợt mới';
   if(cd.textContent!==v)cd.textContent=v;};})();
 jfdScr();

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Icons/apple-touch-icon-white.png" alt="Schale" width="110">
+<img src="Icons/brand/apple-touch-icon-white.png" alt="Schale" width="110">
 
 # Schale Report
 

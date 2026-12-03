@@ -105,9 +105,9 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 ## 7. Icon
 
-- **Đạn / giáp (bộ SchaleDB, `Icons/Type_Attack.png`, `Type_Defense.png`):** hình cho biết **LOẠI** (kiếm = đạn, khiên = giáp), **màu nền tròn** cho biết **HỆ** (bảng mục 2).
+- **Đạn / giáp (bộ SchaleDB, `Icons/game/Type_Attack.png`, `Type_Defense.png`):** hình cho biết **LOẠI** (kiếm = đạn, khiên = giáp), **màu nền tròn** cho biết **HỆ** (bảng mục 2).
   Cỡ: 24px thường · 40px bộ lọc · 26px góc thẻ học sinh · 22px cạnh tên boss · 18px trong lịch · 30px tiêu đề popup.
-- **Role (`Icons/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
+- **Role (`Icons/game/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
 - **Vị trí:** tấm FRONT / MIDDLE / BACK của game, hình chữ nhật bo góc.
 - **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
 - **Không ghi nguồn / credit cho bộ icon RidhonPota.**

@@ -11,6 +11,103 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Dọn thư mục Icons thành thư mục con (Dia, 04/12/2026, `-icf1`)
+
+- **Cấu trúc mới** (người dùng chọn "cất thừa + chia thư mục con"):
+  - `Icons/brand/`: `schale.png`, `schale2.png` (favicon vẽ bằng JS), `stu.png` (favicon tạm trong `<head>`), `apple-touch-icon-white.png`, `ba-logo.png`.
+  - `Icons/badge/`: mọi `rp-*`, `st-*`, `home.png`. Đây là icon thay emoji, `js/icons.js` gắn bằng `'Icons/badge/'+f`.
+  - `Icons/game/`: `Role_*` (roleIc, rDisc, bộ lọc trong index.html), `pos-*` (posIc, bộ lọc), `Type_Attack` / `Type_Defense` (`css/base.css`).
+  - `Icons/jfd/wiki/`: giữ nguyên chỗ cũ. Chỉ đẩy 14 file web dùng; khoảng 75 file còn lại để dành cho các mùa sau, không đẩy.
+- **Chuyển vào `_old/Icons/`** (bằng `icon_tidy.ps1`, chỉ chuyển, có log):
+  - `sheet/` (các mảnh cắt từ `Game_Icon_2.webp`, không dòng code nào dùng)
+  - `Game_Icon_2.webp`
+  - `ui-*`, `ui-preview.html`, `menu-*`
+  - các icon thẻ cũ không còn dùng: `raid`, `pvp`, `stu` (bản cũ), `task`, `team`, `calc`, `tip`, `buff`, `heal`, `card`…, kèm `Type_*_s`, `apple-touch-icon-black`
+  - 15 bản trùng tên ngắn trong `jfd/wiki` (`arm-*`, `ter-*`, `rule-*`, `boxcat`, `coin`, `ref-select`…)
+- **Cách xác định file nào được dùng:** `icon_refs.ps1` liệt kê **mọi dòng có `Icons/`** trong code (51 dòng). Không tin `icon_inventory.ps1`, vì script đó dò theo tên file nên báo sai cả hai chiều:
+  - Báo USED nhầm khi tên trùng một từ trong code, ví dụ `raid'`, `index.html`.
+  - Báo không dùng cho 14 icon JFD, vì tên được ghép lúc chạy (`JG_+'...'`).
+- **Bẫy:**
+  - Thêm icon mới thì đặt đúng thư mục con. Thêm emoji vào `MAP` của icons.js thì file phải nằm trong `badge/`.
+  - Không đặt file lẻ ở gốc `Icons/` nữa.
+  - Sửa code và chạy `icon_tidy.ps1` phải đi cùng một lần đẩy; đẩy lệch nhau thì icon vỡ.
+  - **Bẫy PowerShell (lỗi ngày 04/12):** hàm phụ trong `icon_tidy.ps1` ban đầu tên là `Mv`. Nhưng `mv` là tên tắt có sẵn của `Move-Item`, và tên tắt được ưu tiên hơn hàm, nên `Move-Item` chạy thẳng (không kiểm tra, không ghi log):
+    - File đầu tiên của mỗi nhóm bị đổi tên thành file không đuôi: `schale.png` → `brand`, `Role_DamageDealer.png` → `game`, `home.png` → `badge`.
+    - Sau đó toàn bộ file lẻ trôi vào `_old/Icons/`.
+    - Không mất file nào. `icon_fix.ps1` trả lại tên cho 3 file (có kiểm tra phần đầu file đúng là PNG) rồi xếp lại các file vào thư mục con.
+    - **Đừng bao giờ đặt tên hàm trùng tên tắt có sẵn** (`mv`, `cp`, `rm`, `ls`, `cd`, `cat`, `echo`, `sort`, `copy`, `move`, `del`…). Dùng tên dạng Động-từ-Danh-từ như `Move-Safe`.
+- Mã cache: `base.css …-cr1-icf1`, `ui.css …-jmap5-icf1`, `app.js …-apcd1-icf1`, `icons.js …-jfd1-icf1`.
+- **jmap6 (04/12):** người dùng báo: cuộn xuống ở màn nào cũng thấy bản đồ JFD.
+  - **Nguyên nhân:** dòng `#s-jfd.screen{display:block!important}` của jmap5 thắng luật ẩn `.screen{display:none}`, nên màn JFD luôn hiện.
+  - **Cách sửa:** chỉ đặt `display:block` cho `#s-jfd.screen.on`.
+  - **Bẫy:** muốn đổi `display` của một màn thì luôn ghi `.screen.on`, đừng ghi `.screen`.
+  - Mã cache: `ui.css …-icf1-jmap6`.
+
+## JFD mở khoá hẳn + tài nguyên icon từ wiki (Dia, 03/12/2026, `app.js -jfo1`)
+
+- **Card JFD ở sảnh** luôn vào được màn hướng dẫn, kể cả giữa các mùa (người dùng chốt "mở khoá hẳn").
+  - `jfdTile` bỏ `.lock` / `aria-disabled`, luôn có `.open`. Nhãn hiện "Đang mở" hoặc "Sắp mở".
+  - FRR vẫn khoá như cũ. Hàm chặn click `.tile.lock` vẫn dùng cho FRR.
+- **Lịch Shooting đợt 22/12 khớp với ảnh game** (`error/popup.PNG`): 09:00 22/12 → 01:59 29/12 giờ VN, giáp Special (khiên xanh), Ngoài trời.
+  - Wiki gọi đây là **Shooting Exercise 16**: boss **Box Cat**.
+  - Phase 3: Box Cat +100% HP, +hồi cost nếu đội có ≥2 Damage Dealer.
+  - Phase 4: +900 hồi cost; Box Cat còn ≥60% HP thì giảm 80% damage EX nhận vào.
+  - Hai icon luật trong ảnh game khớp với `rule-cost` / `rule-exdown`.
+- **`get_jfd_assets.ps1`** (script tải về, không đẩy):
+  - Mỗi lần chạy, script **tự hỏi wiki API** lấy danh sách mới, gồm (1) mọi ảnh trên trang Joint Firing Drill và (2) mọi file có tên bắt đầu bằng `TimeAttack` (toàn bộ icon luật / địa hình / giáp).
+  - Ảnh tải về `Icons/jfd/wiki/`, giữ nguyên tên wiki, rồi chép 14 tên ngắn mà web dùng vào `Icons/jfd/`.
+  - Mùa sau chỉ cần chạy lại: file đã có thì bỏ qua.
+  - `Icons/jfd/wiki/` là kho dự trữ, không đẩy cả thư mục (khoảng 100 file). Mùa mới cần icon nào thì thêm một dòng vào `$short` rồi chạy lại.
+  - **Bẫy 403 (v3):** `bluearchive.wiki` (trang + API) trả 403 cho PowerShell **dù đã có User-Agent**, vì lớp chống bot chỉ cho trình duyệt. Vì vậy script **không gọi API** nữa:
+    - Danh sách khoảng 90 file được Dia đọc qua trình duyệt ngày 03/12 rồi ghi thẳng vào script.
+    - Script chỉ tải từ máy chủ ảnh `static.wikitide.net`.
+    - Mùa mới có icon mới thì nhờ Dia đọc lại danh sách wiki và thêm dòng vào script.
+    - Trong danh sách có `TimeAttack_BG.png`, có thể là ảnh nền gốc của chế độ JFD (chưa xem). Mọi URL đều đọc từ wiki API (`/w/api.php?action=query&prop=imageinfo`), không đoán.
+  - Giáp Special trong dữ liệu game tên là `ArmorType_Unarmed`.
+  - `ref-select.png` chỉ để tham khảo, không đẩy.
+- **Màn JFD "y chang game"** (`app.js -jmap1`, `ui.css -jmap1`):
+  - **Khung bản đồ `#jfdMap`** nằm trên cùng màn JFD. Ảnh `BG/BG_Joint_Firing_Drill.webp` là hình vuông, nhìn qua một khung rộng 2.17:1 (điện thoại 1:0.85).
+  - **3 thẻ địa điểm** đặt theo toạ độ trên bản đồ (`--x` / `--y`):
+    - **Sân vận động** = mùa này hoặc mùa tới: dải "Đang mở" / "Mùa tới", ảnh kẻ địch, tên `<Loại> Drill`, nút **Thông tin**.
+    - **Toà nhà giữa** và **sân bóng phải**: "Coming soon ???" như trong game.
+  - **Nút Thông tin** mở popup dùng chung `#apop` (Esc đóng được), giống "Next Season Information": tên + giờ VN, luật đặc biệt (địa hình, giáp, `ri`), thưởng (coin), nút Xác nhận.
+  - Dưới mỗi hàng icon có dòng chữ giải thích, vì điện thoại không có tooltip.
+  - Mọi kích thước tính bằng `cqw` (container query), nên thẻ luôn nằm đúng trên toà nhà ở mọi độ rộng.
+  - **Bẫy:**
+    - Icon nằm ở `Icons/jfd/`: phải chạy `get_jfd_assets.ps1` trước. Thiếu file thì icon tự ẩn (`onerror`).
+    - Thêm luật mùa mới: thêm key vào `JRI` và tải icon cùng tên.
+  - Đợt Shooting 22/12 có thêm `n:16`, `tm`, `r` (luật từng phase) và `ri`. Bỏ `u:1` vì ảnh game đã xác nhận.
+  - **jmap2:** script v3 tải đủ 89/89 file, nhưng bước chép tên ngắn không chạy (log không có dòng COPY). Vì vậy web **dùng thẳng tên wiki trong `Icons/jfd/wiki/`** (`JFE` / `JRI` / `JARI` / `JTER` trong `app.js`), bỏ hẳn tên ngắn. Khi đẩy, chỉ đẩy những file `wiki/` mà web đang dùng (xem danh sách trong HANDOFF / tin nhắn), không đẩy cả thư mục.
+  - **jmap3 (04/12):** người dùng: ảnh game chỉ là **mẫu nội dung**, còn giao diện phải theo ngôn ngữ thiết kế của web. Popup JFD làm lại theo popup khắc hệ:
+    - Phần đầu `.aph` theo màu giáp địch, có ảnh kẻ địch.
+    - Dải ngày dùng `whenHTML` chung của web.
+    - Tiêu đề mục dùng `.aph5`.
+    - Mỗi dòng `.jrl` gồm icon game và chữ.
+    - Bỏ nút "Xác nhận" (đóng bằng × / Esc như mọi popup). Bỏ `jDT` và CSS `.jpop` kiểu game.
+    - **Bẫy:** ảnh mẫu từ game là để lấy *nội dung*, không chép *giao diện*.
+  - **jmap4 (04/12), theo người dùng:**
+    - Nút **Thông tin** = nút vàng `.go` chung của web.
+    - Nhãn mùa = bong bóng trạng thái của sảnh: **vàng "Mùa tới"**, **hồng "Đang mở"**.
+    - Thẻ địa điểm = kính của card sảnh: trắng mờ (tối: xanh đêm); "Coming soon" = kính xám như card khoá.
+    - **Bản đồ đầy màn hình:** khung `.jmap` cao bằng màn hình (`container-type:size`). Ảnh vuông `W = max(rộng, cao)` phủ kín khung, trượt để điểm (`--fx`, `--fy`) nằm giữa, không lộ mép ảnh. Mọi kích thước thẻ theo `W`.
+    - Điện thoại dọc chỉ thấy khoảng 55% giữa ảnh, nên kéo toạ độ thẻ vào trong (`jl1 .2`, `jl3 .64`).
+    - **Ẩn tạm** mục "Joint Firing Drill · cho người mới" (`section#jfd hidden`). JS vẫn điền nội dung, bỏ `hidden` là hiện lại.
+  - **jmap5 (04/12):**
+    - Nút Thông tin canh giữa thẻ: `.go` chung có lề / nghiêng riêng nên bị lệch trái → `align-self:center` + `margin:auto`.
+    - **Bản đồ chính là cả màn:** bỏ ảnh nền phòng của `#s-jfd`, ẩn `.cast`, `.pane` không lề / không giới hạn rộng / không kính. `.jmap` cao `100dvh - thanh trên`, không bo góc.
+  - **apcd1 (04/12):** đồng hồ đếm ngược trong popup JFD đứng im. Nguyên nhân: `whenHTML` chỉ tạo `.cd`, còn việc cho nó chạy là của từng màn (TA/GA, FRR `#fgrid`). Đã thêm một `setInterval` 1 giây cho **mọi `.cd` trong `#apop`**, chỉ chạy khi popup mở và tab đang hiện.
+    - **Bẫy:** chỗ mới nào dùng `whenHTML` thì phải có người cho `.cd` chạy.
+- **Chưa có:** icon Credit trong phần thưởng (ảnh game có), vì chưa có file credit đã xác minh.
+
+## README viết lại (Dia, 03/12/2026)
+
+- **Bố cục mới:**
+  - Phần đầu căn giữa: logo `Icons/apple-touch-icon-white.png` (nền trắng nên hiện rõ ở cả hai chế độ của GitHub), nút "Mở trang" và huy hiệu shields.io.
+  - Bảng 10 mục, phần sảnh Arona/Plana, phần cách dùng có ghi chú TIP / NOTE, phần góp ý.
+- **Bẫy:**
+  - Không dùng `Icons/schale.png` làm logo README, vì nét trắng có thể chìm trên nền trắng.
+  - Mục Bản quyền và Tài nguyên game giữ **nguyên văn**, không được xoá.
+
 ## Loading chờ Spine sảnh vẽ xong mới vào (Dia, 03/12/2026, `boot.js -spn1`, `app.js -spn1`, `ui.css -spn1`)
 
 - **Lỗi:** màn loading tắt khi `#lobbyCast` có một `canvas`. Nhưng canvas được tạo ngay lúc Spine bắt đầu, khi học sinh chưa hiện. Ngoài ra loading còn tắt khi quá 6 giây hoặc khi người dùng chạm vào.
