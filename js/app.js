@@ -2767,24 +2767,21 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
     q.tgt.classList.remove('on','zleave');q.tgt.style.top=q.tgt.style.height='';ZD.classList.remove('z');zJump(q.y);}};};
  addEventListener('touchend',end);addEventListener('touchcancel',end);
 })();
-// ===== student profile = iOS-style BOTTOM SHEET (every window size): it rises from the bottom edge and has two resting spots,
-// "half" and "full". Drag the grab bar, the portrait or the text: up = expand to full, down (from half or full) = close.
-// Tap / double-click the bar toggles half ⇄ full. The sheet is always full height; "half" only slides it down (CSS --off), so a
-// drag / snap moves it with transform alone (no relayout, smooth on phones) and the backdrop dims with it. Reopening starts at "half".
+// ===== student profile = iOS-style BOTTOM SHEET (every window size): it rises from the bottom edge, always at full height
+// (one stop: the old "half" stop was dropped 03/12, the user's call, it felt laggy on phones). Drag the grab bar, the portrait
+// or the text (while it is at its top) DOWN to close; a small drag springs back. Moves are transform only (no relayout) and the
+// backdrop dims with the sheet.
 (function(){
  const EASE='cubic-bezier(.32,.72,0,1)';
  document.querySelectorAll('.gm .gbox').forEach(box=>{const gm=box.closest('.gm');if(box.classList.contains('sheet'))return;
   box.classList.add('sheet');
-  if(!box.querySelector('.grab'))box.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo lên để mở rộng, kéo xuống để đóng" title="Kéo lên: mở rộng · Kéo xuống: đóng"><i></i></div>');
+  if(!box.querySelector('.grab'))box.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div>');
   const closeBtn=()=>gm.querySelector('#gmx')||gm.querySelector('.gtop button');
   const dim=k=>gm.style.backgroundColor=`rgba(15,40,70,${(.45*Math.max(0,Math.min(1,k))).toFixed(3)})`;
-  // where the sheet is drawn right now (transform y, inline drag or CSS stop or a running animation)
+  // where the sheet is drawn right now (inline drag or a running animation)
   const at=()=>{try{return new DOMMatrixReadOnly(getComputedStyle(box).transform).m42||0;}catch(_){return 0;}};
-  // the half stop's offset, read with transitions off (the open animation is finished first so it isn't measured mid-way)
-  const stops=()=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});const tr=box.style.transition,tf=box.style.transform,was=box.classList.contains('full');
-   box.style.transition='none';box.style.transform='';box.classList.remove('full');const half=at();
-   box.classList.toggle('full',was);box.style.transform=tf;void box.offsetHeight;box.style.transition=tr;return {half,rest:Math.max(1,innerHeight-half)};};
-  const settle=(full)=>{box.style.transition='';void box.offsetHeight;box.classList.toggle('full',full);box.style.transform='';gm.style.backgroundColor='';};
+  // spring back to the open spot
+  const back=()=>{box.style.transition='';void box.offsetHeight;box.style.transform='';gm.style.backgroundColor='';};
   // DISMISS animation, shared by every way of closing (drag down, ✕, tap on the backdrop, Esc): the sheet slides down off the
   // screen from wherever it is while the backdrop (#gm scrim) fades to clear, then the page's own close handler runs (via the ✕ button,
   // flagged __pass so it isn't intercepted again)
@@ -2795,7 +2792,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
    const a=box.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${innerHeight}px)`}],o);
    gm.animate([{backgroundColor:gm.style.backgroundColor||getComputedStyle(gm).backgroundColor},{backgroundColor:'rgba(15,40,70,0)'}],o);
    a.onfinish=()=>{const b=closeBtn();gm.__pass=1;try{b?b.click():gm.classList.remove('on');}finally{gm.__pass=0;gm.__anim=0;}
-    box.getAnimations().concat(gm.getAnimations()).forEach(x=>x.cancel());box.style.cssText='';gm.style.backgroundColor='';box.classList.remove('full');};};
+    box.getAnimations().concat(gm.getAnimations()).forEach(x=>x.cancel());box.style.cssText='';gm.style.backgroundColor='';};};
   // the same animated close for code outside this block (the page's own Esc handler uses it)
   gm._animClose=()=>close();
   // ✕ and a tap on the backdrop itself: play the dismiss first (capture phase, so the instant close doesn't run yet)
@@ -2806,9 +2803,9 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
    e.preventDefault();e.stopImmediatePropagation();close();},true);
   let d=null;
   // drag state; p = recent [time, y] samples: the release speed is measured over the last 100ms, not the last two events
-  // (iOS often reports a 1-2px upward nudge as the finger lifts, which read as a fast flick up and bounced the sheet back)
-  const drag=(y,id,el,moved)=>{const S=stops(),full=box.classList.contains('full');
-   return {y0:y,y,p:[[performance.now(),y]],id,el,moved,full,S,b0:full?0:S.half};};
+  // (iOS often reports a 1-2px upward nudge as the finger lifts, which read as a flick back up). The open animation is
+  // finished first so a drag never fights it.
+  const drag=(y,id,el,moved)=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});return {y0:y,y,p:[[performance.now(),y]],id,el,moved};};
   const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};   // px/ms, + = down
   const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button:not(.grab),a,input'))return;
    d=drag(e.clientY,e.pointerId,e.currentTarget,false);
@@ -2816,33 +2813,26 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
    const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
    box.style.transition='none';
-   // the sheet follows the finger; past the full stop it only gives a little (rubber band)
-   let y=d.b0+dy;if(y<0)y*=.2;
-   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y-d.S.half)/d.S.rest);};
-  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;
-   if(!s.moved){if(e.type!=='pointercancel'&&s.el.classList.contains('grab'))settle(!s.full);return;}
-   if(e.type==='pointercancel')return settle(s.full);
+   // the sheet follows the finger down; upward it only gives a little (rubber band)
+   const y=dy<0?dy*.2:dy;
+   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y)/innerHeight);};
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;if(!s.moved)return;
+   if(e.type==='pointercancel')return back();
    const dy=s.y-s.y0,v=speed(s);
-   // any real swipe down closes, from half AND from full (user's choice 03/12); a real swipe up from half opens full;
-   // anything smaller springs back to where it started
+   // a real swipe down closes (60px, or a quick flick); anything smaller springs back
    if(dy>60||(v>.5&&dy>12))return close();
-   if(!s.full&&(dy<-40||(v<-.5&&dy<-12)))return settle(true);
-   settle(s.full);};
+   back();};
   [box.querySelector('.grab'),box.querySelector('.gl')].filter(Boolean).forEach(h=>{h.addEventListener('pointerdown',down);
    h.addEventListener('pointermove',move);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});
-  const gb=box.querySelector('.grab');gb.addEventListener('dblclick',()=>settle(!box.classList.contains('full')));
-  gb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();settle(!box.classList.contains('full'));}});
-  // scrolling the text up from the top of a half sheet expands it, like Apple Maps
+  // keyboard: Enter / Space on the grab bar closes, like the ✕
+  box.querySelector('.grab').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();close();}});
+  // pulling the text DOWN while it is already at its top drags the sheet itself (and closes it), like iOS. Touch events, because
+  // the browser owns vertical panning on the text and would cancel pointer events; same move / up as the bar.
   const gp=box.querySelector('.gpane');
-  if(gp)gp.addEventListener('wheel',e=>{if(!box.classList.contains('full')&&e.deltaY>0&&gp.scrollTop<=0&&gp.scrollHeight>gp.clientHeight+40)settle(true);},{passive:true});
-  // the text drags the sheet itself, like Apple Maps: on a half sheet a swipe UP grows it with the finger (the text doesn't scroll
-  // yet, so nothing moves twice), and pulling DOWN while the text is at its top closes it. Touch events, because the browser owns
-  // vertical panning on the text and would cancel pointer events; same move / up as the bar.
   if(gp){let t=null;
-   gp.addEventListener('touchstart',e=>{t=e.touches.length===1?{y:e.touches[0].clientY,top:gp.scrollTop<=0,on:false}:null;},{passive:true});
+   gp.addEventListener('touchstart',e=>{t=e.touches.length===1&&gp.scrollTop<=0?{y:e.touches[0].clientY,on:false}:null;},{passive:true});
    gp.addEventListener('touchmove',e=>{if(!t)return;const y=e.touches[0].clientY;
-    if(!t.on){const dy=y-t.y;if(Math.abs(dy)<6)return;
-     if(dy>0?!t.top:box.classList.contains('full')){t=null;return;}   // normal text scroll, let it go
+    if(!t.on){const dy=y-t.y;if(Math.abs(dy)<6)return;if(dy<0){t=null;return;}   // moved up first = normal text scroll
      t.on=true;d=drag(y,'tp',gp,true);}
     e.preventDefault();move({clientY:y,pointerId:'tp'});},{passive:false});
    const end=e=>{if(t&&t.on)up({type:e.type==='touchcancel'?'pointercancel':'pointerup',pointerId:'tp'});t=null;};
@@ -2851,7 +2841,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   // clamped at 0: iOS rubber-banding past the top gives a negative scrollTop, which used to swell the portrait band past 210px
   if(gp){let q=0;const sh=()=>{q=0;box.style.setProperty('--sh',Math.max(0,Math.min(1,gp.scrollTop/140)).toFixed(3));};
    gp.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(sh);},{passive:true});
-   new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.classList.remove('full');box.style.transform='';requestAnimationFrame(sh);}})
+   new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.style.transform='';requestAnimationFrame(sh);}})
     .observe(gm,{attributes:true,attributeFilter:['class']});}});
 })();
 
