@@ -2775,8 +2775,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  addEventListener('touchend',end);addEventListener('touchcancel',end);
 })();
 // ===== student profile = iOS-style BOTTOM SHEET (every window size): it rises from the bottom edge and has two resting heights,
-// "half" (~2/3 of the window) and "full". Drag the grab bar (or the portrait): up = expand to full, down = back to half, down again
-// (or a fast flick) = close. Tap / double-click the bar toggles half ⇄ full. While dragging, the sheet follows the finger 1:1
+// "half" (~2/3 of the window) and "full". Drag the grab bar, the portrait or the text: up = expand to full, down (from half or
+// full) = close. Tap / double-click the bar toggles half ⇄ full. While dragging, the sheet follows the finger 1:1
 // (height above the half stop, a slide below it) and the backdrop dims with it; on release it springs to the nearest stop with
 // the Apple curve. Reopening always starts at "half".
 (function(){
@@ -2812,12 +2812,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||gm.__pass||!gm.classList.contains('on'))return;
    e.preventDefault();e.stopImmediatePropagation();close(0);},true);
   let d=null;
+  // drag state; p = recent [time, y] samples: the release speed is measured over the last 100ms, not the last two events
+  // (iOS often reports a 1-2px upward nudge as the finger lifts, which read as a fast flick up and bounced the sheet back)
+  const drag=(y,id,el,moved)=>{const S=stops(),full=box.classList.contains('full');
+   return {y0:y,y,p:[[performance.now(),y]],id,el,moved,full,S,h0:full?S.full:S.half};};
+  const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};   // px/ms, + = down
   const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button:not(.grab),a,input'))return;
-   const S=stops(),full=box.classList.contains('full');
-   d={y0:e.clientY,y:e.clientY,t:performance.now(),v:0,id:e.pointerId,el:e.currentTarget,moved:false,full,S,h0:full?S.full:S.half};
+   d=drag(e.clientY,e.pointerId,e.currentTarget,false);
    try{d.el.setPointerCapture(e.pointerId);}catch(_){}};
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
-   const now=performance.now();d.v=(e.clientY-d.y)/Math.max(1,now-d.t);d.t=now;d.y=e.clientY;
+   const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
    box.style.transition='none';
    // above the half stop the sheet changes height (rubber band past full), below it the half sheet slides down
    let h=d.h0-dy;if(h>d.S.full)h=d.S.full+(h-d.S.full)*.25;
@@ -2825,11 +2829,13 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
    else{box.style.height=d.S.half+'px';const off=d.S.half-h;box.style.transform=`translateY(${off.toFixed(1)}px)`;dim(1-off/d.S.half);}};
   const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;
    if(!s.moved){if(e.type!=='pointercancel'&&s.el.classList.contains('grab'))settle(!s.full);return;}
-   const dy=s.y-s.y0,h=s.h0-dy,fl=s.v;
    if(e.type==='pointercancel')return settle(s.full);
-   if(h<s.S.half*.72||(fl>.7&&h<=s.S.half+20))return close(Math.max(0,s.S.half-h));     // pulled well below half, or flicked down from half
-   if(fl<-.45||h>(s.S.half+s.S.full)/2)return settle(true);                              // flicked up, or past the middle → full
-   settle(false);};                                                                        // otherwise → half
+   const dy=s.y-s.y0,v=speed(s);
+   // any real swipe down closes, from half AND from full (user's choice 03/12); a real swipe up from half opens full;
+   // anything smaller springs back to where it started
+   if(dy>60||(v>.5&&dy>12))return close(Math.max(0,s.S.half-(s.h0-dy)));
+   if(!s.full&&(dy<-40||(v<-.5&&dy<-12)))return settle(true);
+   settle(s.full);};
   [box.querySelector('.grab'),box.querySelector('.gl')].filter(Boolean).forEach(h=>{h.addEventListener('pointerdown',down);
    h.addEventListener('pointermove',move);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});
   const gb=box.querySelector('.grab');gb.addEventListener('dblclick',()=>settle(!box.classList.contains('full')));
@@ -2837,20 +2843,22 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   // scrolling the text up from the top of a half sheet expands it, like Apple Maps
   const gp=box.querySelector('.gpane');
   if(gp)gp.addEventListener('wheel',e=>{if(!box.classList.contains('full')&&e.deltaY>0&&gp.scrollTop<=0&&gp.scrollHeight>gp.clientHeight+40)settle(true);},{passive:true});
-  // pulling the text DOWN while it is already at its top drags the sheet itself (full -> half, half -> close), like iOS.
-  // Touch events, because the browser owns vertical panning on the text and would cancel pointer events; same move / up as the bar.
+  // the text drags the sheet itself, like Apple Maps: on a half sheet a swipe UP grows it with the finger (the text doesn't scroll
+  // yet, so nothing moves twice), and pulling DOWN while the text is at its top closes it. Touch events, because the browser owns
+  // vertical panning on the text and would cancel pointer events; same move / up as the bar.
   if(gp){let t=null;
-   gp.addEventListener('touchstart',e=>{t=e.touches.length===1&&gp.scrollTop<=0?{y:e.touches[0].clientY,on:false}:null;},{passive:true});
+   gp.addEventListener('touchstart',e=>{t=e.touches.length===1?{y:e.touches[0].clientY,top:gp.scrollTop<=0,on:false}:null;},{passive:true});
    gp.addEventListener('touchmove',e=>{if(!t)return;const y=e.touches[0].clientY;
-    if(!t.on){if(y-t.y<6){if(t.y-y>6)t=null;return;}   // moved up first = normal text scroll, let it go
-     const S=stops(),full=box.classList.contains('full');t.on=true;
-     d={y0:y,y,t:performance.now(),v:0,id:'tp',el:gp,moved:true,full,S,h0:full?S.full:S.half};}
+    if(!t.on){const dy=y-t.y;if(Math.abs(dy)<6)return;
+     if(dy>0?!t.top:box.classList.contains('full')){t=null;return;}   // normal text scroll, let it go
+     t.on=true;d=drag(y,'tp',gp,true);}
     e.preventDefault();move({clientY:y,pointerId:'tp'});},{passive:false});
    const end=e=>{if(t&&t.on)up({type:e.type==='touchcancel'?'pointercancel':'pointerup',pointerId:'tp'});t=null;};
    gp.addEventListener('touchend',end);gp.addEventListener('touchcancel',end);}
   // collapsing header: how far the text pane has scrolled (0..1 over the first 140px) drives the portrait band height
-  if(gp){let q=0;const sh=()=>{q=0;box.style.setProperty('--sh',Math.min(1,gp.scrollTop/140).toFixed(3));};
-   gp.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(sh);if(!box.classList.contains('full')&&gp.scrollTop>60)settle(true);},{passive:true});
+  // clamped at 0: iOS rubber-banding past the top gives a negative scrollTop, which used to swell the portrait band past 210px
+  if(gp){let q=0;const sh=()=>{q=0;box.style.setProperty('--sh',Math.max(0,Math.min(1,gp.scrollTop/140)).toFixed(3));};
+   gp.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(sh);},{passive:true});
    new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.classList.remove('full');box.style.height=box.style.transform='';requestAnimationFrame(sh);}})
     .observe(gm,{attributes:true,attributeFilter:['class']});}});
 })();
