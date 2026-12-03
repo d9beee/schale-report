@@ -11,6 +11,18 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Icon tab = logo SCHALE (Dia, 03/12/2026, `app.js -fav1`)
+
+- Người dùng chọn dùng lại `Icons/schale.png` và `Icons/schale2.png` (logo trắng, nền trong suốt), bỏ bản SVG tự vẽ.
+- `setFav(t)` trong `js/app.js`, gọi từ `setThm`. Logo được đổi màu bằng canvas (`source-in`) và đặt trên ô 64px bo góc, **trắng đen** (người dùng chọn):
+  - sáng: `schale.png` màu đen `#111` trên nền trắng;
+  - tối: `schale2.png` màu trắng trên nền đen `#111`.
+- Mỗi theme chỉ vẽ một lần (cache trong `FAV`). Đổi theme bằng nút thì icon đổi theo.
+- `Icons/stu.png` trong `<head>` chỉ là icon tạm cho tới khi JS chạy.
+- `icon_export.html` (không push): xem trước và tải `apple-touch-icon.png` 180px (bản ban ngày) cho iPhone. Người dùng đã duyệt bản trắng đen.
+- `index.html` dùng `<link rel="apple-touch-icon" href="Icons/apple-touch-icon-white.png">`. Người dùng tự lưu ảnh từ `icon_export.html` (nút tải không chạy trong bản xem trước).
+- iOS chỉ nhận một icon màn hình chính, nên dùng bản nền trắng. `apple-touch-icon-black.png` để dự phòng, không dùng trên trang.
+
 ## Hồ sơ học sinh: hàng thông tin cố định (Dia, 02/12/2026)
 
 - `stuInfo()` trong `js/app.js`: dòng trên cùng chỉ còn Tier + UE (hoặc "Bạn chưa có").
@@ -19,6 +31,18 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Hoshino (Armed) có 2 role, hiện "Tank / Dealer" trong cùng ô Role.
 - Ô Type cùng kiểu với nhãn trên thẻ màn Học sinh (`.scard .sl`): chữ IN HOA, đậm 800, chữ trắng trên viên màu. Màu do người dùng chọn: Striker đỏ `#BB302E`, Special xanh `#2D69F6`. Nhãn trên thẻ màn Học sinh cũng đổi sang 2 màu này cho đồng bộ.
 - Cache key: `ui.css?v=…-bdg1-sf3`, `app.js?v=…-bdg1-sf2`.
+
+## Icon trang mới: đang chờ ảnh của người dùng (Dia, 03/12/2026)
+
+- **Icon cũ:** `Icons/stu.png` (thẻ in-game thu nhỏ: viền trắng, chữ nhỏ, nền pastel), mờ ở 16–32px. `index.html` **vẫn dùng icon này**.
+- **Đã thử:** SVG halo + tâm ngắm (`Icons/favicon.svg`) kèm `icon_export.html`.
+  - Người dùng thấy xấu, sẽ tự tìm ảnh.
+  - Đã trả `index.html` về `stu.png`.
+  - Hai file thử: **không push**, người dùng chuyển vào `_old/`.
+- **Khi có ảnh:**
+  - favicon PNG vuông 512×512 (nền đặc hoặc trong suốt);
+  - `apple-touch-icon.png` 180×180, không trong suốt, không bo góc;
+  - thêm `<link rel="apple-touch-icon">` và đổi `?v=`.
 
 ## Tier tự cập nhật từ Game8 JP (Dia, 03/12/2026, -tier1)
 

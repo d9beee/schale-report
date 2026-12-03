@@ -1609,8 +1609,19 @@ renderCalc();
 
 // ===== theme toggle (Arona light / Plana dark) =====
 const thm=document.getElementById('thm');
+// tab icon = the SCHALE logo, black & white (light: black schale.png on white, dark: white schale2.png on black),
+// drawn once per theme on a canvas and cached; the static Icons/stu.png in <head> is only the fallback before this runs
+const FAV={light:['Icons/schale.png','#FFFFFF','#111111'],dark:['Icons/schale2.png','#111111','#FFFFFF']},favLink=document.querySelector('link[rel="icon"]');
+const setFav=t=>{const f=FAV[t];if(!favLink||!f)return;if(f[3]){favLink.href=f[3];return;}
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),x=c.getContext('2d'),m=document.createElement('canvas'),y=m.getContext('2d'),
+  k=Math.min(46/img.width,46/img.height),w=img.width*k,h=img.height*k;
+  // recolour the white logo: keep its shape (source-in), fill with the logo colour
+  m.width=c.width=c.height=m.height=64;y.drawImage(img,(64-w)/2,(64-h)/2,w,h);y.globalCompositeOperation='source-in';y.fillStyle=f[2];y.fillRect(0,0,64,64);
+  x.fillStyle=f[1];x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();x.drawImage(m,0,0);
+  f[3]=c.toDataURL('image/png');if(document.documentElement.dataset.theme===t)favLink.href=f[3];};
+ img.src=f[0];};
 // the button holds two vector icons (moon / sun); CSS shows the one for the theme you can switch to, so only the labels change here
-const setThm=t=>{document.documentElement.dataset.theme=t;const meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=THC[t];if(scheme)scheme.content=t;thm.title=t==='dark'?'Giao diện Arona (sáng)':'Giao diện Plana (tối)';thm.setAttribute('aria-label',thm.title);};
+const setThm=t=>{document.documentElement.dataset.theme=t;setFav(t);const meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=THC[t];if(scheme)scheme.content=t;thm.title=t==='dark'?'Giao diện Arona (sáng)':'Giao diện Plana (tối)';thm.setAttribute('aria-label',thm.title);};
 setThm(document.documentElement.dataset.theme);
 // the button only swaps for the current shift (not saved: the next load starts from the shift again, see the <head> script)
 thm.addEventListener('click',()=>setThm(dark()?'light':'dark'));

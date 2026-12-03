@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#6CC4FF">
 <title>Schale Report: Tier list và lộ trình UE Blue Archive</title>
 <link rel="icon" type="image/png" href="Icons/stu.png">
+<!-- tab icon: stu.png is only the fallback, js/app.js setFav swaps in the black & white SCHALE logo of the shift.
+     iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile version saved from icon_export.html -->
+<link rel="apple-touch-icon" href="Icons/apple-touch-icon-white.png">
 <!-- theme before paint = the lobby shift by Vietnam time (06:00-18:00 Arona / light, else Plana / dark), the SAME rule as byTime()
      in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
      Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
@@ -526,7 +529,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2"></script>
 <script src="js/icons.js?v=202611281405"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
