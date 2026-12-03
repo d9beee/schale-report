@@ -11,42 +11,19 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
-## Icon thật cho màn JFD (Dia, 03/12/2026, `icons.js -jfd1`)
+## Phím Esc nhẹ hơn (Dia, 03/12/2026, `app.js -esc1`)
 
-- Người dùng báo: màn JFD còn nhiều emoji Windows.
-- Còn thiếu icon: 🔓 🎫 📶 🤝 🪙 🛒 📈. Đã có icon: 📜 🔒 👥 ⏱.
-- Tìm theo thứ tự SchaleDB → bluearchive.wiki → Fandom. **URL đọc từ trang wiki, không đoán**:
-  - 🪙 → `jfd-coin`: Firepower Exercise Coin, file `Item_Icon_TimeAttackCoin.png` (bluearchive.wiki);
-  - 🎫 → `jfd-ticket`: icon menu JFD `MP_Joint_Exercise.png` (Fandom). Game không có vật phẩm "vé JFD" riêng, nên dùng icon của chế độ;
-  - 🛒 → `mp-shop`: `MP_Shop.png` (Fandom);
-  - 🤝 → `mp-club`: `MP_Circle.png` (Fandom, Circle = Club bản Global);
-  - 🔓 → `rp-lock`: dùng lại icon khoá đang có.
-- Tải bằng `get_jfd_icons.ps1` (không push). File chưa tải thì `icons.js` tự hiện lại emoji, nên trang không hỏng.
-- 📶 (Chọn độ khó) và 📈 (Mốc điểm) không có icon game. Người dùng cho tự vẽ theo phong cách BA, nên vẽ cùng kiểu bộ badge (gradient xanh, viền trắng dày, bóng mềm, điểm nhấn cam như `rp-buff`):
-  - `Icons/rp-phase.svg`: 4 cột tăng dần cho 4 phase, cột cao nhất màu cam;
-  - `Icons/rp-score.svg`: bảng điểm xanh, đường đi lên qua các mốc, đầu mũi tên cam.
-- `icons.js`: khoá có đuôi file (vd `rp-phase.svg`) được dùng nguyên tên, không thêm `.png`.
-- **Cần push 2 file SVG này.** Chúng là icon thật của trang, không phải file thử.
+- Trước đây, mỗi lần bấm Esc trang quét **mọi phần tử** bằng `getComputedStyle` để đoán có popup nào đang mở không. Cách này chậm và hay đoán sai. Lỗi này còn treo từ vòng 3b.
+- Giờ chỉ kiểm tra 3 popup: `#gm.on` (hồ sơ học sinh), `#hpop.on` (nút "?"), `#apop:not([hidden])` (bảng khắc hệ).
+- Thứ tự chạy: bộ xử lý của `route` gắn trên `window`, pha capture, nên chạy **trước** bộ xử lý Esc của popup học sinh (gắn trên `document`, pha capture). Lúc đó popup vẫn `.on`, nên Esc chỉ đóng popup, không đóng màn.
+- **Thêm popup mới thì phải thêm selector của nó vào dòng này.**
+- `-esc2`: lần đầu sót ô nguồn "?" cạnh tiêu đề khung (`details.qh`, có ở TA/GA, Banner, FRR). Bấm Esc khi ô đó đang mở thì đóng cả màn. Người dùng báo ở TA/GA và Banner. Giờ Esc đóng `details.qh[open]` trong màn đang mở trước, trả focus về nút "?", rồi dừng.
 
-## Dọn repo + `.gitignore` (Dia, 03/12/2026)
+## Icon tiêu đề JFD "Cách chơi" (Dia, 03/12/2026, `icons.js -jfd1`)
 
-- Thêm `.gitignore` ghi đúng danh sách "không push" (HANDOFF, test, script `.ps1` trừ `make_map.ps1`, log, backup, `_old/`…), để git không tự đưa những file này lên nữa.
-- Gỡ khỏi repo (chuyển vào `_old/` trên máy, không xoá): `spr_test.html`, `Videos/loading.mp4`, `data/tier_g8.json`.
-- `face_grid.html` giữ lại: đây là công cụ đánh dấu mặt boss, bảng `BFACE` trong `js/bossfit.js` được chép từ đó.
-- **Chưa gỡ, cần kiểm tra trước:** các thư mục `Spine/NP0035`, `Spine/arona_spr`, `Spine/rin_spr` và file `Spine/students.json`. `CH` trong `app.js` chỉ nạp `ap_wp`, `rin_wp`, `aoi_wp`, `ayumu_wp`, `ws_*`, nhưng chưa dò hết mọi chỗ khác có dùng tới chúng hay không.
-
-## Màn loading: logo trên mọi thiết bị, chờ sảnh vẽ thật (Dia, 03/12/2026, `boot.js -logo1`, `app.js -boot1`, `ui.css -boot1`)
-
-- **Mục đích (người dùng nhắc):** màn loading phải che lúc Spine ở sảnh đang tải. Chỉ được vào sảnh khi học sinh hoặc cảnh phòng đã hiện, không để thấy nền trống.
-- **Lỗi cũ:** `boot.js` chờ "có `canvas`/`img` trong `#lobbyCast`". Nhưng Spine tạo `canvas` ngay lúc bắt đầu tải (còn `visibility:hidden`), và `#lobbyCast` có sẵn ảnh chân dung, nên màn loading tắt sớm. Giới hạn 6 giây cũng quá ngắn.
-- **Mới:** `app.js` có `lobbyReady()`, phát sự kiện `lobbyready` và đặt `window.__lobbyOK` sau 2 khung hình. Gọi ở 4 chỗ:
-  - cảnh phòng (`scLoad`) đã hiện trong `sceneIntro`;
-  - `reveal()`, khi cảnh phòng lỗi và học sinh hiện ra;
-  - không có cảnh phòng, học sinh hiện luôn (`show`);
-  - cả hai rig Spine hỏng, dùng `lobbyFallback()`.
-- `boot.js` chờ trang tải xong **và** `lobbyready`, tối đa **12 giây**. Chạm vào màn loading vẫn vào được ngay.
-- **Bỏ video loading trên máy tính:** máy tính dùng logo SCHALE lật trên nền màu ca giống điện thoại. Hiệu ứng CRT tắt màn vẫn giữ trên máy tính. Thẻ `<video>` và CSS video đã xoá.
-- `Videos/loading.mp4` không còn được dùng: người dùng chuyển vào `_old/` (không xoá).
+- Lỗi: 4 tiêu đề 🔓 🎫 📶 🤝 không có trong `MAP` của `icons.js`, nên hiện emoji thay vì icon game. Người dùng báo 🤝.
+- Thêm vào `MAP`, dùng lại icon có sẵn: 🔓 → `rp-lock`, 🎫 → `rp-recruit`, 📶 → `rp-attack`, 🤝 → `rp-students`. Nếu thiếu file thì tự quay về emoji.
+- **Thêm emoji mới vào chữ thì phải thêm vào `MAP`**, hoặc dùng emoji đã có trong `MAP`.
 
 ## Hoshino (Armed): 2 thẻ Tank / Dealer (Dia, 03/12/2026, `app.js -form1`)
 
