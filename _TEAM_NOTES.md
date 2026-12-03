@@ -11,6 +11,26 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Sảnh điện thoại: bố cục A, mặt người không bao giờ bị chữ che (Dia, 03/12/2026, `ui.css -pA1`, `bossfit.js -pA1`)
+
+- **Nguyên tắc** (người dùng: chữ hoặc nhãn che mặt là "điều tối kị"):
+  - Card có mặt học sinh hoặc boss luôn là dải ngang: chữ một bên, mặt bên kia. Đó là TA/GA, Cơ chế boss, Banner, PvP, Học sinh, Kế hoạch UE, FRR.
+  - Card không có mặt mới được làm ô nhỏ: Nhiệm vụ, Roster, JFD.
+- **Thứ tự mới:**
+  - Dải ngang: TA/GA → Cơ chế boss → Banner → PvP → Học sinh → Kế hoạch UE → FRR.
+  - Hàng cuối gồm 3 ô: Nhiệm vụ, Roster, JFD.
+- **Xen kẽ cho đỡ đơn điệu:** Cơ chế boss, PvP và UE có mặt bên **trái**; chữ, bóng chữ, bong bóng trạng thái và lớp mờ chuyển sang phải.
+- **Phần đặt mặt boss** trong `bossfit.js` biết thêm `#tBoss`, `#tFrr` và biết lật bên.
+- **Lỗi được sửa luôn:** trước đây Cơ chế boss nằm trong ô rộng khoảng 90px, tên card đè lên mặt boss.
+- **Bẫy:**
+  - FRR khoá có chữ trắng, nên lớp mờ phía chữ phải tối ở cả hai giao diện, không thì chữ trắng nằm trên nền trắng.
+  - Mọi hàng giữ 124px (`--sc`), xem bẫy `-lk6`.
+- **pA2 (cùng ngày):** người dùng cho Cơ chế boss xuống sau FRR.
+  - Thứ tự dải ngang: TA/GA → Banner → PvP → Học sinh → Kế hoạch UE → FRR → Cơ chế boss.
+  - Xen kẽ lại: **Banner, Học sinh, FRR** có mặt bên trái. Ba card này nằm trong khối CSS và trong `flip` ở `bossfit.js`.
+  - Viền sau chữ của FRR: trắng khi mở mùa ở giao diện sáng, tối khi khoá.
+- **Khôi phục:** xem `_backup/lobby-phone-A/RESTORE.md`. Toàn bộ CSS của bố cục này nằm trong một khối có dấu START / END.
+
 ## Sảnh: học sinh bị phóng to, mất mặt khi thu nhỏ cửa sổ máy tính (Dia, 03/12/2026, `app.js -rbh1`)
 
 - Lỗi: `--rbh` là chiều cao của phòng và nhân vật ở sảnh điện thoại, khối "phone room backdrop".

@@ -21,17 +21,19 @@ const BFACE={Binah:'D I 1 10',Chesed:'G L 1 9',Hod:'E J 2 9',Hovercraft:'G P 2 1
  // the title. A box wider than the card's shape allows gets its far sides cropped: mark a tighter box for that boss.
  const K8=Math.tan(8*Math.PI/180);   // the card window leans 8°: its corners reach tan(8°)·H/2 past each side
  function fit(img){const w=img.naturalWidth,h=img.naturalHeight,host=img.closest('.tbg');if(!w||!host)return;
-  // phone strip cards (TA/GA): the face goes into the right 45% of the card, the left side is the text safe zone
-  const strip=matchMedia('(max-width:900px)').matches&&!!img.closest('#tRaid,#tBan,#tPvp,#tStu,#tUe');
+  // phone strip cards (TA/GA, Cơ chế boss, FRR): the face goes into 45% of the card, the other side is the text safe zone.
+  // Strips alternate sides (layout A, 03/12): Banner / Học sinh / FRR have the face on the LEFT (css: LOBBY · PHONE LAYOUT A)
+  const ph=matchMedia('(max-width:900px)').matches,strip=ph&&!!img.closest('#tRaid,#tBan,#tPvp,#tStu,#tUe,#tBoss,#tFrr'),
+   flip=strip&&!!img.closest('#tBan,#tStu,#tFrr');
   const W=host.clientWidth,Hf=host.clientHeight,H=strip?Hf:Hf*(1-TEXT);if(!W||!Hf)return;
-  const AW=strip?W*.45:W,AX=strip?W-AW:0;                  // the area the face must sit in: x from AX, width AW
+  const AW=strip?W*.45:W,AX=strip&&!flip?W-AW:0;           // the area the face must sit in: x from AX, width AW
   const[x0,x1,y0,y1]=box(keyOf(img)),ex=K8*Hf/2;
   const s=strip?Math.max((AW+ex)/w,Hf/h):Math.max((W+2*ex)/w,Hf/h),iw=w*s,ih=h*s;   // smallest scale that covers the card
   const cx=(x0+x1)/2*iw,cy=(y0+y1)/2*ih;                   // box centre inside the scaled picture (px)
   let L=AX+AW/2-cx,T=H/2-cy;
   // clamp so the picture's edge never comes inside the card window (the scale above always leaves enough picture for it).
-  // Phone strip: the picture only has to cover the right art area (the left is the text zone, its fade hides the room behind)
-  L=strip?Math.min(AX,Math.max(W+ex-iw,L)):Math.min(-ex,Math.max(W+ex-iw,L));
+  // Phone strip: the picture only has to cover the art area (the other side is the text zone, its fade hides the room behind)
+  L=flip?Math.min(-ex,Math.max(AW-iw,L)):strip?Math.min(AX,Math.max(W+ex-iw,L)):Math.min(-ex,Math.max(W+ex-iw,L));
   T=Math.min(0,Math.max(Hf-ih,T));
   const set=(p,v)=>img.style.setProperty(p,v,'important');
   set('height',ih+'px');set('width',iw+'px');set('left',L+'px');set('top',T+'px');

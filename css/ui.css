@@ -1201,6 +1201,42 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
  #home :is(#tLock,#tFrr){order:3}
  #home :is(#tBoss,#tTask,#tSrv) .tlab small{display:none!important}
 }
+/* ===== LOBBY · PHONE LAYOUT A — START (03/12, owner's call; undo = delete this whole block, see _backup/lobby-phone-A/RESTORE.md)
+   Rule: a card that shows a face (student / boss) is always a full-width strip with the text on one side and the face on the other,
+   so a title or a status bubble never covers a face. Order (owner, 03/12): TA/GA, Banner, PvP, Học sinh, Kế hoạch UE, FRR, Cơ chế boss.
+   Strips alternate: face right (TA/GA, PvP, UE, Cơ chế boss), face left (Banner, Học sinh, FRR).
+   Cards with no face (Nhiệm vụ, Roster, Joint Firing Drill) share the last row, 3 equal cells.
+   Every row stays 124px (--sc), so the leaning corners keep the same distance to the screen edge. js/bossfit.js places the boss faces. */
+@media (max-width:900px){
+ #home .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #home .tiles #tRaid{order:1!important}#home .tiles #tBan{order:2!important}#home .tiles #tPvp{order:3!important}#home .tiles #tStu{order:4!important}
+ #home .tiles #tUe{order:5!important}#home .tiles #tFrr{order:6!important}#home .tiles #tBoss{order:7!important}
+ #home .tiles #tTask{order:8!important}#home .tiles #tSrv{order:9!important}#home .tiles #tLock{order:10!important}
+ /* Cơ chế boss + FRR become strips like the other face cards (same padding, text width, title size, fade) */
+ #home .tiles .tile:is(#tBoss,#tFrr){grid-column:1/-1!important;min-height:var(--sc)!important;padding:22px 16px 14px!important}
+ #home .tiles .tile:is(#tBoss,#tFrr) .tlab{max-width:58%!important;position:relative;z-index:3}
+ #home .tiles .tile:is(#tBoss,#tFrr) .tlab b{font-size:17px!important}
+ #home .tiles .tile#tBoss .tlab small{display:block!important;white-space:normal;line-height:1.35}
+ #home .tiles .tile:is(#tBoss,#tFrr):after{-webkit-mask-image:none!important;mask-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.8) 28%,rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 80%)!important}
+ #home .tiles .tile:is(#tBoss,#tFrr) .tlab :is(b,small){text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)!important}
+ /* dark fade in dark theme */
+ html[data-theme=dark] #home .tiles .tile:is(#tBoss,#tFrr):after{background:linear-gradient(90deg,rgba(13,22,44,.85) 28%,rgba(13,22,44,.5) 55%,rgba(13,22,44,0) 80%)!important}
+ html[data-theme=dark] #home .tiles .tile:is(#tBoss,#tFrr) .tlab :is(b,small),#home .tiles .tile#tFrr.lock .tlab :is(b,small){text-shadow:0 1px 6px rgba(13,22,44,.95),0 0 2px rgba(13,22,44,.9)!important}
+ /* face on the LEFT: text, bubble and fade move to the right side */
+ #home .tiles .tile:is(#tBan,#tStu,#tFrr){align-items:flex-end!important}
+ #home .tiles .tile:is(#tBan,#tStu,#tFrr) .tlab{align-items:flex-end!important;align-self:flex-end!important;text-align:right!important}
+ #home .tiles .tile:is(#tBan,#tStu,#tFrr):after{background:linear-gradient(270deg,rgba(255,255,255,.8) 28%,rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 80%)!important}
+ /* the locked FRR has white text: dark fade in both themes */
+ html[data-theme=dark] #home .tiles .tile:is(#tBan,#tStu,#tFrr):after,#home .tiles .tile#tFrr.lock:after{background:linear-gradient(270deg,rgba(13,22,44,.85) 28%,rgba(13,22,44,.5) 55%,rgba(13,22,44,0) 80%)!important}
+ #home .tiles .tile:is(#tBan,#tStu) .tbg img[src*="Portrait_Full/"]{left:0!important;right:auto!important}
+ #home .tiles .tile:is(#tBan,#tStu,#tFrr) .ttag{left:auto!important;right:16px}
+ #home .tiles .tile:is(#tBan,#tStu,#tFrr) .ttag::after{left:auto;right:14px}
+ /* the 3 cells with no face */
+ #home .tiles .tile:is(#tTask,#tSrv,#tLock){grid-column:span 1!important;padding:8px 12px!important}
+ #home .tiles .tile:is(#tTask,#tSrv,#tLock) .tlab b{font-size:14px!important}
+}
+/* LOBBY · PHONE LAYOUT A — END ===== */
 /* ===== BOOT SCREEN (#boot, js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo while the lobby and its Spine load
    (every window size since 03/12, the owner's call: the desktop loading video is gone), then the 0.25s CRT switch-off on desktop ===== */
 /* touches the real top edge (top:0) and covers the LARGE viewport (lvh), so iOS 26 runs it under the floating Liquid Glass bars;
