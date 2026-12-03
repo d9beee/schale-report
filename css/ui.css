@@ -1002,7 +1002,6 @@ html[data-theme=dark] #home .tile.lock{--glass:rgba(40,44,62,.55)}
 #home #tFrr.open .lk{display:none}
 /* ===== Joint Firing Drill guide (#s-jfd): no student on duty, so one full-width glass panel. One picture for every season,
    terrain and theme: BG/BG_Joint_Firing_Drill.webp (the city map), the same file as the lobby card #tLock ===== */
-#s-jfd.screen{background:#1e2b3e url(../BG/BG_Joint_Firing_Drill.webp) center/cover no-repeat fixed}
 #s-jfd .ttabs{margin:0 0 var(--s4)}
 /* cards: auto-fit columns, one column on a phone (shared by JFD and FRR) */
 :is(#s-jfd,#s-frr) .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s3);align-items:stretch!important}
@@ -1042,10 +1041,13 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
 #s-jfd>.cast{display:none!important}
 #s-jfd>.pane{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#s-jfd .jmap-in{--W:max(100cqw,100cqh);--fz:calc(var(--W) / 100);--cw:calc(var(--W) * .125);position:absolute;width:var(--W);height:var(--W);
- left:clamp(calc(100cqw - var(--W)),calc(50cqw - var(--fx) * var(--W)),0px);top:clamp(calc(100cqh - var(--W)),calc(50cqh - var(--fy) * var(--W)),0px)}
+#s-jfd .jmap-in{--W:max(100cqw,100cqh);--fz:calc(var(--W) / 100);--cw:calc(var(--W) * .125);
+ --ml:clamp(calc(100cqw - var(--W)),calc(50cqw - var(--fx) * var(--W)),0px);position:absolute;width:var(--W);height:var(--W);
+ left:var(--ml);top:clamp(calc(100cqh - var(--W)),calc(50cqh - var(--fy) * var(--W)),0px)}
 #s-jfd .jmbg{display:block;width:100%;height:100%;object-fit:cover}
-#s-jfd .jloc{position:absolute;left:calc(var(--x) * 100%);top:calc(var(--y) * 100%);width:var(--cw);transform:translate(-50%,calc(-100% - var(--fz) * 1.4))}
+/* x is clamped to the visible strip (--ml = map offset): on tall phones the map shows <55% of its width and the side cards were cut (bug 04/12) */
+#s-jfd .jloc{position:absolute;top:calc(var(--y) * 100%);width:var(--cw);transform:translate(-50%,calc(-100% - var(--fz) * 1.4));
+ left:clamp(calc(var(--cw) / 2 + 8px - var(--ml)),calc(var(--x) * 100%),calc(100cqw - var(--ml) - var(--cw) / 2 - 8px))}
 #s-jfd .jl1{--x:.19;--y:.47}#s-jfd .jl2{--x:.46;--y:.58}#s-jfd .jl3{--x:.66;--y:.53}
 /* the card = lobby-tile glass: frosted white (night blue in dark mode), light rim, soft shadow; the tail takes the same tint */
 #s-jfd .jcard{--g:rgba(255,255,255,.74);position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--fz) * .5);
@@ -1080,6 +1082,8 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
  #s-jfd .jmap{--fx:.42}
  #s-jfd .jmap-in{--fz:calc(var(--W) / 78);--cw:calc(var(--W) * .11)}
  #s-jfd .jl1{--x:.2}#s-jfd .jl3{--x:.64}
+ /* card is only ~7 fz wide inside here: "COMING" at 2.2 fz spilled out (bug 04/12) */
+ #s-jfd .jcard.cs i{font-size:calc(var(--fz) * 1.45)}
 }
 /* season popup (js jfdPop) inside the shared matchup popup #apop: its header / date band / section titles come from that popup;
    only the rule rows are new = game icon + plain text, the same glass row as the matchup bars */

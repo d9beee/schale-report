@@ -42,6 +42,15 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
   - **Cách sửa:** chỉ đặt `display:block` cho `#s-jfd.screen.on`.
   - **Bẫy:** muốn đổi `display` của một màn thì luôn ghi `.screen.on`, đừng ghi `.screen`.
   - Mã cache: `ui.css …-icf1-jmap6`.
+- **jmap7 (04/12):** người dùng gửi ảnh `error/lỗi JFD.png`: trên điện thoại cao, thẻ Shooting bị cắt mép trái, thẻ Coming soon bên phải bị cắt mép phải.
+  - **Nguyên nhân:** bản đồ vuông `W = chiều cao`, nên khung chỉ thấy khoảng 55% chiều ngang bản đồ. Các thẻ lại trải rộng đúng khoảng 55% đó, không còn lề, nên máy nào cao hơn là bị cắt.
+  - **Cách sửa:** `.jloc` kẹp `left` vào dải đang thấy, có trừ nửa thẻ và lề 8px. Độ lệch bản đồ tách ra biến `--ml` để dùng chung. Thẻ có thể dịch vào trong một chút so với toà nhà, nhưng không bao giờ ra ngoài mép.
+  - Xoá dòng nền `#s-jfd.screen{background:… fixed}` cũ, vì nó không còn tác dụng (luật jmap5 đã ghi đè).
+  - Mã cache: `ui.css …-icf1-jmap7`.
+- **jmap8 (04/12):** trên điện thoại chữ "COMING SOON" tràn ra ngoài thẻ.
+  - **Nguyên nhân:** lòng thẻ chỉ rộng khoảng 7 `fz`, mà chữ đặt cỡ 2.2 `fz`.
+  - **Cách sửa:** ở cỡ ≤900px, `.jcard.cs i` giảm còn 1.45 `fz`. Máy tính giữ nguyên.
+  - Mã cache: `ui.css …-icf1-jmap8`.
 
 ## JFD mở khoá hẳn + tài nguyên icon từ wiki (Dia, 03/12/2026, `app.js -jfo1`)
 
