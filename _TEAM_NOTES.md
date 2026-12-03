@@ -11,6 +11,30 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Icon thật cho màn JFD (Dia, 03/12/2026, `icons.js -jfd1`)
+
+- Người dùng báo: màn JFD còn nhiều emoji Windows.
+- Còn thiếu icon: 🔓 🎫 📶 🤝 🪙 🛒 📈. Đã có icon: 📜 🔒 👥 ⏱.
+- Tìm theo thứ tự SchaleDB → bluearchive.wiki → Fandom. **URL đọc từ trang wiki, không đoán**:
+  - 🪙 → `jfd-coin`: Firepower Exercise Coin, file `Item_Icon_TimeAttackCoin.png` (bluearchive.wiki);
+  - 🎫 → `jfd-ticket`: icon menu JFD `MP_Joint_Exercise.png` (Fandom). Game không có vật phẩm "vé JFD" riêng, nên dùng icon của chế độ;
+  - 🛒 → `mp-shop`: `MP_Shop.png` (Fandom);
+  - 🤝 → `mp-club`: `MP_Circle.png` (Fandom, Circle = Club bản Global);
+  - 🔓 → `rp-lock`: dùng lại icon khoá đang có.
+- Tải bằng `get_jfd_icons.ps1` (không push). File chưa tải thì `icons.js` tự hiện lại emoji, nên trang không hỏng.
+- 📶 (Chọn độ khó) và 📈 (Mốc điểm) không có icon game. Người dùng cho tự vẽ theo phong cách BA, nên vẽ cùng kiểu bộ badge (gradient xanh, viền trắng dày, bóng mềm, điểm nhấn cam như `rp-buff`):
+  - `Icons/rp-phase.svg`: 4 cột tăng dần cho 4 phase, cột cao nhất màu cam;
+  - `Icons/rp-score.svg`: bảng điểm xanh, đường đi lên qua các mốc, đầu mũi tên cam.
+- `icons.js`: khoá có đuôi file (vd `rp-phase.svg`) được dùng nguyên tên, không thêm `.png`.
+- **Cần push 2 file SVG này.** Chúng là icon thật của trang, không phải file thử.
+
+## Dọn repo + `.gitignore` (Dia, 03/12/2026)
+
+- Thêm `.gitignore` ghi đúng danh sách "không push" (HANDOFF, test, script `.ps1` trừ `make_map.ps1`, log, backup, `_old/`…), để git không tự đưa những file này lên nữa.
+- Gỡ khỏi repo (chuyển vào `_old/` trên máy, không xoá): `spr_test.html`, `Videos/loading.mp4`, `data/tier_g8.json`.
+- `face_grid.html` giữ lại: đây là công cụ đánh dấu mặt boss, bảng `BFACE` trong `js/bossfit.js` được chép từ đó.
+- **Chưa gỡ, cần kiểm tra trước:** các thư mục `Spine/NP0035`, `Spine/arona_spr`, `Spine/rin_spr` và file `Spine/students.json`. `CH` trong `app.js` chỉ nạp `ap_wp`, `rin_wp`, `aoi_wp`, `ayumu_wp`, `ws_*`, nhưng chưa dò hết mọi chỗ khác có dùng tới chúng hay không.
+
 ## Màn loading: logo trên mọi thiết bị, chờ sảnh vẽ thật (Dia, 03/12/2026, `boot.js -logo1`, `app.js -boot1`, `ui.css -boot1`)
 
 - **Mục đích (người dùng nhắc):** màn loading phải che lúc Spine ở sảnh đang tải. Chỉ được vào sảnh khi học sinh hoặc cảnh phòng đã hiện, không để thấy nền trống.
