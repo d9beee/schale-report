@@ -1,3 +1,4 @@
+/*! Schale Report · © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved. */
 .grw .stp{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--sky);color:#fff;font-size:var(--fs-xs);font-weight:700}
 .grw .lv{white-space:nowrap;font-weight:700;font-size:var(--fs-sm);padding:2px 8px;border-radius:var(--r-pill)}
 .grw .lv small{font-weight:500;opacity:.7}
@@ -350,6 +351,12 @@ body.hud-off .totop{display:none}
 /* ===== LOBBY LAYOUT (confirmed on the 20×12 screen grid): the room fills the screen, every tile sits inside cells L2→S10
    = columns 12-19 (left 55%, width 40%) × rows 2-10 (top 1/12, height 9/12). Card sizes: see the 12-column grid in the LOBBY TILES block */
 #home .notice{display:none}
+/* authorship line: small white text in the lobby's bottom-right corner (desktop = outside the tile box, which is 9/12 high
+   and 40% wide, so it is pushed down 2/9 of its height and right 12.5% of its width); phone = centred under the tiles */
+#home .cred{margin:10px 0 0;text-align:center;font-size:var(--fs-xs);color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#home .cred a{color:inherit;font-weight:700;text-decoration:none}
+#home .cred a:hover{text-decoration:underline}
+@media (min-width:901px){#home .cred{position:absolute;right:calc(-12.5% + 14px);bottom:calc(-200% / 9 + 10px);margin:0;text-align:right}}
 @media (min-width:901px){
  html body #home.screen.on{display:block;position:relative;height:calc(100vh - var(--tb,56px));height:calc(100dvh - var(--tb,56px));min-height:0;overflow:hidden}
  #home .cast.lobby{position:absolute;inset:0;height:auto;width:auto}

@@ -1,3 +1,6 @@
+/*! Schale Report · © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved. Do not copy or republish without permission. */
+// authorship stamp: shown once in the browser console, and SR_ID stays in any copy of this file
+const SR_ID='SR-d9beee-2026-11';console.info('%cSchale Report%c © 2026 d9beee · '+SR_ID,'font-weight:700;color:#2D69F6','');
 // ===== sound priority: every voice clip (new Audio) is tagged with the screen it was started on. Opening another screen fades the
 // old screen's clips out in 200 ms (in step with the zoom) and pauses them, so only the screen in front talks; hiding the tab /
 // locking the phone pauses everything and resumes the clips of the screen still in front when it comes back.
@@ -2707,7 +2710,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
 // "?" next to the screen title: short how-to for whichever screen is open (game: mechanic guide button)
 (function(){const btn=document.getElementById('tbHelp'),pop=document.getElementById('hpop'),T=document.getElementById('hpopT'),B=document.getElementById('hpopB');if(!btn||!pop)return;
  const HELP={
-  home:['Sảnh','Chạm học sinh trực ca: giữ ở đầu để xoa đầu, chạm má để chọc, giữ rồi kéo ở má để véo, kéo trên người để mắt nhìn theo, chạm người để nghe thoại.|Ban ngày là Arona, từ 18:00 đến 6:00 là Plana. Nút 🌙 đổi giao diện sáng / tối.|Bấm một ô để vào màn đó. Nút › ở cạnh phải ẩn toàn bộ ô để ngắm học sinh.|Thanh trên cùng: 💠 Eligma và ⚔️ TA bấm vào là nhảy tới đúng mục. 🏠 luôn đưa bạn về sảnh.'],
+  home:['Sảnh','Chạm học sinh trực ca: giữ ở đầu để xoa đầu, chạm má để chọc, giữ rồi kéo ở má để véo, kéo trên người để mắt nhìn theo, chạm người để nghe thoại.|Ban ngày là Arona, từ 18:00 đến 6:00 là Plana. Nút {thm} đổi giao diện sáng / tối.|Bấm một ô để vào màn đó. Nút › ở cạnh phải ẩn toàn bộ ô để ngắm học sinh.|Thanh trên cùng: 💠 Eligma và ⚔️ TA bấm vào là nhảy tới đúng mục. 🏠 luôn đưa bạn về sảnh.'],
   's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|🔄 Refresh tính lại theo đồng hồ máy trên lịch đã lưu sẵn, không tải dữ liệu mới.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
   's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
@@ -2719,9 +2722,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-jfd':['Joint Firing Drill','Tab "Mùa này" mở sẵn: giáp, địa hình, luật từng phase của đợt đang mở và đội gợi ý ngay bên dưới. Các tab sau: Cách chơi, Kiểu đề, Thưởng.|Dòng dưới tiêu đề đếm giờ đợt đang mở (hoặc ngày mở đợt sau) theo giờ Việt Nam.|Đội gợi ý lọc từ roster của bạn: đúng hệ đạn khắc giáp địch và bậc địa hình S / A, 6 người mỗi nhóm, chỉ hiện khi có đợt đang mở.']};
  const cur=()=>{const s=document.querySelector('.screen.on');return s?s.id:'home';};
+ // {thm} = the theme button's own moon / sun drawings (an emoji 🌙 / ☀ would be turned into the JFD terrain icons by icons.js)
+ const IC='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-.2em;fill:currentColor">',
+  THM=`${IC}<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg> / ${IC}<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
  const close=()=>{pop.classList.remove('on');btn.setAttribute('aria-expanded','false');};
  btn.addEventListener('click',e=>{e.stopPropagation();if(pop.classList.contains('on'))return close();
-  const h=HELP[cur()]||HELP.home;T.textContent='❔ '+h[0];B.innerHTML=h[1].split('|').map(x=>`<li>${x}</li>`).join('');
+  const h=HELP[cur()]||HELP.home;T.textContent='❔ '+h[0];B.innerHTML=h[1].split('|').map(x=>`<li>${x.replace('{thm}',THM)}</li>`).join('');
   pop.classList.add('on');btn.setAttribute('aria-expanded','true');});
  document.addEventListener('click',e=>{if(!pop.contains(e.target))close();});
  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
