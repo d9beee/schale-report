@@ -20,6 +20,124 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Ô Type cùng kiểu với nhãn trên thẻ màn Học sinh (`.scard .sl`): chữ IN HOA, đậm 800, chữ trắng trên viên màu. Màu do người dùng chọn: Striker đỏ `#BB302E`, Special xanh `#2D69F6`. Nhãn trên thẻ màn Học sinh cũng đổi sang 2 màu này cho đồng bộ.
 - Cache key: `ui.css?v=…-bdg1-sf3`, `app.js?v=…-bdg1-sf2`.
 
+## Tier tự cập nhật từ Game8 JP (Dia, 03/12/2026, -tier1)
+
+- **Trước đây:** job "tier" (mỗi ngày 07:00 VN) chỉ đọc bảng lịch sử thay đổi (更新履歴) rồi mở PR báo tin; tier vẫn sửa tay.
+  - Bảng lịch sử **không ghi học sinh mới**: dòng mới nhất là 29/01/2026, trong khi Urara (SS+) và Manami (S) đã có tier từ 25/11.
+- **Giờ:** `scripts/watch_tier.mjs` (giữ tên file, viết lại) đọc **toàn bộ** các bảng SS+ / SS / S / A / B / C.
+  - Mỗi hạng được nhận theo tiêu đề `最強キャラXランク(TierN)の評価`, học sinh lấy từ alt của ảnh ở ô đầu mỗi dòng.
+  - Ghép tên JP → Global bằng `searchTags` của API `ba.joexyz.online/api/v1/students` (ví dụ `カヨコ（正月）`).
+  - Chuẩn hóa: NFKC, bỏ khoảng trắng và `＊`. Dạng `ホシノ（臨戦・アタッカー）` bỏ phần sau `・`. Tên JP trùng giữa 2 học sinh thì không dùng.
+  - Ghi `data/tier.js` (`window.TIER={u:ngày Game8,t:{tên Global:hạng}}`) và `tier_pr.md`, **chỉ khi có hạng đổi**.
+  - Workflow mở / cập nhật 1 PR (nhánh `tier-watch`). Người dùng merge thì trang đổi.
+  - **An toàn:** SS+ / SS / S / A có dưới 5 học sinh, hoặc tổng dưới 100, thì script báo lỗi và không ghi gì (Game8 đổi giao diện).
+  - Lần chạy đầu (chưa có `data/tier.js`): so với tier viết tay trong `app.js`, chỉ xét học sinh trong roster.
+- **PR ghi rõ:**
+  - đổi hạng (`cũ → mới`);
+  - học sinh mới có tier;
+  - học sinh không còn trong bảng;
+  - tên JP không ghép được (thường là học sinh chỉ có ở JP);
+  - dấu ⚠️ cho học sinh trong roster vào SS+ / SS / S / A mà chưa có "Vì sao mạnh" (vẫn viết tay vào `WHY`).
+- **`js/app.js`:** ngay sau `STAT['Hoshino (Armed)'].r2`, mỗi học sinh trong roster có hạng Game8 khác thì được chuyển sang mảng đó.
+  - Dòng giữ nguyên UE và mô tả.
+  - Lên SS+ / SS: lấy slot và đạn từ `STAT`, mô tả từ `WHY`. Không có `STAT` thì không chuyển.
+  - `RALL` (màn Roster) cũng nhận hạng mới.
+  - Không có `data/tier.js` thì giữ tier viết tay.
+- **`index.html`:** thêm `<script src="data/tier.js">` sau `live.js`, không có `?v`.
+  - Trước khi PR đầu tiên được merge, file này 404, vô hại.
+- **`data/tier_g8.json`:** không còn dùng. Người dùng tự chuyển vào `_old/` (Actions không xóa file).
+- **Chưa chạy thử được** (máy làm việc không vào mạng). Người dùng bấm "Run workflow" ở tab Actions sau khi push.
+- Cache key: `app.js …-tier1`.
+
+## Rà soát code vòng 3c · compact.js, bossfit.js, icons.js (Dia, 03/12/2026, -aud3c)
+
+- **`compact.js`:** `run()` bỏ qua hàng đang ẩn trên máy tính.
+  - Trước đây đồng hồ TA ở sảnh đổi chữ mỗi giây, `MutationObserver` gọi `run()`, nên mọi thẻ sảnh bị gỡ / gắn `.cmp` và đo lại bố cục, kể cả khi đang mở màn khác.
+  - Hàng hiện lại thì kích thước đổi từ 0, `ResizeObserver` tự kiểm lại.
+  - Ở ≤900px vẫn gỡ `.cmp` như cũ.
+- **`bossfit.js`:** thêm dòng đầu ghi rõ file chứa 2 khối riêng (khung mặt boss + Dock thu nhỏ khi cuộn). Code không đổi.
+  - Không tách file, để khỏi phải xóa / dời file.
+- **`icons.js`:** không có lỗi.
+  - Bảng emoji → icon và bộ quét chữ đều gọn.
+  - Ánh xạ `'👆'` giữ lại vì vô hại (không còn nút 👆, nhưng có thể còn chữ khác dùng).
+- **`a11y.js`:** không dùng lớp nào đã xóa.
+- Cache key: `compact.js` và `bossfit.js` `…-aud3c`.
+
+## Rà soát code vòng 3b · chuyển màn, vuốt cạnh, màn có hội thoại (Dia, 03/12/2026, -aud3b)
+
+Người dùng cho làm luôn, không cần xác nhận.
+
+- **Nút 👆 vẫn còn ở 6 màn có hội thoại:** nút được tạo ở khối dựng cast (`TK`, gần `CAST`), không phải trong `stageTalk`.
+  - Sau lần sửa trước, bấm vào không làm gì. Đã xóa khỏi HTML dựng sẵn.
+  - Trong `stageTalk` cũng xóa `zones()` và `FX` (code thừa do lần sửa trước để lại), cùng dòng chèn `.fx` (cast đã có sẵn `.fx`).
+- **CSS chết đã xóa** (không còn phần tử nào dùng):
+  - `.l2hint` (rule chính, z-index ở màn hội thoại, giao diện tối, cỡ chữ điện thoại, danh sách xiên −12°);
+  - `.fx .zb`, `.fx .zb:after`.
+  - `css/base.css` và `js/a11y.js` không dùng hai lớp này.
+- **Vuốt cạnh để quay lại:** tốc độ hất trước chỉ đo bằng 2 sự kiện cuối (cùng lỗi với popup học sinh).
+  - Nay đo trên 100ms cuối (`g.p`, hàm `speed`).
+  - `tidy` nhận tham số thay vì mượn biến `g` toàn cục (trước phải gán `g=q` rồi `g=null` quanh mỗi lần gọi).
+- **Zoom chuyển màn (`zoomScr`):** bỏ biến `phone` và nhánh `if(!phone)`.
+  - `route()` không bao giờ zoom ở ≤900px, nên `phone` luôn là `false`.
+  - Thêm comment ghi rõ zoom chỉ chạy trên máy tính.
+- **Ghi lại, chưa sửa:** phím Esc ở `route` quét `getComputedStyle` của mọi phần tử trong `body` để tìm popup đang mở.
+  - Nặng, nhưng chỉ chạy khi bấm Esc trên máy tính.
+  - Muốn đổi sang danh sách popup cụ thể thì cần thử kỹ trên máy tính.
+- Cache key: `…-aud3b` (app.js + ui.css).
+
+## Popup học sinh: bỏ mức "nửa", luôn mở toàn phần (Dia, 03/12/2026, -sht3)
+
+- Người dùng chọn bỏ mức nửa màn hình (vẫn thấy lag sau `-sht2`). Sheet giờ chỉ có một mức: full.
+- **Đóng:**
+  - kéo thanh, ảnh, hoặc phần chữ (khi chữ đang ở đầu) xuống >60px, hoặc hất xuống;
+  - kéo ít hơn thì bật về chỗ cũ.
+  - Enter / Space trên thanh kéo cũng đóng.
+- **Đã xóa:** lớp `.full`, `--off`, `stops()`, `settle()`, double-click / Enter đổi nửa⇄full, cuộn chuột để mở full, vuốt lên để giãn.
+- Nếu còn lag khi CUỘN chữ, nghi phạm kế tiếp: header co theo cuộn (`--sh` đổi `grid-template-rows` mỗi khung hình, ở khối `@media (max-width:760px)` "collapsing header").
+- Cache key: `…-sht3` (app.js + ui.css).
+
+## Sửa lỗi do vòng 3a gây ra: ban ngày bị theme Plana + nút 👆 ở màn có hội thoại (Dia, 03/12/2026)
+
+- **Nguyên nhân:** khi xóa nút 👆 ở sảnh, vẫn còn dòng `document.querySelector('#lobbyCast .l2hint').title=o.info` trong `show()` (Spine sảnh).
+  - Dòng đó báo lỗi trước `setThm`. Lỗi rơi vào `.catch`, nên code tưởng Arona hỏng và gọi Plana.
+  - Kết quả: ban ngày lên Plana + theme tối.
+  - Đã xóa dòng đó, và xóa `info` (chuỗi chỉ dùng làm tooltip cho nút).
+- **Màn có hội thoại** (`stageTalk`: Rin, Aoi, Ayumu, Sora, Momoka, Plana FRR):
+  - nút 👆 riêng vẫn gọi `drawGrid` (đã xóa), bấm vào là báo lỗi. Đã xóa nút, hàm `draw` và dòng gán `hint.title`;
+  - giữ lớp `.fx` (tim, gợn, má hồng) và `zones()` (nhận vùng chạm).
+- **Bài học:** xóa một phần tử thì phải đọc hết mọi chỗ gọi tới nó, trong toàn bộ `app.js`, không chỉ khối đang sửa.
+
+## Popup học sinh: hết giật (Dia, 03/12/2026, -sht2)
+
+- **Nguyên nhân giật:**
+  - sheet đổi `height` khi kéo / snap, nên trình duyệt tính lại bố cục cả popup mỗi khung hình;
+  - thêm `backdrop-filter` của kính phải làm mờ lại mỗi khung hình.
+- **Nay sheet luôn cao full.** Mức "nửa" = trượt xuống `--off` (`calc(26dvh - 10px)` ở ≤760px).
+  - Kéo, snap và đóng đều chỉ dùng `transform`.
+  - JS: `at()` đọc vị trí thật (`DOMMatrix` m42); `stops()` đo `--off`; `close()` tự trượt từ chỗ đang đứng.
+  - ≥761px: một mức full như cũ.
+- **Điện thoại (≤760px):** sheet bỏ `backdrop-filter`, nền `var(--paper)`; ảnh `.gl:before` bỏ blur.
+- Cache key: `app.js` và `ui.css` `…-sht2`.
+
+## Popup học sinh (bottom sheet) trên điện thoại: hết nảy (Dia, 03/12/2026)
+
+Khối BOTTOM SHEET trong `js/app.js`.
+
+- **Lỗi "vuốt xuống không đóng mà nảy lên xuống":**
+  - Tốc độ vuốt trước chỉ đo bằng 2 sự kiện cuối. Cú nhích 1–2px lúc nhấc ngón tay bị hiểu là "hất lên nhanh", nên sheet bật lên full rồi lại tụt.
+  - Nay đo trên 100ms cuối (`d.p`, hàm `speed`). Quyết định theo quãng kéo thật:
+    - kéo xuống >60px (hoặc hất xuống >0.5px/ms) thì **đóng**, ở cả nửa lẫn full (người dùng chọn "Luôn đóng");
+    - ở mức nửa, kéo lên >40px (hoặc hất lên) thì full;
+    - nhỏ hơn thì về chỗ cũ.
+- **Lỗi "mở full nảy rất nhiều":**
+  - `--sh` (độ co của ảnh) chưa chặn giá trị âm. iOS kéo quá đầu trang cho `scrollTop` âm, nên ảnh phình quá 210px.
+  - Nay `Math.max(0, …)`.
+- **Bỏ việc tự mở full khi chữ cuộn quá 60px** (chữ cuộn, ảnh co và sheet giãn cùng lúc).
+  - Nay ở mức nửa, vuốt lên trên phần chữ thì kéo chính sheet theo ngón tay (giống Apple Maps).
+  - Chữ chỉ cuộn khi sheet đã full.
+- Hàm `drag()` dùng chung cho thanh kéo, ảnh và phần chữ (bỏ 2 bản tạo `d` lặp nhau).
+- Cache key: `app.js?v=…-sht1`.
+
 ## HANDOFF.md (Dia, 03/12/2026)
 
 - Thêm `HANDOFF.md` ở thư mục gốc: cách làm việc, luật thiết kế rút gọn, các bẫy đã gặp, trạng thái và việc tiếp theo.

@@ -1,5 +1,5 @@
 # Daily jobs: (1) data/live.js = Global TA / GA / JFD schedule + upcoming banners, pushed straight to main
-#             (2) Game8 JP tier change log watch: opens one Pull Request for review when it changes
+#             (2) data/tier.js = Game8 JP tier list: opens one Pull Request for review when a tier changes (merge = site updates)
 # Repo rule: every action must be pinned to a full commit SHA (tag kept in the comment).
 # The runner image already ships Node.js, so no setup-node action is needed.
 name: Update live data
@@ -50,13 +50,13 @@ jobs:
         with:
           ref: main          # start from the newest main (the job above may have just pushed)
       - run: node scripts/watch_tier.mjs
-      # only when the log changed (the script wrote the PR text); reuses the same branch / PR every time
+      # only when a tier changed (the script wrote the PR text); reuses the same branch / PR every time
       - if: hashFiles('tier_pr.md') != ''
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
-          add-paths: data/tier_g8.json
+          add-paths: data/tier.js
           branch: tier-watch
           delete-branch: true
-          commit-message: 'data: Game8 tier change log'
-          title: 'Game8 JP đổi tier, cần duyệt'
+          commit-message: 'data: Game8 tier list'
+          title: 'Game8 JP đổi tier: merge để cập nhật trang'
           body-path: tier_pr.md

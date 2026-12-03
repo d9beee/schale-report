@@ -216,6 +216,16 @@ const STAT={};('Hina (Dress):AEe1|Hanako (Swimsuit):ASh1|Neru (School):APe1|Hosh
  +'|Izuna:AMl1|Shun (Small):AEl1|Aoba:TSl1|Kirino:SEs1|Nonomi:APl1|Mimori:SMl1|Airi (Band):AEs1|Shiroko:AEl1|Asuna:AMl1|Saori (Swimsuit):AMh1|Sena:XMl0|Juri:SEl0|Hare:SEl0|Mashiro:AEh0|Renge:ASh1|Kanna:APh0|Chiaki:ASs1|Reijo:SMh1|Meru:APl1|Mina:SEh1|Rumi:HEh1|Nonomi (Swimsuit):AEs1|Ichika:ASh1|Megu:AEs1|Miyu:SPl1|Kotori (Cheer Squad):AEs1|Haruna (Track):HSh0|Wakamo (Swimsuit):APh1|Miyu (Swimsuit):AEl0|Akane (Bunny):AMh0|Izumi:AEl1|Junko (New Year):AMh1|Kaho:AMh1|Hiyori (Swimsuit):APh1|Hifumi (Swimsuit):XPh0|Toki (Bunny):AEl1|Kotama (Camp):SPh1|Sakurako:AMs1|Nodoka:SEh0|Shigure:AEh1|Serika (New Year):SPs0|Hiyori:SEl0|Yuzu (Maid):AEe0|Saori:AEs1|Umika:AMs1|Yuzu:APs1|Mimori (Swimsuit):SMs0|Saya:AEl0|Karin:APh0|Misaki:AEs1|Momoi (Maid):ASl1|Moe:APl0|Serika (Swimsuit):AMh0|Yukari:ASh1|Tsubaki (Guide):SPh0|Saori (Dress):ASl1|Shiroko (Cycling):AMh1|Aris:AMs1|Chihiro:APh0|Yukari (Swimsuit):APl1|Moe (Swimsuit):ASs1|Kasumi:ASh1|Nagusa:ASe1|Koyuki:AMh1|Utaha (Cheer Squad):AMs1|Izumi (Swimsuit):SEl1|Tsurugi (Swimsuit):AMs1|Tomoe:SPs1|Fubuki:APh1|Michiru:AMl1|Renge (Swimsuit):ASs1|Chiaki (Swimsuit):APh0|Otogi:AEs1|Cherino (Hot Spring):XEh0')
  .split('|').forEach(p=>{const i=p.lastIndexOf(':'),c=p.slice(i+1);STAT[p.slice(0,i)]={r:c[0],a:c[1],m:c[2],k:c[3]==='1'};});
 STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
+// Game8 JP tiers kept fresh by GitHub (scripts/watch_tier.mjs -> data/tier.js, live once the owner merges its PR). Every roster
+// student whose Game8 tier differs from the hand-written lists above moves to that list; the row keeps its UE and text. A row
+// moving up into SS+ / SS gets slot + ammo from STAT and its text from WHY. Not on Game8, or no data/tier.js: hand tier stays.
+{const TD=window.TIER&&window.TIER.t;
+ if(TD){const G={'SS+':SSP,SS,S,A,B:BC,C:BC},TI={'SS+':0,SS:1,S:2,A:3,B:4,C:4};
+  [SSP,SS,S,A,BC].forEach(g=>{for(let i=g.length;i--;){const r=g[i],s=STAT[r[0]],to=G[TD[r[0]]];
+   if(!to||to===g||((to===SSP||to===SS)&&!s))continue;
+   if(to===SSP||to===SS){r[2]=r[2]||(s.k?'Striker':'Special');r[3]=r[3]||s.a;r[4]=r[4]||WHY[r[0]]||'';}
+   to.push(...g.splice(i,1));}});
+  RALL.forEach(x=>{if(x[0] in TD&&TD[x[0]] in TI)x[1]=TI[TD[x[0]]];});}}
 // battle position (Blue Archive Wiki "Characters" table, 11/2026; wiki JP-style names mapped to the Global ones used here)
 {const P={F:'Neru (School)|Hoshino (Armed)|Hoshino (Swimsuit)|Mika (Swimsuit)|Mika|Tsubaki|Kurumi|Niko|Tsukuyo (Dress)|Yuuka (Track)|Mine|Atsuko|Yuuka (Pajamas)|Kanoe|Haruka (Dress)'
   +'|Yuuka|Eimi|Tsurugi|Mine (Pop Idol)|Konoka|Natsu|Reisa|Neru|Miyako|Miyako (Swimsuit)|Tsukuyo|Natsu (Band)|Juri (Part-Timer)|Rabu|Haruka|Sumire|Hoshino|Izuna|Aoba|Airi (Band)|Rumi|Megu|Utaha (Cheer Squad)|Tsurugi (Swimsuit)|Michiru',
