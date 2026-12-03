@@ -16,7 +16,7 @@
  const v=b.querySelector('video');
  // desktop only: give the video its files (a phone shows the flat colour + logo and never downloads the video)
  if(!phone){
-  v.innerHTML='<source src="Videos/loading.webm" type="video/webm"><source src="Videos/loading.mp4" type="video/mp4">';v.load();}
+  v.innerHTML='<source src="Videos/loading.mp4" type="video/mp4">';v.load();}
  const once=new Promise(r=>{const t=setTimeout(r,600);
   v.addEventListener('playing',()=>{clearTimeout(t);setTimeout(r,500);},{once:true});});
  // lobby ready = window load, then the lobby cast has something drawn (canvas / img inside #lobbyCast)

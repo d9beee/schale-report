@@ -40,8 +40,10 @@ if (['SS+', 'SS', 'S', 'A'].some(t => per(t) < 5) || g8.length < 100)
 // Game8's form tags like "ホシノ（臨戦・アタッカー）" drop the part after "・". A JP name two students share is never used.
 const norm = s => s.normalize('NFKC').replace(/[\s*＊]/g, '');
 const JP = new Map();
+// the API splits a form-switching student in two ("Hoshino (Armed) / Tank" + "/ Dealer", same JP tags): the site uses one name
+const glob = n => n.replace(/\s+\/\s+[^/()]+$/, '');
 for (const s of (await get(API, true)).data || [])
-  for (const t of s.searchTags || []) { const k = norm(t); JP.set(k, JP.has(k) && JP.get(k) !== s.name ? null : s.name); }
+  for (const t of s.searchTags || []) { const k = norm(t), en = glob(s.name); JP.set(k, JP.has(k) && JP.get(k) !== en ? null : en); }
 const T = {}, odd = [];
 for (const [jp, t] of g8) {
   const en = JP.get(norm(jp.replace(/・[^）)]*/, '')));
