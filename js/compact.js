@@ -23,9 +23,12 @@
   {sel:'.sfil .fr',test:r=>shown(r)&&(over(r)||wraps(r)),
    tip:r=>r.querySelectorAll('.fb').forEach(b=>{if(!b.title)b.title=txt(b);})}];
  let q=0;
- const run=()=>{q=0;G.forEach(g=>document.querySelectorAll(g.sel).forEach(el=>{
+ // hidden rows (lobby closed, other screen open) are skipped: the TA countdown ticks every second and used to re-measure every
+ // card behind another screen. When a row shows again its size changes from 0, so the ResizeObserver re-checks it then.
+ const run=()=>{q=0;const desk=mq.matches;G.forEach(g=>document.querySelectorAll(g.sel).forEach(el=>{
+  if(desk&&!shown(el))return;
   g.prep&&g.prep(el);el.classList.remove('cmp');
-  const on=mq.matches&&g.test(el);el.classList.toggle('cmp',on);g.tip&&g.tip(el);}));};
+  const on=desk&&g.test(el);el.classList.toggle('cmp',on);g.tip&&g.tip(el);}));};
  const ask=()=>{if(!q)q=requestAnimationFrame(run);};
  const els=()=>G.flatMap(g=>[...document.querySelectorAll(g.sel)]);
  if('ResizeObserver' in window){const ro=new ResizeObserver(ask);els().forEach(el=>ro.observe(el));}

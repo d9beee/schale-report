@@ -1638,7 +1638,7 @@ const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mì
 document.querySelectorAll('.screen').forEach(s=>{const k=s.dataset.cast||'home',[n,t]=CAST[k]||[],c=s.querySelector('.cast');
  // TA/GA: Rin, Kế hoạch UE: Aoi, FRR: Plana (Spine, loaded later) beside the game's dialogue box; the CAST portrait only shows if the Spine files fail
  const TK={raid:'Nanagami Rin',frr:'Plana',ue:'Oki Aoi',tasks:'Iwabitsu Ayumu',banner:'Sora',pvp:'Yuraki Momoka'}[k];
- if(TK){c.classList.add('talk');c.innerHTML=`<div class="l2d"></div><div class="dlg"><b>${TK}</b><p></p><i>▼</i></div><div class="fx"></div><button type="button" class="l2hint" title="Bấm để hiện / ẩn vùng chạm">👆 Hiện vùng chạm của ${TK.split(' ').pop()}</button>`;return;}
+ if(TK){c.classList.add('talk');c.innerHTML=`<div class="l2d"></div><div class="dlg"><b>${TK}</b><p></p><i>▼</i></div><div class="fx"></div>`;return;}
  // screens without a Live2D student on duty (Học sinh, Cơ chế boss, Joint Firing Drill): no static portrait any more, the content takes
  // the full width. To put a student here later: add a Spine entry in CH and the screen's key to TK above.
  if(k!=='home'){s.classList.add('nocast');c.remove();return;}
@@ -1675,7 +1675,7 @@ function zClean(){const L=ZM.live;ZM.live=null;ZM.run.forEach(a=>{try{a.cancel()
  ZD.classList.remove('z');window.l2dRefit&&l2dRefit();if(L&&L.a===curScr)zJump(L.y);else if(L&&L.fy!=null&&L.b===curScr)zJump(L.fy);}
 function zoomScr(prev,sc,from,prevTop,prevY){
  const tb=Math.max(0,document.getElementById('topbar').getBoundingClientRect().bottom),W=innerWidth,Hv=innerHeight-tb,closing=sc.id==='home';
- const phone=matchMedia('(max-width:900px)').matches;
+ // (desktop only: route() never zooms at <=900px, phones switch screens instantly)
  // the old screen stays where it was (pinned, same scroll) while the new one zooms over it, or zooms away over the lobby
  prev.classList.add('on','zleave');prev.style.top=tb+'px';prev.style.height=Hv+'px';prev.scrollTop=Math.max(0,tb-prevTop);
  const mover=closing?prev:sc,back=closing?sc:prev;
@@ -1689,9 +1689,8 @@ function zoomScr(prev,sc,from,prevTop,prevY){
  // closing runs ~20% faster than opening; opacity steps are linear so the cross-fade lands in the first / last ~120 ms
  const o={duration:closing?330:420,easing:ZE,fill:'both'},ol={...o,easing:'linear'};
  const k=(a,z)=>closing?[z,a]:[a,z],fadeIn=closing?[{opacity:1},{opacity:1,offset:.7},{opacity:0}]:[{opacity:0},{opacity:1,offset:.3},{opacity:1}];
- // on phone (<=900px), skip clip-path on .zfix so Safari's bottom toolbar never loses the fixed room backdrop during transition
  const A=[mover.animate(fadeIn,ol)];
- if(!phone){
+ {
   const px=v=>Math.max(0,v).toFixed(1)+'px',rad=Math.min(18,r.height/3,r.width/3),bw=mover.getBoundingClientRect().width||W;
   let small={clipPath:`inset(${px(r.top-tb)} ${px(bw-r.right)} ${px(tb+Hv-r.bottom)} ${px(r.left)} round ${rad}px)`};
   let big={clipPath:'inset(0px 0px 0px 0px round 0px)'};
@@ -2516,10 +2515,7 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
   else if(s.z==='cheek'){fxAt('rip',s.x,s.y);fxAt('blush',s.x,s.y);bounce('poke');pop(880);H&&H.poke();const [t,m]=line(POKE);react(m);say(t);}
   else if(s.z==='head'){hearts(s.x,s.y);bounce('pat');pop(640);say(rnd(PAT));}};
  L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);
- // effects layer (hearts, ripples, blush); the 👆 zone-box button is gone, the zones were confirmed 02/12
- if(!cast.querySelector('.fx'))cast.insertAdjacentHTML('beforeend','<div class="fx"></div>');
- const FX=cast.querySelector('.fx');
- const zones=()=>{let z=null;try{z=L2D[K.ch]&&L2D[K.ch].live&&L2D[K.ch].live();}catch(_){}return z||ZF;};
+ // effects layer (hearts, ripples, blush; fxAt draws into it), made with the cast above
  let tried=false,introQ=null;
  // intro like the game: one of the Start animations, then idle, with its voice line. A rig loaded ahead of time (screen not open)
  // keeps its intro for the first time the screen is actually opened.
@@ -2747,23 +2743,25 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   tgt.style.transformOrigin=`50% ${Hv/2}px`;ZD.classList.add('z');return true;};
  const paint=d=>{const p=Math.min(1,Math.max(0,d/g.W));g.cur.style.transform=`translateX(${(g.side*d).toFixed(1)}px)`;
   ZD.style.opacity=(1-p).toFixed(3);g.tgt.style.transform=`translateX(${(-g.side*(1-p)*g.W*.25).toFixed(1)}px) scale(${(.95+.05*p).toFixed(4)})`;};
- const tidy=()=>{const {cur,tgt}=g;[cur,tgt].forEach(s=>{s.style.transform=s.style.transformOrigin='';});cur.classList.remove('swp');ZD.style.opacity='';};
+ const tidy=s=>{[s.cur,s.tgt].forEach(x=>{x.style.transform=x.style.transformOrigin='';});s.cur.classList.remove('swp');ZD.style.opacity='';};
+ // flick speed over the last 100ms of samples (p), not the last two events: a small wobble as the finger lifts no longer decides it
+ const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])*s.side/(b[0]-a[0]):0;};
  addEventListener('touchstart',e=>{g=null;if(e.touches.length!==1||!curScr||curScr.id==='home'||popOpen())return;const t=e.touches[0];
-  const side=t.clientX<EDGE?1:t.clientX>innerWidth-EDGE?-1:0;if(!side)return;g={x0:t.clientX,y0:t.clientY,side,on:false,t:performance.now(),v:0,lx:t.clientX};},{passive:true});
+  const side=t.clientX<EDGE?1:t.clientX>innerWidth-EDGE?-1:0;if(!side)return;g={x0:t.clientX,y0:t.clientY,side,on:false,lx:t.clientX,p:[[performance.now(),t.clientX]]};},{passive:true});
  addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=(t.clientX-g.x0)*g.side,dy=t.clientY-g.y0;
   if(!g.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){g=null;return;}if(dx<10)return;if(!begin()){g=null;return;}g.on=true;}
-  e.preventDefault();const now=performance.now();g.v=(t.clientX-g.lx)*g.side/Math.max(1,now-g.t);g.t=now;g.lx=t.clientX;paint(Math.max(0,dx-10));},{passive:false});
+  e.preventDefault();const now=performance.now();g.lx=t.clientX;g.p.push([now,g.lx]);while(g.p.length>2&&now-g.p[0][0]>100)g.p.shift();paint(Math.max(0,dx-10));},{passive:false});
  const end=e=>{if(!g)return;const s=g;g=null;if(!s.on)return;g=s;
-  const d=Math.max(0,(s.lx-s.x0)*s.side-10),go=e.type!=='touchcancel'&&(d>s.W*.33||(s.v>.45&&d>30)),o={duration:go?230:260,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'};
+  const d=Math.max(0,(s.lx-s.x0)*s.side-10),v=speed(s),go=e.type!=='touchcancel'&&(d>s.W*.33||(v>.45&&d>30)),o={duration:go?230:260,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'};
   const from=s.cur.style.transform,toX=go?s.side*s.W:0;
   const a=s.cur.animate([{transform:from},{transform:`translateX(${toX}px)`}],o);
   s.tgt.animate([{transform:s.tgt.style.transform},{transform:go?'translateX(0px) scale(1)':`translateX(${-s.side*s.W*.25}px) scale(.95)`}],o);
   ZD.animate([{opacity:ZD.style.opacity||1},{opacity:go?0:1}],o);
   a.onfinish=()=>{const q=s;g=null;q.cur.getAnimations().concat(q.tgt.getAnimations(),ZD.getAnimations()).forEach(x=>x.cancel());
-   if(go){q.cur.style.visibility='hidden';tidy.call(null,g=q);g=null;ZM.skip=1;goBack(q.b);
+   if(go){q.cur.style.visibility='hidden';tidy(q);ZM.skip=1;goBack(q.b);
     // the swiped screen stays hidden until the route has switched away from it
     const un=()=>{q.cur.style.visibility='';removeEventListener('hashchange',un);};addEventListener('hashchange',un);setTimeout(un,800);}
-   else{g=q;tidy();g=null;q.cur.classList.remove('zfix');q.cur.style.top=q.cur.style.height='';
+   else{tidy(q);q.cur.classList.remove('zfix');q.cur.style.top=q.cur.style.height='';
     q.tgt.classList.remove('on','zleave');q.tgt.style.top=q.tgt.style.height='';ZD.classList.remove('z');zJump(q.y);}};};
  addEventListener('touchend',end);addEventListener('touchcancel',end);
 })();

@@ -1,4 +1,5 @@
-/* ===== BOSS FACE BOXES for the lobby cards TA·GA and Cơ chế boss (marked by the player on face_grid.html, 24/11/2026).
+/* This file holds two small, separate blocks: (1) boss face boxes on the lobby cards, (2) the phone Dock minimize-on-scroll.
+   ===== BOSS FACE BOXES for the lobby cards TA·GA and Cơ chế boss (marked by the player on face_grid.html, 24/11/2026).
    Grid = 20 columns A→T × 10 rows 1→10 laid over each Boss_Portrait file. Each entry = the box that must stay visible,
    [first column, last column, top row, bottom row] = the smallest area that must stay visible on the card;
    'full' = the whole picture (Hovercraft is a ship, Shiro / Per / Goz whole body).
