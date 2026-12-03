@@ -11,6 +11,21 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Học sinh trong ghi chú boss: hàng chip dưới câu (Dia, 04/12/2026, `-chi3`)
+
+- Lỗi người dùng báo: ở Cơ chế boss, các mục Bắt buộc / Cẩn thận / Mẹo và Checklist chỉ có tên học sinh dạng chữ, không có ảnh, đạn, giáp.
+- Đã thử chèn chip nhỏ ngay giữa câu. Người dùng chê: giáp và đạn lệch, ảnh quá nhỏ. **Đừng làm lại cách đó.**
+- Hiện tại: `noteRow(...text)` (cạnh `MX`) gom tên học sinh trong câu (có trong `OWN` hoặc `STAT`, tên dài khớp trước, mỗi tên một lần), rồi in **một hàng chip `nm()` cỡ thường** (`.keys.sk-k`) ngay dưới ghi chú. Câu giữ nguyên chữ.
+- **Bẫy (04/12, làm sảnh trắng 2 lần):** lúc đầu hàm tên `stuRow`, trùng với `function stuRow(...)` ở màn Banner. Một `const` trùng tên với hàm có sẵn là **SyntaxError cho cả file**, nên `app.js` không chạy dòng nào: mất thẻ sảnh, mất Spine. Đã đổi thành `noteRow` (`-chi4`). **Trước khi đặt tên hàm / biến mới ở phạm vi ngoài cùng, phải tra CODEMAP_lines.md xem tên đó đã có chưa.**
+- `-chi5` (04/12, người dùng chốt): hàng chip nằm **trong khung "Cách xử lý"** (cuối khung, chung một khối), chỉ lấy tên trong câu Cách xử lý. Tên ở câu mô tả skill phía trên vẫn là chữ bấm được (wrapStu), không thêm chip.
+- **`-chi6` (04/12): ĐÃ GỠ HẾT.** Người dùng thấy bản chi5 "lệch tùm lum", nên quay về bản gốc: ghi chú boss chỉ có tên học sinh dạng chữ bấm được, không còn chip. Đã xoá `STUN` / `STURX` / `noteRow`, 3 chỗ gọi hàm và 3 dòng CSS `.mx .sf…/.sk-k`. Người dùng hẹn "mai tính" lại cách hiện ảnh học sinh ở đây.
+- **`-chi7` (04/12, người dùng tự đề xuất, đã xác nhận):** tên học sinh trong câu **"Cách xử lý" và checklist** được thay **tại chỗ** bằng chip `nm()` cỡ thường (ảnh, vai trò, đạn, giáp, UE). Hàm `pillTxt(text)` (cạnh `MX`) chỉ thay chữ nằm giữa các thẻ HTML. Câu mô tả skill phía trên giữ chữ bấm được. Chữ của Cách xử lý bọc trong `<div class="sft">`: `.sf` là flex cột (dùng chung với ô thông tin thẻ học sinh), nếu không bọc thì mỗi mảnh chữ / chip sẽ thành một dòng (lỗi của lần làm trước). CSS ở cạnh `.sf .sl2`.
+- **`-chi8` (04/12, người dùng chốt thay chi7, vì chip trong câu vẫn lệch đạn/giáp):** câu "Cách xử lý" và checklist giữ chữ thường, **tên học sinh KHÔNG bấm được** (bọc `.nostu`, đã thêm vào `STU_SKIP` của wrapStu). Ngay dưới là **một hàng chip** của các học sinh có tên trong câu đó (`noteKeys`), như bản chi4. Ở boss, hàng chip nằm ngoài khung `.sf` (đặt trong khung thì lệch, bản chi5). `pillTxt` đã bỏ.
+- **`-pos1` (04/12):** popup học sinh, ô **Position** hiện 2 lần (chữ "Front" + ảnh pos-front.png, mà ảnh đã có sẵn chữ FRONT). Đã bỏ phần chữ, chỉ giữ ảnh (`alt` / `title` vẫn có tên cho trình đọc màn hình). Sửa trong `stuInfo`.
+- Áp dụng cho `sk` (`e` + `f`) và checklist (cả 2 chỗ `must.map`).
+- Lỗi cũ sửa luôn: ô "Cách xử lý" dùng class `.sf`, **trùng tên** với ô thông tin trong hồ sơ học sinh (flex cột), nên chữ đậm bị tách dòng. Sửa bằng `.mx .sf{display:block}`.
+- Làm lại sau khi người dùng dán bản sao lưu lúc 01:40 ngày 04/12. Bản sao lưu đó có `-icf1`, `lk6`, `jmap8`, nhưng chưa có phần này.
+
 ## Dọn thư mục Icons thành thư mục con (Dia, 04/12/2026, `-icf1`)
 
 - **Cấu trúc mới** (người dùng chọn "cất thừa + chia thư mục con"):

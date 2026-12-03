@@ -476,6 +476,13 @@ const OWN={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>OWN[x[0]]=x[1]));
 // the UE badge right after the name, "KokonaUE2", broke the name match)
 const nm=n=>n in OWN?`<span class="chip" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
 const MX={must:'Bắt buộc',warn:'Cẩn thận',tip:'Mẹo'};
+// "Cách xử lý" + checklist: the sentence stays plain text with NO name links (.nostu, skipped by wrapStu), and the students it names
+// follow as ONE row of the normal chips (avatar, role, ammo, armor, UE) below it. Longest names first so "Shun (Swimsuit)" wins over "Shun".
+const STUN=[...new Set([...Object.keys(OWN),...Object.keys(STAT).filter(n=>!FORM[n])])].sort((a,b)=>b.length-a.length);
+const STURX=new RegExp(`(?<![A-Za-z])(${STUN.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})(?![A-Za-z])`,'g');
+// (a div in the boss box: the box styles its <span> label)
+const noLink=t=>`<span class="nostu">${t}</span>`;
+const noteKeys=t=>{const L=[...new Set(t.replace(/<[^>]+>/g,' ').match(STURX)||[])];return L.length?`<div class="keys sk-k">${L.map(nm).join('')}</div>`:'';};
 const BOSSES3=[
  {n:'Binah',a:['heavy'],atk:'P',t:'Đô thị · Ngoài trời',d:1,time:'3:00',
   ph:'3 phase. Dưới ~60% HP Binah chui xuống đất, cả đội phải đổi chỗ đuổi theo; dưới ~20% HP vào phase cuối.',
@@ -802,7 +809,7 @@ function guide(b){const g=GUIDE[b.n.split(' ')[0]]||{fl:[],ro:{}};const A=AM[b.a
   <h5>👥 Đội hình chi tiết${b.team?` · ${b.team[0]}`:''}</h5>
   <ul class="ros">${mem.map(([n,s])=>`<li>${nm(n)}<span class="slot">${s}</span><span class="rt">${g.ro[n]||'Có trong danh sách chìa khóa của nguồn.'}</span></li>`).join('')}</ul>
   ${b.team?'':'<p class="gp">Nguồn chưa có đội mẫu đầy đủ cho boss này: ghép các chìa khóa trên với tank, healer và buffer phù hợp hệ đạn.</p>'}
-  <h5>✅ Checklist bắt buộc</h5><ul class="ck">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${s[3]}`:''}</li>`).join('')}</ul></div>`;}
+  <h5>✅ Checklist bắt buộc</h5><ul class="ck">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul></div>`;}
 document.getElementById('bosses').innerHTML=BOSSES3.map(b=>{const A0=AR[b.a[0]];
  const vs=b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join(' ')+' <span class="arrow">←</span> '+b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ');
  const at=ATK[b.atk];
@@ -812,7 +819,7 @@ document.getElementById('bosses').innerHTML=BOSSES3.map(b=>{const A0=AR[b.a[0]];
   <div class="vs">${vs}<span>· ${b.t}</span></div>
   <div class="def"><span>Boss bắn <span class="tag ${at[0]}">${at[1]}</span></span><span>Striker chịu tốt: ${RES[b.atk].map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`).join(' ')}</span></div>
   <div class="meta"><span class="tm">⏱ ${b.time}</span>${b.ph}</div>
-  <ul class="mx sk">${b.sk.map(([c,sn,e,f])=>`<li class="${c}"><div class="sh"><span class="lab">${MX[c]}</span><span class="sn">${sn}</span></div><div class="se">${e}</div>${f?`<div class="sf"><span>Cách xử lý</span>${f}</div>`:''}</li>`).join('')}</ul>
+  <ul class="mx sk">${b.sk.map(([c,sn,e,f])=>`<li class="${c}"><div class="sh"><span class="lab">${MX[c]}</span><span class="sn">${sn}</span></div><div class="se">${e}</div>${f?`<div class="sf"><span>Cách xử lý</span><div class="nostu">${f}</div></div>${noteKeys(f)}`:''}</li>`).join('')}</ul>
   <div class="k">Chìa khóa trong roster</div><div class="keys">${b.k.map(nm).join('')}</div>
   ${b.team?`<div class="k">Đội mẫu · ${b.team[0]}</div><div class="keys">${b.team[1].map(nm).join('')}<span class="plus">+</span>${b.team[2].map(nm).join('')}</div>`:''}
   ${b.op?`<div class="k">Thẻ mở đầu gợi ý <a class="opl" href="#order">cách đọc</a></div><div class="keys">${b.op.map((n,i)=>`<span class="opn${i>2?' x':''}">${i+1}</span>${nm(n)}`).join('')}</div>`:''}
@@ -979,7 +986,7 @@ function renderLive(){const now=new Date();
  const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
   return `<div class="lprep avo">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
    :`<div class="k">Chìa khóa trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
-   ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${s[3]}`:''}</li>`).join('')}</ul>`:''}</div>`;};
+   ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul>`:''}</div>`;};
  document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
   return `<div class="lc"><div class="lbg">${bossImg(b.k,'Portrait','')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
    <h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills(b.a,b.k)}</span></h3>
@@ -1349,7 +1356,8 @@ function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>
   cell('Role',rl.map(l=>`${RIC[l]?roleIc(l):''}<b>${l}</b>`).join('<i class="sl2">/</i>')),
   cell('ATK',T&&`<span class="tag ${T[0]}">${T[1]}</span>`),
   cell('DEF',A&&`<span class="ar ${A[0]}">${A[1].replace('Giáp ','')}</span>`),
-  cell('Position',st&&PLV[st.p]&&`${posIc(st.p)}<b>${PLV[st.p]}</b>`)].join('');
+  // the position plate already reads FRONT / MIDDLE / BACK (its alt carries the name), so no text after it
+  cell('Position',st&&PLV[st.p]&&posIc(st.p))].join('');
  // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
  const why=(row&&row[4])||WHY[n];
  const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
@@ -1659,7 +1667,7 @@ addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:t
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 // ===== make student names in plain text clickable (boss guides, notes, PvP, banners...) =====
-const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick';
+const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick,.nostu';
 function wrapStu(root){if(!root)return;const re=new RegExp(STUSRC,'gu'),hits=[];
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:x=>{re.lastIndex=0;
   return re.test(x.nodeValue)&&!x.parentElement.closest(STU_SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});

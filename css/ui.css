@@ -351,6 +351,9 @@ body.hud-off .totop{display:none}
 /* ===== LOBBY LAYOUT (confirmed on the 20×12 screen grid): the room fills the screen, every tile sits inside cells L2→S10
    = columns 12-19 (left 55%, width 40%) × rows 2-10 (top 1/12, height 9/12). Card sizes: see the 12-column grid in the LOBBY TILES block */
 #home .notice{display:none}
+/* the boss "Cách xử lý" box shares the class .sf with the student-sheet fact cells (a flex COLUMN): here it is normal flowing text,
+   so bold parts stay inside the sentence; only the label sits on its own line */
+/* the row of students a boss note names (js stuRow): the normal chips, under the note */
 /* authorship line: small white text in the lobby's bottom-right corner (desktop = outside the tile box, which is 9/12 high
    and 40% wide, so it is pushed down 2/9 of its height and right 12.5% of its width); phone = centred under the tiles */
 #home .cred{margin:10px 0 0;text-align:center;font-size:var(--fs-xs);color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -499,6 +502,8 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .sf .sv{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:24px;font-size:var(--fs-sm);color:var(--ink)}
 .sf .sv .rlic{width:20px;height:20px;vertical-align:0}
 .sf .sl2{font-style:normal;opacity:.5}
+/* boss notes + checklist: the row of student chips under the sentence (js noteKeys) */
+.mx .sk-k,.guide .ck .sk-k{margin-top:8px}
 /* Type = the same label as the Học sinh grid card (.scard .sl): UPPERCASE, weight 800, white text on a coloured pill;
    colours user-picked: Striker red #BB302E, Special blue #2D69F6 (white text reads on both themes, no dark-mode variant) */
 .sf .ty{display:inline-block;padding:1px 8px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.6}
