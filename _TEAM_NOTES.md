@@ -11,6 +11,55 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Màn loading: logo trên mọi thiết bị, chờ sảnh vẽ thật (Dia, 03/12/2026, `boot.js -logo1`, `app.js -boot1`, `ui.css -boot1`)
+
+- **Mục đích (người dùng nhắc):** màn loading phải che lúc Spine ở sảnh đang tải. Chỉ được vào sảnh khi học sinh hoặc cảnh phòng đã hiện, không để thấy nền trống.
+- **Lỗi cũ:** `boot.js` chờ "có `canvas`/`img` trong `#lobbyCast`". Nhưng Spine tạo `canvas` ngay lúc bắt đầu tải (còn `visibility:hidden`), và `#lobbyCast` có sẵn ảnh chân dung, nên màn loading tắt sớm. Giới hạn 6 giây cũng quá ngắn.
+- **Mới:** `app.js` có `lobbyReady()`, phát sự kiện `lobbyready` và đặt `window.__lobbyOK` sau 2 khung hình. Gọi ở 4 chỗ:
+  - cảnh phòng (`scLoad`) đã hiện trong `sceneIntro`;
+  - `reveal()`, khi cảnh phòng lỗi và học sinh hiện ra;
+  - không có cảnh phòng, học sinh hiện luôn (`show`);
+  - cả hai rig Spine hỏng, dùng `lobbyFallback()`.
+- `boot.js` chờ trang tải xong **và** `lobbyready`, tối đa **12 giây**. Chạm vào màn loading vẫn vào được ngay.
+- **Bỏ video loading trên máy tính:** máy tính dùng logo SCHALE lật trên nền màu ca giống điện thoại. Hiệu ứng CRT tắt màn vẫn giữ trên máy tính. Thẻ `<video>` và CSS video đã xoá.
+- `Videos/loading.mp4` không còn được dùng: người dùng chuyển vào `_old/` (không xoá).
+
+## Hoshino (Armed): 2 thẻ Tank / Dealer (Dia, 03/12/2026, `app.js -form1`)
+
+- Người dùng chọn: màn Học sinh có **2 thẻ** "Hoshino (Armed) · Tank" và "Hoshino (Armed) · Dealer". Roster, sao, UE, level, kỹ năng, đội gợi ý vẫn là **1 học sinh** "Hoshino (Armed)", đúng như trong game.
+- `FORM` (đầu `app.js`): tên thẻ → [tên học sinh, mã role]. `fBase(n)` trả về tên học sinh của một thẻ.
+- `avFile` dùng `fBase`, nên cả 2 thẻ dùng ảnh của Hoshino (Armed).
+- Mỗi thẻ có `STAT` riêng: chép của học sinh, chỉ đổi `r`, bỏ `r2`. Nhờ đó huy hiệu role, ô Role trong hồ sơ và bộ lọc role đều theo dạng.
+- `VIEW` dựng danh sách thẻ cho từng hạng: thẻ dạng nằm đúng chỗ của học sinh. Nếu `data/tier.js` có khoá "Tên · Dạng" thuộc hạng khác thì thẻ đó chuyển sang hạng ấy, xếp cuối.
+- `stuInfo(f)`: role lấy theo thẻ, còn tier, UE, banner, bio lấy theo học sinh. `openStu` truyền `fBase` cho sao, UE và tab Kỹ năng.
+- `watch_tier.mjs`: thêm `FT` đổi nhãn dạng Game8 (`タンク` → Tank, `アタッカー` → Dealer), ghi thêm khoá "Hoshino (Armed) · Tank/Dealer". **Chưa kiểm chứng** Game8 có dùng đúng hai nhãn này không. Nếu không khớp, thẻ dạng chỉ nằm theo hạng của học sinh.
+- Số "x em" trên tiêu đề mỗi hạng vẫn đếm học sinh, không đếm thẻ.
+- Thêm học sinh đổi dạng khác (ví dụ Shun (Swimsuit) / Shuelin khi Global ra): chỉ cần thêm 2 dòng vào `FORM`, và nhãn dạng vào `FT` nếu cần.
+
+## PR #2 của thanhhfishyu (03/12/2026): đã duyệt, chép giống hệt vào bản local
+
+- `watch_tier.mjs`: API tách Hoshino (Armed) thành "/ Tank" và "/ Dealer" có chung tên JP, nên script coi là trùng và bỏ qua. Hàm `glob()` bỏ phần " / …" trước khi ghép tên.
+- `boot.js`: bỏ nguồn `loading.webm`, vì file này chỉ có trên máy, chưa bao giờ lên repo (404 trên trang thật). `boot.js?v=20261203-nowebm` giữ đúng như PR, để lúc gộp không xung đột.
+- PR còn ghi 2 tên không ghép được: `シュン（水着）` và `シュエリン（水着）`. **Không phải lỗi.** Đây là 1 học sinh đổi dạng (giống Hoshino (Armed)), ra ở JP ngày 24/06/2026 (Dengeki Online, GAME Watch). Global chưa có, API tên học sinh cũng chưa có (học sinh cuối danh sách là Urara). Khi Global ra, API thường thêm dạng "Shun (Swimsuit) / …", `glob()` sẽ ghép được. Lúc đó cần kiểm tra lại tên Global và thêm học sinh vào roster.
+
+## Sửa icon sai trong "?" ở sảnh (Dia, 03/12/2026, `app.js -hlp1`)
+
+- Lỗi: câu "Nút 🌙 đổi giao diện" hiện ra icon địa hình Trong nhà, vì `icons.js` đổi 🌙 → `rp-indoor` và ☀ → `rp-outdoor` (icon địa hình JFD).
+- Sửa: HELP dùng `{thm}`, được thay bằng 2 hình SVG mặt trăng / mặt trời giống nút `#thm`. `icons.js` bỏ qua svg.
+- **Không dùng 🌙 / ☀ trong chữ để nói về giao diện sáng/tối**: hai emoji này đã thuộc về địa hình JFD.
+
+## Bản quyền / dấu tác giả (Dia, 03/12/2026, `-cr1`)
+
+- Người dùng **chưa muốn mở mã nguồn**: không thêm LICENSE, nghĩa là mọi quyền được bảo lưu.
+- Bản quyền ghi tên **d9beee** (chủ repo).
+- `README.md` có mục Bản quyền: không được sao chép / đăng lại / làm trang riêng khi chưa xin phép. Tài nguyên game thuộc chủ sở hữu game.
+- Trên trang: dòng `<p class="cred">` "Schale Report · © 2026 d9beee · dự án fan" ở góc dưới phải sảnh (desktop), giữa dưới các ô (điện thoại). Lúc đầu đặt trong `.meta-line` nhưng khung `.notice` bị ẩn ở sảnh nên không hiện (`-cr2` sửa).
+- Trong code:
+  - `<meta name="author">`, `<meta name="copyright">` và comment bản quyền trong `<head>`;
+  - comment `/*! … */` ở đầu `app.js`, `boot.js`, `ui.css`, `base.css` (dạng `/*!` được giữ lại kể cả khi ai đó nén file);
+  - `SR_ID='SR-d9beee-2026-11'` ở đầu `app.js`, in ra console một lần. Bản chép nào còn chuỗi này là bằng chứng.
+- **Đừng xoá các dấu này khi dọn code.**
+
 ## Icon tab = logo SCHALE (Dia, 03/12/2026, `app.js -fav1`)
 
 - Người dùng chọn dùng lại `Icons/schale.png` và `Icons/schale2.png` (logo trắng, nền trong suốt), bỏ bản SVG tự vẽ.

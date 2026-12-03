@@ -2225,6 +2225,9 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
     for(let i=0;i<d.length;i+=16){const a=d[i+3];if(a>24&&a<200){n++;if(Math.max(d[i],d[i+1],d[i+2])>a+10)over++;}}
     res(n>200&&over/n<.05);}catch(_){res(false);}};im.onerror=()=>res(false);im.src=C.dir+png;});};
  const cache={},made={};let cur=null,pending=null;
+ // the lobby is really on screen (room scene drawn, or the student when there is no scene, or the static fallback): js/boot.js
+ // keeps the loading screen up until this fires, two frames later so the first picture is painted (window.__lobbyOK for a late ask)
+ let lbOK=0;const lobbyReady=()=>{if(lbOK)return;lbOK=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__lobbyOK=1;dispatchEvent(new Event('lobbyready'));}));};
  // lobby room layer: behind the whole home screen (tiles float over it, like the game's Campaign / Work screen)
  {const h=document.getElementById('home');if(h&&!document.getElementById('lobbyScene'))h.insertAdjacentHTML('afterbegin','<div id="lobbyScene" aria-hidden="true"></div>');}
  // the wallpaper's camera: a 2880×1620 view centred at (0,900), scaled to COVER the layer (crop the long side)
@@ -2413,9 +2416,10 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
     try{au&&au.pause();au=new Audio(awUrl(fs[k]));au.volume=.6;au.onended=nx;au.onerror=()=>setTimeout(nx,1500);au.play().catch(()=>setTimeout(nx,2200));}catch(_){setTimeout(nx,2200);}};
    step();};
   tok.stop=()=>{gen++;clearInterval(loop);au&&au.pause();o.el.style.opacity='';};
-  const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';tag(name==='Plana'?'p':'a');o.H.voice('start');};
+  const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';tag(name==='Plana'?'p':'a');o.H.voice('start');lobbyReady();};
   scLoad(name).then(sc=>{if(SW!==tok)return;
    for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}
+   lobbyReady();
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
    const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.day?3:4),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?4:k];
@@ -2435,11 +2439,11 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);if(!sceneIntro(name,o))o.H.voice('start');document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
+   lobbySwap(name,o.el);if(!sceneIntro(name,o)){o.H.voice('start');lobbyReady();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
    if(auto&&typeof setThm==='function')setThm(name==='Plana'?'dark':'light');})
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
-   else if(!cur&&window.lobbyFallback)lobbyFallback();
+   else if(!cur&&window.lobbyFallback){lobbyFallback();lobbyReady();}
    if(told)return;told=true;
    setTimeout(()=>lobbySay(e.V==='mix'?`File Spine của ${name} khác đời thư viện với ${other}, nên ${name} chưa lên ca được, Sensei.`
     :e.V&&e.V!=='?'?`Không mở được file Spine của ${name} (đời ${e.V}). Hôm nay ${cur||'Hina'} trực thay nhé, Sensei.`
