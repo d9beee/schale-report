@@ -848,6 +848,7 @@ if(LV)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find
 // Final Restriction Release, a separate mode: it has its own lobby card (FRR / frrTile), its guide stays in Cơ chế boss
 const MODES=[['TA','TOTAL ASSAULT','Total Assault'],['GA','GRAND ASSAULT','Grand Assault']];
 const VN=d=>d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dshort=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
 const left=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=s%60;
  return `${d} ngày ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(z).padStart(2,'0')}`};
 // src: the schedule to pick from (TA / GA by default, the Joint Firing Drill card passes JFD)
@@ -951,7 +952,7 @@ function renderLive(){const now=new Date();
    <details class="lqk"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: every TA / GA still to come, tap one to open its boss page
- const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
+ const dd=dshort;
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S)
   .map(x=>{const on=x.S<=now;
    return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
@@ -1020,9 +1021,8 @@ if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
  BAN.sort((p,q)=>p.S-q.S);}
 const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
-const dshort=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
 let BSEL=null;
-function curBan(now){return BAN.findIndex(b=>b.S<=now&&now<=b.E)>=0?BAN.findIndex(b=>b.S<=now&&now<=b.E):Math.max(0,BAN.findIndex(b=>b.S>now));}
+function curBan(now){const i=BAN.findIndex(b=>b.S<=now&&now<=b.E);return i>=0?i:Math.max(0,BAN.findIndex(b=>b.S>now));}
 function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[am],A=AR[ar];
  const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
@@ -1473,7 +1473,7 @@ const ds=[[3,'UE 3★','#f5b52e'],[2,'UE 2★','#1597f0'],[1,'UE 1★','#21b37f'
 // It watches <html data-theme>, so the theme button needs no extra code.
 // Chart.js (~200 KB, the only chart on the site) is loaded ONLY when this chart comes near the screen: before, a blocking <script>
 // in <head> held back the first paint of every page. Dia's CDN first, jsDelivr when opened elsewhere (GitHub Pages).
-function drawDist(){const chTx=()=>document.documentElement.dataset.theme==='dark'?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();
+function drawDist(){const chTx=()=>dark()?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();
 const chart=new Chart(document.getElementById('dist'),{type:'bar',
  data:{labels:groups.map((g,i)=>['SS+','SS','S','A','B–C'][i]+` (${g.length})`),datasets:ds},
  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
@@ -1544,8 +1544,8 @@ document.getElementById('ureset').addEventListener('click',()=>{if(confirm('Xoá
 const dark=()=>document.documentElement.dataset.theme==='dark';
 const days=ms=>Math.max(0,Math.ceil(ms/864e5));
 // ticks saved per task id; daily ids carry the VN date, so they reset at 0:00 VN
-const tkGet=()=>{try{return JSON.parse(localStorage.getItem('ba_tasks'))||{};}catch(e){return {};}};
-const tkPut=m=>{try{localStorage.setItem('ba_tasks',JSON.stringify(m));}catch(e){}};
+const tkGet=()=>LS.get('ba_tasks',{})||{};
+const tkPut=m=>LS.set('ba_tasks',m);
 const vnDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
 const TKC={daily:'Hằng ngày',raid:'Raid',banner:'Banner',ue:'Kế hoạch UE',jfd:'Joint Firing Drill'};
 function taskList(){const now=new Date(),out=[];
@@ -1593,7 +1593,8 @@ document.getElementById('tkList').addEventListener('click',e=>{const b=e.target.
  const m=tkGet(),on=!m[id];if(on)m[id]=1;else delete m[id];tkPut(m);renderTasks();window.tkSay&&tkSay(on?'done':'undo',x);});
 document.getElementById('tkAll').addEventListener('click',()=>{const m=tkGet(),v=taskList().filter(x=>(tkCat==='all'||x.c===tkCat)&&!x.ue&&!x.lock&&!m[x.id]);
  if(!v.length)return;v.forEach(x=>m[x.id]=1);tkPut(m);renderTasks();window.tkSay&&tkSay('all',v);});
-setInterval(renderTasks,60000);
+// once a minute, skipped while the tab is hidden (nothing to see, saves battery on phones)
+setInterval(()=>{if(!document.hidden)renderTasks();},60000);
 renderCalc();
 
 // ===== theme toggle (Arona light / Plana dark) =====
@@ -1604,16 +1605,13 @@ setThm(document.documentElement.dataset.theme);
 // the button only swaps for the current shift (not saved: the next load starts from the shift again, see the <head> script)
 thm.addEventListener('click',()=>setThm(dark()?'light':'dark'));
 
-// ===== nav: highlight the section on screen, back-to-top =====
-const navA=[...document.querySelectorAll('nav.toc a')];
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
-navA.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s);});
+// ===== back-to-top button (shows after 700px of scroll) =====
 const tt=document.getElementById('totop');
 addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:true});
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 // ===== make student names in plain text clickable (boss guides, notes, PvP, banners...) =====
-const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,#aro,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick';
+const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick';
 function wrapStu(root){if(!root)return;const re=new RegExp(STUSRC,'gu'),hits=[];
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:x=>{re.lastIndex=0;
   return re.test(x.nodeValue)&&!x.parentElement.closest(STU_SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
@@ -1864,7 +1862,7 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
   ${page?`<button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button>`:`<p class="sub">Cơ chế ${b.n} đang được tra (Game8 JP trước), sẽ có ở mục Cơ chế boss.</p>`}</div>
   <div class="lc fteam avo">${frrTeam(b)}</div>`;
  const rl=document.getElementById('frrRules');if(rl&&!rl.children.length)rl.innerHTML=FRR_RULE.map(x=>`<li>${x}</li>`).join('');
- const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
+ const dd=dshort;
  document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
   .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k),tg=k?'a':'div';
    return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
@@ -2013,20 +2011,8 @@ const HOOK={talk(){},poke(){},pinch(){},patStart(){},patEnd(){},rub(){},voice(){
 const UNLOCK={ok:false,q:null};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{UNLOCK.ok=true;const f=UNLOCK.q;UNLOCK.q=null;f&&f();},{capture:true}));
 const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
-// TEMPORARY (remove once the zones are confirmed): labelled grid over a Spine student, shown with the 👆 zone boxes.
-// Cells are 100 skeleton units (not screen pixels), anchored on the head, so a cell name always means the same spot on the body:
-// columns A..T left to right, rows 1..16 top to bottom. g = L2D[name].grid() from the Spine loader.
-function drawGrid(FX,cast,el,g){if(!g||!el)return;const r=el.getBoundingClientRect(),c=cast.getBoundingClientRect();if(!r.width)return;
- const X=i=>g.X(g.x0+i*g.c),Y=j=>g.Y(g.y0-j*g.c);let s='';
- for(let i=0;i<=g.n;i++)s+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(g.m)}"/>`;
- for(let j=0;j<=g.m;j++)s+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(g.n)}" y2="${Y(j)}"/>`;
- for(let i=0;i<g.n;i++)for(let j=0;j<g.m;j++)s+=`<text x="${(X(i)+X(i+1))/2}" y="${(Y(j)+Y(j+1))/2}">${String.fromCharCode(65+i)}${j+1}</text>`;
- const d=document.createElement('div');d.className='zb zgrid';
- Object.assign(d.style,{left:r.left-c.left+'px',top:r.top-c.top+'px',width:r.width+'px',height:r.height+'px'});
- d.innerHTML=`<svg width="${r.width}" height="${r.height}" aria-hidden="true">${s}</svg>`;FX.prepend(d);}
 (function(){const cast=document.getElementById('lobbyCast');let who='Hina (Dress)',P=L2D[who];if(!cast||!P)return;
  cast.innerHTML=`<div class="l2d"></div><div class="fx"></div>
-  <button type="button" class="l2hint" title="Bấm để hiện / ẩn vùng chạm">👆 Hiện vùng chạm</button>
   <div class="dlg"><b>Shittim Chest</b><p></p><i>▼</i></div>`;
  const L=cast.querySelector('.l2d'),FX=cast.querySelector('.fx'),dlg=cast.querySelector('.dlg'),dp=dlg.querySelector('p'),img=()=>cast.querySelector('.spn')||cast.querySelector('.cpor'),Z=()=>{let z=null;try{z=P.live&&P.live();}catch(_){}return z||P.z;};
  // reminders taken from the report's live data, mixed into the normal lines
@@ -2078,21 +2064,14 @@ function drawGrid(FX,cast,el,g){if(!g||!el)return;const r=el.getBoundingClientRe
   else if(s.z==='head'){hearts(s.x,s.y);play('pat');pop(640);say(draw('pat'));}
   else if(!HOOK.voice('talk')){play('hop');pop(560);say(draw('body'));}};
  L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);
- // hint button toggles dashed boxes over the touch zones, to check they sit on the head / cheeks
- cast.querySelector('.l2hint').addEventListener('click',()=>{const on=cast.classList.toggle('zones');FX.querySelectorAll('.zb').forEach(z=>z.remove());if(!on)return;
-  const r=img().getBoundingClientRect(),c=cast.getBoundingClientRect();
-  Object.entries(Z()).forEach(([k,[a,b,x2,y2]])=>{const z=document.createElement('span');z.className='zb';z.dataset.k=k==='head'?'Đầu':'Má';
-   Object.assign(z.style,{left:r.left-c.left+a*r.width+'px',top:r.top-c.top+b*r.height+'px',width:(x2-a)*r.width+'px',height:(y2-b)*r.height+'px'});FX.appendChild(z);});
-  drawGrid(FX,cast,img(),P.grid&&P.grid());});
  // swap the lobby character for a Spine one once it has loaded
  window.lobbySwap=(name,el)=>{who=name;P=L2D[name];for(const k in bag)delete bag[k];
   const n=dlg.querySelector('b');n.textContent=name;n.className='';delete n.dataset.stu;
-  L.replaceChildren(el);cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${name} · giữ &amp; kéo ở má để véo`;
-  cast.classList.remove('zones');FX.querySelectorAll('.zb').forEach(z=>z.remove());say(P.login[0]);};
+  L.replaceChildren(el);say(P.login[0]);};
  window.lobbySay=t=>say(t);
  // neither Arona nor Plana could load: Hina's static portrait covers the lobby
  window.lobbyFallback=()=>{if(L.querySelector('.cpor'))return;L.insertAdjacentHTML('afterbegin',porImg(who,'cpor'));
-  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;cast.querySelector('.l2hint').innerHTML=`👆 Chạm vào ${who.split(' ')[0]} · giữ &amp; kéo ở má để véo`;say(P.login[0]);};
+  const n=dlg.querySelector('b');n.textContent=who;n.className='stu';n.dataset.stu=who;say(P.login[0]);};
  say('Đang kết nối Shittim Chest…');
  addEventListener('hashchange',()=>{if(document.getElementById('home').classList.contains('on'))say(draw('body'));});
 })();
@@ -2303,12 +2282,10 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
       const Q=ZZ||C.zones,z=Q?{head:[...f(Q.head[0],Q.head[3]),...f(Q.head[2],Q.head[1])],cheek:[...f(Q.cheek[0],Q.cheek[3]),...f(Q.cheek[2],Q.cheek[1])]}
        :{head:box(hx,hy,.17*H,.09*H),cheek:box(cx,cy,.13*H,.06*H)};
       return fine(z.head)&&fine(z.cheek)?z:null;}catch(_){return null;}};
-     // TEMPORARY grid (see drawGrid): world -> pixel inside el, anchored 1000 left of and 400 above the head centre
+     // cell grid in skeleton units (100 per cell, columns A..T, rows 1..16), anchored 1000 left of and 400 above the head centre.
+     // The on-screen grid is gone (zones confirmed 02/12); rigs without fixed boxes (Sora) still name their zones by cell
      {const hz=C.zones&&C.zones.head;sk.setToSetupPose();sk.updateWorldTransform();
       const gx=(hz?(hz[0]+hz[2])/2:(tp?tp.worldX:0))-1000,gy=(hz?(hz[1]+hz[3])/2:(tp?tp.worldY:900))+400;
-      L2D[name].grid=()=>{const r=el.getBoundingClientRect(),b=bounds();if(!b||!r.width||!r.height)return null;
-       const k=Math.min(r.width/b.w,r.height/b.h),ox0=(r.width-b.w*k)/2,oy0=(r.height-b.h*k)/2;
-       return {X:x=>ox0+(x-b.x)*k,Y:y=>oy0+(b.y+b.h-y)*k,x0:gx,y0:gy,c:100,n:20,m:16};};
       // zones picked on that grid (C.gz, e.g. head 'I2:L3' = top-left cell : bottom-right cell) win over C.zones;
       // C.zones still anchors the grid and camera, so the cell names never move
       if(C.gz){const cell=s=>{const m=s.trim().match(/^([A-T])(\d+)$/i);return [m[1].toUpperCase().charCodeAt(0)-65,+m[2]-1];};
@@ -2917,9 +2894,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  let curSrc='';
  const trackFor=id=>id==='s-raid'?raidTrack():(TR[id]||curSrc||TR.home);
  const NA=window.__NativeAudio||window.Audio,au=new NA();au.loop=true;au.preload='auto';
- let vol=Math.max(0,Math.min(100,+(localStorage.getItem('ba_bgm_vol')??50)));
+ // saved through LS (JSON): numbers keep the same text as the old raw values ("50", "1"), so old saves still read
+ let vol=Math.max(0,Math.min(100,+LS.get('ba_bgm_vol',50)));
  if(!Number.isFinite(vol))vol=50;
- let muted=localStorage.getItem('ba_bgm_mute')==='1';
+ let muted=+LS.get('ba_bgm_mute',0)===1;
  let raf=0,needTap=false;
  // iPhone / iPad Safari ignore <audio>.volume (it stays 100%), so the 50% default and the 10% duck did nothing there. When the
  // browser locks it, the music is routed through a Web Audio gain node (made on the first tap, the only moment iOS allows it);
@@ -2960,11 +2938,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  window.__bgmSync=id=>{const src=trackFor(id);if(src===curSrc){if(!muted&&au.paused&&!needTap)tryPlay();return;}
   curSrc=src;au.src=src;tryPlay();};
  btn.addEventListener('click',()=>{if(skipClick){skipClick=0;return;}
-  muted=!muted;if(!muted&&vol===0){vol=50;localStorage.setItem('ba_bgm_vol','50');}
-  localStorage.setItem('ba_bgm_mute',muted?'1':'0');
+  muted=!muted;if(!muted&&vol===0){vol=50;LS.set('ba_bgm_vol',50);}
+  LS.set('ba_bgm_mute',muted?1:0);
   if(muted){au.pause();syncUI();}else tryPlay();});
- rng.addEventListener('input',()=>{vol=+rng.value;localStorage.setItem('ba_bgm_vol',String(vol));
-  if(vol>0&&muted){muted=false;localStorage.setItem('ba_bgm_mute','0');}
+ rng.addEventListener('input',()=>{vol=+rng.value;LS.set('ba_bgm_vol',vol);
+  if(vol>0&&muted){muted=false;LS.set('ba_bgm_mute',0);}
   if(vol===0)au.pause();else if(au.paused)tryPlay();else setV(targetVol());
   syncUI();});
  // mobile one-handed: long-press (~350ms) opens the horizontal volume slider; tapping outside closes it

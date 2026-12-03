@@ -5,10 +5,206 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 
 ## Quy tắc giao diện (người dùng nhắc lần 3, 01/12/2026)
 
+- **Thông tin nhanh phải gói trong 1 màn, hạn chế cuộn (02/12/2026).** Chi tiết để trong popup / "Xem nhanh" / nút ?, không rải ra màn chính. Icon thay chữ khi icon đã đủ nghĩa: tên đầy đủ hiện ở nhãn vàng khi rê chuột (kiểu `.lpill::after`, giống nhãn trạng thái ngoài sảnh `#home .tile .ttag`), và vẫn có trong `aria-label`.
 - **Các khung nằm cạnh nhau trên cùng một hàng phải luôn cao bằng nhau**, kể cả khi một khung mở rộng hay thu gọn (ví dụ 2 thẻ boss TA/GA khi mở "Xem nhanh"). Dùng `align-items:stretch`, nút chính đặt ở đáy thẻ bằng `margin-top:auto`. Không bao giờ đổi sang `align-items:start` hay cho thẻ cao theo nội dung riêng.
 - Khung bị kéo dài mà trống thì xử lý bằng nội dung hoặc bố cục, không bằng cách làm khung thấp hơn khung bên cạnh.
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
+
+## Hồ sơ học sinh: hàng thông tin cố định (Dia, 02/12/2026)
+
+- `stuInfo()` trong `js/app.js`: dòng trên cùng chỉ còn Tier + UE (hoặc "Bạn chưa có").
+- Bên dưới là hàng ô `.sfacts`, mỗi ô `.sf` có nhãn nhỏ, **luôn theo thứ tự: Type (Striker/Special) · Role · ATK · DEF · Position**.
+- Dữ liệu lấy từ `STAT` trước. Học sinh chỉ có trong banner thì lấy từ dòng banner. Ô nào thiếu dữ liệu thì không hiện.
+- Hoshino (Armed) có 2 role, hiện "Tank / Dealer" trong cùng ô Role.
+- Ô Type cùng kiểu với nhãn trên thẻ màn Học sinh (`.scard .sl`): chữ IN HOA, đậm 800, chữ trắng trên viên màu. Màu do người dùng chọn: Striker đỏ `#BB302E`, Special xanh `#2D69F6`. Nhãn trên thẻ màn Học sinh cũng đổi sang 2 màu này cho đồng bộ.
+- Cache key: `ui.css?v=…-bdg1-sf3`, `app.js?v=…-bdg1-sf2`.
+
+## HANDOFF.md (Dia, 03/12/2026)
+
+- Thêm `HANDOFF.md` ở thư mục gốc: cách làm việc, luật thiết kế rút gọn, các bẫy đã gặp, trạng thái và việc tiếp theo.
+  - Đọc file này đầu tiên mỗi phiên mới.
+  - Cập nhật mục "Trạng thái" và "Việc tiếp theo" sau mỗi vòng.
+- Không push (ghi chú nội bộ).
+
+## Rà soát code vòng 3a · JS gộp trùng + bớt việc chạy nền (Dia, 02/12/2026)
+
+- Định dạng ngày "dd/mm" giờ VN có 3 bản giống nhau (`dshort`, và `dd` trong `renderLive` lẫn `renderFrr`).
+  - Chỉ còn `dshort`, nay đặt cạnh `VN` (trên `renderLive`) để dùng được ngay lúc tải trang.
+- `curBan()` trước chạy `findIndex` 2 lần, nay chỉ 1 lần.
+- `tkGet` / `tkPut` (Nhiệm vụ) và lưu âm lượng / tắt tiếng BGM nay đều dùng helper chung `LS`.
+  - Định dạng lưu không đổi: `"50"`, `"1"` vẫn đọc được.
+- Nhãn biểu đồ đọc theme bằng `dark()` (bỏ một bản kiểm tra theme lặp).
+- `renderTasks` 60 giây / lần nay bỏ qua khi tab đang ẩn.
+- Lưới vùng chạm TẠM THỜI: đã xóa (người dùng chọn, 02/12). Vùng chạm coi như đã chốt.
+  - Đã bỏ: `drawGrid`, nút 👆 "Hiện vùng chạm" ở sảnh (kèm khung nét đứt Đầu / Má), `L2D[name].grid`, CSS `.zb.zgrid` và `#home .cast.lobby .l2hint`.
+  - **Giữ lại** cách đặt tên ô A1–T16 (`gx` / `gy`, `C.gz`), vì Sora (màn Banner) không có khung cố định nên vẫn đặt vùng chạm theo ô (`head:'I2:L3'`).
+  - Giữ CSS `.l2hint` / `.zb` chung, vì màn có hội thoại có thể còn dùng.
+- Cache key: `app.js?v=…-aud3-zg1`, `ui.css?v=…-aud2-zg1`.
+
+## Rà soát code vòng 2 · đưa về đúng hệ thiết kế (Dia, 02/12/2026)
+
+- **Cỡ chữ:** mọi cỡ lẻ trong `css/ui.css` (10.5 / 11 / 12 / 12.5 / 12.8 / 14 / 15 / 18 / 19 / 20px) đã về 5 token `--fs-xs` 11.5 · `--fs-sm` 13 · `--fs-md` 14.5 · `--fs-lg` 17 · `--fs-xl` 22.
+  - Chỗ đã sửa: thanh trên, sảnh, nhiệm vụ, TA/GA + lịch mùa, FRR/JFD, hồ sơ học sinh (`.gbio`, `.sf`), bộ lọc, popup giáp/đạn `#apop`, nhạc nền, Dock, các bong bóng vàng.
+  - **Ngoại lệ cố ý, đừng sửa:**
+    - chữ nút / tab 13.5px (khối BUTTONS & TABS);
+    - ô nhập máy tính 16px (nhỏ hơn thì iOS phóng to trang khi gõ);
+    - số đếm ngược `clamp()`;
+    - huy hiệu thông báo Dock 10px;
+    - lưới vùng chạm tạm thời `.zb`.
+- **Bo góc:** khung lớn = `--r-lg` (22), thẻ / ô = `--r-md` (14), nhãn / viên / thanh = `--r-pill`, icon game = `--icr`. Nút và tab xiên giữ 6px.
+  - Chỗ đã sửa: popup `#apop` (`.apb`, `.apr`, `.apic`), ô lịch mùa `.ls`, ô hồ sơ `.bgrid`, khung kính `.live`, `.lpill`, `.srv`, `.ttag`, `.jgr`, `.bgm-pop`.
+  - Riêng khung kính trên điện thoại giữ 20px.
+- **Màu:**
+  - viền `#dbe5f0` (giao diện sáng) và `#2c2f52` (giao diện tối) → `var(--line)`, token tự đổi theo theme;
+  - xóa rule tối thừa `.lc,.bcard{border-color}`.
+- **Thẻ học sinh trên điện thoại (≤900px):** bỏ `backdrop-filter` của `.scard::after`.
+  - Hơn 200 lớp blur cùng lúc làm lưới giật khi cuộn.
+  - Thay bằng lớp tô đặc hơn (`--scrim` .72) nên nhìn gần như cũ.
+  - Máy tính vẫn giữ kính mờ.
+- Cache key: `ui.css?v=…-aud2`.
+
+## Rà soát code vòng 1 · CSS dọn code chết (Dia, 02/12/2026)
+
+- `body *:not(.zmove){clip-path:none!important}` (`css/ui.css`) đã tắt mọi góc cắt, nên các `clip-path:polygon` còn sót là code chết. Đã xóa hết ở: `.totop`, `.calc-row .i`, `.uepick button`, `.av-c`, `.bico`, `.tile`, `.tile .ttag`, `.notice`, `.ntag`, `.scard`, `.gm .gbox`, `.gid .pin`, `.gtabs button`.
+  - Các chỗ vốn vuông thì nay bo đúng hệ: `.av-c` / `.bico` = `--r-md`, `.totop` / `.calc-row .i` = tròn.
+- Đã xóa CSS không còn phần tử nào dùng:
+  - khối MomoTalk `.aro*` / `.msg` (kèm rule giao diện tối);
+  - `.hero` / `.hero-cast`;
+  - `nav.toc`.
+- Đã xóa JS chết: khối đánh dấu mục lục `nav.toc` (IntersectionObserver không quan sát gì) và `#aro` trong `STU_SKIP`.
+- Đã gộp các khai báo trùng:
+  - `:root` có 2 bộ `--navy` / `--ylw` / `--ylw2`: chỉ giữ bộ ở khối BA DESIGN LANGUAGE.
+  - `.go` khai báo 2 lần.
+  - `.scard>b` khai báo 2 lần.
+  - `.hud-tg` có 3 giá trị `bottom` trên điện thoại: chỉ giữ 1 trong khối PHONE LAYOUT. Giá trị 136px chỉ cần khi nút BGM còn nằm dưới đáy màn hình.
+- Đã bỏ comment "TEMP iPhone Safari diagnosis" vì không còn rule nào đi kèm.
+- Cache key: `…-aud1` (cả `ui.css` lẫn `app.js`).
+
+## Thẻ học sinh màn Học sinh: kính mờ như card sảnh (Dia, 02/12/2026, người dùng xác nhận "đúng ý")
+
+- Trước đây tên học sinh nằm trên một dải nền đặc dưới ảnh, ở giao diện tối thành màu đen đặc. Sao UE cũng nằm trên gradient đen.
+- Giờ ảnh `.ph` phủ kín thẻ (`aspect-ratio:1/1.3`), tên `.scard>b` nằm đè lên đáy ảnh.
+- `.scard::after` là lớp kính: blur + phủ sáng/tối + mask mờ dần lên trên, cùng công thức với `#home .tile::after`.
+- Sao UE, chấm đạn và chấm vai trò được đẩy lên trên tên bằng biến `--nh` (chiều cao dòng tên), `z-index:2` để nằm trên lớp kính.
+- Gradient đen cũ của `.us` đã bỏ.
+- Cache key: `ui.css?v=…-sf3-scg2`.
+
+## Huy hiệu vai trò + đạn trên avatar học sinh (Dia, 02/12/2026)
+
+- **Một hàm dùng chung:** `stuBd(n)` / `rDisc(n)` trong `js/app.js`, ngay sau `roleIc`. Dữ liệu lấy từ `STAT`.
+- **Màu:**
+  - Chấm vai trò mang màu GIÁP của học sinh (bảng `ARC`). Riêng vai trò T.S. (`r==='X'`) mang màu ĐẠN.
+  - Chấm đạn mang màu loại đạn.
+  - Cả hai dùng bộ 5 màu chung trong `base.css` (`--exp/--pie/--mys/--son/--cor`).
+  - Ví dụ: Hina (Dress) = Dealer · Explosive · Elastic → chấm vai trò tím, chấm đạn đỏ.
+- **Vị trí:**
+  - Danh sách chỉ-có-avatar `.avo` (đội FRR, "Xem nhanh" TA/GA): vai trò ở góc trên trái, đạn ở góc dưới phải. Huy hiệu địa hình `.jgr` của FRR chuyển xuống góc dưới trái (người dùng chọn).
+  - Chip có tên (`nm`, `pnm`, `chips()`, trong đó có popup giáp/đạn, PvP, đội JFD, trang boss): hai chấm 16px ngay sau tên.
+  - Màn Học sinh (`gridCards`): chấm vai trò 26px nằm sát bên trái chấm đạn ở góc thẻ.
+- **Đã bỏ:**
+  - `roleIc` trong `.jc` của `frrTeam` và hàm `rav` của "Xem nhanh", vì huy hiệu giờ đi theo `nm`.
+  - Rule `.avo .jc .rlic`.
+- Cache key: `ui.css?v=…-rol1-bdg1`, `app.js?v=…-rol1-bdg1`.
+
+## iOS 26 Safari: KHÔNG dùng `position:fixed` cho thứ cần phủ tới đáy màn (Dia, 02/12/2026)
+
+- Safari iOS 26 cắt mọi lớp `position:fixed` theo khung nhìn NHỎ. Phần nằm sau thanh công cụ nổi lộ ra màu trang, và mép lớp chạy theo thanh địa chỉ (người dùng thấy như "nền bị scale"). `100lvh` cũng không cứu được.
+- **Nền phòng trên điện thoại (người dùng xác nhận "đã hết lỗi"):**
+  - `#roomBg` (khối `phone room backdrop` trong `js/app.js`) là lớp `position:absolute` ở đầu trang, không phải `fixed`.
+  - Chiều cao tính bằng pixel `--rbh` = chiều cao màn hình máy, chỉ tính lại khi xoay máy (đổi chiều rộng).
+  - Mép dưới mờ dần nhờ `mask-image`, nên khi cuộn xuống hình nhạt dần vào màu trang.
+  - Nền riêng của `.screen` vẫn tắt trên điện thoại (`background-size:0 0`); JS đọc lại ảnh đó để vẽ lên `#roomBg`.
+- **Nút nhạc trên điện thoại:**
+  - Trước đây là nút `fixed` trên Dock: bị giấu sau thanh Safari, và `backdrop-filter` của `.topbar` biến thanh trên thành khối chứa của nó.
+  - Giờ nút nằm luôn trong thanh trên cùng như bản máy tính, có 4 vạch nhạc nhảy khi đang phát.
+  - Nhấn giữ khoảng 350ms để mở thanh âm lượng; trên điện thoại không mở bằng hover.
+- **Âm lượng nhạc nền trên iPhone:**
+  - iOS bỏ qua `<audio>.volume` (luôn 100%).
+  - Khối BGM chuyển nhạc qua Web Audio `GainNode` (`gainOn`), tạo ở lần chạm đầu tiên. iPhone / iPad LUÔN đi đường này (iOS mới đọc lại đúng giá trị `volume` đã gán nhưng vẫn phát 100%, nên phép thử đọc lại không tin được). Trình duyệt khác chỉ dùng khi phép thử cho thấy bị khóa (`volLocked`). `navigator.audioSession.type='playback'` giữ nhạc vẫn kêu khi gạt nút im lặng.
+  - Mọi chỗ đổi âm lượng phải đi qua `setV()` / `getV()`, đừng gán `au.volume` trực tiếp.
+- Cache key: `ui.css?v=…-lbg2-rbg3-bgm7`, `app.js?v=…-avo1-rbg3-bgm8`.
+
+## Ảnh boss tràn / hở trên điện thoại (Dia, 02/12/2026, người dùng xác nhận "hết hở")
+
+- Nguyên nhân: rule chung `.lc{padding:var(--s4)!important}` ép lề thẻ 16px, trong khi dải ảnh `.lbg` lại tràn theo số khác. Thêm nữa, `.lbg` là con flex của thẻ nên bị co lại, để hở một vệt sáng bên phải.
+- Sửa (`css/ui.css`): lề thẻ `.lc` = `var(--lpy) var(--lpx)` (mặc định 16), `.lbg` tràn đúng `--lpy` / `--lpx`, `align-self:stretch` + `min-width:calc(100% + 2*var(--lpx))`, tự cắt + bo 2 góc trên. **Muốn đổi lề thẻ ở màn nào thì đổi `--lpy` / `--lpx`, đừng đặt `padding` trực tiếp.**
+- Điện thoại: đội gợi ý FRR 1 cột, thẻ trong `.lgrid` không được rộng hơn màn.
+- Cache key: `ui.css?v=…-avo1-lbg2`.
+
+## Danh sách học sinh chỉ avatar `.avo` (Dia, 02/12/2026, người dùng xác nhận "đúng ý")
+
+- Class dùng chung **`.avo`** (khối `===== AVATAR-ONLY student lists` trong `css/ui.css`): avatar 42px, huy hiệu ở góc, tên ở nhãn vàng khi rê chuột (`attr(data-stu)`), bấm vẫn mở hồ sơ.
+- Đang gắn ở: đội gợi ý FRR (`.lc.fteam.avo`) và "Xem nhanh" của thẻ TA/GA (`.lprep.avo`). Muốn danh sách nào gọn kiểu này thì chỉ cần thêm class `avo`.
+- Thẻ chứa `.avo` không cắt tràn cả thẻ nữa (`.lc:has(.avo)`): chỉ cắt dải ảnh boss `.lbg`, để nhãn không bị che.
+- CSS cũ chỉ dành cho `#s-frr .fteam` đã gộp vào `.avo`. Cache key: `ui.css?v=…-sync4-avo1`, `app.js?v=…-sync2-avo1`.
+
+## Đồng bộ FRR + JFD với TA/GA (Dia, 02/12/2026, người dùng xác nhận "đúng ý, vừa 1 màn")
+
+- **Dùng chung, đừng viết lại (`js/app.js`, khối `===== Matchup popup (#apop) + shared quick-card parts`):**
+  - `pills(armors[], bossKey, sm)`: icon giáp boss (+ icon đạn boss bắn nếu `BOSSES3` có `atk`). `sm` = bản nhỏ dạng span cho hàng lịch là link. `bossKey` rỗng = không có boss (JFD), popup ghi "Địch".
+  - `whenHTML(b, now, chữ_khi_hết_lịch)`: ô ngày `VNs(S) → VNs(E)` (luôn 1 dòng) + đếm ngược bên phải.
+  - `stOf(b, now)`: trạng thái Sắp mở / Đang diễn ra / Đã kết thúc.
+  - Click của mọi `.lpill` trên trang: **một** listener ở capture phase trên `document` (bấm icon trong hàng là link thì mở popup, không mở link). Enter / Space dùng được với `span.lpill`.
+- **FRR (`renderFrr`):**
+  - thẻ boss giống TA/GA (icon cạnh tên, ngày 1 dòng); địa hình nằm trên dòng `.mode`
+  - bỏ dòng "lịch dự đoán theo JP" và thẻ "Khác TA / GA ở đâu" (+ `FRR_SHORT`)
+  - luật `FRR_RULE` giờ hiện trong nút **?** cạnh tiêu đề (`#frrRules`, `index.html`: `.qhp` đổi từ `<p>` thành `<div>`)
+  - đội gợi ý `frrTeam` lên nằm cạnh thẻ boss trong `#fgrid` (`.lc.fteam`); bỏ `<div id="fteam">`
+  - trong FRR, chip học sinh chỉ còn avatar 42px + huy hiệu địa hình ở góc; tên hiện ở nhãn vàng khi rê chuột (`attr(data-stu)`); khung không cắt tràn để nhãn khỏi bị che
+  - lịch FRR có icon `pills(…,1)`
+- **JFD:** giáp đợt ở `#jfdNow` thành icon bấm ra popup; dòng `#jfdCd` dùng `VNs` (ngày ngắn, mở → đóng).
+- **CSS:**
+  - `.lch` / `.lpills` giờ dùng chung (không còn giới hạn trong `.lc`); `.when .wl` không xuống dòng giữa 2 ngày
+  - bản gọn desktop áp cho cả `#s-raid` và `#s-frr`
+  - xoá rule chết `.lc .arps` / `.arl` / `.arp`, `#s-frr .frule …`
+- Nút ? của màn FRR (`HELP['s-frr']`) đã cập nhật theo bố cục mới.
+- Cache key: `ui.css?v=…-ds1-sync4`, `app.js?v=…-tapop4-sync2`.
+
+## DESIGN.md + 3 chỗ sửa cho đúng hệ (Dia, 02/12/2026, người dùng xác nhận "đúng ý")
+
+- **Mới: `DESIGN.md`** = ngôn ngữ thiết kế đầy đủ (màu, chữ, khoảng cách, bo góc, kính, nút, icon, nhãn, popup, bố cục, chuyển động, âm thanh, truy cập + checklist). **Đọc trước khi sửa giao diện.**
+- **Gộp màu đạn / giáp về 1 bộ** (nền tròn SchaleDB): `--exp #a3242a · --pie #b0733a · --mys #3a6ea5 · --son #8c3aa3 · --cor #2e7f78` trong `css/base.css`. `--ic-*` giờ trỏ về các token này.
+- **Bỏ góc cắt icon boss** `.lci` (`clip-path: polygon` → `border-radius:var(--r-md)`).
+- **Bo góc về hệ 22 / 14 / pill:** `--radius` 18 → 14; `.qhp` và `.hpop` 12px → `var(--r-md)`.
+- Cache key: `base.css?v=20261202-sdbic2-ds1`, `ui.css?v=…-tapop4-ds1`.
+
+## Thẻ TA/GA gọn + popup khắc hệ (Dia, 02/12/2026, người dùng xác nhận từng bước)
+
+- **Thẻ boss (`renderLive`, `js/app.js`):** bỏ hàng "Giáp → đạn nên mang" và dòng ghi chú mùa (`b.x`, vẫn còn trong `SCHED`, không hiện nữa). Cạnh tên boss giờ có icon giáp boss (1–3 cái) và icon đạn boss bắn (`bossAtk(k)` lấy `atk` trong `BOSSES3`), không kèm chữ. Rê chuột hiện nhãn vàng. Thời gian gộp 1 dòng `VNs(S) → VNs(E)`, đếm ngược nằm cùng ô bên phải (`.when .wc`).
+- **Lịch TA/GA sắp tới (`#lsched`):** mỗi mùa có cùng bộ icon, nhỏ hơn (`.lpill.sm`, là span vì cả hàng đã là link). Click bắt ở capture phase: bấm icon mở popup, bấm chỗ khác vẫn sang trang boss.
+- **Popup `#apop` (`armorPop` / `ammoPop`):** kính mờ ở giữa màn (điện thoại: sheet từ dưới lên), thanh % chạy ra theo màu hệ, nhãn Khắc / Mạnh / Thường / Tránh (đạn) và Chịu tốt / Thường / Tránh (giáp). % lấy từ `MTX`. Dưới bảng là học sinh trong roster: DPS đúng hệ đạn khắc, hoặc Striker giáp chịu tốt (Tank xếp trước), tối đa 10 em, theo thứ tự tier. Đóng bằng ×, bấm ra ngoài hoặc Esc. Bấm tên học sinh thì đóng popup và mở sheet học sinh.
+- **CSS:** khối `===== TA/GA COMPACT CARD (02/12)` ở cuối `css/ui.css` (trước BGM PLAYER). Desktop `#s-raid` thu nhỏ ảnh boss (112px), padding, cỡ chữ, nên cả màn vừa 1 cửa sổ. Rule cũ `.lc .arps` / `.arl` / `.arp` không còn dùng.
+- Cache key: `ui.css?v=…-jfdbg1-tapop4`, `app.js?v=…-jfdbg1-tapop4`.
+
+## BGM Banner / Nhiệm vụ / JFD + nền Aoi (Dia, 02/12/2026, người dùng xác nhận 3 màn đều có nhạc lúc 14:20)
+
+- **Nền Aoi:** đã bỏ lớp chuyển màu `#s-ue.screen .cast` trong `css/ui.css`. Người dùng xác nhận "đúng ý". Cache key `ui.css?v=…-bgm2-aoi1`.
+- **Nguyên nhân BGM:** file có dấu cách trong tên không tải được ở bản xem trước trong Dia (lỗi 4); GitHub Pages thì vẫn nghe được. Nhiệm vụ trước đây dùng chung `Track_337` với Sảnh. Người dùng đổi sang bài riêng.
+- **Tên file hiện tại trong `TR` (`js/app.js`, khối BGM), khớp từng ký tự với `BGM/`:**
+  - Nhiệm vụ `Track_14_KARUT_Step_by_Step.ogg.mp3` (file mới)
+  - Banner `Track_11_KARUT_Connected_Sky(Night_Arrange)ogg.mp3` (tên file thiếu dấu "." trước `ogg`, code viết theo đúng tên file)
+  - JFD `Track_107_Nor_NERINERI_CHALLENGE.ogg.mp3` (đổi tên bằng `rename_bgm.ps1`, file cũ ở `_old/BGM`)
+- Đã gỡ bảng debug tạm. Còn lại 1 dòng `console.warn('BGM failed to load: …')` khi một file không tải được.
+- Cache key `app.js?v=…-sdbic2-bgm6`.
+- **Cần tải lên GitHub:** `index.html`, `css/ui.css`, `js/app.js`, `_TEAM_NOTES.md`, và 3 file nhạc mới / đã đổi tên ở trên. Trên GitHub, xoá (hoặc đưa vào `_old`) 2 file cũ còn dấu cách. Push xong chạy `make_map.ps1`.
+- Không đẩy: `bgm_test.html`, `rename_bgm.ps1`, `rename_bgm_*.log`.
+- Ảnh JFD: đã làm lại, xem mục dưới.
+
+## Ảnh Joint Firing Drill (Dia, 02/12/2026, làm lại sau khi bị mất, người dùng xác nhận "đúng ý")
+
+- **File thật là `BG/BG_Joint_Firing_Drill.webp`** (không phải .jpg như ghi chú cũ bên dưới).
+- `js/app.js`: `LBG.tLock = ['BG_Joint_Firing_Drill.webp']`. `bgI()` mới: tên đã có đuôi (.webp…) thì là ảnh riêng, chỉ có trên máy, nên không thêm `.jpg` và không lấy dự phòng từ wiki; các tên khác vẫn chạy như cũ.
+- `css/ui.css`: `#s-jfd.screen` còn 1 rule dùng ảnh .webp (bỏ 6 rule theo `data-g`). Nút ? của JFD: bỏ câu "nền đổi theo địa hình".
+- Cache key: `ui.css?v=…-aoi1-jfdbg1`, `app.js?v=…-bgm6-jfdbg1`.
+- **Cần tải lên GitHub thêm:** `BG/BG_Joint_Firing_Drill.webp`.
+
+## (cũ, ghi lần đầu) Ảnh Joint Firing Drill: bị mất khi paste lại bản cũ
+
+- Thẻ JFD ở sảnh (`#tLock`) và nền màn JFD (`#s-jfd`) dùng chung một ảnh `BG/BG_Joint_Firing_Drill.jpg` (bản đồ thành phố) cho mọi đợt, mọi địa hình và cả hai theme.
+- `js/app.js` (`LBG.tLock`): bỏ `BG_183LabRoom_Night_Off`. `css/ui.css` (khối `Joint Firing Drill guide`): bỏ 6 rule nền theo `data-g`, giờ chỉ còn 1 rule. JS vẫn gắn `data-g` lên màn, CSS không dùng tới nữa, không ảnh hưởng gì.
+- Cache key mới: `ui.css?v=…-bgm2-jfdbg1` và `app.js?v=…-sdbic2-jfdbg1`.
+- **Cần tải lên GitHub:** `index.html`, `css/ui.css`, `js/app.js`, `BG/BG_Joint_Firing_Drill.jpg`. Sau đó chạy `make_map.ps1` (`ui.css` ngắn đi 7 dòng).
 
 ## Việc còn dở (01/12, sau 5 lượt sửa giao diện theo `artifacts/opti`)
 
@@ -57,6 +253,8 @@ Tất cả đã được người dùng xem trên bản xem trước và xác nh
 
 ## Quy ước dự án (từ người dùng — mọi bên đều theo)
 
+- **ĐIỀU KIỆN ĐẦU TIÊN VÀ TIÊN QUYẾT khi nhận bàn giao (02/12/2026):** tuyệt đối KHÔNG mở Report lên liền. Chỉ báo người dùng địa chỉ làm việc đầy đủ (`…\AgentServer\contexts\{mã chat}\work\artifacts\schale_report`) để họ paste repo vào. Người dùng báo paste xong mới được mở file và làm tiếp. Không tạo trang trắng / file giữ chỗ.
+- Hỏi người dùng bằng **bộ câu hỏi trắc nghiệm trong chat**, không viết câu hỏi dạng chữ; chỉ kết thúc lượt khi người dùng trả lời xong hoặc nói "đúng ý".
 - Trả lời bằng tiếng Việt, giải thích kỹ. Làm theo lượt nhỏ; xong mỗi lượt mở trang xem và hỏi trắc nghiệm tới khi người dùng nói "đúng ý". Việc lớn: hỏi trước khi làm.
 - Code tối ưu: không code chết/trùng; mỗi khối có comment tiếng Anh ngắn. Phải chạy được ở ≤900px và cả theme sáng/tối.
 - **Đọc `CODEMAP_lines.md` trước khi sửa** (bản đồ số dòng của `index.html`, `css/*.css`, `js/*.js`; tạo lại bằng `make_map.ps1`).
