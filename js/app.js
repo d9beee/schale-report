@@ -1856,7 +1856,7 @@ const jfdTile=(()=>{const t=document.getElementById('tLock');if(!t)return ()=>{}
  return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E,soon=now<b.S;
   // rebuild the card only when the season or its state changes
   const k=b.s+(on?1:soon?0:2);
-  if(k!==key){key=k;t.classList.toggle('lock',!on);t.classList.toggle('open',on);
+  if(k!==key){key=k;t.classList.toggle('lock',!on);t.classList.toggle('open',on);t.setAttribute('aria-disabled',String(!on));
    const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g],pr=b.p?' (dự đoán theo lịch JP)':'';
    lab.innerHTML=`<b>${on?b.t:'Joint Firing Drill'}</b><small></small>`;
    t.title=on?`Joint Firing Drill · ${b.t} Exercise · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)`
@@ -1873,12 +1873,16 @@ const frrTile=(()=>{const t=document.getElementById('tFrr');if(!t)return ()=>{};
  return ()=>{const now=new Date(),b=pick('FRR',now,FRR),on=now>=b.S&&now<=b.E,soon=now<b.S;
   const g=t.querySelector('.tbg'),bk=b.k||b.n;
   if(g&&g.dataset.p!==bk){g.dataset.p=bk;g.querySelectorAll('img[data-strip]').forEach(x=>x.remove());g.insertAdjacentHTML('beforeend',bossLobby(bk));}
-  t.classList.toggle('lock',!on);t.classList.toggle('open',on);
+  t.classList.toggle('lock',!on);t.classList.toggle('open',on);t.setAttribute('aria-disabled',String(!on));
   const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g];
   put(tag,on?'Đang mở':'');
   put(sm,on?`${b.n} · còn ${days(b.E-now)} ngày`:soon?`${b.n} · mở sau ${days(b.S-now)} ngày`:'chưa có lịch');
   t.title=`Final Restriction Release · ${b.n} · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)\nLịch dự đoán theo JP (ba.joexyz.online), chưa xác nhận trong game`;
   const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();};})();
+// a locked lobby card (JFD / FRR between seasons, owner's rule 03/12) can't be entered: the tap only gives it a short shake,
+// the "mở sau … ngày" line already says when it opens. Capture phase, so the screen zoom never starts
+document.addEventListener('click',e=>{const t=e.target.closest('#home .tile.lock');if(!t)return;e.preventDefault();e.stopPropagation();
+ t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope');},true);
 // ===== Final Restriction Release screen (#s-frr): the open (or next) season card + the suggested team side by side, the
 // season list underneath, the mode's rules in the "?" note. Same building blocks as TA/GA (.lc card, pills(), whenHTML(), .lsched).
 // Rules: bluearchive.wiki "Limit Break Assault" + Fandom "Unrestricted Decisive Battle" (read 01/12/2026).
@@ -2890,10 +2894,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
 // one device-screen tall in pixels, its lower part fading out (CSS mask) as you scroll down. Re-read on screen change and on theme
 // change (day / night pictures).
 (function(){const bg=document.createElement('div');bg.id='roomBg';bg.setAttribute('aria-hidden','true');document.body.prepend(bg);
- let w0=0;
- // pixel height = the tallest the page can get (device screen, or the window if larger); only a width change (rotation) re-reads it,
- // so the address bar sliding in / out (height-only resize) never touches it
- const size=()=>{if(innerWidth===w0)return;w0=innerWidth;const tall=innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+ let w0=0,h0=0;
+ // touch device: pixel height = the tallest the page can get (device screen, or the window if larger); only a width change
+ // (rotation) re-reads it, so the address bar sliding in / out (height-only resize) never touches it.
+ // Mouse device (a desktop window dragged narrow): the window's own height, re-read on every resize. The screen's long side
+ // (e.g. 2560px on a monitor) blew the lobby room up and pushed the student's face under the dialogue box (03/12)
+ const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+ const size=()=>{if(!touch){if(innerHeight===h0)return;h0=innerHeight;document.documentElement.style.setProperty('--rbh',h0+'px');return;}
+  if(innerWidth===w0)return;w0=innerWidth;const tall=innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
   document.documentElement.style.setProperty('--rbh',Math.max(tall,innerHeight)+'px');};
  const set=()=>{const sc=document.querySelector('.screen.on'),img=sc&&sc.id!=='home'?getComputedStyle(sc).backgroundImage:'none';
   if(bg.dataset.i!==img){bg.dataset.i=img;bg.style.backgroundImage=img;}};

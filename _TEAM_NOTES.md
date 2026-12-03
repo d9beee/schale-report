@@ -11,6 +11,29 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Sảnh: học sinh bị phóng to, mất mặt khi thu nhỏ cửa sổ máy tính (Dia, 03/12/2026, `app.js -rbh1`)
+
+- Lỗi: `--rbh` là chiều cao của phòng và nhân vật ở sảnh điện thoại, khối "phone room backdrop".
+  - Code cũ: cửa sổ hẹp hơn cao thì lấy **cạnh dài nhất của màn hình**. Trên máy tính đó là chiều ngang monitor, ví dụ 2560px.
+  - Hậu quả: phòng và nhân vật phóng quá to, mặt nằm dưới khung hội thoại. Người dùng thấy khi thu nhỏ cửa sổ.
+- Sửa: chỉ máy cảm ứng (`(hover:none) and (pointer:coarse)`) giữ cách cũ, để chống giật thanh địa chỉ iOS. Máy dùng chuột lấy `innerHeight` và đọc lại mỗi lần resize.
+- DevTools giả lập điện thoại cũng báo `pointer:coarse`, nên vẫn thử được đúng như iPhone.
+
+## Sảnh: ô JFD / FRR khoá, bố cục điện thoại, bỏ video loading (Dia, 03/12/2026, `ui.css -lk3`, `app.js -lk1`, `boot.js -novid`)
+
+- **Ô khoá (mọi kích cỡ):** giữa hai mùa, JFD và FRR vẫn hiện, có ổ khoá và dòng "mở sau … ngày", nhưng **không cho vào**.
+  - `app.js`: bắt click ở pha capture trên `#home .tile.lock`, chặn mở màn, rung nhẹ bằng class `.nope`.
+  - Đặt `aria-disabled` theo trạng thái.
+  - Đã bỏ luật cũ ẩn ô khoá trên điện thoại.
+- **Bố cục điện thoại (người dùng chọn):** lưới 4 cột.
+  - Hàng 1: Nhiệm vụ bên trái, rộng 2 cột. Cơ chế boss và Roster bên phải, mỗi ô 1 cột, cộng lại bằng một ô JFD.
+  - Hàng 2: JFD cạnh FRR.
+  - Hai hàng cao bằng nhau (`--sc`, tối thiểu, tăng theo bề rộng). Thứ tự dùng `order`, không đổi HTML.
+  - **Bẫy (`-lk5`):** luật gốc `.tiles{grid-auto-rows:118px}` cố định mọi hàng 118px. Ô cao hơn sẽ tràn xuống đè hàng dưới khi kéo rộng cửa sổ. Trên điện thoại đổi thành `minmax(118px,auto)`. **Đổi kích cỡ ô sảnh thì kiểm tra luật này trước.**
+  - **Bẫy (`-lk6`):** ô sảnh nghiêng 8°, góc chìa ra ngoài khung tan 8° × cao / 2. Ô cao hơn sẽ sát mép màn hình hơn. Mọi hàng trên điện thoại cao 124px (`--sc` = min-height của các ô dài), nên khoảng cách tới mép đều nhau. **Không cho ô sảnh điện thoại cao hơn 124px.**
+- **Màn loading:** máy tính giờ giống điện thoại, nền phẳng màu theme và logo SCHALE xoay. Đã xoá `<video>` trong `index.html`, phần video trong `boot.js` và CSS `#boot video`.
+  - `Videos/loading.mp4` và `loading.webm` không còn được dùng. Không xoá, người dùng tự chuyển vào `_old/` nếu muốn.
+
 ## Phím Esc nhẹ hơn (Dia, 03/12/2026, `app.js -esc1`)
 
 - Trước đây, mỗi lần bấm Esc trang quét **mọi phần tử** bằng `getComputedStyle` để đoán có popup nào đang mở không. Cách này chậm và hay đoán sai. Lỗi này còn treo từ vòng 3b.

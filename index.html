@@ -26,17 +26,15 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
-<!-- boot screen (js/boot.js): desktop = loading video (Videos/, sources added by boot.js so a phone never downloads it);
-     phone = flat Arona / Plana colour + the flipping SCHALE logo -->
-<div id="boot" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"
-  poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="></video>
+<!-- boot screen (js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo on every window size (the desktop video was dropped 03/12) -->
+<div id="boot" aria-hidden="true">
   <img class="lg" src="Icons/schale.png" alt="">
   <p class="bt">Đang tải · chạm để vào</p></div>
-<script src="js/boot.js?v=20261203-nowebm"></script>
+<script src="js/boot.js?v=20261203-novid"></script>
 
 <header class="topbar" id="topbar">
   <button class="tb-back" id="tbBack" type="button" aria-label="Về sảnh" hidden>‹</button>
@@ -534,7 +532,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1"></script>
 <script src="js/icons.js?v=20261203-jfd1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
