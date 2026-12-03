@@ -11,6 +11,29 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Loading chờ Spine sảnh vẽ xong mới vào (Dia, 03/12/2026, `boot.js -spn1`, `app.js -spn1`, `ui.css -spn1`)
+
+- **Lỗi:** màn loading tắt khi `#lobbyCast` có một `canvas`. Nhưng canvas được tạo ngay lúc Spine bắt đầu, khi học sinh chưa hiện. Ngoài ra loading còn tắt khi quá 6 giây hoặc khi người dùng chạm vào.
+- **Sửa (người dùng: chưa tải xong Spine thì chưa cho vào sảnh, cả điện thoại lẫn máy tính):**
+  - `app.js` có hàm `ready()`: đặt `window.lobbyReady=1` và phát sự kiện `lobbyready` sau 2 khung hình.
+  - `ready()` được gọi ở 4 chỗ:
+    - cảnh phòng học tải xong (`sceneIntro`, sau khi hiện cảnh);
+    - cảnh lỗi;
+    - rig không có cảnh;
+    - cả 2 rig lỗi (`lobbyFallback`).
+  - `boot.js` chờ `lobbyready` và tối thiểu 0,6 giây. Bỏ chạm-để-bỏ-qua. Con trỏ chuột thành `progress`.
+- **Bẫy:** còn mốc an toàn 30 giây để trang không bao giờ bị khoá vĩnh viễn nếu tín hiệu bị lạc. Đừng xoá mốc này.
+
+## Chặn xoay ngang trên điện thoại (Dia, 03/12/2026, `ui.css -rot1`, `index.html #rot`)
+
+- **Lỗi:** iPhone xoay ngang rộng khoảng 932px, quá 900px nên web tự dùng **bản máy tính**. Nhưng màn chỉ cao khoảng 430px nên vỡ: chữ tràn ra ngoài card, nhãn đè lên card hàng trên, card chạm mép phải (`error/IMG_2500.png`).
+- **Người dùng chốt:** chặn luôn, không cho xoay.
+- **Làm thế nào:**
+  - Trang web không khoá được hướng xoay trên iOS Safari, nên dùng `#rot`: một lớp phủ toàn màn hình nhắc xoay dọc, z-index cao nhất.
+  - Chỉ hiện khi đủ cả 4 điều kiện: cảm ứng + ngang + cao dưới 500px. Máy tính, iPad và cửa sổ máy tính kéo hẹp không bao giờ dính.
+  - Trang vẫn tải sẵn bên dưới, xoay dọc lại là hiện ngay.
+- **Bẫy:** muốn hỗ trợ xoay ngang sau này thì xoá khối "ROTATE BLOCK" trong `ui.css` và `#rot` trong `index.html`, rồi làm bản rút gọn cho màn thấp.
+
 ## Sảnh điện thoại: bố cục A, mặt người không bao giờ bị chữ che (Dia, 03/12/2026, `ui.css -pA1`, `bossfit.js -pA1`)
 
 - **Nguyên tắc** (người dùng: chữ hoặc nhãn che mặt là "điều tối kị"):

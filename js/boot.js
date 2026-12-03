@@ -2,7 +2,9 @@
 // ===== BOOT SCREEN: flat theme colour + flipping SCHALE logo while the lobby + its Spine load, then the 0.25s CRT switch-off (css/ui.css "BOOT SCREEN").
 // html.booting is already set by the small script in <head> (before first paint), only when the page
 // opens on the lobby; a deep link like #tier has no .booting, so the screen is removed at once.
-// Ends when the lobby is ready AND the screen has been up 0.6 s, or on a tap, or at 6 s, whichever comes first.
+// Ends when the lobby's Spine (room scene with the student) has drawn its first frame AND the screen has been up 0.6 s
+// (owner, 03/12: no entering the lobby before the student shows, phone and desktop). js/app.js fires "lobbyready" (also when
+// Spine fails and the lobby falls back). 30 s = safety net only, so a lost signal can never lock the page. No tap-to-skip.
 (()=>{const b=document.getElementById('boot');if(!b)return;
  const R=document.documentElement;
  if(!R.classList.contains('booting')){b.remove();return;}
@@ -11,14 +13,9 @@
  // still-colored document canvas for a frame after the lobby is already visible.
  const phone=matchMedia('(max-width:900px)').matches;
  const off=()=>{if(done)return;done=1;R.classList.remove('booting');if(phone){b.remove();return;}b.classList.add('off');setTimeout(()=>b.remove(),260);};
- b.addEventListener('click',off);
- setTimeout(off,6000);
+ setTimeout(off,30000);
  // shown at least 0.6 s so the screen never just flashes
  const once=new Promise(r=>setTimeout(r,600));
- // lobby ready = window load, then the lobby cast has something drawn (canvas / img inside #lobbyCast)
- const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
- const cast=()=>new Promise(r=>{const c=document.getElementById('lobbyCast');if(!c)return r();
-  const ok=()=>!!c.querySelector('canvas,img');if(ok())return r();
-  const mo=new MutationObserver(()=>{if(ok()){mo.disconnect();r();}});mo.observe(c,{childList:true,subtree:true});});
- Promise.all([loaded.then(cast),once]).then(()=>requestAnimationFrame(off));
+ const spine=new Promise(r=>window.lobbyReady?r():addEventListener('lobbyready',r,{once:true}));
+ Promise.all([spine,once]).then(()=>requestAnimationFrame(off));
 })();

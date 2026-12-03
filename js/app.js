@@ -2408,6 +2408,8 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      ok(scnOn[name]={p,el,st:p.animationState,A:p.skeleton.data.animations.map(a=>a.name)});},
     error(p,why){el.remove();no(why);}});}));}
  // intro like the wallpaper: random scene (day 0-2, night 0-3), its "in" line, idle lines every 15 s; the standing rig waits hidden
+ // lobbyReady: the lobby's Spine has drawn its first frame (or failed and fell back): js/boot.js keeps the loading screen until then
+ const ready=()=>{if(window.lobbyReady)return;window.lobbyReady=1;requestAnimationFrame(()=>requestAnimationFrame(()=>dispatchEvent(new Event('lobbyready'))));};
  function sceneIntro(name,o){const S=SCN[name];if(!S)return false;if(SW)SW.stop();
   const tok={};SW=tok;let gen=0,loop=0,au=null;o.el.style.opacity='0';
   const tag=sp=>{const b=document.querySelector('#lobbyCast .dlg b');if(b)b.textContent=sp==='p'?'Plana':'Arona';};
@@ -2420,6 +2422,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';tag(name==='Plana'?'p':'a');o.H.voice('start');};
   scLoad(name).then(sc=>{if(SW!==tok)return;
    for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}
+   ready();
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
    const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.day?3:4),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?4:k];
@@ -2432,18 +2435,18 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    tok.wake=()=>{if(tok.out)return;tok.out=true;clearInterval(loop);au&&au.pause();
     const T=(t,n)=>{if(has(n))st.addAnimation(t,n,false,0);};T(2,`Idle_0${k}_Touch_M`);T(3,`Idle_0${k}_Touch_A`);if(side){T(5,`${side}_Touch_M`);T(6,`${side}_Touch_A`);}
     seq(ent.exit[rnd(ent.exit.length)],()=>{st.setAnimation(0,'Idle_background_00',true);[1,2,3,4,5,6].forEach(t=>st.setEmptyAnimation(t,0));setTimeout(reveal,500);});};})
-  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();});
+  .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();ready();});
   return true;}
  // lobby touch handler asks first: while a scene intro is waiting, the touch wakes the room instead of the (hidden) student
  window.sceneWake=()=>{if(!SW)return false;if(SW.wake)SW.wake();return true;};
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);if(!sceneIntro(name,o))o.H.voice('start');document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
+   lobbySwap(name,o.el);if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
    if(auto&&typeof setThm==='function')setThm(name==='Plana'?'dark':'light');})
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
-   else if(!cur&&window.lobbyFallback)lobbyFallback();
+   else if(!cur&&window.lobbyFallback){lobbyFallback();ready();}
    if(told)return;told=true;
    setTimeout(()=>lobbySay(e.V==='mix'?`File Spine của ${name} khác đời thư viện với ${other}, nên ${name} chưa lên ca được, Sensei.`
     :e.V&&e.V!=='?'?`Không mở được file Spine của ${name} (đời ${e.V}). Hôm nay ${cur||'Hina'} trực thay nhé, Sensei.`
