@@ -33,8 +33,12 @@ const mDuck=keep=>MEDIA.forEach(a=>{if(a.__own!==keep)mStop(a);});
  else HID.splice(0).forEach(a=>{a.__hid=0;if(a.__own===(window.__scr||'home'))a.play().catch(()=>{});else MEDIA.delete(a);});});}
 const TYPE={E:['t-exp','Explosive','var(--exp)'],P:['t-pie','Piercing','var(--pie)'],M:['t-mys','Mystic','var(--mys)'],S:['t-son','Sonic','var(--son)'],C:['t-cor','Corrosive','var(--cor)']};
 const ueChip=u=>u>0?`<span class="ue u${u}">UE${u}</span>`:`<span class="ue u0">Chưa UE</span>`;
+// a form-switching student = ONE student (roster, stars, UE, level, skills, teams) but one CARD per form on the Học sinh screen,
+// each with its own role (owner's choice 03/12). FORM: card name -> [student name, role code]; fBase = the student behind a card
+const FORM={'Hoshino (Armed) · Tank':['Hoshino (Armed)','T'],'Hoshino (Armed) · Dealer':['Hoshino (Armed)','A']};
+const fBase=n=>FORM[n]?FORM[n][0]:n;
 // avatar from Avatar_Collection; file names are web-safe: "Hina (Dress)" -> "Hina_Dress.webp". Hidden if the file is missing
-const avFile=n=>n.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+const avFile=n=>fBase(n).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
 const avImg=(n,c)=>`<img class="${c}" data-stu="${n}" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">`;
 // avatar file missing (student not downloaded yet): an empty round placeholder of the same size takes its place, so rows stay aligned
 function avErr(el){const s=document.createElement('span');s.className=el.className+' noav';s.dataset.stu=el.dataset.stu||'';s.setAttribute('aria-hidden','true');el.replaceWith(s);}
@@ -244,6 +248,8 @@ STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
   +'|Akane (Bunny)|Izumi|Hiyori (Swimsuit)|Hifumi (Swimsuit)|Nodoka|Serika (New Year)|Hiyori|Yuzu (Maid)|Mimori (Swimsuit)|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Aris'
   +'|Chihiro|Yukari (Swimsuit)|Nagusa|Koyuki|Izumi (Swimsuit)|Tomoe|Fubuki|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi'};
  for(const k in P)P[k].split('|').forEach(n=>{if(STAT[n])STAT[n].p=k;});}
+// each form card: the student's facts with that form's single role
+for(const f in FORM){const s={...STAT[FORM[f][0]],r:FORM[f][1]};delete s.r2;STAT[f]=s;}
 const PLV={F:'Front',M:'Middle',B:'Back'};
 // position badge = the game's FRONT / MIDDLE / BACK plate (Icons/pos-*.png), text if the file is missing
 const posIc=p=>PLV[p]?`<img class="psic" src="Icons/pos-${PLV[p].toLowerCase()}.png" alt="${PLV[p]}" title="Vị trí: ${PLV[p]}" onerror="this.replaceWith('${PLV[p]}')">`:'';
@@ -445,7 +451,14 @@ const TIERROW={};[SSP,SS].forEach(g=>g.forEach(x=>TIERROW[x[0]]=x));
 function gridCards(id,arr){const el=document.getElementById(id);el.className='sgrid';
  el.innerHTML=arr.map(([n,u,slot,t])=>{const st=STAT[n];if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
   return `<div class="scard" data-n="${n.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(n,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(n):''}</div><b>${n}</b></div>`}).join('');}
-gridCards('ssp',SSP);gridCards('ss',SS);gridCards('s',S);gridCards('a',A);gridCards('bc',BC);
+// cards per tier: a form-switching student becomes one card per form, in place; a form Game8 ranks in another tier
+// (data/tier.js key "Name · Form") goes to the end of that tier
+const VIEW=[[],[],[],[],[]];
+{const TF=(window.TIER&&window.TIER.t)||{},GI={'SS+':0,SS:1,S:2,A:3,B:4,C:4};
+ [SSP,SS,S,A,BC].forEach((g,i)=>g.forEach(x=>{const fs=Object.keys(FORM).filter(f=>FORM[f][0]===x[0]);
+  if(!fs.length)return VIEW[i].push(x);
+  fs.forEach(f=>VIEW[GI[TF[f]]??i].push([f,...x.slice(1)]));}));}
+['ssp','ss','s','a','bc'].forEach((id,i)=>gridCards(id,VIEW[i]));
 // tier headers count what is really listed (the Roster screen can remove students)
 document.querySelectorAll('#tier .tier-badge small').forEach((s,i)=>s.textContent=[SSP,SS,S,A,BC][i].length+' em');
 document.querySelector('footer').insertAdjacentHTML('afterbegin',`<div class="fcast">${SSP.map(x=>avImg(x[0],'')).join('')}</div>`);
@@ -1310,11 +1323,13 @@ function skRows(s,u,n){const d=SKD[n];return s.map((v,i)=>[v,i]).sort((a,b)=>b[0
  `<div class="grw"><span><b class="stp">${k+1}</b>${skName(i,u)}</span><span class="lv p${v}">Lv ${skLv(i,v)}<small> / ${SKMAX[i]}</small> · ${PRI[v]}</span></div>${d&&d[i]?`<div class="skd">${d[i]}</div>`:''}`).join('');}
 const skLine=s=>s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`${SKN[i].split(' ')[0]} Lv${skLv(i,v)}`).join(' → ');
 const NAMEOF={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>NAMEOF[x[0].toLowerCase()]=x[0]));
+for(const f in FORM)NAMEOF[f.toLowerCase()]=f;
 // quick facts at the top of the popup: tier, ammo, slot, armor, best bosses, banner dates
 const TIERG=[[SSP,'SS+'],[SS,'SS'],[S,'S'],[A,'A'],[BC,'B–C']];
 const BANOF={};BAN.forEach(b=>b.st.forEach(s=>(BANOF[s[0]]=BANOF[s[0]]||[]).push([s,b])));
-function stuInfo(n){const own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
- const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0],st=STAT[n],T=row&&row[3]?TYPE[row[3]]:st?TYPE[st.a]:bs?TYPE[bs[1]]:null;
+// f = the card name (a form card keeps its own role in STAT), n = the student behind it (tier, UE, banner, bio)
+function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
+ const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0],st=STAT[f],T=row&&row[3]?TYPE[row[3]]:st?TYPE[st.a]:bs?TYPE[bs[1]]:null;
  const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?bs[7]:'skip'}">Bạn chưa có</span>`;
  // fact row in ONE fixed order: Type · Role · ATK · DEF · Position, each in its own labelled cell (STAT first, banner data as fallback)
  const slot=st?(st.k?'Striker':'Special'):(row&&row[2])||(bs&&bs[3])||'';
@@ -1355,7 +1370,7 @@ function grow2(n,u){const [s,e,ue,x,id]=G2[n];
   <p class="gnote">Game8 khuyên UE: <b>${ue}</b>; bạn đang ${u>0?`UE ${u}★`:'chưa mở UE'}.</p>
   <p class="gnote">Chưa có trong bảng tổng hợp: dữ liệu lấy từ <a href="https://game8.jp/blue-archive/${id}" target="_blank" rel="noopener">trang riêng trên Game8</a> (cập nhật 10–11/2026).</p>`;}
 (document.getElementById('q').closest('.tools')||document.getElementById('q')).insertAdjacentHTML('afterend','<p class="ghint">🛠 Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup. Thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.</p>');
-document.querySelectorAll('#tier .scard').forEach(el=>{const n=NAMEOF[el.dataset.n];
+document.querySelectorAll('#tier .scard').forEach(el=>{const n=fBase(NAMEOF[el.dataset.n]);
  if(GROW[n]||G2[n])el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gico" title="Có thứ tự nâng skill & trang bị">🛠</span>');});
 document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#ttabs button').forEach(x=>x.classList.toggle('on',x===b));
@@ -1376,8 +1391,8 @@ document.getElementById('gtabs').addEventListener('click',e=>{const b=e.target.c
 function openStu(n){const gp=document.getElementById('gpor');gp.style.display='';gp.src=`Portrait_Full/${avFile(n)}.webp`;
  // the portrait stands in the room of the screen the sheet was opened from (its background picture)
  const sc=document.querySelector('.screen.on');GM.style.setProperty('--room',sc?getComputedStyle(sc).backgroundImage:'none');
- document.getElementById('gmt').textContent=n;document.getElementById('gstar').innerHTML=starHTML(n);
- document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(n)}</div><div class="gp-grow">${growBody(n)}</div>`;
+ document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);
+ document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-grow">${growBody(b)}</div>`;
  setGT('info');GM.classList.add('on');}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('.bl')){GM.classList.remove('on');return;}

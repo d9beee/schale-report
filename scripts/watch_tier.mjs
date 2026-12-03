@@ -45,9 +45,13 @@ const glob = n => n.replace(/\s+\/\s+[^/()]+$/, '');
 for (const s of (await get(API, true)).data || [])
   for (const t of s.searchTags || []) { const k = norm(t), en = glob(s.name); JP.set(k, JP.has(k) && JP.get(k) !== en ? null : en); }
 const T = {}, odd = [];
+// Game8 form tag -> the site's form card ("Hoshino (Armed) · Tank"): each card can sit in its own form's tier (js/app.js VIEW)
+const FT = { 'タンク': 'Tank', 'アタッカー': 'Dealer' };
 for (const [jp, t] of g8) {
   const en = JP.get(norm(jp.replace(/・[^）)]*/, '')));
   if (!en) { if (!odd.includes(jp)) odd.push(jp); continue; }
+  const fm = FT[(norm(jp).match(/・([^）)]*)/) || [])[1]];
+  if (fm && !(`${en} · ${fm}` in T)) T[`${en} · ${fm}`] = t;
   if (!(en in T)) T[en] = t;                     // listed twice (two forms): keep the higher tier, met first
 }
 
@@ -76,7 +80,7 @@ await writeFile(OUT, '// written by scripts/watch_tier.mjs from Game8 JP: do not
 // a "why" exists when the name is a WHY key ('Name':'...') or an SS+ / SS row (['Name',UE,slot,ammo,'why'])
 const TOP = block('SSP') + block('SS');
 const hasWhy = n => app.includes(`'${n}':'`) || TOP.includes(`['${n}',`);
-const own = n => (n in ROSTER ? '' : ' _(không có trong roster)_');
+const own = n => (n.split(' · ')[0] in ROSTER ? '' : ' _(không có trong roster)_');
 const need = n => (n in ROSTER && /^(SS\+|SS|S|A)$/.test(T[n]) && !hasWhy(n) ? ' ⚠️ cần viết "Vì sao mạnh"' : '');
 const line = n => `- **${n}**: ${n in old ? `${old[n]} → ` : ''}${T[n]}${own(n)}${need(n)}`;
 await writeFile(BODY, [
