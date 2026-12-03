@@ -2343,7 +2343,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
        st.setEmptyAnimation(4,.3);st.setEmptyAnimation(1,.3);
        if(tp){const t=setInterval(()=>{tp.y+=(oy-tp.y)*.2;tp.x+=(ox-tp.x)*.2;if(Math.abs(tp.y-oy)<.5){tp.y=oy;tp.x=ox;clearInterval(t);}},16);}}};
      el.style.visibility='';
-     ok(made[name]={el,p,H,info:'Texture: '+(pm?'PMA sẵn':'thường → nhân alpha khi tải')+(has('Pat_01_M')?'\nXoa đầu: Pat_01 của rig':blink?`\nXoa đầu: giữ ${blink} ở giây ${tShut.toFixed(2)} (mắt nhắm)`:'\nXoa đầu dùng mặt: '+shutFace())+(hb?`\nLắc đầu bằng xương: ${hb.data.name}`:'')+'\nChuyển động: '+A.join(', ')+'\nXương: '+sk.bones.map(b=>b.data.name).join(', ')});},
+     ok(made[name]={el,p,H});},
     error(p,why){el.remove();console.warn('Spine '+name+':',why);no(V||'?');}});
   })).catch(v=>{throw {name,V:v==='mix'?'mix':V};});}
  // which one is on duty: by Vietnam time, unless the theme button picked the other one for this shift
@@ -2397,7 +2397,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);if(!sceneIntro(name,o))o.H.voice('start');document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');document.querySelector('#lobbyCast .l2hint').title=o.info;
+   lobbySwap(name,o.el);if(!sceneIntro(name,o))o.H.voice('start');document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
    if(auto&&typeof setThm==='function')setThm(name==='Plana'?'dark':'light');})
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
@@ -2516,17 +2516,10 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
   else if(s.z==='cheek'){fxAt('rip',s.x,s.y);fxAt('blush',s.x,s.y);bounce('poke');pop(880);H&&H.poke();const [t,m]=line(POKE);react(m);say(t);}
   else if(s.z==='head'){hearts(s.x,s.y);bounce('pat');pop(640);say(rnd(PAT));}};
  L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end);
- // hint button: dashed boxes over head / cheek (same as the lobby)
- if(!cast.querySelector('.l2hint'))cast.insertAdjacentHTML('beforeend',`<div class="fx"></div><button type="button" class="l2hint" title="Bấm để hiện / ẩn vùng chạm">👆 Hiện vùng chạm của ${K.ch}</button>`);
- const FX=cast.querySelector('.fx'),hint=cast.querySelector('.l2hint');
+ // effects layer (hearts, ripples, blush); the 👆 zone-box button is gone, the zones were confirmed 02/12
+ if(!cast.querySelector('.fx'))cast.insertAdjacentHTML('beforeend','<div class="fx"></div>');
+ const FX=cast.querySelector('.fx');
  const zones=()=>{let z=null;try{z=L2D[K.ch]&&L2D[K.ch].live&&L2D[K.ch].live();}catch(_){}return z||ZF;};
- const draw=()=>{FX.querySelectorAll('.zb').forEach(z=>z.remove());if(!cast.classList.contains('zones'))return;
-  const r=(E||L).getBoundingClientRect(),c=cast.getBoundingClientRect();
-  Object.entries(zones()).forEach(([k,[a,b,x2,y2]])=>{const z=document.createElement('span');z.className='zb';z.dataset.k=k==='head'?'Đầu':'Má';
-   Object.assign(z.style,{left:r.left-c.left+a*r.width+'px',top:r.top-c.top+b*r.height+'px',width:(x2-a)*r.width+'px',height:(y2-b)*r.height+'px'});FX.appendChild(z);});
-  drawGrid(FX,cast,E||L,L2D[K.ch]&&L2D[K.ch].grid&&L2D[K.ch].grid());};
- hint.addEventListener('click',()=>{cast.classList.toggle('zones');draw();});
- addEventListener('resize',draw);
  let tried=false,introQ=null;
  // intro like the game: one of the Start animations, then idle, with its voice line. A rig loaded ahead of time (screen not open)
  // keeps its intro for the first time the screen is actually opened.
@@ -2536,7 +2529,7 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
   if(has2(K.start(k))){st.setAnimation(0,K.start(k),false);st.addAnimation(0,'Idle_01',true,0);
    setTimeout(()=>{if(on()){audio(K.inFile(k+1));say(IN[k]);}},ID[k]);}};
  function wake(){if(P){if(on()){P.play&&P.play();if(introQ){const o=introQ;introQ=null;intro(o);}}return;}if(tried||!window.spineLoad)return;tried=true;
-  spineLoad(K.ch).then(o=>{P=o.p;H=o.H;E=o.el;L.querySelectorAll('.cpor').forEach(x=>x.remove());hint.title=o.info+'\n\nBấm để hiện / ẩn vùng chạm';
+  spineLoad(K.ch).then(o=>{P=o.p;H=o.H;E=o.el;L.querySelectorAll('.cpor').forEach(x=>x.remove());
    const st=o.p.animationState,A=o.p.skeleton.data.animations.map(a=>a.name),blink=A.find(n=>/^eye_?close/i.test(n));
    S=st;AN=A;TE=o.p.skeleton.findBone('Touch_Eye')||o.p.skeleton.findBone('Touch_Eye_Key');if(TE){EX=TE.x;EY=TE.y;}
    if(on())intro(o);else introQ=o;
@@ -2774,11 +2767,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
     q.tgt.classList.remove('on','zleave');q.tgt.style.top=q.tgt.style.height='';ZD.classList.remove('z');zJump(q.y);}};};
  addEventListener('touchend',end);addEventListener('touchcancel',end);
 })();
-// ===== student profile = iOS-style BOTTOM SHEET (every window size): it rises from the bottom edge and has two resting heights,
-// "half" (~2/3 of the window) and "full". Drag the grab bar, the portrait or the text: up = expand to full, down (from half or
-// full) = close. Tap / double-click the bar toggles half ⇄ full. While dragging, the sheet follows the finger 1:1
-// (height above the half stop, a slide below it) and the backdrop dims with it; on release it springs to the nearest stop with
-// the Apple curve. Reopening always starts at "half".
+// ===== student profile = iOS-style BOTTOM SHEET (every window size): it rises from the bottom edge and has two resting spots,
+// "half" and "full". Drag the grab bar, the portrait or the text: up = expand to full, down (from half or full) = close.
+// Tap / double-click the bar toggles half ⇄ full. The sheet is always full height; "half" only slides it down (CSS --off), so a
+// drag / snap moves it with transform alone (no relayout, smooth on phones) and the backdrop dims with it. Reopening starts at "half".
 (function(){
  const EASE='cubic-bezier(.32,.72,0,1)';
  document.querySelectorAll('.gm .gbox').forEach(box=>{const gm=box.closest('.gm');if(box.classList.contains('sheet'))return;
@@ -2786,36 +2778,37 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   if(!box.querySelector('.grab'))box.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo lên để mở rộng, kéo xuống để đóng" title="Kéo lên: mở rộng · Kéo xuống: đóng"><i></i></div>');
   const closeBtn=()=>gm.querySelector('#gmx')||gm.querySelector('.gtop button');
   const dim=k=>gm.style.backgroundColor=`rgba(15,40,70,${(.45*Math.max(0,Math.min(1,k))).toFixed(3)})`;
-  // measure both stops with transitions off (a running height transition would report the in-between value)
-  const stops=()=>{const tr=box.style.transition;box.style.transition='none';box.style.height='';const was=box.classList.contains('full');
-   box.classList.remove('full');const half=box.getBoundingClientRect().height;box.classList.add('full');const full=box.getBoundingClientRect().height;
-   box.classList.toggle('full',was);void box.offsetHeight;box.style.transition=tr;return {half,full};};
-  const settle=(full)=>{box.style.transition='';void box.offsetHeight;box.classList.toggle('full',full);box.style.height='';box.style.transform='';gm.style.backgroundColor='';};
+  // where the sheet is drawn right now (transform y, inline drag or CSS stop or a running animation)
+  const at=()=>{try{return new DOMMatrixReadOnly(getComputedStyle(box).transform).m42||0;}catch(_){return 0;}};
+  // the half stop's offset, read with transitions off (the open animation is finished first so it isn't measured mid-way)
+  const stops=()=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});const tr=box.style.transition,tf=box.style.transform,was=box.classList.contains('full');
+   box.style.transition='none';box.style.transform='';box.classList.remove('full');const half=at();
+   box.classList.toggle('full',was);box.style.transform=tf;void box.offsetHeight;box.style.transition=tr;return {half,rest:Math.max(1,innerHeight-half)};};
+  const settle=(full)=>{box.style.transition='';void box.offsetHeight;box.classList.toggle('full',full);box.style.transform='';gm.style.backgroundColor='';};
   // DISMISS animation, shared by every way of closing (drag down, ✕, tap on the backdrop, Esc): the sheet slides down off the
-  // screen while the backdrop (#gm scrim) fades to clear, then the page's own close handler runs (via the ✕ button, flagged
-  // __pass so it isn't intercepted again). from = how far the sheet is already pulled down (0 for ✕ / backdrop / Esc).
-  const close=from=>{if(gm.__anim)return;gm.__anim=1;
-   // Esc in the middle of a drag: end the drag and slide on from where the finger left the sheet (no jump back to 0)
+  // screen from wherever it is while the backdrop (#gm scrim) fades to clear, then the page's own close handler runs (via the ✕ button,
+  // flagged __pass so it isn't intercepted again)
+  const close=()=>{if(gm.__anim)return;gm.__anim=1;
+   // Esc in the middle of a drag: end the drag and slide on from where the finger left the sheet
    if(d){try{d.el.releasePointerCapture(d.id);}catch(_){}d=null;}
-   from=Math.max(from,parseFloat((box.style.transform.match(/translateY\(([-\d.]+)px/)||[])[1])||0);
-   const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?1:from?230:300,o={duration:ms,easing:EASE,fill:'forwards'};
+   const from=at(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?1:from>40?240:300,o={duration:ms,easing:EASE,fill:'forwards'};
    const a=box.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${innerHeight}px)`}],o);
    gm.animate([{backgroundColor:gm.style.backgroundColor||getComputedStyle(gm).backgroundColor},{backgroundColor:'rgba(15,40,70,0)'}],o);
    a.onfinish=()=>{const b=closeBtn();gm.__pass=1;try{b?b.click():gm.classList.remove('on');}finally{gm.__pass=0;gm.__anim=0;}
     box.getAnimations().concat(gm.getAnimations()).forEach(x=>x.cancel());box.style.cssText='';gm.style.backgroundColor='';box.classList.remove('full');};};
   // the same animated close for code outside this block (the page's own Esc handler uses it)
-  gm._animClose=()=>close(0);
+  gm._animClose=()=>close();
   // ✕ and a tap on the backdrop itself: play the dismiss first (capture phase, so the instant close doesn't run yet)
   gm.addEventListener('click',e=>{if(gm.__pass||!gm.classList.contains('on'))return;
-   if(e.target===gm||e.target.closest('#gmx')){e.preventDefault();e.stopImmediatePropagation();close(0);}},true);
+   if(e.target===gm||e.target.closest('#gmx')){e.preventDefault();e.stopImmediatePropagation();close();}},true);
   // Esc while the sheet is open
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||gm.__pass||!gm.classList.contains('on'))return;
-   e.preventDefault();e.stopImmediatePropagation();close(0);},true);
+   e.preventDefault();e.stopImmediatePropagation();close();},true);
   let d=null;
   // drag state; p = recent [time, y] samples: the release speed is measured over the last 100ms, not the last two events
   // (iOS often reports a 1-2px upward nudge as the finger lifts, which read as a fast flick up and bounced the sheet back)
   const drag=(y,id,el,moved)=>{const S=stops(),full=box.classList.contains('full');
-   return {y0:y,y,p:[[performance.now(),y]],id,el,moved,full,S,h0:full?S.full:S.half};};
+   return {y0:y,y,p:[[performance.now(),y]],id,el,moved,full,S,b0:full?0:S.half};};
   const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};   // px/ms, + = down
   const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button:not(.grab),a,input'))return;
    d=drag(e.clientY,e.pointerId,e.currentTarget,false);
@@ -2823,17 +2816,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
    const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
    box.style.transition='none';
-   // above the half stop the sheet changes height (rubber band past full), below it the half sheet slides down
-   let h=d.h0-dy;if(h>d.S.full)h=d.S.full+(h-d.S.full)*.25;
-   if(h>=d.S.half){box.style.height=h.toFixed(1)+'px';box.style.transform='';dim(1);}
-   else{box.style.height=d.S.half+'px';const off=d.S.half-h;box.style.transform=`translateY(${off.toFixed(1)}px)`;dim(1-off/d.S.half);}};
+   // the sheet follows the finger; past the full stop it only gives a little (rubber band)
+   let y=d.b0+dy;if(y<0)y*=.2;
+   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y-d.S.half)/d.S.rest);};
   const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;
    if(!s.moved){if(e.type!=='pointercancel'&&s.el.classList.contains('grab'))settle(!s.full);return;}
    if(e.type==='pointercancel')return settle(s.full);
    const dy=s.y-s.y0,v=speed(s);
    // any real swipe down closes, from half AND from full (user's choice 03/12); a real swipe up from half opens full;
    // anything smaller springs back to where it started
-   if(dy>60||(v>.5&&dy>12))return close(Math.max(0,s.S.half-(s.h0-dy)));
+   if(dy>60||(v>.5&&dy>12))return close();
    if(!s.full&&(dy<-40||(v<-.5&&dy<-12)))return settle(true);
    settle(s.full);};
   [box.querySelector('.grab'),box.querySelector('.gl')].filter(Boolean).forEach(h=>{h.addEventListener('pointerdown',down);
@@ -2859,7 +2851,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
   // clamped at 0: iOS rubber-banding past the top gives a negative scrollTop, which used to swell the portrait band past 210px
   if(gp){let q=0;const sh=()=>{q=0;box.style.setProperty('--sh',Math.max(0,Math.min(1,gp.scrollTop/140)).toFixed(3));};
    gp.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(sh);},{passive:true});
-   new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.classList.remove('full');box.style.height=box.style.transform='';requestAnimationFrame(sh);}})
+   new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.classList.remove('full');box.style.transform='';requestAnimationFrame(sh);}})
     .observe(gm,{attributes:true,attributeFilter:['class']});}});
 })();
 
