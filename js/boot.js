@@ -32,5 +32,6 @@ if(matchMedia('(pointer:coarse)').matches){const no=e=>e.preventDefault();
  const scrolls=el=>{for(;el&&el!==document.body;el=el.parentElement){const o=getComputedStyle(el).overflowY;
   if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1)return true;}return false;};
  document.addEventListener('touchmove',e=>{if(e.touches.length>1||(jfd()&&!scrolls(e.target)))no(e);},{passive:false});
- // opening the map from a scrolled screen: start at the top, so the top bar shows and the map fills the rest
- addEventListener('hashchange',()=>setTimeout(()=>{if(jfd())scrollTo(0,0);},0));}
+ // opening the map from a scrolled screen: start at the top, so the top bar shows and the map fills the rest. INSTANT jump:
+ // a plain scrollTo follows html{scroll-behavior:smooth}, so the map glided down from above instead of the usual open (bug 05/12)
+ addEventListener('hashchange',()=>setTimeout(()=>{if(jfd())scrollTo({top:0,left:0,behavior:'instant'});},0));}
