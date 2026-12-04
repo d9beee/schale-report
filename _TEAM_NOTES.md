@@ -11,6 +11,37 @@ Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Clau
 - Phần mở rộng ("Xem nhanh"…) luôn đóng khi mở trang, người dùng bấm mới mở.
 - Nguồn / chú thích dài của một khung đặt trong nút **?** cạnh tiêu đề (`details.qh`), không để chữ mờ ở chân khung.
 
+## Đủ mọi học sinh (cả JP) cho Roster cộng đồng: bước 1 = lập danh sách + tải ảnh (Dia, 04/12/2026)
+
+- Mục tiêu (người dùng, 04/12): để chia sẻ cho cộng đồng, trang phải có **mọi học sinh đã ra ở JP**, không chỉ 216 em trong roster của người dùng, để ai cũng tự thêm học sinh của mình.
+- **`get_students.ps1`** (script ở gốc repo, không push):
+  - Tải `https://schaledb.com/data/en/students.min.json` về `_src/students_en.json`. File cũ được giữ lại kèm giờ chạy, không ghi đè.
+  - Lọc học sinh đã ra ở JP (`IsReleased[0]`). So tên với **5 mảng tier** trong `app.js` (từ `const SSP=[` đến `const WHY={`). Không dò cả file, vì phần còn lại có cả tên học sinh chỉ xuất hiện trong lịch banner (Urara).
+  - Ghi `_src/students_check.csv` (Id, Name, JP, Global, InApp, HasAvatar, HasPortrait, File) và `_src/students_missing.txt` (danh sách thiếu + avatar ở máy không khớp tên SchaleDB nào).
+  - Tải avatar `images/student/collection/<Id>.webp` và ảnh toàn thân `images/student/portrait/<Id>.webp` của học sinh còn thiếu vào **thư mục chờ** `_src/new/Avatar_Collection/`, `_src/new/Portrait_Full/`, đặt tên theo `avFile()` của web. Script không chép vào thư mục thật.
+  - **Bước 4 (thêm 04/12 tối):** ghi `_src/new_stat.txt` gồm mã `STAT` (vai trò, đạn, giáp, Striker/Special) và vị trí F/M/B của các em còn thiếu. Kèm **kiểm tra cách quy đổi**: so mã SchaleDB với `STAT` đang có trong app.js, và liệt kê giá trị SchaleDB chưa biết (in thành `?`, ví dụ tên SchaleDB của Corrosive / Composite).
+  - Lệnh chạy dùng đường dẫn đầy đủ (`-File "C:\…\get_students.ps1"`). Lệnh dạng `cd "…"; powershell …` hỏng khi dán vào cmd, vì cmd không hiểu `;`.
+- **Kết quả lần chạy 04/12 20:02:**
+  - SchaleDB có 283 mục JP. Script báo web khớp 217, nhưng thực tế web có 216 em: **Hoshino (Armed) có 2 Id** (10098, 10099; dạng Tank / Attacker). Vậy còn **thiếu 66 em**, tổng sau khi thêm là 282.
+  - Thứ tự `IsReleased` = [JP, Global, CN] **đúng**. 11 em JP only: Urara, Manami, Kokoro, Kotone, Anna, Tsumugi, Hifumi (Racing), Kasumi (Swimsuit), Erina, Azusa (Racing), Rana. 55 em còn lại đã có ở Global.
+  - ALIAS 0: không có avatar nào ở máy mang tên lạ, nên không có tên gọi khác cần ghép.
+  - Tải đủ 66 × 2 ảnh, 0 lỗi. 28 em trong số đó **web đã có sẵn ảnh** (dùng cho Banner).
+- **Người dùng chốt (04/12):**
+  - Ảnh: **chỉ chép ảnh còn thiếu** vào `Avatar_Collection/` và `Portrait_Full/` (robocopy `/XC /XN /XO`, không đè 28 ảnh có sẵn).
+  - Tier: 66 em mới vào **B–C**. Game8 JP tự xếp lại qua `data/tier.js` (khối `TD` trong app.js chuyển hàng theo Game8, cần có `STAT`). Game8 chặn trình duyệt của Dia (lỗi chứng chỉ), nên không tra tay.
+  - Roster của người dùng: 66 em mới mặc định **"Chưa có"**, để số liệu và kế hoạch UE của 216 em không đổi.
+- **Bẫy (04/12 tối):** robocopy Documents → thư mục của Dia **đè mất bản sửa của Dia** (`get_students.ps1`, `_TEAM_NOTES.md`, `HANDOFF.md`), vì bản trong Documents khác bản của Dia. Khi Dia đang có file sửa chưa đưa về Documents, **không chép Documents → Dia cả thư mục**. Script có thể chạy thẳng trong thư mục của Dia (`$PSScriptRoot`), không cần chép qua lại.
+- **Bước sau:** chạy script bản mới để có `_src/new_stat.txt`. Dia đọc phần kiểm tra quy đổi, rồi mới thêm 66 em vào `app.js` (BC, `STAT`, vị trí, mặc định "Chưa có").
+- **`new_stat.txt` (04/12 20:22):** mã quy đổi khớp **214/216** `STAT` đang có. 2 em lệch (Kei, Aris (Armed)) chỉ vì SchaleDB gọi giáp Composite là `CompositeArmor`, script chưa có trong bảng. Không em mới nào mang Composite. Không có đạn lạ.
+- **Đã thêm vào web (`app.js -all1`, 04/12):**
+  - `RNEW` (Set 66 tên, đặt ngay trước `const BC=[`): các em ngoài roster gốc. `BC` nối thêm `...[...RNEW].map(n=>[n,0])` (UE 0).
+  - `rOwn0(n)` (cạnh `RDEF`): mặc định "Có" = 0 cho em trong `RNEW`, 1 cho các em khác. `rget` dùng `o:r.o??rOwn0(n)`.
+  - `commit` của màn Roster: lưu `o` khi **khác mặc định của chính em đó** (`r.o!==rOwn0(n)`). Trước đây chỉ lưu `o:0`; nếu giữ nguyên cách cũ thì em mới đánh dấu "Có" sẽ bị mất sau khi tải lại trang.
+  - `STAT` và vị trí F/M/B: thêm 66 em, lấy y nguyên từ `new_stat.txt`.
+  - `index.html`: thêm 1 câu vào ghi chú màn Roster ("các em ngoài roster gốc mặc định là chưa có…").
+- **Ảnh hưởng tới các màn khác:** em mới có `STAT` nên ghi chú boss (`noteKeys`, dò theo `STAT`) giờ cũng nhận ra tên như Nagisa, Makoto, Toki, và in chip "chưa có · mượn". Tier list, kế hoạch UE và số liệu sảnh của người dùng không đổi, vì các em mới bị loại khỏi tier khi `o:0`.
+- Tên mới `RNEW`, `rOwn0`: đã tra CODEMAP, chưa có ở phạm vi ngoài cùng.
+
 ## Học sinh trong ghi chú boss: hàng chip dưới câu (Dia, 04/12/2026, `-chi3`)
 
 - Lỗi người dùng báo: ở Cơ chế boss, các mục Bắt buộc / Cẩn thận / Mẹo và Checklist chỉ có tên học sinh dạng chữ, không có ảnh, đạn, giáp.

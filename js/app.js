@@ -92,9 +92,14 @@ const A=[['Yuuka',3],['Momoi',3],['Utaha',3],['Koharu (Swimsuit)',2],['Serina',2
  ['Iroha',1],['Haruna (New Year)',1],['Toki (Armed)',1],['Mine (Pop Idol)',1],['Konoka',1],['Natsu',1],['Akane',1],['Shigure (Hot Spring)',1],['Hina',1],['Tsukuyo (Dress)',1],
  ...z('Noa|Kaede|Saki|Miyo|Reisa|Neru|Miyako|Miyako (Swimsuit)|Hinata|Tsukuyo|Kazusa|Natsu (Band)|Juri (Part-Timer)|Asuna (School)|Rabu|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Chinatsu (Hot Spring)|Serina (Christmas)|Nodoka (Hot Spring)|Ayane (Swimsuit)|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika'
   +'|Takane|Kasumi|Aoba|Saori (Dress)|Saori (Swimsuit)|Chiaki|Reijo|Meru|Nonomi (Swimsuit)|Miyu|Miyu (Swimsuit)|Hiyori (Swimsuit)|Toki (Bunny)|Kotama (Camp)|Sakurako|Yuzu (Maid)|Yuzu|Momoi (Maid)|Mimori (Swimsuit)|Otogi|Yukari (Swimsuit)|Chiaki (Swimsuit)|Tomoe')];
+// every other JP student (SchaleDB JP list, 04/12/2026), so anyone can mark their own roster: B–C until Game8 (data/tier.js)
+// ranks them, and "not owned" by default (rOwn0) so the owner's 216-student report stays the same
+const RNEW=new Set(('Azusa (Swimsuit)|Hina (Swimsuit)|Iori (Swimsuit)|Neru (Bunny)|Karin (Bunny)|Aru (New Year)|Mutsuki (New Year)|Marina|Izuna (Swimsuit)|Chise (Swimsuit)|Mari (Track)|Toki|Misaka Mikoto|Shokuhou Misaki|Kikyou|Ako (Dress)|Kayoko (Dress)|Kazusa (Band)|Yoshimi (Band)|Kirara|Marina (Qipao)|Noa (Pajamas)|Rei'
+ +'|Hasumi (Swimsuit)|Eri|Fuyu|Subaru|Eimi (Armed)|Rena|Nagusa (Swimsuit)|Shun (Swimsuit)|Shunling (Swimsuit)|Kisaki (Swimsuit)|Kokoro|Kotone|Anna|Tsumugi|Hifumi (Racing)|Manami|Hibiki (Cheer Squad)|Mashiro (Swimsuit)|Hatsune Miku|Hanae (Christmas)|Nagisa|Minori|Hinata (Swimsuit)'
+ +'|Makoto|Fubuki (Swimsuit)|Satsuki|Maki (Camp)|Izumi (New Year)|Sumire (Part-Timer)|Pina (Guide)|Niya|Kikyou (Swimsuit)|Ritsu|Yakumo|Yuzu (Armed)|Koyuki (Pajamas)|Mutsuki (Dress)|Kasumi (Swimsuit)|Erina|Azusa (Racing)|Urara|Saten Ruiko|Rana').split('|'));
 const BC=[['Hasumi (Track)',3],['Hifumi',2],['Mutsuki',2],['Midori',2],['Haruka',2],['Junko',2],['Mari',2],['Tsurugi',1],
  ...'Airi|Yoshimi|Momiji|Pina|Chinatsu|Chise|Hasumi|Akari|Fuuka|Ayane|Hanae|Shizuko|Suzumi|Sumire|Serika|Asuna (Bunny)|Kotori|Shimiko|Haruna|Hoshino'.split('|').map(n=>[n,1]),
- ...z('Izuna|Shun (Small)|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Sena|Juri|Hare|Mashiro|Renge|Kanna|Mina|Rumi|Ichika|Megu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hifumi (Swimsuit)|Nodoka|Shigure|Serika (New Year)|Hiyori|Saori|Umika|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Shiroko (Cycling)|Aris|Chihiro|Moe (Swimsuit)|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Fubuki|Michiru|Renge (Swimsuit)|Cherino (Hot Spring)|Saya (Casual)')];
+ ...z('Izuna|Shun (Small)|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Sena|Juri|Hare|Mashiro|Renge|Kanna|Mina|Rumi|Ichika|Megu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hifumi (Swimsuit)|Nodoka|Shigure|Serika (New Year)|Hiyori|Saori|Umika|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Shiroko (Cycling)|Aris|Chihiro|Moe (Swimsuit)|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Fubuki|Michiru|Renge (Swimsuit)|Cherino (Hot Spring)|Saya (Casual)'),...[...RNEW].map(n=>[n,0])];
 // why tier S / A students are strong (Game8 評価点, 30/11/2026)
 const WHY={
  'Yuuka (Track)':'EX dời cả đội trên vùng rộng và cấp khiên · BS giúp tự trụ · Rất hợp Goz và Shiro & Kuro',
@@ -210,8 +215,9 @@ const UEX=LS.get('ba_ue',{});
 // anything is removed; a student marked "not owned" (o:0) then leaves every tier list, so the whole report treats them as
 // not owned. Level / stars / skills: only what differs from "maxed" (Lv 90, 5★, skills 5/10/10/10) is stored.
 const RST=LS.get('ba_roster',{}),RDEF={o:1,s:5,l:90,k:[5,10,10,10]};
+const rOwn0=n=>RNEW.has(n)?0:1;
 const RALL=[SSP,SS,S,A,BC].flatMap((g,t)=>g.map(x=>[x[0],t,x[1]]));
-const rget=n=>{const r=RST[n]||{};return {o:r.o??1,s:r.s??5,l:r.l??90,k:Array.isArray(r.k)?r.k:RDEF.k};};
+const rget=n=>{const r=RST[n]||{};return {o:r.o??rOwn0(n),s:r.s??5,l:r.l??90,k:Array.isArray(r.k)?r.k:RDEF.k};};
 [SSP,SS,S,A,BC].forEach(g=>{for(let i=g.length;i--;)if(rget(g[i][0]).o===0)g.splice(i,1);});
 // role · ammo · armor · slot of every roster student (Blue Archive Wiki "Characters" table, 11/2026)
 // code: role T Tank / A Dealer / H Healer / S Support / X Tactical Support · ammo E P M S · armor l h s e c · 1 Striker / 0 Special
@@ -220,7 +226,12 @@ const STAT={};('Hina (Dress):AEe1|Hanako (Swimsuit):ASh1|Neru (School):APe1|Hosh
  +'|Tsubaki:TPs1|Koharu:HEh1|Iori:APh1|Aru:AEl1|Nozomi:ASl1|Maki:APl1|Rio (Armed):AEs1|Shun:AEl1|Kurumi:TEl1|Niko:SEe1|Makoto (Swimsuit):AMh1|Tsukuyo (Dress):TPl1|Yuuka (Track):TMs1|Mine:TEl1|Midori (Maid):ASl1|Cherino:APl1|Kanna (Swimsuit):SEl1|Ui:SEl1|Aris (Maid):AMl1|Atsuko:TEs1|Sakurako (Pop Idol):SEh1|Yuuka (Pajamas):TEh1|Sena (Casual):HSh1|Kanoe:TMh1|Haruka (Dress):AEl1|Haruka (New Year):SEl0|Takane:HMl1|Misaki (Swimsuit):AEs0'
  +'|Yuuka:TEh1|Momoi:APl1|Utaha:APh0|Koharu (Swimsuit):AMh1|Serina:HMl0|Eimi:TEl1|Hanako:HPs0|Mari:SMs0|Ibuki:SMh1|Hibiki:AEh0|Iroha:XMh0|Haruna (New Year):AEl1|Tsurugi:APh1|Toki (Armed):SPl1|Mine (Pop Idol):TEh1|Konoka:TMl1|Natsu:TMh1|Akane:SPl1|Kotama:SEl0|Shigure (Hot Spring):HPs0|Noa:SMs1|Kaede:SEs0|Saki:APs0|Miyo:SSe1|Reisa:TPh1|Neru:APl1|Miyako:TPh1|Miyako (Swimsuit):TEh1|Hinata:AMh1|Tsukuyo:TMl1|Kazusa:APh1|Natsu (Band):HEs1|Juri (Part-Timer):TMl1|Asuna (School):SEh1|Rabu:ASs1|Ui (Swimsuit):SPe1|Saki (Swimsuit):SEh1|Eimi (Swimsuit):SMs0|Chinatsu (Hot Spring):SMl1|Serina (Christmas):SPs1|Nodoka (Hot Spring):HEs0|Shizuko (Swimsuit):SMh0|Atsuko (Swimsuit):HSs0|Ayane (Swimsuit):XPl0|Akari (New Year):XMs0|Kirino (Swimsuit):SMh0|Karin (School):AEh0|Akane (School):AEl0|Ichika (Swimsuit):SSs0|Erika:SSl0|Tomoe (Qipao):SMs0|Saya (Casual):APs0'
  +'|Hasumi (Track):AMs1|Hifumi:SPl1|Mutsuki:AEl1|Midori:APl1|Haruka:TEl1|Kayoko:SEh1|Junko:APl1|Azusa:AEh1|Airi:SEl0|Yoshimi:APh0|Momiji:ASh1|Pina:APl1|Chinatsu:HPl0|Chise:AMh1|Hina:AEh1|Hasumi:APh1|Akari:AEh1|Fuuka:HEh0|Ayane:HPl0|Hanae:HEh0|Shizuko:SMs0|Suzumi:SEh1|Sumire:APs1|Serika:AEl1|Asuna (Bunny):SMl1|Kotori:SPl1|Shimiko:SEl0|Haruna:AMh1|Hoshino:TPh1'
- +'|Izuna:AMl1|Shun (Small):AEl1|Aoba:TSl1|Kirino:SEs1|Nonomi:APl1|Mimori:SMl1|Airi (Band):AEs1|Shiroko:AEl1|Asuna:AMl1|Saori (Swimsuit):AMh1|Sena:XMl0|Juri:SEl0|Hare:SEl0|Mashiro:AEh0|Renge:ASh1|Kanna:APh0|Chiaki:ASs1|Reijo:SMh1|Meru:APl1|Mina:SEh1|Rumi:HEh1|Nonomi (Swimsuit):AEs1|Ichika:ASh1|Megu:AEs1|Miyu:SPl1|Kotori (Cheer Squad):AEs1|Haruna (Track):HSh0|Wakamo (Swimsuit):APh1|Miyu (Swimsuit):AEl0|Akane (Bunny):AMh0|Izumi:AEl1|Junko (New Year):AMh1|Kaho:AMh1|Hiyori (Swimsuit):APh1|Hifumi (Swimsuit):XPh0|Toki (Bunny):AEl1|Kotama (Camp):SPh1|Sakurako:AMs1|Nodoka:SEh0|Shigure:AEh1|Serika (New Year):SPs0|Hiyori:SEl0|Yuzu (Maid):AEe0|Saori:AEs1|Umika:AMs1|Yuzu:APs1|Mimori (Swimsuit):SMs0|Saya:AEl0|Karin:APh0|Misaki:AEs1|Momoi (Maid):ASl1|Moe:APl0|Serika (Swimsuit):AMh0|Yukari:ASh1|Tsubaki (Guide):SPh0|Saori (Dress):ASl1|Shiroko (Cycling):AMh1|Aris:AMs1|Chihiro:APh0|Yukari (Swimsuit):APl1|Moe (Swimsuit):ASs1|Kasumi:ASh1|Nagusa:ASe1|Koyuki:AMh1|Utaha (Cheer Squad):AMs1|Izumi (Swimsuit):SEl1|Tsurugi (Swimsuit):AMs1|Tomoe:SPs1|Fubuki:APh1|Michiru:AMl1|Renge (Swimsuit):ASs1|Chiaki (Swimsuit):APh0|Otogi:AEs1|Cherino (Hot Spring):XEh0')
+ +'|Izuna:AMl1|Shun (Small):AEl1|Aoba:TSl1|Kirino:SEs1|Nonomi:APl1|Mimori:SMl1|Airi (Band):AEs1|Shiroko:AEl1|Asuna:AMl1|Saori (Swimsuit):AMh1|Sena:XMl0|Juri:SEl0|Hare:SEl0|Mashiro:AEh0|Renge:ASh1|Kanna:APh0|Chiaki:ASs1|Reijo:SMh1|Meru:APl1|Mina:SEh1|Rumi:HEh1|Nonomi (Swimsuit):AEs1|Ichika:ASh1|Megu:AEs1|Miyu:SPl1|Kotori (Cheer Squad):AEs1|Haruna (Track):HSh0|Wakamo (Swimsuit):APh1|Miyu (Swimsuit):AEl0|Akane (Bunny):AMh0|Izumi:AEl1|Junko (New Year):AMh1|Kaho:AMh1|Hiyori (Swimsuit):APh1|Hifumi (Swimsuit):XPh0|Toki (Bunny):AEl1|Kotama (Camp):SPh1|Sakurako:AMs1|Nodoka:SEh0|Shigure:AEh1|Serika (New Year):SPs0|Hiyori:SEl0|Yuzu (Maid):AEe0|Saori:AEs1|Umika:AMs1|Yuzu:APs1|Mimori (Swimsuit):SMs0|Saya:AEl0|Karin:APh0|Misaki:AEs1|Momoi (Maid):ASl1|Moe:APl0|Serika (Swimsuit):AMh0|Yukari:ASh1|Tsubaki (Guide):SPh0|Saori (Dress):ASl1|Shiroko (Cycling):AMh1|Aris:AMs1|Chihiro:APh0|Yukari (Swimsuit):APl1|Moe (Swimsuit):ASs1|Kasumi:ASh1|Nagusa:ASe1|Koyuki:AMh1|Utaha (Cheer Squad):AMs1|Izumi (Swimsuit):SEl1|Tsurugi (Swimsuit):AMs1|Tomoe:SPs1|Fubuki:APh1|Michiru:AMl1|Renge (Swimsuit):ASs1|Chiaki (Swimsuit):APh0|Otogi:AEs1|Cherino (Hot Spring):XEh0'
+ // the RNEW students: SchaleDB data (get_students.ps1 -> _src/new_stat.txt, 04/12/2026; its mapping matched 214/216 of the codes above)
+ +'|Azusa (Swimsuit):AMl1|Hina (Swimsuit):AEh1|Iori (Swimsuit):AEs1|Neru (Bunny):TEh1|Karin (Bunny):AMh1|Aru (New Year):APs1|Mutsuki (New Year):AMh1|Marina:TPl1|Izuna (Swimsuit):AMs1|Chise (Swimsuit):SMl1|Mari (Track):HMs1|Toki:AEe1|Misaka Mikoto:APh1|Shokuhou Misaki:SEh1|Kikyou:SSh1|Ako (Dress):SEs1|Kayoko (Dress):APl1'
+ +'|Kazusa (Band):AEs1|Yoshimi (Band):AEs1|Kirara:ASl1|Marina (Qipao):APh1|Noa (Pajamas):APl1|Rei:ASl1|Hasumi (Swimsuit):APl1|Eri:ASs1|Fuyu:SSs1|Subaru:AMs1|Eimi (Armed):AEl1|Rena:SEl1|Nagusa (Swimsuit):SEh1|Shun (Swimsuit):ASl1|Shunling (Swimsuit):ASl1|Kisaki (Swimsuit):SSe1|Kokoro:SMs1|Kotone:TEs1|Anna:APl1|Tsumugi:TPs1'
+ +'|Hifumi (Racing):AEs1|Manami:TSs1|Hibiki (Cheer Squad):AEl1|Mashiro (Swimsuit):AMl0|Hatsune Miku:SEl0|Hanae (Christmas):HMs0|Nagisa:AEh0|Minori:AEs0|Hinata (Swimsuit):AEl0|Makoto:APs0|Fubuki (Swimsuit):AEh0|Satsuki:AEh0|Maki (Camp):AEh0|Izumi (New Year):SEl0|Sumire (Part-Timer):SPl0|Pina (Guide):AEh0'
+ +'|Niya:ASh0|Kikyou (Swimsuit):SSh0|Ritsu:SMs0|Yakumo:SEl0|Yuzu (Armed):SMs0|Koyuki (Pajamas):SMl0|Mutsuki (Dress):AMh0|Kasumi (Swimsuit):SPs0|Erina:SSl0|Azusa (Racing):SEs0|Urara:SPs0|Saten Ruiko:APs0|Rana:XEs0')
  .split('|').forEach(p=>{const i=p.lastIndexOf(':'),c=p.slice(i+1);STAT[p.slice(0,i)]={r:c[0],a:c[1],m:c[2],k:c[3]==='1'};});
 STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
 // Game8 JP tiers kept fresh by GitHub (scripts/watch_tier.mjs -> data/tier.js, live once the owner merges its PR). Every roster
@@ -235,18 +246,22 @@ STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
   RALL.forEach(x=>{if(x[0] in TD&&TD[x[0]] in TI)x[1]=TI[TD[x[0]]];});}}
 // battle position (Blue Archive Wiki "Characters" table, 11/2026; wiki JP-style names mapped to the Global ones used here)
 {const P={F:'Neru (School)|Hoshino (Armed)|Hoshino (Swimsuit)|Mika (Swimsuit)|Mika|Tsubaki|Kurumi|Niko|Tsukuyo (Dress)|Yuuka (Track)|Mine|Atsuko|Yuuka (Pajamas)|Kanoe|Haruka (Dress)'
-  +'|Yuuka|Eimi|Tsurugi|Mine (Pop Idol)|Konoka|Natsu|Reisa|Neru|Miyako|Miyako (Swimsuit)|Tsukuyo|Natsu (Band)|Juri (Part-Timer)|Rabu|Haruka|Sumire|Hoshino|Izuna|Aoba|Airi (Band)|Rumi|Megu|Utaha (Cheer Squad)|Tsurugi (Swimsuit)|Michiru',
+  +'|Yuuka|Eimi|Tsurugi|Mine (Pop Idol)|Konoka|Natsu|Reisa|Neru|Miyako|Miyako (Swimsuit)|Tsukuyo|Natsu (Band)|Juri (Part-Timer)|Rabu|Haruka|Sumire|Hoshino|Izuna|Aoba|Airi (Band)|Rumi|Megu|Utaha (Cheer Squad)|Tsurugi (Swimsuit)|Michiru'
+  +'|Neru (Bunny)|Marina|Izuna (Swimsuit)|Marina (Qipao)|Kisaki (Swimsuit)|Kotone|Tsumugi|Manami',
  M:'Hanako (Swimsuit)|Aris (Armed)|Mari (Pop Idol)|Iroha (Swimsuit)|Shiroko*Terror|Kokona|Hikari|Satsuki (Swimsuit)|Hare (Camp)|Kayoko (New Year)|Seia|Seia (Swimsuit)|Suzumi (Magical)'
   +'|Nozomi|Rio (Armed)|Cherino|Kanna (Swimsuit)|Sakurako (Pop Idol)|Sena (Casual)|Takane|Momoi|Ibuki|Toki (Armed)|Akane|Noa|Hinata|Asuna (School)|Chinatsu (Hot Spring)|Serina (Christmas)'
   +'|Hifumi|Kayoko|Junko|Azusa|Chise|Akari|Suzumi|Serika|Asuna (Bunny)|Kirino|Mimori|Shiroko|Asuna|Saori (Swimsuit)|Chiaki|Reijo|Meru|Mina|Ichika|Junko (New Year)|Kaho|Toki (Bunny)'
-  +'|Kotama (Camp)|Sakurako|Shigure|Saori|Umika|Yuzu|Momoi (Maid)|Saori (Dress)|Shiroko (Cycling)|Moe (Swimsuit)|Kasumi',
+  +'|Kotama (Camp)|Sakurako|Shigure|Saori|Umika|Yuzu|Momoi (Maid)|Saori (Dress)|Shiroko (Cycling)|Moe (Swimsuit)|Kasumi'
+  +'|Azusa (Swimsuit)|Chise (Swimsuit)|Mari (Track)|Toki|Misaka Mikoto|Shokuhou Misaki|Ako (Dress)|Kayoko (Dress)|Yoshimi (Band)|Kirara|Noa (Pajamas)|Fuyu|Subaru|Rena|Kokoro|Anna|Hifumi (Racing)',
  B:'Cherino (Hot Spring)|Hina (Dress)|Kei|Kisaki|Rio|Nagisa (Swimsuit)|Himari (Armed)|Shiroko (Swimsuit)|Michiru (Dress)|Ibuki (Swimsuit)|Wakamo|Fuuka (New Year)|Aru (Dress)|Himari|Ako|Reisa (Magical)'
   +'|Koharu|Iori|Aru|Maki|Shun|Makoto (Swimsuit)|Midori (Maid)|Ui|Aris (Maid)|Haruka (New Year)|Misaki (Swimsuit)|Utaha|Koharu (Swimsuit)|Serina|Hanako|Mari|Hibiki|Iroha|Haruna (New Year)'
   +'|Kotama|Shigure (Hot Spring)|Kaede|Saki|Miyo|Kazusa|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Nodoka (Hot Spring)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Ayane (Swimsuit)|Akari (New Year)'
   +'|Kirino (Swimsuit)|Karin (School)|Akane (School)|Ichika (Swimsuit)|Erika|Tomoe (Qipao)|Saya (Casual)|Hasumi (Track)|Mutsuki|Midori|Airi|Yoshimi|Momiji|Pina|Chinatsu|Hina|Hasumi|Fuuka'
   +'|Ayane|Hanae|Shizuko|Kotori|Shimiko|Haruna|Shun (Small)|Nonomi|Sena|Juri|Hare|Mashiro|Renge|Kanna|Nonomi (Swimsuit)|Miyu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Miyu (Swimsuit)'
   +'|Akane (Bunny)|Izumi|Hiyori (Swimsuit)|Hifumi (Swimsuit)|Nodoka|Serika (New Year)|Hiyori|Yuzu (Maid)|Mimori (Swimsuit)|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Aris'
-  +'|Chihiro|Yukari (Swimsuit)|Nagusa|Koyuki|Izumi (Swimsuit)|Tomoe|Fubuki|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi'};
+  +'|Chihiro|Yukari (Swimsuit)|Nagusa|Koyuki|Izumi (Swimsuit)|Tomoe|Fubuki|Renge (Swimsuit)|Chiaki (Swimsuit)|Otogi'
+  +'|Hina (Swimsuit)|Iori (Swimsuit)|Karin (Bunny)|Aru (New Year)|Mutsuki (New Year)|Kikyou|Kazusa (Band)|Rei|Hasumi (Swimsuit)|Eri|Eimi (Armed)|Nagusa (Swimsuit)|Shun (Swimsuit)|Shunling (Swimsuit)|Hibiki (Cheer Squad)|Mashiro (Swimsuit)|Hatsune Miku|Hanae (Christmas)|Nagisa|Minori'
+  +'|Hinata (Swimsuit)|Makoto|Fubuki (Swimsuit)|Satsuki|Maki (Camp)|Izumi (New Year)|Sumire (Part-Timer)|Pina (Guide)|Niya|Kikyou (Swimsuit)|Ritsu|Yakumo|Yuzu (Armed)|Koyuki (Pajamas)|Mutsuki (Dress)|Kasumi (Swimsuit)|Erina|Azusa (Racing)|Urara|Saten Ruiko|Rana'};
  for(const k in P)P[k].split('|').forEach(n=>{if(STAT[n])STAT[n].p=k;});}
 // each form card: the student's facts with that form's single role
 for(const f in FORM){const s={...STAT[FORM[f][0]],r:FORM[f][1]};delete s.r2;STAT[f]=s;}
@@ -1427,7 +1442,7 @@ try{const y=sessionStorage.getItem('ba_y');if(y!==null){sessionStorage.removeIte
 // a link inside the student sheet (e.g. "sửa trong Roster") opens another screen: the sheet must not stay on top of it
 addEventListener('hashchange',()=>GM.classList.remove('on'));
 
-// ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of the 216 default students, then Save = reload =====
+// ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of every student (RALL), then Save = reload =====
 // D = the working copy (one entry per student, every field filled); only Save / Import write it to the browser.
 (function(){const L=document.getElementById('rlist');if(!L)return;
  const TN=['SS+','SS','S','A','B–C'],D={},dirty=new Set();
@@ -1464,7 +1479,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  // write a full roster (name -> {o,s,u,l,k}) to the browser: only differences from the defaults are kept, then reload
  const commit=M=>{const R={},U={...UEX};
   RALL.forEach(([n,,u0])=>{const r=M[n];if(!r)return;const d={};
-   if(r.o!==1)d.o=0;if(r.s!==5)d.s=r.s;if(r.l!==90)d.l=r.l;if(r.k.some((v,i)=>v!==RDEF.k[i]))d.k=r.k;
+   if(r.o!==rOwn0(n))d.o=r.o;if(r.s!==5)d.s=r.s;if(r.l!==90)d.l=r.l;if(r.k.some((v,i)=>v!==RDEF.k[i]))d.k=r.k;
    if(Object.keys(d).length)R[n]=d;if(r.u!==u0||n in UEX)U[n]=r.u;});
   if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
   dirty.clear();location.reload();};
