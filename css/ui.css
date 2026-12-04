@@ -1540,3 +1540,10 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
 @media (max-width:900px){
  .bgm-ctl:not(.open) .bgm-pop{opacity:0;pointer-events:none;transform:translateY(-4px)}
 }
+/* ===== TEMP perf test (05/12, Android lag while scrolling; js/boot.js reads ?t=): only active with ?t= in the link.
+   1 = no blur · 2 = no fixed backgrounds · 3 = Dock doesn't shrink · 4 = no Spine. REMOVE after the test. */
+html.t-1 *,html.t-1 *::before,html.t-1 *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.t-2 *{background-attachment:scroll!important}
+html.t-3 .dock,html.t-3 .dock *{transition:none!important}
+html.t-3 .dock.mini{transform:translateX(-50%)!important}
+html.t-4 :is(.l2d,#lobbyScene){display:none!important}
