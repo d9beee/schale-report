@@ -118,6 +118,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Vuốt mép để quay lại (điện thoại) | `===== swipe back` |
 | Sheet học sinh: kéo, 2 nấc, đóng | `===== student profile = iOS-style BOTTOM SHEET` |
 | Thay emoji bằng icon | `===== game icons instead of emoji` |
+| Ngôn ngữ VI / EN (nút trên thanh trên, từ điển tiếng Anh) | `js/i18n.js` · `data/en.js` (`t` = câu có sẵn, `p` = mẫu có số, `w` = từ lẻ) |
 | Thu gọn thành icon khi chật | `===== AUTO-COMPACT (desktop ≥901px)` |
 | Bàn phím, trình đọc màn hình | `===== ACCESSIBILITY (keyboard` |
 | Đặt mặt boss vào ô sảnh | `===== BOSS FACE BOXES` · `function fit(img)` |

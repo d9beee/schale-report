@@ -194,6 +194,8 @@ const WHY={
  'Serina (Christmas)':'Buffer Crit DMG hiếm ở slot Striker (EX + BS) · Không tăng tỉ lệ chí mạng nên hợp DPS luôn chí mạng (Mika, Saori) · Thay được Aru/Ako (Dress)',
  'Ichika (Swimsuit)':'EX 2 cost giảm kháng Crit DMG + gắn Focus Fire, rất hiếm · BS giảm thêm kháng chí mạng, cộng dồn với EX · Mạnh ở Goz, Yesod và Set'};
 
+// locale for dates and number grouping (Vietnamese by default, English when the page is switched to English)
+const LOC=window.LANG==='en'?'en-GB':'vi-VN';
 // saved progress (this browser only): UE overrides the player marked in the growth popup
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
@@ -857,8 +859,8 @@ if(LV)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find
 // modes shown as cards / ranked for the lobby: key -> card title, short label for text. Only TA and GA: Set belongs to
 // Final Restriction Release, a separate mode: it has its own lobby card (FRR / frrTile), its guide stays in Cơ chế boss
 const MODES=[['TA','TOTAL ASSAULT','Total Assault'],['GA','GRAND ASSAULT','Grand Assault']];
-const VN=d=>d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const dshort=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
+const VN=d=>d.toLocaleString(LOC,{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dshort=d=>d.toLocaleDateString(LOC,{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
 const left=ms=>{const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),z=s%60;
  return `${d} ngày ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(z).padStart(2,'0')}`};
 // src: the schedule to pick from (TA / GA by default, the Joint Firing Drill card passes JFD)
@@ -901,7 +903,7 @@ if(LV&&LV.jfd){LV.jfd.forEach(j=>{const t=j.t==='Destruction'?'Assault':j.t,o=JF
 // % from MTX (attacker ammo -> defender armor), students from your roster (owned, tier order, max 10).
 const bossAtk=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);return B&&AM[B.atk]?B.atk:'';};
 // short VN date for the one-line open → close row: "Th 3 01/12 09:00"
-const VNs=d=>{const p={};new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+const VNs=d=>{const p={};new Intl.DateTimeFormat(LOC,{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
  .formatToParts(d).forEach(x=>{p[x.type]=x.value;});return `${p.weekday} ${p.day}/${p.month} ${p.hour}:${p.minute}`;};
 // icon pills: armor list A (+ the boss ammo when the site knows it). sm = small frameless span for list rows that are links.
 // bk = boss key (popup picture + name); without a boss (JFD) the popup shows no picture
@@ -968,7 +970,7 @@ function renderLive(){const now=new Date();
    return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
    <span class="lrw"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b><span class="la">${pills(x.a,x.k,1)}</span></span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></a>`;}).join('')+'</div>';
- document.getElementById('lupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+ document.getElementById('lupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString(LOC,{timeZone:'Asia/Ho_Chi_Minh'});}
 renderLive();
 document.getElementById('lrf').addEventListener('click',renderLive);
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
@@ -1081,7 +1083,7 @@ const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av
 // daily timers in UTC: tickets reset 04:00 server (UTC+9) = 19:00 UTC; daily reward from 14:00 server = 05:00 UTC
 let PRW=LS.get('ba_pvp_rw','srv');
 function nextUTC(h,now){const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(t<=now)t.setUTCDate(t.getUTCDate()+1);return t;}
-const vnHM=d=>d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+const vnHM=d=>d.toLocaleTimeString(LOC,{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
 function renderPvp(){const now=new Date(),s=PVS,run=Math.floor((now-s.S)/864e5),pct=Math.min(100,Math.max(0,(now-s.S)/(s.E-s.S)*100));
  const rw=nextUTC(PRW==='srv'?5:14,now),tk=nextUTC(19,now),over=now>s.E;
  document.getElementById('pgrid').innerHTML=`
@@ -1100,7 +1102,7 @@ function renderPvp(){const now=new Date(),s=PVS,run=Math.floor((now-s.S)/864e5),
   <h3>Hồi vé lúc ${vnHM(tk)}</h3><div class="row">04:00 giờ server · nạp thêm 5 vé tốn 60 pyroxene</div>
   <div class="when">Hồi vé sau: <span class="cd pcd" data-t="${tk.getTime()}">${left(tk-now)}</span></div>
   <div class="row">Nhớ bấm nhận credit: kho credit PvP đầy ở 100.000.</div></div>`;
- document.getElementById('pupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+ document.getElementById('pupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString(LOC,{timeZone:'Asia/Ho_Chi_Minh'});}
 function renderPvpMeta(){const now=new Date(),s=PVS,N=PVN;
  const miss=[...new Set(PVM.flatMap(g=>g[1].map(x=>x[0])))].filter(n=>!(n in OWN)).map(n=>{
   const b=BAN.find(x=>x.E>=now&&x.st.some(z=>z[0]===n));return `<li>${pnm(n)} ${b?`· có banner Global <b>${dshort(b.S)} → ${dshort(b.E)}</b>`:'· chưa có banner trong lịch'}</li>`;}).join('');
@@ -1501,7 +1503,7 @@ new MutationObserver(()=>{const c=chTx();Chart.defaults.color=c;const o=chart.op
  if(box)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();get();}},{rootMargin:'300px'}).observe(box);}
 
 // ===== metrics + stop lanes from the (possibly edited) roster =====
-const fmt=n=>n.toLocaleString('vi-VN');
+const fmt=n=>n.toLocaleString(LOC);
 document.getElementById('m1').textContent=`${SSP.filter(x=>x[1]>=2).length} em đã có UE 2★ trở lên`;
 document.getElementById('m2').textContent=[...SSP,...SS].filter(x=>!x[1]).length;
 {const all=[SSP,SS,S,A,BC].flat(),z0=all.filter(x=>!x[1]).length;
@@ -1888,7 +1890,7 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
    return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
    <span class="lrw"><b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b><span class="la">${pills([x.a],x.k||x.n,1)}</span></span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></${tg}>`;}).join('')+'</div>';
- document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+ document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString(LOC,{timeZone:'Asia/Ho_Chi_Minh'});}
 // ===== Joint Firing Drill guide screen (#jfd, opened from the lobby card) =====
 // Terrain grade of every roster student: Blue Archive Wiki "Characters" table (read 24/11/2026), wiki names mapped to the Global
 // ones used here. 3 letters = Đô thị · Ngoài trời · Trong nhà (the table's three terrain columns, in that order).

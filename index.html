@@ -13,6 +13,8 @@
      in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
      Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
 <script>(function(){var R=document.documentElement,h,x=location.hash.slice(1);try{h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false})%24}catch(e){h=new Date().getHours()}
+var lg;try{lg=localStorage.getItem('lang')}catch(e){}
+window.LANG=lg==='en'?'en':'vi';R.lang=window.LANG;
 window.THC={light:'#6CC4FF',dark:'#1E222D'};R.dataset.theme=h>=6&&h<18?'light':'dark';if(!x||x==='home')R.classList.add('booting');
 var sch=document.createElement('meta');sch.name='color-scheme';sch.content=R.dataset.theme;document.head.append(sch);
 document.querySelector('meta[name="theme-color"]').content=THC[R.dataset.theme]})()</script>
@@ -47,6 +49,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <a class="res" href="#live" title="Total Assault"><i>⚔️</i><b id="rTA">TA</b></a>
     <a class="res" href="#banners" title="Banner nên quay tiếp theo"><i>🎟️</i><b id="rBan">Banner</b></a>
   </div>
+  <button class="tb-ic tb-lang" id="langBtn" type="button" aria-label="Chuyển sang tiếng Anh" title="English">EN</button>
   <button class="tb-ic" id="thm" type="button" aria-label="Đổi giao diện sáng/tối">
     <svg class="vi i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/><path d="M17 3.5l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="currentColor" opacity=".7"/></svg>
     <svg class="vi i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"/></g></svg>
@@ -534,5 +537,6 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
 <script src="js/bossfit.js?v=20261202-frr1-aud3c"></script>
+<script src="js/i18n.js?v=20261204-en1"></script>
 </body>
 </html>
