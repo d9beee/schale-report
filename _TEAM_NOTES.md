@@ -3,6 +3,32 @@
 Cập nhật lần cuối: 2026-11-28 (Asia/Saigon)
 Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Claude và Codex tiếp tục cùng một mạch.
 
+## Tier Game8: giữ tạm, người dùng chốt trong 1 tuần (Dia, 04/12/2026 tối)
+
+- Lý do xem lại: điều khoản Game8 (game8.jp/terms, điều 5 và 7) chỉ cho xem trên Game8, cấm sao chép / đăng lại. `watch_tier.mjs` tải trang tier mỗi ngày.
+- **Người dùng chốt (04/12 23:07):** **giữ nguyên** job tier Game8 (cả 66 em mới cũng lấy tier từ đây), không vội. Người dùng gửi thư xin phép Game8 (Dia soạn sẵn bản tiếng Nhật) và tự tìm hiểu nguồn khác, **trả lời trong khoảng 1 tuần (~11/12)**.
+- Phương án nếu bỏ Game8 (người dùng nghiêng về "cách 4"): tham khảo nhiều nguồn, người dùng + bạn bè chốt tier, Dia sửa `app.js` bằng tay. Trước khi bỏ cần: tier cho 66 em mới đã duyệt xong. Bộ dò học sinh mới (SchaleDB / API Joe's → Issue) là việc riêng, không dính điều khoản Game8, làm sau.
+- **Bẫy (04/12):** Dia từng làm luôn phần bỏ Game8 (xoá job tier, khối `TD`, `data/tier.js`) khi người dùng mới nói "tạm thời", rồi phải hoàn tác. Việc lớn như bỏ một nguồn dữ liệu: **hỏi lại trước khi sửa**.
+- 66 em mới lên đúng tier bằng cơ chế sẵn có: `data/tier.js` chứa tier của **mọi** học sinh Game8 ghép được tên (không chỉ roster). Em chưa có thì `RALL` vẫn nhận tier (nhãn ở màn Roster); tích "Có" thì khối `TD` chuyển em vào đúng hàng. Hai tên Game8 chưa ghép được qua API Joe's: シュエリン（水着）, シュン（水着） (Shunling / Shun (Swimsuit)), tạm ở B–C.
+
+## Bản quyền + Credits (Dia, 04/12/2026, `-lic1`)
+
+- Dòng bản quyền thu hẹp phạm vi: **code và chữ tiếng Việt © 2026 d9beee**; hình, icon, dữ liệu game thuộc NEXON Games / Yostar và các nguồn. Sửa ở comment đầu `index.html` + `<meta name="copyright">`, `/*!` đầu `app.js`, `boot.js`, `ui.css`, `base.css`. `SR_ID` và câu console giữ nguyên. README chưa đổi.
+- Thêm thẻ **"Credits & bản quyền"** (`#credits`) đầu `section#sources` (màn Học sinh): Blue Archive, SchaleDB, Joe's Blue Archive Tools, Game8 JP, Blue Archive Wiki, dòng icon pack "đang bổ sung" (chờ người dùng tìm tên tác giả; có thể chính là icon "Game Icons" của wiki). Chưa ghi công Spine `ws_2959842788` (có vẻ là Wallpaper Engine Workshop, chưa chắc).
+- Chân trang thêm "Code và chữ tiếng Việt © 2026 d9beee".
+- Mã cache: `base.css …-icf1-lic1`, `ui.css …-chi8-rst1-lic1`, `boot.js …-spn1-lic1`, `app.js …-all1-rst1-lic1`.
+
+## Roster cho người khác · vòng 1 (Dia, 04/12/2026, `-rst1`, làm lại)
+
+- Bản `-rst1` đầu tiên (đã được người dùng thử, chạy đúng) **bị mất** khi robocopy Documents → thư mục Dia chép đè cả thư mục. Làm lại theo đúng mô tả cũ, trên bản 282 em.
+- `RBASE` (cạnh `UEX`): `ba_rbase` = `'demo'` (roster mẫu của chủ trang) / `'empty'` (không ai, UE 0). Chưa chọn = `null`; trình duyệt đã có `ba_roster` hoặc `ba_ue` = `'demo'`, không bị hỏi. `html.rempty` khi roster trống. `rOwn0` trả 0 cho mọi em khi `'empty'`; UE gốc trong code về 0 (trừ em có trong `ba_ue`).
+- Popup lần đầu: dùng chung `#apop` (`apOpen`), 2 nút `data-rb` "Xem roster mẫu 216 em" / "Roster trống". Hiện sau màn tải (`lobbyready` + 0,7 s; dự phòng 31 s). Bấm × = tạm roster mẫu, lần sau hỏi lại. Code ở cuối khối ROSTER.
+- Màn Roster: nút **"Có hết"** / **"Bỏ hết"** (`#rall` / `#rnone`, chỉ các dòng đang hiện theo tìm + lọc); "Về mặc định" → **"Bắt đầu lại"** (xoá `ba_roster`, `ba_ue`, `ba_rbase`, tải lại, hỏi lại).
+- Sảnh: thông báo của chủ trang có class `.owner`, ẩn khi `html.rempty`; thay bằng `.notice.rhint` ("Roster của bạn đang trống" / "Roster của bạn: X học sinh", `#rhT`).
+- Máy tính Eligma: `planFor` chỉ lấy học sinh có trong `OWN`; không ai trong kế hoạch thì báo "Roster của bạn chưa có học sinh nào trong kế hoạch này". Eligma mặc định 0 khi roster trống (2.595 khi roster mẫu).
+- Còn treo: chữ "216 học sinh" ở Tier list và chân trang chưa ẩn khi roster trống.
+- Mã cache: `ui.css …-chi8-rst1`, `app.js …-all1-rst1`.
+
 ## Quy tắc giao diện (người dùng nhắc lần 3, 01/12/2026)
 
 - **Thông tin nhanh phải gói trong 1 màn, hạn chế cuộn (02/12/2026).** Chi tiết để trong popup / "Xem nhanh" / nút ?, không rải ra màn chính. Icon thay chữ khi icon đã đủ nghĩa: tên đầy đủ hiện ở nhãn vàng khi rê chuột (kiểu `.lpill::after`, giống nhãn trạng thái ngoài sảnh `#home .tile .ttag`), và vẫn có trong `aria-label`.

@@ -346,6 +346,10 @@ html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:f
  /* only the reading text that was set below 12px (11–11.5px); everything else already is ≥ 12px */
  :is(.boss .k,.armor .k,.grw small,.gsrc,.tierb,.slot,.res small){font-size:12px}
 }
+/* ===== TOUCH SCREENS: no page zoom (owner, 04/12/2026). Pinch / double-tap zoom scaled the whole page and left the fixed dock
+   and cards shifted. Fingers may only scroll; touch-action works down the whole tree, and elements that set their own
+   (Spine canvas: none) keep it. The iOS pinch itself is stopped in js/boot.js. */
+@media (pointer:coarse){html{touch-action:pan-x pan-y}}
 /* reduced motion (system setting): CSS animations and transitions finish at once (screen slide-in, sheet rise, tile hover,
    hearts, flashes...). Spine / Live2D characters are drawn by their own code and are not changed here. */
 @media (prefers-reduced-motion: reduce){

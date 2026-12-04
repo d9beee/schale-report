@@ -1037,8 +1037,14 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
    whole screen like a cover background; one frosted-glass card per location, its tail on the building. The map square is
    W = max(width, height) of the frame and is slid so the point (--fx, --fy) sits in the middle, never showing its own edge.
    All card sizes follow W (--fz = W/100), so the cards stay on their buildings at every window size. js: jfdMap / jfdPop */
-#s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(100dvh - var(--tb,56px));min-height:320px;margin:0;
+#s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(100lvh - var(--tb,56px));min-height:320px;margin:0;
  border-radius:0;background:#9fd3f5;--fx:.43;--fy:.52}
+/* the map is the whole screen, so the page under it must not scroll (bug 04/12, iPhone: dragging showed bare page below the map
+   and moved Safari's bars). Height = the LARGE viewport (lvh): the map also fills the strip under Safari's floating bottom bar,
+   whether the bar is big or small. Scroll locked on body only (overflow:hidden on html keeps iOS on the small viewport), and no
+   rubber-band bounce while the map is open. */
+body:has(#s-jfd.screen.on){overflow:hidden}
+html:has(#s-jfd.screen.on){overscroll-behavior:none}
 /* the map IS the screen (owner 04/12): no room picture behind, no side cast, no panel padding / width cap / glass around it */
 #s-jfd.screen{background:none!important;padding:0!important}
 /* block (not the cast + pane grid) ONLY while open: an unscoped display:block kept the map under every screen (bug 04/12) */
@@ -1089,6 +1095,14 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
  #s-jfd .jl1{--x:.2}#s-jfd .jl3{--x:.64}
  /* card is only ~7 fz wide inside here: "COMING" at 2.2 fz spilled out (bug 04/12) */
  #s-jfd .jcard.cs i{font-size:calc(var(--fz) * 1.45)}
+ /* cards were ~11% of the map = ~80px on an iPhone: "Shooti / ng Drill" split mid-word and "Thông tin" ran out of the card
+    (bug 04/12). Width now follows the SCREEN width: 26% each, so the 3 cards side by side keep a gap of ~20px between them
+    (middle card nudged left to make that room) and never touch the screen edge (the 8px clamp in .jloc) */
+ #s-jfd .jmap-in{--cw:min(26cqw,calc(var(--W) * .2))}
+ #s-jfd .jl2{--x:.44}
+ /* words wrap between words only (the phone anti-cut rule lets text break anywhere, that is what split "Shooting") */
+ #s-jfd .jcard :is(b,i,.jinfo){overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+ #s-jfd .jinfo{width:auto!important;min-width:86%;max-width:100%;white-space:nowrap;font-size:12.5px!important}
 }
 /* season popup (js jfdPop) inside the shared matchup popup #apop: its header / date band / section titles come from that popup;
    only the rule rows are new = game icon + plain text, the same glass row as the matchup bars */

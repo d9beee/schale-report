@@ -19,3 +19,9 @@
  const spine=new Promise(r=>window.lobbyReady?r():addEventListener('lobbyready',r,{once:true}));
  Promise.all([spine,once]).then(()=>requestAnimationFrame(off));
 })();
+// ===== TOUCH SCREENS: no pinch zoom (owner, 04/12/2026: zooming broke the layout, dock + cards slid left). iOS Safari ignores
+// user-scalable=no, so its pinch is cancelled here: Safari's own gesture events + any two-finger move. One-finger gestures
+// (scroll, lobby pat / poke / pinch-the-cheek drag, edge swipe back) are untouched. Desktop browser zoom (Ctrl +) is not touched.
+if(matchMedia('(pointer:coarse)').matches){const no=e=>e.preventDefault();
+ ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)no(e);},{passive:false});}
