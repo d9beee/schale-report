@@ -1,4 +1,4 @@
-/*! Schale Report · © 2026 d9beee · All rights reserved. */
+/*! Schale Report · code © 2026 d9beee · All rights reserved. Game images and icons belong to their owners (NEXON Games / Yostar). */
 // ===== BOOT SCREEN: flat theme colour + flipping SCHALE logo while the lobby + its Spine load, then the 0.25s CRT switch-off (css/ui.css "BOOT SCREEN").
 // html.booting is already set by the small script in <head> (before first paint), only when the page
 // opens on the lobby; a deep link like #tier has no .booting, so the screen is removed at once.

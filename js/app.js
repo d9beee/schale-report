@@ -1,4 +1,5 @@
-/*! Schale Report · © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved. Do not copy or republish without permission. */
+/*! Schale Report · code & Vietnamese text © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved; do not copy or republish this code without permission.
+    Game images, icons and game data belong to their owners (NEXON Games / Yostar · Blue Archive) and the sources in the page credits. */
 // authorship stamp: shown once in the browser console, and SR_ID stays in any copy of this file
 const SR_ID='SR-d9beee-2026-11';console.info('%cSchale Report%c © 2026 d9beee · '+SR_ID,'font-weight:700;color:#2D69F6','');
 // ===== sound priority: every voice clip (new Audio) is tagged with the screen it was started on. Opening another screen fades the
