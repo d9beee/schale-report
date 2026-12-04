@@ -210,12 +210,16 @@ const WHY={
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const UEX=LS.get('ba_ue',{});
-[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>{if(x[0] in UEX)x[1]=UEX[x[0]]}));
+// roster base, chosen once on the first visit (popup in the ROSTER block): 'demo' = the owner's roster written in this code,
+// 'empty' = nobody owned and no UE until the visitor marks them. A browser that already saved roster / UE edits = 'demo', never asked.
+const RBASE=LS.get('ba_rbase',null)||(LS.get('ba_roster',null)||LS.get('ba_ue',null)?'demo':null);
+document.documentElement.classList.toggle('rempty',RBASE==='empty');
+[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>{x[1]=x[0] in UEX?UEX[x[0]]:RBASE==='empty'?0:x[1];}));
 // roster edits from the Roster screen (this browser only). RALL = the full default roster [name, tier index, UE] taken before
 // anything is removed; a student marked "not owned" (o:0) then leaves every tier list, so the whole report treats them as
 // not owned. Level / stars / skills: only what differs from "maxed" (Lv 90, 5★, skills 5/10/10/10) is stored.
 const RST=LS.get('ba_roster',{}),RDEF={o:1,s:5,l:90,k:[5,10,10,10]};
-const rOwn0=n=>RNEW.has(n)?0:1;
+const rOwn0=n=>RBASE==='empty'||RNEW.has(n)?0:1;
 const RALL=[SSP,SS,S,A,BC].flatMap((g,t)=>g.map(x=>[x[0],t,x[1]]));
 const rget=n=>{const r=RST[n]||{};return {o:r.o??rOwn0(n),s:r.s??5,l:r.l??90,k:Array.isArray(r.k)?r.k:RDEF.k};};
 [SSP,SS,S,A,BC].forEach(g=>{for(let i=g.length;i--;)if(rget(g[i][0]).o===0)g.splice(i,1);});
@@ -1476,6 +1480,11 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   el.classList.toggle('hide',!ok);});};
  q.addEventListener('input',show);
  document.getElementById('rfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.f;FB.forEach(x=>x.classList.toggle('on',x===b));show();});
+ // "Có hết" / "Bỏ hết": every row the search + filter currently shows (so "Swimsuit" + Có hết marks that group only)
+ const setAll=o=>{L.querySelectorAll('.rr:not(.hide)').forEach(el=>{const n=el.dataset.n,r=D[n];if(r.o===o)return;
+  r.o=o;el.querySelector('[data-k=o]').checked=!!o;el.classList.toggle('off',!o);el.classList.add('ed');dirty.add(n);});count();};
+ document.getElementById('rall').addEventListener('click',()=>setAll(1));
+ document.getElementById('rnone').addEventListener('click',()=>setAll(0));
  // write a full roster (name -> {o,s,u,l,k}) to the browser: only differences from the defaults are kept, then reload
  const commit=M=>{const R={},U={...UEX};
   RALL.forEach(([n,,u0])=>{const r=M[n];if(!r)return;const d={};
@@ -1500,12 +1509,27 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   if(!hit)throw 0;
   if(confirm(`File có ${hit} học sinh khớp với roster. Thay roster trên máy này bằng file?`))commit(M);
  }).catch(()=>alert('File không đọc được. Hãy chọn file .json được xuất từ nút "Xuất file".'));});
+ // start over: saved roster, UE and the demo / empty choice all go, so the first-visit question comes back
  document.getElementById('rreset').addEventListener('click',()=>{
-  if(!confirm('Về roster mặc định? Mọi chỉnh sửa roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước).'))return;
-  try{localStorage.removeItem('ba_roster');localStorage.removeItem('ba_ue');}catch(e){}dirty.clear();location.reload();});
+  if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi bạn muốn xem roster mẫu hay roster trống.'))return;
+  try{['ba_roster','ba_ue','ba_rbase'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
  // leaving with unsaved edits asks first
  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue='';}});
- count();})();
+ count();
+ // newcomer hint on the lobby: how many students the visitor has marked so far
+ const own=Object.keys(OWN).length,hT=document.getElementById('rhT');if(hT&&own)hT.textContent=`Roster của bạn: ${own} học sinh`;
+ // first visit (no choice yet): ask once, after the boot screen is gone. Closing with × keeps the demo for now and asks next visit
+ if(RBASE)return;let asked=0;
+ const ask=()=>{if(asked++)return;apOpen(`<div class="aph"><div><small>Chào Sensei</small><h4 id="apT">Bạn muốn xem roster nào?</h4></div></div>
+  <p class="rwtx">Trang đang hiện roster mẫu <b>${RALL.length-RNEW.size} học sinh</b> của chủ trang. Chọn <b>Roster trống</b> để bắt đầu từ 0 rồi tự đánh dấu học sinh bạn có trong màn Roster; mọi màn sẽ tính theo roster của bạn.</p>
+  <p class="rwtx">Lựa chọn chỉ lưu trên trình duyệt này. Đổi lại lúc nào cũng được bằng nút "Bắt đầu lại" trong màn Roster.</p>
+  <div class="bnav rwel"><button type="button" data-rb="demo">Xem roster mẫu ${RALL.length-RNEW.size} em</button><button type="button" class="go" data-rb="empty">Roster trống</button></div>`,null);};
+ apop.addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(!b)return;
+  if(!LS.set('ba_rbase',b.dataset.rb)){alert('Trình duyệt đang chặn lưu dữ liệu, nên lựa chọn không được lưu.');return;}
+  if(b.dataset.rb==='empty')location.reload();else apClose();});
+ const later=()=>setTimeout(ask,700);
+ if(document.documentElement.classList.contains('booting')){addEventListener('lobbyready',later,{once:true});setTimeout(ask,31000);}else later();
+})();
 
 // search + filters (role, ammo, armor, slot, position): OR inside one row, AND between rows; empty tiers fold away
 const FSEL={r:new Set(),a:new Set(),m:new Set(),k:new Set(),p:new Set()};
@@ -1565,15 +1589,16 @@ const CUM=[0,900,1500,2400,3400];
 const PLAN=[['Seia',1,'trước Grand Assault Binah (1/12)'],['Kayoko (New Year)',1,'trước Perorodzilla (15/12)'],['Kokona',2,'healer chính'],
  ['Neru (School)',4,'+10% damage khắc hệ'],['Hina (Dress)',4,'+10% damage khắc hệ'],['Hanako (Swimsuit)',4,'+10% damage khắc hệ'],['Mika',4,'+10% damage khắc hệ'],
  ['Aru (Dress)',1,'buffer Striker'],['Seia (Swimsuit)',1,'buffer Striker']];
+// only students in the player's roster (OWN): a plan step for someone they don't have can't be done
 function planFor(eli){let left=eli,blocked=false;
- const rows=PLAN.map(([n,t,why])=>{const cur=OWN[n]||0;
+ const rows=PLAN.filter(([n])=>n in OWN).map(([n,t,why])=>{const cur=OWN[n]||0;
   if(cur>=t)return {n,t,why,st:'done',cost:0};
   const cost=CUM[t]-CUM[cur];
   if(!blocked&&left>=cost){left-=cost;return {n,t,why,st:'ok',cost};}
   const short=blocked?0:cost-left;blocked=true;return {n,t,why,st:short?'short':'wait',cost,short};});
  return {rows,left};}
 const eliIn=document.getElementById('eli'),pyrIn=document.getElementById('pyr');
-eliIn.value=LS.get('ba_eli',2595);pyrIn.value=LS.get('ba_pyr','');
+eliIn.value=LS.get('ba_eli',RBASE==='empty'?0:2595);pyrIn.value=LS.get('ba_pyr','');
 // raising a UE level spends Eligma: ask how much was used (default = the plan's max; less if the student's own shards
 // covered part of it) and take it off the saved stock before the page reloads. false = the player cancelled
 const spendEli=(n,t)=>{const cur=OWN[n]||0;if(t<=cur)return true;const max=CUM[t]-CUM[cur];
@@ -1586,7 +1611,7 @@ function renderCalc(){const eli=Math.max(0,+eliIn.value||0),pyr=Math.max(0,+pyrI
  const todo=p.rows.filter(r=>r.st!=='done'),fin=p.rows.filter(r=>r.st==='done');
  document.getElementById('cplan').innerHTML=(todo.length?todo.map((r,i)=>`<div class="calc-row ${r.st}"><span class="i">${i+1}</span>
   <div><span class="n">${r.n} → UE ${r.t}★</span><small>${r.why} · tối đa ${fmt(r.cost)} Eligma</small></div>
-  <span class="k">${r.st==='ok'?'Nâng được':r.st==='short'?`Thiếu ${fmt(r.short)}`:'Chờ'}</span></div>`).join(''):'<p class="lnote">Đã nâng xong mọi bước trong kế hoạch.</p>')
+  <span class="k">${r.st==='ok'?'Nâng được':r.st==='short'?`Thiếu ${fmt(r.short)}`:'Chờ'}</span></div>`).join(''):`<p class="lnote">${p.rows.length?'Đã nâng xong mọi bước trong kế hoạch.':'Roster của bạn chưa có học sinh nào trong kế hoạch này.'}</p>`)
   +(fin.length?`<p class="lnote">✓ Đã xong: ${fin.map(r=>`${r.n} UE ${r.t}★`).join(', ')}</p>`:'');
  const nOk=p.rows.filter(r=>r.st==='ok').length;
  document.getElementById('csum').innerHTML=`Với <b>${fmt(eli)}</b> Eligma: nâng được <b>${nOk}</b> bước, còn dư <b>${fmt(p.left)}</b>.`;

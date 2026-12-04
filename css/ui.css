@@ -1214,6 +1214,12 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg){background:rgba(255,255,255,.08)!i
 .rr .rsk{display:flex;flex-wrap:wrap;gap:6px}
 html[data-theme=dark] .rr{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 @media (max-width:900px){.rr{grid-template-columns:repeat(4,auto);justify-content:start}.rr :is(.rn,.rsk){grid-column:1/-1}}
+/* Roster round 1: empty roster (html.rempty, js RBASE) hides the owner's own lobby notice and shows the newcomer hint instead;
+   first-visit choice popup = the shared #apop card with two buttons */
+html:not(.rempty) #home .rhint,html.rempty #home .notice.owner{display:none!important}
+.rwel{flex-wrap:wrap;justify-content:flex-start!important;gap:8px!important;margin-top:var(--s3)}
+.rwel button{flex:1 1 200px}
+.apb .rwtx{margin:0 0 8px;font-size:var(--fs-sm);line-height:1.5;color:var(--ink)}
 /* lobby cards Banner / PvP / Kế hoạch UE had only the portrait on glass: each now gets the room of the screen it opens
    (PvP = Momoka's Week_Bg, UE = Aoi's GSC lobby, Banner = the wiki's convenience store BG_Convenience, Sora's Angel 24,
    night version in dark mode; fetched by get_bg_shop.ps1). Drawn on a layer

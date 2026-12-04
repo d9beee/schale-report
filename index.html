@@ -26,7 +26,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -95,7 +95,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.5" r="1.8" fill="#5b6b82"/></svg>
         <span class="tlab"><b>Final Restriction Release</b><small></small></span></a>
     </div>
-    <section class="notice">
+    <section class="notice owner">
       <div class="nhead"><span class="ntag">Thông báo</span><span class="kicker">Schale Tactical Report · 17/11/2026</span></div>
       <h2>216 học sinh, có <em>15/16 SS+</em>. Giờ chỉ cần tiêu Eligma cho đúng.</h2>
       <p class="lede"><strong>Bạn không cần quay gacha thêm. Bạn đã nâng xong Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ và Hare (Camp) lên UE 1★.</strong> Với 2.595 Eligma còn lại, nên chi theo đúng lịch raid sắp tới: Seia UE 1★ trước Grand Assault Binah (1/12), Kayoko (New Year) UE 1★ trước Perorodzilla (15/12), rồi Kokona UE 2★. Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE.</p>
@@ -106,6 +106,12 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
       </div>
       <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ ở cuối màn Học sinh.</p>
+    </section>
+    <!-- newcomer hint: replaces the owner's notice above when the visitor chose an empty roster (html.rempty, js RBASE) -->
+    <section class="notice rhint">
+      <div class="nhead"><span class="ntag">Bắt đầu</span><span class="kicker">Roster của bạn</span></div>
+      <h2 id="rhT">Roster của bạn đang trống</h2>
+      <p class="lede">Vào <a href="#roster"><strong>Roster</strong></a>, đánh dấu "Có" cho học sinh bạn đang có rồi bấm <strong>Lưu</strong>. Tìm theo tên rồi bấm "Có hết" để đánh dấu cả nhóm cho nhanh. Tier list, đội hình boss và kế hoạch UE sẽ tính theo roster của bạn.</p>
     </section>
     <!-- authorship line, like the game's version text in a lobby corner (css: #home .cred) -->
     <p class="cred">Schale Report · © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a> · dự án fan</p>
@@ -387,9 +393,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <input id="rq" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit)">
       <div class="filters" id="rfil"><button type="button" class="on" data-f="all">Tất cả</button><button type="button" data-f="no">Chưa có</button><button type="button" data-f="noue">Chưa UE</button><button type="button" data-f="ed">Đã sửa</button></div>
     </div>
-    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rreset">Về mặc định</button>
+    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
-    <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào.</p>
+    <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu và hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.</p>
     <div class="rlist" id="rlist"></div>
   </section>
   </div>
@@ -538,7 +544,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1-rst1"></script>
 <script src="js/icons.js?v=20261203-jfd1-icf1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
