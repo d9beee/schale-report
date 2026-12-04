@@ -24,4 +24,10 @@
 // (scroll, lobby pat / poke / pinch-the-cheek drag, edge swipe back) are untouched. Desktop browser zoom (Ctrl +) is not touched.
 if(matchMedia('(pointer:coarse)').matches){const no=e=>e.preventDefault();
  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
- document.addEventListener('touchmove',e=>{if(e.touches.length>1)no(e);},{passive:false});}
+ // Joint Firing Drill = one full-screen map: the page under it must not scroll at all. iOS Safari ignores overflow:hidden for
+ // finger scrolling (bug 04/12: the top bar slid away and bare page showed under the map), so the drag is cancelled here.
+ // Popups that scroll on their own (season popup #apop, student sheet #gm, help #hpop) still scroll; taps are untouched.
+ const jfd=()=>document.querySelector('#s-jfd.screen.on');
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1||(jfd()&&!e.target.closest('#apop,#gm,#hpop')))no(e);},{passive:false});
+ // opening the map from a scrolled screen: start at the top, so the top bar shows and the map fills the rest
+ addEventListener('hashchange',()=>setTimeout(()=>{if(jfd())scrollTo(0,0);},0));}
