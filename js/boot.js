@@ -35,6 +35,3 @@ if(matchMedia('(pointer:coarse)').matches){const no=e=>e.preventDefault();
  // opening the map from a scrolled screen: start at the top, so the top bar shows and the map fills the rest. INSTANT jump:
  // a plain scrollTo follows html{scroll-behavior:smooth}, so the map glided down from above instead of the usual open (bug 05/12)
  addEventListener('hashchange',()=>setTimeout(()=>{if(jfd())scrollTo({top:0,left:0,behavior:'instant'});},0));}
-// ===== TEMP perf test (05/12, Android lag while scrolling): ?t=1234 in the link switches off 1 blur · 2 fixed backgrounds ·
-// 3 Dock shrink · 4 Spine (css/ui.css "TEMP perf test"). REMOVE after the test.
-{const t=new URLSearchParams(location.search).get('t')||'';[...t].forEach(d=>'1234'.includes(d)&&document.documentElement.classList.add('t-'+d));}
