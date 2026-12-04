@@ -1049,6 +1049,19 @@ body:has(#s-jfd.screen.on) #app{max-height:calc(var(--rbh,100lvh) - var(--tb,56p
 html:has(#s-jfd.screen.on){overscroll-behavior:none}
 /* a popup that scrolls inside (season info, student sheet, help) never hands the scroll on to the page behind it */
 #apop .apb,#gm .gpane,#hpop{overscroll-behavior:contain}
+/* iOS 26 Safari frosts + lightens whatever lies under its floating bottom bar, and that frost starts on a hard line just under the
+   Dock (owner 05/12: "khó chịu"). A web page can't switch Safari's effect off, so the map does the same thing itself, gradually:
+   a progressive blur + light tint that starts ~170px above the bottom edge and is full strength where Safari's own frost begins,
+   so the line melts into a fade. Part of the map (not fixed: iOS clips fixed layers above the toolbar), under the cards, no taps. */
+@media (max-width:900px){
+ #s-jfd .jmap::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;
+  height:calc(170px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%)}
+ html[data-theme=dark] #s-jfd .jmap::after{background:linear-gradient(180deg,rgba(20,22,40,0),rgba(20,22,40,.34))}
+ #s-jfd .jmap-in{z-index:0}
+}
 /* the map IS the screen (owner 04/12): no room picture behind, no side cast, no panel padding / width cap / glass around it */
 #s-jfd.screen{background:none!important;padding:0!important}
 /* block (not the cast + pane grid) ONLY while open: an unscoped display:block kept the map under every screen (bug 04/12) */
