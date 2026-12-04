@@ -780,6 +780,11 @@ html[data-theme=dark] .topbar{background:rgba(20,22,40,.94)!important;box-shadow
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .live,:is(#s-raid,#s-task,.screen[data-cast]) .pane>.block{background:rgba(255,255,255,.9)!important}
  html[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pane>.block){background:rgba(24,26,46,.92)!important}}
+/* LITE MODE (html.lite, js/boot.js: a touch device that drops under 45 fps while scrolling): the same near-solid panes as the
+   no-blur fallback above, on every glass surface, so nothing re-blurs the page while it moves. Look = the existing fallback, no new style */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pane>.block,.dock,.apb){background:rgba(255,255,255,.9)!important}
+html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pane>.block,.dock,.apb){background:rgba(24,26,46,.92)!important}
 /* ===== PHONE ANTI-CUT (≤900px only, desktop untouched): nothing may be wider than the screen. Every grid / flex child may shrink
    (min-width:0), multi-column blocks stack, cards grow with their text instead of keeping a fixed height, long words wrap. ===== */
 @media (max-width:900px){
@@ -1546,7 +1551,8 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
    being fixed. The lobby sky is the screen's own gradient: drawn once, one device screen tall (--rbh, like #roomBg), and the
    page below it takes the gradient's last colour, so it looks the same as the fixed version but costs nothing while scrolling. */
 @media (pointer:coarse){
- .screen{background-attachment:scroll!important}
+ /* EVERY element, like the ?t=2 test (pf2 only covered .screen and stayed laggy). iOS already ignores fixed, so iPhone looks the same */
+ *,*::before,*::after{background-attachment:scroll!important}
  #home.screen{background-size:100% var(--rbh,100lvh)!important;background-repeat:no-repeat!important;background-color:#6ec0ea}
  #home.screen:not(:has(.cast.day)){background-color:#0b1030}
 }

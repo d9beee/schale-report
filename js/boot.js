@@ -35,3 +35,18 @@ if(matchMedia('(pointer:coarse)').matches){const no=e=>e.preventDefault();
  // opening the map from a scrolled screen: start at the top, so the top bar shows and the map fills the rest. INSTANT jump:
  // a plain scrollTo follows html{scroll-behavior:smooth}, so the map glided down from above instead of the usual open (bug 05/12)
  addEventListener('hashchange',()=>setTimeout(()=>{if(jfd())scrollTo({top:0,left:0,behavior:'instant'});},0));}
+// ===== LITE MODE (owner 05/12): a touch device that can't keep up while scrolling gets html.lite = no blur, near-solid glass
+// (css/ui.css "LITE MODE"). Measured on the real device: two 1-second scroll samples in a row under 45 fps, starting 4 s after
+// load (images settled). Kept for this visit only (sessionStorage), so a one-off slow moment (Low Power Mode, busy phone) is
+// forgotten next time. Testing: ?lite=1 forces it on, ?lite=0 keeps it off.
+(()=>{const R=document.documentElement,K='ba_lite',q=new URLSearchParams(location.search).get('lite'),on=()=>R.classList.add('lite');
+ let s=null;try{s=sessionStorage.getItem(K);}catch(e){}
+ if(q==='1'||(q!=='0'&&s==='1')){on();return;}
+ if(q==='0'||!matchMedia('(pointer:coarse)').matches)return;
+ let bad=0,run=0;
+ const sc=()=>{if(run||document.hidden)return;run=1;let n=0,t0=0;
+  const f=t=>{if(!t0)t0=t;else n++;if(t-t0<1000){requestAnimationFrame(f);return;}run=0;
+   if(n*1000/(t-t0)>=45){bad=0;return;}
+   if(++bad<2)return;on();removeEventListener('scroll',sc);try{sessionStorage.setItem(K,'1');}catch(e){}};
+  requestAnimationFrame(f);};
+ addEventListener('load',()=>setTimeout(()=>addEventListener('scroll',sc,{passive:true}),4000));})();
