@@ -1037,14 +1037,18 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
    whole screen like a cover background; one frosted-glass card per location, its tail on the building. The map square is
    W = max(width, height) of the frame and is slid so the point (--fx, --fy) sits in the middle, never showing its own edge.
    All card sizes follow W (--fz = W/100), so the cards stay on their buildings at every window size. js: jfdMap / jfdPop */
-#s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(100lvh - var(--tb,56px));min-height:320px;margin:0;
+#s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(var(--rbh,100lvh) - var(--tb,56px));min-height:320px;margin:0;
  border-radius:0;background:#9fd3f5;--fx:.43;--fy:.52}
-/* the map is the whole screen, so the page under it must not scroll (bug 04/12, iPhone: dragging showed bare page below the map
-   and moved Safari's bars). Height = the LARGE viewport (lvh): the map also fills the strip under Safari's floating bottom bar,
-   whether the bar is big or small. Scroll locked on body only (overflow:hidden on html keeps iOS on the small viewport), and no
-   rubber-band bounce while the map is open. */
+/* the map is the whole screen, fitted to it EXACTLY like the lobby scene (#lobbyScene): --rbh = the phone screen in pixels (js
+   "phone room backdrop", re-read only on rotation), so Safari's bars growing / shrinking never resize it, and the map also fills
+   the strip under the floating bottom bar. Nothing may sit below it (bug 04/12, iPhone: dragging scrolled the page, the top bar
+   slid away, bare page showed under the map): while it is open the page area is cut to the map's height, body does not scroll
+   (not html: overflow:hidden there keeps iOS on the small viewport), no rubber-band; js/boot.js also cancels the drag itself. */
 body:has(#s-jfd.screen.on){overflow:hidden}
+body:has(#s-jfd.screen.on) #app{max-height:calc(var(--rbh,100lvh) - var(--tb,56px));overflow:hidden}
 html:has(#s-jfd.screen.on){overscroll-behavior:none}
+/* a popup that scrolls inside (season info, student sheet, help) never hands the scroll on to the page behind it */
+#apop .apb,#gm .gpane,#hpop{overscroll-behavior:contain}
 /* the map IS the screen (owner 04/12): no room picture behind, no side cast, no panel padding / width cap / glass around it */
 #s-jfd.screen{background:none!important;padding:0!important}
 /* block (not the cast + pane grid) ONLY while open: an unscoped display:block kept the map under every screen (bug 04/12) */
