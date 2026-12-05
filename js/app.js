@@ -239,6 +239,13 @@ const STAT={};('Hina (Dress):AEe1|Hanako (Swimsuit):ASh1|Neru (School):APe1|Hosh
  +'|Niya:ASh0|Kikyou (Swimsuit):SSh0|Ritsu:SMs0|Yakumo:SEl0|Yuzu (Armed):SMs0|Koyuki (Pajamas):SMl0|Mutsuki (Dress):AMh0|Kasumi (Swimsuit):SPs0|Erina:SSl0|Azusa (Racing):SEs0|Urara:SPs0|Saten Ruiko:APs0|Rana:XEs0')
  .split('|').forEach(p=>{const i=p.lastIndexOf(':'),c=p.slice(i+1);STAT[p.slice(0,i)]={r:c[0],a:c[1],m:c[2],k:c[3]==='1'};});
 STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
+// function tags of every student (SchaleDB skill text, get_skills.ps1 -> _src/skills_tags.txt, 05/12/2026; owner approved the set):
+// name:EX-tags.other-tags. a ATK buff · c crit buff · x EX-damage buff · e ammo buff · o cost · d DEF down · r crit-resist down ·
+// h heal · s shield · t CC / taunt · m moves allies · p removes debuff · y copies an EX · k knocks back / pulls enemies ·
+// 1 / 9 DPS single target / area.
+// Only effects on allies / enemies count (self-only buffs say nothing about the team job). Used by the substitute suggestions (altOf)
+const STAG={};('Airi (Band):1.r|Akane:d.|Akane (Bunny):1.a|Akane (School):1.c|Akari:9.|Akari (New Year):.e|Ako:c.h|Ako (Dress):c.d|Anna:1.|Aoba:k.|Aris:9.|Aris (Armed):1.|Aris (Maid):1.|Aru:9.|Aru (Dress):c.hr|Aru (New Year):1.|Asuna:1.|Asuna (Bunny):d.|Asuna (School):a.h|Atsuko:h.|Atsuko (Swimsuit):h.|Ayane:h.|Ayane (Swimsuit):.c|Azusa:1.d|Azusa (Racing):h.ce|Azusa (Swimsuit):1.d|Cherino:9.r|Cherino (Hot Spring):.c|Chiaki:1.|Chiaki (Swimsuit):1.re|Chihiro:t1.|Chinatsu:h.|Chise:9.|Chise (Swimsuit):t.|Eimi (Armed):1.|Eimi (Swimsuit):sm.|Eri:1.r|Erika:.c|Erina:s.a|Fubuki:1.ta|Fubuki (Swimsuit):9.e|Fuuka:m.|Fuuka (New Year):co.sa|Fuyu:d.|Hanae:.c|Hanae (Christmas):.c|Hanako:h.|Hanako (Swimsuit):9.d|Hare:t.|Hare (Camp):a.|Haruka (Dress):1.|Haruka (New Year):r.o|Haruna:9.|Haruna (New Year):9.d|Haruna (Track):m.da|Hasumi:1.|Hasumi (Swimsuit):9.|Hasumi (Track):1.|Hatsune Miku:h.c|Hibiki:9.c|Hibiki (Cheer Squad):9.a|Hifumi (Racing):1.c|Hikari:e.|Himari:a.o|Himari (Armed):h.co|Hina:9.|Hina (Dress):1.|Hina (Swimsuit):9.t|Hinata:9.|Hinata (Swimsuit):9.a|Hiyori:d.a|Hiyori (Swimsuit):1.|Hoshino:k.|Hoshino (Armed):9.|Hoshino (Swimsuit):ae.|Ibuki:a.|Ibuki (Swimsuit):.o|Ichika:9.|Ichika (Swimsuit):r.|Iori:9.|Iori (Swimsuit):9.|Iroha:.a|Iroha (Swimsuit):1.|Izumi:1.|Izumi (New Year):h.c|Izumi (Swimsuit):t.|Izuna:1.|Izuna (Swimsuit):1.r|Junko:9.|Junko (New Year):9.|Juri (Part-Timer):t.|Kaede:s.|Kaho:1.|Kanna:1.da|Kanna (Swimsuit):d.a|Kanoe:p.r|Karin:1.ta|Karin (Bunny):9.|Karin (School):1.a|Kasumi:d9.|Kasumi (Swimsuit):.e|Kayoko:t.|Kayoko (Dress):1.|Kayoko (New Year):e.ca|Kazusa:1.|Kazusa (Band):9.e|Kei:ae.c|Kikyou:d.eo|Kikyou (Swimsuit):.c|Kirara:1.|Kirino (Swimsuit):a.|Kisaki:x.so|Kisaki (Swimsuit):o.r|Koharu:h.|Koharu (Swimsuit):9.|Kokona:h.o|Kokoro:x.|Konoka:.t|Kotama:a.|Kotama (Camp):t.a|Kotone:.xd|Kotori:sm.|Kotori (Cheer Squad):k9.ca|Koyuki:9.|Koyuki (Pajamas):cp.|Kurumi:.ra|Maki:1.d|Maki (Camp):1.c|Makoto:9.de|Makoto (Swimsuit):9.d|Mari:sp.d|Mari (Pop Idol):h.o|Mari (Track):h.|Marina:k.|Marina (Qipao):1.|Mashiro:1.|Mashiro (Swimsuit):1.c|Megu:9.|Meru:1.|Michiru:1.|Michiru (Dress):h.ao|Midori:1.h|Midori (Maid):1.|Mika:1.|Mika (Swimsuit):1.|Mimori:m.|Mimori (Swimsuit):.s|Mine:dk.|Mine (Pop Idol):m.|Minori:9.e|Misaka Mikoto:9.|Misaki:9.|Misaki (Swimsuit):9.e|Miyako:t.|Miyako (Swimsuit):r.|Miyu (Swimsuit):9.c|Moe:9.ta|Moe (Swimsuit):9.|Momiji:9.|Momoi:9.|Momoi (Maid):1.|Mutsuki:9.|Mutsuki (Dress):1.ra|Mutsuki (New Year):9.|Nagisa:d9.hc|Nagisa (Swimsuit):c.r|Nagusa:1.|Nagusa (Swimsuit):e.r|Natsu:p.a|Natsu (Band):h.|Neru:1.|Neru (School):1.|Niko:px.|Niya:d9.ro|Noa:d.|Noa (Pajamas):1.|Nodoka (Hot Spring):.a|Nonomi:9.|Nonomi (Swimsuit):1.|Nozomi:9.|Otogi:1.|Pina:1.|Pina (Guide):1.e|Rabu:1.a|Rana:.a|Rei:9.|Reisa:p.dt|Reisa (Magical):.ca|Rena:pac.h|Renge:9.|Renge (Swimsuit):1.|Rio:ay.d|Rio (Armed):1.|Ritsu:.dc|Saki:t9.a|Saki (Swimsuit):dr.a|Sakurako:1.|Sakurako (Pop Idol):c.|Saori:1.|Saori (Dress):9.|Saori (Swimsuit):9.|Saten Ruiko:9.a|Satsuki:1.ra|Satsuki (Swimsuit):h.d|Saya:9.c|Saya (Casual):9.c|Seia:o.e|Seia (Swimsuit):x.h|Sena:.a|Serika:1.|Serika (New Year):.a|Serika (Swimsuit):9.c|Serina:m.h|Serina (Christmas):c.|Shigure:9.a|Shigure (Hot Spring):h.c|Shimiko:.s|Shiroko:1.|Shiroko (Cycling):9.|Shiroko (Swimsuit):d1.co|Shiroko*Terror:1.|Shizuko:.c|Shizuko (Swimsuit):sm.ca|Shokuhou Misaki:t.|Shun:1.|Shun (Small):1.|Shun (Swimsuit):1.|Shunling (Swimsuit):1.|Subaru:1.|Sumire:9.|Sumire (Part-Timer):.c|Suzumi:.t|Suzumi (Magical):a.|Takane:h.r|Toki:1.|Toki (Armed):tp.|Toki (Bunny):1.r|Tomoe:c.|Tomoe (Qipao):smd.a|Tsubaki:t.|Tsubaki (Guide):a.h|Tsukuyo:.d|Tsumugi:t.|Tsurugi:9.k|Tsurugi (Swimsuit):1.|Ui:ao.c|Ui (Swimsuit):em.a|Umika:1.|Urara:a.s|Utaha:1.|Utaha (Cheer Squad):1.|Wakamo:1.|Wakamo (Swimsuit):tk1.|Yakumo:t.ca|Yoshimi:tk9.|Yoshimi (Band):1.|Yukari:9.|Yukari (Swimsuit):9.|Yuuka (Pajamas):d.|Yuuka (Track):sm.|Yuzu:9.|Yuzu (Armed):oa.r|Yuzu (Maid):9.a')
+ .split('|').forEach(p=>{const i=p.lastIndexOf(':'),[x,o]=p.slice(i+1).split('.');STAG[p.slice(0,i)]={x,o};});
 // Game8 JP tiers kept fresh by GitHub (scripts/watch_tier.mjs -> data/tier.js, live once the owner merges its PR). Every roster
 // student whose Game8 tier differs from the hand-written lists above moves to that list; the row keeps its UE and text. A row
 // moving up into SS+ / SS gets slot + ammo from STAT and its text from WHY. Not on Game8, or no data/tier.js: hand tier stays.
@@ -830,6 +837,34 @@ function guide(b){const g=GUIDE[b.n.split(' ')[0]]||{fl:[],ro:{}};const A=AM[b.a
   <ul class="ros">${mem.map(([n,s])=>`<li>${nm(n)}<span class="slot">${s}</span><span class="rt">${g.ro[n]||'Có trong danh sách chìa khóa của nguồn.'}</span></li>`).join('')}</ul>
   ${b.team?'':'<p class="gp">Nguồn chưa có đội mẫu đầy đủ cho boss này: ghép các chìa khóa trên với tank, healer và buffer phù hợp hệ đạn.</p>'}
   <h5>✅ Checklist bắt buộc</h5><ul class="ck">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul></div>`;}
+// ===== substitute suggestions (owner 05/12/2026): each key / sample-team / opening-card student the visitor doesn't own gets ONE
+// owned student who does the same job. Order: the EX function tags (STAG: the card you play) > the other tags > same Striker /
+// Special > higher tier. A DPS needs a DPS of the same ammo. Nobody with that job: "nên mượn". Inferred, so the line says so.
+const ALTT={};[SSP,SS,S,A,BC].forEach((g,i)=>g.forEach(x=>{ALTT[x[0]]=5-i;}));
+const TAGN={a:'buff ATK',c:'buff chí mạng',x:'buff damage EX',e:'buff hệ đạn',o:'cost',d:'giảm DEF boss',r:'giảm kháng chí mạng',
+ h:'hồi máu',s:'khiên',t:'khiêu khích / CC',m:'dời đội',p:'giải debuff',y:'chép EX',k:'đẩy / kéo địch'};
+const altDps=n=>{const s=STAT[n];return !!s&&(s.r==='A'||s.r2==='A');};
+// the job of a student = its EX tags (without the DPS marks), or its other tags when the EX does nothing for the team
+const altJob=n=>{const g=STAG[n];return g?[...(g.x.replace(/[19]/g,'')||g.o)]:[];};
+function altOf(n,taken){const st=STAT[n],g=STAG[n]||{x:'',o:''},job=altJob(n),dps=altDps(n);let best=null,bs=0;
+ for(const c in OWN){const cs=STAT[c];if(taken.has(c)||!cs)continue;const h=STAG[c]||{x:'',o:''};let sc;
+  if(dps){if(!altDps(c)||cs.a!==st.a)continue;const f=(g.x.match(/[19]/)||[''])[0];sc=10+(cs.k===st.k?2:0)+(f&&h.x.includes(f)?2:0);}
+  else if(job.length){sc=job.filter(t=>h.x.includes(t)).length*3+job.filter(t=>h.o.includes(t)).length*2;if(!sc)continue;
+   sc+=[...g.o].filter(t=>(h.x+h.o).includes(t)).length+(st&&cs.k===st.k?1:0);}
+  else{if(!st||cs.r!==st.r)continue;sc=3+(cs.k===st.k?1:0);}
+  sc+=(ALTT[c]||0)*.5;if(sc>bs){bs=sc;best=c;}}
+ return best;}
+// label of the job: DPS + ammo, else the job tags, else (no tag: matched by role only) the role name, so the line says what it matched on
+const altLab=n=>{const st=STAT[n];if(altDps(n)&&st&&AM[st.a])return 'DPS '+AM[st.a][1];const j=altJob(n);
+ return j.length?j.slice(0,2).map(t=>TAGN[t]).join(', '):st&&RLV[st.r]?RLV[st.r]:'';};
+function altLine(b){const all=[...new Set([...b.k,...(b.team?[...b.team[1],...b.team[2]]:[]),...(b.op||[])])],miss=all.filter(n=>!(n in OWN));
+ if(!miss.length)return '';
+ if(!Object.keys(OWN).length)return '<p class="sub">↳ Roster của bạn đang trống nên chưa gợi ý được em thay thế. Đánh dấu "Có" ở màn Roster để trang ghép theo roster của bạn.</p>';
+ const taken=new Set(all);
+ // each line = a normal chip row (.keys), so the suggested student's chip has exactly the size of the other chips on the card
+ return miss.map(n=>{const a=altOf(n,taken),l=altLab(n);if(a)taken.add(a);
+  return `<div class="keys alt"><span class="sub">↳ Thiếu ${n}${l?` (${l})`:''}: ${a?'thay bằng':'chưa có em làm được việc này, nên mượn'}</span>${a?nm(a):''}</div>`;}).join('')
+  +'<p class="sub">Gợi ý theo chức năng skill (SchaleDB), chưa kiểm chứng trong trận.</p>';}
 document.getElementById('bosses').innerHTML=BOSSES3.map(b=>{const A0=AR[b.a[0]];
  const vs=b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join(' ')+' <span class="arrow">←</span> '+b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ');
  const at=ATK[b.atk];
@@ -843,6 +878,7 @@ document.getElementById('bosses').innerHTML=BOSSES3.map(b=>{const A0=AR[b.a[0]];
   <div class="k">Chìa khóa trong roster</div><div class="keys">${b.k.map(nm).join('')}</div>
   ${b.team?`<div class="k">Đội mẫu · ${b.team[0]}</div><div class="keys">${b.team[1].map(nm).join('')}<span class="plus">+</span>${b.team[2].map(nm).join('')}</div>`:''}
   ${b.op?`<div class="k">Thẻ mở đầu gợi ý <a class="opl" href="#order">cách đọc</a></div><div class="keys">${b.op.map((n,i)=>`<span class="opn${i>2?' x':''}">${i+1}</span>${nm(n)}`).join('')}</div>`:''}
+  ${altLine(b)}
   ${b.s?`<p class="sub">${b.s}</p>`:''}</div>${guide(b)}</div>`}).join('');
 
 // one boss per page: selector chips + prev/next, armor filter narrows the list

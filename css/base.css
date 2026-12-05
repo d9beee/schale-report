@@ -94,6 +94,8 @@ tr:last-child td{border-bottom:none}
 .boss .k{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .boss .keys{display:flex;flex-wrap:wrap;gap:6px}
 .boss .sub{font-size:12.5px;color:var(--muted);margin:0}
+/* substitute line (js altLine): the note sits on the chip row's middle line, like the "+" between Striker and Special */
+.boss .keys.alt>.sub{align-self:center}
 .boss .bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dif{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .d1,.d2{background:#e7f8f0;color:#178a5f}.d3{background:#e3f2ff;color:#0f6fb5}.d4{background:#fff3d6;color:#a36b00}
