@@ -1552,3 +1552,56 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  #home.screen{background-size:100% var(--rbh,100lvh)!important;background-repeat:no-repeat!important;background-color:#6ec0ea}
  #home.screen:not(:has(.cast.day)){background-color:#0b1030}
 }
+/* ===== CHANGELOG (v1.0, 05/12, DESIGN.md "Loa thông báo · Changelog"): speaker in the lobby corner + MomoTalk-style popup.
+   Unread: the speaker wobbles and a red dot blinks at its top-left; read (popup closed once): both stop. Header colour = --sky
+   (Arona blue by day, Plana purple by night). Popup: intro splash (speaker + "Changelog" on the full colour) shrinks into the header,
+   then versions on the left third, notes on the right two thirds (each scrolls). Phone: versions become one row above the notes. */
+.rpn{position:absolute;top:var(--s3);left:var(--s3);z-index:6;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.rpn img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(15,40,70,.35))}
+.rpn i{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#ff4d6a;border:2px solid #fff;display:none}
+.rpn.new img{animation:rpnWob 2.4s ease-in-out infinite;transform-origin:60% 70%}
+.rpn.new i{display:block;animation:rpnDot 1.6s ease-in-out infinite}
+.rpn:active{transform:scale(.96)}
+@keyframes rpnWob{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-9deg)}76%{transform:rotate(8deg)}84%{transform:rotate(-5deg)}92%{transform:rotate(3deg)}}
+@keyframes rpnDot{0%,100%{opacity:1}50%{opacity:.35}}
+.clog{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:var(--s4);background:rgba(15,40,70,.45)}
+.clog.on{display:flex}
+.clog-box{position:relative;width:min(1000px,100%);height:min(620px,calc(100dvh - 2*var(--s4)));border-radius:var(--r-md);overflow:hidden;
+ background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(15,40,70,.35)}
+.clog-hd{position:absolute;left:0;right:0;top:0;z-index:2;height:56px;background:var(--sky);color:#fff;transition:height .45s cubic-bezier(.32,.72,0,1)}
+.clog.intro .clog-hd{height:100%}
+/* header row: speaker + title (fades in once the splash has moved up) */
+.clog-br{position:absolute;left:var(--s4);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:var(--s2);
+ font-size:var(--fs-xl);font-weight:800;font-style:italic;transition:opacity .25s .2s}
+.clog-br img{width:34px;height:34px;object-fit:contain}
+.clog.intro .clog-br{opacity:0;transition:none}
+/* splash: big speaker with "Changelog" under it, centred; slides to the top-left corner and fades into the header row */
+.clog-sp{position:absolute;left:var(--s4);top:28px;display:flex;flex-direction:column;align-items:center;gap:var(--s2);font-size:var(--fs-xl);font-weight:800;font-style:italic;
+ transform:translate(0,-50%) scale(.35);transform-origin:0 50%;opacity:0;pointer-events:none;
+ transition:left .45s cubic-bezier(.32,.72,0,1),top .45s cubic-bezier(.32,.72,0,1),transform .45s cubic-bezier(.32,.72,0,1),opacity .3s .15s}
+.clog-sp img{width:110px;height:110px;object-fit:contain}
+.clog.intro .clog-sp{left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:50% 50%;opacity:1}
+.clog-x{position:absolute;right:var(--s3);top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;
+ font:inherit;font-size:30px;line-height:1;cursor:pointer;transition:opacity .25s .2s}
+.clog.intro .clog-x{opacity:0;pointer-events:none;transition:none}
+.clog-bd{position:absolute;inset:56px 0 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.clog-ls{overflow:auto;border-right:1px solid var(--line);background:var(--bg)}
+.clog-ls button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);
+ border-left:4px solid transparent;padding:var(--s3) var(--s4);cursor:pointer}
+.clog-ls button b{display:block;font-size:var(--fs-lg);font-weight:800}
+.clog-ls button small{font-size:var(--fs-sm);color:var(--muted)}
+.clog-ls button.on{background:var(--sky-soft);border-left-color:var(--sky)}
+.clog-tx{overflow:auto;padding:var(--s4) var(--s5);overscroll-behavior:contain}
+.clog-tx h3{margin:0 0 var(--s3);font-size:var(--fs-xl);font-style:italic;color:var(--ink)}
+.clog-tx ul{margin:0;padding-left:20px}
+.clog-tx li{margin:0 0 var(--s3);font-size:var(--fs-md);line-height:1.55}
+@media (max-width:900px){
+ .clog{padding:var(--s2)}
+ .clog-box{height:calc(100dvh - 2*var(--s2))}
+ .clog-bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .clog-ls{display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
+ .clog-ls button{flex:none;width:auto;min-height:44px;border-bottom:0;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) var(--s4)}
+ .clog-ls button.on{border-bottom-color:var(--sky)}
+ .clog-tx{padding:var(--s4)}
+}
+@media (prefers-reduced-motion: reduce){.rpn.new img{animation:none}}

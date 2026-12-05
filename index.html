@@ -29,7 +29,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1-clog1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -554,6 +554,17 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="hpop" id="hpop" role="dialog" aria-label="Hướng dẫn"><h4 id="hpopT"></h4><ul id="hpopB"></ul></div>
 <button class="hud-tg" id="hudTg" type="button" aria-label="Ẩn các ô chức năng để ngắm học sinh" title="Ẩn / hiện các ô chức năng">›</button>
 
+<!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
+<div class="clog" id="clog" role="dialog" aria-modal="true" aria-labelledby="clogT">
+  <div class="clog-box">
+    <div class="clog-hd">
+      <div class="clog-sp" aria-hidden="true"><img src="Icons/badge/rp-notice.png" alt="">Changelog</div>
+      <div class="clog-br"><img src="Icons/badge/rp-notice.png" alt=""><span id="clogT">Changelog</span></div>
+      <button class="clog-x" type="button" aria-label="Đóng Changelog">×</button>
+    </div>
+    <div class="clog-bd"><nav class="clog-ls" aria-label="Các phiên bản"></nav><article class="clog-tx"></article></div>
+  </div>
+</div>
 <!-- phone turned sideways: covers the page and asks to turn back (css/ui.css "ROTATE BLOCK") -->
 <div id="rot" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><line x1="29" y1="50" x2="35" y2="50"/></svg><b>Xoay dọc điện thoại nhé</b><small>Schale Report chỉ hỗ trợ màn hình dọc trên điện thoại.</small></div>
 
@@ -561,7 +572,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1-rst1-lic1-nz2-alt1-sp42d-pre1-vg1"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1-rst1-lic1-nz2-alt1-sp42d-pre1-vg1-clog1"></script>
 <script src="js/icons.js?v=20261203-jfd1-icf1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

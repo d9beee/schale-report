@@ -3057,6 +3057,50 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const go=()=>setTimeout(run,1500);
  if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
  new MutationObserver(()=>setTimeout(run,300)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+// ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
+// CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
+// Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
+(function(){const CLOG=[{v:'1.0',d:'05/12/2026',t:'Schale Report 1.0',l:[
+ 'Sảnh như trong game: Arona trực ban ngày, Plana trực ban đêm, nhân vật động lấy từ file game Global. Phòng Shittim Chest có nhiều cảnh sinh hoạt (ngủ gật, ngắm trời, tưới cây, ngắm chậu cây…). Sensei có thể xoa đầu, chọc má, véo má; thoại tiếng Nhật gốc kèm phụ đề tiếng Việt. Giao diện sáng / tối đổi theo ca trực.',
+ 'Mỗi màn có học sinh trực riêng, nhạc nền riêng và ảnh phòng từ game: Rin (TA/GA), Aoi (Kế hoạch UE), Ayumu (Nhiệm vụ), Sora (Banner), Momoka (PvP), Plana (Final Restriction Release).',
+ 'Lịch Total Assault, Grand Assault, Banner Global, Tactical Challenge, Joint Firing Drill, Final Restriction Release: đổi sang giờ Việt Nam, có đếm ngược, tự cập nhật.',
+ 'Tier list và hồ sơ học sinh: thông tin cơ bản, thứ tự nâng kỹ năng và trang bị.',
+ 'Roster của tôi: đánh dấu học sinh đang có, số sao, mốc UE, level, kỹ năng. Cả report tính lại theo roster của Sensei; xuất / nhập file để mang sang máy khác.',
+ 'Cơ chế boss và đội hình: bảng khắc hệ, luật từng boss, đội mẫu; học sinh còn thiếu được gợi ý em thay thế cùng chức năng trong roster của Sensei.',
+ 'Kế hoạch UE với máy tính Eligma, và danh sách nhiệm vụ hằng ngày tự lập.',
+ 'Chạy mượt trên điện thoại: Dock nổi, hồ sơ trượt từ dưới lên, vuốt từ mép màn hình để quay lại, tự chuyển sang chế độ nhẹ trên máy yếu.']}];
+ const box=document.getElementById('clog'),cast=document.getElementById('lobbyCast');if(!box||!cast||!CLOG.length)return;
+ const KEY='ba_clog',cur=CLOG[0].v,B=box.querySelector('.clog-box'),X=box.querySelector('.clog-x'),ls=box.querySelector('.clog-ls'),tx=box.querySelector('.clog-tx');
+ const btn=document.createElement('button');btn.type='button';btn.className='rpn';btn.title='Changelog';btn.setAttribute('aria-label','Changelog: có gì mới');
+ btn.innerHTML='<img src="Icons/badge/rp-notice.png" alt=""><i></i>';cast.appendChild(btn);
+ let seen='';try{seen=localStorage.getItem(KEY)||'';}catch(_){}
+ btn.classList.toggle('new',seen!==cur);
+ ls.innerHTML=CLOG.map(c=>`<button type="button"><b>Bản ${c.v}</b><small>${c.d}</small></button>`).join('');
+ const pick=i=>{[...ls.children].forEach((b,j)=>b.classList.toggle('on',j===i));const c=CLOG[i];
+  tx.innerHTML=`<h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;tx.scrollTop=0;};
+ ls.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...ls.children].indexOf(b));});
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.32,.72,0,1)',DIM='rgba(15,40,70,.45)',CLR='rgba(15,40,70,0)';
+ // the speaker's spot as a transform of the (centred) box: grow from / shrink into it
+ const at=()=>{const r=btn.getBoundingClientRect(),q=B.getBoundingClientRect();
+  return `translate(${Math.round(r.left+r.width/2-q.left-q.width/2)}px,${Math.round(r.top+r.height/2-q.top-q.height/2)}px) scale(.06)`;};
+ let tm=0,busy=false;
+ const open=()=>{if(box.classList.contains('on'))return;pick(0);box.classList.add('on');
+  if(calm()){box.animate([{opacity:0},{opacity:1}],{duration:150});X.focus();return;}
+  box.classList.add('intro');B.animate([{transform:at(),opacity:.3},{transform:'none',opacity:1}],{duration:500,easing:EASE});
+  box.animate([{backgroundColor:CLR},{backgroundColor:DIM}],{duration:300});
+  tm=setTimeout(()=>{box.classList.remove('intro');X.focus();},1500);};
+ const close=()=>{if(!box.classList.contains('on')||busy)return;busy=true;clearTimeout(tm);
+  const end=()=>{box.classList.remove('on','intro');busy=false;try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');btn.focus();};
+  if(calm())return end();
+  const o={duration:220,easing:'ease-in',fill:'forwards'},a=B.animate([{transform:'none',opacity:1},{transform:at(),opacity:0}],o);
+  box.animate([{backgroundColor:DIM},{backgroundColor:CLR}],o);
+  a.onfinish=()=>{B.getAnimations().concat(box.getAnimations()).forEach(x=>x.cancel());end();};};
+ btn.addEventListener('click',e=>{e.stopPropagation();open();});
+ X.addEventListener('click',close);
+ box.addEventListener('click',e=>{if(e.target===box)close();});
+ // Esc closes the popup first (capture phase, before the page's own Esc = back to the lobby)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();close();}},true);
+})();
 // ===== Background Music (BGM) per screen + quick mute + volume slider (default 50%) + voice ducking (to 10% at 50%) =====
 (function(){
  const ctl=document.getElementById('bgmCtl'),btn=document.getElementById('bgmBtn'),rng=document.getElementById('bgmVol'),pct=document.getElementById('bgmPct');

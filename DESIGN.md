@@ -122,6 +122,17 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Nguồn / chú thích dài:** luôn nằm trong nút **?** cạnh tiêu đề (`details.qh` → `.qhp`), không để chữ mờ ở chân khung.
 - **Trạng thái mùa** (`.st`): Đang diễn ra (xanh lá) · Sắp mở (vàng) · Đã kết thúc (xám).
 - **Popup thông tin** (mẫu: `#apop`): kính ở giữa màn, đầu popup có icon + đường kẻ màu hệ, bảng thanh %, rồi danh sách học sinh trong roster. Điện thoại: sheet trượt từ dưới lên. Đóng bằng × / bấm ra ngoài / Esc. **Không làm popup chỉ có một đoạn chữ trơn.**
+- **Loa thông báo · Changelog** (thêm 05/12, người dùng duyệt; mẫu MomoTalk trong game):
+  - **Loa:** icon `Icons/badge/rp-notice.png`, 52px, góc trên trái sảnh (trong `#lobbyCast`), dùng chung cho máy tính và điện thoại.
+    - Chưa đọc bản mới nhất: loa lắc nhẹ, chấm đỏ `#ff4d6a` viền trắng nháy nhẹ ở góc trên trái (cùng chấm của ô sảnh).
+    - Đã đọc (đóng popup một lần): loa đứng yên, chấm tắt.
+  - **Popup `#clog`:** nền giấy `--paper`, bo `--r-md`, nền sau tối mờ. Thanh tiêu đề màu `--sky`: xanh Arona ban ngày, tím Plana ban đêm. Có icon loa, chữ "Changelog" và nút × bên phải.
+    - Thân popup: 1/3 trái là danh sách bản (ngày + số bản, bản đang xem có vạch `--sky`); 2/3 phải là nội dung, cuộn được.
+    - ≤900px: popup gần kín màn, danh sách bản thành một hàng ngang phía trên nội dung.
+  - **Chuyển động:**
+    - Mở: phóng ra từ loa (0,5s), màn chào kín màu (loa to + chữ "Changelog") giữ khoảng 1s, rồi co lên thành thanh tiêu đề.
+    - Đóng: thu nhanh về loa (0,22s).
+    - Giảm chuyển động: chỉ hiện mờ dần, loa không lắc.
 
 ## 9. Bố cục
 
