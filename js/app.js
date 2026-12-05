@@ -2239,15 +2239,17 @@ const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
 })();
 
 // ===== Spine (real in-game rig). Arona keeps the day shift (06:00–18:00 VN), Plana the night shift; the theme follows.
-//   Spine/spine-player-3.8.js (for 3.8 files) or Spine/spine-player.min.js (4.x)
-//   Spine/NP0035/NP0035_spr.* (Plana) · Spine/arona_spr/arona_spr.* (Arona). Missing files: the other one covers, else Hina's static image stays.
-// Arona + Plana now come from the Wallpaper Engine item 2959252463 (Xenon257R), copied to Spine/ap_wp: same 3.8.96 rigs,
-// plus the game's Work voice lines (mp3). zones = the wallpaper's HITBOX.headpat (screen 1320-1630 × 615-755 → x -120..190,
-// y 955..1095); cheek sits just under it, above the voice hitbox (y ≤ 740). vo = [files, lines, faces]: tap = talk, shift start = start.
-const AW='Spine/ap_wp/assets/audio/';
-// the voice files on disk are all lower case (arona_work_in_1.mp3) inside the folders "Arona" / "NP0035"; Windows doesn't care,
-// but GitHub Pages and other web hosts match names exactly, so the file part is lowered here (folder names kept as they are)
-const awUrl=f=>{const i=f.lastIndexOf('/');return AW+f.slice(0,i+1)+f.slice(i+1).toLowerCase()+'.mp3';};
+//   Spine/spine-player-4.2.min.js + Spine/game/ (rigs, rooms, voice/). Missing files: the other one covers, else Hina's static image stays.
+// Arona + Plana: the game's own lobby rigs (Spine 4.2, Spine/game/). zones = the old wallpaper's HITBOX.headpat (screen 1320-1630 × 615-755 → x -120..190,
+// y 955..1095), same skeleton coords in the game files; cheek sits just under it, above the voice hitbox (y ≤ 740). vo = [files, lines, faces]: tap = talk, shift start = start.
+// ONE voice folder for every Spine screen (sp42b): Spine/game/voice/<name>.ogg, the game's own files, names in lower case
+// (GitHub Pages matches names exactly). Code keeps the readable "Folder/Name" or "Name.ogg" form; awUrl turns any of them into the file.
+const AW='Spine/game/voice/';
+const awUrl=f=>AW+f.split('/').pop().replace(/\.(ogg\.mp3|mp3|ogg)$/i,'').toLowerCase()+'.ogg';
+// safety net for a voice line (sp42e): the next step waited only for "ended" / "error", and on a first (uncached) visit a file could
+// stall without sending either, so the room scene never reached the greeting. Now it also goes on at length + 1.5s (6s while unknown).
+const awGuard=(au,nx)=>{let t=setTimeout(nx,6000);const arm=()=>{const d=au.duration;if(isFinite(d)&&d>0){clearTimeout(t);t=setTimeout(nx,d*1000+1500);}};
+ au.addEventListener('loadedmetadata',arm);au.addEventListener('ended',()=>clearTimeout(t));au.addEventListener('pause',()=>{if(!au.ended)clearTimeout(t);});};
 const VO_A={start:[[['Arona/Arona_Default_TTS','Arona/Arona_Work_In_1'],['Sensei! Arona đợi Sensei mãi đó!','Sensei! Arona đợi Sensei mãi đó!'],['12','12']],
   [['Arona/Arona_Work_In_2'],['Mình bắt tay vào làm việc thôi!'],['25']],[['Arona/Arona_Work_In_3'],['Sensei có muốn làm việc gì đặc biệt không ạ?'],['31']],
   [['Arona/Arona_Work_In_4'],['Việc gì Arona cũng giúp Sensei được hết!'],['32']]],
@@ -2278,7 +2280,11 @@ const SCN_A=[
   talk:[[['Arona/Arona_Work_Watch_Talk_1'],['Không biết ngoài kia có gì nhỉ…'],'a'],[['Arona/Arona_Work_Watch_Talk_3'],['Hừm…'],'a']]},
  {in:[[['Arona/Arona_Work_Sit_In_1'],['Ưm hửm…♬'],'a']],
   exit:[[['Arona/Arona_Work_Sit_Exit_1'],['Ơ?'],'a'],[['Arona/Arona_Work_Sit_Exit_2'],['Hả?'],'a'],[['Arona/Arona_Work_Sit_Exit_3'],['A!'],'a']],
-  talk:[[['Arona/Arona_Work_Sit_Talk_1'],['La, lala, lala! ♪'],'a'],[['Arona/Arona_Work_Sit_Talk_2'],['Hừm hừm hừm… ♩'],'a'],[['Arona/Arona_Work_Sit_Talk_3'],['Ôi, không biết hôm nay sẽ có chuyện gì đây! ♬'],'a']]}];
+  talk:[[['Arona/Arona_Work_Sit_Talk_1'],['La, lala, lala! ♪'],'a'],[['Arona/Arona_Work_Sit_Talk_2'],['Hừm hừm hừm… ♩'],'a'],[['Arona/Arona_Work_Sit_Talk_3'],['Ôi, không biết hôm nay sẽ có chuyện gì đây! ♬'],'a']]},
+ // Idle_03 of the _2 room (game 07/2026): Arona waters the plant. Lines heard + written down by the owner (05/12)
+ {in:[[['Arona/Arona_Work_Watering_In_1'],['Mau lớn nha~'],'a']],
+  exit:[[['Arona/Arona_Work_Watering_Exit_1'],['Ơ?'],'a']],
+  talk:[[['Arona/Arona_Work_Watering_Talk_1'],['Nước đây nè!'],'a'],[['Arona/Arona_Work_Watering_Talk_2'],['Không biết sẽ nở hoa gì ta?'],'a']]}];
 // day scene 0 (Arona asleep at the desk) also has Plana beside her (the wallpaper's "Enable Plana": Idle_11 sits, Idle_12 peeks)
 const SCN_SPOIL=[[[['NP0035/NP0035_Work_AronaSleepSit_In_1_2'],['Sữa dâu…?'],'p'],[['NP0035/NP0035_Work_AronaSleepSit_In_2_2'],['Senpai, chị nên dậy đi thôi.'],'p']],
  [[['NP0035/NP0035_Work_AronaSleepPeek_In_1_2'],['Chị ấy đang ngủ à?'],'p'],[['NP0035/NP0035_Work_AronaSleepPeek_In_2_2'],['Đúng như Plana nghĩ, chị ấy đang ngủ…'],'p']]];
@@ -2294,7 +2300,11 @@ const SCN_P=[
  {in:[[['Arona/Arona_Work_PlanaWatchSky_In_1_1','NP0035/NP0035_Work_PlanaWatchSky_In_1_2','Arona/Arona_Work_PlanaWatchSky_In_1_3'],['Plana-chan thấy cái kia không?','Ý senpai là cái đó ạ?','Ừ, cái đó đó!'],'apa']],
   exit:[[['NP0035/NP0035_Work_PlanaWatchSky_Exit_1'],['…A.'],'p']],
   talk:[[['Arona/Arona_Work_PlanaWatchSky_Talk_1_1','NP0035/NP0035_Work_PlanaWatchSky_Talk_1_2'],['Thế còn đằng kia?','Ưm…'],'ap']]},
- // night scene 1 with Arona peeking at Plana (Idle_11): same room, its own lines
+ // Idle_04 of the _2 room (game 07/2026): Arona and Plana watch the plant pot together
+ {in:[[['Arona/Arona_Work_WatchPot_In_1'],['Ưmm…'],'a']],
+  exit:[[['NP0035/NP0035_Work_WatchPot_Exit_1'],['A.'],'p']],
+  talk:[[['Arona/Arona_Work_WatchPot_Talk_1','NP0035/NP0035_Work_WatchPot_Talk_1'],['Bao giờ mầm mới nhú nhỉ?','Mình chờ thêm chút nữa đi.'],'ap']]},
+ // night scene 1 with Arona peeking at Plana (Idle_11): same room, its own lines (index = SCN.Plana.n)
  {in:[[['Arona/Arona_Work_PlanaSitPeek_In_1_1','NP0035/NP0035_Work_PlanaSitPeek_In_1_2'],['Nhìn chằm chằm~','Hừm…'],'ap']],
   exit:[[['NP0035/NP0035_Work_PlanaSitPeek_Exit_1'],['A.'],'p']],
   talk:[[['NP0035/NP0035_Work_PlanaSitPeek_Talk_1'],['Plana cảm thấy có ánh mắt đang nhìn mình.'],'p'],[['NP0035/NP0035_Work_PlanaSitPeek_Talk_2'],['Plana gặp rắc rối rồi.'],'p']]}];
@@ -2307,36 +2317,39 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  const ask=a=>{if(a)all=true;if(!q)q=requestAnimationFrame(run);};
  addEventListener('resize',()=>ask());addEventListener('hashchange',()=>ask());
  return {add:(el,fn)=>{L.push({el,fn});fn();},ask};})();
-(function(){const D='Spine/',WZ={head:[-120,955,190,1095],cheek:[-60,800,130,900]},
-  CH={Plana:{dir:D+'ap_wp/assets/',file:'NP0035_spr',zones:WZ,vo:VO_P},Arona:{dir:D+'ap_wp/assets/',file:'arona_spr',zones:WZ,vo:VO_A},
-  // not on lobby duty: Rin stands on the TA/GA screen. Rin_raiddungeon = her in-game raid lobby L2D (from the Wallpaper Engine
-  // item 2959857072 by Xenon257R): Pat_01 + Touch_Point head pat, Touch_Eye gaze, Start intros, Talk_01..06 voice lines
+// sp42 (05/12): every rig + the lobby rooms come straight from the game's Global files (BA-AD + AssetStudio, Spine 4.2.33)
+// in Spine/game/; same file names and animation names as the old Wallpaper Engine 3.8 copies, so zones / cameras stay.
+(function(){const D='Spine/',G=D+'game/',WZ={head:[-120,955,190,1095],cheek:[-60,800,130,900]},
+  CH={Plana:{dir:G,file:'NP0035_spr',zones:WZ,vo:VO_P},Arona:{dir:G,file:'arona_spr',zones:WZ,vo:VO_A},
+  // not on lobby duty: Rin stands on the TA/GA screen. Rin_raiddungeon = her in-game raid lobby L2D
+  // (zones first measured on the Wallpaper Engine copy, same skeleton coords): Pat_01 + Touch_Point head pat, Touch_Eye gaze, Start intros, Talk_01..06 voice lines
   // zones = skeleton coords [x1,y1,x2,y2] (y up): head from the wallpaper's HITBOX.headpat (screen 1300-1600 × 350-535 on its
   // 2880×1620 view centred at 0,900 → x -140..160, y 1175..1360); cheek sits between that and the voice hitbox (y ≤ 900)
-  Rin:{dir:D+'rin_wp/assets/',file:'Rin_raiddungeon',host:'#s-raid .l2d',zones:{head:[-140,1175,160,1360],cheek:[-95,1005,105,1100]}},
+  Rin:{dir:G,file:'Rin_raiddungeon',host:'#s-raid .l2d',zones:{head:[-140,1175,160,1360],cheek:[-95,1005,105,1100]}},
   // FRR screen: the same Plana rig as the lobby (NP0035_spr), a second player of its own; with a host it takes the screen-rig camera
   // (anchored on its head box = the lobby's WZ zones) instead of following the lobby room scene. She guides this mode in the game.
-  PlanaF:{dir:D+'ap_wp/assets/',file:'NP0035_spr',host:'#s-frr .l2d',zones:WZ},
-  // Kế hoạch UE: Oki Aoi (GSC Finance Office), Wallpaper Engine item 3120377842 → Spine/aoi_wp. Same rig layout as Rin.
+  PlanaF:{dir:G,file:'NP0035_spr',host:'#s-frr .l2d',zones:WZ},
+  // Kế hoạch UE: Oki Aoi (GSC Finance Office), game rig NP0032_npc. Same rig layout as Rin.
   // head = HITBOX.headpat (screen 1350-1660 × 410-550 → x -90..220, y 1160..1300); cheek just under it, above the voice box (y ≤ 895)
-  Aoi:{dir:D+'aoi_wp/assets/',file:'NP0032_npc',host:'.screen[data-cast="ue"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
-  // Nhiệm vụ: Iwabitsu Ayumu (GSC), the game's Tasks screen rig, Wallpaper Engine item 2959862843 → Spine/ayumu_wp. Same hitboxes as Aoi.
-  Ayumu:{dir:D+'ayumu_wp/assets/',file:'NP0013_quest',host:'.screen[data-cast="tasks"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
-  // Banner: Sora (Angel 24 part-timer, the game's Shop screen), Wallpaper Engine item 2959260737 → Spine/ws_2959260737.
-  // Its wallpaper draws on a plain canvas (no 0,900 camera, bones Touch_Point_Key / Touch_Eye_Key), so no fixed boxes: zones follow the Touch_Point_Key bone.
-  Sora:{dir:D+'ws_2959260737/assets/',file:'sora_shop',host:'.screen[data-cast="banner"] .l2d',bg:'BG4',
-   // the whole baked-in shop set goes: BG4 room + everything under "00/" (counter, register, burger, desk light, top screen);
-   // the light overlays floated as a yellow tint and the counter was cut off once the room became the page background
+  Aoi:{dir:G,file:'NP0032_npc',host:'.screen[data-cast="ue"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
+  // Nhiệm vụ: Iwabitsu Ayumu (GSC), the game's Tasks screen rig NP0013_quest. Same hitboxes as Aoi.
+  Ayumu:{dir:G,file:'NP0013_quest',host:'.screen[data-cast="tasks"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
+  // Banner: Sora (Angel 24 part-timer, the game's Shop screen), game rig sora_shop.
+  // It draws on a plain canvas (no 0,900 camera, bones Touch_Point_Key / Touch_Eye_Key), so no fixed boxes: zones follow the Touch_Point_Key bone.
+  Sora:{dir:G,file:'sora_shop',host:'.screen[data-cast="banner"] .l2d',
+   // the whole baked-in shop set is hidden: BG4 room + everything under "00/" (counter, register, burger, desk light, top screen);
+   // the room is BG/Angel_24_Store.png in css/ui.css. sora_shop2.png (the "00/" page) must stay: the atlas names it
    hide:/^(BG4|00\/)/,gz:{head:'I2:L3',cheek:'I6:L6'}},
-  // PvP: Yuraki Momoka (GSC Transportation Office, hands out Bounty / Commissions), item 2959842788 → Spine/ws_2959842788.
+  // PvP: Yuraki Momoka (GSC Transportation Office, hands out Bounty / Commissions), game rig Momoka_weekdungeon.
   // Same layout as Rin: head = HITBOX.headpat (screen 1300-1600 × 555-720 → x -140..160, y 990..1155); cheek above the voice box (y ≤ 810)
-  Momoka:{dir:D+'ws_2959842788/assets/',file:'Momoka_weekdungeon',host:'.screen[data-cast="pvp"] .l2d',zones:{head:[-140,990,160,1155],cheek:[-90,850,110,945]}}};
+  Momoka:{dir:G,file:'Momoka_weekdungeon',host:'.screen[data-cast="pvp"] .l2d',zones:{head:[-140,990,160,1155],cheek:[-90,850,110,945]}}};
  const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
- // the .skel header holds the Spine version as plain text (e.g. "3.8.96"); it decides which player file to load (only one family per page)
+ // the .skel header holds the Spine version as plain text ("4.2.33"); only the 4.2 player ships now, so another family is refused
  const ver=C=>fetch(C.dir+C.file+'.skel').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>{const m=String.fromCharCode(...new Uint8Array(b.slice(0,80))).match(/\d\.\d+\.\d+/);return m?m[0]:'';});
  let LIB=null;
- const lib=v=>{const fam=v.startsWith('3.')?'3':'4';if(LIB)return LIB.fam===fam?LIB.p:Promise.reject('mix');
-  LIB={fam,p:js(D+(fam==='3'?'spine-player-3.8.js':'spine-player.min.js'))};return LIB.p;};
+ const lib=v=>v.startsWith('4.')?(LIB=LIB||js(D+'spine-player-4.2.min.js')):Promise.reject('mix');
+ // 4.2 skeletons take a physics mode in updateWorldTransform
+ const upd=s=>s.updateWorldTransform(spine.Physics.update);
  // Soft edges (shading, blush, hair tips) glowed like neon: the 3.8 player drew straight-alpha textures onto a transparent canvas,
  // which the browser reads as premultiplied. Fix: premultiply the texture on upload (only for our Spine canvases) and draw in PMA mode.
  [self.WebGLRenderingContext,self.WebGL2RenderingContext].forEach(G=>{if(!G||G.prototype.__pm)return;const T=G.prototype.texImage2D;G.prototype.__pm=1;
@@ -2388,18 +2401,14 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      const byNum=k=>A.find(n=>n===k)||A.find(n=>isFace(n)&&n.endsWith('_'+k));
      const blink=A.find(n=>/^eye_?close/i.test(n));
      st.setAnimation(0,idle,true);
-     // rigs with the room baked in (Sora: slot "BG4" = the Angel 24 shop): hide it in the skeleton (setup pose too, so it stays hidden),
-     // cut that region out of the atlas texture and use it as the full-screen backdrop instead, like the other screens' room pictures
-     if(C.bg){const re=C.hide||new RegExp('^'+C.bg+'$'),nm=a=>a?[a.name,a.path].filter(Boolean):[];
+     // rigs with the room baked in (Sora: slot "BG4" = the Angel 24 shop): hide it in the skeleton (setup pose too, so it stays hidden);
+     // the screen's own CSS picture is the backdrop, like the other screens
+     if(C.hide){const re=C.hide,nm=a=>a?[a.name,a.path].filter(Boolean):[];
       // slots whose setup or current attachment is part of the shop set; the idle animation can switch them back on,
       // so they are cleared again after every animation update (st.apply wrapped)
       const off=sk.slots.filter(s=>re.test(s.data.attachmentName||'')||nm(s.attachment).some(n=>re.test(n))||re.test(s.data.name));
       off.forEach(s=>{s.data.attachmentName=null;s.setAttachment(null);});
-      if(off.length){const ap=st.apply.bind(st);st.apply=s=>{const r=ap(s);off.forEach(x=>{if(x.attachment)x.setAttachment(null);});return r;};}
-      const m=atlas.match(new RegExp('^'+C.bg+'\\s*\\n\\s*rotate:\\s*(\\S+)\\s*\\n\\s*xy:\\s*(\\d+),\\s*(\\d+)\\s*\\n\\s*size:\\s*(\\d+),\\s*(\\d+)','m')),png=(atlas.match(/^\s*(\S+\.png)\s*$/m)||[])[1];
-      if(m&&png&&m[1]==='false'){const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=+m[4];c.height=+m[5];
-        c.getContext('2d').drawImage(im,+m[2],+m[3],c.width,c.height,0,0,c.width,c.height);const s=el.closest('.screen');
-        if(s)Object.assign(s.style,{backgroundImage:`url(${c.toDataURL('image/jpeg',.9)})`,backgroundSize:'cover',backgroundPosition:'center top',backgroundRepeat:'no-repeat',backgroundAttachment:'fixed'});}catch(_){}};im.src=C.dir+png;}}
+      if(off.length){const ap=st.apply.bind(st);st.apply=s=>{const r=ap(s);off.forEach(x=>{if(x.attachment)x.setAttachment(null);});return r;};}}
      let patting=false,tH=0,tE=0,tX=0;
      const tp=sk.findBone('Touch_Point')||sk.findBone('Touch_Point_Key'),oy=tp?tp.y:0,ox=tp?tp.x:0;
      // rigs without Touch_Point (Rin): sway the head ourselves. Head = a bone named head/face/neck, else the parent of the eye bones.
@@ -2421,7 +2430,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      // (head box centre, or the Touch_Point bone). Same camera = same size on screen, framed head to thighs like in the game.
      // The camera is always 1620 tall and as wide as the box's aspect, so height decides the size: the student stands at the same
      // scale against the full-screen room picture as in the wallpaper (its bg is drawn to the 1620 view height). Refit on resize / screen change.
-     if(C.host){const z=C.zones&&C.zones.head;sk.setToSetupPose();sk.updateWorldTransform();
+     if(C.host){const z=C.zones&&C.zones.head;sk.setToSetupPose();upd(sk);
       const hx=z?(z[0]+z[2])/2:(tp?tp.worldX:0),hy=z?(z[1]+z[3])/2:(tp?tp.worldY:900);
       const cam=()=>{const r=el.getBoundingClientRect(),W=r.width>0&&r.height>0?Math.max(700,Math.min(2880,1620*r.width/r.height)):1300;
        const VP={x:hx-W/2,y:hy-1180,width:W,height:1620,padLeft:0,padRight:0,padTop:0,padBottom:0,transitionTime:0};
@@ -2446,7 +2455,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
       return fine(z.head)&&fine(z.cheek)?z:null;}catch(_){return null;}};
      // cell grid in skeleton units (100 per cell, columns A..T, rows 1..16), anchored 1000 left of and 400 above the head centre.
      // The on-screen grid is gone (zones confirmed 02/12); rigs without fixed boxes (Sora) still name their zones by cell
-     {const hz=C.zones&&C.zones.head;sk.setToSetupPose();sk.updateWorldTransform();
+     {const hz=C.zones&&C.zones.head;sk.setToSetupPose();upd(sk);
       const gx=(hz?(hz[0]+hz[2])/2:(tp?tp.worldX:0))-1000,gy=(hz?(hz[1]+hz[3])/2:(tp?tp.worldY:900))+400;
       // zones picked on that grid (C.gz, e.g. head 'I2:L3' = top-left cell : bottom-right cell) win over C.zones;
       // C.zones still anchors the grid and camera, so the cell names never move
@@ -2480,7 +2489,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
       const [fs,ls,fc]=kind==='talk'?V[vi++%V.length]:V[Math.random()*V.length|0],tok=++VT;let i=0;
       const step=()=>{if(tok!==VT)return;if(i>=fs.length){st.setEmptyAnimation(1,.3);return;}const k=i++;face0(fc[k]);if(ls[k]!==ls[k-1])lobbySay(ls[k]);
        let done=0;const nx=()=>{if(!done){done=1;step();}};
-       try{AU&&AU.pause();AU=new Audio(awUrl(fs[k]));AU.volume=.6;AU.onended=nx;AU.onerror=()=>setTimeout(nx,1500);AU.play().catch(er=>{if(k===0&&blocked(er)){VT++;UNLOCK.q=()=>{if(home()&&cur===name)voice(kind);};return;}setTimeout(nx,1800);});}catch(_){setTimeout(nx,1800);}};
+       try{AU&&AU.pause();AU=new Audio(awUrl(fs[k]));AU.volume=.6;awGuard(AU,nx);AU.onended=nx;AU.onerror=()=>setTimeout(nx,1500);AU.play().catch(er=>{if(k===0&&blocked(er)){VT++;UNLOCK.q=()=>{if(home()&&cur===name)voice(kind);};return;}setTimeout(nx,1800);});}catch(_){setTimeout(nx,1800);}};
       step();return true;};
      const H={sways:!!(hb||tp),busy:()=>patting,voice,
       gaze:(x,y)=>{if(!te)return false;
@@ -2513,12 +2522,13 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  const byTime=()=>{const h=vnH();return h>=6&&h<18?'Arona':'Plana';};
  let manual=null,told=false;
  // ----- the room scene (see SCN_A / SCN_P): one Spine player per scene file, behind the home screen -----
- const SCN={Arona:{file:'arona_workpage_daytime',L:SCN_A,day:1},Plana:{file:'arona_workpage_nighttime',L:SCN_P,day:0}},scn={},scnOn={};
+ // the game's _2 rooms (07/2026): every old scene + one new each, day Idle_03 (Arona waters the plant), night Idle_04 (both watch the pot)
+ const SCN={Arona:{file:'arona_workpage_daytime_2',L:SCN_A,day:1,n:4},Plana:{file:'arona_workpage_nighttime_2',L:SCN_P,day:0,n:5}},scn={},scnOn={};
  let SW=null;
  const rnd=n=>Math.random()*n|0;
- function scLoad(name){if(scn[name])return scn[name];const S=SCN[name],dir=D+'ap_wp/assets/',host=document.getElementById('lobbyScene');
+ function scLoad(name){if(scn[name])return scn[name];const S=SCN[name],dir=G,host=document.getElementById('lobbyScene');
   const vp=()=>{const R=host.getBoundingClientRect();return Object.assign(sceneVP(R.width||1600,R.height||900),{padLeft:0,padRight:0,padTop:0,padBottom:0,transitionTime:0});};
-  return scn[name]=lib('3.8.99').then(()=>fetch(dir+S.file+'.atlas').then(r=>{if(!r.ok)throw 0;return r.text();})).then(atlas=>pmaFile({dir},atlas)).then(pm=>new Promise((ok,no)=>{
+  return scn[name]=lib('4.2.33').then(()=>fetch(dir+S.file+'.atlas').then(r=>{if(!r.ok)throw 0;return r.text();})).then(atlas=>pmaFile({dir},atlas)).then(pm=>new Promise((ok,no)=>{
    const el=document.createElement('div');el.className='spn';if(!pm)el.dataset.premul='1';el.style.visibility='hidden';host.appendChild(el);
    new spine.SpinePlayer(el,{skelUrl:dir+S.file+'.skel',atlasUrl:dir+S.file+'.atlas',skeleton:dir+S.file+'.skel',atlas:dir+S.file+'.atlas',
     showControls:false,interactive:false,alpha:true,backgroundColor:'#00000000',premultipliedAlpha:true,defaultMix:.5,viewport:vp(),animation:'Idle_background_00',
@@ -2527,7 +2537,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      L2DQ.add(host,fit);el.style.visibility='';
      ok(scnOn[name]={p,el,st:p.animationState,A:p.skeleton.data.animations.map(a=>a.name)});},
     error(p,why){el.remove();no(why);}});}));}
- // intro like the wallpaper: random scene (day 0-2, night 0-3), its "in" line, idle lines every 15 s; the standing rig waits hidden
+ // intro like the wallpaper: random scene (day 0-3, night 0-4), its "in" line, idle lines every 15 s; the standing rig waits hidden
  // lobbyReady: the lobby's Spine has drawn its first frame (or failed and fell back): js/boot.js keeps the loading screen until then
  const ready=()=>{if(window.lobbyReady)return;window.lobbyReady=1;requestAnimationFrame(()=>requestAnimationFrame(()=>dispatchEvent(new Event('lobbyready'))));};
  function sceneIntro(name,o){const S=SCN[name];if(!S)return false;if(SW)SW.stop();
@@ -2536,7 +2546,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   const seq=(line,done)=>{const g=++gen,[fs,ts,sp]=line;let i=0;
    const step=()=>{if(g!==gen)return;if(i>=fs.length){done&&done();return;}const k=i++;tag(sp[k]||sp[0]);window.lobbySay&&lobbySay(ts[k]);
     let d=0;const nx=()=>{if(!d){d=1;step();}};if(!home()){setTimeout(nx,1500);return;}
-    try{au&&au.pause();au=new Audio(awUrl(fs[k]));au.volume=.6;au.onended=nx;au.onerror=()=>setTimeout(nx,1500);au.play().catch(()=>setTimeout(nx,2200));}catch(_){setTimeout(nx,2200);}};
+    try{au&&au.pause();au=new Audio(awUrl(fs[k]));au.volume=.6;awGuard(au,nx);au.onended=nx;au.onerror=()=>setTimeout(nx,1500);au.play().catch(()=>setTimeout(nx,2200));}catch(_){setTimeout(nx,2200);}};
    step();};
   tok.stop=()=>{gen++;clearInterval(loop);au&&au.pause();o.el.style.opacity='';};
   const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';tag(name==='Plana'?'p':'a');o.H.voice('start');};
@@ -2545,16 +2555,19 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    ready();
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
-   const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.day?3:4),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?4:k];
+   const st=sc.st,has=n=>sc.A.includes(n),k=rnd(S.n),k2=rnd(2),peek=!S.day&&k===1&&k2===1,ent=S.L[peek?S.n:k];
    st.clearTracks();st.setAnimation(0,'Idle_background_00',true);if(has(`Idle_0${k}`))st.setAnimation(1,`Idle_0${k}`,true);
    const side=S.day&&k===0?`Idle_1${k2+1}`:peek?'Idle_11':null;if(side&&has(side))st.setAnimation(4,side,true);
    const sel=rnd(ent.in.length);
    seq(ent.in[sel],()=>{if(S.day&&k===0){const sp=SCN_SPOIL[k2];setTimeout(()=>{if(SW===tok&&!tok.out)seq(sp[Math.min(sel,sp.length-1)]);},500);}});
    loop=setInterval(()=>{if(SW===tok&&!tok.out&&home())seq(ent.talk[rnd(ent.talk.length)]);},15000);
-   // first touch: the scene's _Touch reaction + an exit line, then the room empties and the standing rig appears with its greeting
-   tok.wake=()=>{if(tok.out)return;tok.out=true;clearInterval(loop);au&&au.pause();
+   // first touch: the scene's _Touch reaction + an exit line, then the room empties and the standing rig appears with its greeting.
+   // A second touch during the exit line skips it (straight to the greeting)
+   tok.wake=()=>{if(tok.out){if(tok.skip)tok.skip();return;}tok.out=true;clearInterval(loop);au&&au.pause();
     const T=(t,n)=>{if(has(n))st.addAnimation(t,n,false,0);};T(2,`Idle_0${k}_Touch_M`);T(3,`Idle_0${k}_Touch_A`);if(side){T(5,`${side}_Touch_M`);T(6,`${side}_Touch_A`);}
-    seq(ent.exit[rnd(ent.exit.length)],()=>{st.setAnimation(0,'Idle_background_00',true);[1,2,3,4,5,6].forEach(t=>st.setEmptyAnimation(t,0));setTimeout(reveal,500);});};})
+    const fin=()=>{tok.skip=null;st.setAnimation(0,'Idle_background_00',true);[1,2,3,4,5,6].forEach(t=>st.setEmptyAnimation(t,0));setTimeout(reveal,500);};
+    tok.skip=()=>{gen++;au&&au.pause();fin();};
+    seq(ent.exit[rnd(ent.exit.length)],fin);};})
   .catch(e=>{console.warn('Lobby scene:',e);if(SW===tok)reveal();ready();});
   return true;}
  // lobby touch handler asks first: while a scene intro is waiting, the touch wakes the room instead of the (hidden) student
@@ -2626,7 +2639,7 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  const nudge=d=>{push=Math.max(-2.5,Math.min(2.5,push+d));if(!raf)raf=requestAnimationFrame(leanLoop);};
  // wallpaper rig (Rin_raiddungeon / NP0032_npc), same handling as its js/main.js: drag on the body = eyes follow the cursor
  // (Touch_Eye bone + Look_01), tap = next voiced Talk_0N line, first visit = Start intro. Lines: the game's EN text, translated.
- const RD=K.rd,VO=K.vo,VD=K.vd,IN=K.in,ID=K.id;
+ const VO=K.vo,VD=K.vd,IN=K.in,ID=K.id;
  let S=null,AN=[],TE=null,EX=0,EY=0,gz=0,back=0,au=null,vi=0;
  const has2=n=>AN.includes(n);
  // one-shot reaction from the rig (Ayumu: Complete_0N when a task is done, Get_0N when rewards come in): _M on track 1, _A on track 2
@@ -2642,13 +2655,13 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
   const pool=[m,...(NEAR[m]||[])].map(of).find(a=>a.length)||all;if(pool.length)act(`Talk_0${rnd(pool)+1}`);};
  // a poke / pinch line: [text, mood] (a plain string = no mood)
  const line=a=>{const x=rnd(a);return Array.isArray(x)?x:[x,''];};
- const audio=f=>{try{au&&au.pause();au=new Audio(RD+'audio/'+f);au.volume=.6;au.play().catch(er=>{if(blocked(er))UNLOCK.q=()=>{if(on())audio(f);};});}catch(_){}};
+ const audio=f=>{try{au&&au.pause();au=new Audio(awUrl(f));au.volume=.6;au.play().catch(er=>{if(blocked(er))UNLOCK.q=()=>{if(on())audio(f);};});}catch(_){}};
  let seqTok=0;
  const playSeq=items=>{const tok=++seqTok;let i=0;
   const step=()=>{if(tok!==seqTok||!on())return;if(i>=items.length){S&&S.setEmptyAnimation(1,.3);return;}
    const [f,t,fc]=items[i++];if(S&&fc&&has2(fc))S.setAnimation(1,fc,true);say(t);
    let done=0;const nx=()=>{if(!done){done=1;step();}};
-   try{au&&au.pause();au=new Audio(RD+'audio/'+f);au.volume=.6;au.onended=nx;au.onerror=()=>setTimeout(nx,1200);
+   try{au&&au.pause();au=new Audio(awUrl(f));au.volume=.6;au.onended=nx;au.onerror=()=>setTimeout(nx,1200);
     au.play().catch(er=>{if(i===1&&blocked(er)){seqTok++;UNLOCK.q=()=>{if(on())playSeq(items);};return;}setTimeout(nx,1500);});}catch(_){setTimeout(nx,1500);}};
   step();};
  const voice=()=>{if(!S)return false;
@@ -2711,7 +2724,7 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  addEventListener('hashchange',enter);enter();
  return {say,on,act,audio};
 }
-stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',rd:'Spine/rin_wp/assets/',
+stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',
  login:'Sensei, tôi là Nanagami Rin, Trưởng ban Hành chính Hội Học sinh Liên bang. Tôi xin báo cáo lịch Total Assault và Grand Assault.',
  // status lines come from the same schedule as the TA/GA cards
  status:()=>{const now=new Date(),out=[];
@@ -2734,7 +2747,7 @@ stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',rd:'Spine/rin_wp/assets/',
  in:['Tôi đã đợi Sensei.','Sensei biết điều gì khiến tôi vui không? Là Schale lo liệu giúp các vấn đề của Kivotos.'],id:[2500,3500],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Rin_RaidLobby_In_${n}.ogg`,talkFile:n=>`Rin_RaidLobby_Talk_${n}.ogg`});
 // Aoi (GSC Finance Office chief, runs Schale's financial statement in the game): reports from the live Eligma plan
-stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',rd:'Spine/aoi_wp/assets/',lookA:false,
+stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',lookA:false,
  login:'Sensei, tôi là Oki Aoi, Trưởng phòng Tài chính Hội Học sinh Liên bang. Hôm nay tôi phụ trách quyết toán Eligma của Schale.',
  status:()=>{const e=Math.max(0,+eliIn.value||0),p=planFor(e),ok=p.rows.filter(r=>r.st==='ok'),sh=p.rows.find(r=>r.st==='short');
   const out=[`Số dư hiện tại: ${fmt(e)} Eligma. Theo kế hoạch, Sensei nâng được ${ok.length} bước và còn dư ${fmt(p.left)}.`];
@@ -2756,7 +2769,7 @@ stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',rd:'Spine/aoi_wp/asse
  in:['Tôi đã đợi Sensei. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Tôi rất mong được thấy Sensei làm việc.'],id:[1500,1600],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0032_MiniEventLogin_${n}.ogg`,talkFile:n=>`NP0032_MiniEventLobby_${n}.ogg`});
 // Ayumu (GSC, the game's Tasks screen guide): timid, reads out what's left on the to-do list
-const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',rd:'Spine/ayumu_wp/assets/',lookA:false,
+const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',lookA:false,
  login:'S-Sensei, em là Iwabitsu Ayumu, Hội Học sinh Liên bang. Hôm nay em phụ trách danh sách việc cần làm ở Schale ạ.',
  status:()=>{const m=tkGet(),left=taskList().filter(x=>!x.lock&&!m[x.id]);
   return left.length?[`Còn ${left.length} việc chưa xong ạ. Việc tiếp theo là: ${left[0].t}.`,...left.slice(1,3).map(x=>`À… còn việc này nữa ạ: ${x.t}. ${x.s}`)]
@@ -2788,7 +2801,7 @@ window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().
   :/^(bounty|comm)-/.test(x.id)?pick1([`Việc Momoka-senpai giao xong rồi ạ… chắc chị ấy lại đi ăn snack. Còn ${left} việc.`,`Em báo lại với Momoka-senpai rồi ạ. Còn ${left} việc nữa.`])
   :pick1([`Đã xong: ${x.t}. Còn ${left} việc nữa ạ.`,`Em ghi lại rồi ạ! Còn ${left} việc.`,`Sensei nhanh quá… còn ${left} việc thôi ạ.`]));};
 // Banner: Sora at the Angel 24 counter, sells the next banner from the live schedule
-stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',rd:'Spine/ws_2959260737/assets/',lookA:false,
+stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',lookA:false,
  login:'H-hoan nghênh quý khách! …À, Sensei! Em là Sora, nhân viên Angel 24. Hôm nay em giới thiệu banner giúp Sensei ạ.',
  status:()=>{const now=new Date(),out=[],cb=BAN[curBan(now)],live=cb.S<=now&&now<=cb.E;
   out.push(live?`Banner đang bán: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
@@ -2809,7 +2822,7 @@ stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',rd:'Spine/ws
  in:['Chán quá… Ơ-Ơ! Sensei tới từ lúc nào vậy?','C-c-chào mừng quý khách! …Sensei!'],id:[500,1000],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Sora_Shop_In_${[2,1][n-1]}.ogg`,talkFile:n=>`Sora_Shop_Talk_${n}.ogg`});
 // PvP: Momoka (GSC, lazy, hands Sensei the daily Bounty / Commissions): nags about today's tickets from the to-do list
-stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_2959842788/assets/',
+stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',
  login:'Ồ, Sensei tới rồi à. Em là Yuraki Momoka, phòng Giao thông Hội Học sinh Liên bang. Việc hằng ngày em giao sẵn rồi đó~',
  status:()=>{const m=tkGet(),d=vnDay(),L=[['pvp','5 vé Tactical Challenge'],['bounty','vé Truy nã tội phạm'],['comm','vé Ủy thác đặc biệt']].filter(([k])=>!m[k+'-'+d]);
   const h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false});
@@ -2830,7 +2843,7 @@ stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',rd:'Spine/ws_295
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Momoka_WeekDungeon_In_${n}.ogg`,talkFile:n=>`Momoka_WeekDungeon_Talk_${n}.ogg`});
 // FRR: Plana (the mode's in-game guide) reads the current season from the FRR schedule. Same rig as the lobby night shift (NP0035_spr);
 // uses the downloaded MultiFloorRaid_* voice lines with numbered facial expressions (02, 03, 09) via introSeq / seq.
-stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
+stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  login:'Xác thực hoàn tất. Chào mừng Sensei. Giới hạn đã được gỡ bỏ. Plana sẽ hướng dẫn Final Restriction Release.',
  status:()=>{const now=new Date(),b=pick('FRR',now,FRR);if(!b)return ['Chưa có dữ liệu mùa Final Restriction Release. Plana sẽ cập nhật sau.'];
   const ar=AR[b.a],tip=ar?`Giáp ${ar[1].replace('Giáp ','')}, Sensei nên mang đạn ${ar[3]}.`:'';
@@ -3032,6 +3045,18 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',rd:'Spine/ap_wp/assets/',
  addEventListener('hashchange',()=>requestAnimationFrame(set));
  new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  matchMedia('(max-width:900px)').addEventListener('change',set);set();})();
+// ===== preload every screen's room picture (sp42d): opening a screen the first time showed the plain navy fill (#1e2b3e)
+// until its big PNG / JPG came in. Once the page has loaded (+1.5s, so the lobby goes first), each picture the screens' CSS
+// names for the current theme is fetched and decoded one by one in the background; a theme change fetches the other set.
+(function(){const done=new Set(),keep=[];let busy=false;
+ const urls=()=>[...document.querySelectorAll('.screen')].flatMap(s=>[...getComputedStyle(s).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(m=>m[1]))
+  .filter(u=>!u.startsWith('data:')&&!done.has(u));
+ const run=()=>{if(busy)return;const q=[...new Set(urls())];if(!q.length)return;busy=true;
+  const next=()=>{const u=q.shift();if(!u){busy=false;return;}done.add(u);const im=new Image();keep.push(im);im.src=u;
+   (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(next);};next();};
+ const go=()=>setTimeout(run,1500);
+ if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
+ new MutationObserver(()=>setTimeout(run,300)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
 // ===== Background Music (BGM) per screen + quick mute + volume slider (default 50%) + voice ducking (to 10% at 50%) =====
 (function(){
  const ctl=document.getElementById('bgmCtl'),btn=document.getElementById('bgmBtn'),rng=document.getElementById('bgmVol'),pct=document.getElementById('bgmPct');

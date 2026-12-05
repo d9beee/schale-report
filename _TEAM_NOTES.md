@@ -3,6 +3,47 @@
 Cập nhật lần cuối: 2026-11-28 (Asia/Saigon)
 Mục đích: ghi trạng thái công việc để Gemini Antigravity, Dia, Claude và Codex tiếp tục cùng một mạch.
 
+## Spine 4.2 lấy thẳng từ game + cảnh tưới cây (Dia, 05/12/2026): sp42a
+
+- **Nguồn mới:** file game Global, tải bằng BA-AD, giải nén thoại bằng BA-AX, xuất Spine bằng AssetStudio (tool để ngoài repo, `D:\BA-tools`). Thay cho các bản Wallpaper Engine 3.8.
+- **Đã kiểm tra:** cả 18 file `.skel` đều là Spine 4.2.33. `arona_spr` có cùng động tác với bản 3.8, chỉ khác định dạng. Phòng `arona_workpage_daytime_2` / `nighttime_2` (game 07/2026) có đủ cảnh cũ, thêm Idle_03 (ngày) và Idle_04 (đêm).
+- **Code (`app.js …-sp42a`):**
+  - `lib()` nạp `Spine/spine-player-4.2.min.js` (bản chính thức trên unpkg). Một trang chỉ chạy một đời trình phát, nên cả 7 nhân vật đổi cùng lúc.
+  - `CH` của 7 nhân vật và 2 phòng `_2` đọc ở `Spine/g42/`. `upd()` truyền chế độ physics cho `updateWorldTransform` của bản 4.2.
+  - Cảnh mới: `SCN_A[3]` Arona tưới cây, `SCN_P[4]` ngắm chậu cây (Arona + Plana). Cảnh "peek" ban đêm dời sang chỉ số `SCN.Plana.n` (5). Thoại do người dùng nghe rồi chép lại, Dia dịch, người dùng duyệt.
+  - `awUrl`: đường dẫn kết thúc bằng `.ogg` đọc từ `Spine/g42/voice/`.
+  - Cắt nền shop Sora đọc được cả atlas kiểu 4.x (`bounds:`) và atlas nhiều trang ảnh.
+- **Chưa đổi:** thoại ở 5 màn nói chuyện và thoại cũ ở sảnh vẫn dùng mp3 / ogg của Wallpaper Engine (`ap_wp`, `rin_wp`…). Vì vậy không được xoá các thư mục đó.
+- **Credits:** thêm dòng nguồn Spine (BA-AD, AssetStudio, Wallpaper Engine cộng đồng, Spine Runtimes).
+- Sao lưu trước khi đổi: `_backup\spine42-20261205-1504\` (481 file, hash OK).
+- **sp42b, gom một chỗ (người dùng: "đừng để file thừa, gom về 1 chỗ"):**
+  - `Spine/` chỉ còn `spine-player-4.2.min.js` và `game/`. Trong `game/` có 9 bộ rig (30 file); `game/voice/` có 134 câu `.ogg` mà trang thật sự phát, tên viết thường.
+  - `awUrl` là cách duy nhất ra đường dẫn thoại. Nó nhận `Folder/Name`, `Name.ogg` hoặc `….ogg.mp3`, rồi trả về `Spine/game/voice/name.ogg`. Màn nói chuyện bỏ `K.rd`. `lib()` chỉ còn trình phát 4.2.
+  - `spine_tidy.ps1` (không push) dựng `Spine/game` và chuyển mọi thứ khác trong `Spine/` vào `_old`, không xoá. Không chuyển mục nào code còn nhắc tên.
+  - `sync_out.ps1` chép mọi file trong `Spine/game`.
+  - **Thêm câu thoại mới:** chép file `.ogg` vào `Spine/game/voice/`, thêm tên vào danh sách trong `spine_tidy.ps1`, rồi gọi trong code bằng `Folder/Name`.
+
+## Sửa lỗi điện thoại (Dia, 04–05/12/2026): nz2–nz5, jmap9–jmap12, pf1–pf3, lite1
+
+- **Chống phóng to (nz2):** viewport `maximum-scale=1, user-scalable=no`, `touch-action:pan-x pan-y` (base.css). `boot.js` chặn cử chỉ gesture của Safari và mọi thao tác 2 ngón. Lý do: phóng to làm vỡ bố cục, card và dock trượt sang trái.
+- **JFD trên iPhone (jmap9–jmap10, nz3–nz4):**
+  - chữ không còn tràn card, card rộng theo màn hình;
+  - bản đồ cao đúng `--rbh`, phần trang dưới bản đồ bị cắt đi;
+  - `boot.js` chặn kéo trang khi JFD đang mở, trừ khi ngón tay bắt đầu trong vùng cuộn được, như popup dài;
+  - popup có `overscroll-behavior:contain`.
+- **Lớp mờ ở thanh Safari (jmap11 → jmap12):** đã thử thêm lớp mờ dần nhưng không khác gì nên gỡ. Trên điện thoại, dock bỏ bóng đổ, chỉ giữ viền sáng, áp cho mọi màn. Còn lại vệt sáng của Safari 26 (Liquid Glass), trang không tắt được.
+- **JFD trượt từ trên xuống (nz5):** lệnh `scrollTo(0,0)` của JFD chạy theo `html{scroll-behavior:smooth}`. Đã đổi sang `behavior:'instant'`.
+- **Android lag khi cuộn (pf1–pf3):**
+  - Người dùng thử các công tắc tạm: chỉ khi tắt nền cố định thì mượt, tắt nhân vật động thì không đỡ.
+  - Sửa: với `pointer:coarse`, đặt `*{background-attachment:scroll!important}`. Bầu trời sảnh cao `--rbh`, phần dưới lấy màu cuối của gradient.
+  - pf2 chỉ áp cho `.screen` nên vẫn lag, pf3 áp cho mọi phần tử. Công tắc thử đã gỡ.
+  - **Bẫy:** không dùng `background-attachment:fixed` trên điện thoại.
+- **Chế độ nhẹ (lite1):**
+  - Trên màn cảm ứng, nếu có 2 mẫu cuộn 1 giây liên tiếp dưới 45 fps thì gắn `html.lite`: tắt kính mờ, khung / dock / popup thành kính gần đặc theo kiểu dự phòng có sẵn.
+  - Chỉ nhớ trong lượt xem (sessionStorage `ba_lite`).
+  - `?lite=1` ép bật, `?lite=0` ép tắt.
+  - Người dùng thử thấy "ổn" (05/12 01:29).
+
 ## Tier Game8: giữ tạm, người dùng chốt trong 1 tuần (Dia, 04/12/2026 tối)
 
 - Lý do xem lại: điều khoản Game8 (game8.jp/terms, điều 5 và 7) chỉ cho xem trên Game8, cấm sao chép / đăng lại. `watch_tier.mjs` tải trang tier mỗi ngày.

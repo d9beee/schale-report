@@ -373,19 +373,19 @@ body.hud-off .totop{display:none}
 /* screens with no student on duty: one full-width column, content centred at a readable width */
 .screen.nocast.on{grid-template-columns:minmax(0,1fr)!important}
 .screen.nocast .pane{width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box}
-/* the game's Tasks room (wallpaper's Mssion_Bg.png, name as shipped) covers the whole screen, left to right; Ayumu's edges
+/* the game's Tasks room (Ayumu's wallpaper Mssion_Bg.png, name as shipped, local copy in BG/) covers the whole screen, left to right; Ayumu's edges
    then sit on a mid-tone picture instead of the bright page, so the light fringe pixels no longer stand out */
-#s-task.screen{background:#1e2b3e url(../Spine/ayumu_wp/assets/Mssion_Bg.png) center/cover no-repeat fixed}
+#s-task.screen{background:#1e2b3e url(../BG/Mssion_Bg.png?v=hd1) center/cover no-repeat fixed}
 #s-task .cast,#s-task .cast .l2d,#s-task .cast .spn,#s-task .pane{background:transparent!important}
 #s-task .cast::before,#s-task .cast::after{display:none!important}
 #s-task .tasks{background:rgba(255,255,255,.82)}
 html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
-/* same full-width room backdrop on every Live2D screen, each from its own wallpaper:
+/* same full-width room backdrop on every Live2D screen, each from its own wallpaper (local copies in BG/, sp42b):
    TA/GA = Rin's raid control room (Raid_Bg.png), Kế hoạch UE = Aoi's GSC lobby (Event_Main_Stage_Bg_60000.png),
    lobby = Shittim Chest painted in CSS (the wallpaper's own room is an animated Spine scene with Arona/Plana sitting in it):
    day = sky and water, night (Plana's shift) = dark sky with stars */
-#s-raid.screen{background:#1e2b3e url(../Spine/rin_wp/assets/Raid_Bg.png) center/cover no-repeat fixed}
-.screen[data-cast="ue"]{background:#1e2b3e url(../Spine/aoi_wp/assets/Event_Main_Stage_Bg_60000.png) center/cover no-repeat fixed}
+#s-raid.screen{background:#1e2b3e url(../BG/Raid_Bg.png?v=hd1) center/cover no-repeat fixed}
+.screen[data-cast="ue"]{background:#1e2b3e url(../BG/Event_Main_Stage_Bg_60000.png?v=hd1) center/cover no-repeat fixed}
 #home.screen{background:
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(255,255,255,.55),transparent 70%),
   linear-gradient(180deg,#5fb8f2 0%,#9fd6f7 38%,#e4f5fd 56%,#bfe6f8 57%,#8fd0f0 75%,#6ec0ea 100%) fixed}
@@ -395,13 +395,9 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
   linear-gradient(180deg,#0b1030 0%,#1a2150 45%,#2e3470 56%,#1b2a5c 57%,#121a44 80%,#0b1030 100%) fixed}
 :is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
-/* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 (her wallpaper ships no room picture, so a
-   bright shop counter in CSS: shelves of light at the top, cool floor below) */
-.screen[data-cast="pvp"]{background:#1e2b3e url(../Spine/ws_2959842788/assets/Week_Bg.png) center/cover no-repeat fixed}
-.screen[data-cast="banner"]{background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 140px,rgba(255,255,255,.35) 140px 146px),
-  linear-gradient(180deg,#e9f6ff 0%,#cfeaff 30%,#ffffff 31%,#f3f8fc 52%,#b9d6ee 53%,#8fb6d8 100%) fixed}
-html[data-theme=dark] .screen[data-cast="banner"]{background:linear-gradient(180deg,#1d2650 0%,#26306a 52%,#161c3f 53%,#0f1430 100%) fixed}
+/* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 shop (Angel_24_Store.png, same in dark: open 24/7) */
+.screen[data-cast="pvp"]{background:#1e2b3e url(../BG/Week_Bg.png?v=hd1) center/cover no-repeat fixed}
+.screen[data-cast="banner"]{background:#1e2b3e url(../BG/Angel_24_Store.png) center/cover no-repeat fixed}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::before,:is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::after{display:none!important}
 :is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::before,:is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::after{display:none!important}
@@ -971,7 +967,7 @@ html[data-theme=dark] #home .tile:hover .tbg{box-shadow:0 0 0 1.5px rgba(220,220
 /* boss cards (TA·GA, Cơ chế boss): size and place of the Boss_Portrait picture are set per card by fit() (last script, BFACE
    table: the marked face box stays visible, the picture covers the card). Here only what holds before the picture has loaded. */
 #home :is(#tRaid,#tBoss,#tFrr) .tbg img[data-strip]{position:absolute!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:none}
-#home #tRaid .tbg{background:#1e2b3e url(../Spine/rin_wp/assets/Raid_Bg.png) center/cover no-repeat}
+#home #tRaid .tbg{background:#1e2b3e url(../BG/Raid_Bg.png?v=hd1) center/cover no-repeat}
 /* text scrim = Apple's progressive blur: the bottom of the picture is frosted (blur + light / dark tint) under the title and the
    frost fades out upward through a gradient mask, no solid colour band */
 #home .tile:after{display:block!important;background:var(--scrim)!important;
@@ -1252,8 +1248,8 @@ html:not(.rempty) #home .rhint,html.rempty #home .notice.owner{display:none!impo
 #home :is(#tBan,#tPvp,#tUe) .tbg{isolation:isolate}
 #home :is(#tBan,#tPvp,#tUe) .tbg::before{content:"";position:absolute;inset:0 -12%;z-index:-2;transform:skewX(var(--usk));pointer-events:none;
  background:var(--room) center/cover no-repeat}
-#home #tPvp{--room:url(../Spine/ws_2959842788/assets/Week_Bg.png)}
-#home #tUe{--room:url(../Spine/aoi_wp/assets/Event_Main_Stage_Bg_60000.png)}
+#home #tPvp{--room:url(../BG/Week_Bg.png?v=hd1)}
+#home #tUe{--room:url(../BG/Event_Main_Stage_Bg_60000.png?v=hd1)}
 #home #tBan{--room:url(../BG/BG_Convenience.jpg)}
 html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
 /* the shop front sits in the upper half of the picture (the lower half is the car park) */
