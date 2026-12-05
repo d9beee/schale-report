@@ -1488,8 +1488,9 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
 (function(){const L=document.getElementById('rlist');if(!L)return;
  const TN=['SS+','SS','S','A','B–C'],D={},dirty=new Set();
  RALL.forEach(([n,,u])=>{const r=rget(n);D[n]={...r,k:[...r.k],u:n in OWN?OWN[n]:u};});
- // the game's rule: UE needs 5★, so stars under 5 force "no UE" and any UE means 5★
- const fix=r=>{if(r.u>0)r.s=5;if(r.s<5)r.u=0;};
+ // the game's rule: UE needs 5★. The field just changed wins: stars under 5 clear UE; picking a UE sets 5★
+ // (rs1: checking "u>0" first put any star change back to 5★ while a UE was set, so stars looked locked)
+ const fix=(r,k)=>{if(k==='u'){if(r.u>0)r.s=5;}else if(r.s<5)r.u=0;};
  const opt=(a,v)=>a.map(([x,t])=>`<option value="${x}"${x===v?' selected':''}>${t}</option>`).join('');
  const num=(k,v,max,lab)=>`<label>${lab}<input type="number" inputmode="numeric" data-k="${k}" min="1" max="${max}" value="${v}"></label>`;
  const row=([n,t])=>{const r=D[n];return `<div class="rr${r.o?'':' off'}" data-n="${n}">
@@ -1508,7 +1509,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   if(k==='o')r.o=f.checked?1:0;
   else{const v=Math.round(+f.value)||1,max=+f.max||5,c=Math.min(max,Math.max(+f.min||0,v));f.value=c;
    if(k[0]==='k')r.k[+k[1]]=c;else r[k]=c;}
-  fix(r);el.querySelector('[data-k=s]').value=r.s;const us=el.querySelector('[data-k=u]');us.value=r.u;us.disabled=r.s<5;
+  fix(r,k);el.querySelector('[data-k=s]').value=r.s;const us=el.querySelector('[data-k=u]');us.value=r.u;us.disabled=r.s<5;
   el.classList.toggle('off',!r.o);el.classList.add('ed');dirty.add(n);count();});
  // search + quick filters
  const q=document.getElementById('rq'),FB=[...document.querySelectorAll('#rfil button')];let fm='all';
@@ -1542,7 +1543,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   // only known students, every field checked against the game's limits; anything missing keeps its current value
   const cl=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,Math.round(+v))):d,M={};let hit=0;
   RALL.forEach(([n])=>{const s=S[n],r=D[n];if(!s){M[n]=r;return;}hit++;
-   const k=Array.isArray(s.k)?s.k:r.k;M[n]={o:s.o===0?0:1,s:cl(s.s,1,5,r.s),u:cl(s.u,0,4,r.u),l:cl(s.l,1,90,r.l),k:[cl(k[0],1,5,5),cl(k[1],1,10,10),cl(k[2],1,10,10),cl(k[3],1,10,10)]};fix(M[n]);});
+   const k=Array.isArray(s.k)?s.k:r.k;M[n]={o:s.o===0?0:1,s:cl(s.s,1,5,r.s),u:cl(s.u,0,4,r.u),l:cl(s.l,1,90,r.l),k:[cl(k[0],1,5,5),cl(k[1],1,10,10),cl(k[2],1,10,10),cl(k[3],1,10,10)]};fix(M[n],'u');});
   if(!hit)throw 0;
   if(confirm(`File có ${hit} học sinh khớp với roster. Thay roster trên máy này bằng file?`))commit(M);
  }).catch(()=>alert('File không đọc được. Hãy chọn file .json được xuất từ nút "Xuất file".'));});
