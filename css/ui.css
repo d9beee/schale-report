@@ -244,16 +244,7 @@ html[data-theme=dark] .scard .us .no{color:#fff}
   .tb-title{font-size:var(--fs-lg)}
 }
 @media (max-width:760px){.gm{padding:0}.gm .gbox{grid-template-columns:minmax(0,1fr);grid-template-rows:210px minmax(0,1fr);height:94vh}
-  .gbox .gpor{height:330%;top:-8px;left:auto;right:-6%;transform:none}.gid{padding:30px 14px 10px}.gid h4{font-size:var(--fs-lg)}
-  .sfacts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  .sf{padding:5px 3px;align-items:center;text-align:center}
-  .sf small{font-size:9px;letter-spacing:.03em}
-  .sf .sv{justify-content:center;min-height:20px;font-size:10.5px;gap:2px;white-space:nowrap}
-  .sf .sv .rlic{width:14px;height:14px}
-  .sf .ty,.sf .sv .tag,.sf .sv .ar{font-size:9.5px;padding:1px 5px;white-space:nowrap}
-  .grw{gap:6px;align-items:center;font-size:12.5px}
-  .grw>span:first-child{min-width:0;flex:1}
-  .grw .lv{font-size:10.5px;padding:2px 6px;flex-shrink:0;max-width:48%;white-space:normal;text-align:right;line-height:1.25}}
+  .gbox .gpor{height:330%;top:-8px;left:auto;right:-6%;transform:none}.gid{padding:30px 14px 10px}.gid h4{font-size:var(--fs-lg)}}
 html[data-theme=dark] body{background:#0e0f1d;background-image:repeating-linear-gradient(-60deg,rgba(139,124,246,.06) 0 2px,transparent 2px 22px)}
 html[data-theme=dark] :is(.topbar){background:rgba(24,26,46,.95)}
 html[data-theme=dark] :is(.res,.tb-ic){background:#22253f;border-color:var(--line);color:var(--ink)}
@@ -1840,3 +1831,14 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 .myue .mu-n small,.myue .mu-c small{font-size:.82em;font-weight:500;opacity:.75}
 .myue .note{margin-top:10px}
 @media (max-width:520px){.myue .mu{flex-wrap:wrap}.myue .mu-c{width:100%;align-items:flex-start;text-align:left;padding-left:42px}}
+@media (max-width:760px){
+  .sfacts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .sf{padding:5px 3px;align-items:center;text-align:center}
+  .sf small{font-size:9px;letter-spacing:.03em}
+  .sf .sv{justify-content:center;min-height:20px;font-size:10.5px;gap:2px;white-space:nowrap}
+  .sf .sv .rlic{width:14px;height:14px}
+  .sf .ty,.sf .sv .tag,.sf .sv .ar{font-size:9.5px;padding:1px 5px;white-space:nowrap}
+  .grw{gap:6px;align-items:center;font-size:12.5px}
+  .grw>span:first-child{min-width:0;flex:1}
+  .grw .lv{font-size:10.5px;padding:2px 6px;flex-shrink:0;max-width:48%;white-space:normal;text-align:right;line-height:1.25}
+}
