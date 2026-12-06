@@ -1809,3 +1809,11 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
  #teams.bx .bpage.cur{max-height:none;height:auto}
  #teams.bx :is(.bxh,.bxm,.bxt){overflow:visible;max-height:none}
 }
+/* uep1 (06/12/2026): "UE nên lên mấy sao" box at the end of the student growth popup (js ueBlock, data UEP) */
+.uep{margin-top:14px;padding:10px 12px;border-left:3px solid #2D69F6;background:rgba(45,105,246,.08);border-radius:8px;line-height:1.5}
+.uep h5{margin:0 0 6px}
+.uep p{margin:4px 0}
+.uep ul{margin:6px 0 4px;padding-left:18px}
+.uep li{margin:3px 0}
+.uep .uep-t b{color:#2D69F6}
+.uep .uep-s{font-size:.82em;opacity:.75}

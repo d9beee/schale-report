@@ -139,3 +139,10 @@ Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git 
 - Chủ trang nhắc: bấm vào học sinh trong lịch banner mà không thấy ưu tiên skill / gear. Đã thêm 20 em vào `G2` (trước dòng `//G2B-END`) và `SKD` (đầu bảng): Kotone, Ritsu, Kasumi (Swimsuit), Moe (Swimsuit), Kokoro, Urara, Manami, Hifumi (Racing), Azusa (Racing), Fuyu, Tsumugi, Anna, Erina, Fubuki (Swimsuit), Marina (Qipao), Kanna, Hasumi (Swimsuit), Eri, Niya, Nagusa.
 - Nguồn: trang riêng từng học sinh trên Game8 JP (cập nhật 25/11/2026): sao skill, 3 ô gear, 星上げ優先度 (ghi thành lời khuyên UE), boss mạnh nhất; số skill lấy ở Lv tối đa, làm tròn như các mục cũ. Kokoro và Kotone: Game8 không ghi cost EX nên phần EX không có số cost.
 - Bản nháp gốc (tiếng Anh, chưa làm tròn) ở `_patch\_ban_skill_notes.txt`, không sync lên site. app.js `?v=20261206-ban2`.
+
+## 06/12/2026 · Kế hoạch UE theo tier, bước 1: SS+ (ue1)
+- Chủ trang yêu cầu: cập nhật UE cho tier SS+ → S, mỗi em phải đối chiếu nhiều nguồn và đọc skill để biết vì sao đáng tốn Eleph / Eligma. Làm từng tier, sync xong mới làm tier tiếp.
+- Bước 1 (xong): 16 em SS+ theo `data/tier.js` 04/12/2026, trong bảng `UEP` của js/app.js (ngay trước `function grow2`). Popup nâng cấp của các em này có thêm khối "UE nên lên mấy sao": mốc chốt, số Eleph / Eligma / credit còn thiếu so với UE bạn đang có, UE 2★ làm gì, tỉ lệ top 20.000 JP mang đi raid, và chỗ các nguồn lệch nhau.
+- Nguồn: Game8 (trang riêng, bảng UE 4★ game8.jp/blue-archive/706922), yuzutrends.app (feed chữ `/txt/en/students/{id}.txt`: skill từ SchaleDB + tỉ lệ dùng từ Plana Stats). Chi phí: UE 2★ 120 Eleph, 3★ 180, 4★ 200 (Game8 quy ra 600 / 900 / 1000 Eligma khi mua từ đầu).
+- Chỗ mình chốt khác Game8: Hanako (Swimsuit) 2★ (top JP gần như không mang đi raid), Hoshino (Swimsuit) 1★, Kei 1★ (UE 2★ chỉ tăng chỉ số bản thân hoặc HP, không làm buff mạnh hơn), Michiru (Dress) 1★.
+- Bước tiếp: tier SS (22 em), rồi S. Thêm em vào `UEP` cùng định dạng. app.js `?v=20261206-ue1`, ui.css `-uep1`.
