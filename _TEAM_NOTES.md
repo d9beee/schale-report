@@ -2,6 +2,11 @@
 
 Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## Cập nhật UE SS+ → S & sửa giao diện điện thoại (06–07/12)
+- **UE 283 học sinh (`UE_283_summary.csv`, `js/app.js`):** đối chiếu nhiều nguồn (Game8 JP, Kamigame, AppMedia, BlueArchive.gg, YuzuTrends) cho đủ 88 dòng `SS+ → S` (87 học sinh + `Hoshino (Armed) · Dealer`); đã nạp toàn bộ `SS` (22) và `S` (49) vào `UEP` trong `js/app.js` để mục **Kế hoạch UE của bạn** (`#myue`) tự đề xuất cho mọi em bạn có dưới mốc UE. **Bẫy:** `Satsuki (Swimsuit)` ở UE40 là `+7059 Max HP, +26.6% Healing` (không phải `+3800 Crit DMG` của `Satsuki` thường); `Suzumi (Magical)` có `+1900 Buff Retention`.
+- **Popup học sinh & icon boss trên điện thoại (`css/ui.css`):** trong `@media (max-width:760px)`, ép `.sfacts` thành 5 cột 1 hàng căn giữa (`Type · Role · ATK · DEF · Position`), thu gọn `.grw .lv` (`max-width:48%`) để không tràn khung; đổi `.bico`, `.bsi`, `.lci` sang `object-fit:contain;object-position:center` cho icon boss 1:1 cân đều.
+- **Ẩn `.topbar` đồng bộ `#dock` & thanh trạng thái Safari iPhone (`index.html`, `css/ui.css`, `js/app.js`):** thêm `apple-mobile-web-app-capable` + `apple-mobile-web-app-status-bar-style="black-translucent"`; listener `scroll` trên `<= 900px` bật/tắt `html.mob-hide` để trượt ẩn đồng bộ `.topbar` và `#dock` khi vuốt xuống.
+
 ## Sửa lỗi điện thoại (04–05/12, nz2–nz5, jmap9–12, pf1–pf3, lite1)
 - Chống phóng to: viewport `user-scalable=no`, `touch-action:pan-x pan-y`; `boot.js` chặn gesture Safari và thao tác 2 ngón.
 - JFD iPhone: card rộng theo màn, bản đồ cao `--rbh`, chặn kéo trang khi JFD mở (trừ vùng cuộn được), popup `overscroll-behavior:contain`. Dock bỏ bóng trên điện thoại.

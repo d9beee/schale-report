@@ -242,9 +242,9 @@ html[data-theme=dark] .scard .us .no{color:#fff}
   .pane{padding:14px 12px 100px}
   .res small{display:none}
   .tb-title{font-size:var(--fs-lg)}
-  .topbar,#dock{transition:transform .24s ease}
-  html.mob-hide .topbar{transform:translateY(-100%);pointer-events:none}
-  html.mob-hide #dock{transform:translateY(120%);pointer-events:none}
+  .topbar,#dock{transition:transform .24s ease;will-change:transform}
+  html.mob-hide .topbar{transform:translate3d(0,-105%,0)!important;pointer-events:none}
+  html.mob-hide #dock{transform:translate3d(0,120%,0)!important;pointer-events:none}
 }
 @media (max-width:760px){.gm{padding:0}.gm .gbox{grid-template-columns:minmax(0,1fr);grid-template-rows:210px minmax(0,1fr);height:94vh}
   .gbox .gpor{height:330%;top:-8px;left:auto;right:-6%;transform:none}.gid{padding:30px 14px 10px}.gid h4{font-size:var(--fs-lg)}
