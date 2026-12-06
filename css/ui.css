@@ -1801,3 +1801,11 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 @media (hover:hover){#teams.bx .bxa:hover::before{width:max-content;max-width:min(300px,80vw);white-space:normal;overflow:visible;text-overflow:clip;
  overflow-wrap:normal;word-break:normal;text-align:center;line-height:1.35;padding:4px 10px;border-radius:10px}}
 #teams.bx .bxa:hover{z-index:6}
+/* bx8 (06/12, owner screenshot "khung ngoài cùng không fill hết toàn bộ nội dung"): on phones the outer frame stopped mid-page
+   and the cards, boss profile and team spilled out below it. Cause: the bx2 line "#teams.bx .bpage.cur{max-height:calc(100dvh
+   ...)}" sits outside any media query and comes after the phone rule "max-height:none", so phones got the one-window cap too.
+   Phones: no cap, every block grows with its content. Desktop keeps the cap (only the card column scrolls inside). */
+@media (max-width:900px){
+ #teams.bx .bpage.cur{max-height:none;height:auto}
+ #teams.bx :is(.bxh,.bxm,.bxt){overflow:visible;max-height:none}
+}
