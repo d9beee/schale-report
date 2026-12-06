@@ -2045,19 +2045,13 @@ thm.addEventListener('click',()=>setThm(dark()?'light':'dark'));
 // ===== back-to-top button (shows after 700px of scroll) =====
 const tt=document.getElementById('totop');
 addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:true});
-{let ly=Math.max(0,scrollY||document.documentElement.scrollTop||0),acc=0;
- const setMobHide=on=>{const R=document.documentElement;
-  if(R.classList.contains('mob-hide')===on)return;
-  R.classList.toggle('mob-hide',on);
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=on?'transparent':THC[R.dataset.theme||'light'];};
- addEventListener('scroll',()=>{if(innerWidth>900){setMobHide(false);ly=Math.max(0,scrollY||0);acc=0;return;}
-  const y=Math.max(0,scrollY||document.documentElement.scrollTop||0),d=y-ly;ly=y;
-  acc=(acc*d<0)?d:acc+d;
-  if(y<=24)setMobHide(false);
-  else if(acc>12&&y>48)setMobHide(true);
-  else if(acc<-12)setMobHide(false);},{passive:true});
- addEventListener('hashchange',()=>{setMobHide(false);ly=0;acc=0;});}
+{let ly=scrollY;
+ addEventListener('scroll',()=>{if(innerWidth>900){document.documentElement.classList.remove('mob-hide');ly=scrollY;return;}
+  const y=scrollY,d=y-ly;ly=y;
+  if(y<=24)document.documentElement.classList.remove('mob-hide');
+  else if(d>6&&y>48)document.documentElement.classList.add('mob-hide');
+  else if(d<-6)document.documentElement.classList.remove('mob-hide');},{passive:true});
+ addEventListener('hashchange',()=>{document.documentElement.classList.remove('mob-hide');ly=scrollY;});}
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 // ===== make student names in plain text clickable (boss guides, notes, PvP, banners...) =====
