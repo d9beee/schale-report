@@ -124,3 +124,8 @@ Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git 
 - Nội dung: trang Cơ chế boss làm lại, thẻ cơ chế có icon + popup skill, đội gợi ý dạng avatar, Hồ sơ boss, Khắc hệ / Thẻ mở màn thành popup, nút "<" ẩn toàn bộ giao diện sảnh, sửa tên Nightmare Train, xưng hô Rin / Aoi.
 - Chữ trong `CLOG` được chèn dưới dạng HTML: ký tự `<` phải viết `&lt;`. app.js `?v=20261206-v11`.
 - **bx8 (06/12):** trên điện thoại khung ngoài của trang boss dừng giữa chừng, thẻ cơ chế / Hồ sơ boss / Đội gợi ý tràn ra ngoài. Nguyên nhân: dòng `max-height` (giới hạn trang boss vừa 1 màn hình) của bx2 nằm ngoài `@media` và đứng sau quy tắc điện thoại nên đè lên `max-height:none`. Khối mới ở cuối `ui.css` bỏ giới hạn trên ≤900px; máy tính giữ nguyên. Ghi nhớ: quy tắc chung viết sau khối điện thoại sẽ đè lên nó, cần thêm lại bản điện thoại ngay sau. ui.css `-bx8`.
+
+## 06/12/2026 · Khoá trang (chủ trang)
+- Chủ trang tạm đóng site với người chơi khác. Dòng `<script>` "SITE LOCK" ở đầu `<head>` của `index.html` chuyển mọi người sang `locked.html` (màn hình khoá + ô mật khẩu), trừ trình duyệt đã nhập đúng mật khẩu một lần (localStorage `sr_unlock`).
+- Không phải bảo mật thật: code công khai, chỉ là màn hình chắn. `locked.html` có `noindex` để Google bỏ dần trang cũ.
+- **Mở lại site:** xoá dòng "SITE LOCK" trong `index.html` (có thể giữ hoặc xoá `locked.html`). **Đổi mật khẩu:** thay chuỗi base64 ở cả 2 chỗ (`index.html` và `V` trong `locked.html`); trên máy, mở console gõ `btoa('matkhaumoi')` để lấy chuỗi mới.
