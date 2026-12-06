@@ -1217,6 +1217,7 @@ if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
   g.st.forEach(([n,am,ar,slot,role,lim])=>{if(!b.st.some(x=>x[0]===n))
    b.st.push([n,am,ar,slot,role,'chưa xếp',lim,'new','Tự thêm từ lịch banner dự đoán (ba.joexyz.online), chưa có nhận xét riêng.']);});});
  BAN.sort((p,q)=>p.S-q.S);}
+banPrune(new Date());
 const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
 let BSEL=null;
@@ -1226,7 +1227,13 @@ function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[a
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
   <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot">${slot} · ${ROLE[role]||role}</span><span class="tierb">Tier ${tier}</span></div>
   <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div></div>`;}
-function renderBan(){const now=new Date(),cur=curBan(now);if(BSEL===null)BSEL=cur;
+// windows that have ended are dropped (owner 06/12: Ibuki / Iroha Swimsuit stayed on the list long after they closed). Runs on every
+// render, so a window that ends while the page is open disappears at the countdown flip (BSEL is reset to null there).
+function banPrune(now){for(let i=BAN.length;i--;)if(BAN[i].E<now)BAN.splice(i,1);}
+function renderBan(){const now=new Date();banPrune(now);
+ if(!BAN.length){document.getElementById('bw').innerHTML='';document.getElementById('bcard').innerHTML='<div class="bh"><b>Chưa có lịch banner mới</b></div>';
+  document.getElementById('bpick').innerHTML='Chưa có học sinh nào đáng quay trong lịch.';return;}
+ const cur=curBan(now);if(BSEL===null||BSEL>=BAN.length)BSEL=cur;
  document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}">${i===cur?'● ':''}${dshort(b.S)}</button>`).join('');
  const b=BAN[BSEL],live=b.S<=now&&now<=b.E,soon=now<b.S,t=soon?b.S:b.E;
  // background: best not-yet-owned pick of this window, else its first student

@@ -129,3 +129,8 @@ Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git 
 - Chủ trang tạm đóng site với người chơi khác. Dòng `<script>` "SITE LOCK" ở đầu `<head>` của `index.html` chuyển mọi người sang `locked.html` (màn hình khoá + ô mật khẩu), trừ trình duyệt đã nhập đúng mật khẩu một lần (localStorage `sr_unlock`).
 - Không phải bảo mật thật: code công khai, chỉ là màn hình chắn. `locked.html` có `noindex` để Google bỏ dần trang cũ.
 - **Mở lại site:** xoá dòng "SITE LOCK" trong `index.html` (có thể giữ hoặc xoá `locked.html`). **Đổi mật khẩu:** thay chuỗi base64 ở cả 2 chỗ (`index.html` và `V` trong `locked.html`); trên máy, mở console gõ `btoa('matkhaumoi')` để lấy chuỗi mới.
+
+## 06/12/2026 · Banner Global: bỏ banner đã qua (ban1)
+- Trước: màn Banner hiện mọi đợt trong `BAN`, đợt đã kết thúc chỉ bị làm mờ (`.past`), nên Ibuki / Iroha (Swimsuit) vẫn nằm đó.
+- Giờ `banPrune(now)` trong `js/app.js` xoá khỏi `BAN` mọi đợt có `E < now`: chạy một lần ngay sau khi gộp lịch `data/live.js` (nên ô sảnh, thanh trên, PvP "có banner Global…" cũng chỉ thấy đợt còn mở / sắp mở) và mỗi lần `renderBan()`; đợt nào hết hạn lúc đang mở trang thì mất khi đồng hồ đếm về 0. Hết sạch lịch thì hiện "Chưa có lịch banner mới".
+- Dữ liệu các đợt cũ vẫn nằm trong code, không cần xoá tay. app.js `?v=20261206-ban1`.
