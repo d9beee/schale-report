@@ -1817,3 +1817,17 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 .uep li{margin:3px 0}
 .uep .uep-t b{color:#2D69F6}
 .uep .uep-s{font-size:.82em;opacity:.75}
+/* myue1 (07/12/2026): "Kế hoạch UE của bạn" card at the top of the Kế hoạch UE screen (js block "Kế hoạch UE của bạn").
+   One row per student still under the suggested UE stop; .ok = fits in the Eligma typed in the calculator */
+.myue .mu-sum{margin:6px 0 0;line-height:1.5}
+.myue .mul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.myue .mu{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(45,105,246,.06);cursor:pointer;transition:background .15s}
+.myue .mu:hover{background:rgba(45,105,246,.13)}
+.myue .mu.ok{box-shadow:inset 3px 0 0 #21b37f}
+.myue .mu.ok .mu-n b::after{content:" \2713";color:#21b37f}
+.myue .mu .av-s{flex:none}
+.myue .mu-n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.myue .mu-c{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-weight:700;line-height:1.35}
+.myue .mu-n small,.myue .mu-c small{font-size:.82em;font-weight:500;opacity:.75}
+.myue .note{margin-top:10px}
+@media (max-width:520px){.myue .mu{flex-wrap:wrap}.myue .mu-c{width:100%;align-items:flex-start;text-align:left;padding-left:42px}}

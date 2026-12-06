@@ -3434,3 +3434,40 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  syncUI();
  window.__bgmSync(window.__scr||'home');
 })();
+// ===== "Kế hoạch UE của bạn" (owner 07/12/2026): a card at the top of the Kế hoạch UE screen, built ONLY from the visitor's
+// roster (OWN = owned + UE, rget = stars). For every owned student of tier SS+ / SS / S whose UE is below the suggested stop:
+//   stop = UEP (Schale Report, cross-checked, tier by tier) else GROW[n][2] (Game8 growth table); A / B–C are left out.
+// Sorted by tier, then Schale Report before Game8, then the cheaper step first. Eleph / Eligma per step = UEC (Eligma = buying
+// from an untouched shop). FARM = students whose eleph also come from Hard / raid coin shops (summary file 07/12, check in game):
+// listed but kept out of the Eligma total. The rows that fit in the Eligma typed in the calculator (#eli) get a ✓.
+// Tap a row = the student sheet (data-stu, same click handler as everywhere else).
+{const host=document.querySelector('#ue .sec-head');
+ if(host&&!document.getElementById('myue')){
+  host.insertAdjacentHTML('afterend','<div class="card myue" id="myue"></div>');
+  const box=document.getElementById('myue'),TN=['SS+','SS','S'];
+  const FARM=new Set(['Aru','Iori','Hibiki','Tsubaki','Koharu','Maki']);
+  const tierOf=n=>TIERG.findIndex(([a])=>a.some(x=>x[0]===n));
+  const nf=v=>Number(v).toLocaleString('vi-VN');
+  const goal=n=>UEP[n]?[UEP[n][0],'Schale Report']:(GROW[n]&&+GROW[n][2]>0?[+GROW[n][2],'Game8']:null);
+  const rows=()=>{const out=[];
+   for(const n of Object.keys(OWN)){const t=tierOf(n);if(t<0||t>2)continue;const g=goal(n);if(!g)continue;
+    const u=OWN[n]||0,[to,src]=g;if(u>=to)continue;const s5=rget(n).s<5;
+    let e=0,m=0,c=0;for(let k=Math.max(u,1)+1;k<=to;k++){e+=UEC[k][0];m+=UEC[k][1];c+=UEC[k][2];}
+    out.push({n,t,u,to,src,e,m,c,s5,farm:FARM.has(n)});}
+   return out.sort((a,b)=>a.t-b.t||(a.src===b.src?0:a.src==='Schale Report'?-1:1)||a.m-b.m);};
+  const draw=()=>{const L=rows(),el=document.getElementById('eli'),have=Math.max(0,el?+el.value||0:0);
+   const head='<h3>Kế hoạch UE của bạn</h3><p class="sub">Tính từ roster của bạn: chỉ những em bạn có, tier SS+ → S, đang dưới mốc UE nên lên. Bấm một em để xem vì sao.</p>';
+   if(!L.length){box.innerHTML=head+`<p class="mu-sum">${Object.keys(OWN).length?'Các em tier SS+ → S của bạn đã đủ mốc UE đề xuất. Eligma để dành cho học sinh mới.':'Roster đang trống: vào <a href="#roster">Roster</a> đánh dấu học sinh bạn có, danh sách sẽ tự hiện ở đây.'}</p>`;return;}
+   let cum=0,fit=0,tE=0,tM=0,tC=0;
+   const li=L.map(x=>{tE+=x.e;tC+=x.c;let ok='';
+    if(!x.farm&&!x.s5){tM+=x.m;cum+=x.m;if(have&&cum<=have){ok=' ok';fit++;}}else if(!x.farm)tM+=x.m;
+    const from=x.s5?'chưa 5★':x.u?`UE ${x.u}★`:'5★';
+    const cost=!x.e?'<small>lên 5★ là có UE 1★</small>'
+     :`${x.e} Eleph<small>${x.farm?'eleph farm được, không cần Eligma':`~${nf(x.m)} Eligma${x.s5?' + phần lên 5★':''}`}</small>`;
+    return `<li class="mu${ok}" data-stu="${x.n}">${avImg(x.n,'av-s')}<span class="mu-n"><b>${x.n}</b><small>Tier ${TN[x.t]} · ${from} → UE ${x.to}★ · theo ${x.src}</small></span><span class="mu-c">${cost}</span></li>`;}).join('');
+   const bud=have?`Bạn đang có <b>${nf(have)} Eligma</b>: đủ cho <b>${fit}</b> em đầu danh sách (dấu ✓).`
+    :'Nhập số Eligma đang có ở <a href="#calc">Máy tính Eligma</a> bên dưới để xem đủ cho những em nào.';
+   box.innerHTML=head+`<p class="mu-sum"><b>${L.length} em</b> cần nâng · tổng <b>${nf(tE)} Eleph</b> · khoảng <b>${nf(tM)} Eligma</b> · ${String(Math.round(tC*10)/10).replace('.',',')} triệu credit. ${bud}</p>
+<ol class="mul">${li}</ol>
+<p class="note">Mốc đề xuất: <b>Schale Report</b> = đã đối chiếu nhiều nguồn và đọc skill (đang làm dần từ SS+); <b>Game8</b> = bảng nuôi học sinh của Game8 cho các em chưa đối chiếu. Eligma tính khi mua toàn bộ eleph ở shop chưa mua lần nào, có sẵn eleph thì tốn ít hơn. Em chưa 5★ cần thêm phần lên 5★ (tối đa 900 Eligma từ 3★).</p>`;};
+  draw();const el=document.getElementById('eli');if(el)el.addEventListener('input',draw);addEventListener('load',draw);}}
