@@ -1218,6 +1218,7 @@ if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
    b.st.push([n,am,ar,slot,role,'chưa xếp',lim,'new','Tự thêm từ lịch banner dự đoán (ba.joexyz.online), chưa có nhận xét riêng.']);});});
  BAN.sort((p,q)=>p.S-q.S);}
 banPrune(new Date());
+banPrune(new Date());
 const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
 let BSEL=null;
@@ -1420,6 +1421,28 @@ Object.assign(G2,{
  'Chinatsu (Hot Spring)':[[3,2,1,3],['shoes','badge','charm'],'thấp (mảnh farm ở Hard 27-3)','Game8: EX chỉ 2 cost +60% tốc đánh cho 1 đồng đội (30s), NS thêm +35%; SS tạo khiên cho bản thân khi dùng EX. Hợp attacker đánh thường (Shiroko*Terror, Momoi (Maid), Maki). Trang riêng chấm tổng C nhưng Total Assault/Grand Assault/FRR đều A; S ở Shiro&Kuro và Set.',643614],
  'Serina (Christmas)':[[3,3,2,1],['shoes','hairpin','charm'],'không gấp (support, chỉ cần khi thiếu máu)','Game8: Striker hiếm buff Crit DMG; EX 4 cost buff vùng +Crit DMG 50s kèm hiệu quả Piercing cộng dồn; NS ném quà buff Crit DMG. Không tăng Crit Rate nên hợp attacker chí mạng chắc chắn (Mika, Saori). Thay thế Aru/Ako (Dress); S ở Set (FRR).',643608],
  'Ichika (Swimsuit)':[[3,3,1,2],['gloves','bag','watch'],'không gấp (nhân vật event 1★, đừng dùng Eleph chung)','Game8: Special hệ Sonic; EX chỉ 2 cost giảm kháng Crit DMG của 1 địch + gắn Focus Fire (hiếm có); NS giảm thêm kháng Crit/kháng Crit DMG, cộng dồn với EX. Mạnh ở Goz (né phân thân), Yesod (SS), Set (FRR, S).',706921],
+ // upcoming Global banner students (owner 06/12/2026: "chưa tổng hợp kĩ năng, gear cho những banner sắp ra"): Game8 JP individual
+ // pages (updated 25/11/2026), same format as G2. UE advice = Game8 星上げ優先度
+ 'Kotone':[[3,2,1,3],['shoes','bag','necklace'],'khi cần (tank thiếu trâu)','Game8: nâng BS và SS trước; SS ở Goz, Chesed, Hieronymus, Yesod (Total Assault).',811310],
+ 'Ritsu':[[3,2,1,3],['shoes','hairpin','necklace'],'không gấp (support slot Special)','Game8: SS ở Set (Final Restriction Release); hợp Shiroko*Terror, Momoi (Maid).',722294],
+ 'Kasumi (Swimsuit)':[[3,2,1,3],['gloves','bag','watch'],'khi cần','Game8: SS ở Chesed (Total Assault và Grand Assault), S ở Tiphareth giáp Heavy (FRR).',813985],
+ 'Moe (Swimsuit)':[[3,1,2,3],['shoes','hairpin','watch'],'thấp','Game8: ít nội dung dùng tới.',643700],
+ 'Kokoro':[[3,3,1,2],['shoes','hairpin','watch'],'cao: lên 2★ (kéo dài buff)','Game8 chấm 9.5/10 (SS): SS ở Binah, Goz, Chesed, Hieronymus (Total Assault).',811309],
+ 'Urara':[[3,2,1,3],['shoes','hairpin','necklace'],'cao: lên 2★ (kéo dài buff)','Game8: SS gần như mọi raid (trừ Geburah). Cost Over chỉ chạy khi đội đủ người, chưa ai rút lui.',844627],
+ 'Manami':[[3,2,1,3],['shoes','bag','necklace'],'khi cần, ưu tiên nếu đánh Yesod','Game8: SS ở Yesod (tank kiêm DPS phụ phase 1); S ở Goz, Chesed, Hieronymus.',844626],
+ 'Hifumi (Racing)':[[3,2,1,3],['hat','hairpin','watch'],'cao: 3★ trở lên cho nội dung khó','Game8: DPS Explosive; S ở Total Assault và Grand Assault.',836336],
+ 'Azusa (Racing)':[[3,2,1,3],['shoes','bag','necklace'],'cao: lên 2★ (kéo dài buff)','Game8 chấm 9.5/10 (SS): SS ở Hieronymus, Kaitenger (Grand Assault), Set giáp Light (FRR); có trong đội mẫu Nightmare Train.',836337],
+ 'Fuyu':[[3,3,1,2],['gloves','badge','necklace'],'khi cần; 2★ kéo dài debuff','Game8: mạnh với boss DEF cao (Binah, Hieronymus); S ở Total Assault, Grand Assault, FRR.',722293],
+ 'Tsumugi':[[3,2,1,3],['shoes','bag','necklace'],'khi cần (tank thiếu trâu)','Game8: tank giáp Special gây Hỗn loạn diện rộng; SS ở Chesed (Total Assault và Grand Assault), S ở Hod.',822237],
+ 'Anna':[[3,2,1,3],['hat','hairpin','watch'],'khi cần; 4★ cho nội dung khó','Game8: khởi động chậm (cả đội phải hạ 32 địch mới đủ 4 Huân chương); SS ở Chesed (Total Assault), Tiphareth giáp Heavy (FRR). Hợp Seia, Cherino.',817192],
+ 'Erina':[[3,2,1,3],['shoes','badge','necklace'],'không gấp (support slot Special)','Game8: SS ở Tiphareth (FRR); như Kaede nhưng có thêm buff ATK.',817193],
+ 'Fubuki (Swimsuit)':[[3,1,2,3],['hat','bag','watch'],'không gấp; đánh Geburah thì lên 2★','Game8: SS ở Geburah (Total Assault).',643664],
+ 'Marina (Qipao)':[[3,1,3,2],['gloves','hairpin','watch'],'không gấp; nếu nâng thì 2★','Game8: DPS Poison (không chí mạng); SS ở Chokmah giáp Heavy (FRR). Không hợp Ako, Himari.',643676],
+ 'Kanna':[[3,2,1,3],['gloves','badge','watch'],'thấp','Game8: S ở Hod, Hovercraft (Total Assault); hợp Mika, Iori.',643566],
+ 'Hasumi (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khá cao, nhất là khi dùng PvP','Game8: SS ở PvP; SS ở Perorodzilla, Chesed, Kurokage, Gregorius (Grand Assault).',706925],
+ 'Eri':[[3,2,1,3],['hat','hairpin','watch'],'không gấp (làm DPS chính thì cần, nhưng ưu tiên Mika (Swimsuit) trước)','Game8: Total Assault C, Grand Assault A.',710949],
+ 'Niya':[[3,1,2,3],['hat','hairpin','watch'],'không gấp','Game8: DPS Sonic slot Special kiêm giảm DEF và tăng hồi cost; SS ở Kurokage (Total Assault), Tiphareth (FRR), Joint Firing Drill phòng thủ.',688344],
+ 'Nagusa':[[3,3,1,2],['hat','hairpin','watch'],'không gấp; nâng khi dùng làm DPS chính','Game8: EX mạnh hơn khi địch còn nhiều máu (tới x3); SS ở Tiphareth giáp Elastic (FRR), S ở Yesod.',688341],
  //G2B-END
 });
 const EQ={hat:['Hat','ATK + Crit DMG (tăng damage nhiều nhất)'],gloves:['Gloves','ATK + Crit Rate + Accuracy'],shoes:['Shoes','ATK + HP'],
@@ -1435,6 +1458,27 @@ const skLv=(i,v)=>SKLV[i?1:0][v];
 const skName=(i,u)=>i===2&&u>=2?'ES+ (Passive+)':SKN[i];
 // short skill summaries [EX, BS, ES, SS] from Blue Archive Wiki, numbers at max level (EX Lv5, others Lv10)
 const SKD={
+ // upcoming Global banner students (06/12/2026), from the same Game8 pages as their G2 rows, max level. Kokoro / Kotone: Game8 shows no EX cost
+ 'Kotone':['Tự hồi 195% sức hồi, nạp đạn ngay; tới lần nạp đạn sau, đòn thường thành 120% ATK.','Mỗi 35 giây: 3 đồng đội (trừ mình) +16% damage EX trong 28 giây.','+27% HP.','Đánh trúng: 30% cơ hội giảm 12% DEF địch 19 giây (hồi 6 giây). Trong trạng thái EX, mỗi đòn thường hồi 35% sức hồi.'],
+ 'Ritsu':['3 cost. 1 đồng đội +100% tốc đánh 24 giây.','Đồng đội chí mạng đủ 200 lần: giảm 25% DEF 1 địch 21 giây và gây 361%.','+27% ATK.','Cả đội +17% Crit DMG.'],
+ 'Kasumi (Swimsuit)':['3 cost. 629% 1 địch; địch giáp Heavy bị nhận thêm 41% damage khắc hệ 28 giây (gắn trước khi trúng), rồi 164% vùng tròn.','Mỗi 35 giây: 240% 1 địch; giáp Heavy thì nhận thêm 19% damage khắc hệ 27 giây.','+27% ATK.','Cả đội +30% hiệu quả Piercing.'],
+ 'Moe (Swimsuit)':['6 cost. 1892% lên địch được chọn trong vùng tròn, 378% lên các địch khác.','Mỗi 35 giây: 593% 1 địch.','+27% ATK.','Đánh địch cỡ lớn và khổng lồ: thêm 18% ATK damage.'],
+ 'Kokoro':['1 đồng đội (trừ mình) +69% damage EX 15 giây; Kokoro lặn xuống, EX đổi thành "Agarimasu!" (buff chỉ số gốc 1 đồng đội 15 giây và kết thúc lặn; 2 buff thay thế nhau).','Mỗi 10 đòn thường: 263% 1 địch và giảm 25% ATK của nó 25 giây.','+27% ATK.','+26% HP. EX lên Attacker chưa có "Vé an toàn" thì tặng vé, buff EX đó kéo dài gấp 3 (chỉ 1 người giữ vé). Khi lặn, mọi damage của Kokoro tính là damage EX, +32% damage EX.'],
+ 'Urara':['2 cost. 1 đồng đội được Cost Over 25 giây (dùng EX khi chưa đủ cost) và +76% ATK 25 giây.','Mỗi 40 giây: khiên 160% sức hồi cho đồng đội ít máu nhất, 18 giây.','+27% sức hồi.','Cả đội +17% ATK.'],
+ 'Manami':['4 cost. Xả hết đạn 237% 1 địch; 10 giây sau đó tích damage cả đội gây lên nó rồi nổ ra thành damage Sonic (tối đa 460% ATK của Manami, không chí mạng). Bản thân +13% DEF 18 giây.','Hết đạn: nạp đạn ngay và hồi 158% sức hồi.','+16% ATK, +16% DEF.','+26% HP; còn từ 50% máu trở lên thì +27% ATK.'],
+ 'Hifumi (Racing)':['5 cost. 1221% 1 địch; tiêu hết "Nhiệt mạch đua", mỗi tầng +0,5 lần damage.','Mỗi 32 giây: 425% 1 địch; địch giáp Light nhận thêm 16% damage khắc hệ 30 giây.','+27% Crit DMG.','Khi Attacker Striker khác dùng EX: người đó +11% Crit DMG 7 giây, Hifumi +1 Nhiệt mạch đua (tối đa 4).'],
+ 'Azusa (Racing)':['4 cost. Ra sân cổ vũ 45 giây: bản thân +986 hồi cost 25 giây, hồi 43% sức hồi cho đồng đội trong vùng tròn.','Mỗi 30 giây: Attacker Striker +19% chỉ số chí mạng 25 giây. Lúc ra sân và mỗi 12 giây: đồng đội quanh Azusa +92% hiệu quả Explosive 11 giây.','+27% sức hồi; lúc ra sân, đồng đội quanh Azusa +22% ATK 44 giây.','Cả đội +30% hiệu quả Explosive.'],
+ 'Fuyu':['2 cost. Giảm 47% DEF 1 địch 22 giây và gây 301%.','Mỗi 40 giây: đồng đội trong vùng tròn +20% tốc đánh 34 giây.','+27% ATK.','Đánh địch đang dính debuff: thêm 12% ATK damage.'],
+ 'Tsumugi':['3 cost. Vùng tròn 640% và Hỗn loạn 5 giây; địch cỡ vừa và nhỏ dính thêm 603% (không chí mạng).','Mỗi 40 giây: tự hồi 158% sức hồi.','+27% HP.','+329 Accuracy; dùng EX thì giảm 34% damage nhận 19 giây.'],
+ 'Anna':['6 cost. 2235% 1 địch; có đủ 4 "Huân chương" thì chắc chắn chí mạng.','Cả đội hạ mỗi 8 địch: +1 Huân chương (tối đa 4), mỗi cái +19% damage gây ra.','+27% chỉ số chí mạng.','Mỗi 50 giây: +24% hiệu quả Piercing (cộng dồn 3 lần, tối đa 71%).'],
+ 'Erina':['3 cost. Đồng đội trong vùng tròn nhận khiên 224% sức hồi 25 giây kèm "Pudding đặc chế" +27% ATK (hết 10 giây sau khi khiên mất).','Mỗi 40 giây: 6 đồng đội (trừ Special) +13% ATK 33 giây.','+27% sức hồi.','Cả đội +17% ATK.'],
+ 'Fubuki (Swimsuit)':['4 cost. 3 vòng tròn: vòng nhỏ 1102%, vòng giữa 231%, vòng lớn 189% (bỏ qua khiên).','Mỗi 45 giây: 906% 1 địch và 92% vùng quanh nó.','+27% ATK.','Cả đội +30% hiệu quả Explosive.'],
+ 'Marina (Qipao)':['6 cost. 414% 1 địch và gắn Poison 561% ATK trong 32 giây.','Mỗi 35 giây: 452% 1 địch; địch đang Poison thì bản thân +29% tốc đánh 25 giây.','+200 tầm đánh thường, +21% ATK.','Đòn thường lên địch đang Poison: thêm 10% ATK damage.'],
+ 'Kanna':['3 cost. 85% 1 địch; 15 giây sau đó tích 50% damage đồng đội gây lên nó rồi nổ ra thành damage Piercing (tối đa 2691% ATK của Kanna, không chí mạng).','Mỗi 30 giây: 375% 1 địch và giảm 14% DEF 20 giây.','+27% ATK.','Đồng đội hệ Piercing +24% ATK.'],
+ 'Hasumi (Swimsuit)':['5 cost. AoE hình quạt 866%.','Mỗi 35 giây: bản thân +24% Crit DMG, thêm 9% tỉ lệ chí mạng cho mỗi "Dưa hấu bổ" (30 giây).','+27% ATK.','Cứ 4 lần EX trúng: +1 Dưa hấu bổ 43 giây (tối đa 4), mỗi cái +6% Crit DMG.'],
+ 'Eri':['5 cost. 1368% 1 địch; có 2 "Mana tích tụ" thì đòn được cường hóa, rồi reset.','Mỗi 35 giây: giảm 28% kháng Crit DMG 1 địch 28 giây và gây 327%.','+27% ATK.','+49% hiệu quả Sonic; hạ địch bằng EX chưa cường hóa: +1 Mana tích tụ (tối đa 2).'],
+ 'Niya':['4 cost. Giảm 33% DEF địch trong vùng tròn 26 giây; damage theo số địch trong vùng: tới 3 địch 349%, 4–6 địch 495%, từ 7 địch 699%.','Mỗi 30 giây: vùng tròn 280% và giảm 23% kháng Crit DMG 20 giây.','+27% ATK.','Cả đội +20% hồi cost.'],
+ 'Nagusa':['4 cost. 540% 1 địch, nhân 1–3 lần theo máu hiện tại của địch (càng nhiều máu càng đau).','Mỗi 12 đòn thường: +58% hiệu quả Sonic 21 giây.','+27% Crit DMG.','Khi đang dùng EX: +57% tỉ lệ chí mạng.'],
  'Hina (Dress)':['6 cost. Vào tư thế bắn tập trung 10 giây (đứng yên), bắn 3 phát xuyên thẳng hàng; phát cuối mạnh nhất (1288%), luôn ra đủ damage.','Đầu trận: +65% hiệu quả Explosive và +Accuracy (1 lần mỗi trận).','+16% ATK, +16% tỉ lệ chí mạng.','Khi đang bắn tập trung: +64% hiệu quả Explosive, miễn khiêu khích.'],
  'Hanako (Swimsuit)':['2 cost. Phun nước hình quạt 642%. Còn nước trong thanh thì thẻ EX ở lại trên tay, dùng liền được nhiều lần.','Mỗi 30 giây: AoE tròn 225% và giảm 21% DEF trong 20 giây.','+16% ATK, +16% Crit DMG.','Đồng đội dùng EX thì nạp 40% thanh nước (tối đa 2 lần đầy); mỗi lần đầy +38% ATK 20 giây.'],
  'Neru (School)':['1 cost. Đấu tay đôi với 1 địch 70 giây và rút ngay 1 thẻ; EX đổi thành đòn 4 cost 1469% đơn mục tiêu, mỗi lần dùng +1 Khí thế (tối đa 5).','Mỗi 35 giây: +59% hiệu quả Piercing trong 25 giây.','+100 tầm bắn, +21% ATK.','+24% damage gây ra; mỗi Khí thế làm đòn EX mạnh thêm.'],

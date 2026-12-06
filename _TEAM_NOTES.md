@@ -134,3 +134,8 @@ Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git 
 - Trước: màn Banner hiện mọi đợt trong `BAN`, đợt đã kết thúc chỉ bị làm mờ (`.past`), nên Ibuki / Iroha (Swimsuit) vẫn nằm đó.
 - Giờ `banPrune(now)` trong `js/app.js` xoá khỏi `BAN` mọi đợt có `E < now`: chạy một lần ngay sau khi gộp lịch `data/live.js` (nên ô sảnh, thanh trên, PvP "có banner Global…" cũng chỉ thấy đợt còn mở / sắp mở) và mỗi lần `renderBan()`; đợt nào hết hạn lúc đang mở trang thì mất khi đồng hồ đếm về 0. Hết sạch lịch thì hiện "Chưa có lịch banner mới".
 - Dữ liệu các đợt cũ vẫn nằm trong code, không cần xoá tay. app.js `?v=20261206-ban1`.
+
+## 06/12/2026 · Kỹ năng + gear cho học sinh banner sắp ra (ban2)
+- Chủ trang nhắc: bấm vào học sinh trong lịch banner mà không thấy ưu tiên skill / gear. Đã thêm 20 em vào `G2` (trước dòng `//G2B-END`) và `SKD` (đầu bảng): Kotone, Ritsu, Kasumi (Swimsuit), Moe (Swimsuit), Kokoro, Urara, Manami, Hifumi (Racing), Azusa (Racing), Fuyu, Tsumugi, Anna, Erina, Fubuki (Swimsuit), Marina (Qipao), Kanna, Hasumi (Swimsuit), Eri, Niya, Nagusa.
+- Nguồn: trang riêng từng học sinh trên Game8 JP (cập nhật 25/11/2026): sao skill, 3 ô gear, 星上げ優先度 (ghi thành lời khuyên UE), boss mạnh nhất; số skill lấy ở Lv tối đa, làm tròn như các mục cũ. Kokoro và Kotone: Game8 không ghi cost EX nên phần EX không có số cost.
+- Bản nháp gốc (tiếng Anh, chưa làm tròn) ở `_patch\_ban_skill_notes.txt`, không sync lên site. app.js `?v=20261206-ban2`.
