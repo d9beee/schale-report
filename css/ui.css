@@ -1842,8 +1842,3 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
   .grw>span:first-child{min-width:0;flex:1}
   .grw .lv{font-size:10.5px;padding:2px 6px;flex-shrink:0;max-width:48%;white-space:normal;text-align:right;line-height:1.25}
 }
-@media (max-width:900px){
-  .topbar,#dock{transition:transform .24s ease;will-change:transform}
-  html.mob-hide .topbar{transform:translate3d(0,-105%,0)!important;pointer-events:none}
-  html.mob-hide #dock{transform:translate3d(0,120%,0)!important;pointer-events:none}
-}
