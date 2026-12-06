@@ -2045,6 +2045,13 @@ thm.addEventListener('click',()=>setThm(dark()?'light':'dark'));
 // ===== back-to-top button (shows after 700px of scroll) =====
 const tt=document.getElementById('totop');
 addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:true});
+{let ly=scrollY;
+ addEventListener('scroll',()=>{if(innerWidth>900){document.documentElement.classList.remove('mob-hide');ly=scrollY;return;}
+  const y=scrollY,d=y-ly;ly=y;
+  if(y<=24)document.documentElement.classList.remove('mob-hide');
+  else if(d>6&&y>48)document.documentElement.classList.add('mob-hide');
+  else if(d<-6)document.documentElement.classList.remove('mob-hide');},{passive:true});
+ addEventListener('hashchange',()=>{document.documentElement.classList.remove('mob-hide');ly=scrollY;});}
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 // ===== make student names in plain text clickable (boss guides, notes, PvP, banners...) =====
