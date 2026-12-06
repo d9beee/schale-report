@@ -1605,3 +1605,9 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  .clog-tx{padding:var(--s4)}
 }
 @media (prefers-reduced-motion: reduce){.rpn.new img{animation:none}}
+/* ===== LOBBY HUD HIDE = EVERYTHING (06/12, owner: the "<" button hid only the tile pane, the dialogue box, the changelog speaker
+   and the top bar stayed). Now only the room + the student stay, like the game's hide-UI arrow; the arrow itself (.hud-tg) stays
+   so the HUD can come back. --tb:0 lets every "100dvh - top bar" height in the lobby grow to the full window. */
+body.hud-off{--tb:0px}
+body.hud-off :is(#topbar,#dock,.hpop){display:none!important}
+body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
