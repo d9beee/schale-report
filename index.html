@@ -29,7 +29,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1-clog1-hud2">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1-clog1-hud2-bx7">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -86,7 +86,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <a class="tile" href="#pvp" id="tPvp" data-ic="🏆"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Tactical Challenge</b><small>PvP · đồng hồ, meta, đội</small></span></a>
       <a class="tile" href="#tier" id="tStu" data-ic="👥"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Học sinh</b><small>Tier list roster</small></span></a>
       <a class="tile" href="#ue" id="tUe" data-ic="💠"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Kế hoạch UE</b><small>Máy tính Eligma · thứ tự nâng</small></span></a>
-      <a class="tile" href="#teams" id="tBoss" data-ic="🎯"><div class="tbg"></div><span class="tlab"><b>Cơ chế boss</b><small>15 boss · khắc hệ · đội hình</small></span></a>
+      <a class="tile" href="#teams" id="tBoss" data-ic="🎯"><div class="tbg"></div><span class="tlab"><b>Cơ chế boss</b><small>18 boss · cơ chế · đội hình</small></span></a>
       <a class="tile" href="#tasks" id="tTask" data-ic="📋"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Nhiệm vụ</b><small>Việc cần làm · tích nhanh</small></span></a>
       <!-- Roster (the former empty slot; id tSrv kept so the grid rules of that cell stay as they are) -->
       <a class="tile flat" href="#roster" id="tSrv" data-ic="🧩"><div class="tbg"></div><span class="tlab"><b>Roster</b><small>Sửa học sinh, UE, level</small></span></a>
@@ -422,8 +422,26 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <aside class="cast"></aside>
   <div class="pane">
   <!-- IV -->
-  <section class="block" id="teams">
-    <div class="sec-head"><div class="sec-num">4</div><div><h2>BOSS và ĐỘI HÌNH</h2><p>Dấu * = học sinh chưa mở UE. Đội vẫn chạy được, nhưng có UE sẽ trụ lâu hơn và gây nhiều damage hơn.</p></div></div>
+  <section class="block bx" id="teams">
+    <!-- CƠ CHẾ BOSS (redesign 06/12/2026, owner): bar = Tất cả / TA·GA / FRR tabs + boss icon strip + prev / next + 2 reference
+         popups; #bosses = one page per boss, built by js/app.js (boss · mechanic icon cards · suggested team). The old reference
+         cards (damage chart, armor list, opening cards) stay below inside #bInfo (hidden) and open as popups from the bar. -->
+    <div class="bxbar">
+      <div class="filters bxtab" id="bf" aria-label="Loại boss"><button type="button" class="on" data-a="all">Tất cả</button><button type="button" data-a="ta">TA · GA</button><button type="button" data-a="frr">FRR</button></div>
+      <button type="button" class="bxar" id="bprev" aria-label="Boss trước">‹</button>
+      <div class="bsel" id="bsel"></div>
+      <button type="button" class="bxar" id="bnext" aria-label="Boss sau">›</button>
+      <span class="bxcnt" id="bcnt"></span>
+      <div class="filters bxref"><button type="button" data-bx="mtx">Khắc hệ</button><button type="button" data-bx="ord">Thẻ mở màn</button>
+        <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn">?</summary>
+          <div class="qhp"><p><b>Màu thẻ:</b> Bắt buộc = làm sai là gần như thua · Cẩn thận = bẫy dễ dính · Mẹo = tăng điểm, tối ưu. Bấm một thẻ để xem chi tiết và cách xử lý; trong popup dùng ‹ › hoặc phím mũi tên để qua thẻ khác.</p>
+          <p><b>Avatar sáng</b> = học sinh bạn có, <b>mờ viền nét đứt</b> = chưa có (mượn của bạn bè / club hoặc xem gợi ý thay thế). Số ở góc avatar = thứ tự thẻ mở đầu, số viền nét đứt là thẻ thứ 4–5.</p>
+          <p>Số liệu skill: Blue Archive Wiki (bản Total Assault). Giáp, đội mẫu và độ khó: Kamigame (10/11/2026) và Game8. Icon skill: SchaleDB và Blue Archive Wiki; vài icon được ghép theo thứ tự skill nên có thể lệch. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p></div>
+        </details></div>
+    </div>
+    <div id="bosses"></div>
+    <!-- reference cards, shown only inside the "Khắc hệ" / "Thẻ mở màn" popups (js bxInfo) -->
+    <div id="bInfo" hidden>
 
     <div class="card">
       <h3>Đạn nào khắc giáp nào</h3>
@@ -486,23 +504,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
 
     <div class="card">
-      <h3>15 boss: chọn 1 boss để xem cơ chế, khắc hệ và đội hình</h3>
-      <p class="sub" style="color:var(--muted);font-size:13px;margin-bottom:6px">Mỗi trang hiện 1 boss: bên trái là từng skill và cách xử lý, bên phải là khắc hệ hai chiều, diễn biến trận, vai trò từng học sinh và checklist. Bấm tên boss hoặc dùng nút Boss trước / Boss sau.</p>
-      <p class="sub" style="color:var(--muted);font-size:13px;margin-bottom:10px">Mỗi thẻ boss liệt kê từng skill theo tên gốc (EN · JP): skill đó làm gì, số liệu theo độ khó, và <b>cách xử lý</b>. Chữ tô đậm là chỗ cần chú ý. Chip viền nét đứt là học sinh bạn chưa có, cần mượn của bạn bè hoặc club. Số liệu skill lấy từ Blue Archive Wiki (bản Total Assault); giáp, đội mẫu và độ khó theo Kamigame (10/11/2026) và Game8. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p>
-      <div class="legend3"><span class="must"><b>BẮT BUỘC</b>: làm sai là gần như thua</span><span class="warn"><b>CẨN THẬN</b>: bẫy dễ dính</span><span class="tip"><b>MẸO</b>: tăng điểm, tối ưu</span></div>
-      <div class="filters" id="bf">
-        <button class="on" data-a="all">Tất cả</button>
-        <button data-a="light">Giáp Light</button>
-        <button data-a="heavy">Giáp Heavy</button>
-        <button data-a="special">Giáp Special</button>
-        <button data-a="elastic">Giáp Elastic</button>
       </div>
-      <div class="bsel" id="bsel"></div>
-      <div id="bosses"></div>
-      <div class="bnav"><button id="bprev">← Boss trước</button><span id="bcnt"></span><button id="bnext">Boss sau →</button></div>
-      <div class="note">Theo mollulog, sắp tới là Grand Assault Binah (1/12, ngoài trời, giáp Light / Heavy / Elastic) và Total Assault Perorodzilla (15/12, trong nhà, giáp Special). Lịch có thể lệch theo server. Riêng Tiphareth (FRR): Game8 chọn Nozomi là DPS Sonic chí mạng tốt nhất.</div>
-    </div>
-    <!-- the PvP and Map / Mission / Hard cards that sat here were removed (copy in _old/boss_pvp_map_cards.html) -->
+    </div><!-- /#bInfo · the boss list card that sat here was replaced by #bosses (06/12); the PvP and Map / Mission / Hard cards
+         were removed earlier (copy in _old/boss_pvp_map_cards.html) -->
   </section>
 
   </div>
@@ -572,7 +576,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1-rst1-lic1-nz2-alt1-sp42d-pre1-vg1-clog1-rs1"></script>
+<script src="js/app.js?v=20261206-v11"></script>
 <script src="js/icons.js?v=20261203-jfd1-icf1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

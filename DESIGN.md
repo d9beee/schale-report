@@ -178,3 +178,11 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 4. Khung cạnh nhau cao bằng nhau?
 5. Thông tin dài đã cất vào ?, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
 6. Đã tăng `?v=` trong `index.html` và ghi vào `_TEAM_NOTES.md`?
+
+## 13. Cơ chế boss (thêm 06/12/2026, người dùng duyệt)
+
+- **Thẻ cơ chế** (`.bxc`): icon skill 44px bo `--icr` trên nền navy + tên ngắn 2 dòng, vạch màu bên trái theo loại: Bắt buộc `#e2456b` · Cẩn thận `#ee8a1f` · Mẹo `--sky`. Bấm mở popup `#apop`; không để chữ dài ngoài trang.
+- **Avatar đội** (`.bxa`): 44px tròn. Có trong roster = viền `--sky`; chưa có = xám mờ + vòng nét đứt. Số thứ tự thẻ mở đầu ở góc trên trái, thẻ thứ 4–5 viền nét đứt.
+- **Video / gif minh họa:** phần tử thứ 5 của mục `sk` (đường dẫn file). Video luôn tắt tiếng, chạy lặp, chỉ tải khi mở popup; ảnh động dùng `.gif` / `.webp`. Đặt file trong `Video/boss/`, tên không dấu cách.
+- **Cập nhật 06/12 (bx4), thay cho dòng "Thẻ cơ chế" ở trên:** mọi thẻ chung một lưới, không chia nhóm, không vạch màu; loại nhận biết bằng **chấm tròn 10px góc dưới phải** (cùng 3 màu), chú thích 3 chấm đặt trên lưới.
+- **Popup cơ chế** (`.bxpop`, theo ảnh mẫu chủ trang): luôn nền tối ở cả 2 theme (giống popup skill trong game). Thanh tiêu đề navy: ô icon bên trái, "**Tên** - EX Skill" căn giữa; khung video 16:9 viền 3px màu loại; dải chữ mô tả + "Cách xử lý" bên dưới.

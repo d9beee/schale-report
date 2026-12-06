@@ -586,7 +586,7 @@ const BOSSES3=[
       ['tip','Holy Arbiter (ATG)','Thả núi băng 320% ATK cả đội; trong lúc dùng, thanh choáng không tăng.','']],
   k:['Mari (Pop Idol)','Mine (Pop Idol)','Shiroko (Swimsuit)','Sakurako (Pop Idol)'],
   team:['Game8, Insane',['Mari (Pop Idol)','Asuna (School)','Sakurako (Pop Idol)','Mine (Pop Idol)'],['Shiroko (Swimsuit)','Satsuki']],op:['Mari (Pop Idol)','Mine (Pop Idol)','Shiroko (Swimsuit)']},
- {n:'Nightmare Express',a:['light'],atk:'E',t:'Trong nhà → Đô thị',d:4,time:'4:00',
+ {n:'Nightmare Train',a:['light'],atk:'E',t:'Trong nhà → Đô thị',d:4,time:'4:00',
   ph:'Phase 1 đánh 2 con khỉ Monkey Crew, phase 2 đánh Nightmare Core. Đổi địa hình giữa trận: nên dùng 2 đội riêng.',
   sk:[['must','Express Ekiben Delivery · 駅弁速達サービス','Trên tàu <b>học sinh không hồi máu được cho nhau</b>. Drone bento chỉ EX đánh được; <b>phá nó là cả đội hồi máu</b>, 30 giây sau có drone mới.','Đừng mang healer; dành 1 EX phá drone mỗi khi cần hồi.'],
       ['warn','Endless Dream · 醒めぬ夢','50% ATK cả đội mỗi 5 giây; ai dưới 50% máu bị <b>−3.000 hồi cost</b> (không giải được). <b>Không né được đòn nào</b>, chỉ giảm damage theo chỉ số né.','Giữ máu trên 50% bằng drone bento.'],
@@ -818,25 +818,8 @@ const GUIDE={
   ro:{'Aoba':'Tank di chuyển giáp Light, hợp nhất cho Tiphareth.','Yuuka (Track)':'Vừa dời đội né đòn/chạy lõi vừa cấp khiên cả đội phản tên lửa.',
    'Nozomi':'DPS Sonic đơn mục tiêu hàng đầu cho mùa Elastic.','Mika':'DPS Piercing đơn mục tiêu chính cho mùa Heavy.',
    'Saori (Dress)':'DPS AoE Sonic rất mạnh ở mùa Elastic.','Erina':'Cấp khiên và buff ATK cho Tiphareth.'}}};
-function guide(b){const g=GUIDE[b.n.split(' ')[0]]||{fl:[],ro:{}};const A=AM[b.atk];
- const off=b.a.map(a=>`<div class="gr"><span class="ar ${AR[a][0]}">${AR[a][1]}</span><span class="arrow">nhận</span><div class="gl">${Object.keys(AM).map(k=>`<span class="gi"><span class="tag ${AM[k][0]}">${AM[k][1]}</span>${pcA(MTX[k][a])}</span>`).join('')}</div></div>`).join('');
- const arms=['light','heavy','special','elastic','composite'];
- const dfn=arms.map(a=>`<span class="gi"><span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>${pcD(MTX[b.atk][a])}</span>`).join('');
- const bad=arms.filter(a=>MTX[b.atk][a]>100).map(a=>AR[a][1].replace('Giáp ','')).join(', ');
- const good=arms.filter(a=>MTX[b.atk][a]<100).map(a=>AR[a][1].replace('Giáp ','')).join(', ');
- const mem=b.team?[...b.team[1].map(n=>[n,'Striker']),...b.team[2].map(n=>[n,'Special'])]:[];
- b.k.forEach(n=>{if(!mem.some(m=>m[0]===n))mem.push([n,'Chìa khóa'])});
- const must=b.sk.filter(s=>s[0]==='must');
- return `<div class="guide">
-  <h5>⚔️ Bạn đánh boss</h5>${off}
-  <p class="gp">Mang DPS <b>${b.a.map(a=>AR[a][3]).join(' + ')}</b> (200%).${b.a.length>1?(b.v?' Giáp đổi theo mùa: xem mùa đang mở rồi mang đúng 1 hệ đạn.':' Boss có 2 loại giáp theo bộ phận, nên cần cả 2 hệ đạn.'):''} Đạn sai hệ (ô đỏ) chỉ gây 50%.</p>
-  <h5>🛡️ Boss bắn <span class="tag ${A[0]}">${A[1]}</span> vào đội bạn</h5><div class="gl">${dfn}</div>
-  <p class="gp">Striker giáp <b>${good}</b> chỉ nhận 50%.${bad?` Tránh đặt giáp <b>${bad}</b> ở hàng đầu (nhận ${bad.includes(',')?'150–200':'200'}%).`:''}</p>
-  <h5>🧭 Diễn biến trận</h5><ol>${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>
-  <h5>👥 Đội hình chi tiết${b.team?` · ${b.team[0]}`:''}</h5>
-  <ul class="ros">${mem.map(([n,s])=>`<li>${nm(n)}<span class="slot">${s}</span><span class="rt">${g.ro[n]||'Có trong danh sách chìa khóa của nguồn.'}</span></li>`).join('')}</ul>
-  ${b.team?'':'<p class="gp">Nguồn chưa có đội mẫu đầy đủ cho boss này: ghép các chìa khóa trên với tank, healer và buffer phù hợp hệ đạn.</p>'}
-  <h5>✅ Checklist bắt buộc</h5><ul class="ck">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul></div>`;}
+// guide(b), the long right-hand column of the old boss page, was removed 06/12/2026: its parts now open from the boss page
+// (bxFlow popup = matchup + battle flow from GUIDE.fl, avatar labels = GUIDE.ro, the "must" checklist = the red cards)
 // ===== substitute suggestions (owner 05/12/2026): each key / sample-team / opening-card student the visitor doesn't own gets ONE
 // owned student who does the same job. Order: the EX function tags (STAG: the card you play) > the other tags > same Striker /
 // Special > higher tier. A DPS needs a DPS of the same ammo. Nobody with that job: "nên mượn". Inferred, so the line says so.
@@ -865,53 +848,170 @@ function altLine(b){const all=[...new Set([...b.k,...(b.team?[...b.team[1],...b.
  return miss.map(n=>{const a=altOf(n,taken),l=altLab(n);if(a)taken.add(a);
   return `<div class="keys alt"><span class="sub">↳ Thiếu ${n}${l?` (${l})`:''}: ${a?'thay bằng':'chưa có em làm được việc này, nên mượn'}</span>${a?nm(a):''}</div>`;}).join('')
   +'<p class="sub">Gợi ý theo chức năng skill (SchaleDB), chưa kiểm chứng trong trận.</p>';}
-document.getElementById('bosses').innerHTML=BOSSES3.map(b=>{const A0=AR[b.a[0]];
- const vs=b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join(' ')+' <span class="arrow">←</span> '+b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ');
- const at=ATK[b.atk];
- return `<div class="bpage" data-key="${b.n.split(' ')[0]}" data-a="${b.a.join(' ')}"><div class="boss" style="--c:${A0[4]};${b.a.length>1?'border-image:linear-gradient(90deg,var(--mys),var(--exp)) 1;border-radius:0':''}">
-  <div class="bhero">${bossImg(b.n.split(' ')[0],'Portrait','bpor')}</div>
-  <div class="bh"><h4>${bossImg(b.n.split(' ')[0],'Icon','bico')}${b.n}</h4><span class="dif d${b.d}">${DIFF[b.d]}</span></div>
-  <div class="vs">${vs}<span>· ${b.t}</span></div>
-  <div class="def"><span>Boss bắn <span class="tag ${at[0]}">${at[1]}</span></span><span>Striker chịu tốt: ${RES[b.atk].map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`).join(' ')}</span></div>
-  <div class="meta"><span class="tm">⏱ ${b.time}</span>${b.ph}</div>
-  <ul class="mx sk">${b.sk.map(([c,sn,e,f])=>`<li class="${c}"><div class="sh"><span class="lab">${MX[c]}</span><span class="sn">${sn}</span></div><div class="se">${e}</div>${f?`<div class="sf"><span>Cách xử lý</span><div class="nostu">${f}</div></div>${noteKeys(f)}`:''}</li>`).join('')}</ul>
-  <div class="k">Chìa khóa trong roster</div><div class="keys">${b.k.map(nm).join('')}</div>
-  ${b.team?`<div class="k">Đội mẫu · ${b.team[0]}</div><div class="keys">${b.team[1].map(nm).join('')}<span class="plus">+</span>${b.team[2].map(nm).join('')}</div>`:''}
-  ${b.op?`<div class="k">Thẻ mở đầu gợi ý <a class="opl" href="#order">cách đọc</a></div><div class="keys">${b.op.map((n,i)=>`<span class="opn${i>2?' x':''}">${i+1}</span>${nm(n)}`).join('')}</div>`:''}
-  ${altLine(b)}
-  ${b.s?`<p class="sub">${b.s}</p>`:''}</div>${guide(b)}</div>`}).join('');
-
-// one boss per page: selector chips + prev/next, armor filter narrows the list
+// ===== CƠ CHẾ BOSS (redesign 06/12/2026, owner): one boss per page in 3 blocks, the screen fits one window.
+//   .bxh boss (portrait, armor / ammo pills, terrain, time, phase line) · .bxm mechanic icon cards grouped Bắt buộc / Cẩn thận /
+//   Mẹo, tap = popup with the owner's text (b.sk) · .bxt suggested team as avatars: owned bright, missing dim with a dashed ring.
+//   Desktop: boss + team on the left, cards on the right (equal height, cards scroll inside); phone: boss, cards, team strip.
+// BXI = skill icon for each b.sk entry, SAME ORDER as b.sk: 'X' = Icons/boss/<key>/SKILLICON_X.webp, 'e:X' = shared effect icon
+//   Icons/boss/effects/X.webp, '' = the boss icon. Matched from SchaleDB + Blue Archive Wiki (06/12); a wrong picture = fix it here.
+// Video / gif for one mechanic: add a 5th item to its b.sk entry, e.g. ['must','Name','text','counter','Video/boss/Hod_cc.mp4']
+//   (.mp4 / .webm = muted looping video, .gif / .webp / .png = picture). Loaded only when its popup opens; its card gets a ▶ mark.
+// BF = tab (Tất cả / TA·GA / FRR), CUR = key of the boss shown; keyOf is read by later blocks too (bossAtk, lobby cards)
 let BF='all',CUR=BOSSES3[0].n.split(' ')[0];
 const keyOf=b=>b.n.split(' ')[0];
-const visible=()=>BOSSES3.filter(b=>BF==='all'||b.a.includes(BF));
-function renderSel(){document.getElementById('bsel').innerHTML=visible().map(b=>
- `<button data-k="${keyOf(b)}" style="--c:${AR[b.a[0]][4]}" class="${keyOf(b)===CUR?'on':''}">${bossImg(keyOf(b),'Icon','bsi')}${b.n}</button>`).join('');}
-function showBoss(k,flash){CUR=k;
+const visible=()=>BOSSES3.filter(b=>BF==='all'||(BF==='frr')===!!b.v);
+const BXI={Binah:['BINAH_EXSKILL02','BINAH_EXSKILL03','BINAH_EXSKILL01','BINAH_PASSIVESKILL01','e:Debuff_DEF'],
+ Chesed:['CHESED_PASSIVESKILL01','CHESED_EXSKILL01','CHESED_EXSKILL02','CHESED_EXSKILL03',''],
+ Hod:['HOD_PASSIVESKILL02','HOD_EXSKILL05','HOD_EXSKILL03','','HOD_PASSIVESKILL01'],
+ Hovercraft:['WAKAMOSWIMSUIT_PASSIVE01','WAKAMOSWIMSUIT_PASSIVE02','WAKAMOSWIMSUIT_EXSKILL03','HOVERCRAFT_EXSKILL03','HOVERCRAFT_PASSIVE01'],
+ Kaiten:['','KAITENFXMK0_PASSIVE02','KAITENFXMK0_EXSKILL03','KAITENFXMK0_EXSKILL02','KAITENFXMK0_EXSKILL04','KAITENFXMK0_PASSIVE01'],
+ Hieronymus:['HIERONYMUS_EXSKILL05','HIERONYMUS_EXSKILL02','HIERONYMUS_EXSKILL04','HIERONYMUS_EXSKILL05','HIERONYMUS_EXSKILL05'],
+ Gregorius:['EN0005_PASSIVESKILL01','EN0005_EXSKILL02','EN0005_EXSKILL03','EN0005_PASSIVESKILL04','EN0005_PASSIVESKILL02','EN0005_EXSKILL04'],
+ Geburah:['EN0010_GROUND_PASSIVE01','EN0010_HEATER_PASSIVE01','EN0010_HEATER_PASSIVE02','EN0010_ICEPROP_PASSIVE01','e:CC_Frozen','EN0010_EXSKILL04'],
+ Nightmare:['EN0023_EkibenDrone_Passive01','EN0023_Passive01','EN0023_Monkey_Passive01','EN0023_Monkey_Ex02','EN0023_Monkey_Ex01','EN0023_Core_Ex02','EN0023_Core_Passive01'],
+ Shiro:['SHIROKURO_EXSKILL02','SHIROKURO_EXSKILL01','e:Debuff_MoveSpeed','SHIROKURO_EXSKILL03','SHIROKURO_EXSKILL04'],
+ Perorodzilla:['PEROROZILLA_EXSKILL01','PEROROZILLA_EXSKILL03','PEROROZILLA_EXSKILL05','PEROROZILLA_EXSKILL02',''],
+ Goz:['GOZ_EXSKILL05','GOZ_PASSIVESKILL01','GOZ_EXSKILL02','GOZ_EXSKILL03','GOZ_EXSKILL04',''],
+ Kurokage:['EN0006_PASSIVESKILL01','EN0006_PASSIVESKILL04','EN0006_PASSIVESKILL03','EN0006_EXSKILL03','EN0006_EXSKILL05','EN0006_EXSKILL04'],
+ Yesod:['EN0013_Passive01','EN0013_EXSKILL01','EN0013_Passive02','EN0013_Insane_Passive01','EN0013_BlueCore_Passive01','EN0013_SupportDrone'],
+ Drum:['EN0022_1P_EXSKILL03','EN0022_P1_PASSIVESKILL01','EN0022_P1_CONTROLLER_PASSIVESKILL01','EN0022_P2_STEELDRUM_PASSIVESKILL01','EN0022_2P_EXSKILL04','EN0022_1P_EXSKILL04'],
+ Set:['EN0008_Passive02','EN0008_Passive01','EN0008_EXSKILL02','EN0008_Passive03','EN0008_EXSKILL05','EN0008_EXSKILL04',''],
+ Chokmah:['EN0009_PassiveSKILL01','EN0009_PassiveSKILL03','EN0009_Objext_A_PublicSKILL01'],
+ Tiphareth:['','EN0011_PassiveSKILL01_SubCore','EN0011_PassiveSKILL02_SubCore','EN0011_PassiveSKILL03_SubCore','EN0011_EXSKILL01']};
+// BXL = boss profile under the mechanic grid (owner 06/12: fill the empty space with lore): [faction, origin, power, Fandom page].
+// Written from the in-game intro / SPTF analysis quoted on bluearchive.fandom.com (06/12/2026); keep it to facts the wiki states.
+const BXL={
+ Binah:['Decagrammaton · Nhà tiên tri số 3','AI mang dáng rắn khổng lồ lai cá voi, bị bắt gặp ở sa mạc Abydos từ nhiều thập kỷ trước. Từng quấy phá công trường đường sắt của Saint Nephthys và đụng độ Kaiser PMC.','Đào xuyên lòng đất nên gần như không thể dò ra, dùng công nghệ "siêu khoa học" mà Kivotos hiện chưa tái tạo được. Mục đích của nó đến giờ vẫn chưa ai biết.','Binah'],
+ Chesed:['Decagrammaton · Nhà tiên tri số 4','Vốn là hệ thống tự động của các nhà máy đạn dược bỏ hoang ở ngoại ô Millennium, bị Decagrammaton chiếm quyền.','Bản thân không mạnh nhưng bọc giáp ngoài rất dày. Nguy hiểm ở chỗ sản xuất quân robot không giới hạn: còn Chesed thì quân của Decagrammaton không bao giờ cạn.','Chesed'],
+ Hod:['Decagrammaton · Nhà tiên tri số 8','Vốn là "Hub", AI mạng liên lạc của Millennium, lo lắp và sửa cáp ngầm từ thời lập trường nên hầu như không học sinh nào biết nó. Bị hack rồi tự xưng nhà tiên tri.','Đầu chứa bộ máy tính hiệu năng cao, thân như bạch tuộc khổng lồ. Dựng cột xâm thực ăn mòn môi trường để mở rộng lãnh thổ, muốn biến cả Kivotos thành địa bàn của nó.','Hod'],
+ Hovercraft:['Wakamo (Swimsuit)','Wakamo bản đồ bơi cướp một tàu đệm khí; hình cá heo trên thân tàu cho thấy nó có thể thuộc Odyssey. Mẫu tàu dựa theo lớp Zubr ngoài đời thực.','Phase 2 Wakamo điều tàu nã tên lửa vào khu nghỉ dưỡng. Tàu gắn đủ loại vũ khí ở mũi, giữa tàu có radar di động.','Wakamo_(Hovercraft)'],
+ Kaiten:['Kaitenger','Băng tội phạm bị truy nã ở Kivotos, được Momoka (Hội học sinh liên bang) nhờ Sensei xử lý. Cả nhóm nhại các đội siêu nhân tokusatsu.','5 Kaitenger ghép 5 robot phụ hình sushi lại thành robot khổng lồ KAITEN FX Mk.0.','Kaiten_FX_MK.0'],
+ Hieronymus:['Communio Sanctorum','Thực thể lạ được tìm thấy dưới hầm mộ nhà thờ cổ của Trinity. Tin đồn nói đó là vật thí nghiệm của Gematria, tạo ra theo giáo lý cổ.','Hình người trùm áo choàng đỏ với 4 cánh tay gầy: 2 tay chắp nguyện, 2 tay cầm vũ khí. Cũng là boss ở cốt truyện chính Vol.3 Chương 3.','Hieronymus'],
+ Gregorius:['Communio Sanctorum','Thiên thần nhân tạo, sản phẩm cuối trong chuỗi thí nghiệm Communio Sanctorum của Gematria, ở trong một ngôi đền ngầm bỏ hoang.','Nhạc trưởng không đầu (đầu là ngọn lửa xanh) vẫn đang chơi đàn organ; chưa ai biết điều gì chờ ở cuối bản nhạc. Bản Lunatic có 1,25 tỉ HP, boss đầu tiên vượt mốc 1 tỉ.','Gregorius'],
+ Geburah:['Decagrammaton · Nhà tiên tri số 5','Sống ở vùng nước băng phía bắc (Red Winter). Có thể vốn là AI của tàu thăm dò không người lái thuộc một trung tâm nghiên cứu vùng cực.','Vẫn giữ khả năng lặn tự do dưới nước, mang nhiều vũ khí nâng cấp từ hệ phòng vệ cũ và ưa hoạt động ở nhiệt độ thấp.','Geburah'],
+ Nightmare:['Library of Lore · Truyền thuyết thành hình','Một "Lore": tin đồn siêu nhiên hóa thành quái vật thật. Sinh ra từ nỗi khao khát quay lại quá khứ của học sinh Hyacinth, ngôi trường đã đóng cửa. Chuyến "tàu tốc hành đến Học viện Hyacinth" chen vào lịch tàu của Highlander, camera quanh đó tự tắt. Dựa trên truyền thuyết đô thị Nhật "Giấc mơ khỉ" (猿夢).','Bên trong các toa nối dài vô tận. Kéo phanh khẩn cấp sẽ gọi "nhân viên" ra: khỉ máy mặc đồng phục Highlander, mắt đỏ, nòng súng trong miệng. Người lái là khối thịt tím nhiều xúc tu với một con mắt lớn, dính liền đầu máy.','Nightmare_Train'],
+ Shiro:['Slumpia','Công viên giải trí Slumpia đóng cửa vì khó khăn tài chính. Có tin đồn đến nửa đêm, búp bê và các trò chơi lại chạy và tấn công người.','Shiro là chuột trắng đứng trên quả bóng xiếc, ném bom in mặt hề; Kuro là quạ đen đội mũ chóp, cầm gậy phép. Thiết kế dựa theo Arona và Plana.','Shiro_and_Kuro'],
+ Perorodzilla:['Library of Lore','Vật thể khổng lồ xuất hiện ở vùng biển gần D.U., mang hình thú bông Momo Friends từng chìm xuống biển.','Nhại Godzilla: tia Hyper Spiral Heat Vision mô phỏng Atomic Heat Beam, nhạc nền tên "Oxygen Destroyer" theo vũ khí từng hạ Godzilla.','Perorodzilla'],
+ Goz:['Slumpia','Ảo thuật gia mèo của công viên bỏ hoang Slumpia, cùng nơi với Shiro &amp; Kuro.','Mũ chóp, kính một mắt, gậy phép. Phase 2 hóa ra nhiều bản sao: boss duy nhất bắt bạn phải nhìn kỹ để nhận ra Goz thật.','Goz'],
+ Kurokage:['One Hundred Ghost Tales','"Myouki" (猫鬼) nghĩa là mèo quỷ. Xuất hiện trong truyện Hyakka Ryouran của Hyakkiyako và lên Total Assault ngay sau truyện.','Gây "Compulsion" tích dần lên học sinh; đủ 50% HP tối đa thì học sinh bị Confusion và quay sang bắn đồng đội.','Myouki_Kurokage'],
+ Yesod:['Decagrammaton · tên theo Sephira thứ 9','Robot đứng yên khổng lồ với đôi tay dài quá khổ, vươn tới đập được cả tàu con thoi đang bay. SPTF chưa công bố phân tích.','Mắt tròn trên đầu bắn laser, 3 bánh xe dưới ngực quay liên tục để tạo năng lượng. Drone hỗ trợ bạn ở phase 2 do Rio chế tạo (hệ thống AMAS).','Yesod'],
+ Drum:['Library of Lore','Cua khổng lồ ドラム缶ガニ ("cua thùng phuy"). Xuất hiện lần đầu trong truyện Lore Pursuit rồi lên Total Assault ngay sau đó.','Thân gắn container, thùng phuy làm bệ cho súng máy và đại bác, lưng cắm cả một con tàu container. Sang phase 2 đổi càng thành càng thép nhiều lớp. Boss Total Assault đầu tiên có 2 loại giáp.','Drumbarka'],
+ Set:['Celestial Pantheon · Thần thoại cổ','Vị thần điều khiển sấm sét, được Underground Dweller triệu hồi. Trong cốt truyện chính, Set gắn với Asagiri Suou.','Bị Ban Đối sách Abydos, Ủy ban Kỷ luật Gehenna và Shittim Chest đánh bại ở sa mạc Abydos; trận Hoshino đấu Set gợi lại thần thoại Horus và Seth.','The_Fury_of_Set'],
+ Chokmah:['Decagrammaton · Nhà tiên tri số 2','Sống ở núi lửa Hinnom thuộc Gehenna. Thực chất là AI dẫn đường của một tàu phụ trợ trôi dạt, bị Decagrammaton hack.','Dạng thường giống tuần dương hạm thời Thế chiến 2; dạng chiến đấu biến thành mecha kaiju rực lửa, dùng dung nham. Đổi hình dạng rất mạnh, và SPTF cho rằng dạng thứ 2 mới là mối nguy thật.','Chokmah'],
+ Tiphareth:['Decagrammaton · Nhà tiên tri số 6','Vốn là kho hạt giống ở Bắc Cực do Red Winter thời trước xây, bị Decagrammaton hack. Red Winter hiện tại không biết mối liên hệ này.','Một trái tim khổng lồ được 3 drone nhện mang vũ khí khác nhau bảo vệ; phase 2 bắn laser cỡ lớn. Vẫn giữ mục đích gốc là canh giữ kho hạt giống.','Tiphareth']};
+// profile block: faction on the title row, then origin and power, link to the wiki page it came from
+const bxLore=k=>{const L=BXL[k];return !L?'':`<div class="bxlore"><div class="bxlh">Hồ sơ boss <small>${L[0]}</small></div>
+ <p><b>Nguồn gốc.</b> ${L[1]}</p><p><b>Sức mạnh.</b> ${L[2]}</p>
+ <a class="bxsrc" href="https://bluearchive.fandom.com/wiki/${L[3]}" target="_blank" rel="noopener">Nguồn: Blue Archive Wiki ↗</a></div>`;};
+const bxIc=(k,i)=>{const s=(BXI[k]||[])[i];return !s?`BlueArchive_TA_GA_Bosses_HD/Boss_Icon/${k}.png`
+ :s.startsWith('e:')?`Icons/boss/effects/${s.slice(2)}.webp`:`Icons/boss/${k}/SKILLICON_${s}.webp`;};
+// icon missing -> the boss icon (.png, then .webp) -> empty square, so a card never shows a broken picture
+function bxIcErr(el,k){const f=+(el.dataset.f||0);el.dataset.f=f+1;
+ if(f===0)el.src=`BlueArchive_TA_GA_Bosses_HD/Boss_Icon/${k}.png`;else if(f===1)el.src=`BlueArchive_TA_GA_Bosses_HD/Boss_Icon/${k}.webp`;else el.style.visibility='hidden';}
+const BXG=[['must','Bắt buộc'],['warn','Cẩn thận'],['tip','Mẹo']],BXC={must:'#e2456b',warn:'#ee8a1f',tip:'var(--sky)'};
+const bxOrd=b=>BXG.flatMap(([c])=>b.sk.map((s,i)=>s[0]===c?i:-1).filter(i=>i>=0));   // card order on screen = popup ‹ › order
+const bxOwn=n=>n in OWN&&rget(n).o!==0;   // = hasStu (defined further down, not readable yet when the pages are built)
+const bxQ=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/"/g,'&quot;');
+const bxMed=s=>!s?'':/\.(mp4|webm)$/i.test(s)?`<video class="bxv" src="${s}" autoplay muted loop playsinline preload="none"></video>`
+ :`<img class="bxv" src="${s}" alt="" loading="lazy">`;
+// avatar: owned = bright, missing = grey + dashed ring; i = opening-card number (cards 4-5 dashed: Global may allow only 3)
+const bxAv=(n,lab,i)=>{const o=bxOwn(n),tip=bxQ(n+(lab?' · '+lab:'')+(o?'':' · chưa có'));
+ return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" title="${tip}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}${avImg(n,'bxav')}</span>`;};
+// armor / ammo pills = the same .lpill buttons as pills() (one click listener opens the matchup popup); pills() itself reads
+// bossAtk, which is not defined yet when the pages are built, so the markup is written here
+const bxPills=b=>{const k=keyOf(b);return b.a.map(a=>`<button type="button" class="lpill" data-pa="${a}" data-bk="${k}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span></button>`).join('')
+ +(AM[b.atk]?`<button type="button" class="lpill" data-pt="${b.atk}" data-bk="${k}" data-tip="Boss bắn ${AM[b.atk][1]}" aria-label="Boss bắn ${AM[b.atk][1]}: Striker nên mặc giáp gì"><span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span></button>`:'');};
+// students the visitor lacks, counted the same way as altLine (its popup lists exactly these)
+const bxMiss=b=>[...new Set([...b.k,...(b.team?[...b.team[1],...b.team[2]]:[]),...(b.op||[])])].filter(n=>!(n in OWN)).length;
+function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.ro[n]):'';
+ const inTeam=b.team?[...b.team[1],...b.team[2]]:[],keys=b.k.filter(n=>!inTeam.includes(n)),miss=bxMiss(b);
+ // one grid for every mechanic (owner 06/12: no Bắt buộc / Cẩn thận / Mẹo sections); the kind = small dot bottom-right, legend on top
+ const cards=`<div class="bxlg">${BXG.filter(([c])=>b.sk.some(s=>s[0]===c)).map(([c,l])=>`<span class="${c}"><i></i>${l}</span>`).join('')}</div>
+  <div class="bxgrid">${bxOrd(b).map(i=>{const s=b.sk[i],c=s[0];
+   return `<button type="button" class="bxc ${c}" data-bk="${k}" data-i="${i}" aria-label="${MX[c]}: ${bxQ(s[1])}"><img class="bxi" src="${bxIc(k,i)}" alt="" loading="lazy" onerror="bxIcErr(this,'${k}')"><span class="bxn">${s[1].split(' · ')[0]}</span>${s[4]?'<i class="bxpl" aria-hidden="true">▶</i>':''}<i class="bxdot" aria-hidden="true"></i></button>`;}).join('')}</div>`;
+ return `<div class="bpage" data-key="${k}" data-a="${b.a.join(' ')}">
+  <div class="bxh" style="--c:${AR[b.a[0]][4]}">
+   <div class="bxhero">${bossImg(k,'Portrait','bxpor')}<div class="bxht"><h3>${bossImg(k,'Icon','bxico')}<span>${b.n}</span></h3><span class="dif d${b.d}">${DIFF[b.d]}</span></div></div>
+   <div class="bxpills">${bxPills(b)}<span class="bxmeta">📍 ${b.t}</span><span class="bxmeta">⏱ ${b.time}</span>${b.v?'<span class="bxmeta">FRR</span>':''}</div>
+   <p class="bxph">${b.ph}</p></div>
+  <div class="bxm">${cards}${bxLore(k)}</div>
+  <div class="bxt">
+   ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
+   ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu">?</button></div><div class="bxrow">${b.op.map((n,i)=>bxAv(n,ro(n),i)).join('')}</div>`:''}
+   ${keys.length?`<div class="bxk">${b.team?'Thêm chìa khóa':'Chìa khóa'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
+   ${b.s?`<p class="bxs">${b.s}</p>`:''}
+   <div class="filters bxbtn"><button type="button" data-bx="flow">🧭 Diễn biến trận</button>${miss?`<button type="button" data-bx="alt">Thiếu ${miss} em · gợi ý thay</button>`:''}</div>
+  </div></div>`;}
+const BXEL=document.getElementById('bosses');BXEL.innerHTML=BOSSES3.map(bxPage).join('');
+
+// ---- popups (all built when tapped, so they can use the helpers defined further down: apOpen, noteKeys, altLine...)
+const bxHd=(b,lab)=>`<div class="aph" style="--c:${AR[b.a[0]][4]}">${bossImg(keyOf(b),'Icon','apic')}<div><small>${lab}</small><h4 id="apT">${b.n}</h4></div></div>`;
+let bxMO=null;
+// skill kind from the icon file name (EX / passive / normal attack / status effect), shown after the name like the game's popup
+const bxKind=(k,i)=>{const s=(BXI[k]||[])[i]||'';return s.startsWith('e:')?'Hiệu ứng':/EX/i.test(s)?'EX Skill':/PASSIVE/i.test(s)?'Passive':/NORMAL/i.test(s)?'Normal Skill':'Cơ chế';};
+// popup = owner's reference (06/12): header bar [icon cell | "Name - EX Skill"], big media frame ringed in the kind colour,
+// text strip below (description, then "Cách xử lý"). No video yet = the boss portrait, dimmed, with a small note.
+function bxSkill(k,i,from){const b=BOSSES3.find(x=>keyOf(x)===k),s=b&&b.sk[i];if(!s)return;
+ const [c,sn,e,f,m]=s,nm2=sn.split(' · '),o=bxOrd(b),j=o.indexOf(i);
+ apOpen(`<div class="bxpop ${c}" style="--k:${BXC[c]}">
+  <div class="bxph2"><span class="bxpic"><img class="bxpi" src="${bxIc(k,i)}" alt="" onerror="bxIcErr(this,'${k}')"></span>
+   <div class="bxptt"><h4 id="apT"><b>${nm2[0]}</b> - ${bxKind(k,i)}</h4><small>${b.n}${nm2.length>1?' · '+nm2.slice(1).join(' · '):''} · <b class="bxlab ${c}">${MX[c]}</b></small></div></div>
+  <div class="bxpm">${m?bxMed(m):`${bossImg(k,'Portrait','bxpmp')}<span class="bxpmn">Chưa có video minh họa</span>`}</div>
+  <div class="bxpt"><div class="bxpd">${e}</div>
+   ${f?`<div class="bxpf"><b>Cách xử lý</b><div class="nostu">${f}</div>${noteKeys(f)}</div>`:''}
+   ${o.length>1?`<div class="filters bxpn" data-bk="${k}" data-i="${i}"><button type="button" data-bxs="-1" aria-label="Thẻ trước">‹</button><span>${j+1} / ${o.length}</span><button type="button" data-bxs="1" aria-label="Thẻ sau">›</button></div>`:''}</div></div>`,from);
+ // a video keeps playing while the popup is hidden: pause it on close (watch set up once, when apop surely exists)
+ if(!bxMO){const ap=document.getElementById('apop');if(ap){bxMO=new MutationObserver(()=>{if(ap.hidden)ap.querySelectorAll('video').forEach(v=>v.pause());});
+  bxMO.observe(ap,{attributes:true,attributeFilter:['hidden']});}}}
+const bxStep=(p,d)=>{const b=BOSSES3.find(x=>keyOf(x)===p.dataset.bk);if(!b)return;const o=bxOrd(b),j=o.indexOf(+p.dataset.i);
+ bxSkill(p.dataset.bk,o[(j+d+o.length)%o.length],apFrom);};
+function bxFlow(b,from){const g=GUIDE[keyOf(b)]||{fl:[]},arms=['light','heavy','special','elastic','composite'],
+  ch=a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`,good=arms.filter(a=>MTX[b.atk][a]<100),bad=arms.filter(a=>MTX[b.atk][a]>100);
+ apOpen(`${bxHd(b,'Diễn biến trận')}
+  <div class="bxmu"><p>Mang DPS ${b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ')} (200%)${b.a.length>1?(b.v?': giáp đổi theo mùa, xem mùa đang mở rồi mang đúng 1 hệ đạn.':': boss có 2 giáp theo bộ phận nên cần cả 2 hệ đạn.'):'.'}</p>
+  <p>Boss bắn <span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span>: Striker giáp ${good.map(ch).join(' ')} chỉ nhận 50%${bad.length?`; tránh để giáp ${bad.map(ch).join(' ')} đứng đầu`:''}.</p></div>
+  ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}`,from);}
+function bxAlt(b,from){apOpen(`${bxHd(b,'Học sinh bạn còn thiếu')}<div class="bxalt">${altLine(b)}</div>`,from);}
+// "Khắc hệ" / "Thẻ mở màn": the old reference cards kept in #bInfo (index.html)
+function bxInfo(w,from){const I=document.getElementById('bInfo');if(!I)return;const o=I.querySelector('#order');
+ const html=w==='ord'?(o?o.innerHTML:''):[...I.children].filter(x=>x!==o&&x.textContent.trim()).map(x=>x.outerHTML).join('');
+ apOpen(`<div class="aph" style="--c:var(--sky)"><div><small>Cơ chế boss</small><h4 id="apT">${w==='ord'?'Xếp đội và thẻ mở đầu':'Đạn nào khắc giáp nào'}</h4></div></div><div class="bxinfo">${html}</div>`,from);}
+document.getElementById('teams').addEventListener('click',e=>{const c=e.target.closest('.bxc');if(c){bxSkill(c.dataset.bk,+c.dataset.i,c);return;}
+ const q=e.target.closest('[data-bx]');if(!q)return;const b=BOSSES3.find(x=>keyOf(x)===CUR);
+ if(q.dataset.bx==='flow')bxFlow(b,q);else if(q.dataset.bx==='alt')bxAlt(b,q);else bxInfo(q.dataset.bx,q);});
+document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('.bxpn [data-bxs]');if(n)bxStep(n.closest('.bxpn'),+n.dataset.bxs);});
+
+// ---- one boss per page: tabs + icon strip + prev / next
+function renderSel(){const s=document.getElementById('bsel');s.innerHTML=visible().map(b=>{const k=keyOf(b);
+  return `<button type="button" data-k="${k}" style="--c:${AR[b.a[0]][4]}" class="${k===CUR?'on':''}" title="${bxQ(b.n)}" aria-label="${bxQ(b.n)}"${k===CUR?' aria-current="true"':''}>${bossImg(k,'Icon','bsi')}</button>`;}).join('');
+ // keep the chosen icon in view by scrolling the strip only (scrollIntoView would also scroll the page)
+ const on=s.querySelector('.on');if(on)s.scrollLeft=on.offsetLeft-(s.clientWidth-on.offsetWidth)/2;}
+function showBoss(k,flash){if(!BOSSES3.some(b=>keyOf(b)===k))return;CUR=k;
+ if(!visible().some(b=>keyOf(b)===k)){BF='all';document.querySelectorAll('#bf button').forEach(x=>x.classList.toggle('on',x.dataset.a==='all'));}
  document.querySelectorAll('#bosses .bpage').forEach(p=>p.classList.toggle('cur',p.dataset.key===k));
  renderSel();const v=visible(),i=v.findIndex(b=>keyOf(b)===k);
  document.getElementById('bcnt').textContent=`${i+1} / ${v.length}`;
- if(flash){const p=document.querySelector(`#bosses .bpage[data-key="${k}"]`);
-  document.getElementById('bsel').scrollIntoView({behavior:'smooth',block:'start'});
-  p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),2600);}}
+ if(flash){const p=document.querySelector(`#bosses .bpage[data-key="${k}"]`);if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),2600);}}}
 document.getElementById('bsel').addEventListener('click',e=>{const t=e.target.closest('button');if(t)showBoss(t.dataset.k);});
-const step=d=>{const v=visible(),i=v.findIndex(b=>keyOf(b)===CUR);showBoss(keyOf(v[(i+d+v.length)%v.length]));
- document.getElementById('bsel').scrollIntoView({behavior:'smooth',block:'start'});};
+const step=d=>{const v=visible(),i=v.findIndex(b=>keyOf(b)===CUR);showBoss(keyOf(v[(i+d+v.length)%v.length]));};
 document.getElementById('bprev').addEventListener('click',()=>step(-1));
 document.getElementById('bnext').addEventListener('click',()=>step(1));
 document.querySelectorAll('#bf button').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('#bf button').forEach(x=>x.classList.toggle('on',x===btn));
  BF=btn.dataset.a;const v=visible();showBoss(v.some(b=>keyOf(b)===CUR)?CUR:keyOf(v[0]));}));
+// arrow keys: inside a mechanic popup = previous / next card; on the boss screen = previous / next boss
+document.addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;const d=e.key==='ArrowLeft'?-1:1,ap=document.getElementById('apop');
+ if(ap&&!ap.hidden){const p=ap.querySelector('.bxpn');if(p){e.preventDefault();bxStep(p,d);}return;}
+ const h=location.hash.slice(1);if(h==='teams'||h==='s-boss'){e.preventDefault();step(d);}});
 showBoss(CUR);
 
 // click a boss name (or a tracker button) -> open that boss page and highlight it.
 // Only links that carry a boss key (data-k): other yellow .go buttons (Nhiệm vụ "Đi tới") keep their normal link
 document.addEventListener('click',e=>{const l=e.target.closest('.bl[data-k],.go[data-k]');if(!l)return;e.preventDefault();
  const b=BOSSES3.find(x=>keyOf(x)===l.dataset.k);if(!b)return;
- if(BF!=='all'&&!b.a.includes(BF))document.querySelector('#bf button[data-a="all"]').click();
  if(location.hash!=='#teams')location.hash='#teams';
- // wait for the screen zoom to end: when it ends it puts the page back where it started (top of Cơ chế),
- // which used to undo the scroll to the boss
+ // wait for the screen zoom to end: when it ends it puts the page back where it started (top of Cơ chế boss)
  const go=()=>ZM.live?setTimeout(go,80):showBoss(l.dataset.k,true);setTimeout(go,60);});
 
 // TA/GA Global tracker: embedded schedule (server time UTC+9), picks active or next season
@@ -2726,48 +2826,51 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  return {say,on,act,audio};
 }
 stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',
- login:'Sensei, tôi là Nanagami Rin, Trưởng ban Hành chính Hội Học sinh Liên bang. Tôi xin báo cáo lịch Total Assault và Grand Assault.',
+ // pronouns (owner 06/12): a student says "em" and calls Sensei "thầy"; "tôi" is kept only for characters hostile / cold to Sensei.
+ // Rin stays formal and strict through the wording (xin, báo cáo, biên bản), not through "tôi"
+ login:'Thầy, em là Nanagami Rin, Trưởng ban Hành chính Hội Học sinh Liên bang. Em xin báo cáo lịch Total Assault và Grand Assault.',
  // status lines come from the same schedule as the TA/GA cards
  status:()=>{const now=new Date(),out=[];
   MODES.forEach(([md,,lab])=>{const b=pick(md,now);if(!b)return;
-   if(now<b.S)out.push(`${lab} ${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. Xin Sensei chuẩn bị đội hình từ bây giờ.`);
-   else if(now<=b.E)out.push(`${lab} ${b.n} đang diễn ra, còn ${days(b.E-now)} ngày. Hội Học sinh Liên bang đề nghị Sensei hoàn thành trước hạn.`);});
+   if(now<b.S)out.push(`${lab} ${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. Xin thầy chuẩn bị đội hình từ bây giờ.`);
+   else if(now<=b.E)out.push(`${lab} ${b.n} đang diễn ra, còn ${days(b.E-now)} ngày. Hội Học sinh Liên bang đề nghị thầy hoàn thành trước hạn.`);});
   return out;},
- tips:['Cơ chế từng boss tôi đã tổng hợp ở mục Cơ chế boss. Xin Sensei đọc kỹ các dòng "Bắt buộc" trước khi xuất kích.',
+ tips:['Cơ chế từng boss em đã tổng hợp ở mục Cơ chế boss. Xin thầy đọc kỹ các thẻ "Bắt buộc" trước khi xuất kích.',
   'Thứ tự thẻ mở đầu nên thử ở chế độ luyện tập trước. Không tốn vé.',
-  'Đánh đúng hệ giáp thì sát thương gấp đôi. Đó là điều cơ bản, Sensei.',
-  'Nếu cần tính lại thời gian theo đồng hồ máy, Sensei bấm nút Refresh ở bảng bên cạnh.'],
- touch:['…Sensei. Xin đừng chạm vào tôi khi đang báo cáo.','Đây là hành vi không cần thiết. Tôi sẽ coi như chưa có chuyện gì.',
-  '…Sensei có việc gì cần tôi xử lý sao?','Nếu Sensei rảnh như vậy, tôi có thể gửi thêm hồ sơ.'],
- pat:['……Sensei. Tôi không phải học sinh cần được dỗ dành.','…Lần này tôi bỏ qua. Xin Sensei quay lại với lịch raid.','Tóc tôi sẽ rối mất… Nhưng, tôi không phản đối.'],
- poke:[['Sensei. Chọc má Trưởng ban Hành chính không có trong quy trình nào cả.','annoyed'],['…? Sensei vừa làm gì vậy?','surprised'],['Xin dừng lại. Tôi đang làm việc.','annoyed']],
- pinch:[['S-Sensei… xin buông ra. Như vậy rất mất thể diện.','shy'],['…Tôi sẽ ghi việc này vào biên bản.','annoyed'],['Má tôi không phải đồ chơi, Sensei.','annoyed']],
+  'Đánh đúng hệ giáp thì sát thương gấp đôi. Đó là điều cơ bản, thưa thầy.',
+  'Nếu cần tính lại thời gian theo đồng hồ máy, thầy bấm nút Refresh ở bảng bên cạnh.'],
+ touch:['…Thầy. Xin đừng chạm vào em khi em đang báo cáo.','Đây là hành vi không cần thiết. Em sẽ coi như chưa có chuyện gì.',
+  '…Thầy có việc gì cần em xử lý sao ạ?','Nếu thầy rảnh như vậy, em có thể gửi thêm hồ sơ.'],
+ pat:['……Thầy. Em không phải học sinh cần được dỗ dành.','…Lần này em bỏ qua. Xin thầy quay lại với lịch raid.','Tóc em sẽ rối mất… Nhưng, em không phản đối.'],
+ poke:[['Thầy. Chọc má Trưởng ban Hành chính không có trong quy trình nào cả.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin dừng lại. Em đang làm việc.','annoyed']],
+ pinch:[['Th-thầy… xin buông ra. Như vậy rất mất thể diện.','shy'],['…Em sẽ ghi việc này vào biên bản.','annoyed'],['Má em không phải đồ chơi đâu, thầy.','annoyed']],
  vo:['Chúng ta bắt đầu thôi.','Những tình huống như thế này lúc nào cũng khó mà chấp nhận được.','Không còn nhiều cách nữa. Schale là lựa chọn duy nhất còn lại.',
-  'Tôi biết mình đã làm phiền Sensei rất nhiều.','…Sensei đang làm việc chăm chỉ.','Quan sát cách Sensei làm việc giúp tôi học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
+  'Em biết mình đã làm phiền thầy rất nhiều.','…Thầy đang làm việc chăm chỉ.','Quan sát cách thầy làm việc giúp em học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
  vm:['calm','annoyed','calm','shy','happy','happy'],
- in:['Tôi đã đợi Sensei.','Sensei biết điều gì khiến tôi vui không? Là Schale lo liệu giúp các vấn đề của Kivotos.'],id:[2500,3500],
+ in:['Em đã đợi thầy.','Thầy biết điều gì khiến em vui không? Là Schale lo liệu giúp các vấn đề của Kivotos.'],id:[2500,3500],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Rin_RaidLobby_In_${n}.ogg`,talkFile:n=>`Rin_RaidLobby_Talk_${n}.ogg`});
 // Aoi (GSC Finance Office chief, runs Schale's financial statement in the game): reports from the live Eligma plan
 stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',lookA:false,
- login:'Sensei, tôi là Oki Aoi, Trưởng phòng Tài chính Hội Học sinh Liên bang. Hôm nay tôi phụ trách quyết toán Eligma của Schale.',
+ // same pronoun rule as Rin: "em" + "thầy" (owner 06/12)
+ login:'Thầy, em là Oki Aoi, Trưởng phòng Tài chính Hội Học sinh Liên bang. Hôm nay em phụ trách quyết toán Eligma của Schale.',
  status:()=>{const e=Math.max(0,+eliIn.value||0),p=planFor(e),ok=p.rows.filter(r=>r.st==='ok'),sh=p.rows.find(r=>r.st==='short');
-  const out=[`Số dư hiện tại: ${fmt(e)} Eligma. Theo kế hoạch, Sensei nâng được ${ok.length} bước và còn dư ${fmt(p.left)}.`];
+  const out=[`Số dư hiện tại: ${fmt(e)} Eligma. Theo kế hoạch, thầy nâng được ${ok.length} bước và còn dư ${fmt(p.left)}.`];
   if(ok[0])out.push(`Khoản chi ưu tiên: ${ok[0].n} lên UE ${ok[0].t}★, tối đa ${fmt(ok[0].cost)} Eligma. Lý do: ${ok[0].why}.`);
   if(sh)out.push(`${sh.n} lên UE ${sh.t}★ còn thiếu ${fmt(sh.short)} Eligma. Khoản này chưa được duyệt.`);
   return out;},
  tips:['Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE. Đề xuất chi cho các em ấy sẽ bị bác.',
   'Mỗi mốc UE nên gắn với một trận raid cụ thể. Chi trước lịch raid mới là chi đúng hạn.',
-  'Sensei sửa số Eligma ở ô bên cạnh, tôi sẽ đối chiếu lại kế hoạch ngay.',
-  'Eligma không tự sinh ra. Xin Sensei đừng chi vượt dự toán.'],
- touch:['…Sensei. Tôi đang đối chiếu sổ sách.','Hành động này không có trong ngân sách, Sensei.',
-  'Nếu Sensei rảnh, tôi có thể gửi thêm bảng quyết toán.','…Xin Sensei tập trung vào công việc.'],
- pat:['…Sensei. Tôi đâu phải trẻ con mà cần được xoa đầu.','Ư… tóc tôi rối mất. …Nhưng thôi, để vậy một chút cũng được.','…Khoản này tôi sẽ không ghi vào sổ.'],
- poke:[['Sensei. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','annoyed'],['…? Sensei vừa làm gì vậy?','surprised'],['Xin dừng lại. Tôi đang tính số dư.','annoyed']],
- pinch:[['S-Sensei… buông ra. Như vậy rất mất thể diện.','shy'],['…Tôi sẽ ghi việc này vào biên bản quyết toán.','annoyed'],['Má tôi không co giãn như ngân sách đâu, Sensei.','annoyed']],
- vo:['Hửm? Có chuyện gì vậy? Nếu có vấn đề gì, Sensei cứ nói với tôi. Tôi ở đây để hỗ trợ Sensei.','Đừng xa cách như vậy chứ. …Tôi cũng biết tổn thương đấy.',
-  'Này… tôi ổn mà. Sensei nên kiểm tra chỗ kia thì hơn.','Ừm… tôi ổn.','Sensei tập trung giúp tôi được không? Không, không phải vào tôi… vào công việc ấy.'],vd:[1000,1000,1000,1000,1000],
+  'Thầy sửa số Eligma ở ô bên cạnh, em sẽ đối chiếu lại kế hoạch ngay.',
+  'Eligma không tự sinh ra. Xin thầy đừng chi vượt dự toán.'],
+ touch:['…Thầy. Em đang đối chiếu sổ sách.','Hành động này không có trong ngân sách đâu, thầy.',
+  'Nếu thầy rảnh, em có thể gửi thêm bảng quyết toán.','…Xin thầy tập trung vào công việc.'],
+ pat:['…Thầy. Em đâu phải trẻ con mà cần được xoa đầu.','Ư… tóc em rối mất. …Nhưng thôi, để vậy một chút cũng được.','…Khoản này em sẽ không ghi vào sổ.'],
+ poke:[['Thầy. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin dừng lại. Em đang tính số dư.','annoyed']],
+ pinch:[['Th-thầy… buông ra. Như vậy rất mất thể diện.','shy'],['…Em sẽ ghi việc này vào biên bản quyết toán.','annoyed'],['Má em không co giãn như ngân sách đâu, thầy.','annoyed']],
+ vo:['Hửm? Có chuyện gì vậy? Nếu có vấn đề gì, thầy cứ nói với em. Em ở đây để hỗ trợ thầy.','Đừng xa cách như vậy chứ. …Em cũng biết tổn thương đấy.',
+  'Này… em ổn mà. Thầy nên kiểm tra chỗ kia thì hơn.','Ừm… em ổn.','Thầy tập trung giúp em được không? Không, không phải vào em… vào công việc ấy.'],vd:[1000,1000,1000,1000,1000],
  vm:['surprised','shy','shy','shy','annoyed'],
- in:['Tôi đã đợi Sensei. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Tôi rất mong được thấy Sensei làm việc.'],id:[1500,1600],
+ in:['Em đã đợi thầy. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Em rất mong được thấy thầy làm việc.'],id:[1500,1600],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0032_MiniEventLogin_${n}.ogg`,talkFile:n=>`NP0032_MiniEventLobby_${n}.ogg`});
 // Ayumu (GSC, the game's Tasks screen guide): timid, reads out what's left on the to-do list
 const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',lookA:false,
@@ -3061,7 +3164,15 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.0',d:'05/12/2026',t:'Schale Report 1.0',l:[
+(function(){const CLOG=[{v:'1.1',d:'06/12/2026',t:'Schale Report 1.1',l:[
+ 'Trang Cơ chế boss làm lại từ đầu: mỗi boss một trang, chọn nhanh qua dải icon 18 boss (15 boss Total Assault / Grand Assault và 3 boss Final Restriction Release: Set, Chokmah, Tiphareth). Có tab Tất cả / TA · GA / FRR, nút ‹ › và phím mũi tên để qua boss khác.',
+ 'Cơ chế của mỗi boss giờ là các thẻ có icon skill nằm chung một lưới. Chấm màu ở góc cho biết loại thẻ: đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Bấm vào thẻ để mở popup skill giống trong game (mô tả và cách xử lý); khung video minh họa sẽ được bổ sung dần.',
+ 'Đội gợi ý hiện bằng avatar: em nào Sensei đã có thì sáng, chưa có thì xám viền nét đứt. Số trên avatar là thứ tự thẻ mở màn. Nút "Diễn biến trận" xem trận đánh diễn ra thế nào, nút "Thiếu N em · gợi ý thay" tìm em thay thế trong roster. Rê chuột lên avatar để xem đầy đủ tên học sinh.',
+ 'Mới: Hồ sơ boss dưới lưới cơ chế, kể boss đến từ đâu và mạnh thế nào, kèm link nguồn Blue Archive Wiki.',
+ 'Bảng Khắc hệ và Thẻ mở màn chuyển vào popup, mở từ thanh trên cùng của trang boss.',
+ 'Sảnh: nút "&lt;" giờ ẩn toàn bộ giao diện (thanh trên, Dock, khung thoại, loa thông báo) để Sensei ngắm sảnh trọn vẹn. Bấm lại để hiện.',
+ 'Sửa lỗi: đổi đúng tên boss Nightmare Express thành Nightmare Train. Rin và Aoi giờ xưng "em" và gọi Sensei là "thầy" cho đúng vai vế (cảm ơn bạn đã góp ý).']},
+ {v:'1.0',d:'05/12/2026',t:'Schale Report 1.0',l:[
  'Sảnh như trong game: Arona trực ban ngày, Plana trực ban đêm, nhân vật động lấy từ file game Global. Phòng Shittim Chest có nhiều cảnh sinh hoạt (ngủ gật, ngắm trời, tưới cây, ngắm chậu cây…). Sensei có thể xoa đầu, chọc má, véo má; thoại tiếng Nhật gốc kèm phụ đề tiếng Việt. Giao diện sáng / tối đổi theo ca trực.',
  'Mỗi màn có học sinh trực riêng, nhạc nền riêng và ảnh phòng từ game: Rin (TA/GA), Aoi (Kế hoạch UE), Ayumu (Nhiệm vụ), Sora (Banner), Momoka (PvP), Plana (Final Restriction Release).',
  'Lịch Total Assault, Grand Assault, Banner Global, Tactical Challenge, Joint Firing Drill, Final Restriction Release: đổi sang giờ Việt Nam, có đếm ngược, tự cập nhật.',
