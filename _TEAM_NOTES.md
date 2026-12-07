@@ -2,13 +2,14 @@
 
 Rút gọn ngày 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
-## 07/12/2026 ? M?n Gi?i thi?u + ?i?u kho?n l?n ??u (tos1, b?n nh?p)
-- S?a 08/12/2026: c?c chu?i ti?ng Vi?t trong markup `#tos` v? nh?n ??ng trong JS b? l?u th?nh k? t? l?i (`?`) khi ghi file tr??c ??; ?? vi?t l?i to?n b? block HTML b?ng escape Unicode v? s?a c?c chu?i nh?n (`?? ??c h?t...`, `?ang v?o s?nh...`, `Tick ??ng ?...`) n?n hi?n th? ??ng d?u. Slide ?? c?n gi?a trong h?p (?o 170/170). `?v=`: ui.css `-tos3`, app.js `20261207-ue2-tos3`.
-- Th?m m?n `#tos` (index.html) hi?n 1 l?n tr??c khi v?o s?nh: gi?i thi?u fan-made cho c?ng ??ng BA Vi?t Nam, l?u ? web ??ng h?nh c?ng AI n?n c? th? sai s?t (coi l? ngu?n tham kh?o th? 2), b?n quy?n (code/ti?ng Vi?t/UI-UX thu?c d9beee; t?i nguy?n game thu?c NEXON Games/Yostar), ngu?n tham kh?o t?ng h?p (chi ti?t b? sung sau), ?i?u kho?n d?ng t?m t?t.
-- C?ng b?t bu?c: ph?i cu?n h?t n?i dung (`#tosBody`) m?i b?t ? tick ??ng ?; ?? tick m?i k?o ???c "Slide to unlock"; tr??t ?? ng??ng m?i v?o s?nh. L?u `localStorage` key `ba_terms_v1` n?n ch? hi?n 1 l?n/tr?nh duy?t. C? ch?n Esc/focus r?i gate; c? h? tr? b?n ph?m (Enter/Space) khi ?? m? kh?a ?? kh?ng k?t accessibility.
-- CSS ? cu?i `css/ui.css` (kh?i "INTRO / TERMS"), d?ng token c? s?n (glass/`--r-*`/`--fs-*`/m?u theme), c? dark mode + mobile. `?v=`: ui.css `-tos1`, app.js `20261207-ue2-tos1`.
-- L?u ?: site hi?n ?ang c? `SITE LOCK` trong `index.html` (chuy?n sang `locked.html` tr??c). M?n ?i?u kho?n s? th?y sau khi qua lock/m? l?i site; khi preview local c?n ??t `sr_unlock` ho?c t?m b? lock.
-- Ch?a ch?t v?i ch? trang: c? c?n n?t "Xem l?i ?i?u kho?n" ? `?`/Credits; khi ??i ?i?u kho?n c? t?ng version (`v2`) ?? hi?n l?i kh?ng; c? mu?n b? fallback b?n ph?m ?? b?t bu?c ch? tr??t.
+## 07/12/2026 · Màn Giới thiệu + Điều khoản lần đầu (tos1, bản nháp)
+- Sửa 08/12/2026 (BGM): lần chèn khối INTRO/TERMS trước đã **ghi đè mất toàn bộ khối BGM** trong `js/app.js` (nhạc nền biến mất sau commit `Giới thiệu & Điều khoản`). Đã khôi phục nguyên khối BGM từ commit trước và đặt khối INTRO/TERMS lên trước nó. Thêm cơ chế `__bgmHold`: khi màn điều khoản đang mở, nhạc vẫn `play()` ở volume 0 (để lần chạm đầu vẫn mở khóa autoplay, không bị kẹt im lặng) và tự fade-in về âm lượng đã lưu khi trượt xong. `?v=`: app.js `20261207-ue2-tos4` (ui.css giữ `-tos3`).
+- Sửa 08/12/2026 (font): các chuỗi tiếng Việt trong markup `#tos` và nhãn động trong JS bị lưu thành ký tự lỗi (`?`) khi ghi file trước đó; đã viết lại toàn bộ block HTML bằng escape Unicode và sửa các chuỗi nhãn (`đã đọc hết...`, `đang vào sảnh...`, `Tick đồng ý...`) nên hiển thị đúng dấu. Slide đã căn giữa trong hộp (đo 170/170). Chính mục ghi chú này cũng từng bị lỗi font và đã được viết lại. `?v=`: ui.css `-tos3`, app.js `20261207-ue2-tos3`.
+- Thêm màn `#tos` (index.html) hiện 1 lần trước khi vào sảnh: giới thiệu fan-made cho cộng đồng BA Việt Nam, lưu ý web đồng hành cùng AI nên có thể sai sót (coi là nguồn tham khảo thứ 2), bản quyền (code/tiếng Việt/UI-UX thuộc d9beee; tài nguyên game thuộc NEXON Games/Yostar), nguồn tham khảo tổng hợp (chi tiết bổ sung sau), điều khoản dạng tóm tắt.
+- Cổng bắt buộc: phải cuộn hết nội dung (`#tosBody`) mới bật ô tick đồng ý; đã tick mới kéo được "Slide to unlock"; trượt đủ ngưỡng mới vào sảnh. Lưu `localStorage` key `ba_terms_v1` nên chỉ hiện 1 lần/trình duyệt. Có chặn Esc/focus rời gate; có hỗ trợ bàn phím (Enter/Space) khi đã mở khóa để không kẹt accessibility.
+- CSS ở cuối `css/ui.css` (khối "INTRO / TERMS"), dùng token có sẵn (glass/`--r-*`/`--fs-*`/màu theme), có dark mode + mobile. `?v=`: ui.css `-tos1`, app.js `20261207-ue2-tos1`.
+- Lưu ý: site hiện đang có `SITE LOCK` trong `index.html` (chuyển sang `locked.html` trước). Màn điều khoản sẽ thấy sau khi qua lock/mở lại site; khi preview local cần đặt `sr_unlock` hoặc tạm bỏ lock.
+- Chưa chốt với chủ trang: có cần nút "Xem lại điều khoản" ở `?`/Credits; khi đổi điều khoản có tăng version (`v2`) để hiện lại không; có muốn bỏ fallback bàn phím để bắt buộc chỉ trượt.
 
 ## Sửa lỗi điện thoại (04–05/12, nz2–nz5, jmap9–12, pf1–pf3, lite1)
 - Chống phóng to: viewport `user-scalable=no`, `touch-action:pan-x pan-y`; `boot.js` chặn gesture Safari và thao tác 2 ngón.
