@@ -1477,7 +1477,7 @@ html[data-theme=dark] .apb{background:rgba(26,29,52,.9)}
 .apx:hover{background:rgba(30,52,86,.16)}
 html[data-theme=dark] .apx{background:rgba(255,255,255,.1)}
 .aph{display:flex;align-items:center;gap:12px;padding:0 40px 12px 0;margin-bottom:12px;border-bottom:3px solid var(--c)}
-.aph .apic{width:52px;height:52px;flex:none;border-radius:var(--icr);object-fit:cover;background:rgba(30,52,86,.08);box-shadow:0 2px 6px rgba(15,40,70,.2)}
+.aph .apic{width:52px;height:52px;flex:none;border-radius:var(--icr);object-fit:contain;object-position:center;background:rgba(30,52,86,.08);box-shadow:0 2px 6px rgba(15,40,70,.2)}
 .aph small{display:block;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
 .aph h4{margin:2px 0 0;font-size:var(--fs-lg)}
 .aph h4 :is(.tag,.ar){font-size:var(--fs-lg)}
@@ -1644,7 +1644,7 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxht{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);
  padding:var(--s4) var(--s3) var(--s2);background:linear-gradient(transparent,rgba(10,20,40,.75));color:#fff}
 #teams.bx .bxht h3{margin:0;display:flex;align-items:center;gap:var(--s2);min-width:0;font-size:var(--fs-lg);font-weight:800;font-style:italic;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-#teams.bx .bxico{flex:none;width:34px;height:34px;border-radius:var(--icr,27%);border:2px solid rgba(255,255,255,.85)}
+#teams.bx .bxico{flex:none;width:34px;height:34px;object-fit:contain;object-position:center;border-radius:var(--icr,27%);border:2px solid rgba(255,255,255,.85)}
 #teams.bx .bxht .dif{flex:none}
 #teams.bx .bxpills{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #teams.bx .bxmeta{font-size:var(--fs-xs);font-weight:800;color:var(--muted-on-glass);padding:3px 8px;border-radius:var(--r-pill);background:var(--sky-soft)}
@@ -1741,27 +1741,32 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxc:hover{box-shadow:0 6px 16px rgba(30,43,62,.16)}
 #teams.bx .bxdot{position:absolute;right:7px;bottom:7px;box-shadow:0 0 0 2px var(--paper)}
 #teams.bx .bxpl{top:5px;right:7px}
-/* popup */
-.apop:has(.bxpop){width:min(920px,94vw);max-width:94vw;padding:0;overflow:hidden}
-.bxpop{--hd:#2c4670;display:flex;flex-direction:column;background:#151b2b;color:#e8eef8;border-radius:inherit}
-.bxpop .bxph2{display:flex;align-items:stretch;background:var(--hd);min-height:72px}
-.bxpop .bxpic{flex:none;width:84px;display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.14)}
+/* popup — DESIGN.md: Apple Liquid Glass + light/dark theme */
+.bxpop{display:flex;flex-direction:column;background:transparent;color:var(--ink);border-radius:inherit}
+.bxpop .bxph2{display:flex;align-items:stretch;background:linear-gradient(135deg,var(--sky-soft),rgba(255,255,255,.72));border-bottom:3px solid var(--k);min-height:72px}
+.bxpop .bxpic{flex:none;width:84px;display:grid;place-items:center;border-right:1px solid var(--line);background:rgba(30,52,86,.06)}
 .bxpop .bxpi{width:56px;height:56px;border-radius:var(--icr,27%);object-fit:contain;background:none}
-.bxpop .bxptt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--s2) calc(var(--s4) + 24px) var(--s2) var(--s3)}
-.bxpop .bxptt h4{margin:0;font-size:var(--fs-lg);font-weight:500;color:#fff;line-height:1.25}
+.bxpop .bxptt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--s2) calc(var(--s4) + 28px) var(--s2) var(--s3)}
+.bxpop .bxptt h4{margin:0;font-size:var(--fs-lg);font-weight:500;color:var(--ink);line-height:1.25}
 .bxpop .bxptt h4 b{font-weight:800}
-.bxpop .bxptt small{margin-top:3px;font-size:var(--fs-xs);color:rgba(232,238,248,.7)}
-.bxpop .bxlab.must{color:#ff7a98}.bxpop .bxlab.warn{color:#ffad55}.bxpop .bxlab.tip{color:#6cc3ff}
-.bxpop .bxpm{position:relative;margin:var(--s3);border-radius:var(--r-md);border:3px solid var(--k);overflow:hidden;aspect-ratio:16/9;max-height:52vh;background:#000;display:grid;place-items:center}
+.bxpop .bxptt small{margin-top:3px;font-size:var(--fs-xs);color:var(--muted-on-glass,var(--muted))}
+.bxpop .bxlab.must{color:#d12c56}.bxpop .bxlab.warn{color:#c96d0c}.bxpop .bxlab.tip{color:var(--sky)}
+.bxpop .bxpm{position:relative;margin:var(--s3);border-radius:var(--r-md);border:2px solid var(--k);overflow:hidden;aspect-ratio:16/9;max-height:52vh;background:#0e1525;display:grid;place-items:center}
 .bxpop .bxpm .bxv{width:100%;height:100%;max-height:none;margin:0;border-radius:0;object-fit:contain}
-.bxpop .bxpmp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.35;filter:saturate(.6)}
-.bxpop .bxpmn{position:relative;padding:4px 12px;border-radius:var(--r-pill);background:rgba(0,0,0,.55);font-size:var(--fs-xs);font-weight:800;color:#fff}
-.bxpop .bxpt{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid rgba(255,255,255,.08);background:#1b2234}
-.bxpop .bxpd{margin:0;font-size:var(--fs-md);line-height:1.6;color:#e8eef8}
-.bxpop .bxpd b{color:#fff}
-.bxpop .bxpf{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:rgba(255,255,255,.06);color:#e8eef8}
-.bxpop .bxpf>b{color:#6cc3ff}
-.bxpop .bxpn span{color:rgba(232,238,248,.7)}
+.bxpop .bxpmp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.42;filter:saturate(.75)}
+.bxpop .bxpmn{position:relative;padding:4px 12px;border-radius:var(--r-pill);background:rgba(15,23,42,.68);backdrop-filter:blur(8px);font-size:var(--fs-xs);font-weight:800;color:#fff}
+.bxpop .bxpt{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line)}
+.bxpop .bxpd{margin:0;font-size:var(--fs-md);line-height:1.6;color:var(--ink)}
+.bxpop .bxpd b{color:var(--navy)}
+.bxpop .bxpf{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--ink)}
+.bxpop .bxpf>b{color:var(--sky)}
+.bxpop .bxpn span{color:var(--muted-on-glass,var(--muted))}
+html[data-theme=dark] .bxpop .bxph2{background:linear-gradient(135deg,rgba(37,34,74,.9),rgba(24,26,46,.88))}
+html[data-theme=dark] .bxpop .bxpic{background:rgba(255,255,255,.05)}
+html[data-theme=dark] .bxpop .bxlab.must{color:#ff7a98}
+html[data-theme=dark] .bxpop .bxlab.warn{color:#ffad55}
+html[data-theme=dark] .bxpop .bxpd b{color:#fff}
+html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
 @media (max-width:900px){
  .bxpop .bxpic{width:64px}.bxpop .bxpi{width:44px;height:44px}
  .bxpop .bxptt h4{font-size:var(--fs-md)}
@@ -1778,9 +1783,8 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
    (#apop = fixed, inset 0, flex centre) instead of the card, so the overlay shrank to 920px on the left and lost its dim.
    The overlay gets its own values back (base popup block: padding 16px, phone 0) and the size goes to the card .apb. */
 .apop:has(.bxpop){width:auto;max-width:none;padding:16px;overflow:visible}
-.apop:has(.bxpop) .apb{width:min(920px,100%);max-width:100%;max-height:min(92vh,900px);padding:0;overflow:hidden auto;background:#151b2b!important;color:#e8eef8}
-.apop:has(.bxpop) .apx{z-index:3;color:#fff;background:rgba(255,255,255,.14)}
-.apop:has(.bxpop) .apx:hover{background:rgba(255,255,255,.26)}
+.apop:has(.bxpop) .apb{width:min(920px,100%);max-width:100%;max-height:min(92vh,900px);padding:0;overflow:hidden auto}
+.apop:has(.bxpop) .apx{z-index:3}
 @media (max-width:900px){
  .apop:has(.bxpop){padding:0}
  .apop:has(.bxpop) .apb{width:100%;max-height:90vh}
