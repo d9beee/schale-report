@@ -1950,3 +1950,23 @@ body.tos-lock{overflow:hidden}
 #teams.bx .bxht h3{align-items:center}
 #teams.bx .bxico{display:block;box-sizing:border-box;flex:none;width:34px;height:34px;aspect-ratio:1/1;margin:0;padding:0;
  object-fit:contain;object-position:50% 50%;transform:none;align-self:center}
+/* scd1 (07/12/2026, owner: on the Học sinh grid card the armor / ammo discs were so big they covered the UE stars and the
+   "chưa UE" text). Discs 26px -> 18px (icon inside stays 62% / 72%), tucked into the bottom-right corner side by side;
+   the UE line keeps clear of them (right padding = both discs) and ends in "…" if it is still too long. */
+.scard .ph .am.ai{width:18px!important;height:18px!important;right:3px!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.3)!important}
+.scard .ph .rd{width:18px!important;height:18px!important;right:24px!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.75),0 1px 2px rgba(0,0,0,.3)!important}
+.scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + 3px)!important}
+.scard .us{padding-right:46px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* sti1 (07/12/2026): stars = the game's icons (Icons/badge/Star_Icon.png grade, Star_2_Icon.png UE), drawn by app.js sti1.
+   Card: one tight row, slightly overlapping like the in-game list; sheet header: grade stars, then UE stars after a small gap. */
+.scard .us.usi{display:flex;align-items:center;line-height:0;letter-spacing:0}
+/* one shared line with the armor / ammo discs: same bottom (name height + 3px) and same 18px height, everything centred in it */
+.scard .us{display:flex!important;align-items:center;height:18px;bottom:calc(var(--nh) + 3px)!important;padding:0 46px 0 7px!important;box-sizing:border-box;line-height:1}
+.scard .us .no{line-height:18px}
+.scard .us.usi>span{display:inline-flex;align-items:center}
+.scard .us .sti{flex:none;width:13px;height:13px;margin-right:-2px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#gstar .sti5{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;line-height:0}
+#gstar .sti5>span{display:inline-flex;align-items:center}
+#gstar .sti{flex:none;width:18px;height:18px;margin-right:-2px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}

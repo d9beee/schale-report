@@ -43,7 +43,13 @@ const avFile=n=>fBase(n).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
 const avImg=(n,c)=>`<img class="${c}" data-stu="${n}" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">`;
 // avatar file missing (student not downloaded yet): an empty round placeholder of the same size takes its place, so rows stay aligned
 function avErr(el){const s=document.createElement('span');s.className=el.className+' noav';s.dataset.stu=el.dataset.stu||'';s.setAttribute('aria-hidden','true');el.replaceWith(s);}
-const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${avFile(n)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+// por1 (owner 07/12/2026): Hoshino (Armed) has one full portrait per form (Portrait_Full/Hoshino_Armed_Dealer.webp / _Tanker.webp).
+// The Tank card shows the Tanker art, the Dealer card and the plain student name show the Dealer art. If a form file is missing,
+// the shared Hoshino_Armed.webp is tried once, then the image is hidden (as before).
+const PORF={'Hoshino (Armed) · Tank':'Hoshino_Armed_Tanker','Hoshino (Armed) · Dealer':'Hoshino_Armed_Dealer','Hoshino (Armed)':'Hoshino_Armed_Dealer'};
+const porFile=n=>PORF[n]||avFile(n);
+function porErr(el){const f=el.dataset.f;if(f){el.dataset.f='';el.src='Portrait_Full/'+f+'.webp';}else el.remove();}
+const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${porFile(n)}.webp"${PORF[n]?` data-f="${avFile(n)}"`:''} alt="" loading="lazy" onerror="porErr(this)">`;
 // boss art: BlueArchive_TA_GA_Bosses_HD/Boss_Icon|Boss_Portrait/{key}.png, falls back to .webp, hidden if both are missing.
 // Every file is named by the boss key (Fandom wiki banners / icons, 24/11/2026)
 function bimgErr(el){if(!el.dataset.f){el.dataset.f=1;el.src=el.src.replace(/\.png$/,'.webp')}else{(el.closest('.bhero,.lbg')||el).remove()}}
@@ -1764,7 +1770,11 @@ function stuOf(t){let el=t.closest('[data-stu]');if(el)return el.dataset.stu;
 const setGT=t=>{document.querySelector('#gm .gbox').dataset.t=t;
  document.querySelectorAll('#gtabs button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelector('#gm .gpane').scrollTop=0;};
 document.getElementById('gtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setGT(b.dataset.t);});
-function openStu(n){const gp=document.getElementById('gpor');gp.style.display='';gp.src=`Portrait_Full/${avFile(n)}.webp`;
+// por2: the student sheet portrait uses the same per-form file as the cards (Hoshino (Armed) Tank / Dealer), falls back to the
+// shared file once, then hides itself
+function openStu(n){const gp=document.getElementById('gpor');gp.style.display='';gp.dataset.f=PORF[n]?avFile(n):'';
+ gp.onerror=()=>{const f=gp.dataset.f;if(f){gp.dataset.f='';gp.src=`Portrait_Full/${f}.webp`;}else gp.style.display='none';};
+ gp.src=`Portrait_Full/${porFile(n)}.webp`;
  // the portrait stands in the room of the screen the sheet was opened from (its background picture)
  const sc=document.querySelector('.screen.on');GM.style.setProperty('--room',sc?getComputedStyle(sc).backgroundImage:'none');
  document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);
@@ -3648,3 +3658,18 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  };
  if(typeof BIO==='object')for(const k in B)if(!BIO[k])BIO[k]=B[k];
  if(typeof WHY==='object')for(const k in W)if(!WHY[k])WHY[k]=W[k];}
+// ===== sti1 (owner 07/12/2026): stars drawn with the game's icons. Icons/badge/Star_Icon.png = student grade (1-5, yellow),
+// Star_2_Icon.png = UE stars (blue). Like the in-game student list, a Học sinh card shows the UE stars when UE is open, otherwise
+// the grade stars; the student sheet (#gstar) shows both. Runs after gridCards / openStu and only rewrites their star markup.
+// A missing icon file falls back to the old ★ character.
+{const SI=(f,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/badge/${f}.png" alt="" draggable="false" onerror="this.replaceWith('★')">`).join('');
+ const stars=(n,sheet)=>{if(!n||!(n in OWN))return '';const u=OWN[n]||0,s=rget(n).s;
+  const g=`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${SI('Star_Icon',s)}</span>`,
+   w=u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${SI('Star_2_Icon',u)}</span>`:'';
+  return sheet?g+w:(u?w:g);};
+ document.querySelectorAll('#tier .scard').forEach(el=>{const us=el.querySelector('.us');if(!us)return;
+  const h=stars(fBase(NAMEOF[el.dataset.n]||''),0);if(h){us.innerHTML=h;us.classList.add('usi');}});
+ const gs=document.getElementById('gstar'),gt=document.getElementById('gmt');
+ if(gs&&gt){const fix=()=>{const st=gs.querySelector('.st5:not(.sti5)');if(!st)return;const h=stars(fBase(gt.textContent.trim()),1);
+   if(h)st.outerHTML=`<span class="st5 sti5">${h}</span>`;};
+  new MutationObserver(fix).observe(gs,{childList:true});fix();}}
