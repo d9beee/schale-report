@@ -226,9 +226,11 @@ document.documentElement.classList.toggle('rempty',RBASE==='empty');
 // anything is removed; a student marked "not owned" (o:0) then leaves every tier list, so the whole report treats them as
 // not owned. Level / stars / skills: only what differs from "maxed" (Lv 90, 5★, skills 5/10/10/10) is stored.
 const RST=LS.get('ba_roster',{}),RDEF={o:1,s:5,l:90,k:[5,10,10,10]};
+const RSTAR={};('Izuna:4|Shun (Small):4|Seia (Swimsuit):4|Yuuka (Track):4|Suzumi (Magical):4|Aoba:4|Miyo:4|Reisa (Magical):4|Ibuki (Swimsuit):4|Kirino (Swimsuit):4|Nonomi:4|Neru:4|Mimori:4|Airi (Band):4|Shiroko:4|Kirino:4|Noa:4|Asuna:4|Saori (Swimsuit):4|Sena:4|Juri:4|Miyako:4|Hare:4|Karin (School):4|Mashiro:4|Kaede:4|Renge:3|Sakurako (Pop Idol):3|Ako:3|Aru (Dress):3|Kayoko (New Year):3|Himari:3|Ui:3|Kanna (Swimsuit):3|Sena (Casual):3|Mine:3|Kazusa:3|Atsuko:3|Erika:3|Natsu (Band):3|Chiaki:3|Cherino:3|Meru:3|Reijo:3|Ayane (Swimsuit):3|Akari (New Year):3|Miyako (Swimsuit):3|Mina:3|Rumi:3|Nonomi (Swimsuit):3|Ichika:3|Eimi (Swimsuit):3|Ui (Swimsuit):3|Rabu:3|Megu:3|Atsuko (Swimsuit):3|Miyu:3|Asuna (School):3|Kanna:3|Saki (Swimsuit):3|Kotori (Cheer Squad):3|Haruna (Track):3|Wakamo (Swimsuit):3|Miyu (Swimsuit):3|Saya (Casual):3|Akane (Bunny):3|Saki:3|Izumi:3|Junko (New Year):3|Kaho:3|Hiyori (Swimsuit):3|Hifumi (Swimsuit):3|Toki (Bunny):3|Juri (Part-Timer):3|Kotama (Camp):3|Sakurako:3|Nodoka (Hot Spring):3|Shigure:3|Takane:3|Serika (New Year):3|Hiyori:3|Yuzu (Maid):3|Saori:3|Serina (Christmas):3|Mimori (Swimsuit):3|Umika:3|Hinata:3|Yuzu:3|Saya:3|Haruka (New Year):3|Karin:3|Misaki:3|Momoi (Maid):3|Moe:3|Serika (Swimsuit):3|Yuuka (Pajamas):3|Aris (Maid):3|Midori (Maid):3|Yukari:3|Tsubaki (Guide):3|Saori (Dress):3|Kanoe:3|Tsukuyo:3|Misaki (Swimsuit):3|Yukari (Swimsuit):3|Aris:3|Chihiro:3|Moe (Swimsuit):3|Nagusa:3|Shiroko (Cycling):3|Utaha (Cheer Squad):3|Tomoe (Qipao):3|Haruka (Dress):3|Reisa:3|Chinatsu (Hot Spring):3|Kasumi:3|Akane (School):3|Koyuki:3|Cherino (Hot Spring):3|Izumi (Swimsuit):2|Tsurugi (Swimsuit):2|Tomoe:2|Shizuko (Swimsuit):2|Fubuki:2|Michiru:2|Nodoka:2|Renge (Swimsuit):2|Otogi:2|Ichika (Swimsuit):1|Chiaki (Swimsuit):1').split('|').forEach(p=>{const i=p.lastIndexOf(':');RSTAR[p.slice(0,i)]=+p.slice(i+1);});
+const rStar0=n=>RBASE==='empty'?5:(RSTAR[n]??5);
 const rOwn0=n=>RBASE==='empty'||RNEW.has(n)?0:1;
 const RALL=[SSP,SS,S,A,BC].flatMap((g,t)=>g.map(x=>[x[0],t,x[1]]));
-const rget=n=>{const r=RST[n]||{};return {o:r.o??rOwn0(n),s:r.s??5,l:r.l??90,k:Array.isArray(r.k)?r.k:RDEF.k};};
+const rget=n=>{const r=RST[n]||{};return {o:r.o??rOwn0(n),s:r.s??rStar0(n),l:r.l??90,k:Array.isArray(r.k)?r.k:RDEF.k};};
 [SSP,SS,S,A,BC].forEach(g=>{for(let i=g.length;i--;)if(rget(g[i][0]).o===0)g.splice(i,1);});
 // role · ammo · armor · slot of every roster student (Blue Archive Wiki "Characters" table, 11/2026)
 // code: role T Tank / A Dealer / H Healer / S Support / X Tactical Support · ammo E P M S · armor l h s e c · 1 Striker / 0 Special
@@ -1839,7 +1841,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  // write a full roster (name -> {o,s,u,l,k}) to the browser: only differences from the defaults are kept, then reload
  const commit=M=>{const R={},U={...UEX};
   RALL.forEach(([n,,u0])=>{const r=M[n];if(!r)return;const d={};
-   if(r.o!==rOwn0(n))d.o=r.o;if(r.s!==5)d.s=r.s;if(r.l!==90)d.l=r.l;if(r.k.some((v,i)=>v!==RDEF.k[i]))d.k=r.k;
+   if(r.o!==rOwn0(n))d.o=r.o;if(r.s!==rStar0(n))d.s=r.s;if(r.l!==90)d.l=r.l;if(r.k.some((v,i)=>v!==RDEF.k[i]))d.k=r.k;
    if(Object.keys(d).length)R[n]=d;if(r.u!==u0||n in UEX)U[n]=r.u;});
   if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
   dirty.clear();location.reload();};
