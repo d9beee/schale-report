@@ -3615,3 +3615,36 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 <ol class="mul">${li}</ol>
 <p class="note">Mốc đề xuất: <b>Schale Report</b> = đã đối chiếu nhiều nguồn và đọc skill (đã cập nhật đủ SS+ → S); <b>Game8</b> = bảng nuôi học sinh của Game8 cho các em chưa đối chiếu. Eligma tính khi mua toàn bộ eleph ở shop chưa mua lần nào, có sẵn eleph thì tốn ít hơn. Em chưa 5★ cần thêm phần lên 5★ (tối đa 900 Eligma từ 3★).</p>`;};
   draw();const el=document.getElementById('eli');if(el)el.addEventListener('input',draw);addEventListener('load',draw);}}
+// ===== Hồ sơ + "Vì sao mạnh" for the Global banner students (owner 07/12/2026), checked against bluearchive.wiki profiles.
+// Banner list = data/live.js (24/11/2026 → 23/03/2027). Fills ONLY keys that are still empty, never overwrites existing data.
+// BIO row: [JP name, reading, school, age, birthday d/m, height cm, hobbies, voice actor, intro]. bioOf strips the costume
+// suffix, so 'Marina' also covers Marina (Qipao).
+{const B={
+ 'Kotone':['淵上コトネ','Fuchigami Kotone','Odyssey',16,'16/10',171,'Lặn, đọc sách, liên lạc vô tuyến','Amane Yukari','Thành viên Câu lạc bộ Lặn của Học viện Hàng hải Odyssey. Mắt kém nên nhận ra mọi người qua âm thanh.'],
+ 'Kokoro':['渡海ココロ','Toumi Kokoro','Odyssey',16,'11/6',165,'Lặn, nấu ăn, hát (một mình)','Momose Sana','Thành viên Câu lạc bộ Lặn của Học viện Hàng hải Odyssey, cùng câu lạc bộ với Kotone.'],
+ 'Niya':['天地ニヤ','Amachi Niya','Hyakkiyako',17,'1/1',166,'Chiều chuộng đàn em, bày mưu','Ueda Kana','Thành viên Ban Âm Dương Hyakkiyako, cùng ban với Kaho và Chise.'],
+ 'Anna':['仁木アンナ','Niki Anna','Red Winter',16,'10/3',165,'Tái chế đồ, đóng khung bằng khen','Takamori Natsumi','Thành viên Đội Đặc nhiệm số 183 của Red Winter. Họ đọc giống Erina nhưng hai người không phải chị em.'],
+ 'Erina':['二木エリナ','Niki Erina','Red Winter',15,'8/2',165,'Nấu ăn, nhặt tạp chí thời trang','Hishikawa Hana','Thành viên Đội Đặc nhiệm số 183 của Red Winter, cùng đội với Anna và Rana.'],
+ 'Tsumugi':['椎名ツムギ','Shiina Tsumugi','Wildhunt',16,'11/3',162,'Đi lang thang, biểu diễn đường phố','Takada Sakie','Thành viên Hội Điều tra Huyền bí của Học viện Nghệ thuật Wildhunt, mê death metal và câu "Love and Peace".'],
+ 'Eri':['白尾エリ','Shirao Eri','Wildhunt',16,'31/10',158,'Bói tarot, đọc sách huyền bí','Imaizumi Riona','Thành viên Hội Điều tra Huyền bí của Học viện Nghệ thuật Wildhunt, mê bói bài và phép thuật.'],
+ 'Fuyu':['若狭フユ','Wakasa Fuyu','Wildhunt',16,'5/9',173,'Xem TV, độ đồ điện gia dụng','Juni Ryoko','Thành viên Cartel Mậu dịch Tự do của Học viện Nghệ thuật Wildhunt, cùng nhóm với Miyo và Ritsu.'],
+ 'Ritsu':['薄葉リツ','Usuba Ritsu','Wildhunt',15,'6/3',140,'Buôn lậu, khai thác đá','Seto Momoko','Thành viên Cartel Mậu dịch Tự do của Học viện Nghệ thuật Wildhunt, cùng nhóm với Miyo và Fuyu.'],
+ 'Manami':['雲類鷲マナミ','Uruwashi Manami','Wildhunt',17,'19/6',163,'Sưu tầm tác phẩm nghệ thuật','Uchida Maaya','Chủ tịch Hội đồng Nghệ thuật của Học viện Nghệ thuật Wildhunt.'],
+ 'Urara':['雲林院ウララ','Unrin’in Urara','Wildhunt',16,'28/7',158,'Sưu tầm kịch bản','Ōki Rio','Thành viên Hội đồng Nghệ thuật của Học viện Nghệ thuật Wildhunt, cùng hội với Manami.'],
+ 'Marina':['池倉マリナ','Ikekura Marina','Red Winter',16,'4/11',166,'Đi dạo, xung phong','Hirai Sachie','Thành viên Văn phòng Red Winter cùng Cherino và Tomoe. Hăng hái, lúc nào cũng muốn xông lên trước.']
+ };
+ const W={
+ 'Kotone':'Tank tự hồi máu: EX 2 cost hồi máu bản thân, nạp đạn ngay và đòn thường 120% tới lần nạp sau · Cứ 35 giây tăng damage EX của 3 đồng đội (tới 15,7%) · Đánh có 30% cơ hội giảm DEF mục tiêu (tới 12,3%) · UE: thêm Healing',
+ 'Kokoro':'EX 2 cost đổi qua lại 2 dạng: tăng damage EX của 1 đồng đội (tới 69,2%) rồi tăng damage đòn thường, Normal và Sub (tới 69,2%) · Lần đầu buff 1 Attacker thì hiệu ứng kéo dài gấp 3 · Normal giảm ATK địch tới 24,7% · UE: tăng thời gian buff',
+ 'Niya':'EX 4 cost giảm DEF địch trong vùng tới 33,3%, càng nhiều địch trong vùng càng đau · Normal giảm Crit DMG RES địch tới 22,5% · Sub: cả đội +20,2% hồi cost · UE: +0,5 cost tối đa',
+ 'Anna':'EX 6 cost đánh 1 mục tiêu tới 2.235%; đủ 4 Huân chương thì chắc chắn chí mạng · Cả đội hạ 8 địch được 1 Huân chương, mỗi cái +19,1% damage (tối đa 4) · Passive tăng tỉ lệ chí mạng, Sub cộng dồn hiệu quả Piercing · Mạnh ở màn nhiều lính, kém ở boss đứng một mình',
+ 'Erina':'EX 3 cost: khiên cho đồng đội trong vùng kèm Pudding tăng ATK tới 26,5% · Normal tăng ATK Striker tới 12,8% · Sub: cả đội +17,3% ATK · UE: +0,5 cost tối đa',
+ 'Tsumugi':'Tank có EX 3 cost đánh vùng tới 640% và gây Confusion tới 5 giây, đánh thêm vào lính nhỏ và vừa · Sau EX giảm damage nhận tới 33,6% · Cứ 40 giây tự hồi máu · UE: cộng nhiều HP',
+ 'Eri':'EX 5 cost đánh 1 mục tiêu tới 1.368%; hạ địch bằng EX thường thì tích Magical Charge, đủ 2 thì đòn sau mạnh hơn · Normal giảm Crit DMG RES địch tới 28% · Sub +49,2% hiệu quả Sonic · Có Unique gear (thêm Crit DMG)',
+ 'Fuyu':'EX 2 cost giảm DEF 1 địch tới 47,2% trong 22 giây · Normal tăng tốc đánh đồng đội trong vùng tới 20% · UE: tăng thời gian debuff',
+ 'Ritsu':'EX 3 cost tăng tốc đánh 1 đồng đội tới 100% · Sub: cả đội +17,3% Crit DMG · Đồng đội chí mạng đủ 200 lần thì giảm DEF 1 địch tới 24,9% · UE: tăng thời gian buff, +0,5 cost tối đa',
+ 'Manami':'Tank có EX 4 cost xả hết đạn vào 1 địch, gom damage cả đội gây lên địch đó trong 10 giây rồi trả lại thành damage Sonic (có giới hạn) · Hết đạn thì tự nạp và hồi máu · Trên 50% máu thì +50% ATK',
+ 'Urara':'EX 2 cost cho 1 đồng đội dùng vượt tới 5 cost (Cost Over) và +ATK tới 75,5% trong 25 giây · Sub: cả đội +17,3% ATK · Normal tạo khiên cho người ít máu nhất · UE: tăng thời gian buff, +0,5 cost tối đa'
+ };
+ if(typeof BIO==='object')for(const k in B)if(!BIO[k])BIO[k]=B[k];
+ if(typeof WHY==='object')for(const k in W)if(!WHY[k])WHY[k]=W[k];}

@@ -1,284 +1,284 @@
-﻿STT,Name,Tier_Game8,Status,Slot,Role,Ammo,Current_UE_In_App,Recommended_UE,Recommended_UE_Label,Eligma_From_3Star,Priority,UE40_Passive_Plus,UE50_Terrain,UE60_Bonus,Reason_Why_Vietnamese
-1,Aris (Armed),SS+,Done (SS+),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),Crit DMG + ATK,Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Mystic, toàn bộ damage tính là EX (ăn trọn buff Kisaki/Niko). UE40 cộng thẳng Crit DMG; UE50 max ATK."
-2,Hanako (Swimsuit),SS+,Done (SS+),Striker,Dealer,Sonic,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),ATK (cộng thẳng),Urban S → SS,+10% hiệu quả khắc hệ,"DPS AoE Sonic 2 cost dùng mọi nơi (Raid, Map, PvP). UE40 cộng thẳng ATK; UE50 nâng Urban S→SS; UE60 thêm +10% khắc hệ rất hiệu quả."
-3,Hina (Dress),SS+,Done (SS+),Striker,Dealer,Explosive,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),ATK + Crit Rate (cộng thẳng),Indoor S → SS,+10% hiệu quả khắc hệ,Hyper-carry Explosive số 1 (FES). UE40 cộng thẳng ATK & Crit Rate cho stance bắn tập trung; UE50 nâng Indoor S→SS (+20% dmg); UE60 đáng giá nếu đua top.
-4,Hoshino (Armed),SS+,Done (SS+),Striker,Tank,Mystic,2,3,UE50 (3★),2400,Rất cao (tối thiểu 2★ nếu chỉ Tank),HP/ATK tùy form,Outdoor A → S,+10% hiệu quả khắc hệ,Học sinh 2 form (Tank & Dealer). Form Dealer là DPS Mystic chủ lực (bỏ qua 85% DEF); cần UE50 để max ATK/HP và nâng Outdoor A→S.
-5,Hoshino (Armed) · Dealer,SS+,Done (SS+),Striker,Tank,Mystic,2,3,UE50 (3★),2400,Rất cao (form Dealer),ATK/HP (cộng thẳng),Outdoor A → S,+10% hiệu quả khắc hệ,Cùng nhân vật với Hoshino (Armed) ở form Attacker (Perorodzilla). Cần UE50 để tối đa sát thương EX AoE xuyên 85% DEF.
-6,Hoshino (Swimsuit),SS+,Done (SS+),Striker,Support,Explosive,2,2,UE40 (2★),1500,Cao (dừng UE40 tối ưu Eligma),DEF + ATK (cộng thẳng),Urban S → SS (không cần),Không ưu tiên,Buffer Explosive + hồi cost số 1 nhưng đứng tuyến đầu. UE40 cộng thẳng DEF + ATK giúp trụ vững ở Insane/Torment/Lunatic; không cần UE50.
-7,Ibuki (Swimsuit),SS+,Done (SS+),Special,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Healing,Không cần UE50,+0.5 Max Cost (whale),Buff Crit DMG cho 2 đồng đội + buff theo vai trò (cực hợp S.Iroha). UE40 mở Buff Duration Extension kéo dài buff từ Normal Skill.
-8,Iroha (Swimsuit),SS+,Done (SS+),Striker,Dealer,Explosive,2,3,UE50 (3★),2400,Cao (tối thiểu 2★/UE40),Chỉ số tấn công,Urban S → SS,+10% hiệu quả khắc hệ,"Striker DPS Explosive tích damage từ Partner rồi nổ. Khác bản thường, sát thương phụ thuộc trực tiếp vào ATK bản thân → nên lên UE50."
-9,Kei,SS+,Done (SS+),Striker,Support,Mystic,2,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★/UE30),Max HP (cộng thẳng),Không cần UE50,Không ưu tiên,Striker Support 2 cost (buff ATK + Mystic). Damage nổ của BS không phụ thuộc stat Kei; UE40 cộng Max HP lớn giúp trụ sân an toàn.
-10,Kisaki,SS+,Done (SS+),Special,Support,Sonic,2,2,UE40 (2★),1500,Cao (ngoại lệ Special; whale có thể 4★),Buff Duration Extension (kéo dài buff),Không cần UE50,+0.5 Max Cost (whale),"Buffer EX damage số 1 game + hồi cost. Ngoại lệ Special nên lên UE40 vì Passive+ kéo dài thời gian buff EX, giúp xoay skill khít ở raid khó."
-11,Michiru (Dress),SS+,Done (SS+),Special,Healer,Explosive,2,1,UE30 (1★),900,Trung bình (3★ vẫn dùng được),Healing (cộng thẳng ở UE40),Không cần UE50,Không ưu tiên,Giảm cost đầu trận + SS tăng hồi cost giống S.Shiroko. Kamigame/Game8 khuyến nghị UE30 (1★) để tăng nhẹ hồi máu EX mà tiết kiệm Eligma.
-12,Mika (Swimsuit),SS+,Done (SS+),Striker,Dealer,Sonic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),Crit DMG (cộng thẳng),Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Sonic đơn mục tiêu, mọi đòn chắc chắn chí mạng. UE40 cộng thẳng Crit DMG (ăn 100% crit); UE50 max ATK & địa hình."
-13,Nagisa (Swimsuit),SS+,Done (SS+),Special,Support,Sonic,2,2,UE40 (2★),1500,Trung bình–Cao (3★ vẫn chạy được; whale 4★),Buff Duration Extension + Crit DMG,Không cần UE50,+0.5 Max Cost (whale),Cho Cost Overload + buff Crit DMG mạnh. UE40 (Work & Sealife Balance+) kéo dài thời gian buff ở độ khó cao.
-14,Neru (School),SS+,Done (SS+),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),Tăng mạnh chỉ số tự buff,Field/Outdoor S → SS,+10% hiệu quả khắc hệ,"DPS Piercing đơn mục tiêu hàng đầu (FES), EX cộng dồn damage. UE40 tăng mạnh chỉ số; UE50 nâng địa hình lên SS; UE60 thêm +10% khắc hệ."
-15,Rio,SS+,Done (SS+),Special,Support,Mystic,2,2,UE40 (2★),1500,Trung bình–Cao (3★ vẫn chạy được; whale 4★),Buff Duration Extension (kéo dài buff),Không cần UE50,+0.5 Max Cost (whale),"Cơ chế chép EX hoạt động tốt từ 3★, nhưng UE40 kéo dài thời gian buff ATK 50% theo EX chép. Nên lên UE40 nếu đủ Eligma."
-16,Shiroko (Swimsuit),SS+,Done (SS+),Special,Dealer,Mystic,2,0,Chưa UE (3★),0,Thấp (chỉ lên 1–2★ nếu đua PvP),Crit / stat PvP,Không cần,Không ưu tiên,Giá trị cốt lõi là giảm 1 cost đầu trận + SS tăng hồi cost — hoạt động y hệt ở 3★. Không cần tốn Eligma trừ khi đánh PvP top rank.
-17,Urara,SS+,Done (SS+),Special,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Healing,Không cần UE50,+0.5 Max Cost (whale),"EX buff ATK + Cost Overload 25s. UE40 mở Buff Duration Extension (+1900), kéo dài buff lên ~29.75s giúp xoay TL Cost Overload mượt hơn."
-18,Ako,SS,Done (SS),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (lên 1–2★ nếu cần thêm hồi máu BS),Healing (+1292),Không cần,+0.5 Max Cost (whale),"Buff Crit Rate + Crit DMG hoạt động y hệt ở 3★. UE40 chỉ tăng nhẹ Healing cho BS, không có Buff Retention — nên tiết kiệm Eligma."
-19,Aru (Dress),SS,Done (SS),Striker,Support,Piercing,0,0,Chưa UE (3★),0,Thấp (chỉ lên 1–2★ nếu thiếu HP trụ boss),ATK (cộng thẳng),Không cần,Không ưu tiên,"Buffer Crit DMG ở slot Striker chạy hoàn chỉnh ngay ở 3★. UE40 chỉ cộng ATK (không có Buff Retention), không cần tốn Eligma."
-20,Azusa (Racing),SS,Done (SS),Special,Support,Explosive,0,1,UE30 (1★),900,Trung bình (3★ dùng được; cần heal lên 2★),Healing,Indoor S → SS,Không ưu tiên,EX tăng hồi cost bản thân + hồi máu vùng + buff Explosive. Không có Buff Retention ở UE40 nên 3★–UE30 là mốc tối ưu Eligma.
-21,Fuuka (New Year),SS,Done (SS),Special,Support,Piercing,1,0,Chưa UE (3★),0,Thấp (lên 1–2★ nếu cần thêm khiên BS),Healing (hỗ trợ khiên BS),Không cần,+0.5 Max Cost (whale),EX 2 cost giảm nửa cost EX kế + buff Crit DMG hoạt động y hệt ở 3★. Chỉ lên UE khi cần thêm khiên hoặc stat-stick.
-22,Hare (Camp),SS,Done (SS),Striker,Support,Explosive,1,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + ATK,Không cần UE50,Không ưu tiên,Buffer ATK hiếm ở slot Striker. UE40 mở Buff Retention (+1900) kéo dài thời gian buff ATK cho DPS xả trọn combo.
-23,Hikari,SS,Done (SS),Striker,Support,Sonic,1,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Max HP,Không cần UE50,Không ưu tiên,Buffer Sonic + giảm cost phụ EX (rất hợp boss Elastic). UE40 kéo dài buff Sonic và tăng Max HP trụ sân.
-24,Himari,SS,Done (SS),Special,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★; whale 4★),Buff Duration Extension (+1900) + ATK,Không cần UE50,+0.5 Max Cost (whale),"EX buff ATK cực lớn nhưng chỉ 13s. UE40 mở Buff Retention (+1900) kéo dài lên ~15.5s, rất quan trọng để kịp xả 2 EX DPS."
-25,Himari (Armed),SS,Done (SS),Special,Tactical Support,Piercing,2,0,Chưa UE (3★),0,Thấp (lên 2★ nếu cần triệu hồi trâu hơn),Max HP (+8598 + 26.6%),Không cần,+0.5 Max Cost (whale),"Special đa năng (hồi máu, buff, debuff, hồi cost). Cơ chế hỗ trợ chạy tốt từ 3★; UE40 chỉ tăng Max HP."
-26,Kayoko (New Year),SS,Done (SS),Striker,Support,Mystic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + ATK,Indoor S → SS (không cần),Không ưu tiên,Buffer Mystic hàng đầu. UE40 thêm Buff Retention (+1900) + chỉ số giúp xoay 2 DPS mượt và khó gục ở Torment/Lunatic.
-27,Kisaki (Swimsuit),SS,Done (SS),Striker,Support,Sonic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Range + Max HP,Không cần UE50,Không ưu tiên,Striker Front giảm cost 3 đồng đội + tự tăng hồi cost. UE40 mở Buff Retention (+1900) và thêm HP trụ tuyến đầu.
-28,Kokona,SS,Done (SS),Striker,Healer,Piercing,1,1,UE30 (1★),900,Trung bình (3★ dùng được; khó quá lên 2★),Evasion (+304) + Healing 26.6%,Không cần UE50,Không ưu tiên,EX 2 cost hồi máu + SS giảm cost cả đội. Không có Buff Retention ở UE40 nên UE30 là mốc tối ưu Eligma.
-29,Kokoro,SS,Done (SS),Striker,Support,Mystic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + ATK,Không cần UE50,Không ưu tiên,"Striker buffer Mystic. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội."
-30,Mari (Pop Idol),SS,Done (SS),Striker,Healer,Explosive,2,2,UE40 (2★),1500,Cao (tối thiểu 1★/UE30),Healing (+1749 + 26.6%),Không cần UE50,Không ưu tiên,"EX 2 cost hồi máu + tạo Overheal, dùng 3 lần giảm cost cả đội. UE40 cộng thẳng Healing lớn giúp khiên Overheal dày hơn hẳn."
-31,Mika,SS,Done (SS),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+Hiệu quả khắc hệ Piercing,Indoor S → SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Piercing, mọi đòn chắc chắn chí mạng. UE40 tăng mạnh khắc hệ Heavy; UE50 nâng Indoor S→SS và max ATK."
-32,Nagisa,SS,Done (SS),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (có thể lên 3★/UE50 nếu thiếu dmg),Chỉ số tấn công / hồi máu,Địa hình lên SS (tùy chọn),+0.5 Max Cost (whale),"Khác Special buffer thuần, Nagisa gây sát thương AoE trực tiếp + giảm DEF + hồi máu. Nên lên UE40 (hoặc UE50 ở Gregorius/Kaiten)."
-33,Reisa (Magical),SS,Done (SS),Special,Healer,Sonic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 3★),Stat phân thân triệu hồi,Urban S → SS,+0.5 Max Cost (whale),EX triệu hồi phân thân buff Crit DMG + hồi máu. UE40 tăng stat phân thân và Urban S→SS giúp hồi máu/chống chịu tốt hơn.
-34,Satsuki (Swimsuit),SS,Done (SS),Striker,Healer,Sonic,2,2,UE40 (2★),1500,Cao (tối thiểu 1★/UE30),Crit DMG (+3800 + 26.6%),Không cần UE50,Không ưu tiên,"Healer Striker hiếm có giảm DEF (Hieronymus, Geburah). UE30–UE40 đủ lượng hồi máu và độ trâu trụ tuyến đầu ở độ khó cao."
-35,Seia,SS,Done (SS),Striker,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Healing,Không cần UE50,Không ưu tiên,"EX giảm nửa cost + tăng hồi cost, BS buff Piercing. UE40 mở Buff Retention (+1900) kéo dài uptime buff rất giá trị."
-36,Seia (Swimsuit),SS,Done (SS),Striker,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + Healing,Không cần UE50,Không ưu tiên,Buff damage EX kéo dài hơn Kisaki + tự hồi máu. UE40 mở Buff Retention giúp giữ buff khít ở các TL raid khó.
-37,Shiroko*Terror,SS,Done (SS),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),Chỉ số tấn công / chí mạng,Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Mystic, tự buff Crit Rate + Crit DMG và đòn thường sau EX rất mạnh. Cần UE50 để max ATK và địa hình."
-38,Suzumi (Magical),SS,Done (SS),Striker,Support,Sonic,0,0,Chưa UE (3★),0,Thấp (lên 1–2★ nếu cần né/trụ),Evasion (+304 + 26.6%),Không cần,Không ưu tiên,Giá trị chính là EX buff vật triệu hồi + hồi cost nhanh + BS giảm né địch — chạy tốt ở 3★; UE40 chỉ tăng né bản thân.
-39,Wakamo,SS,Done (SS),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Cao (tối thiểu 2★/UE40; đua top UE60),ATK (cộng thẳng lớn),Địa hình lên SS,+10% hiệu quả khắc hệ,EX tích damage đồng đội rồi nổ theo ATK bản thân. UE40 cộng thẳng ATK lớn + UE50 max ATK nâng trần sát thương nổ EX.
-40,Akari (New Year),S,Done (S),Special,Tactical Support,Mystic,0,1,UE30 (1★),900,Trung bình (lên 2★ nếu xe dễ vỡ),Max HP (+8944 + 26.6%),Không cần UE50,Không ưu tiên,Tactical Support buff Mystic + tốc đánh. UE30–UE40 tăng máu cho xe để giữ aura trên sân.
-41,Aris (Maid),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top Mystic),ATK / Crit DMG,Urban S → SS (đua top),Không ưu tiên,"DPS Mystic đơn mục tiêu mạnh ở ShiroKuro, Goz. UE40 làm BS và sát thương EX mạnh hẳn."
-42,Aru,S,Done (S),Striker,Dealer,Explosive,2,3,UE50 (3★),2400,Cao (farm Hard),Crit DMG / ATK,Urban S → SS,Tùy chọn (farm được),DPS Explosive AoE + ST mạnh (có Bond Gear). Farm Hard lên UE50 không tốn Eligma.
-43,Atsuko,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình (PvP/Kurokage lên 2★),Evasion / Healing,Không cần UE50,Không ưu tiên,"Tank né tránh + hồi máu vùng. UE30 đủ dùng, lên UE40 nếu đánh PvP hoặc cần thêm heal."
-44,Atsuko (Swimsuit),S,Done (S),Special,Healer,Sonic,0,1,UE30 (1★),900,Thấp (học sinh sự kiện miễn phí),Healing,Không cần,Không ưu tiên,Học sinh event miễn phí; 3★–UE30 từ mảnh event đủ hồi máu đơn 2 cost & tăng tốc đánh.
-45,Cherino,S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (Chesed / Cost),ATK (cộng thẳng),Không cần UE50,Không ưu tiên,SS tăng hồi cost + AoE Chesed. UE40 cộng thẳng ATK tăng damage dọn lính.
-46,Eimi (Armed),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao,ATK SPD + stat phụ,Urban S → SS,Không ưu tiên,DPS Explosive đơn mục tiêu. UE40 (Tactical Strike+) nâng Urban S→SS và tăng chỉ số.
-47,Fuyu,S,Done (S),Striker,Support,Sonic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Debuff Duration Extension (+1900) + ATK,Urban S → SS,Không ưu tiên,Support giảm DEF hệ Sonic. UE40 (Fundamentals of Business+) kéo dài thời gian debuff (+1900).
-48,Haruka (Dress),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (carry Drum Crab),Chỉ số tấn công,Urban S → SS,Không ưu tiên,Carry chính Drum Crab (EX xuyên phần lớn DEF). UE40 nâng Urban S→SS + tăng mạnh damage.
-49,Haruka (New Year),S,Done (S),Special,Support,Explosive,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),Crit / ATK,Không cần,Không ưu tiên,SS tăng hồi cost + BS giảm kháng Crit chạy chuẩn từ 3★; UE40 không có Buff Retention.
-50,Hasumi (Swimsuit),S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (lên 3★ nếu carry chính),Chỉ số tấn công,Địa hình lên SS (tùy chọn),Không ưu tiên,DPS Piercing bắn tỉa damage cao. UE40 mở Passive+ giúp tối ưu sát thương EX.
-51,Hibiki,S,Done (S),Special,Dealer,Explosive,1,3,UE50 (3★),2400,Cao (farm Hard),Crit DMG,Địa hình lên SS,Không ưu tiên,Special AoE Explosive mạnh (có Bond Gear). Farm Hard lên UE40–UE50 dùng tốt ở map & PvP.
-52,Hifumi (Racing),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao,ATK (+933) + Crit DMG 26.6%,Địa hình lên SS,Không ưu tiên,DPS Explosive đơn mục tiêu. UE40 cộng thẳng +933 ATK + 26.6% Crit DMG rất hiệu quả.
-53,Iori,S,Done (S),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Cao (farm Hard),Crit DMG / ATK,Địa hình lên SS,Tùy chọn (farm được),"DPS Piercing top đầu (EX rẻ, chính xác cao). Farm 2 map Hard lên UE50 không tốn Eligma."
-54,Izuna (Swimsuit),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),Chỉ số tấn công / Crit,Địa hình lên SS (tùy chọn),Không ưu tiên,"DPS Mystic đánh thường + giảm kháng Crit (ShiroKuro, Goz). UE40 là mốc tối ưu sát thương."
-55,Kanna (Swimsuit),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Debuff Retention (+1900) + Max HP (+8944),Không cần UE50,Không ưu tiên,EX 2 cost giảm DEF mạnh + đứng tuyến đầu. UE40 kéo dài debuff DEF và cộng +8.944 Max HP trụ sân.
-56,Kanoe,S,Done (S),Striker,Tank,Mystic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),Max HP (+8664 + 26.6%),Indoor S → SS,Không ưu tiên,Tank/Healer chuyên Perorodzilla. UE40 cộng +8.664 Max HP giúp trụ laser cực tốt.
-57,Kazusa (Band),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao (Set FRR),ATK / ATK SPD,Không cần UE50,Không ưu tiên,DPS Explosive đánh thường mạnh ở Set (FRR). UE40 nâng Passive+ tối ưu sát thương.
-58,Kikyou (Swimsuit),S,Done (S),Special,Support,Sonic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),Max HP (+8956 + 26.6%),Urban S → SS,Không ưu tiên,Special đặt võng buff Crit DMG. UE40 cộng +8.956 Max HP giúp võng sống đủ 24s kích hoạt buff.
-59,Koharu,S,Done (S),Striker,Healer,Explosive,3,2,UE40 (2★),1500,Cao (đổi xu Total Assault),ATK + Healing,Không cần UE50 (dư xu thì lên),Không ưu tiên,Healer Striker hiếm vừa heal vừa gây damage. Đổi mảnh bằng xu TA lên UE40 không tốn Eligma.
-60,Kotama,S,Done (S),Special,Support,Explosive,1,1,UE30 (1★),900,"Thấp (đổi xu TA, không tốn Eligma)",ATK,Không cần,Không ưu tiên,Chỉ cần 3★ mở SS buff ATK cả đội; có thể đổi xu TA lên UE30 lấy thêm stat chuyển.
-61,Kotone,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình,Max HP,Không cần UE50,Không ưu tiên,"Tank Sonic tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma."
-62,Kurumi,S,Done (S),Striker,Tank,Explosive,1,1,UE30 (1★),900,Trung bình,Max HP / DEF,Urban S → SS,Không ưu tiên,Tank tăng hồi cost rất mạnh + làm choáng. UE30 đủ trụ sân để phát huy skill.
-63,Maki,S,Done (S),Striker,Dealer,Piercing,2,3,UE50 (3★),2400,Cao (đổi xu Total Assault),ATK / ATK SPD,Địa hình lên SS,Tùy chọn (xu TA),BS giảm DEF cực mạnh + tự gây damage cao ở Binah. Đổi mảnh bằng xu TA lên UE50.
-64,Makoto,S,Done (S),Special,Dealer,Piercing,0,0,Chưa UE (3★),0,Thấp (rất niche Chesed/JFD),ATK,Không cần,Không ưu tiên,Special Piercing AoE rất niche; chỉ nên đầu tư nếu dư Eligma hoặc thiếu AoE Chesed.
-65,Makoto (Swimsuit),S,Done (S),Striker,Dealer,Mystic,1,2,UE40 (2★),1500,Trung bình–Cao (Chesed GA / Peroro),Chỉ số tấn công,Indoor S → SS,Không ưu tiên,"DPS Mystic AoE + giảm DEF (Chesed GA, Perorodzilla). UE40 nâng Indoor S→SS."
-66,Manami,S,Done (S),Striker,Tank,Sonic,0,1,UE30 (1★),900,Trung bình,ATK + DEF,Không cần UE50,Không ưu tiên,Tank Sonic tích damage + tự hồi HP. UE30 đủ dùng ở vai trò tank.
-67,Midori (Maid),S,Done (S),Striker,Dealer,Sonic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),ATK / Crit,Không cần,Không ưu tiên,"Sonic ST khá niche, hiệu suất Eligma thấp hơn hẳn Mika (Swimsuit); giữ 3★."
-68,Mine,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình (lên 2★ nếu thiếu trụ),Max HP / DEF,Không cần UE50,Không ưu tiên,Tank lao vào gom địch + gắn debuff DEF/né. Giá trị chính ở debuff nên UE30 đủ dùng.
-69,Misaki (Swimsuit),S,Done (S),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (carry Gregorius),Chỉ số tấn công,Indoor S → SS,Không ưu tiên,Carry chính Gregorius (EX vùng debuff). UE40 nâng Indoor S→SS + tăng sát thương.
-70,Mutsuki (New Year),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),Xuyên DEF (DEF Piercing),Địa hình lên SS (tùy chọn),Không ưu tiên,"DPS Mystic AoE 2 cost (Goz, Perorodzilla). UE40 mở xuyên DEF giúp sát thương tăng vọt."
-71,Nagusa (Swimsuit),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + ATK,Outdoor S → SS,Không ưu tiên,Support Explosive. UE40 mở Buff Retention (+1900) + 26.6% ATK kéo dài buff cho đồng đội.
-72,Niko,S,Done (S),Striker,Support,Explosive,1,1,UE30 (1★),900,Thấp–Trung bình (3★ dùng được),ATK (hỗ trợ cháy),Urban S → SS,Không ưu tiên,Buff damage EX + giải debuff chạy tốt từ 3★–UE30; không cần đầu tư cao.
-73,Noa (Pajamas),S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (Hovercraft),Chỉ số tấn công,Không cần UE50,Không ưu tiên,DPS Piercing chuyên trị Hovercraft (Focused Assault). UE40 là mốc chuẩn để đủ damage.
-74,Nozomi,S,Done (S),Striker,Dealer,Sonic,2,3,UE50 (3★),2400,Rất cao (carry Tiphareth),Crit DMG (+3800) + ATK 26.6%,Indoor S → SS,+10% hiệu quả khắc hệ,"Carry số 1 Tiphareth (FRR), mọi đòn chắc chắn chí mạng. UE40 cộng +3800 Crit DMG; UE50 nâng Indoor S→SS."
-75,Rio (Armed),S,Done (S),Striker,Dealer,Explosive,2,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),Crit DMG / ATK,Địa hình lên SS (tùy chọn),Không ưu tiên,DPS Explosive đơn mục tiêu 4 cost + debuff tăng damage hiệu quả. UE40 tăng mạnh sát thương.
-76,Sakurako (Pop Idol),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),Buff Duration Extension (+1900) + ATK,Không cần UE50,Không ưu tiên,"Buffer Crit cho đội Special (Geburah, Gregorius). UE40 mở Buff Retention (+1900) kéo dài uptime buff."
-77,Satsuki,S,Done (S),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình (nếu dùng chính Geburah),ATK / Crit DMG,Không cần UE50,Không ưu tiên,Special DPS Explosive đơn mục tiêu cho Geburah; cần UE40 để đủ ngưỡng sát thương.
-78,Sena (Casual),S,Done (S),Striker,Healer,Sonic,0,1,UE30 (1★),900,Trung bình (Kurokage),Healing,Không cần UE50,Không ưu tiên,"Healer Kurokage hồi máu liên tục vùng rộng. UE30 đủ lượng heal, không cần UE50."
-79,Shizuko (Swimsuit),S,Done (S),Special,Support,Mystic,0,1,UE30 (1★),900,Thấp (học sinh sự kiện miễn phí),Healing / Shield,Không cần,Không ưu tiên,Học sinh event miễn phí; UE30 từ mảnh event đủ tạo khiên & dời đội ở Goz/ShiroKuro.
-80,Shun,S,Done (S),Striker,Dealer,Explosive,1,2,UE40 (2★),1500,Cao (chuyên PvP),ATK,Không cần UE50,Không ưu tiên,Top meta PvP (BS +3.8 cost đầu trận). UE40 tăng ATK bắn tỉa hàng sau.
-81,Toki,S,Done (S),Striker,Dealer,Explosive,0,1,UE30 (1★),900,Thấp (dễ bị D.Hina thay thế),ATK,Không cần,Không ưu tiên,"DPS Explosive xuyên DEF (Hieronymus), nhưng hiện ít dùng; không nên tốn nhiều Eligma."
-82,Tomoe (Qipao),S,Done (S),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),Max HP / DEF,Không cần,Không ưu tiên,EX kéo 5 mục tiêu + buff/debuff ATK chạy tốt từ 3★; UE40 không có Buff Retention.
-83,Tsubaki,S,Done (S),Striker,Tank,Piercing,3,2,UE40 (2★),1500,Cao (dễ farm Hard / 2★),DEF / Max HP,Không cần UE50,Không ưu tiên,"Tank né tránh dùng mọi nơi, học sinh 2★ dễ lên sao. UE40 bằng mảnh farm giúp trụ vững ở PvP & Raid."
-84,Ui,S,Done (S),Striker,Support,Explosive,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),Crit Rate,Không cần,Không ưu tiên,EX giảm nửa cost hoạt động y hệt ở 3★; UE40 không có Buff Retention nên giữ 3★.
-85,Yakumo,S,Done (S),Special,Support,Explosive,0,2,UE40 (2★),1500,Cao (Special; tối thiểu 3★),Buff Duration Extension (+1900) + CC Power,Urban S → SS,Không ưu tiên,"EX gom 5 địch + choáng, BS buff Crit DMG. UE40 mở Buff Retention (+1900) kéo dài buff Crit DMG."
-86,Yuuka (Pajamas),S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình,Max HP / DEF,Không cần UE50,Không ưu tiên,"Tank giảm DEF mạnh lên giáp Light. UE30 đủ trụ sân, không cần tốn nhiều Eligma."
-87,Yuuka (Track),S,Done (S),Striker,Tank,Mystic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),Max HP / DEF,Không cần UE50,Không ưu tiên,"Tank dời đội + khiên dày (Goz, ShiroKuro). UE30–UE40 tăng HP/khiên trụ vững ở Torment."
-88,Yuzu (Armed),S,Done (S),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),Max HP / ATK,Không cần,Không ưu tiên,Special giảm 50% cost EX 3 lần + giảm kháng Crit; cơ chế hỗ trợ chạy chuẩn từ 3★.
-89,Akane,A,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-90,Akane (School),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-91,Ako (Dress),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-92,Anna,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-93,Aoba,A,Skip (A/B-C),Striker,Tank,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-94,Aru (New Year),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-95,Asuna (School),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-96,Ayane (Swimsuit),A,Skip (A/B-C),Special,Tactical Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-97,Azusa,A,Skip (A/B-C),Striker,Dealer,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-98,Chiaki,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-99,Chiaki (Swimsuit),A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-100,Chise (Swimsuit),A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-101,Eimi,A,Skip (A/B-C),Striker,Tank,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-102,Eimi (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-103,Eri,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-104,Erika,A,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-105,Erina,A,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-106,Fubuki (Swimsuit),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-107,Hanako,A,Skip (A/B-C),Special,Healer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-108,Haruna (New Year),A,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-109,Hina,A,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-110,Hinata,A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-111,Hiyori (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-112,Ibuki,A,Skip (A/B-C),Striker,Support,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-113,Iroha,A,Skip (A/B-C),Special,Tactical Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-114,Juri (Part-Timer),A,Skip (A/B-C),Striker,Tank,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-115,Kaede,A,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-116,Karin (School),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-117,Kasumi,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-118,Kasumi (Swimsuit),A,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-119,Kayoko,A,Skip (A/B-C),Striker,Support,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-120,Kayoko (Dress),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-121,Kazusa,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-122,Kikyou,A,Skip (A/B-C),Striker,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-123,Kirino (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-124,Koharu (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-125,Konoka,A,Skip (A/B-C),Striker,Tank,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-126,Kotama (Camp),A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-127,Koyuki (Pajamas),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-128,Maki (Camp),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-129,Marina,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-130,Marina (Qipao),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-131,Meru,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-132,Mimori (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-133,Minori,A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-134,Miyako,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-135,Miyako (Swimsuit),A,Skip (A/B-C),Striker,Tank,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-136,Miyo,A,Skip (A/B-C),Striker,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-137,Miyu,A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-138,Miyu (Swimsuit),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-139,Momoi,A,Skip (A/B-C),Striker,Dealer,Piercing,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-140,Momoi (Maid),A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-141,Mutsuki (Dress),A,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-142,Natsu,A,Skip (A/B-C),Striker,Tank,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-143,Natsu (Band),A,Skip (A/B-C),Striker,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-144,Neru,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-145,Neru (Bunny),A,Skip (A/B-C),Striker,Tank,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-146,Niya,A,Skip (A/B-C),Special,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-147,Noa,A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-148,Nodoka (Hot Spring),A,Skip (A/B-C),Special,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-149,Nonomi (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-150,Otogi,A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-151,Pina (Guide),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-152,Rabu,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-153,Rana,A,Skip (A/B-C),Special,Tactical Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-154,Rei,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-155,Reijo,A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-156,Reisa,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-157,Rena,A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-158,Ritsu,A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-159,Saki,A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-160,Saki (Swimsuit),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-161,Sakurako,A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-162,Saori (Dress),A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-163,Saori (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-164,Saten Ruiko,A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-165,Serina,A,Skip (A/B-C),Special,Healer,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-166,Shigure (Hot Spring),A,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-167,Sumire (Part-Timer),A,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-168,Takane,A,Skip (A/B-C),Striker,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-169,Toki (Armed),A,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-170,Toki (Bunny),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-171,Tomoe,A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-172,Tsukuyo,A,Skip (A/B-C),Striker,Tank,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-173,Tsukuyo (Dress),A,Skip (A/B-C),Striker,Tank,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-174,Tsumugi,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-175,Ui (Swimsuit),A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-176,Utaha,A,Skip (A/B-C),Special,Dealer,Piercing,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-177,Yoshimi (Band),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-178,Yukari (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-179,Yuuka,A,Skip (A/B-C),Striker,Tank,Explosive,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-180,Yuzu,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-181,Yuzu (Maid),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-182,Airi,B-C,Skip (A/B-C),Special,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-183,Airi (Band),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-184,Akane (Bunny),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-185,Akari,B-C,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-186,Aris,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-187,Asuna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-188,Asuna (Bunny),B-C,Skip (A/B-C),Striker,Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-189,Ayane,B-C,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-190,Azusa (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-191,Cherino (Hot Spring),B-C,Skip (A/B-C),Special,Tactical Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-192,Chihiro,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-193,Chinatsu,B-C,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-194,Chinatsu (Hot Spring),B-C,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-195,Chise,B-C,Skip (A/B-C),Striker,Dealer,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-196,Fubuki,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-197,Fuuka,B-C,Skip (A/B-C),Special,Healer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-198,Hanae,B-C,Skip (A/B-C),Special,Healer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-199,Hanae (Christmas),B-C,Skip (A/B-C),Special,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-200,Hare,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-201,Haruka,B-C,Skip (A/B-C),Striker,Tank,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-202,Haruna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-203,Haruna (Track),B-C,Skip (A/B-C),Special,Healer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-204,Hasumi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-205,Hasumi (Track),B-C,Skip (A/B-C),Striker,Dealer,Mystic,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-206,Hatsune Miku,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-207,Hibiki (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-208,Hifumi,B-C,Skip (A/B-C),Striker,Support,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-209,Hifumi (Swimsuit),B-C,Skip (A/B-C),Special,Tactical Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-210,Hina (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-211,Hinata (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-212,Hiyori,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-213,Hoshino,B-C,Skip (A/B-C),Striker,Tank,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-214,Ichika,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-215,Ichika (Swimsuit),B-C,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-216,Iori (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-217,Izumi,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-218,Izumi (New Year),B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-219,Izumi (Swimsuit),B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-220,Izuna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-221,Junko,B-C,Skip (A/B-C),Striker,Dealer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-222,Junko (New Year),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-223,Juri,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-224,Kaho,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-225,Kanna,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-226,Karin,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-227,Karin (Bunny),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-228,Kirara,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-229,Kirino,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-230,Kotori,B-C,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-231,Kotori (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-232,Koyuki,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-233,Mari,B-C,Skip (A/B-C),Special,Support,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-234,Mari (Track),B-C,Skip (A/B-C),Striker,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-235,Mashiro,B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-236,Mashiro (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-237,Megu,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-238,Michiru,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-239,Midori,B-C,Skip (A/B-C),Striker,Dealer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-240,Mimori,B-C,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-241,Mina,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-242,Mine (Pop Idol),B-C,Skip (A/B-C),Striker,Tank,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-243,Misaka Mikoto,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-244,Misaki,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-245,Moe,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-246,Moe (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-247,Momiji,B-C,Skip (A/B-C),Striker,Dealer,Sonic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-248,Mutsuki,B-C,Skip (A/B-C),Striker,Dealer,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-249,Nagusa,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-250,Nodoka,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-251,Nonomi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-252,Pina,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-253,Renge,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-254,Renge (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-255,Rumi,B-C,Skip (A/B-C),Striker,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-256,Saori,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-257,Saya,B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-258,Saya (Casual),B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-259,Sena,B-C,Skip (A/B-C),Special,Tactical Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-260,Serika,B-C,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-261,Serika (New Year),B-C,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-262,Serika (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-263,Serina (Christmas),B-C,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-264,Shigure,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-265,Shimiko,B-C,Skip (A/B-C),Special,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-266,Shiroko,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-267,Shiroko (Cycling),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-268,Shizuko,B-C,Skip (A/B-C),Special,Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-269,Shokuhou Misaki,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-270,Shun (Small),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-271,Shun (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-272,Shunling (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-273,Subaru,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-274,Sumire,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-275,Suzumi,B-C,Skip (A/B-C),Striker,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-276,Tsubaki (Guide),B-C,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-277,Tsurugi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-278,Tsurugi (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-279,Umika,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-280,Utaha (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-281,Wakamo (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-282,Yoshimi,B-C,Skip (A/B-C),Special,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
-283,Yukari,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,
+﻿STT,Name,Tier_Game8,Status,Slot,Role,Ammo,Current_UE_In_App,Recommended_UE,Recommended_UE_Label,Eligma_From_3Star,Priority,UE40_Passive_Plus,UE50_Terrain,UE60_Bonus,Reason_Why_Vietnamese,UE40_Exact,Why_Invest,Why_Stop,Content,Source
+1,Aris (Armed),SS+,Done (SS+),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),chưa rõ (gốc +26.6% ATK),Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Mystic, toàn bộ damage tính là EX (ăn trọn buff Kisaki/Niko). UE50 max ATK & địa hình.",chưa rõ (gốc +26.6% ATK),Sub Skill biến toàn bộ damage thành EX damage (ăn trọn buff Kisaki/Niko); là hyper-carry FES Mystic nên cần UE50 để tối đa ATK và địa hình.,Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ dành cho người chơi đua top.,"Các boss giáp Special (Goz, ShiroKuro, Perorodzilla)","BlueArchive.gg, Gacha.gg, Game8 JP"
+2,Hanako (Swimsuit),SS+,Done (SS+),Striker,Dealer,Sonic,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+358 ATK (+16.2%) + 2320 Crit DMG (+16.2%),Urban S → SS,+10% hiệu quả khắc hệ,"DPS AoE Sonic 2 cost dùng mọi nơi (Raid, Map, PvP). UE40 cộng thẳng ATK & Crit DMG; UE50 nâng Urban S→SS.","+358 ATK, +16.2% ATK, +2320 Crit DMG, +16.2% Crit DMG",EX chỉ 2 cost AoE rộng và xả liên tiếp theo thanh nước; ATK + Crit DMG cộng thẳng ở UE40 và Urban S→SS ở UE50 nhân mạnh sát thương dọn quái lẫn đánh boss.,Dừng ở UE50 (3★) là đủ càn quét mọi nội dung; UE60 (+10% khắc hệ) chỉ dành cho người chơi đua top bảng xếp hạng.,"Kurokage, Perorodzilla GA, Chesed GA, Joint Firing Drill, Map & PvP","BlueArchive.gg, Game8 JP, AppMedia"
+3,Hina (Dress),SS+,Done (SS+),Striker,Dealer,Explosive,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+506 ATK (+16.2%) + 152 Crit (+16.2%),Indoor S → SS,+10% hiệu quả khắc hệ,Hyper-carry Explosive số 1 (FES). UE40 cộng thẳng ATK & Crit cho stance bắn tập trung; UE50 nâng Indoor S→SS (+20% dmg); UE60 đáng giá nếu đua top.,"+506 ATK, +16.2% ATK, +152 Crit, +16.2% Crit","EX 3 phát bắn tập trung có hệ số cực lớn và xuyên DEF; ATK và Crit tăng thẳng sát thương EX, còn UE50 nâng địa hình Indoor S→SS (+20% damage).","Dừng ở UE50 (3★) cho đa số người chơi; UE60 (+10% khắc hệ, tốn thêm 1.000 Eligma) chỉ cần khi đua top Torment/Lunatic hoặc thiếu ngưỡng damage.","Total Assault / Grand Assault giáp Light (Hieronymus, Kaiten, Gregorius, Binah GA, Set)","Game8 JP (https://game8.jp/blue-archive/635287), Gacha.gg, Blue Archive Wiki"
+4,Hoshino (Armed),SS+,Done (SS+),Striker,Tank,Mystic,2,3,UE50 (3★),2400,Rất cao (tối thiểu 2★ nếu chỉ Tank),+169 ATK (+16.2%) + 5554 Max HP (+16.2%),Outdoor A → S,+10% hiệu quả khắc hệ,Học sinh 2 form (Tank & Dealer). Form Dealer là DPS Mystic chủ lực (xuyên 85% DEF); cần UE50 để max ATK/HP và nâng Outdoor A→S.,"+169 ATK, +16.2% ATK, +5554 Max HP, +16.2% Max HP",Form Dealer có EX AoE xuyên 85% DEF cần max ATK và Outdoor A→S ở UE50; form Tank cần Max HP lớn để khiên vật cản trụ vững.,Dừng ở UE50 (3★) (hoặc UE40 nếu chỉ dùng form Tank); UE60 chỉ dành cho người chơi đua top boss giáp Special.,"Perorodzilla, Goz, ShiroKuro GA (giáp Special)","BlueArchive.gg, Blue Archive Wiki, Game8 JP"
+5,Hoshino (Armed) · Dealer,SS+,Done (SS+),Striker,Tank,Mystic,2,3,UE50 (3★),2400,Rất cao (form Dealer),+169 ATK (+16.2%) + 5554 Max HP (+16.2%),Outdoor A → S,+10% hiệu quả khắc hệ,Form Attacker của Hoshino (Armed) (Perorodzilla). Cần UE50 để tối đa sát thương EX AoE xuyên 85% DEF.,"+169 ATK, +16.2% ATK, +5554 Max HP, +16.2% Max HP",Dạng Attacker của Hoshino (Armed) bỏ qua 85% DEF địch; sát thương EX AoE phụ thuộc trực tiếp vào ATK và địa hình Outdoor A→S ở UE50.,Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ cần khi thiếu sát thương ở Lunatic/Torment.,"Perorodzilla, nội dung AoE giáp Special","BlueArchive.gg, Game8 JP"
+6,Hoshino (Swimsuit),SS+,Done (SS+),Striker,Support,Explosive,2,2,UE40 (2★),1500,Cao (dừng UE40 tối ưu Eligma),+232 DEF (+16.2%) + 278 ATK (+16.2%),Urban S → SS (không cần),Không ưu tiên,Buffer Explosive + hồi cost số 1 nhưng đứng tuyến đầu. UE40 cộng thẳng DEF + ATK giúp trụ vững ở Insane/Torment/Lunatic; không cần UE50.,"+232 DEF, +16.2% DEF, +278 ATK, +16.2% ATK",Là Support đứng tuyến đầu giữ aura buff ATK + Explosive và hồi cost (SS); UE40 cộng thẳng DEF giúp S.Hoshino không bị bốc hơi ở Insane/Torment/Lunatic.,Dừng ở UE40 (2★) vì UE50 chỉ nâng Urban S→SS và thêm ít HP/ATK — không đáng tốn 900 Eligma cho một Support.,"Mọi raid giáp Light (Hieronymus, Kaiten, Gregorius) và nhiều đội hình đa hệ nhờ hồi cost","BlueArchive.gg, Gacha.gg, Game8 JP"
+7,Ibuki (Swimsuit),SS+,Done (SS+),Special,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% Healing,Không cần UE50,+0.5 Max Cost (whale),Buff Crit DMG cho 2 đồng đội + buff theo vai trò (cực hợp S.Iroha). UE40 mở Buff Retention kéo dài buff từ Normal Skill.,"+1900 Buff Retention, +26.6% Healing",EX buff Crit DMG cho 2 đồng đội và Normal Skill buff theo vai trò; UE40 thêm +1900 Buff Retention kéo dài đáng kể thời gian các buff này (cực hợp cặp với S.Iroha).,Dừng ở UE40 (2★) vì UE50 chỉ nâng Urban S→SS và ít stat chuyển; UE60 (+0.5 Max Cost) chỉ dành cho whale.,Raid đi cặp với DPS cần Crit DMG (đặc biệt đội hình S.Iroha),"AppMedia, Game8 JP, Blue-utils.me"
+8,Iroha (Swimsuit),SS+,Done (SS+),Striker,Dealer,Explosive,2,3,UE50 (3★),2400,Cao (tối thiểu 2★/UE40),chưa rõ (gốc +26.6% Crit DMG),Urban S → SS,+10% hiệu quả khắc hệ,Striker DPS Explosive tích damage từ Partner rồi nổ. Sát thương phụ thuộc trực tiếp vào ATK bản thân → nên lên UE50.,chưa rõ (gốc +26.6% Crit DMG),Striker DPS Explosive tích damage của Partner vào Vali rồi nổ; sát thương nổ phụ thuộc vào ATK của chính S.Iroha và địa hình Urban S→SS ở UE50.,Dừng ở UE50 (3★); UE60 chỉ cần khi đua top bảng xếp hạng.,"Raid đơn mục tiêu giáp Light (Hieronymus, Kaiten, Set GA)","GamsGo, Blue-utils.me, Game8 JP"
+9,Kei,SS+,Done (SS+),Striker,Support,Mystic,2,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★/UE30),chưa rõ,Không cần UE50,Không ưu tiên,Striker Support 2 cost (buff ATK + Mystic). Damage nổ của BS không phụ thuộc stat Kei; UE40 tăng Max HP giúp trụ sân an toàn.,chưa rõ,"EX 2 cost đặt vùng buff ATK + hiệu quả Mystic; damage nổ của Basic Skill bỏ qua stat Kei nên không cần ATK cao, chỉ cần UE30–UE40 tăng Max HP để trụ sân.","Dừng ở UE40 (2★) vì UE50 chỉ tăng thêm stat cá nhân và địa hình, không làm tăng lượng damage tích lũy từ đồng đội.",Các raid giáp Special và đội hình Mystic cần buff vùng 2 cost,"Gacha.gg, AppMedia, Game8 JP"
+10,Kisaki,SS+,Done (SS+),Special,Support,Sonic,2,2,UE40 (2★),1500,Cao (ngoại lệ Special; whale có thể 4★),+1900 Buff Retention + 26.6% Healing,Không cần UE50,+0.5 Max Cost (whale),"Buffer EX damage số 1 game + hồi cost. Ngoại lệ Special nên lên UE40 vì Passive+ kéo dài thời gian buff EX, giúp xoay skill khít ở raid khó.","+1900 Buff Retention, +26.6% Healing","EX tăng mạnh sát thương EX cho DPS chính và SS tăng hồi cost; +1900 Buff Retention ở UE40 kéo dài thời gian buff EX, giúp DPS kịp xả 2 lần trong một cửa sổ xoay skill.",Dừng ở UE40 (2★) vì UE50 không tăng Buff Retention và Special chỉ chuyển một phần nhỏ stat; UE60 (+0.5 Max Cost) chỉ dành cho whale đua TL.,"Hầu hết mọi Total Assault, Grand Assault và Final Restriction Release","BlueArchive.gg, Gacha.gg, Kamigame"
+11,Michiru (Dress),SS+,Done (SS+),Special,Healer,Explosive,2,1,UE30 (1★),900,Trung bình (3★ vẫn dùng được),+1946 Healing + 26.6% Healing,Không cần UE50,Không ưu tiên,Giảm cost đầu trận + SS tăng hồi cost giống S.Shiroko. Kamigame/Game8 khuyến nghị UE30 (1★) để tăng nhẹ hồi máu EX mà tiết kiệm Eligma.,"+1946 Healing, +26.6% Healing",Giá trị chính là giảm cost đầu trận và SS tăng hồi cost; lên UE30 (1★) giúp tăng nhẹ chỉ số hồi máu cho EX đơn 2 cost với chi phí vừa phải.,"Dừng ở UE30 (1★) (hoặc 3★ nếu thiếu Eligma) vì UE40 chỉ cộng +1946 Healing (không có Buff Retention), không cần thiết cho vai trò mở đầu trận.","Raid cần xoay cost nhanh đầu trận, PvP","BlueArchive.gg, Kamigame, Game8 JP"
+12,Mika (Swimsuit),SS+,Done (SS+),Striker,Dealer,Sonic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+3800 Crit DMG + 100 Range + 21.2% ATK,Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Sonic đơn mục tiêu, mọi đòn chắc chắn chí mạng. UE40 cộng thẳng +3800 Crit DMG (ăn 100% crit); UE50 max ATK & địa hình.","+3800 Crit DMG, +100 Normal Attack Range, +21.2% ATK","Sub Skill biến mọi đòn thành chí mạng 100%, nên +3800 Crit DMG ở UE40 ăn trọn vẹn 100% không hụt phát nào; UE50 tối đa ATK và địa hình cho EX xả liên hoàn.",Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ lên khi đua top boss giáp Elastic.,"Total Assault / Grand Assault giáp Elastic (Kurokage, Goz GA, Tiphareth)","BlueArchive.gg, Gacha.gg, Game8 JP"
+13,Nagisa (Swimsuit),SS+,Done (SS+),Special,Support,Sonic,2,2,UE40 (2★),1500,Trung bình–Cao (3★ vẫn chạy được; whale 4★),+1900 Buff Retention + 26.6% Crit DMG,Không cần UE50,+0.5 Max Cost (whale),Cho Cost Overload + buff Crit DMG mạnh. UE40 (Work & Sealife Balance+) kéo dài thời gian buff ở độ khó cao.,"+1900 Buff Retention, +26.6% Crit DMG",EX cho Cost Overload và buff Crit DMG mạnh; UE40 thêm +1900 Buff Retention giúp kéo dài thời gian buff Crit DMG trong các pha dồn burst ở độ khó cao.,"Dừng ở UE40 (2★) (có thể dừng 3★ nếu thiếu Eligma); UE50 không thêm cơ chế mới, UE60 (+0.5 Max Cost) chỉ cho whale.","Các raid độ khó cao (Insane, Torment, Lunatic) cần Cost Overload + Crit DMG","Gacha.gg, Game8 JP, Kamigame"
+14,Neru (School),SS+,Done (SS+),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+577 ATK (+21.2%) + 100 Range,Field/Outdoor S → SS,+10% hiệu quả khắc hệ,"DPS Piercing đơn mục tiêu hàng đầu (FES), EX cộng dồn damage. UE40 tăng mạnh ATK & Range; UE50 nâng địa hình lên SS.","+577 ATK, +21.2% ATK, +100 Normal Attack Range",DPS Piercing đơn mục tiêu hàng đầu với cơ chế EX cộng dồn damage sau mỗi lần bắn; UE40 tăng mạnh ATK và UE50 nâng địa hình Field/Outdoor S→SS.,Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ nên lên khi thực sự thiếu sát thương kết thúc boss ở Torment/Lunatic.,"Binah, Hovercraft, Hod, Chesed (boss giáp Heavy)","BlueArchive.gg, Game8 JP, AppMedia"
+15,Rio,SS+,Done (SS+),Special,Support,Mystic,2,2,UE40 (2★),1500,Trung bình–Cao (3★ vẫn chạy được; whale 4★),+1900 Buff Retention + 26.6% ATK,Không cần UE50,+0.5 Max Cost (whale),"Cơ chế chép EX hoạt động tốt từ 3★, nhưng UE40 kéo dài thời gian buff ATK 50% theo EX chép. Nên lên UE40 nếu đủ Eligma.","+1900 Buff Retention, +26.6% ATK","Cơ chế chép EX chạy chuẩn từ 3★, nhưng UE40 thêm +1900 Buff Retention giúp buff ATK 50% đi kèm EX chép giữ được lâu hơn trong các TL khít.","Dừng ở UE40 (2★) (người thiếu Eligma có thể dừng 3★); UE50 chỉ tăng ít stat chuyển, UE60 (+0.5 Max Cost) dành cho whale.","Hầu hết mọi Total Assault, Grand Assault và Final Restriction Release","BlueArchive.gg, Gacha.gg, Kamigame"
+16,Shiroko (Swimsuit),SS+,Done (SS+),Special,Dealer,Mystic,2,0,Chưa UE (3★),0,Thấp (chỉ lên 1–2★ nếu đua PvP),+694 ATK + 26.6% ATK,Không cần,Không ưu tiên,Giá trị cốt lõi là giảm 1 cost đầu trận + SS tăng hồi cost — hoạt động y hệt ở 3★. Không cần tốn Eligma trừ khi đánh PvP top rank.,"+694 ATK, +26.6% ATK","Nếu đầu tư UE, chủ yếu để tăng +694 ATK cho sát thương EX đơn mục tiêu và lượng stat chuyển ở PvP top rank.","Dừng ở 3★ (0 Eligma) cho PvE/Raid vì 2 giá trị cốt lõi — Basic Skill giảm 1 cost đầu trận (1 lần/trận) và Sub Skill tăng hồi cost — hoạt động giống hệt ở 3★. UE40 chỉ cộng ATK thuần (không có Buff Retention), không đáng 1.500 Eligma nếu không đua PvP.",PvP (Tactical Challenge) mọi mùa; mọi raid cần giảm cost đầu trận & hồi cost,"BlueArchive.gg, Game8 JP, Steam Community"
+17,Urara,SS+,Done (SS+),Special,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% Healing,Không cần UE50,+0.5 Max Cost (whale),"EX buff ATK + Cost Overload 25s. UE40 mở Buff Retention (+1900), kéo dài buff lên ~29.75s giúp xoay TL Cost Overload mượt hơn.","+1900 Buff Retention, +26.6% Healing","EX buff ATK + Cost Overload trong 25 giây; UE40 thêm +1900 Buff Retention kéo dài buff lên ~29.75 giây, giúp xoay TL Cost Overload thoải mái hơn hẳn.",Dừng ở UE40 (2★) vì UE50 chỉ tăng ít stat chuyển; UE60 (+0.5 Max Cost) chỉ dành cho whale.,Các raid độ khó cao cần Cost Overload (Piercing và đa hệ),"AppMedia, Game8 JP, Kamigame"
+18,Ako,SS,Done (SS),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (lên 1–2★ nếu cần thêm hồi máu BS),+1292 Healing + 26.6% Healing,Không cần,+0.5 Max Cost (whale),"Buff Crit Rate + Crit DMG hoạt động y hệt ở 3★. UE40 chỉ tăng +1292 Healing cho BS, không có Buff Retention — nên tiết kiệm Eligma.","+1292 Healing, +26.6% Healing","Nếu lên UE, chỉ tăng thêm +1292 Healing cho Basic Skill hồi máu đơn mục tiêu.",Dừng ở 3★ (0 Eligma) vì buff Crit Rate + Crit DMG của EX hoạt động giống hệt ở 3★ và UE40 không có Buff Retention; chỉ lên khi thiếu heal ở Torment/Lunatic.,"Mọi Total Assault, Grand Assault (khi cần buff Crit)","BlueArchive.gg, Gacha.gg, Game8 JP"
+19,Aru (Dress),SS,Done (SS),Striker,Support,Piercing,0,0,Chưa UE (3★),0,Thấp (chỉ lên 1–2★ nếu thiếu HP trụ boss),+593 ATK + 26.6% ATK,Không cần,Không ưu tiên,"Buffer Crit DMG ở slot Striker chạy hoàn chỉnh ngay ở 3★. UE40 chỉ cộng +593 ATK (không có Buff Retention), không cần tốn Eligma.","+593 ATK, +26.6% ATK","Nếu lên UE40, chỉ tăng +593 ATK và chút HP cho bản thân.",Dừng ở 3★ (0 Eligma) vì buff Crit DMG ở EX hoạt động hoàn chỉnh ngay từ 3★ và UE40 không có Buff Retention.,"Raid cần buffer Crit DMG slot Striker (Binah, Hieronymus, Goz...)","BlueArchive.gg, Game8 JP"
+20,Azusa (Racing),SS,Done (SS),Special,Support,Explosive,0,1,UE30 (1★),900,Trung bình (3★ dùng được; cần heal lên 2★),chưa rõ (gốc +26.6% Healing),Indoor S → SS,Không ưu tiên,EX tăng hồi cost bản thân + hồi máu vùng + buff Explosive. Không có Buff Retention ở UE40 nên 3★–UE30 là mốc tối ưu Eligma.,chưa rõ (gốc +26.6% Healing),EX hồi máu vùng + tăng hồi cost bản thân; UE30 (1★) tăng nhẹ stat Healing với chi phí vừa phải.,Dừng ở UE30 (1★) (hoặc UE40 nếu thiếu heal) vì UE40 không có Buff Retention cho buff Explosive/Crit.,"Các raid giáp Light (Hieronymus, Kaiten, Set)","Game8 JP, Gacha.gg, AppMedia"
+21,Fuuka (New Year),SS,Done (SS),Special,Support,Piercing,1,0,Chưa UE (3★),0,Thấp (lên 1–2★ nếu cần thêm khiên BS),+1324 Healing + 26.6% Healing,Không cần,+0.5 Max Cost (whale),EX 2 cost giảm nửa cost EX kế + buff Crit DMG hoạt động y hệt ở 3★. UE40 chỉ cộng +1324 Healing hỗ trợ khiên BS.,"+1324 Healing, +26.6% Healing","Nếu lên UE, chỉ tăng thêm +1324 Healing để làm dày khiên Basic Skill.",Dừng ở 3★ (0 Eligma) vì EX 2 cost giảm nửa cost + buff Crit DMG hoạt động giống hệt ở 3★; chỉ lên nếu cần thêm khiên ở Torment.,"Mọi raid đi cùng DPS EX đắt (Mika, Hina Dress, Aris Maid...)","Gacha.gg, BlueArchive.gg, Game8 JP"
+22,Hare (Camp),SS,Done (SS),Striker,Support,Explosive,1,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Không cần UE50,Không ưu tiên,Buffer ATK hiếm ở slot Striker. UE40 mở Buff Retention (+1900) kéo dài thời gian buff ATK cho DPS xả trọn combo.,"+1900 Buff Retention, +26.6% ATK",Buffer ATK 2 cost cực hiếm ở slot Striker; +1900 Buff Retention ở UE40 kéo dài thời gian buff ATK của EX để DPS xả đủ rotation.,"Dừng ở UE40 (2★) vì UE50 chỉ tăng stat cá nhân, không kéo dài thêm buff.",Hầu hết mọi Total Assault / Grand Assault (đội hình 2 buffer),"BlueArchive.gg, Game8 JP"
+23,Hikari,SS,Done (SS),Striker,Support,Sonic,1,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% Max HP,Không cần UE50,Không ưu tiên,Buffer Sonic + giảm cost phụ EX (rất hợp boss Elastic). UE40 kéo dài buff Sonic và tăng Max HP trụ sân.,"+1900 Buff Retention, +26.6% Max HP",Buffer Sonic + giảm cost phụ EX cho DPS Elastic; UE40 vừa thêm +1900 Buff Retention kéo dài buff Sonic vừa tăng HP giúp trụ sân.,Dừng ở UE40 (2★) vì UE50 không ảnh hưởng đến buff Sonic.,"Kurokage, Goz GA, Tiphareth (mọi nội dung giáp Elastic)","BlueArchive.gg, Game8 JP"
+24,Himari,SS,Done (SS),Special,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★; whale 4★),+1900 Buff Retention + 14% ATK,Không cần UE50,+0.5 Max Cost (whale),"EX buff ATK cực lớn nhưng chỉ 13s. UE40 mở Buff Retention (+1900) kéo dài lên ~15.5s, rất quan trọng để kịp xả 2 EX DPS.","+1900 Buff Retention, +14% ATK","EX buff ATK cực lớn nhưng chỉ kéo dài 13 giây; +1900 Buff Retention ở UE40 kéo dài lên ~15.5 giây, cực kỳ quan trọng để DPS kịp bắn 2 EX.","Dừng ở UE40 (2★) (người mới thiếu Eligma có thể dừng 3★); UE50 chỉ chuyển thêm ít stat, UE60 (+0.5 Max Cost) dành cho whale.","Mọi Total Assault, Grand Assault và Final Restriction Release","BlueArchive.gg, Zathong, Game8 JP"
+25,Himari (Armed),SS,Done (SS),Special,Tactical Support,Piercing,2,0,Chưa UE (3★),0,Thấp (lên 2★ nếu cần triệu hồi trâu hơn),+8598 Max HP + 26.6% Max HP,Không cần,+0.5 Max Cost (whale),"Special đa năng (hồi máu, buff, debuff, hồi cost). Cơ chế hỗ trợ chạy tốt từ 3★; UE40 chỉ cộng +8598 Max HP.","+8598 Max HP, +26.6% Max HP","Nếu lên UE40, cộng +8598 Max HP giúp xe/triệu hồi trâu hơn ở nội dung rất khó.","Dừng ở 3★ (0 Eligma) vì toàn bộ cơ chế hồi máu, buff, debuff và hồi cost chạy chuẩn ngay ở 3★.","Raid giáp Heavy (Binah, Hod, Hovercraft) và nội dung cần Special đa năng","BlueArchive.gg, Game8 JP"
+26,Kayoko (New Year),SS,Done (SS),Striker,Support,Mystic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Indoor S → SS (không cần),Không ưu tiên,Buffer Mystic hàng đầu. UE40 thêm Buff Retention (+1900) + chỉ số giúp xoay 2 DPS mượt và khó gục ở Torment/Lunatic.,"+1900 Buff Retention, +26.6% ATK",Buffer hiệu quả Mystic số 1 game; +1900 Buff Retention ở UE40 giữ uptime buff ổn định cho đội 2 DPS và tăng HP/DEF tránh bị sốc chết.,Dừng ở UE40 (2★) vì UE50 chỉ nâng Indoor S→SS cho bản thân (không ảnh hưởng buff).,"ShiroKuro, Goz, Perorodzilla, Set (mọi raid giáp Special)","BlueArchive.gg, Game8 JP"
+27,Kisaki (Swimsuit),SS,Done (SS),Striker,Support,Sonic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 100 Range + 21.2% Max HP,Không cần UE50,Không ưu tiên,Striker Front giảm cost 3 đồng đội + tự tăng hồi cost. UE40 mở Buff Retention (+1900) + Range +100 + Max HP 21.2%.,"+1900 Buff Retention, +100 Normal Attack Range, +21.2% Max HP",Striker Front giảm cost 3 đồng đội + tự hồi cost; UE40 thêm +1900 Buff Retention và Range +100 giúp đứng vị trí an toàn hơn và giữ buff lâu hơn.,"Dừng ở UE40 (2★) vì vai trò là support xoay cost & giảm kháng Crit, không cần UE50.",Raid độ khó cao cần giảm cost 3 Striker,"Fandom, AppMedia, Game8 JP"
+28,Kokona,SS,Done (SS),Striker,Healer,Piercing,1,1,UE30 (1★),900,Trung bình (3★ dùng được; khó quá lên 2★),+304 Evasion + 26.6% Healing,Không cần UE50,Không ưu tiên,EX 2 cost hồi máu + SS giảm cost cả đội. Không có Buff Retention ở UE40 nên UE30 là mốc tối ưu Eligma.,"+304 Evasion, +26.6% Healing",EX 2 cost hồi máu lớn và SS giảm cost cả đội; UE30 (1★) tăng chỉ số Healing/HP đủ để giữ đội sống tốt ở Insane/Torment.,Dừng ở UE30 (1★) vì UE40 chỉ cộng +304 Evasion (không có Buff Retention); chỉ lên UE40 nếu Kokona hay chết ở Lunatic.,"Hieronymus, Hovercraft, các raid cần healer Striker giảm cost","BlueArchive.gg, Reddit, Game8 JP"
+29,Kokoro,SS,Done (SS),Striker,Support,Mystic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Không cần UE50,Không ưu tiên,"Striker buffer Mystic. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội.","+1900 Buff Retention, +26.6% ATK",Striker Support; UE40 (Diver's Instinct+) thêm +1900 Buff Retention kéo dài thời gian buff cho đồng đội trong các pha burst.,Dừng ở UE40 (2★) vì UE50 không tăng Buff Retention.,Các raid độ khó cao cần Striker buffer,"AppMedia, Game8 JP, Kamigame"
+30,Mari (Pop Idol),SS,Done (SS),Striker,Healer,Explosive,2,2,UE40 (2★),1500,Cao (tối thiểu 1★/UE30),+1749 Healing + 26.6% Healing,Không cần UE50,Không ưu tiên,"EX 2 cost hồi máu + tạo Overheal, dùng 3 lần giảm cost cả đội. UE40 cộng thẳng +1749 Healing giúp khiên Overheal dày hơn hẳn.","+1749 Healing, +26.6% Healing",EX 2 cost hồi máu kèm Overheal (máu ảo) và giảm cost cả đội sau 3 lần dùng; +1749 Healing cộng thẳng ở UE40 giúp lượng máu ảo dày hơn rõ rệt.,Dừng ở UE40 (2★) vì UE50 không tăng thêm cơ chế Overheal.,"Hieronymus, Gregorius, các raid cần Overheal và xoay cost","BlueArchive.gg, Game8 JP"
+31,Mika,SS,Done (SS),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+49.4% Piercing Effectiveness + 26.6% ATK,Indoor S → SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Piercing, mọi đòn chắc chắn chí mạng. UE40 tăng mạnh khắc hệ Heavy; UE50 nâng Indoor S→SS và max ATK.","+49.4% Piercing Effectiveness, +26.6% ATK",Mọi đòn chắc chắn chí mạng và EX hệ số cực lớn; +49.4% hiệu quả Piercing ở UE40 và Indoor S→SS ở UE50 nhân sát thương lên boss Heavy theo cấp số nhân.,Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ lên khi đua top boss Heavy.,"Binah, Hod, Chesed, Hovercraft, Hieronymus GA (giáp Heavy)","BlueArchive.gg, Reddit, Game8 JP"
+32,Nagisa,SS,Done (SS),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (có thể lên 3★/UE50 nếu thiếu dmg),+3800 Crit DMG + 26.6% ATK,Địa hình lên SS (tùy chọn),+0.5 Max Cost (whale),Gây sát thương AoE trực tiếp + giảm DEF + hồi máu. UE40 cộng +3800 Crit DMG tăng rõ rệt sát thương EX.,"+3800 Crit DMG, +26.6% ATK","Khác Special buffer thuần, Nagisa gây sát thương AoE trực tiếp + giảm DEF; +3800 Crit DMG ở UE40 làm damage EX tăng rất rõ.",Dừng ở UE40 (2★) (hoặc lên UE50 nếu dùng làm sub-DPS chính ở Gregorius/Kaiten); UE60 (+0.5 Max Cost) cho whale.,"Gregorius, Kaiten, Hieronymus, PvP","BlueArchive.gg, Game8 JP"
+33,Reisa (Magical),SS,Done (SS),Special,Healer,Sonic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 3★),chưa rõ (gốc +26.6% Healing),Urban S → SS,+0.5 Max Cost (whale),EX triệu hồi phân thân buff Crit DMG + hồi máu. UE40 tăng stat phân thân và Urban S→SS giúp hồi máu/chống chịu tốt hơn.,chưa rõ (gốc +26.6% Healing),EX triệu hồi phân thân buff Crit DMG + hồi máu; UE40 tăng chỉ số cho phân thân và nâng Urban S→SS giúp heal/trụ tốt hơn.,Dừng ở UE40 (2★) vì UE50 chỉ thêm ít stat chuyển; UE60 (+0.5 Max Cost) dành cho whale.,Các raid cần buff Crit DMG + hồi máu (đặc biệt địa hình Urban),"Blue-utils.me, BlueArchive.wiki, Game8 JP"
+34,Satsuki (Swimsuit),SS,Done (SS),Striker,Healer,Sonic,2,2,UE40 (2★),1500,Cao (tối thiểu 1★/UE30),+7059 Max HP + 26.6% Healing,Không cần UE50,Không ưu tiên,"Healer Striker có giảm DEF (Hieronymus, Geburah). UE40 (I'll Take Care of You+) cộng +7.059 Max HP giúp trụ tuyến đầu ở độ khó cao.","+7059 Max HP, +26.6% Healing",Healer Striker có giảm DEF đứng tuyến đầu; UE40 (I'll Take Care of You+) cộng thẳng +7.059 Max HP giúp trụ đòn boss ở Torment/Lunatic mà vẫn giữ +26.6% Healing.,"Dừng ở UE40 (2★) vì vai trò chính là heal + giảm DEF, không cần nâng địa hình UE50.","Hieronymus, Geburah, các raid cần healer Striker giảm DEF","BlueArchive.gg, Gacha.gg"
+35,Seia,SS,Done (SS),Striker,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% Healing,Không cần UE50,Không ưu tiên,"EX giảm nửa cost + tăng hồi cost, BS buff Piercing. UE40 mở Buff Retention (+1900) kéo dài uptime buff rất giá trị.","+1900 Buff Retention, +26.6% Healing","EX giảm nửa cost + tăng hồi cost, BS buff Piercing và SS tạo khiên; +1900 Buff Retention ở UE40 kéo dài thời gian các buff hỗ trợ cực kỳ giá trị.",Dừng ở UE40 (2★) vì UE50 không tăng Buff Retention hay hiệu quả giảm cost.,"Mọi raid Piercing và đội hình cần giảm costEX (Mika, Neru School...)","Gacha.gg, BlueArchive.gg, Game8 JP"
+36,Seia (Swimsuit),SS,Done (SS),Striker,Support,Piercing,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% Healing,Không cần UE50,Không ưu tiên,Buff damage EX kéo dài hơn Kisaki + tự hồi máu. UE40 mở Buff Retention giữ buff EX khít ở các TL raid khó.,"+1900 Buff Retention, +26.6% Healing",Buffer EX damage ở slot Striker (thời gian dài hơn Kisaki) + hồi máu; +1900 Buff Retention ở UE40 giúp giữ buff EX phủ trọn TL khít ở raid khó.,Dừng ở UE40 (2★) vì UE50 không tăng Buff Retention.,Total Assault / Grand Assault / FRR (dùng luân phiên hoặc song song với Kisaki),"BlueArchive.gg, Gacha.gg, Steam Community"
+37,Shiroko*Terror,SS,Done (SS),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Rất cao (có thể lên 4★/UE60 nếu đua top),+3800 Crit DMG + 26.6% ATK,Địa hình lên SS,+10% hiệu quả khắc hệ,"Hyper-carry FES Mystic, tự buff Crit Rate + Crit DMG. UE40 cộng +3800 Crit DMG; UE50 max ATK và địa hình.","+3800 Crit DMG, +26.6% ATK",Hyper-carry FES Mystic tự buff tỉ lệ chí mạng và Crit DMG; +3800 Crit DMG ở UE40 và UE50 tối đa sát thương cho cả EX lẫn đòn thường sau EX.,Dừng ở UE50 (3★); UE60 (+10% khắc hệ) chỉ dành cho người chơi đua top.,"ShiroKuro, Goz, Perorodzilla, Set (giáp Special)","BlueArchive.gg, Blue Archive Wiki, Game8 JP"
+38,Suzumi (Magical),SS,Done (SS),Striker,Support,Sonic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Không cần UE50,Không ưu tiên,Buffer triệu hồi + hồi cost nhanh + giảm né địch. UE40 (Magical Suppressive Fire+) mở +1900 Buff Retention kéo dài thời gian buff.,"+1900 Buff Retention, +26.6% ATK",EX buff vật triệu hồi + hồi cost rất nhanh; UE40 (Magical Suppressive Fire+) mở +1900 Buff Retention giúp kéo dài thời gian buff triệu hồi.,Dừng ở UE40 (2★) vì UE50 không kéo dài thêm buff.,"Các raid dùng vật triệu hồi (Geburah, Perorodzilla, Hovercraft)","Gacha.gg, BlueArchive.gg, Game8 JP"
+39,Wakamo,SS,Done (SS),Striker,Dealer,Mystic,2,3,UE50 (3★),2400,Cao (tối thiểu 2★/UE40; đua top UE60),+100 Normal Attack Range + 26.6% ATK,Địa hình lên SS,+10% hiệu quả khắc hệ,EX tích damage đồng đội rồi nổ theo ATK bản thân. UE50 max ATK nâng trần sát thương nổ EX.,"+100 Normal Attack Range, +26.6% ATK",EX tích sát thương đồng đội rồi nổ dựa theo ATK hiện tại của Wakamo; nâng UE50 tăng trần ATK tối đa và địa hình để quả nổ EX đạt sát thương cao nhất.,Dừng ở UE50 (3★); UE60 chỉ cần khi đua top bảng xếp hạng Mystic.,"ShiroKuro, Goz, Hovercraft (giáp Special)","BlueArchive.gg, Reddit, Game8 JP"
+40,Akari (New Year),S,Done (S),Special,Tactical Support,Mystic,0,1,UE30 (1★),900,Trung bình (lên 2★ nếu xe dễ vỡ),+8944 Max HP + 26.6% Max HP,Không cần UE50,Không ưu tiên,Tactical Support buff Mystic + tốc đánh. UE30–UE40 tăng máu cho xe để giữ aura trên sân.,"+8944 Max HP, +26.6% Max HP",Tactical Support lái xe buff hiệu quả Mystic + tốc đánh; UE30–UE40 tăng Max HP cho xe để giữ aura lâu hơn.,Dừng ở UE30 (1★) (lên UE40 nếu xe hay bị vỡ ở Torment/Lunatic).,"Set (FRR), ShiroKuro, Goz, Perorodzilla","BlueArchive.gg, Gacha.gg"
+41,Aris (Maid),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top Mystic),+906 ATK + 26.6% Crit DMG,Urban S → SS (đua top),Không ưu tiên,"DPS Mystic đơn mục tiêu mạnh ở ShiroKuro, Goz. UE40 cộng +906 ATK làm BS và sát thương EX mạnh hẳn.","+906 ATK, +26.6% Crit DMG",DPS Mystic đơn mục tiêu hệ số cao; +906 ATK ở UE40 làm cả EX lẫn Basic Skill mạnh hẳn lên.,Dừng ở UE40 (2★) (chỉ lên UE50 nếu dùng làm carry chính ở ShiroKuro/Goz Urban).,"ShiroKuro, Goz (giáp Special)","BlueArchive.gg, Gacha.gg"
+42,Aru,S,Done (S),Striker,Dealer,Explosive,2,3,UE50 (3★),2400,Cao (farm Hard),+3800 Crit DMG + 26.6% Crit DMG,Urban S → SS,Tùy chọn (farm được),DPS Explosive AoE + ST mạnh (có Bond Gear). Farm Hard lên UE50 không tốn Eligma.,"+3800 Crit DMG, +26.6% Crit DMG",DPS Explosive AoE + ST rất mạnh (có Bond Gear); UE40 cộng +3800 Crit DMG và UE50 nâng Urban S→SS bằng mảnh farm Hard.,Dừng ở UE50 (3★) bằng mảnh farm Hard (không tốn Eligma).,"Kaiten, Hieronymus, Gregorius, PvP","BlueArchive.gg, Game8 JP"
+43,Atsuko,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình (PvP/Kurokage lên 2★),+1152 Healing + 26.6% Evasion,Không cần UE50,Không ưu tiên,"Tank né tránh + hồi máu vùng. UE30 đủ dùng, lên UE40 nếu đánh PvP hoặc cần thêm heal.","+1152 Healing, +26.6% Evasion",Tank né tránh + hồi máu vùng quanh mình; UE30 tăng né và lượng hồi máu đủ dùng.,Dừng ở UE30 (1★) (lên UE40 nếu đánh PvP hoặc Kurokage độ khó cao).,"Kurokage, Hieronymus, PvP","BlueArchive.gg, Gacha.gg"
+44,Atsuko (Swimsuit),S,Done (S),Special,Healer,Sonic,0,1,UE30 (1★),900,Thấp (học sinh sự kiện miễn phí),+1152 Healing + 26.6% Healing,Không cần,Không ưu tiên,Học sinh event miễn phí; 3★–UE30 từ mảnh event đủ hồi máu đơn 2 cost & tăng tốc đánh.,"+1152 Healing, +26.6% Healing","Học sinh sự kiện miễn phí; EX 2 cost hồi máu đơn mạnh + SS tăng tốc đánh, mảnh event đủ lên UE30.",Dừng ở UE30 (1★) (không tiêu Eligma).,"Hieronymus, Set, nội dung cần hồi máu đơn + tốc đánh","BlueArchive.gg, Game8 JP"
+45,Cherino,S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (Chesed / Cost),+393 ATK + 26.6% ATK,Không cần UE50,Không ưu tiên,SS tăng hồi cost + AoE Chesed. UE40 cộng +393 ATK tăng damage dọn lính.,"+393 ATK, +26.6% ATK",SS tăng hồi cost cả đội và EX AoE siêu rộng; +393 ATK ở UE40 giúp dọn lính Chesed gọn hơn.,Dừng ở UE40 (2★) vì vai trò chính là pin hồi cost và dọn lính.,"Chesed, Perorodzilla, JFD, PvP","BlueArchive.gg, Game8 JP"
+46,Eimi (Armed),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao,chưa rõ (gốc +26.6% ATK SPD),Urban S → SS,Không ưu tiên,DPS Explosive đơn mục tiêu. UE40 (Tactical Strike+) nâng Urban S→SS và tăng chỉ số.,chưa rõ (gốc +26.6% ATK SPD),DPS Explosive bắn thường tốc độ cao (tốc đánh chuyển thành bội số damage); UE40 nâng Urban S→SS và tăng chỉ số.,Dừng ở UE40 (2★) vì UE50 tốn thêm 900 Eligma chỉ lấy stat phụ.,"Các raid giáp Light (Set, Hieronymus Urban)","Blue-utils.me, Gacha.gg"
+47,Fuyu,S,Done (S),Striker,Support,Sonic,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Debuff Retention + 26.6% ATK,Urban S → SS,Không ưu tiên,Support giảm DEF hệ Sonic. UE40 (Fundamentals of Business+) kéo dài thời gian debuff (+1900).,"+1900 Debuff Retention, +26.6% ATK",Support giảm DEF hệ Sonic; +1900 Debuff Retention ở UE40 (Fundamentals of Business+) kéo dài thời gian debuff DEF trên boss.,Dừng ở UE40 (2★) vì UE50 không tăng Debuff Retention.,Các raid giáp Elastic cần giảm DEF,"BlueArchive.gg, Blue-utils.me"
+48,Haruka (Dress),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (carry Drum Crab),+3800 Crit DMG + 26.6% ATK,Urban S → SS,Không ưu tiên,Carry chính Drum Crab (EX xuyên phần lớn DEF). UE40 cộng +3800 Crit DMG + Urban S→SS.,"+3800 Crit DMG, +26.6% ATK",EX bỏ qua phần lớn DEF; UE40 cộng +3800 Crit DMG và nâng Urban S→SS giúp càn quét Drum Crab.,Dừng ở UE40 (2★) (lên UE50 nếu đua top Drum Crab).,Drum Crab (Drumbarka - giáp Light),"Gacha.gg, Blue-utils.me, Game8 JP"
+49,Haruka (New Year),S,Done (S),Special,Support,Explosive,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),+1900 Debuff Retention + 26.6% ATK,Không cần,Không ưu tiên,SS tăng hồi cost + BS giảm kháng Crit chạy chuẩn từ 3★; không cần tốn Eligma.,"+1900 Debuff Retention, +26.6% ATK","Nếu lên UE40, mở +1900 Debuff Retention cho BS giảm kháng Crit.",Dừng ở 3★ (0 Eligma) vì giá trị chính là SS tăng hồi cost và BS giảm kháng Crit chạy chuẩn ngay từ 3★.,Các raid cần pin hồi cost ở slot Special,"BlueArchive.gg, Game8 JP"
+50,Hasumi (Swimsuit),S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (lên 3★ nếu carry chính),chưa rõ,Địa hình lên SS (tùy chọn),Không ưu tiên,DPS Piercing bắn tỉa damage cao. UE40 mở Passive+ giúp tối ưu sát thương EX.,chưa rõ,DPS Piercing bắn tỉa hệ số cao; UE40 mở Passive+ giúp tối ưu sát thương khi dùng làm carry.,Dừng ở UE40 (2★) (chỉ lên UE50 nếu thiếu carry Piercing).,Các raid giáp Heavy,"BlueArchive.gg, Game8 JP"
+51,Hibiki,S,Done (S),Special,Dealer,Explosive,1,3,UE50 (3★),2400,Cao (farm Hard),+950 Stability + 26.6% Crit DMG,Địa hình lên SS,Không ưu tiên,Special AoE Explosive mạnh (có Bond Gear). Farm Hard lên UE40–UE50 dùng tốt ở map & PvP.,"+950 Stability, +26.6% Crit DMG",Special Explosive AoE rộng (có Bond Gear); farm Hard lên UE40–UE50 giúp tăng mạnh sát thương dọn quái.,Dừng ở UE50 (3★) bằng mảnh farm Hard.,"Kaiten, Chesed GA, Map, PvP","BlueArchive.gg, Game8 JP"
+52,Hifumi (Racing),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao,+933 ATK + 26.6% Crit DMG,Địa hình lên SS,Không ưu tiên,DPS Explosive đơn mục tiêu. UE40 cộng thẳng +933 ATK + 26.6% Crit DMG rất hiệu quả.,"+933 ATK, +26.6% Crit DMG",DPS Explosive đơn mục tiêu; +933 ATK cộng thẳng ở UE40 giúp tăng rõ rệt sát thương EX.,Dừng ở UE40 (2★) (lên UE50 nếu đua top boss Light).,Các raid đơn mục tiêu giáp Light,"Joexyz.online, Game8 JP"
+53,Iori,S,Done (S),Striker,Dealer,Piercing,3,3,UE50 (3★),2400,Cao (farm Hard),+304 Accuracy + 26.6% Accuracy,Địa hình lên SS,Tùy chọn (farm được),"DPS Piercing top đầu (EX rẻ, chính xác cao). Farm 2 map Hard lên UE50 không tốn Eligma.","+304 Accuracy, +26.6% Accuracy",DPS Piercing EX 3 cost damage cao và chính xác cao; farm được ở 2 map Hard nên lên UE50 miễn phí Eligma để max ATK & địa hình.,Dừng ở UE50 (3★) bằng mảnh farm Hard.,"Chesed, Binah, Hovercraft, PvP, Map","BlueArchive.gg, Game8 JP"
+54,Izuna (Swimsuit),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),+3800 Crit DMG + 26.6% ATK SPD,Địa hình lên SS (tùy chọn),Không ưu tiên,"DPS Mystic đánh thường + giảm kháng Crit (ShiroKuro, Goz). UE40 cộng +3800 Crit DMG tối ưu sát thương.","+3800 Crit DMG, +26.6% ATK SPD",DPS Mystic đánh thường cực nhanh + giảm kháng Crit; +3800 Crit DMG ở UE40 tăng mạnh sát thương cả đánh thường lẫn BS.,Dừng ở UE40 (2★) (lên UE50 nếu đua top ShiroKuro/Goz).,"ShiroKuro, Goz, Set (giáp Special)","BlueArchive.gg, YouTube/Game8 JP"
+55,Kanna (Swimsuit),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Debuff Retention + 8944 Max HP,Không cần UE50,Không ưu tiên,EX 2 cost giảm DEF mạnh + đứng tuyến đầu. UE40 kéo dài debuff DEF và cộng +8.944 Max HP trụ sân.,"+1900 Debuff Retention, +8944 Max HP, +26.6% Max HP",EX 2 cost giảm DEF mạnh và đứng tuyến đầu; UE40 vừa kéo dài thời gian debuff DEF (+1900) vừa cộng +8.944 Max HP để trụ đòn boss.,Dừng ở UE40 (2★) vì UE50 không tăng thêm Debuff Retention.,"Binah, Hieronymus, các raid cần giảm DEF 2 cost","BlueArchive.gg, Game8 JP"
+56,Kanoe,S,Done (S),Striker,Tank,Mystic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),+8664 Max HP + 26.6% Max HP,Indoor S → SS,Không ưu tiên,Tank/Healer chuyên Perorodzilla. UE40 cộng +8.664 Max HP giúp trụ laser cực tốt.,"+8664 Max HP, +26.6% Max HP",Tank/Healer chuyên Perorodzilla (hồi máu liên tục + giải debuff + tăng hồi cost); +8.664 Max HP ở UE40 giúp chịu laser rất tốt.,Dừng ở UE40 (2★) vì tank không cần UE50.,Perorodzilla (giáp Special),"BlueArchive.gg, Game8 JP"
+57,Kazusa (Band),S,Done (S),Striker,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình–Cao (Set FRR),+49.4% Explosive Effectiveness + 26.6% ATK SPD,Không cần UE50,Không ưu tiên,DPS Explosive đánh thường mạnh ở Set (FRR). UE40 mở +49.4% khắc hệ Explosive rất mạnh.,"+49.4% Explosive Effectiveness, +26.6% ATK SPD",DPS Explosive đánh thường; +49.4% hiệu quả Explosive ở UE40 là nguồn khuếch đại sát thương chính ở Set.,Dừng ở UE40 (2★) vì địa hình Set không đòi hỏi phải tốn thêm 900 Eligma lên UE50.,Set (Final Restriction Release - giáp Light),"Gacha.gg, BlueArchive.gg"
+58,Kikyou (Swimsuit),S,Done (S),Special,Support,Sonic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),+8956 Max HP + 26.6% Max HP,Urban S → SS,Không ưu tiên,Special đặt võng buff Crit DMG. UE40 cộng +8.956 Max HP giúp võng sống đủ 24s kích hoạt buff.,"+8956 Max HP, +26.6% Max HP",Võng của EX phải sống đủ 24 giây mới kích hoạt Basic Skill buff Crit DMG cả đội; +8.956 Max HP ở UE40 giúp võng không bị boss đập vỡ sớm.,Dừng ở UE40 (2★) vì UE50 chỉ thêm ít stat chuyển.,Các raid cần buff Crit DMG (đặc biệt địa hình Urban),"BlueArchive.gg, Blue-utils.me"
+59,Koharu,S,Done (S),Striker,Healer,Explosive,3,2,UE40 (2★),1500,Cao (đổi xu Total Assault),+475 ATK + 26.6% ATK,Không cần UE50 (dư xu thì lên),Không ưu tiên,Healer Striker hiếm vừa heal vừa gây damage. Đổi mảnh bằng xu TA lên UE40 không tốn Eligma.,"+475 ATK, +26.6% ATK",Healer Striker hiếm vừa heal vùng vừa gây damage; đổi được mảnh bằng xu Total Assault nên lên UE40 tăng ATK/Healing mà không tốn Eligma.,"Dừng ở UE40 (2★) (chỉ lên UE50 bằng xu TA dư, không dùng Eligma).","Hieronymus, Kurokage, Gregorius, Map","BlueArchive.gg, Game8 JP"
+60,Kotama,S,Done (S),Special,Support,Explosive,1,1,UE30 (1★),900,"Thấp (đổi xu TA, không tốn Eligma)",+304 Accuracy + 26.6% Accuracy,Không cần,Không ưu tiên,Chỉ cần 3★ mở SS buff ATK cả đội; có thể đổi xu TA lên UE30 lấy thêm stat chuyển.,"+304 Accuracy, +26.6% Accuracy",Đổi mảnh bằng xu Total Assault lên UE30 để mở đủ sao và tăng chút stat chuyển cho Striker.,Dừng ở UE30 (1★) (hoặc 3★) vì giá trị chính là EX buff ATK và SS buff ATK cả đội; UE40 chỉ cộng +304 Accuracy.,"Binah, Chesed, các đội 2–3 ở Torment","BlueArchive.gg, Game8 JP"
+61,Kotone,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình,chưa rõ (gốc tăng Max HP),Không cần UE50,Không ưu tiên,"Tank Explosive tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma.",chưa rõ (gốc tăng Max HP),Tank Explosive tự hồi máu và nạp đạn; UE30 đủ HP trụ sân.,Dừng ở UE30 (1★) để tiết kiệm Eligma.,Các raid cần Tank giáp Special / hệ Explosive,"BlueArchive.wiki, Fandom"
+62,Kurumi,S,Done (S),Striker,Tank,Explosive,1,1,UE30 (1★),900,Trung bình,chưa rõ (gốc +26.6% DEF),Urban S → SS,Không ưu tiên,Tank tăng hồi cost rất mạnh + làm choáng. UE30 đủ trụ sân để phát huy skill.,chưa rõ (gốc +26.6% DEF),Tank tăng hồi cost rất mạnh + làm choáng; UE30 đủ DEF/HP để đứng tuyến đầu.,Dừng ở UE30 (1★) vì vai trò là tank tăng hồi cost.,Các nội dung cần tank tăng hồi cost và CC,"BlueArchive.gg, Fandom"
+63,Maki,S,Done (S),Striker,Dealer,Piercing,2,3,UE50 (3★),2400,Cao (đổi xu Total Assault),+2660 ATK SPD + 26.6% ATK SPD,Địa hình lên SS,Tùy chọn (xu TA),BS giảm DEF cực mạnh + tự gây damage cao ở Binah. Đổi mảnh bằng xu TA lên UE50.,"+2660 ATK SPD, +26.6% ATK SPD",Basic Skill giảm DEF cực mạnh và tự bắn rất đau; đổi xu Total Assault lên UE50 miễn phí Eligma.,Dừng ở UE50 (3★) bằng xu Total Assault.,"Binah, Hod, Hovercraft (boss giáp Heavy)","BlueArchive.gg, Game8 JP"
+64,Makoto,S,Done (S),Special,Dealer,Piercing,0,0,Chưa UE (3★),0,Thấp (rất niche Chesed/JFD),+723 ATK + 26.6% ATK,Không cần,Không ưu tiên,Special Piercing AoE rất niche; chỉ nên đầu tư nếu dư Eligma hoặc thiếu AoE Chesed.,"+723 ATK, +26.6% ATK","Nếu đầu tư, +723 ATK ở UE40 tăng sát thương AoE khi gặp bầy quái đông.",Dừng ở 3★ (0 Eligma) vì rất niche (chỉ mạnh ở Chesed GA giáp Heavy / JFD đông quái).,"Chesed GA (giáp Heavy), Joint Firing Drill","BlueArchive.gg, Steam Community"
+65,Makoto (Swimsuit),S,Done (S),Striker,Dealer,Mystic,1,2,UE40 (2★),1500,Trung bình–Cao (Chesed GA / Peroro),+49.4% Mystic Effectiveness + 26.6% ATK,Indoor S → SS,Không ưu tiên,"DPS Mystic AoE + giảm DEF (Chesed GA, Perorodzilla). UE40 mở +49.4% khắc hệ Mystic + Indoor S→SS.","+49.4% Mystic Effectiveness, +26.6% ATK","DPS Mystic AoE + giảm DEF; UE40 mở +49.4% hiệu quả Mystic và nâng Indoor S→SS, tăng rất mạnh sát thương vùng.","Dừng ở UE40 (2★) vì phạm vi dùng hẹp (Chesed GA, Perorodzilla).","Chesed GA (giáp Special), Perorodzilla","Gacha.gg, Blue-utils.me, Game8 JP"
+66,Manami,S,Done (S),Striker,Tank,Sonic,0,1,UE30 (1★),900,Trung bình,chưa rõ (gốc tăng ATK + DEF),Không cần UE50,Không ưu tiên,Tank Sonic tích damage + tự hồi HP. UE30 đủ dùng ở vai trò tank.,chưa rõ (gốc tăng ATK + DEF),Tank Sonic tích damage và tự hồi HP; UE30 đủ DEF/HP đứng tuyến đầu.,Dừng ở UE30 (1★) vì vai trò chính là tank.,Các nội dung hệ Sonic cần Tank,"BlueArchive.wiki, Namu.wiki"
+67,Midori (Maid),S,Done (S),Striker,Dealer,Sonic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),+49.4% Sonic Effectiveness + 26.6% ATK,Không cần,Không ưu tiên,"Sonic ST khá niche, hiệu suất Eligma thấp hơn hẳn Mika (Swimsuit); giữ 3★.","+49.4% Sonic Effectiveness, +26.6% ATK",UE40 tăng +49.4% khắc hệ Sonic nếu bạn thiếu Mika (Swimsuit).,Dừng ở 3★ (0 Eligma) vì quá niche và thua xa Mika (Swimsuit) ở cùng vai trò Sonic đơn mục tiêu.,Các raid giáp Elastic (đội phụ),"BlueArchive.gg, Gacha.gg"
+68,Mine,S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình (lên 2★ nếu thiếu trụ),+2708 Max HP + 26.6% Max HP,Outdoor S → SS (không cần),Không ưu tiên,Tank lao vào gom địch + gắn debuff DEF/né. Giá trị chính ở debuff nên UE30 đủ dùng.,"+2708 Max HP, +26.6% Max HP",Tank lao tới gom quái và gắn 2 debuff; UE30 (1★) đủ Max HP để trụ đòn boss.,Dừng ở UE30 (1★) (lên UE40 nếu thiếu trụ Torment) vì giá trị chính là debuff và gom quái.,"Gregorius, Hovercraft, Kaiten, Chesed","Zathong, Namu.wiki, Game8 JP"
+69,Misaki (Swimsuit),S,Done (S),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Cao (carry Gregorius),+3800 Crit DMG + 26.6% ATK,Indoor S → SS,Không ưu tiên,Carry chính Gregorius (EX vùng debuff). UE40 cộng +3800 Crit DMG + Indoor S→SS.,"+3800 Crit DMG, +26.6% ATK",EX vùng tròn tăng damage theo số debuff trên địch; UE40 cộng +3800 Crit DMG và nâng Indoor S→SS cho Gregorius.,Dừng ở UE40 (2★) (lên UE50 nếu thiếu sát thương Gregorius).,Gregorius (giáp Light),"Gacha.gg, Blue-utils.me, Game8 JP"
+70,Mutsuki (New Year),S,Done (S),Striker,Dealer,Mystic,0,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),+684 DEF Piercing + 26.6% ATK,Địa hình lên SS (tùy chọn),Không ưu tiên,"DPS Mystic AoE 2 cost (Goz, Perorodzilla). UE40 mở +684 xuyên DEF giúp sát thương tăng vọt.","+684 DEF Piercing, +26.6% ATK",EX 2 cost AoE rộng; +684 xuyên DEF ở UE40 là bước nhảy sát thương rất lớn khi gặp boss hoặc quái có DEF.,Dừng ở UE40 (2★) (lên UE50 nếu đua top Perorodzilla/Goz).,"Perorodzilla, Goz, Chesed GA, Map","BlueArchive.gg, Game8 JP"
+71,Nagusa (Swimsuit),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Outdoor S → SS,Không ưu tiên,Support Explosive. UE40 mở Buff Retention (+1900) + 26.6% ATK kéo dài buff cho đồng đội.,"+1900 Buff Retention, +26.6% ATK",Support Explosive; UE40 (+1900 Buff Retention + 26.6% ATK) kéo dài thời gian buff cho đồng đội trong các pha dồn sát thương.,Dừng ở UE40 (2★) vì UE50 không kéo dài thêm buff.,Các raid giáp Light,"Fandom, Gacha.gg, BlueArchive.wiki"
+72,Niko,S,Done (S),Striker,Support,Explosive,1,1,UE30 (1★),900,Thấp–Trung bình (3★ dùng được),chưa rõ,Urban S → SS,Không ưu tiên,Buff damage EX + giải debuff chạy tốt từ 3★–UE30; không cần đầu tư cao.,chưa rõ,EX/SS buff damage EX và giải debuff; UE30 tăng nhẹ HP trụ sân nếu cần.,Dừng ở UE30 (1★) (hoặc 3★) vì giá trị chính là buff EX và giải debuff.,Các raid cần buff EX + giải debuff,"BlueArchive.gg, Gacha.gg"
+73,Noa (Pajamas),S,Done (S),Striker,Dealer,Piercing,0,2,UE40 (2★),1500,Trung bình–Cao (Hovercraft),+361 ATK + 26.6% ATK,Không cần UE50,Không ưu tiên,DPS Piercing chuyên trị Hovercraft (Focused Assault). UE40 cộng +361 ATK để đủ ngưỡng damage.,"+361 ATK, +26.6% ATK",DPS Piercing đơn mục tiêu chuyên Focused Assault; +361 ATK ở UE40 giúp đủ ngưỡng damage ở Hovercraft.,"Dừng ở UE40 (2★) vì phạm vi dùng hẹp (chủ yếu Hovercraft), không đáng lên UE50.","Wakamo Hovercraft, raid đơn mục tiêu giáp Heavy","BlueArchive.gg, Steam Community"
+74,Nozomi,S,Done (S),Striker,Dealer,Sonic,2,3,UE50 (3★),2400,Rất cao (carry Tiphareth),+3800 Crit DMG + 26.6% ATK,Indoor S → SS,+10% hiệu quả khắc hệ,"Carry số 1 Tiphareth (FRR), mọi đòn chắc chắn chí mạng. UE40 cộng +3800 Crit DMG; UE50 nâng Indoor S→SS.","+3800 Crit DMG, +26.6% ATK",Sub Skill cho mọi đòn chắc chắn chí mạng; +3800 Crit DMG ở UE40 và Indoor S→SS ở UE50 nhân thẳng toàn bộ sát thương cho Tiphareth.,Dừng ở UE50 (3★); UE60 chỉ cần khi đua top FRR/raid Elastic.,"Tiphareth (Final Restriction Release), raid giáp Elastic","Gacha.gg, Blue-utils.me, Game8 JP"
+75,Rio (Armed),S,Done (S),Striker,Dealer,Explosive,2,2,UE40 (2★),1500,Cao (lên 3★ nếu đua top),chưa rõ,Địa hình lên SS (tùy chọn),Không ưu tiên,DPS Explosive đơn mục tiêu 4 cost + debuff tăng damage hiệu quả. UE40 tăng mạnh sát thương.,chưa rõ,DPS Explosive đơn mục tiêu 4 cost kèm debuff tăng damage hiệu quả; UE40 mở Passive+ tăng mạnh sát thương EX.,Dừng ở UE40 (2★) (lên UE50 nếu dùng làm carry chính giáp Light).,Các raid đơn mục tiêu giáp Light,"Blue-utils.me, Namu.wiki, Game8 JP"
+76,Sakurako (Pop Idol),S,Done (S),Striker,Support,Explosive,0,2,UE40 (2★),1500,Cao (tối thiểu 3★),+1900 Buff Retention + 26.6% ATK,Không cần UE50,Không ưu tiên,"Buffer Crit cho đội Special (Geburah, Gregorius). UE40 mở Buff Retention (+1900) kéo dài uptime buff.","+1900 Buff Retention, +26.6% ATK",EX buff tỉ lệ chí mạng cho bản thân và Special; +1900 Buff Retention ở UE40 kéo dài thời gian buff Crit rất hữu ích cho Geburah/Gregorius.,Dừng ở UE40 (2★) vì UE50 không kéo dài thêm buff.,"Geburah, Gregorius, Joint Firing Drill","BlueArchive.gg, Game8 JP"
+77,Satsuki,S,Done (S),Special,Dealer,Explosive,0,2,UE40 (2★),1500,Trung bình (nếu dùng chính Geburah),+3800 Crit DMG + 26.6% Crit DMG,Không cần UE50,Không ưu tiên,Special DPS Explosive đơn mục tiêu cho Geburah; UE40 cộng +3800 Crit DMG để đủ ngưỡng sát thương.,"+3800 Crit DMG, +26.6% Crit DMG",Special DPS Explosive đơn mục tiêu chuyên trị Geburah; +3800 Crit DMG ở UE40 giúp đạt ngưỡng sát thương.,Dừng ở UE40 (2★) vì phạm vi dùng hẹp (chủ yếu Geburah).,Geburah (giáp Light),"BlueArchive.gg, Gacha.gg"
+78,Sena (Casual),S,Done (S),Striker,Healer,Sonic,0,1,UE30 (1★),900,Trung bình (Kurokage),+1637 Healing + 26.6% ATK,Không cần UE50,Không ưu tiên,"Healer Kurokage hồi máu liên tục vùng rộng. UE30 đủ lượng heal, lên UE40 nếu cần +1637 Healing.","+1637 Healing, +26.6% ATK",Healer hồi máu liên tục vùng rộng cho Kurokage; UE30 đủ lượng hồi máu cơ bản.,Dừng ở UE30 (1★) (lên UE40 lấy +1637 Healing nếu vẫn thiếu heal ở Kurokage Torment).,Kurokage (giáp Elastic),"BlueArchive.gg, Game8 JP"
+79,Shizuko (Swimsuit),S,Done (S),Special,Support,Mystic,0,1,UE30 (1★),900,Thấp (học sinh sự kiện miễn phí),+1333 Healing + 26.6% Healing,Không cần,Không ưu tiên,Học sinh event miễn phí; UE30 từ mảnh event đủ tạo khiên & dời đội ở Goz/ShiroKuro.,"+1333 Healing, +26.6% Healing",Học sinh sự kiện miễn phí; mảnh event giúp lên UE30–UE40 tăng lượng khiên dời đội và buff ATK.,"Dừng ở UE30 (1★) (hoặc cao hơn nếu có sẵn mảnh event miễn phí, không tiêu Eligma).","Goz, ShiroKuro, Hovercraft","BlueArchive.gg, Game8 JP"
+80,Shun,S,Done (S),Striker,Dealer,Explosive,1,2,UE40 (2★),1500,Cao (chuyên PvP),+735 ATK + 26.6% ATK,Không cần UE50,Không ưu tiên,Top meta PvP (BS +3.8 cost đầu trận). UE40 cộng +735 ATK bắn tỉa hàng sau.,"+735 ATK, +26.6% ATK",BS cho +3.8 cost đầu trận và EX bắn tỉa hàng sau; +735 ATK ở UE40 giúp one-shot DPS địch ở PvP.,Dừng ở UE40 (2★) vì UE50 quá tốn Eligma cho một nhân vật chủ yếu dùng ở PvP.,"PvP (Tactical Challenge), Kaiten tốc độ","BlueArchive.gg, Game8 JP"
+81,Toki,S,Done (S),Striker,Dealer,Explosive,0,1,UE30 (1★),900,Thấp (dễ bị D.Hina thay thế),+529 ATK + 26.6% ATK,Không cần,Không ưu tiên,"DPS Explosive xuyên DEF (Hieronymus), nhưng hiện ít dùng; không nên tốn nhiều Eligma.","+529 ATK, +26.6% ATK","Nếu dùng đánh Hieronymus ở đội 2, UE30 (1★) bổ sung thêm ATK.",Dừng ở UE30 (1★) (hoặc 3★) vì đã bị D.Hina vượt xa ở hầu hết nội dung Explosive.,Hieronymus Urban (đội phụ),"BlueArchive.gg, Game8 JP"
+82,Tomoe (Qipao),S,Done (S),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),+1322 Healing + 26.6% Healing,Không cần,Không ưu tiên,EX kéo 5 mục tiêu + buff/debuff ATK chạy tốt từ 3★; UE40 chỉ cộng +1322 Healing.,"+1322 Healing, +26.6% Healing","Nếu lên UE, chỉ tăng +1322 Healing và chút stat chuyển.",Dừng ở 3★ (0 Eligma) vì EX kéo 5 mục tiêu + buff/debuff ATK chạy chuẩn từ 3★ và UE40 không có Buff Retention.,Các raid/JFD cần gom quái + buff/debuff ATK,"Gacha.gg, BlueArchive.gg"
+83,Tsubaki,S,Done (S),Striker,Tank,Piercing,3,2,UE40 (2★),1500,Cao (dễ farm Hard / 2★),+2660 ATK SPD + 26.6% DEF,Không cần UE50,Không ưu tiên,"Tank né tránh dùng mọi nơi, học sinh 2★ dễ lên sao. UE40 bằng mảnh farm giúp trụ vững ở PvP & Raid.","+2660 ATK SPD, +26.6% DEF","Tank né tránh dùng mọi nơi, học sinh 2★ nên rất dễ nâng bằng mảnh farm Hard; UE40 tăng DEF/HP giúp trụ cực lâu.",Dừng ở UE40 (2★) vì tank không cần UE50 nâng địa hình tấn công.,"PvP, Hod (CC), Perorodzilla, Map & JFD","BlueArchive.gg, Game8 JP"
+84,Ui,S,Done (S),Striker,Support,Explosive,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),+190 Crit + 26.6% Crit,Không cần,Không ưu tiên,EX giảm nửa cost hoạt động y hệt ở 3★; UE40 chỉ cộng +190 Crit (không có Buff Retention) nên giữ 3★.,"+190 Crit, +26.6% Crit","Nếu lên UE, chỉ tăng thêm +190 Crit và chút HP cho bản thân.",Dừng ở 3★ (0 Eligma) vì EX giảm nửa cost hoạt động giống hệt ở 3★ và UE40 không có Buff Retention.,Mọi raid đi cùng DPS EX đắt (đội 1 hoặc đội 2),"BlueArchive.gg, Game8 JP"
+85,Yakumo,S,Done (S),Special,Support,Explosive,0,2,UE40 (2★),1500,Cao (Special; tối thiểu 3★),+1900 Buff Retention + CC Power,Urban S → SS,Không ưu tiên,"EX gom 5 địch + choáng, BS buff Crit DMG. UE40 mở Buff Retention (+1900) kéo dài buff Crit DMG.","+1900 Buff Retention, CC Power (chưa rõ %)","EX gom 5 địch + choáng, BS buff Crit DMG cho DPS cao nhất; UE40 (+1900 Buff Retention) kéo dài thời gian buff Crit DMG từ BS.",Dừng ở UE40 (2★) vì UE50 không tăng Buff Retention.,"Các nội dung cần gom quái, CC và buff Crit DMG","BlueArchive.gg, Gacha.gg"
+86,Yuuka (Pajamas),S,Done (S),Striker,Tank,Explosive,0,1,UE30 (1★),900,Trung bình,+1900 Debuff Retention + 26.6% Max HP,Không cần UE50,Không ưu tiên,Tank giảm DEF mạnh lên giáp Light. UE30 đủ trụ sân; nếu cần kéo dài debuff giáp Light thì lên UE40.,"+1900 Debuff Retention, +26.6% Max HP","Tank giảm DEF rất mạnh lên địch giáp Light; UE30 đủ trụ sân, còn UE40 thêm +1900 Debuff Retention nếu cần kéo dài thời gian giảm DEF.",Dừng ở UE30 (1★) để tiết kiệm Eligma (chỉ lên UE40 khi TL yêu cầu giữ debuff DEF lâu hơn).,"Các raid giáp Light cần tank giảm DEF (Hieronymus, Kaiten)","BlueArchive.gg, Game8 JP"
+87,Yuuka (Track),S,Done (S),Striker,Tank,Mystic,0,2,UE40 (2★),1500,Trung bình–Cao (tối thiểu 1★),+1150 Healing + 26.6% ATK SPD,Không cần UE50,Không ưu tiên,"Tank dời đội + khiên dày (Goz, ShiroKuro). UE30–UE40 tăng HP/khiên trụ vững ở Torment.","+1150 Healing, +26.6% ATK SPD",Tank dời cả đội và cấp khiên dày; UE30–UE40 tăng HP và +1150 Healing giúp trụ vững ở Goz/ShiroKuro Torment.,Dừng ở UE40 (2★) vì tank dời vị trí không cần UE50.,"Goz, ShiroKuro, Hovercraft","Gacha.gg, Game8 JP"
+88,Yuzu (Armed),S,Done (S),Special,Support,Mystic,0,0,Chưa UE (3★),0,Thấp (tiết kiệm Eligma),chưa rõ (gốc +26.6% ATK),Không cần,Không ưu tiên,Special giảm 50% cost EX 3 lần + giảm kháng Crit; cơ chế hỗ trợ chạy chuẩn từ 3★.,chưa rõ (gốc +26.6% ATK),"Nếu lên UE, chỉ tăng thêm stat chuyển nhỏ cho Striker.",Dừng ở 3★ (0 Eligma) vì EX giảm 50% cost 3 lần + BS giảm kháng Crit hoạt động chuẩn từ 3★.,Các raid cần giảm cost EX ở slot Special,"BlueArchive.gg, Gacha.gg, Fandom"
+89,Akane,A,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+90,Akane (School),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+91,Ako (Dress),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+92,Anna,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+93,Aoba,A,Skip (A/B-C),Striker,Tank,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+94,Aru (New Year),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+95,Asuna (School),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+96,Ayane (Swimsuit),A,Skip (A/B-C),Special,Tactical Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+97,Azusa,A,Skip (A/B-C),Striker,Dealer,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+98,Chiaki,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+99,Chiaki (Swimsuit),A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+100,Chise (Swimsuit),A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+101,Eimi,A,Skip (A/B-C),Striker,Tank,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+102,Eimi (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+103,Eri,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+104,Erika,A,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+105,Erina,A,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+106,Fubuki (Swimsuit),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+107,Hanako,A,Skip (A/B-C),Special,Healer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+108,Haruna (New Year),A,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+109,Hina,A,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+110,Hinata,A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+111,Hiyori (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+112,Ibuki,A,Skip (A/B-C),Striker,Support,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+113,Iroha,A,Skip (A/B-C),Special,Tactical Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+114,Juri (Part-Timer),A,Skip (A/B-C),Striker,Tank,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+115,Kaede,A,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+116,Karin (School),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+117,Kasumi,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+118,Kasumi (Swimsuit),A,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+119,Kayoko,A,Skip (A/B-C),Striker,Support,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+120,Kayoko (Dress),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+121,Kazusa,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+122,Kikyou,A,Skip (A/B-C),Striker,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+123,Kirino (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+124,Koharu (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+125,Konoka,A,Skip (A/B-C),Striker,Tank,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+126,Kotama (Camp),A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+127,Koyuki (Pajamas),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+128,Maki (Camp),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+129,Marina,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+130,Marina (Qipao),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+131,Meru,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+132,Mimori (Swimsuit),A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+133,Minori,A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+134,Miyako,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+135,Miyako (Swimsuit),A,Skip (A/B-C),Striker,Tank,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+136,Miyo,A,Skip (A/B-C),Striker,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+137,Miyu,A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+138,Miyu (Swimsuit),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+139,Momoi,A,Skip (A/B-C),Striker,Dealer,Piercing,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+140,Momoi (Maid),A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+141,Mutsuki (Dress),A,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+142,Natsu,A,Skip (A/B-C),Striker,Tank,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+143,Natsu (Band),A,Skip (A/B-C),Striker,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+144,Neru,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+145,Neru (Bunny),A,Skip (A/B-C),Striker,Tank,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+146,Niya,A,Skip (A/B-C),Special,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+147,Noa,A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+148,Nodoka (Hot Spring),A,Skip (A/B-C),Special,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+149,Nonomi (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+150,Otogi,A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+151,Pina (Guide),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+152,Rabu,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+153,Rana,A,Skip (A/B-C),Special,Tactical Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+154,Rei,A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+155,Reijo,A,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+156,Reisa,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+157,Rena,A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+158,Ritsu,A,Skip (A/B-C),Special,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+159,Saki,A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+160,Saki (Swimsuit),A,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+161,Sakurako,A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+162,Saori (Dress),A,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+163,Saori (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+164,Saten Ruiko,A,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+165,Serina,A,Skip (A/B-C),Special,Healer,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+166,Shigure (Hot Spring),A,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+167,Sumire (Part-Timer),A,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+168,Takane,A,Skip (A/B-C),Striker,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+169,Toki (Armed),A,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+170,Toki (Bunny),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+171,Tomoe,A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+172,Tsukuyo,A,Skip (A/B-C),Striker,Tank,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+173,Tsukuyo (Dress),A,Skip (A/B-C),Striker,Tank,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+174,Tsumugi,A,Skip (A/B-C),Striker,Tank,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+175,Ui (Swimsuit),A,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+176,Utaha,A,Skip (A/B-C),Special,Dealer,Piercing,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+177,Yoshimi (Band),A,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+178,Yukari (Swimsuit),A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+179,Yuuka,A,Skip (A/B-C),Striker,Tank,Explosive,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+180,Yuzu,A,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+181,Yuzu (Maid),A,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+182,Airi,B-C,Skip (A/B-C),Special,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+183,Airi (Band),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+184,Akane (Bunny),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+185,Akari,B-C,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+186,Aris,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+187,Asuna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+188,Asuna (Bunny),B-C,Skip (A/B-C),Striker,Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+189,Ayane,B-C,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+190,Azusa (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+191,Cherino (Hot Spring),B-C,Skip (A/B-C),Special,Tactical Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+192,Chihiro,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+193,Chinatsu,B-C,Skip (A/B-C),Special,Healer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+194,Chinatsu (Hot Spring),B-C,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+195,Chise,B-C,Skip (A/B-C),Striker,Dealer,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+196,Fubuki,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+197,Fuuka,B-C,Skip (A/B-C),Special,Healer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+198,Hanae,B-C,Skip (A/B-C),Special,Healer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+199,Hanae (Christmas),B-C,Skip (A/B-C),Special,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+200,Hare,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+201,Haruka,B-C,Skip (A/B-C),Striker,Tank,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+202,Haruna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+203,Haruna (Track),B-C,Skip (A/B-C),Special,Healer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+204,Hasumi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+205,Hasumi (Track),B-C,Skip (A/B-C),Striker,Dealer,Mystic,3,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+206,Hatsune Miku,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+207,Hibiki (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+208,Hifumi,B-C,Skip (A/B-C),Striker,Support,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+209,Hifumi (Swimsuit),B-C,Skip (A/B-C),Special,Tactical Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+210,Hina (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+211,Hinata (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+212,Hiyori,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+213,Hoshino,B-C,Skip (A/B-C),Striker,Tank,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+214,Ichika,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+215,Ichika (Swimsuit),B-C,Skip (A/B-C),Special,Support,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+216,Iori (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+217,Izumi,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+218,Izumi (New Year),B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+219,Izumi (Swimsuit),B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+220,Izuna,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+221,Junko,B-C,Skip (A/B-C),Striker,Dealer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+222,Junko (New Year),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+223,Juri,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+224,Kaho,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+225,Kanna,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+226,Karin,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+227,Karin (Bunny),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+228,Kirara,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+229,Kirino,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+230,Kotori,B-C,Skip (A/B-C),Striker,Support,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+231,Kotori (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+232,Koyuki,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+233,Mari,B-C,Skip (A/B-C),Special,Support,Mystic,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+234,Mari (Track),B-C,Skip (A/B-C),Striker,Healer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+235,Mashiro,B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+236,Mashiro (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+237,Megu,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+238,Michiru,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+239,Midori,B-C,Skip (A/B-C),Striker,Dealer,Piercing,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+240,Mimori,B-C,Skip (A/B-C),Striker,Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+241,Mina,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+242,Mine (Pop Idol),B-C,Skip (A/B-C),Striker,Tank,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+243,Misaka Mikoto,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+244,Misaki,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+245,Moe,B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+246,Moe (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+247,Momiji,B-C,Skip (A/B-C),Striker,Dealer,Sonic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+248,Mutsuki,B-C,Skip (A/B-C),Striker,Dealer,Explosive,2,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+249,Nagusa,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+250,Nodoka,B-C,Skip (A/B-C),Special,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+251,Nonomi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+252,Pina,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+253,Renge,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+254,Renge (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+255,Rumi,B-C,Skip (A/B-C),Striker,Healer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+256,Saori,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+257,Saya,B-C,Skip (A/B-C),Special,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+258,Saya (Casual),B-C,Skip (A/B-C),Special,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+259,Sena,B-C,Skip (A/B-C),Special,Tactical Support,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+260,Serika,B-C,Skip (A/B-C),Striker,Dealer,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+261,Serika (New Year),B-C,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+262,Serika (Swimsuit),B-C,Skip (A/B-C),Special,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+263,Serina (Christmas),B-C,Skip (A/B-C),Striker,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+264,Shigure,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+265,Shimiko,B-C,Skip (A/B-C),Special,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+266,Shiroko,B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+267,Shiroko (Cycling),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+268,Shizuko,B-C,Skip (A/B-C),Special,Support,Mystic,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+269,Shokuhou Misaki,B-C,Skip (A/B-C),Striker,Support,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+270,Shun (Small),B-C,Skip (A/B-C),Striker,Dealer,Explosive,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+271,Shun (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+272,Shunling (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+273,Subaru,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+274,Sumire,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+275,Suzumi,B-C,Skip (A/B-C),Striker,Support,Explosive,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+276,Tsubaki (Guide),B-C,Skip (A/B-C),Special,Support,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+277,Tsurugi,B-C,Skip (A/B-C),Striker,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+278,Tsurugi (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+279,Umika,B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+280,Utaha (Cheer Squad),B-C,Skip (A/B-C),Striker,Dealer,Mystic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+281,Wakamo (Swimsuit),B-C,Skip (A/B-C),Striker,Dealer,Piercing,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+282,Yoshimi,B-C,Skip (A/B-C),Special,Dealer,Piercing,1,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
+283,Yukari,B-C,Skip (A/B-C),Striker,Dealer,Sonic,0,,,,Ngoài phạm vi (chỉ cập nhật SS+ → S),,,,,,,,,
