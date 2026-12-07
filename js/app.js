@@ -3416,94 +3416,73 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // Esc closes the popup first (capture phase, before the page's own Esc = back to the lobby)
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();close();}},true);
 })();
-// ===== Background Music (BGM) per screen + quick mute + volume slider (default 50%) + voice ducking (to 10% at 50%) =====
+
+// ===== INTRO / TERMS (first visit, one-time; index.html #tos, css "INTRO / TERMS") =====
+// Gate: scroll the terms body to the end -> tick agree -> slide to unlock. State is saved in localStorage so it shows once.
 (function(){
- const ctl=document.getElementById('bgmCtl'),btn=document.getElementById('bgmBtn'),rng=document.getElementById('bgmVol'),pct=document.getElementById('bgmPct');
- if(!ctl||!btn||!rng||!pct)return;
- const TR={
-  home:'BGM/Track_337_KARUT_Step_by_Step_(Night_Arrange).ogg.mp3',
-  's-task':'BGM/Track_14_KARUT_Step_by_Step.ogg.mp3',
-  's-banner':'BGM/Track_11_KARUT_Connected_Sky(Night_Arrange)ogg.mp3',
-  's-stu':'BGM/Track_25_Mitsukiyo_Future_Bossa.ogg.mp3',
-  's-ue':'BGM/Track_33_Nor_Vivid_Night.ogg.mp3',
-  's-pvp':'BGM/Track_61_Mitsukiyo_Rolling_beat.ogg.mp3',
-  's-jfd':'BGM/Track_107_Nor_NERINERI_CHALLENGE.ogg.mp3',
-  's-frr':'BGM/Track_219_KARUT_Our_Oath.ogg.mp3'
- };
- const TA_TR='BGM/Track_65_KARUT_Accelerator.ogg.mp3',GA_TR='BGM/Track_129_KARUT_Let_me_think_about_it.ogg.mp3';
- const raidTrack=()=>{const now=new Date(),ta=pick('TA',now),ga=pick('GA',now);
-  if(ga&&now>=ga.S&&now<=ga.E)return GA_TR;
-  if(ta&&now>=ta.S&&now<=ta.E)return TA_TR;
-  if(ta&&ga)return ta.S<=ga.S?TA_TR:GA_TR;
-  return ga?GA_TR:TA_TR;};
- let curSrc='';
- const trackFor=id=>id==='s-raid'?raidTrack():(TR[id]||curSrc||TR.home);
- const NA=window.__NativeAudio||window.Audio,au=new NA();au.loop=true;au.preload='auto';
- // saved through LS (JSON): numbers keep the same text as the old raw values ("50", "1"), so old saves still read
- let vol=Math.max(0,Math.min(100,+LS.get('ba_bgm_vol',50)));
- if(!Number.isFinite(vol))vol=50;
- let muted=+LS.get('ba_bgm_mute',0)===1;
- let raf=0,needTap=false;
- // iPhone / iPad Safari ignore <audio>.volume (it stays 100%), so the 50% default and the 10% duck did nothing there. When the
- // browser locks it, the music is routed through a Web Audio gain node (made on the first tap, the only moment iOS allows it);
- // audioSession 'playback' keeps it audible with the silent switch on, like a plain <audio>.
- // newer iOS reads the value back as set yet still plays at 100%, so iPhone / iPad (iPadOS reports as a Mac with touch) always
- // take the gain route; other browsers only when the read-back test shows the lock
- const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const volLocked=iOS||(()=>{const t=new NA();t.volume=.5;return t.volume!==.5;})();
- let ac=null,gn=null;
- const gainOn=()=>{if(!volLocked)return;
-  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-   try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new C();gn=ac.createGain();gn.gain.value=targetVol();
-    ac.createMediaElementSource(au).connect(gn).connect(ac.destination);}catch(e){ac=gn=null;return;}}
-  if(ac.state!=='running')ac.resume().catch(()=>{});};
- const getV=()=>gn?gn.gain.value:au.volume;
- const setV=v=>{if(gn)gn.gain.value=v;else au.volume=v;};
- const talking=()=>[...MEDIA].some(a=>!a.paused&&!a.ended&&!a.__hid&&a.src&&!a.src.startsWith('data:'));
- const targetVol=()=>muted?0:(vol/100)*(talking()?0.2:1);
- const ramp=(to,ms=220)=>{cancelAnimationFrame(raf);const from=getV(),t0=performance.now();
-  if(document.hidden||ms<=0||Math.abs(to-from)<0.005){setV(to);return;}
-  const step=t=>{const k=Math.min(1,(t-t0)/ms);setV(from+(to-from)*k);if(k<1)raf=requestAnimationFrame(step);};
-  raf=requestAnimationFrame(step);};
- const syncUI=()=>{const isMute=muted||vol===0;
-  ctl.classList.toggle('muted',isMute);
-  ctl.classList.toggle('playing',!isMute&&!au.paused);
-  btn.setAttribute('aria-pressed',isMute?'false':'true');
-  rng.value=String(vol);pct.textContent=vol+'%';};
- const tryPlay=()=>{if(muted||vol===0||document.hidden){au.pause();syncUI();return;}
-  setV(targetVol());
-  const p=au.play();
-  if(p&&p.then)p.then(()=>{needTap=false;syncUI();},()=>{needTap=true;syncUI();});
-  else syncUI();};
- ['play','pause','ended'].forEach(ev=>au.addEventListener(ev,syncUI));
- window.__bgmDuck=()=>{if(!muted&&!au.paused)ramp(targetVol(),200);};
- // file names must match BGM/ exactly; no spaces (a space broke Track_11 / Track_107 in the preview, 02/12).
- // A file that fails to load is named in the console.
- au.addEventListener('error',()=>console.warn('BGM failed to load:',curSrc,au.error&&au.error.code));
- window.__bgmSync=id=>{const src=trackFor(id);if(src===curSrc){if(!muted&&au.paused&&!needTap)tryPlay();return;}
-  curSrc=src;au.src=src;tryPlay();};
- btn.addEventListener('click',()=>{if(skipClick){skipClick=0;return;}
-  muted=!muted;if(!muted&&vol===0){vol=50;LS.set('ba_bgm_vol',50);}
-  LS.set('ba_bgm_mute',muted?1:0);
-  if(muted){au.pause();syncUI();}else tryPlay();});
- rng.addEventListener('input',()=>{vol=+rng.value;LS.set('ba_bgm_vol',vol);
-  if(vol>0&&muted){muted=false;LS.set('ba_bgm_mute',0);}
-  if(vol===0)au.pause();else if(au.paused)tryPlay();else setV(targetVol());
-  syncUI();});
- // mobile one-handed: long-press (~350ms) opens the horizontal volume slider; tapping outside closes it
- let lp=0,skipClick=0;
- btn.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;
-  lp=setTimeout(()=>{lp=0;skipClick=1;ctl.classList.toggle('open');},350);},{passive:true});
- ['pointerup','pointercancel','pointermove'].forEach(ev=>btn.addEventListener(ev,()=>{if(lp){clearTimeout(lp);lp=0;}},{passive:true}));
- document.addEventListener('pointerdown',e=>{if(!ctl.contains(e.target))ctl.classList.remove('open');},{passive:true});
- // unlock autoplay on first user interaction anywhere on the page (and, where volume is locked, build / wake the gain node)
- const unlock=e=>{if(e.type!=='pointerdown')gainOn();if(needTap&&!muted&&vol>0&&!document.hidden)tryPlay();};
- ['pointerdown','touchend','keydown','click'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
- document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause();syncUI();}else{if(ac)gainOn();if(!muted&&vol>0&&!needTap)tryPlay();}});
- // safety net in case a voice clip finishes without firing pause/ended
- setInterval(()=>{if(!muted&&!au.paused&&MEDIA.size)window.__bgmDuck();},450);
- syncUI();
- window.__bgmSync(window.__scr||'home');
+  const K='ba_terms_v1',box=document.getElementById('tos');if(!box)return;
+  let seen=false;try{seen=localStorage.getItem(K)==='1';}catch(_){}
+  if(seen){box.remove();return;}
+
+  const body=document.getElementById('tosBody'),hint=document.getElementById('tosHint'),agree=document.getElementById('tosAgree'),
+    aw=document.getElementById('tosAgreeWrap'),slide=document.getElementById('tosSlide'),track=document.getElementById('tosTrack'),
+    fill=document.getElementById('tosFill'),knob=document.getElementById('tosKnob'),note=document.getElementById('tosSlideNote');
+  let read=false,drag=null,busy=false;
+
+  box.hidden=false;box.classList.add('on');document.body.classList.add('tos-lock');
+
+  const atEnd=()=>body.scrollTop+body.clientHeight>=body.scrollHeight-24;
+  const markRead=()=>{if(read)return;read=true;agree.disabled=false;aw.classList.remove('lock');
+    hint.classList.add('ok');hint.innerHTML='<span class="tos-hint-dot" aria-hidden="true"></span>Đã đọc hết nội dung. Bạn có thể đồng ý điều khoản.';sync();};
+  const sync=()=>{const ready=read&&agree.checked&&!busy;
+    slide.classList.toggle('ready',ready);slide.classList.toggle('lock',!ready);
+    knob.disabled=!ready;knob.setAttribute('aria-disabled',ready?'false':'true');slide.setAttribute('aria-disabled',ready?'false':'true');
+    note.textContent=busy?'Đang vào sảnh...':ready?'Giữ và kéo sang phải':(read?'Tick đồng ý để tiếp tục':'Cuộn xuống hết để tiếp tục');};
+
+  // scroll gate: only unlock after the user reaches the end
+  const check=()=>{if(atEnd())markRead();};
+  body.addEventListener('scroll',check,{passive:true});
+  addEventListener('resize',check);
+  aw.classList.add('lock');sync();
+  // content may already fit (no scroll); re-check after layout/fonts settle
+  requestAnimationFrame(()=>{check();setTimeout(check,120);setTimeout(check,500);});
+
+  agree.addEventListener('change',()=>{if(!read){agree.checked=false;return;}if(!agree.checked&&drag==null){setX(0);}sync();});
+
+  // slide to unlock (mouse/touch/pointer). Only active when read + agreed.
+  const maxX=()=>Math.max(0,track.clientWidth-knob.offsetWidth-8);
+  const setX=x=>{const m=maxX();const v=Math.max(0,Math.min(m,x));knob.style.transform='translateX('+v+'px)';fill.style.width=(v+knob.offsetWidth/2+4)+'px';return m>0&&v>=m*0.92;};
+  const reset=()=>{knob.style.transition=fill.style.transition='transform .22s ease,width .22s ease';setX(0);
+    setTimeout(()=>{knob.style.transition=fill.style.transition='';},230);};
+  const done=()=>{if(busy)return;busy=true;sync();slide.classList.add('done');note.textContent='Đang mở sảnh...';
+    knob.style.transition=fill.style.transition='transform .12s ease,width .12s ease';setX(maxX());
+    try{localStorage.setItem(K,'1');}catch(_){}
+    setTimeout(()=>{box.classList.add('hide');document.body.classList.remove('tos-lock');
+      setTimeout(()=>{box.remove();},260);},220);};
+
+  knob.addEventListener('pointerdown',e=>{if(knob.disabled||busy)return;drag={id:e.pointerId,startX:e.clientX,base:parseFloat((knob.style.transform.match(/-?[\d.]+/)||[0])[0])||0};
+    knob.setPointerCapture(e.pointerId);knob.style.transition=fill.style.transition='';e.preventDefault();});
+  knob.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const hit=setX(drag.base+(e.clientX-drag.startX));if(hit){drag=null;done();}});
+  const cancel=e=>{if(!drag|| (e&&e.pointerId!==undefined&&e.pointerId!==drag.id))return;drag=null;if(!busy)reset();};
+  knob.addEventListener('pointerup',cancel);knob.addEventListener('pointercancel',cancel);knob.addEventListener('lostpointercapture',cancel);
+  // keyboard fallback for accessibility (Enter/Space activates when unlocked)
+  knob.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!knob.disabled&&!busy){e.preventDefault();done();}});
+  knob.addEventListener('click',e=>{if(!knob.disabled&&!busy&&!drag){e.preventDefault();done();}});
+
+  // prevent Esc / focus leaving from bypassing the gate
+  box.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}
+    if(e.key==='Tab'){
+      const f=[...box.querySelectorAll('input:not([disabled]),button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>n.offsetParent!==null);
+      if(!f.length){e.preventDefault();body.focus();return;}
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  document.addEventListener('focusin',e=>{if(box.isConnected&&!box.hidden&&!box.contains(e.target)){(agree.disabled?body:agree).focus({preventScroll:true});}});
+  // initial focus to the readable content
+  setTimeout(()=>{try{body.focus({preventScroll:true});}catch(_){}},60);
 })();
 // ===== "Kế hoạch UE của bạn" (owner 07/12/2026): a card at the top of the Kế hoạch UE screen, built ONLY from the visitor's
 // roster (OWN = owned + UE, rget = stars). For every owned student of tier SS+ / SS / S whose UE is below the suggested stop:

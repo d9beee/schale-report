@@ -31,7 +31,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1-clog1-hud2-bx8-uep1-myue1-mob5">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1-sp42d-hd1-clog1-hud2-bx8-uep1-myue1-mob5-tos3">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -560,6 +560,70 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="hpop" id="hpop" role="dialog" aria-label="Hướng dẫn"><h4 id="hpopT"></h4><ul id="hpopB"></ul></div>
 <button class="hud-tg" id="hudTg" type="button" aria-label="Ẩn các ô chức năng để ngắm học sinh" title="Ẩn / hiện các ô chức năng">›</button>
 
+<!-- First-visit intro + terms (js/app.js "INTRO / TERMS" block). Shown once; saved in localStorage ba_terms. -->
+<div class="tos" id="tos" role="dialog" aria-modal="true" aria-labelledby="tosT" aria-describedby="tosDesc" hidden>
+  <div class="tos-box">
+    <div class="tos-hd">
+      <p class="tos-ey">TRƯỚC KHI VÀO SCHALE</p>
+      <h2 class="tos-t" id="tosT">Chào mừng đến Schale Report</h2>
+      <p class="tos-sub" id="tosDesc">Dự án fan-made dành cho cộng đồng Blue Archive Việt Nam.</p>
+    </div>
+    <div class="tos-body" id="tosBody" tabindex="0" aria-label="Nội dung giới thiệu và điều khoản, cuộn xuống để đọc hết">
+      <section class="tos-sec">
+        <h3><span class="tos-n">1</span>Schale Report là gì?</h3>
+        <p>Schale Report là trang web do fan thực hiện, hướng tới cộng đồng Blue Archive Việt Nam. Trang được tạo ra để hỗ trợ cả người mới lẫn các Sensei đã chơi lâu có thể nắm nhanh những thông tin quan trọng ở máy chủ Global, như banner, Total Assault / Grand Assault, Final Restriction Release (FRR) và Joint Firing Drill (JFD).</p>
+      </section>
+      <section class="tos-sec">
+        <h3><span class="tos-n">2</span>Lưu ý quan trọng</h3>
+        <ul class="tos-list">
+          <li>Schale Report được xây dựng và cập nhật với sự đồng hành của AI, nên vẫn có thể có sai sót trong việc kiểm duyệt nội dung cũng như chuyên môn/dữ liệu.</li>
+          <li>Hãy xem Schale Report là <b>nguồn tham khảo thứ 2</b>. Trước khi quyết định dùng các tài nguyên quý như Pyroxene, Eligma, vé tuyển dụng hay phiếu tuyển chọn, bạn nên đối chiếu thêm với nguồn chính thức hoặc các nguồn cộng đồng khác.</li>
+        </ul>
+      </section>
+      <section class="tos-sec">
+        <h3><span class="tos-n">3</span>Bản quyền</h3>
+        <ul class="tos-list">
+          <li><b>Code, nội dung tiếng Việt và cách sắp xếp UI/UX</b> của Schale Report thuộc về <b>d9beee</b>.</li>
+          <li><b>Blue Archive</b> cùng hình ảnh, dữ liệu và tài nguyên liên quan thuộc về <b>NEXON Games, Yostar</b> và các chủ sở hữu tương ứng.</li>
+          <li>Schale Report là dự án fan-made, <b>không có liên kết chính thức</b> với NEXON Games hay Yostar.</li>
+        </ul>
+      </section>
+      <section class="tos-sec">
+        <h3><span class="tos-n">4</span>Nguồn tham khảo</h3>
+        <p>Nội dung trên trang được tổng hợp và đối chiếu từ nhiều nguồn tham khảo khác nhau. Mục xem chi tiết từng nguồn sẽ được bổ sung sau.</p>
+      </section>
+      <section class="tos-sec">
+        <h3><span class="tos-n">5</span>Điều khoản sử dụng</h3>
+        <ul class="tos-list">
+          <li>Khi sử dụng trang, bạn tự chịu trách nhiệm với quyết định của mình dựa trên thông tin được cung cấp.</li>
+          <li>Nội dung trên trang có thể thay đổi, chưa đầy đủ hoặc cập nhật chậm hơn thực tế mà không cần báo trước.</li>
+          <li>Trang có thể lưu một số dữ liệu cục bộ trên trình duyệt của bạn (ví dụ: trạng thái đã đọc điều khoản, cài đặt giao diện, roster) để hoạt động đúng như bạn đã chọn.</li>
+        </ul>
+      </section>
+      <p class="tos-end" id="tosEnd" aria-hidden="true">— Hết nội dung —</p>
+    </div>
+    <div class="tos-foot">
+      <p class="tos-hint" id="tosHint" aria-live="polite"><span class="tos-hint-dot" aria-hidden="true"></span>Cuộn xuống hết để tiếp tục.</p>
+      <label class="tos-agree" id="tosAgreeWrap">
+        <input type="checkbox" id="tosAgree" disabled>
+        <span class="tos-check" aria-hidden="true"></span>
+        <span class="tos-agree-t">Mình đã đọc, hiểu và đồng ý với nội dung trên.</span>
+      </label>
+      <div class="tos-slide" id="tosSlide" aria-label="Trượt để vào sảnh" aria-disabled="true">
+        <div class="tos-track" id="tosTrack">
+          <div class="tos-fill" id="tosFill"></div>
+          <span class="tos-track-t" id="tosTrackT"><span class="tos-arr" aria-hidden="true">››</span> Trượt để vào sảnh</span>
+          <button type="button" class="tos-knob" id="tosKnob" aria-label="Trượt sang phải để vào sảnh" aria-disabled="true" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="tos-slide-note" id="tosSlideNote">Giữ và kéo sang phải</p>
+      </div>
+      <p class="tos-save">Lựa chọn này được lưu trên trình duyệt và chỉ hỏi một lần.</p>
+    </div>
+  </div>
+</div>
+
 <!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
 <div class="clog" id="clog" role="dialog" aria-modal="true" aria-labelledby="clogT">
   <div class="clog-box">
@@ -578,7 +642,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="js/app.js?v=20261207-ue2"></script>
+<script src="js/app.js?v=20261207-ue2-tos3"></script>
 <script src="js/icons.js?v=20261203-jfd1-icf1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
