@@ -1273,11 +1273,11 @@ function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n
  // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
  const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
  const evT=`<div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td>${e.n}</td><td><b>${fn(e.tot)}</b></td>${cols.map(c=>`<td>${e[c[0]]?fn(e[c[0]]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- apOpen(`<div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-pyroxene.png" alt=""><div><small>Pyroxene · dự đoán theo lịch JP</small><h4 id="apT">Banner sau sẽ có bao nhiêu Pyroxene?</h4></div></div>
+ apOpen(`<div class="pyrow"><div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-pyroxene.png" alt=""><div><small>Pyroxene · dự đoán theo lịch JP</small><h4 id="apT">Banner sau sẽ có bao nhiêu Pyroxene?</h4></div></div>
   <p class="apq">Ước tính thu thêm từ hôm nay, cộng dồn nếu không chiêu mộ gì. <span>Cập nhật: ${P.u.split('-').reverse().join('/')}</span></p>
   <div class="lsched"><div class="lsg">${rows}</div></div>
-  <h5 class="aph5">🎪 Pyroxene theo event</h5>${evT}
-  <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p>`,from);}
+  <h5 class="aph5"><img class="pyro-ev-ic" src="Icons/badge/rp-event.png" alt=""> Pyroxene theo event</h5>${evT}
+  <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p></div>`,from);}
 const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn)pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 renderBan();

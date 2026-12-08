@@ -2,6 +2,11 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 08/12/2026 · pyro4: popup Pyroxene to ra theo màn hình + bỏ emoji, dùng icon repo
+- **Vấn đề:** popup `#apop` mặc định chỉ rộng 400px nên popup pyro trên PC bị nhỏ; tiêu đề "Pyroxene theo event" còn dùng emoji 🎪 mặc định.
+- **Đã làm:** nội dung popup bọc trong `.pyrow` (marker như `.bxmtx` của bx9); khối **pyro4** cuối `css/ui.css`: PC ≥901px popup rộng `min(880px,100%)`, cao tối đa `min(92vh,900px)`, tiêu đề `--fs-xl`, hàng banner 2 cột; ≥1400px rộng `min(1060px,100%)`, 3 cột; điện thoại ≤900px popup gần full màn (`max-height:94dvh`, padding gọn), 1 cột. Emoji 🎪 thay bằng icon thật `Icons/badge/rp-event.png` (`.pyro-ev-ic` 22px) — file **có sẵn trong repo**, không cần thêm icon nào.
+- **Bẫy:** popup dùng chung `#apop` chỉ được phóng to qua `#apop:has(.pyrow)` — đừng sửa `.apb` gốc, các popup khác (khắc hệ, thẻ boss...) sẽ vỡ theo. `.lsg` trong popup phải có `!important` vì cuối file có rule `.lsg` 1 cột kèm `!important` cho màn hình khác.
+- `?v=`: `css/ui.css` và `js/app.js` thêm hậu tố `-pyro4`.
 ## 08/12/2026 · pyro3: icon Pyroxene nằm TRONG khung Upcoming Global Banners, bấm mở popup (Sensei sửa lại pyro1/pyro2)
 - **Sensei chốt lại thiết kế:** KHÔNG làm khung riêng cho pyro nữa. Icon `Icons/badge/rp-pyroxene.png` nằm ở **góc phải bên trong** khung `#banners` ("Upcoming Global Banners"), nghiêng 45°, lắc lư nhẹ, nhãn vàng hiện câu "Banner sau sẽ có bao nhiêu Pyroxene?" theo chu kỳ 9s + khi rê/focus. **Bấm vào icon → mở popup** chứa toàn bộ dự báo.
 - **Đã làm:** xóa hẳn section `#pyro` (pyro1) và khối nổi của pyro2. `#banners` thêm nút `#pyroBtn` (`.pyro-flo`); `renderPyro()` thay bằng `pyroPop(from)` dùng chung popup `#apop` qua `apOpen()` đúng mẫu DESIGN §8: đầu popup có icon + tiêu đề, dưới là 10 hàng banner (`.lsched` như cũ) + bảng Pyroxene theo event + dòng nguồn. CSS: bỏ 2 khối pyro1/pyro2, thêm khối **pyro3** cuối `css/ui.css` (icon/nhãn scoped `#banners`, `.pcum` scoped `#apop`, `.live-top` của `#banners` chừa 60px bên phải cho icon). `data/pyro.js` không đổi.
