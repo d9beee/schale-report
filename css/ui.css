@@ -2100,3 +2100,10 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
  .gwep-img{max-height:48px}
  .gbox .gid .gwep{opacity:calc(1 - var(--sh,0));max-height:calc(96px - 96px*var(--sh,0));overflow:hidden}
 }
+/* bx10 (08/12, owner): the boss icons in the season lists (.lsched: "Lich TA / GA Global sap toi" on #s-raid and
+   "Lich FRR Global sap toi" on #s-frr) sat left of the card's text column. Cause: the base .bsi rule still carries
+   margin:-3px 6px 0 -4px, a compensation from when the Boss_Icon files were wide; the owner has rescaled the icons
+   to 1:1, so the -4px left / -3px top offsets now only pull the square icon out of line (the boss strip on #teams
+   got the same centring in bxc1). Schedule rows only: no left / top offset, the icon's left edge lines up with the
+   mode line above and the date line below, and the 6px gap before the boss name stays. */
+.lsched .ls b .bsi{margin:0 6px 0 0}
