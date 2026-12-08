@@ -2165,3 +2165,17 @@ html[data-theme=dark]{--sb-t:rgba(231,233,251,.25);--sb-t-h:rgba(231,233,251,.48
 *::-webkit-scrollbar-thumb{background:var(--sb-t);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
 *::-webkit-scrollbar-thumb:hover{background:var(--sb-t-h);background-clip:padding-box}
 *::-webkit-scrollbar-corner{background:transparent}
+
+/* ===== pyro6: icon upright (0 deg, same sway) + phone placement under the topbar =====
+   Desktop keeps the in-frame corner spot, only the tilt goes: the sway keyframes are
+   redefined around 0 deg with the same 14 deg travel and 2.8s timing as the old 38-52 deg.
+   On phones the icon leaves the frame corner (it crowded the frame title): #banners gets a
+   60px top strip and the button hangs in it at the top right, right under the topbar.
+   position:fixed is NOT used: .live has backdrop-filter, which would anchor a fixed
+   button to the frame instead of the viewport. */
+#banners .pyro-ico{transform:rotate(0deg)}
+@keyframes pyroSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media (max-width:900px){
+ #banners{margin-top:60px}
+ #banners .pyro-flo{top:-56px;right:10px}
+}

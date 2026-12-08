@@ -2,6 +2,11 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 09/12/2026 · pyro6: icon Pyroxene hết nghiêng 45°, điện thoại chuyển lên dưới thanh bar
+- Sensei chốt: icon Pyroxene ở Banner Global **không nghiêng 45° nữa, về 0°** nhưng giữ nguyên lắc lư; bản điện thoại cho icon **ra khỏi góc khung, nằm góc phải trên ngay dưới thanh bar**.
+- **Đã làm:** khối `pyro6` cuối `css/ui.css` — `.pyro-ico` về `rotate(0deg)`, định nghĩa lại `@keyframes pyroSway` quanh 0° (`-7° → 7°`, biên độ 14° và nhịp 2,8s như cũ). Media ≤900px: `#banners` thêm dải trống `margin-top:60px`, nút treo vào dải đó (`top:-56px;right:10px`) — vừa hết đè tiêu đề khung, vừa đúng vị trí dưới topbar.
+- **Bẫy:** KHÔNG dùng `position:fixed` cho nút này — `.live` có `backdrop-filter` nên phần tử fixed sẽ neo theo khung `#banners` thay vì viewport, vị trí tính theo topbar sẽ sai hẳn.
+- `?v=`: `css/ui.css` thêm hậu tố `-pyro6` (JS không đổi).
 ## 09/12/2026 · scroll1: thanh cuộn mảnh theo theme cho toàn trang
 - Sensei chê thanh cuộn mặc định của Windows trong các popup/phần mới làm **to và xấu**. Kiểm tra: trang gần như chưa style scrollbar (chỉ ẩn ở `.tb-res` và dải chọn boss), còn lại toàn thanh mặc định của hệ điều hành.
 - **Đã làm:** thêm khối `scroll1` cuối `css/ui.css` áp **toàn trang một thể**: gutter 10px, track trong suốt, thumb dạng viên thuốc nổi (viền trong suốt 3px + `background-clip:padding-box`), màu lấy từ `--ink` dạng trong suốt nên tự theo theme sáng/tối (biến `--sb-t`/`--sb-t-h`, rê chuột thì đậm lên); Firefox dùng `scrollbar-width:thin` + `scrollbar-color`. Các chỗ chủ ý ẩn thanh cuộn (`.tb-res`, hàng chọn boss) có rule riêng specificity cao hơn nên vẫn ẩn như cũ.
