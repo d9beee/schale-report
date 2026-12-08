@@ -2146,3 +2146,7 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 .gstar .slot.st,.gstar .slot.sp{color:#fff;font-weight:800;border-color:transparent;border-radius:var(--r-pill);padding:1px 8px;line-height:1.6}
 .gstar .slot.st{background:#BB302E}
 .gstar .slot.sp{background:#2D69F6}
+
+/* ===== pero1: Chi tiet / Don gian toggle in boss skill popups ===== */
+#apop .bxseg{display:flex;gap:8px;margin:0 0 10px}
+#apop [data-v][hidden]{display:none!important}
