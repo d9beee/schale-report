@@ -5,6 +5,14 @@ Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của 
 ## Việc sắp làm · 10/12/2026: sửa mục PvP
 - Sensei hẹn **ngày mai 10/12/2026** sửa mục PvP (`#s-pvp`, Tactical Challenge) — chưa chốt sửa gì cụ thể, mai Sensei nói rõ khi bắt đầu. Trước khi sửa vẫn như thường lệ: đọc `DESIGN.md`, `HANDOFF.md`, `CODEMAP.md` + mục team notes liên quan trước.
 
+## Việc sắp làm · 10/12/2026: xử lý Issue #7 “Nhận góp ý và sửa lại thông tin”
+- Issue: https://github.com/d9beee/schale-report/issues/7 (mở 08/12/2026, đang open). Người góp ý nói một số thông tin trên web — nhất là **đánh giá sơ bộ** — chưa chính xác, đôi khi sai; đề xuất mở rộng người giám sát nội dung **hoặc thêm nút report ở từng hạng mục/nội dung** để ghi nhận góp ý rồi cải thiện. Sensei đã trả lời công khai trong issue: “mình sẽ fix liền nha” — mai phải xử lý.
+- Ví dụ cụ thể người góp ý chỉ ra — câu đánh giá banner **Kokoro** hiện tại: “Buffer Mystic ở slot Striker: buff EX và giảm ATK boss. Banner mở ngay trước Perorodzilla (15/12, giáp Special) nên dùng được luôn.” Ba điểm bị bắt:
+  1. **Thừa:** gọi “Buffer Mystic” — buffer thì không cần quan tâm màu đạn, trừ khi là buffer efficient.
+  2. **Thiếu:** Kokoro còn **buff sát thương đòn đánh thường** — phần quan trọng không kém trong bộ kỹ năng mà câu đánh giá không nhắc.
+  3. **Sai/tranh cãi:** Perorodzilla là đạn Mystic (xanh) — gợi ý mang Kokoro vào Peroro bị cho là **lỗi sai nghiêm trọng ở các độ khó cao hơn**, không phải “dùng được luôn”.
+- Mai làm: sửa câu đánh giá Kokoro (và rà các câu đánh giá banner tương tự nếu Sensei chốt), cân nhắc đề xuất nút report — phần này Sensei quyết làm hay không khi bắt đầu.
+
 ## 09/12/2026 · info2: icon rp-info nhỏ lại một nửa
 - Sensei xem bản info1 thấy icon `rp-info.png` **to quá mức cần thiết** → ảnh trong cả 3 chỗ (topbar, `details.qh`, `.bxq`) giảm còn **50%** kích thước nút, canh giữa như cũ; vùng bấm giữ nguyên nên bấm không khó hơn. Chỉ sửa CSS (khối info1 cuối `css/ui.css`), `app.js` không đổi.
 - `?v=`: `css/ui.css` thêm hậu tố `-info2`.
