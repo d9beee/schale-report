@@ -1312,7 +1312,11 @@ function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n
   <div class="lsched"><div class="lsg">${rows}</div></div>
   <h5 class="aph5"><img class="pyro-ev-ic" src="Icons/badge/rp-event.png" alt=""> Pyroxene theo event</h5>${evT}
   <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p></div>`,from);}
-const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn)pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
+const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn){pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
+ /* pyro7: on phones the button moves out of #banners to #s-banner so CSS can pin it fixed under the topbar */
+ const mqP=window.matchMedia('(max-width:900px)'),banSec=document.getElementById('s-banner'),banFrame=document.getElementById('banners');
+ const placeP=()=>{if(!banSec||!banFrame)return;if(mqP.matches){if(pyroBtn.parentElement!==banSec)banSec.appendChild(pyroBtn);}else if(pyroBtn.parentElement!==banFrame)banFrame.prepend(pyroBtn);};
+ placeP();if(mqP.addEventListener)mqP.addEventListener('change',placeP);else if(mqP.addListener)mqP.addListener(placeP);}
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 renderBan();
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-banner.on'))return;const now=Date.now();let flip=false;
