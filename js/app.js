@@ -1262,21 +1262,25 @@ function renderBan(){const now=new Date();banPrune(now);
  document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';}
 // Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
 // cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
-function renderPyro(){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
- const upd=document.getElementById('pyroUpd');if(upd)upd.textContent=P.u.split('-').reverse().join('/');
- document.getElementById('pyroList').innerHTML='<div class="lsg">'+P.weeks.filter(w=>w.b).slice(0,10).map(w=>
+// ===== Pyroxene forecast (pyro3): floating icon in #banners opens the shared #apop popup
+function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
+ const rows=P.weeks.filter(w=>w.b).slice(0,10).map(w=>
   `<div class="bl ls" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
    <span class="lrw"><b>${w.b}</b></span>
    <span class="ld">${dd(new Date(w.s))} → ${dd(new Date(w.e))} · +${fn(w.inc)} tuần này</span>
-   <span class="ld">≈ <span class="pcum">${fn(w.cum)}</span> cộng dồn</span></div>`).join('')+'</div>';
- // "Xem nhanh": Pyroxene per event (breakdown columns that are 0 for every event are dropped).
+   <span class="ld">≈ <span class="pcum">${fn(w.cum)}</span> cộng dồn</span></div>`).join('');
+ // Pyroxene per event (breakdown columns that are 0 for every event are dropped).
  // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
  const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
- const evT=`<h4>🎪 Pyroxene theo event</h4><div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td>${e.n}</td><td><b>${fn(e.tot)}</b></td>${cols.map(c=>`<td>${e[c[0]]?fn(e[c[0]]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- document.getElementById('pyroMore').innerHTML=evT;}
+ const evT=`<div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td>${e.n}</td><td><b>${fn(e.tot)}</b></td>${cols.map(c=>`<td>${e[c[0]]?fn(e[c[0]]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ apOpen(`<div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-pyroxene.png" alt=""><div><small>Pyroxene · dự đoán theo lịch JP</small><h4 id="apT">Banner sau sẽ có bao nhiêu Pyroxene?</h4></div></div>
+  <p class="apq">Ước tính thu thêm từ hôm nay, cộng dồn nếu không chiêu mộ gì. <span>Cập nhật: ${P.u.split('-').reverse().join('/')}</span></p>
+  <div class="lsched"><div class="lsg">${rows}</div></div>
+  <h5 class="aph5">🎪 Pyroxene theo event</h5>${evT}
+  <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p>`,from);}
+const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn)pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 renderBan();
-renderPyro();
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-banner.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#bcard .bcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
  if(flip){BSEL=null;renderBan();}},1000);

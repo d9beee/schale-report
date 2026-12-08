@@ -2108,17 +2108,15 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
    mode line above and the date line below, and the 6px gap before the boss name stays. */
 .lsched .ls b .bsi{margin:0 6px 0 0}
 
-/* ===== pyro1: Pyroxene forecast in Banner screen ===== */
-#pyro .pcum{font-weight:800;color:var(--sky);font-variant-numeric:tabular-nums}
-#pyro #pyroMore h4{margin:var(--s3) 0 var(--s2);font-size:var(--fs-md);color:var(--ink)}
-
-/* ===== pyro2: floating Pyroxene icon + periodic label instead of a big title ===== */
-#pyro .pyro-flo{position:absolute;top:-16px;right:20px;width:56px;height:56px;z-index:4;outline:none}
-#pyro .pyro-ico{width:100%;height:100%;object-fit:contain;transform:rotate(45deg);filter:drop-shadow(0 4px 8px rgba(20,45,80,.25));animation:pyroSway 2.8s ease-in-out infinite alternate}
+/* ===== pyro3: floating Pyroxene icon inside #banners, forecast opens in #apop ===== */
+#s-banner #banners .live-top{margin-right:60px!important}
+#banners .pyro-flo{position:absolute;top:14px;right:16px;width:52px;height:52px;z-index:4;background:none;border:0;padding:0;cursor:pointer}
+#banners .pyro-ico{width:100%;height:100%;object-fit:contain;transform:rotate(45deg);filter:drop-shadow(0 4px 8px rgba(20,45,80,.25));animation:pyroSway 2.8s ease-in-out infinite alternate}
 @keyframes pyroSway{from{transform:rotate(38deg)}to{transform:rotate(52deg)}}
-#pyro .pyro-tag{position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%) translateX(6px);background:#ffd84a;color:var(--navy);font-size:var(--fs-sm);font-weight:800;white-space:nowrap;padding:var(--s1) var(--s3);border-radius:var(--r-pill);box-shadow:0 4px 12px rgba(20,45,80,.18);opacity:0;pointer-events:none;animation:pyroTag 9s ease-in-out infinite}
-#pyro .pyro-tag::after{content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);border:6px solid transparent;border-left-color:#ffd84a;border-right:0}
+#banners .pyro-tag{position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%) translateX(6px);background:#ffd84a;color:var(--navy);font-size:var(--fs-sm);font-weight:800;white-space:nowrap;padding:var(--s1) var(--s3);border-radius:var(--r-pill);box-shadow:0 4px 12px rgba(20,45,80,.18);opacity:0;pointer-events:none;animation:pyroTag 9s ease-in-out infinite}
+#banners .pyro-tag::after{content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);border:6px solid transparent;border-left-color:#ffd84a;border-right:0}
 @keyframes pyroTag{0%,58%{opacity:0;transform:translateY(-50%) translateX(6px)}66%,90%{opacity:1;transform:translateY(-50%) translateX(0)}100%{opacity:0;transform:translateY(-50%) translateX(6px)}}
-#pyro .pyro-flo:hover .pyro-tag,#pyro .pyro-flo:focus .pyro-tag{animation:none;opacity:1;transform:translateY(-50%) translateX(0)}
-@media (max-width:900px){#pyro .pyro-tag{white-space:normal;width:max-content;max-width:56vw;text-align:center}}
-@media (prefers-reduced-motion:reduce){#pyro .pyro-ico{animation:none}#pyro .pyro-tag{animation:none}}
+#banners .pyro-flo:hover .pyro-tag,#banners .pyro-flo:focus-visible .pyro-tag{animation:none;opacity:1;transform:translateY(-50%) translateX(0)}
+#apop .pcum{font-weight:800;color:var(--sky);font-variant-numeric:tabular-nums}
+@media (max-width:900px){#banners .pyro-tag{white-space:normal;width:max-content;max-width:52vw;text-align:center}}
+@media (prefers-reduced-motion:reduce){#banners .pyro-ico{animation:none}#banners .pyro-tag{animation:none}}
