@@ -1970,3 +1970,93 @@ body.tos-lock{overflow:hidden}
 #gstar .sti5{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;line-height:0}
 #gstar .sti5>span{display:inline-flex;align-items:center}
 #gstar .sti{flex:none;width:18px;height:18px;margin-right:-2px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* gr1 (08/12/2026, owner: Roster must show clearly which boxes are skills and which are gear). Inside .rsk, two framed groups,
+   each starting with a coloured tag: SKILL (sky, EX / N / P / S) and GEAR (amber, 3 slots T1-T10, slot name from Game8 when known). */
+#rlist .rr .rsk{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+#rlist .rr .rgp{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 6px;min-height:36px;box-sizing:border-box;
+ padding:4px 8px 4px 4px;border-radius:10px;border:1.5px solid var(--gc);background:color-mix(in srgb,var(--gc) 9%,transparent)}
+#rlist .rr .rg-sk{--gc:var(--sky)}
+#rlist .rr .rg-gr{--gc:#e07b12}
+@media (max-width:900px){#rlist .rr .rsk{grid-template-columns:minmax(0,1fr)}}
+#rlist .rr .rgl{flex:none;min-width:48px;box-sizing:border-box;text-align:center;font-style:normal;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ padding:2px 8px;border-radius:var(--r-pill);color:#fff;line-height:1.4;background:var(--gc)}
+#rlist .rr .rg-gr label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
+#rlist .rr .rg-gr select{min-width:54px}
+/* inv2 (08/12/2026): "Kế hoạch Đầu tư" in one compact box (#invest, built by app.js inv2; owner dislikes long pages).
+   Header + Eligma box, slanted tabs UE / Skill / Gear, filter chips, one summary line, a list that scrolls inside the box
+   (never a horizontal scrollbar), a "đạt mốc" line, the old UE sections folded in "Xem thêm", and the detail window.
+   Colours come from currentColor / the theme, so it follows light and dark. */
+#invest .inv{padding:var(--s4)}
+#invest .inv-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding-bottom:12px;border-bottom:1px solid rgba(127,140,160,.22)}
+#invest .inv-k{font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-on-glass)}
+#invest .inv-hd h2{margin:2px 0 0;font-size:20px;line-height:1.25}
+#invest .inv-eli{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;font-weight:700;
+ background:color-mix(in srgb,currentColor 7%,transparent)}
+#invest .inv-eli input{width:88px;border:0;padding:2px 0;background:transparent;color:inherit;font:inherit;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#invest .inv-eli input:focus{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
+#invest .inv-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0 10px}
+#invest .inv-tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding-left:4px}
+#invest .inv-tabs button{transform:skewX(-12deg);border:0;border-radius:8px;padding:8px 18px;cursor:pointer;font:inherit;font-weight:800;
+ color:inherit;background:color-mix(in srgb,currentColor 9%,transparent)}
+#invest .inv-tabs button>span{display:inline-block;transform:skewX(12deg)}
+#invest .inv-tabs button.on{background:var(--sky);color:#fff}
+#invest .inv-chips{display:flex;flex-wrap:wrap;gap:6px}
+#invest .inv-chips button{border:1px solid rgba(127,140,160,.35);border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;
+ background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700}
+#invest .inv-chips button.on{background:var(--sky);border-color:var(--sky);color:#fff}
+#invest .inv-note{margin:0 0 8px;padding:10px 14px;border-radius:12px;font-size:var(--fs-sm);line-height:1.5;
+ background:color-mix(in srgb,currentColor 5%,transparent)}
+#invest .inv-list{display:grid;gap:6px;max-height:min(420px,55vh);overflow:hidden auto;overscroll-behavior:contain;padding-right:2px}
+#invest .inv-r{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:9px 14px;border-radius:12px;cursor:pointer;
+ border:1px solid rgba(127,140,160,.22);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;text-align:left}
+#invest .inv-r:hover,#invest .inv-r:focus-visible{border-color:var(--sky);outline:0}
+#invest .inv-r .av-s,.inv-dlg .av-s{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover}
+#invest .inv-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#invest .inv-l b{font-size:var(--fs-md);line-height:1.3}
+#invest .inv-l small{font-size:var(--fs-sm);line-height:1.4;color:var(--muted-on-glass)}
+#invest .inv-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+#invest .inv-v b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#invest .inv-v small{font-size:var(--fs-sm);color:var(--muted-on-glass);white-space:nowrap}
+#invest .inv-v .ok{font-style:normal;color:#3aa55d}
+#invest .inv-empty{margin:0;padding:14px;text-align:center;font-weight:700;color:#3aa55d}
+#invest .inv-done{margin:8px 2px 0;font-size:var(--fs-xs);color:var(--muted-on-glass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#invest .inv-done:empty{display:none}
+:is(#invest,.inv-dlg) .inv-rt{display:inline-block;padding:0 7px;border-radius:var(--r-pill);background:rgba(226,69,107,.13);color:#d23a5e;
+ font-size:var(--fs-xs);font-weight:800;white-space:nowrap;vertical-align:1px}
+[data-theme="dark"] :is(#invest,.inv-dlg) .inv-rt{color:#ff8aa6}
+#invest .inv-more{margin-top:var(--s3)}
+#invest .inv-more>summary{cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:700;font-size:var(--fs-sm);
+ background:color-mix(in srgb,currentColor 5%,transparent)}
+#invest .inv-more[open]>summary{margin-bottom:var(--s3)}
+@media (max-width:900px){
+ #invest .inv{padding:var(--s3)}
+ #invest .inv-tabs button{padding:7px 12px;font-size:var(--fs-sm)}
+ #invest .inv-r{padding:8px 10px;gap:10px}
+ #invest .inv-r .av-s{width:30px;height:30px}
+ #invest .inv-list{max-height:60vh}}
+/* detail window */
+.inv-dlg{width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:18px;border:0;border-radius:16px;
+ background:#fff;color:#1d2433;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+[data-theme="dark"] .inv-dlg{background:#1e222d;color:#e8ecf4}
+.inv-dlg::backdrop{background:rgba(10,14,24,.45)}
+.inv-dlg .inv-dh{display:flex;align-items:center;gap:12px}
+.inv-dlg .inv-dh>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.inv-dlg .inv-dh b{font-size:18px}
+.inv-dlg .inv-dh small,.inv-dlg .inv-dr small{font-size:var(--fs-xs);opacity:.7}
+.inv-dlg .inv-x{flex:none;width:32px;height:32px;border:0;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;color:inherit;
+ background:color-mix(in srgb,currentColor 9%,transparent)}
+.inv-dlg .inv-dr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:12px 0 0;font-size:var(--fs-sm)}
+.inv-dlg .inv-why{margin:10px 0 0;font-size:var(--fs-sm);line-height:1.5;opacity:.85}
+.inv-dlg ul{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:var(--fs-sm);line-height:1.45}
+.inv-dlg li{display:flex;align-items:baseline;gap:8px}
+.inv-dlg li>i{flex:none;min-width:48px;box-sizing:border-box;padding:1px 6px;border-radius:var(--r-pill);font-style:normal;font-size:var(--fs-xs);
+ font-weight:800;letter-spacing:.06em;text-align:center;text-transform:uppercase;color:#fff}
+.inv-dlg li.ue>i{background:#8a5cf6}
+.inv-dlg li.sk>i{background:var(--sky)}
+.inv-dlg li.gr>i{background:#e07b12}
+.inv-dlg em{font-style:normal;font-size:var(--fs-xs);font-weight:800;color:#d23a5e}
+.inv-dlg u{text-decoration:none;color:#e07b12;font-weight:700}
+.inv-dlg .inv-da{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.inv-dlg .inv-go{display:inline-block;padding:7px 14px;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:var(--fs-sm);
+ font-weight:800;text-decoration:none;color:#fff;background:var(--sky)}
+.inv-dlg a.inv-go{color:inherit;background:color-mix(in srgb,currentColor 9%,transparent)}

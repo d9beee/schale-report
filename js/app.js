@@ -1802,7 +1802,12 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
 // D = the working copy (one entry per student, every field filled); only Save / Import write it to the browser.
 (function(){const L=document.getElementById('rlist');if(!L)return;
  const TN=['SS+','SS','S','A','B–C'],D={},dirty=new Set();
- RALL.forEach(([n,,u])=>{const r=rget(n);D[n]={...r,k:[...r.k],u:n in OWN?OWN[n]:u};});
+ // gr1 (owner 08/12/2026): 3 gear tiers per student (0 = not entered, T1-T10), saved apart in localStorage 'ba_gear' {name:[t,t,t]}.
+ // window.GEAR = the saved tiers, for the coming "Kế hoạch Đầu tư". Roster rows label the two groups: SKILL (EX/N/P/S) and GEAR.
+ const GEAR0=(()=>{try{const g=JSON.parse(localStorage.getItem('ba_gear')||'{}');return g&&typeof g==='object'?g:{};}catch(e){return {};}})();window.GEAR=GEAR0;
+ const eqT=(n,i)=>{try{const b=fBase(n),g=GROW[b],e=G2[b]&&G2[b][1],k=g?g[1][i]&&g[1][i][0]:e&&e[i];return k!=null&&EQ[k]?EQ[k][0]:'';}catch(x){return '';}};
+ const GOPT=[[0,'–'],...[1,2,3,4,5,6,7,8,9,10].map(x=>[x,'T'+x])];
+ RALL.forEach(([n,,u])=>{const r=rget(n);D[n]={...r,k:[...r.k],g:[0,1,2].map(i=>Math.min(10,Math.max(0,Math.round(+((GEAR0[n]||[])[i])||0)))),u:n in OWN?OWN[n]:u};});
  // the game's rule: UE needs 5★. The field just changed wins: stars under 5 clear UE; picking a UE sets 5★
  // (rs1: checking "u>0" first put any star change back to 5★ while a UE was set, so stars looked locked)
  const fix=(r,k)=>{if(k==='u'){if(r.u>0)r.s=5;}else if(r.s<5)r.u=0;};
@@ -1814,14 +1819,15 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   <select data-k="s" aria-label="Số sao">${opt([1,2,3,4,5].map(x=>[x,x+'★']),r.s)}</select>
   <select data-k="u" aria-label="Mốc UE"${r.s<5?' disabled':''}>${opt([0,1,2,3,4].map(x=>[x,x?`UE ${x}★`:'Chưa UE']),r.u)}</select>
   ${num('l',r.l,90,'Lv')}
-  <span class="rsk">${num('k0',r.k[0],5,'EX')}${num('k1',r.k[1],10,'N')}${num('k2',r.k[2],10,'P')}${num('k3',r.k[3],10,'S')}</span></div>`;};
+  <span class="rsk"><span class="rgp rg-sk" role="group" aria-label="Skill"><i class="rgl">Skill</i>${num('k0',r.k[0],5,'EX')}${num('k1',r.k[1],10,'N')}${num('k2',r.k[2],10,'P')}${num('k3',r.k[3],10,'S')}</span>
+  <span class="rgp rg-gr" role="group" aria-label="Gear"><i class="rgl">Gear</i>${[0,1,2].map(i=>{const t=eqT(n,i);return `<label title="Ô gear ${i+1}${t?' · '+t:''}">${t||'Ô'+(i+1)}<select data-k="g${i}" aria-label="Gear ô ${i+1}${t?' ('+t+')':''}">${opt(GOPT,r.g[i])}</select></label>`;}).join('')}</span></span></div>`;};
  L.innerHTML=RALL.map(row).join('');
  const save=document.getElementById('rsave'),cnt=document.getElementById('rcnt');
  const count=()=>{const own=RALL.filter(([n])=>D[n].o).length;
   cnt.textContent=`${own}/${RALL.length} học sinh${dirty.size?` · ${dirty.size} em đã sửa, chưa lưu`:''}`;save.disabled=!dirty.size;};
  // one handler for every field; numbers are clamped to the game's limits when you leave the box
  L.addEventListener('change',e=>{const f=e.target,el=f.closest('.rr');if(!el||!f.dataset.k)return;const n=el.dataset.n,r=D[n],k=f.dataset.k;
-  if(k==='o')r.o=f.checked?1:0;
+  if(k==='o'){r.o=f.checked?1:0;}else if(k[0]==='g')r.g[+k[1]]=Math.min(10,Math.max(0,+f.value||0));
   else{const v=Math.round(+f.value)||1,max=+f.max||5,c=Math.min(max,Math.max(+f.min||0,v));f.value=c;
    if(k[0]==='k')r.k[+k[1]]=c;else r[k]=c;}
   fix(r,k);el.querySelector('[data-k=s]').value=r.s;const us=el.querySelector('[data-k=u]');us.value=r.u;us.disabled=r.s<5;
@@ -1843,7 +1849,9 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   RALL.forEach(([n,,u0])=>{const r=M[n];if(!r)return;const d={};
    if(r.o!==rOwn0(n))d.o=r.o;if(r.s!==rStar0(n))d.s=r.s;if(r.l!==90)d.l=r.l;if(r.k.some((v,i)=>v!==RDEF.k[i]))d.k=r.k;
    if(Object.keys(d).length)R[n]=d;if(r.u!==u0||n in UEX)U[n]=r.u;});
-  if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
+  const G={};RALL.forEach(([n])=>{const r=M[n];if(r&&Array.isArray(r.g)&&r.g.some(Boolean))G[n]=r.g;});
+  let gok=1;try{localStorage.setItem('ba_gear',JSON.stringify(G));}catch(e){gok=0;}
+  if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)||!gok){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
   dirty.clear();location.reload();};
  save.addEventListener('click',()=>commit(D));
  // file = the whole roster in plain JSON, readable and editable by hand
@@ -1858,14 +1866,14 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   // only known students, every field checked against the game's limits; anything missing keeps its current value
   const cl=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,Math.round(+v))):d,M={};let hit=0;
   RALL.forEach(([n])=>{const s=S[n],r=D[n];if(!s){M[n]=r;return;}hit++;
-   const k=Array.isArray(s.k)?s.k:r.k;M[n]={o:s.o===0?0:1,s:cl(s.s,1,5,r.s),u:cl(s.u,0,4,r.u),l:cl(s.l,1,90,r.l),k:[cl(k[0],1,5,5),cl(k[1],1,10,10),cl(k[2],1,10,10),cl(k[3],1,10,10)]};fix(M[n],'u');});
+   const k=Array.isArray(s.k)?s.k:r.k;M[n]={o:s.o===0?0:1,s:cl(s.s,1,5,r.s),u:cl(s.u,0,4,r.u),l:cl(s.l,1,90,r.l),k:[cl(k[0],1,5,5),cl(k[1],1,10,10),cl(k[2],1,10,10),cl(k[3],1,10,10)],g:[0,1,2].map(i=>cl((Array.isArray(s.g)?s.g:r.g)[i],0,10,0))};fix(M[n],'u');});
   if(!hit)throw 0;
   if(confirm(`File có ${hit} học sinh khớp với roster. Thay roster trên máy này bằng file?`))commit(M);
  }).catch(()=>alert('File không đọc được. Hãy chọn file .json được xuất từ nút "Xuất file".'));});
  // start over: saved roster, UE and the demo / empty choice all go, so the first-visit question comes back
  document.getElementById('rreset').addEventListener('click',()=>{
   if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi bạn muốn xem roster mẫu hay roster trống.'))return;
-  try{['ba_roster','ba_ue','ba_rbase'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
+  try{['ba_roster','ba_ue','ba_rbase','ba_gear'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
  // leaving with unsaved edits asks first
  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue='';}});
  count();
@@ -2284,7 +2292,8 @@ const frrTile=(()=>{const t=document.getElementById('tFrr');if(!t)return ()=>{};
  return ()=>{const now=new Date(),b=pick('FRR',now,FRR),on=now>=b.S&&now<=b.E,soon=now<b.S;
   const g=t.querySelector('.tbg'),bk=b.k||b.n;
   if(g&&g.dataset.p!==bk){g.dataset.p=bk;g.querySelectorAll('img[data-strip]').forEach(x=>x.remove());g.insertAdjacentHTML('beforeend',bossLobby(bk));}
-  t.classList.toggle('lock',!on);t.classList.toggle('open',on);t.setAttribute('aria-disabled',String(!on));
+  // frr1 (owner 08/12/2026: "mở khóa FRR"): always open like the Joint Firing Drill card; between seasons it shows the next season
+t.classList.remove('lock');t.classList.add('open');t.removeAttribute('aria-disabled');
   const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g];
   put(tag,on?'Đang mở':'');
   put(sm,on?`${b.n} · còn ${days(b.E-now)} ngày`:soon?`${b.n} · mở sau ${days(b.S-now)} ngày`:'chưa có lịch');
@@ -3675,3 +3684,112 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  if(gs&&gt){const fix=()=>{const st=gs.querySelector('.st5:not(.sti5)');if(!st)return;const h=stars(fBase(gt.textContent.trim()),1);
    if(h)st.outerHTML=`<span class="st5 sti5">${h}</span>`;};
   new MutationObserver(fix).observe(gs,{childList:true});fix();}}
+// ===== inv2 (owner 08/12/2026): "Kế hoạch UE" becomes "Kế hoạch Đầu tư", in ONE compact box (owner dislikes long pages; layout
+// picked by the owner from an AntiGravity mock-up): header with the Eligma box, 3 tabs UE / Skill / Gear, filter chips
+// Raid sắp tới (default) / SS+ / SS / S / Tất cả, one summary line, then a short list (2 lines per student, scrolls INSIDE the box).
+// Tapping a student opens a small window with everything: why she matters, raids, UE + skill + gear gaps.
+// Order (owner): students of the suggested teams of the coming raids first (TA, GA, FRR: open first, then by start date;
+// team = BOSSES3 team + key students + opening cards), then the other owned students of tier SS+ → S in tier order. Targets:
+//  - UE: UEP[n][0] (the "UE nên lên mấy sao" table); cost from UEC. The ✓ = affordable with the Eligma typed, top of the list first.
+//  - skills: Game8 priority in GROW / G2 → SKLV (3 = EX 5 / skill 10, 2 = EX 4 / 7, 1 = EX 3 / 4); a skill 10 step needs a Secret Note.
+//  - gear: GROW slot priority → EQLV (T8 / T9 / T10); G2 lists slots without priority → T9. Tiers come from Roster (ba_gear, gr1).
+// The Eligma box writes into the old calculator's #eli (same saving). The old UE sections (#ue rules / prices, #steps with the
+// Eligma + Pyroxene calculator) move into one closed "Xem thêm" fold under the box, nothing is deleted.
+{const host=document.getElementById('ue');if(host&&!document.getElementById('invest'))try{
+ const now=new Date(),TIERS=[SSP,SS,S,A,BC],TNM=['SS+','SS','S','A','B–C'],FLAT=TIERS.flat().map(x=>x[0]);
+ const tierOf=n=>{const i=TIERS.findIndex(g=>g.some(x=>x[0]===n));return i<0?9:i;},rank=n=>{const i=FLAT.indexOf(n);return i<0?1e4:i;};
+ const own=n=>n in OWN&&rget(n).o!==0;
+ const GE=(()=>{try{const g=JSON.parse(localStorage.getItem('ba_gear')||'{}');return g&&typeof g==='object'?g:{};}catch(e){return {};}})();
+ const skL=(i,pr)=>{const v=SKLV[i?1:0];return v&&v[pr]||0;};
+ // coming raids
+ const R=[];
+ try{MODES.forEach(([m])=>{const b=pick(m,now);if(b&&now<=b.E)R.push({lab:m,b});});}catch(e){}
+ try{const f=pick('FRR',now,FRR);if(f&&now<=f.E)R.push({lab:'FRR',b:f});}catch(e){}
+ R.sort((x,y)=>(x.b.S>now)-(y.b.S>now)||x.b.S-y.b.S);
+ R.forEach(r=>{const k=r.b.k||r.b.n,B=BOSSES3.find(x=>keyOf(x)===k);
+  r.st=B?[...new Set([...(B.team?[...B.team[1],...B.team[2]]:[]),...(B.k||[]),...(B.op||[])].map(fBase))]:[];});
+ const raidOf={};R.forEach((r,i)=>r.st.forEach(n=>{if(own(n))(raidOf[n]=raidOf[n]||[]).push(i);}));
+ const inRaid=Object.keys(raidOf).sort((a,b)=>raidOf[a][0]-raidOf[b][0]||rank(a)-rank(b));
+ const rest=Object.keys(OWN).filter(n=>own(n)&&!raidOf[n]&&tierOf(n)<=2).sort((a,b)=>rank(a)-rank(b));
+ // what one student still lacks
+ const need=n=>{const r=rget(n),x={ue:null,sk:[],gr:[],s:r.s};
+  const p=UEP[n];x.hU=!!p;if(p){const t=p[0],u=OWN[n]||0;if(t>u){let e=0,g=0;for(let k=Math.max(u,1)+1;k<=t;k++){if(UEC[k]){e+=UEC[k][0];g+=UEC[k][1];}}x.ue={t,u,e,g,s5:r.s<5};}}
+  const gs=GROW[n]?GROW[n][0]:G2[n]?G2[n][0]:null;x.hS=!!gs;
+  if(gs)gs.forEach((pr,i)=>{if(!pr)return;const t=skL(i,pr),c=+r.k[i]||1;if(c<t)x.sk.push({i,c,t,sn:i>0&&t>=10});});
+  const gq=GROW[n]?GROW[n][1].map(([k,pr])=>[k,parseInt(String(EQLV[pr]||'T9').slice(1),10)]):G2[n]&&G2[n][1]?G2[n][1].map(k=>[k,9]):null,gv=GE[n]||[];
+  x.hG=!!gq;if(gq)gq.forEach(([k,t],i)=>{const c=+gv[i]||0;if(c<t)x.gr.push({i,k,c,t});});
+  return x;};
+ const SKS=['EX','N','P','S'],POOL=[...inRaid,...rest].map(n=>({n,t:tierOf(n),x:need(n)}));
+ const slot=g=>EQ[g.k]?EQ[g.k][0]:'Ô '+(g.i+1);
+ const rname=i=>`${R[i].lab} · ${R[i].b.n}`,rwhen=r=>now>=r.b.S?`còn ${days(r.b.E-now)} ngày`:'mở '+dshort(r.b.S);
+ const rtag=n=>{const r=raidOf[n];return r?`<span class="inv-rt">${rname(r[0])}${r.length>1?' +'+(r.length-1):''}</span>`:'';};
+ const ueTxt=x=>`${x.ue.s5?`${x.s}★ → 5★ → `:''}${x.ue.u?`UE ${x.ue.u}★`:'Chưa UE'} → UE ${x.ue.t}★`;
+ const skTxt=x=>x.sk.map(s=>`${SKS[s.i]} ${s.c} → ${s.t}`).join(' · ');
+ const grTxt=x=>x.gr.map(g=>`${slot(g)} ${g.c?'T'+g.c:'–'} → T${g.t}`).join(' · ');
+ const TABS=[['ue','UE (Eligma)'],['sk','Skill'],['gr','Trang bị (Gear)']],
+  CHIPS=[['raid','Raid sắp tới'],['0','SS+'],['1','SS'],['2','S'],['all','Tất cả']];
+ let tab='ue',flt=inRaid.length?'raid':'all';
+ const eliIn=document.getElementById('eli');
+ const sec=document.createElement('section');sec.className='block';sec.id='invest';
+ sec.innerHTML=`<div class="card inv">
+  <div class="inv-hd"><div><div class="inv-k">Schale · Phòng Tài chính</div><h2>Kế hoạch Đầu tư</h2></div>
+   <label class="inv-eli">Eligma<input type="number" min="0" step="1" inputmode="numeric" aria-label="Eligma đang có"></label></div>
+  <div class="inv-bar"><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span>${l}</span></button>`).join('')}</div>
+   <div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}>${l}</button>`).join('')}</div></div>
+  <p class="inv-note"></p><div class="inv-list"></div><p class="inv-done"></p></div>
+ <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Pyroxene</summary></details>`;
+ host.parentNode.insertBefore(sec,host);
+ const more=sec.querySelector('.inv-more');more.append(host);{const st=document.getElementById('steps');if(st)more.append(st);}
+ // inv3 (owner): the screen always opens at the TOP (the Kế hoạch Đầu tư box) and "Xem thêm" stays CLOSED until the visitor taps it.
+ // Cause: the lobby tile links to #ue (#calc from the top bar), which now sit inside the fold; the browser then auto-opens the
+ // <details> for the link target and scrolls down to "Đầu tư UE thế nào cho đúng". Only a real tap on the summary may open it.
+ {let tap=false;const sm=more.querySelector('summary'),scr=sec.closest('.screen')||sec.parentNode;
+  ['pointerdown','keydown'].forEach(ev=>sm.addEventListener(ev,()=>{tap=true;}));
+  more.addEventListener('toggle',()=>{if(more.open&&!tap)more.open=false;tap=false;});
+  const top=()=>{more.open=false;for(let e=sec;e;e=e.parentElement)if(e.scrollTop)e.scrollTop=0;window.scrollTo(0,0);};
+  const go=()=>{const id=decodeURIComponent(location.hash.slice(1)),t=id&&document.getElementById(id);
+   if(t&&scr.contains(t))[0,60,250,600].forEach(ms=>setTimeout(top,ms));};
+  window.addEventListener('hashchange',go);go();}
+ const $=s=>sec.querySelector(s),eli=$('.inv-eli input');eli.value=eliIn?eliIn.value:'';
+ const render=()=>{
+  sec.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));});
+  sec.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===flt));
+  const L=flt==='raid'?POOL.filter(p=>raidOf[p.n]):flt==='all'?POOL:POOL.filter(p=>p.t===+flt);
+  const has=p=>tab==='ue'?!!p.x.ue:tab==='sk'?p.x.sk.length>0:p.x.gr.length>0;
+  const rel=p=>tab==='ue'?p.x.hU:tab==='sk'?p.x.hS:p.x.hG;
+  const todo=L.filter(has),done=L.filter(p=>!has(p)&&rel(p));
+  const bud=Math.max(0,Math.round(+eli.value||0));let left=bud,ok=0;
+  todo.forEach(p=>{p.fit=false;if(tab==='ue'&&!p.x.ue.s5&&left>=p.x.ue.g){p.fit=true;left-=p.x.ue.g;ok++;}});
+  const lab=CHIPS.find(c=>c[0]===flt)[1];let tail='';
+  if(tab==='ue')tail=`Với <b>${fmt(bud)} Eligma</b>, nâng được <b>${ok}</b> bước (dấu ✓)${ok?`, dư khoảng ${fmt(left)}`:''}.`;
+  else if(tab==='sk'){const sn=todo.reduce((a,p)=>a+p.x.sk.filter(s=>s.sn).length,0);tail=`<b>${todo.length}</b> em còn thiếu skill${sn?` · cần <b>${sn}</b> Secret Note`:''}.`;}
+  else{const ne=todo.reduce((a,p)=>a+p.x.gr.filter(g=>!g.c).length,0);tail=`<b>${todo.length}</b> em còn thiếu gear${ne?` · <b>${ne}</b> ô chưa nhập bậc (<a href="#roster">nhập ở Roster</a>)`:''}.`;}
+  $('.inv-note').innerHTML=`Đang lọc <b>${lab}</b> (${L.length} em) · ${tail} Bấm từng em để xem chi tiết.`;
+  $('.inv-list').innerHTML=todo.length?todo.map(p=>{const x=p.x;let sub,v;
+   if(tab==='ue'){sub=ueTxt(x);v=x.ue.s5?`<b>Cần 5★ trước</b><small>rồi ${fmt(x.ue.e)} Eleph</small>`:`<b>${fmt(x.ue.e)} Eleph${p.fit?' <i class="ok">✓</i>':''}</b><small>~${fmt(x.ue.g)} Eligma</small>`;}
+   else if(tab==='sk'){const st=x.sk.reduce((a,s)=>a+s.t-s.c,0),sn=x.sk.filter(s=>s.sn).length;sub=skTxt(x);v=`<b>+${st} bậc</b><small>${sn?sn+' Secret Note':'sách thường'}</small>`;}
+   else{const ne=x.gr.filter(g=>!g.c).length;sub=grTxt(x);v=`<b>${x.gr.length} ô</b><small>${ne?ne+' ô chưa nhập':'tới T'+Math.max(...x.gr.map(g=>g.t))}</small>`;}
+   return `<button type="button" class="inv-r" data-i="${POOL.indexOf(p)}">${avImg(p.n,'av-s')}<span class="inv-l"><b>${p.n}</b><small>Tier ${TNM[p.t]||'–'}${rtag(p.n)?' · '+rtag(p.n):''} · ${sub}</small></span><span class="inv-v">${v}</span></button>`;}).join('')
+   :`<p class="inv-empty">Nhóm này không còn em nào thiếu ${tab==='ue'?'UE':tab==='sk'?'skill':'gear'} ✓</p>`;
+  const d=$('.inv-done'),dn=done.map(p=>p.n).join(', ');d.textContent=dn?'Đạt mốc ✓: '+dn:'';d.title=dn;};
+ // detail window (native <dialog>, follows the light / dark theme through CSS)
+ const dlg=document.createElement('dialog');dlg.className='inv-dlg';document.body.append(dlg);
+ const show=p=>{const x=p.x,L=[];
+  L.push(`<li class="ue"><i>UE</i><span>${x.ue?`${ueTxt(x)} · ${fmt(x.ue.e)} Eleph (~${fmt(x.ue.g)} Eligma)`:x.hU?'Đạt mốc ✓':'Không cần UE / chưa có mốc'}</span></li>`);
+  L.push(`<li class="sk"><i>Skill</i><span>${x.sk.length?x.sk.map(s=>`${SKS[s.i]} ${s.c} → <b>${s.t}</b>${s.sn?' <em>Secret Note</em>':''}`).join(' · '):x.hS?'Đạt mốc ✓':'Chưa có thứ tự ưu tiên'}</span></li>`);
+  L.push(`<li class="gr"><i>Gear</i><span>${x.gr.length?x.gr.map(g=>`${slot(g)} ${g.c?'T'+g.c:'<u>chưa nhập</u>'} → <b>T${g.t}</b>`).join(' · '):x.hG?'Đạt mốc ✓':'Chưa có ô ưu tiên'}</span></li>`);
+  const why=typeof WHY==='object'&&WHY[p.n]?`<p class="inv-why">${WHY[p.n]}</p>`:'';
+  const rs=(raidOf[p.n]||[]).map(i=>`<span class="inv-rt">${rname(i)}</span><small>${rwhen(R[i])}</small>`).join('');
+  dlg.innerHTML=`<div class="inv-dh">${avImg(p.n,'av-s')}<div><b>${p.n}</b><small>Tier ${TNM[p.t]||'–'} · ${x.s}★${OWN[p.n]?' · UE '+OWN[p.n]+'★':''}</small></div><button type="button" class="inv-x" aria-label="Đóng">×</button></div>
+   ${rs?`<p class="inv-dr">Dùng cho: ${rs}</p>`:''}${why}<ul>${L.join('')}</ul>
+   <div class="inv-da"><button type="button" class="inv-go" data-a="stu">Mở hồ sơ</button><a class="inv-go" href="#roster">Sửa ở Roster</a></div>`;
+  dlg.querySelector('.inv-x').onclick=()=>dlg.close();
+  dlg.querySelector('[data-a="stu"]').onclick=()=>{dlg.close();if(typeof openStu==='function')openStu(p.n);};
+  dlg.querySelector('a.inv-go').onclick=()=>dlg.close();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');};
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+ sec.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-f],.inv-r');if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;render();}else if(t.dataset.f){flt=t.dataset.f;render();}else{const p=POOL[+t.dataset.i];if(p)show(p);}});
+ eli.addEventListener('input',()=>{if(eliIn){eliIn.value=eli.value;eliIn.dispatchEvent(new Event('input',{bubbles:true}));eliIn.dispatchEvent(new Event('change',{bubbles:true}));}render();});
+ if(eliIn)eliIn.addEventListener('input',()=>{if(eli.value!==eliIn.value){eli.value=eliIn.value;render();}});
+ render();}catch(e){console.warn('[inv2]',e);}}
