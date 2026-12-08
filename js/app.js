@@ -50,6 +50,13 @@ const PORF={'Hoshino (Armed) · Tank':'Hoshino_Armed_Tanker','Hoshino (Armed) ·
 const porFile=n=>PORF[n]||avFile(n);
 function porErr(el){const f=el.dataset.f;if(f){el.dataset.f='';el.src='Portrait_Full/'+f+'.webp';}else el.remove();}
 const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${porFile(n)}.webp"${PORF[n]?` data-f="${avFile(n)}"`:''} alt="" loading="lazy" onerror="porErr(this)">`;
+// weap1 (owner 08/12/2026): the student's weapon in the sheet header (#gwep), under the name and the grade / UE
+// stars. Data: data/weapons.js (window.WEAPONS, from Icons/weapons/weapons.csv). Lookup order: the form card
+// first (Hoshino (Armed) Tank / Dealer carry different weapons), then the exact student name, then the base
+// student via fBase. No data file, no row or a missing image = the block stays empty, like the portrait fallback.
+const wepOf=f=>{const W=window.WEAPONS;if(!W)return null;const id=W.byForm[f]||W.byStudent[f]||W.byStudent[fBase(f)];const w=id&&W.byId[id];return w?{id,name:w[0],type:w[1],img:w[2],file:w[3]}:null;};
+const wepHTML=f=>{const w=wepOf(f);if(!w)return '';
+ return `<img class="gwep-img" src="Icons/weapons/${w.file}" alt="${w.name}" loading="lazy" onerror="this.parentElement.innerHTML=''"><div class="gwep-cap"><img class="gwep-ic" src="Icons/weapons/${w.img}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${w.name}</b><span class="gwep-ty">${w.type}</span></div>`;};
 // boss art: BlueArchive_TA_GA_Bosses_HD/Boss_Icon|Boss_Portrait/{key}.png, falls back to .webp, hidden if both are missing.
 // Every file is named by the boss key (Fandom wiki banners / icons, 24/11/2026)
 function bimgErr(el){if(!el.dataset.f){el.dataset.f=1;el.src=el.src.replace(/\.png$/,'.webp')}else{(el.closest('.bhero,.lbg')||el).remove()}}
@@ -975,15 +982,15 @@ const bxStep=(p,d)=>{const b=BOSSES3.find(x=>keyOf(x)===p.dataset.bk);if(!b)retu
  bxSkill(p.dataset.bk,o[(j+d+o.length)%o.length],apFrom);};
 function bxFlow(b,from){const g=GUIDE[keyOf(b)]||{fl:[]},arms=['light','heavy','special','elastic','composite'],
   ch=a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`,good=arms.filter(a=>MTX[b.atk][a]<100),bad=arms.filter(a=>MTX[b.atk][a]>100);
- apOpen(`${bxHd(b,'Diễn biến trận')}<div class="bxw">
+ apOpen(`${bxHd(b,'Diễn biến trận')}
   <div class="bxmu"><p>Mang DPS ${b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ')} (200%)${b.a.length>1?(b.v?': giáp đổi theo mùa, xem mùa đang mở rồi mang đúng 1 hệ đạn.':': boss có 2 giáp theo bộ phận nên cần cả 2 hệ đạn.'):'.'}</p>
   <p>Boss bắn <span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span>: Striker giáp ${good.map(ch).join(' ')} chỉ nhận 50%${bad.length?`; tránh để giáp ${bad.map(ch).join(' ')} đứng đầu`:''}.</p></div>
-  ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}</div>`,from);}
+  ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}`,from);}
 function bxAlt(b,from){apOpen(`${bxHd(b,'Học sinh bạn còn thiếu')}<div class="bxalt">${altLine(b)}</div>`,from);}
 // "Khắc hệ" / "Thẻ mở màn": the old reference cards kept in #bInfo (index.html)
 function bxInfo(w,from){const I=document.getElementById('bInfo');if(!I)return;const o=I.querySelector('#order');
  const html=w==='ord'?(o?o.innerHTML:''):[...I.children].filter(x=>x!==o&&x.textContent.trim()).map(x=>x.outerHTML).join('');
- apOpen(`<div class="aph" style="--c:var(--sky)"><div><small>Cơ chế boss</small><h4 id="apT">${w==='ord'?'Xếp đội và thẻ mở đầu':'Đạn nào khắc giáp nào'}</h4></div></div><div class="bxinfo bxw${w==='ord'?'':' bxmtx'}">${html}</div>`,from);}
+ apOpen(`<div class="aph" style="--c:var(--sky)"><div><small>Cơ chế boss</small><h4 id="apT">${w==='ord'?'Xếp đội và thẻ mở đầu':'Đạn nào khắc giáp nào'}</h4></div></div><div class="bxinfo${w==='ord'?'':' bxmtx'}">${html}</div>`,from);}
 document.getElementById('teams').addEventListener('click',e=>{const c=e.target.closest('.bxc');if(c){bxSkill(c.dataset.bk,+c.dataset.i,c);return;}
  const q=e.target.closest('[data-bx]');if(!q)return;const b=BOSSES3.find(x=>keyOf(x)===CUR);
  if(q.dataset.bx==='flow')bxFlow(b,q);else if(q.dataset.bx==='alt')bxAlt(b,q);else bxInfo(q.dataset.bx,q);});
@@ -1779,7 +1786,7 @@ function openStu(n){const gp=document.getElementById('gpor');gp.style.display=''
  gp.src=`Portrait_Full/${porFile(n)}.webp`;
  // the portrait stands in the room of the screen the sheet was opened from (its background picture)
  const sc=document.querySelector('.screen.on');GM.style.setProperty('--room',sc?getComputedStyle(sc).backgroundImage:'none');
- document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);
+ document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);document.getElementById('gwep').innerHTML=wepHTML(n);
  document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-grow">${growBody(b)}</div>`;
  setGT('info');GM.classList.add('on');}
 document.addEventListener('click',e=>{const t=e.target;
