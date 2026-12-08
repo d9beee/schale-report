@@ -975,15 +975,15 @@ const bxStep=(p,d)=>{const b=BOSSES3.find(x=>keyOf(x)===p.dataset.bk);if(!b)retu
  bxSkill(p.dataset.bk,o[(j+d+o.length)%o.length],apFrom);};
 function bxFlow(b,from){const g=GUIDE[keyOf(b)]||{fl:[]},arms=['light','heavy','special','elastic','composite'],
   ch=a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`,good=arms.filter(a=>MTX[b.atk][a]<100),bad=arms.filter(a=>MTX[b.atk][a]>100);
- apOpen(`${bxHd(b,'Diễn biến trận')}
+ apOpen(`${bxHd(b,'Diễn biến trận')}<div class="bxw">
   <div class="bxmu"><p>Mang DPS ${b.a.map(a=>`<span class="tag ${AR[a][2]}">${AR[a][3]}</span>`).join(' ')} (200%)${b.a.length>1?(b.v?': giáp đổi theo mùa, xem mùa đang mở rồi mang đúng 1 hệ đạn.':': boss có 2 giáp theo bộ phận nên cần cả 2 hệ đạn.'):'.'}</p>
   <p>Boss bắn <span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span>: Striker giáp ${good.map(ch).join(' ')} chỉ nhận 50%${bad.length?`; tránh để giáp ${bad.map(ch).join(' ')} đứng đầu`:''}.</p></div>
-  ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}`,from);}
+  ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}</div>`,from);}
 function bxAlt(b,from){apOpen(`${bxHd(b,'Học sinh bạn còn thiếu')}<div class="bxalt">${altLine(b)}</div>`,from);}
 // "Khắc hệ" / "Thẻ mở màn": the old reference cards kept in #bInfo (index.html)
 function bxInfo(w,from){const I=document.getElementById('bInfo');if(!I)return;const o=I.querySelector('#order');
  const html=w==='ord'?(o?o.innerHTML:''):[...I.children].filter(x=>x!==o&&x.textContent.trim()).map(x=>x.outerHTML).join('');
- apOpen(`<div class="aph" style="--c:var(--sky)"><div><small>Cơ chế boss</small><h4 id="apT">${w==='ord'?'Xếp đội và thẻ mở đầu':'Đạn nào khắc giáp nào'}</h4></div></div><div class="bxinfo">${html}</div>`,from);}
+ apOpen(`<div class="aph" style="--c:var(--sky)"><div><small>Cơ chế boss</small><h4 id="apT">${w==='ord'?'Xếp đội và thẻ mở đầu':'Đạn nào khắc giáp nào'}</h4></div></div><div class="bxinfo bxw${w==='ord'?'':' bxmtx'}">${html}</div>`,from);}
 document.getElementById('teams').addEventListener('click',e=>{const c=e.target.closest('.bxc');if(c){bxSkill(c.dataset.bk,+c.dataset.i,c);return;}
  const q=e.target.closest('[data-bx]');if(!q)return;const b=BOSSES3.find(x=>keyOf(x)===CUR);
  if(q.dataset.bx==='flow')bxFlow(b,q);else if(q.dataset.bx==='alt')bxAlt(b,q);else bxInfo(q.dataset.bx,q);});
