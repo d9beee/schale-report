@@ -2,6 +2,13 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 08/12/2026 · gha1: Pyroxene tự cập nhật bằng GitHub Actions
+- Thêm `.github/workflows/pyro-update.yml` + `scripts/extract_pyro.py` (bản sao của script trích ở máy Muse, chỉ cần openpyxl). Mỗi thứ Ba 09:00 giờ VN, Actions tự tải export của sheet Pyroxene Planner 3.0, sinh lại `data/pyro.js`, và **chỉ commit khi dự báo thật sự đổi** (so sánh đã bỏ qua ngày đóng dấu `u`); khi commit có bump `data/pyro.js?v=<YYYYMMDD>-pyro1` trong `index.html`. Chạy tay được qua tab Actions → Run workflow.
+- **Bẫy:** lịch của Muse (`schale-pyro-update`) vẫn bật làm dự phòng cho tới khi thấy commit tự động đầu tiên trên GitHub — xác nhận xong thì tắt để khỏi trùng. Nếu repo không có hoạt động ~60 ngày, GitHub có thể tạm dừng workflow theo lịch; vào tab Actions bật lại. Script trong repo là bản sao độc lập: sửa logic trích thì sửa cả hai nơi (hoặc bỏ bản ở máy Muse khi Actions đã ổn định).
+## 08/12/2026 · star1: cập nhật sao hiếm mặc định (RSTAR) theo roster Sensei
+- Sensei báo nâng sao, đã sửa thẳng vào chuỗi `RSTAR` trong `js/app.js`: Chiaki (Swimsuit) 1→3★, Renge (Swimsuit) 2→3★, Wakamo (Swimsuit) 3→4★, Chinatsu (Hot Spring) 3→4★, Karin 3→4★, Erika 3→4★, Juri 4→5★, Asuna 4→5★, Kirino 4→5★.
+- **Bẫy:** sửa `RSTAR` phải khớp đúng token `Tên:số` — các bản khác như Karin (School), Kirino (Swimsuit), Juri (Part-Timer) là học sinh khác, không được đổi theo. `RSTAR` là sao **mặc định** cho roster mới/reset; roster đã lưu trong localStorage của trình duyệt không tự đổi theo.
+- `?v=`: `js/app.js` thêm hậu tố `-star1` (CSS không đổi).
 ## 08/12/2026 · pyro5: hàng dự báo trong popup hết "chìm" + highlight banner gần nhất
 - **Nguyên nhân:** hàng `.ls` dùng lại style lịch TA/GA có nền trắng cứng `#fbfdff` không theo theme — theme tối chữ lật sang màu sáng nằm trên nền trắng nên chìm (tên banner gần như biến mất).
 - **Đã làm:** khối **pyro5** cuối `css/ui.css`, chỉ scope trong popup pyro: `.ls` nền `var(--paper)` (theo theme), dòng ngày/số tuần `.ld` đổi sang màu chữ chính đậm 600; hàng đầu tiên (banner gần nhất) thêm class `.next` trong `pyroPop()`: nền `--sky-soft` + viền trái vàng `#ffd84a`.
