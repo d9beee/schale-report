@@ -2,6 +2,10 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 08/12/2026 · bgm1: nhạc nền riêng cho mục Cơ Chế Boss
+- Thêm vào bảng `TR` của engine BGM trong `js/app.js`: `'s-boss':'BGM/Track_370_KARUT_Sublimation.ogg.mp3'`. Trước đó `#s-boss` không có track riêng nên vào mục này nhạc cứ giữ bài của màn trước (fallback của `trackFor`).
+- **Điều kiện:** repo phải có file `BGM/Track_370_KARUT_Sublimation.ogg.mp3` — đúng tên từng ký tự, không khoảng trắng (bẫy cũ: khoảng trắng làm hỏng Track_11/Track_107 ở bản preview). Thiếu file thì chỉ có cảnh báo trong Console, trang không lỗi.
+- `?v=`: `js/app.js` thêm hậu tố `-bgm1` (CSS không đổi).
 ## 08/12/2026 · gha1: Pyroxene tự cập nhật bằng GitHub Actions
 - Thêm `.github/workflows/pyro-update.yml` + `scripts/extract_pyro.py` (bản sao của script trích ở máy Muse, chỉ cần openpyxl). Mỗi thứ Ba 09:00 giờ VN, Actions tự tải export của sheet Pyroxene Planner 3.0, sinh lại `data/pyro.js`, và **chỉ commit khi dự báo thật sự đổi** (so sánh đã bỏ qua ngày đóng dấu `u`); khi commit có bump `data/pyro.js?v=<YYYYMMDD>-pyro1` trong `index.html`. Chạy tay được qua tab Actions → Run workflow.
 - **Bẫy:** lịch của Muse (`schale-pyro-update`) vẫn bật làm dự phòng cho tới khi thấy commit tự động đầu tiên trên GitHub — xác nhận xong thì tắt để khỏi trùng. Nếu repo không có hoạt động ~60 ngày, GitHub có thể tạm dừng workflow theo lịch; vào tab Actions bật lại. Script trong repo là bản sao độc lập: sửa logic trích thì sửa cả hai nơi (hoặc bỏ bản ở máy Muse khi Actions đã ổn định).
