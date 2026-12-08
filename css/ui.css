@@ -2107,3 +2107,7 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
    got the same centring in bxc1). Schedule rows only: no left / top offset, the icon's left edge lines up with the
    mode line above and the date line below, and the 6px gap before the boss name stays. */
 .lsched .ls b .bsi{margin:0 6px 0 0}
+
+/* ===== pyro1: Pyroxene forecast in Banner screen ===== */
+#pyro .pcum{font-weight:800;color:var(--sky);font-variant-numeric:tabular-nums}
+#pyro #pyroMore h4{margin:var(--s3) 0 var(--s2);font-size:var(--fs-md);color:var(--ink)}

@@ -30,7 +30,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?v=20261207-bx8-uep1-myue1-dedup1-bxc1-scd1-sti2-gr2-inv2-bx9-weap1-bx10">
+<link rel="stylesheet" href="css/ui.css?v=20261207-bx8-uep1-myue1-dedup1-bxc1-scd1-sti2-gr2-inv2-bx9-weap1-bx10-pyro1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -176,6 +176,18 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="bw" id="bw"></div>
     <div class="bcard" id="bcard"></div>
     <div class="bpick"><b>Đáng dành pyroxene nhất:</b> <span id="bpick"></span></div>
+  </section>
+  <section class="live bn block" id="pyro">
+    <div class="live-top">
+      <div><div class="hrow"><h2>💎 Banner sau sẽ có bao nhiêu Pyroxene?</h2>
+        <!-- source note behind a "?" next to the title, same as banners -->
+        <details class="qh"><summary aria-label="Nguồn số liệu Pyroxene" title="Nguồn số liệu">?</summary>
+          <p class="qhp">Số liệu là ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), dự đoán theo lịch JP qua bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a>. Chưa trừ Pyroxene đã chi cho chiêu mộ và chưa tính các gói tháng. Cập nhật khoảng 2 tuần/lần. Cập nhật: <span id="pyroUpd"></span></p>
+        </details></div>
+        <small>Ước tính Pyroxene thu thêm từ hôm nay tới từng banner sắp tới — cộng dồn nếu không chiêu mộ gì</small></div>
+    </div>
+    <div class="lsched" id="pyroList"></div>
+    <details class="lqk"><summary>Xem nhanh · Pyroxene theo event</summary><div id="pyroMore"></div></details>
   </section>
   </div>
 </div>
@@ -642,7 +654,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
 <script src="data/weapons.js?v=20261208-weap1"></script>
-<script src="js/app.js?v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1"></script>
+<script src="data/pyro.js?v=20261208-pyro1"></script>
+<script src="js/app.js?v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1"></script>
 <script src="js/icons.js?v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

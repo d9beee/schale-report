@@ -1260,8 +1260,23 @@ function renderBan(){const now=new Date();banPrune(now);
   ${b.st.map(stuRow).join('')}`;
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
  document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';}
+// Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
+// cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
+function renderPyro(){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
+ const upd=document.getElementById('pyroUpd');if(upd)upd.textContent=P.u.split('-').reverse().join('/');
+ document.getElementById('pyroList').innerHTML='<div class="lsg">'+P.weeks.filter(w=>w.b).slice(0,10).map(w=>
+  `<div class="bl ls" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
+   <span class="lrw"><b>${w.b}</b></span>
+   <span class="ld">${dd(new Date(w.s))} → ${dd(new Date(w.e))} · +${fn(w.inc)} tuần này</span>
+   <span class="ld">≈ <span class="pcum">${fn(w.cum)}</span> cộng dồn</span></div>`).join('')+'</div>';
+ // "Xem nhanh": Pyroxene per event (breakdown columns that are 0 for every event are dropped).
+ // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
+ const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
+ const evT=`<h4>🎪 Pyroxene theo event</h4><div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td>${e.n}</td><td><b>${fn(e.tot)}</b></td>${cols.map(c=>`<td>${e[c[0]]?fn(e[c[0]]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ document.getElementById('pyroMore').innerHTML=evT;}
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 renderBan();
+renderPyro();
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-banner.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#bcard .bcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
  if(flip){BSEL=null;renderBan();}},1000);
