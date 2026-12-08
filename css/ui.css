@@ -2137,3 +2137,12 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
  #apop:has(.pyrow) .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
  #apop .pyrow .lsg{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* ===== pyro5: forecast rows follow the theme (no more fixed white) + nearest banner highlighted ===== */
+#apop .pyrow .ls{background:var(--paper)}
+#apop .pyrow .ld{color:var(--ink);opacity:.85;font-weight:600}
+#apop .pyrow .ls.next{background:var(--sky-soft);border-left-color:#ffd84a}
+/* ===== stu3: STRIKER / SPECIAL pill in the student popup header takes the card colours ===== */
+.gstar .slot.st,.gstar .slot.sp{color:#fff;font-weight:800;border-color:transparent;border-radius:var(--r-pill);padding:1px 8px;line-height:1.6}
+.gstar .slot.st{background:#BB302E}
+.gstar .slot.sp{background:#2D69F6}

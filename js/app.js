@@ -1264,8 +1264,8 @@ function renderBan(){const now=new Date();banPrune(now);
 // cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
 // ===== Pyroxene forecast (pyro3): floating icon in #banners opens the shared #apop popup
 function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
- const rows=P.weeks.filter(w=>w.b).slice(0,10).map(w=>
-  `<div class="bl ls" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
+ const rows=P.weeks.filter(w=>w.b).slice(0,10).map((w,i)=>
+  `<div class="bl ls${i===0?' next':''}" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
    <span class="lrw"><b>${w.b}</b></span>
    <span class="ld">${dd(new Date(w.s))} → ${dd(new Date(w.e))} · +${fn(w.inc)} tuần này</span>
    <span class="ld">≈ <span class="pcum">${fn(w.cum)}</span> cộng dồn</span></div>`).join('');
@@ -1653,7 +1653,7 @@ function uePick(n){const u=OWN[n],r=rget(n);
   <h5>Mốc UE của bạn${n in UEX?' · đã sửa trên máy này':''}</h5><div class="uepick" data-n="${n}">${[0,1,2,3,4].map(v=>
   `<button type="button" data-ue="${v}" class="${v===u?'on':''}">${v?`UE ${v}★`:'Chưa UE'}</button>`).join('')}</div>`:'';}
 const starHTML=n=>{if(!(n in OWN))return '<span class="vd skip">Bạn chưa có</span>';const u=OWN[n],r=TIERROW[n];
- return `<span class="st5" title="Mốc UE">${'★'.repeat(u)}${'☆'.repeat(4-u)}</span>${r?`<span class="slot">${r[2].toUpperCase()}</span>`:''}`;};
+ return `<span class="st5" title="Mốc UE">${'★'.repeat(u)}${'☆'.repeat(4-u)}</span>${r?`<span class="slot ${r[2]==='Special'?'sp':'st'}">${r[2].toUpperCase()}</span>`:''}`;};
 function growBody(n){const g=GROW[n],u=OWN[n];
  if(!g&&G2[n])return grow2(n,u);
  if(!g)return `<p class="gnote">Bảng Game8 (cập nhật 21/11/2025) chưa có học sinh này, nên mình chưa có thứ tự nâng đáng tin. Nguyên tắc chung: DPS nâng EX trước; buffer, healer nâng EX và skill chứa buff hoặc hồi máu trước.</p>`;

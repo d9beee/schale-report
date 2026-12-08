@@ -2,6 +2,17 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 08/12/2026 · pyro5: hàng dự báo trong popup hết "chìm" + highlight banner gần nhất
+- **Nguyên nhân:** hàng `.ls` dùng lại style lịch TA/GA có nền trắng cứng `#fbfdff` không theo theme — theme tối chữ lật sang màu sáng nằm trên nền trắng nên chìm (tên banner gần như biến mất).
+- **Đã làm:** khối **pyro5** cuối `css/ui.css`, chỉ scope trong popup pyro: `.ls` nền `var(--paper)` (theo theme), dòng ngày/số tuần `.ld` đổi sang màu chữ chính đậm 600; hàng đầu tiên (banner gần nhất) thêm class `.next` trong `pyroPop()`: nền `--sky-soft` + viền trái vàng `#ffd84a`.
+- **Bẫy:** đừng sửa `.lsched .ls` gốc để "tiện" — lịch TA/GA/FRR dùng chung, sẽ đổi theo. Cần khác biệt cho popup thì scope `#apop .pyrow`.
+- `?v=`: `css/ui.css` và `js/app.js` thêm hậu tố `-pyro5`.
+
+## 08/12/2026 · stu3: nhãn STRIKER/SPECIAL ở đầu popup học sinh có màu
+- **Vấn đề:** nhãn loại ở hàng sao đầu popup học sinh (`#gstar`, do `starHTML()` dựng) dùng class `.slot` chung — chữ xám viền mảnh, không màu; trong khi thẻ học sinh và ô Type trong bảng thông tin đã có pill đỏ/xanh.
+- **Đã làm:** `starHTML()` thêm class `st`/`sp` theo loại; khối **stu3** cuối `css/ui.css` cho `.gstar .slot.st` nền đỏ `#BB302E`, `.sp` nền xanh `#2D69F6`, chữ trắng đậm 800 bo pill — đúng bộ màu của `.scard .sl` và `.sf .ty`.
+- **Bẫy:** chỉ scope `.gstar` — `.slot` còn dùng ở thẻ roster và hàng banner, đừng nhuộm toàn cục. Tên class `sl2` đã có chủ (dấu `/` ngăn cách trong ô Role), đừng lấy lại.
+- `?v=`: chung hậu tố `-pyro5` với mục trên.
 ## 08/12/2026 · pyro4: popup Pyroxene to ra theo màn hình + bỏ emoji, dùng icon repo
 - **Vấn đề:** popup `#apop` mặc định chỉ rộng 400px nên popup pyro trên PC bị nhỏ; tiêu đề "Pyroxene theo event" còn dùng emoji 🎪 mặc định.
 - **Đã làm:** nội dung popup bọc trong `.pyrow` (marker như `.bxmtx` của bx9); khối **pyro4** cuối `css/ui.css`: PC ≥901px popup rộng `min(880px,100%)`, cao tối đa `min(92vh,900px)`, tiêu đề `--fs-xl`, hàng banner 2 cột; ≥1400px rộng `min(1060px,100%)`, 3 cột; điện thoại ≤900px popup gần full màn (`max-height:94dvh`, padding gọn), 1 cột. Emoji 🎪 thay bằng icon thật `Icons/badge/rp-event.png` (`.pyro-ev-ic` 22px) — file **có sẵn trong repo**, không cần thêm icon nào.
