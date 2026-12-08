@@ -2150,3 +2150,18 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 /* ===== pero1: Chi tiet / Don gian toggle in boss skill popups ===== */
 #apop .bxseg{display:flex;gap:8px;margin:0 0 10px}
 #apop [data-v][hidden]{display:none!important}
+
+/* ===== scroll1: thin themed scrollbars everywhere =====
+   The OS default bar (chunky grey on Windows) clashed with the glass UI. One global rule set:
+   10px gutter with a floating pill thumb (transparent border + padding-box clip), track fully
+   transparent, thumb tinted from --ink so it follows both themes; hover deepens the tint.
+   Firefox uses scrollbar-width/color. Spots that intentionally hide bars (.tb-res, boss
+   selector rows) keep their own higher-specificity rules and stay hidden. */
+:root{--sb-t:rgba(21,48,77,.25);--sb-t-h:rgba(21,48,77,.48)}
+html[data-theme=dark]{--sb-t:rgba(231,233,251,.25);--sb-t-h:rgba(231,233,251,.48)}
+*{scrollbar-width:thin;scrollbar-color:var(--sb-t) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--sb-t);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--sb-t-h);background-clip:padding-box}
+*::-webkit-scrollbar-corner{background:transparent}
