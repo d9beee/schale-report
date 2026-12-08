@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Extract Schale Report data from a Pyroxene Planner 3.0 sheet export (.xlsx).
+
+Usage: python3 extract_pyro.py <input.xlsx> <output.js> [--date YYYY-MM-DD] [--start YYYY-MM-DD]
+
+Reads cached values only (openpyxl data_only). Output: data/pyro.js with window.PYRO.
+Re-run every ~2 weeks with a fresh export of the sheet.
+"""
+import argparse, datetime, json, re, sys
+import openpyxl
+
+SRC_URL = 'https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ'
+EV_KEYS = ['story', 'quest', 'chal', 'ach', 'shop', 'mile', 'mini', 'eli']  # Event cols F..M
+
+
+def iso(v):
+    return v.strftime('%Y-%m-%d') if isinstance(v, datetime.datetime) else None
+
+
+def num(v):
+    return int(round(v)) if isinstance(v, (int, float)) else 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('xlsx')
+    ap.add_argument('out')
+    ap.add_argument('--date', default=datetime.date.today().isoformat(), help='export date stamped into the file')
+    ap.add_argument('--start', default=None, help='first week (Start date) to include; default: week containing today')
+    a = ap.parse_args()
+
+    wb = openpyxl.load_workbook(a.xlsx, data_only=True)
+
+    # --- weeks: 'Pyroxene Planner', data from row 4 while col B is a datetime ---
+    ws = wb['Pyroxene Planner']
+    rows, r = [], 4
+    while isinstance(ws.cell(r, 2).value, datetime.datetime):
+        rows.append(r)
+        r += 1
+    if a.start:
+        start = datetime.date.fromisoformat(a.start)
+        rows = [x for x in rows if ws.cell(x, 2).value.date() >= start]
+    else:
+        today = datetime.date.today()
+        rows = [x for x in rows if ws.cell(x, 3).value.date() > today]  # current week first
+    weeks = [{
+        's': iso(ws.cell(x, 2).value), 'e': iso(ws.cell(x, 3).value),
+        'b': ws.cell(x, 13).value or None, 'r': ws.cell(x, 16).value or None,
+        'inc': num(ws.cell(x, 28).value), 'cum': num(ws.cell(x, 23).value),
+    } for x in rows[:40]]
+
+    # --- events: 'Event', rows 5+ while col B non-empty; col D skipped (#REF! in source) ---
+    ev = wb['Event']
+    events, r = [], 5
+    while ev.cell(r, 2).value:
+        tot = num(ev.cell(r, 5).value)
+        if tot > 0:
+            e = {'n': str(ev.cell(r, 2).value), 'tot': tot}
+            for i, k in enumerate(EV_KEYS):
+                e[k] = num(ev.cell(r, 6 + i).value)
+            events.append(e)
+        r += 1
+    events = events[:24]
+
+    # --- notices: 'Notice', amount from col E like 'Pyroxene x600' (space after x also occurs) ---
+    nt = wb['Notice']
+    found = []
+    for r in range(2, nt.max_row + 1):
+        d, txt = nt.cell(r, 3).value, nt.cell(r, 5).value
+        if not isinstance(d, datetime.datetime) or not isinstance(txt, str):
+            continue
+        m = re.search(r'Pyroxene x\s*([\d,]+)', txt)
+        if m:
+            found.append({'t': str(nt.cell(r, 2).value or ''), 'd': iso(d),
+                          'l': nt.cell(r, 4).value or None,
+                          'pyro': int(m.group(1).replace(',', ''))})
+    found.sort(key=lambda x: x['d'], reverse=True)
+    notices = found[:10]
+
+    data = {'u': a.date, 'weeks': weeks, 'events': events, 'notices': notices}
+    with open(a.out, 'w', encoding='utf-8') as f:
+        f.write('/* generated from Pyroxene Planner 3.0 sheet - do not edit by hand */\n')
+        f.write(f'/* source: {SRC_URL} - export {a.date} */\n')
+        f.write('window.PYRO=' + json.dumps(data, ensure_ascii=False) + ';\n')
+    print(f'weeks={len(weeks)} events={len(events)} notices={len(notices)} -> {a.out}')
+
+
+if __name__ == '__main__':
+    sys.exit(main())
