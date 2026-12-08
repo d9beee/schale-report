@@ -2390,7 +2390,7 @@ function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
    ${b.sch?`<p>Ô hồng <i class="jsb">+100%</i> trong đội gợi ý = học sinh ${b.sch.join(' / ')}, được buff Mystic ở phase 3–4.</p>`:''}</div>`;
  $('jfdTeam').innerHTML=on?jfdTeam(b,am):`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VNs(b.S)}${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
  let sum=0;$('jfdRw').innerHTML=`<div class="jgrid"><div class="jk"><h4>🪙 Nhận gì</h4><p>Xong một lượt là nhận <b>Firepower Exercise Coin</b> theo tổng điểm: xong lượt là có ít nhất 40 coin, tối đa <b>140 coin</b> ở 241.500 điểm.</p></div>
-  <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết học sinh nào đang bán.</p></div></div>
+  <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
    ${JRW.map(([s,c])=>`<tr><td>${fmt(s)}</td><td>+${c}</td><td><b>${sum+=c}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
 // ===== JFD map (#jfdMap, 03/12, owner: "y chang" the game's exercise select): the city map with one card per location.
@@ -3132,7 +3132,7 @@ window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().
 stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',lookA:false,
  login:'H-hoan nghênh quý khách! …À, Sensei! Em là Sora, nhân viên Angel 24. Hôm nay em giới thiệu banner giúp Sensei ạ.',
  status:()=>{const now=new Date(),out=[],cb=BAN[curBan(now)],live=cb.S<=now&&now<=cb.E;
-  out.push(live?`Banner đang bán: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
+  out.push(live?`Banner đang tuyển dụng: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày để chiêu mộ các em ấy về Schale ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
   const nb=BAN.flatMap(x=>x.E>=now?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x]):[])[0];
   out.push(nb?`Món em khuyên mua: ${nb[0]}, mở ngày ${dshort(nb[1].S)}. Sensei để dành pyroxene từ giờ nhé ạ.`:'Hiện chưa có học sinh nào đáng quay, Sensei cứ để dành pyroxene ạ.');
   out.push('Mốc chắc chắn có học sinh là 200 lượt, tức 24.000 pyroxene. Mua sỉ… à không, quay một lèo là lời nhất ạ!');
@@ -3388,7 +3388,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.1',d:'06/12/2026',t:'Schale Report 1.1',l:[
+(function(){const CLOG=[{v:'1.2',d:'08/12/2026',t:'Schale Report 1.2',l:[
+ 'Kế hoạch UE đổi tên thành <b>Kế hoạch Đầu tư</b> và gói gọn trong một khung: 3 tab UE (Eligma) / Skill / Trang bị (Gear), lọc theo Raid sắp tới hoặc tier SS+ / SS / S. Em nào dùng cho raid sắp tới được xếp trước, sau đó tới tier. Nhập số Eligma đang có, dấu ✓ cho biết bước nào đủ Eligma để nâng. Bấm vào một em để xem đủ UE, skill, trang bị còn thiếu và vì sao nên đầu tư.',
+ 'Bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Pyroxene gập vào mục "Xem thêm", chỉ mở khi Sensei bấm. Vào màn luôn bắt đầu ở đầu trang.',
+ 'Roster: thêm 3 ô bậc trang bị (T1–T10) cho mỗi học sinh. Hai nhóm SKILL và GEAR có khung và nhãn màu riêng nên dễ phân biệt. Bậc trang bị được lưu cùng roster và đi theo Xuất / Nhập file.',
+ 'Thẻ học sinh: số sao hiện bằng icon trong game (sao vàng = sao học sinh, sao xanh = sao UE), nằm cùng hàng với icon giáp / đạn đã thu nhỏ để không đè lên chữ. Hoshino (Armed) có ảnh riêng cho dạng Tank và dạng Dealer, cả trên thẻ lẫn trong hồ sơ.',
+ 'Bổ sung hồ sơ và "Vì sao mạnh" cho các học sinh có banner Global từ nay tới tháng 3/2027.',
+ 'Final Restriction Release luôn mở ở sảnh như Joint Firing Drill; giữa hai mùa vẫn ghi ngày mở mùa kế tiếp.',
+ 'Cơ chế boss: icon boss nằm chính giữa ô, không còn lệch hay bị cắt.',
+ 'Sửa lỗi: popup cơ chế boss đôi khi hiện giao diện cũ. Sora giờ nói "Banner đang tuyển dụng" thay cho "đang bán", vì Sensei chiêu mộ học sinh về làm việc ở Schale bằng Pyroxene chứ không phải mua bán.']},
+ {v:'1.1',d:'06/12/2026',t:'Schale Report 1.1',l:[
  'Trang Cơ chế boss làm lại từ đầu: mỗi boss một trang, chọn nhanh qua dải icon 18 boss (15 boss Total Assault / Grand Assault và 3 boss Final Restriction Release: Set, Chokmah, Tiphareth). Có tab Tất cả / TA · GA / FRR, nút ‹ › và phím mũi tên để qua boss khác.',
  'Cơ chế của mỗi boss giờ là các thẻ có icon skill nằm chung một lưới. Chấm màu ở góc cho biết loại thẻ: đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Bấm vào thẻ để mở popup skill giống trong game (mô tả và cách xử lý); khung video minh họa sẽ được bổ sung dần.',
  'Đội gợi ý hiện bằng avatar: em nào Sensei đã có thì sáng, chưa có thì xám viền nét đứt. Số trên avatar là thứ tự thẻ mở màn. Nút "Diễn biến trận" xem trận đánh diễn ra thế nào, nút "Thiếu N em · gợi ý thay" tìm em thay thế trong roster. Rê chuột lên avatar để xem đầy đủ tên học sinh.',
@@ -3669,14 +3678,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  };
  if(typeof BIO==='object')for(const k in B)if(!BIO[k])BIO[k]=B[k];
  if(typeof WHY==='object')for(const k in W)if(!WHY[k])WHY[k]=W[k];}
-// ===== sti1 (owner 07/12/2026): stars drawn with the game's icons. Icons/badge/Star_Icon.png = student grade (1-5, yellow),
-// Star_2_Icon.png = UE stars (blue). Like the in-game student list, a Học sinh card shows the UE stars when UE is open, otherwise
+// ===== sti1 (owner 07/12/2026): stars drawn with the game's icons. Icons/badge/rp-star.png = student grade (1-5, yellow),
+// rp-star-ue.png = UE stars (blue). Like the in-game student list, a Học sinh card shows the UE stars when UE is open, otherwise
 // the grade stars; the student sheet (#gstar) shows both. Runs after gridCards / openStu and only rewrites their star markup.
 // A missing icon file falls back to the old ★ character.
 {const SI=(f,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/badge/${f}.png" alt="" draggable="false" onerror="this.replaceWith('★')">`).join('');
  const stars=(n,sheet)=>{if(!n||!(n in OWN))return '';const u=OWN[n]||0,s=rget(n).s;
-  const g=`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${SI('Star_Icon',s)}</span>`,
-   w=u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${SI('Star_2_Icon',u)}</span>`:'';
+  const g=`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${SI('rp-star',s)}</span>`,
+   w=u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${SI('rp-star-ue',u)}</span>`:'';
   return sheet?g+w:(u?w:g);};
  document.querySelectorAll('#tier .scard').forEach(el=>{const us=el.querySelector('.us');if(!us)return;
   const h=stars(fBase(NAMEOF[el.dataset.n]||''),0);if(h){us.innerHTML=h;us.classList.add('usi');}});

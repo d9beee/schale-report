@@ -133,4 +133,4 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 
 ## 6. Thư mục ảnh
 
-`Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* + st-* + home (icon thay emoji) · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.
+`Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* (all files, incl. rp-st-*, rp-home, rp-star*, rp-tr-*) (icon thay emoji) · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.

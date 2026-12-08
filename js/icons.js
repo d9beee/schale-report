@@ -4,11 +4,11 @@
 // template has to know about icons. An icon file that is missing turns back into its emoji, and that key isn't tried again.
 (function(){
  // value = icon files to try in order. "rp-*" = the RidhonPota Blue Archive badge pack (one look for the whole page, copied by
- // copy_rp_icons.ps1); "rp-card/help/heal/buff/pat" = drawn in the same badge style for what the pack lacks (svg_to_png.ps1); home = the player's own
- // in-game screenshot; "st-*" = real battle status icons (get_status_icons.ps1), the drawn icon stays as fallback
- const MAP={'📋':'rp-tasks','👥':'rp-students','💠':'rp-eligma','⚔':'rp-attack','🎟':'rp-recruit','🏠':'home','🏆':'rp-tc-coin',
-  '🎯':'rp-boss','🃏':'rp-card','🌐':'rp-urban','☀':'rp-outdoor','🌙':'rp-indoor','🔄':'rp-dice','🧮':'rp-eligma','🛡':'rp-emblem','💚':'st-heal|rp-heal',
-  '✨':'st-buff|rp-buff','🧭':'rp-event','✅':'rp-check','📅':'rp-schedule','⏱':'rp-schedule','📜':'rp-book','💡':'rp-notice','🧩':'rp-formation',
+ // copy_rp_icons.ps1); "rp-card/help/heal/buff/pat" = drawn in the same badge style for what the pack lacks (svg_to_png.ps1); rp-home = the player's own
+ // in-game screenshot; "rp-st-*" = real battle status icons (get_status_icons.ps1), the drawn icon stays as fallback
+ const MAP={'📋':'rp-tasks','👥':'rp-students','💠':'rp-eligma','⚔':'rp-attack','🎟':'rp-recruit','🏠':'rp-home','🏆':'rp-tc-coin',
+  '🎯':'rp-boss','🃏':'rp-card','🌐':'rp-urban','☀':'rp-outdoor','🌙':'rp-indoor','🔄':'rp-dice','🧮':'rp-eligma','🛡':'rp-emblem','💚':'rp-st-heal|rp-heal',
+  '✨':'rp-st-buff|rp-buff','🧭':'rp-event','✅':'rp-check','📅':'rp-schedule','⏱':'rp-schedule','📜':'rp-book','💡':'rp-notice','🧩':'rp-formation',
   '🔭':'rp-search','👆':'rp-pat','❔':'rp-help','🛠':'rp-crafting','⚠':'rp-caution','🔒':'rp-lock',
   // JFD "Cách chơi" headings (03/12): unlock, ticket, difficulty, borrow & sweep
   '🔓':'rp-lock','🎫':'rp-recruit','📶':'rp-attack','🤝':'rp-students'};
