@@ -2,6 +2,20 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## Việc sắp làm · 10/12/2026: sửa mục PvP
+- Sensei hẹn **ngày mai 10/12/2026** sửa mục PvP (`#s-pvp`, Tactical Challenge) — chưa chốt sửa gì cụ thể, mai Sensei nói rõ khi bắt đầu. Trước khi sửa vẫn như thường lệ: đọc `DESIGN.md`, `HANDOFF.md`, `CODEMAP.md` + mục team notes liên quan trước.
+
+## 09/12/2026 · info2: icon rp-info nhỏ lại một nửa
+- Sensei xem bản info1 thấy icon `rp-info.png` **to quá mức cần thiết** → ảnh trong cả 3 chỗ (topbar, `details.qh`, `.bxq`) giảm còn **50%** kích thước nút, canh giữa như cũ; vùng bấm giữ nguyên nên bấm không khó hơn. Chỉ sửa CSS (khối info1 cuối `css/ui.css`), `app.js` không đổi.
+- `?v=`: `css/ui.css` thêm hậu tố `-info2`.
+
+## 09/12/2026 · info1 + rf1 + pop1: icon rp-info thay nút “?”, xóa Refresh TA/GA, popup nào cũng có thanh kéo + vuốt xuống để đóng
+- **info1:** cả 5 nút “?” (topbar `#tbHelp` + 4 `details.qh` cạnh tiêu đề TA/GA, FRR, Banner, Boss) thay bằng icon `Icons/badge/rp-info.png`, bỏ vòng tròn viền navy/nền trắng; icon vẫn đứng cùng hàng với chữ bên cạnh (`.hrow` vốn flex canh giữa), trạng thái đang mở = nền tròn mềm `--sky-soft` sau icon thay cho nền navy cũ. Các nút “?” nhỏ `.bxq` ở “Thẻ mở đầu” từng boss (9 nút, sinh từ `app.js`) cũng thay luôn cho đồng bộ. CSS: khối info1 cuối `css/ui.css` (có ghi đè cả rule theme tối cũ của `.tb-help`/`.qh` ở khoảng dòng 332).
+- **rf1:** xóa nút `#lrf` “🔄 Refresh: tìm boss hôm nay” ở mục TA/GA + dòng gắn sự kiện bấm trong `app.js`, vì trang đã tự cập nhật. **Bẫy:** đừng xóa `renderLive()` — hàm vẫn tự chạy khi nạp trang và mỗi giây khi màn TA/GA đang mở; nút cũ chỉ là gọi tay trùng việc. Đã dọn kèm 3 chỗ chữ còn nhắc Refresh (panel nguồn TA/GA, `HELP['s-raid']`, tips của Rin). Nút `#prf` “Refresh đồng hồ” ở mục PvP giữ nguyên (ngoài yêu cầu).
+- **pop1:** theo mẫu popup học sinh `#gm` (vốn đã có sẵn thanh kéo + engine vuốt riêng — không đụng vào): `#apop` thêm thanh `.grab` vào `.apb` + engine kéo trong `app.js` (kéo thanh, hoặc kéo nội dung từ đỉnh xuống → popup trượt xuống đóng, nền mờ theo tay; Enter/Space trên thanh cũng đóng). `#apop .apb` đổi thành flex cột để thanh ghim ở trên cùng, phần cuộn chuyển vào `#apC`. `#clog` cũng thêm thanh kéo (nằm trên thanh tiêu đề xanh, viên thuốc trắng) nhưng chỉ nhận diện cú vuốt rồi bấm hộ nút × — giữ nguyên animation thu vào loa của riêng nó. Esc đóng popup ở máy tính vốn đã có sẵn ở cả ba popup, giữ nguyên. `#hpop` là panel nhỏ thả xuống từ thanh bar và `#tos` là cổng điều khoản khóa Esc có chủ ý — không thêm thanh kéo.
+- Đã kiểm chứng bằng jsdom: đủ icon ở 5 nút + 9 `.bxq`, `#lrf` biến mất, `#prf` còn nguyên, `#apop`/`#clog` mở được + có thanh kéo + Esc đóng được, `#gm` không đổi.
+- `?v=`: `css/ui.css` và `js/app.js` thêm hậu tố `-info1`.
+
 ## 09/12/2026 · pyro6: icon Pyroxene hết nghiêng 45°, điện thoại chuyển lên dưới thanh bar
 - Sensei chốt: icon Pyroxene ở Banner Global **không nghiêng 45° nữa, về 0°** nhưng giữ nguyên lắc lư; bản điện thoại cho icon **ra khỏi góc khung, nằm góc phải trên ngay dưới thanh bar**.
 - **Đã làm:** khối `pyro6` cuối `css/ui.css` — `.pyro-ico` về `rotate(0deg)`, định nghĩa lại `@keyframes pyroSway` quanh 0° (`-7° → 7°`, biên độ 14° và nhịp 2,8s như cũ). Media ≤900px: `#banners` thêm dải trống `margin-top:60px`, nút treo vào dải đó (`top:-56px;right:10px`) — vừa hết đè tiêu đề khung, vừa đúng vị trí dưới topbar.

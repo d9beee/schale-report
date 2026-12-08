@@ -30,7 +30,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?v=20261207-bx8-uep1-myue1-dedup1-bxc1-scd1-sti2-gr2-inv2-bx9-weap1-bx10-pyro1-pyro3-pyro4-pyro5-pero1-scroll1-pyro6-pyro7">
+<link rel="stylesheet" href="css/ui.css?v=20261207-bx8-uep1-myue1-dedup1-bxc1-scd1-sti2-gr2-inv2-bx9-weap1-bx10-pyro1-pyro3-pyro4-pyro5-pero1-scroll1-pyro6-pyro7-info1-info2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -44,7 +44,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <button class="tb-back" id="tbBack" type="button" aria-label="Về sảnh" hidden>‹</button>
   <img class="tb-logo" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()">
   <h1 class="tb-title" id="tbTitle">Schale Report</h1>
-  <button class="tb-help" id="tbHelp" type="button" aria-label="Hướng dẫn màn này" aria-expanded="false" aria-controls="hpop">?</button>
+  <button class="tb-help" id="tbHelp" type="button" aria-label="Hướng dẫn màn này" aria-expanded="false" aria-controls="hpop"><img src="Icons/badge/rp-info.png" alt=""></button>
   <div class="tb-res">
     <a class="res" href="#tasks" title="Nhiệm vụ cần làm"><i>📋</i><b id="rTask">0/0</b><small>nhiệm vụ</small></a>
     <a class="res" href="#tier" title="Học sinh trong roster"><i>👥</i><b id="rStu">216</b><small>học sinh</small></a>
@@ -129,11 +129,10 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="live-top">
       <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
         <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
-        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch">?</summary>
-          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Refresh tính lại theo giờ máy bạn trên lịch đã lưu sẵn, không tải dữ liệu mới. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
+        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch"><img src="Icons/badge/rp-info.png" alt=""></summary>
+          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
         </details></div>
         <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
-      <button class="rf" id="lrf">🔄 Refresh: tìm boss hôm nay</button>
     </div>
     <div class="lgrid" id="lgrid"></div>
     <div class="lsched" id="lsched"></div>
@@ -148,7 +147,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="live block" id="frr">
     <div class="live-top">
       <div><div class="hrow"><h2>Final Restriction Release · Global</h2>
-        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn">?</summary>
+        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn"><img src="Icons/badge/rp-info.png" alt=""></summary>
           <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
           <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
           <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
@@ -170,7 +169,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="live-top">
       <div><div class="hrow"><h2>🎟️ Upcoming Global Banners</h2>
         <!-- source note behind a "?" next to the title, same as TA/GA -->
-        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch">?</summary>
+        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch"><img src="Icons/badge/rp-info.png" alt=""></summary>
           <p class="qhp">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a>. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
         </details></div>
         <small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
@@ -436,7 +435,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <button type="button" class="bxar" id="bnext" aria-label="Boss sau">›</button>
       <span class="bxcnt" id="bcnt"></span>
       <div class="filters bxref"><button type="button" data-bx="mtx">Khắc hệ</button><button type="button" data-bx="ord">Thẻ mở màn</button>
-        <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn">?</summary>
+        <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn"><img src="Icons/badge/rp-info.png" alt=""></summary>
           <div class="qhp"><p><b>Màu thẻ:</b> Bắt buộc = làm sai là gần như thua · Cẩn thận = bẫy dễ dính · Mẹo = tăng điểm, tối ưu. Bấm một thẻ để xem chi tiết và cách xử lý; trong popup dùng ‹ › hoặc phím mũi tên để qua thẻ khác.</p>
           <p><b>Avatar sáng</b> = học sinh bạn có, <b>mờ viền nét đứt</b> = chưa có (mượn của bạn bè / club hoặc xem gợi ý thay thế). Số ở góc avatar = thứ tự thẻ mở đầu, số viền nét đứt là thẻ thứ 4–5.</p>
           <p>Số liệu skill: Blue Archive Wiki (bản Total Assault). Giáp, đội mẫu và độ khó: Kamigame (10/11/2026) và Game8. Icon skill: SchaleDB và Blue Archive Wiki; vài icon được ghép theo thứ tự skill nên có thể lệch. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p></div>
@@ -645,7 +644,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/tier.js"></script>
 <script src="data/weapons.js?v=20261208-weap1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
-<script src="js/app.js?v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7"></script>
+<script src="js/app.js?v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1"></script>
 <script src="js/icons.js?v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

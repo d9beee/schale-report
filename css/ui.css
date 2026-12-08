@@ -2180,3 +2180,33 @@ html[data-theme=dark]{--sb-t:rgba(231,233,251,.25);--sb-t-h:rgba(231,233,251,.48
 @media (max-width:900px){
  #s-banner>.pyro-flo{position:fixed;top:calc(var(--tb,56px) + 8px);right:12px;z-index:40}
 }
+
+/* ===== info1 (09/12/2026, owner: "rp-info.png thay thế nút ?, đứng cùng hàng với chữ"):
+   every "?" button (topbar #tbHelp, the four details.qh summaries next to section titles and
+   the small .bxq on each boss page) now shows the rp-info icon instead of a circled "?".
+   The buttons keep their size and their row alignment with the text; the open state is a
+   soft round highlight behind the icon instead of the old navy fill. */
+.tb-help,.qh>summary{background:none;border:0;box-shadow:none}
+.tb-help img,.qh>summary img{display:block;width:50%;height:50%;object-fit:contain;pointer-events:none}
+.tb-help[aria-expanded=true],.qh[open]>summary{background:var(--sky-soft)}
+html[data-theme=dark] :is(.tb-help,.qh>summary){background:none;border-color:transparent;color:inherit}
+html[data-theme=dark] .tb-help[aria-expanded=true],html[data-theme=dark] .qh[open]>summary{background:var(--sky-soft);color:inherit}
+#teams.bx .bxq{background:none;display:grid;place-items:center}
+#teams.bx .bxq img{display:block;width:50%;height:50%;object-fit:contain;pointer-events:none}
+
+/* ===== pop1 (09/12/2026, owner: "mọi popup đều có thanh ngang ở phía trên, vuốt xuống để
+   đóng ở điện thoại, Esc ở máy tính — xem popup học sinh"): #gm already has its grab bar and
+   swipe engine; #apop and #clog get the same bar here (JS: the pop1 block in app.js).
+   #apop becomes a flex column so the bar stays pinned while #apC scrolls under it.
+   #clog's bar floats over its sky title bar, so its pill is the white variant. */
+#apop .apb{display:flex;flex-direction:column;overflow:hidden}
+#apop #apC{overflow:auto;min-height:0;overscroll-behavior:contain}
+.apb>.grab{flex:none;height:22px;margin:-6px 0 2px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.apb>.grab:active{cursor:grabbing}
+.apb>.grab i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5);transition:width .25s}
+.apb>.grab:hover i{width:56px}
+html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:none}
+.clog-box>.grab{position:absolute;top:0;left:0;right:0;height:24px;z-index:3;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.clog-box>.grab:active{cursor:grabbing}
+.clog-box>.grab i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s}
+.clog-box>.grab:hover i{width:56px}

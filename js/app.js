@@ -982,7 +982,7 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
   <div class="bxm">${cards}${bxLore(k)}</div>
   <div class="bxt">
    ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
-   ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu">?</button></div><div class="bxrow">${b.op.map((n,i)=>bxAv(n,ro(n),i)).join('')}</div>`:''}
+   ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu"><img src="Icons/badge/rp-info.png" alt=""></button></div><div class="bxrow">${b.op.map((n,i)=>bxAv(n,ro(n),i)).join('')}</div>`:''}
    ${keys.length?`<div class="bxk">${b.team?'Thêm chìa khóa':'Chìa khóa'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
    ${b.s?`<p class="bxs">${b.s}</p>`:''}
    <div class="filters bxbtn"><button type="button" data-bx="flow">🧭 Diễn biến trận</button>${miss?`<button type="button" data-bx="alt">Thiếu ${miss} em · gợi ý thay</button>`:''}</div>
@@ -1150,7 +1150,7 @@ function whenHTML(b,now,none){const st=stOf(b,now),T=st[0]==='soon'?b.S:b.E;
 const ARS=['light','heavy','special','elastic','composite'];
 const hasStu=n=>n in OWN&&rget(n).o!==0;
 const apop=document.createElement('div');apop.className='apop';apop.id='apop';apop.hidden=true;
-apop.innerHTML='<div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
+apop.innerHTML='<div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
 document.body.appendChild(apop);
 let apFrom=null;
 function apClose(){if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
@@ -1178,6 +1178,62 @@ function ammoPop(t,k,from){const rows=ARS.slice().sort((p,q)=>MTX[t][p]-MTX[t][q
   ${apStu(n=>STAT[n]&&STAT[n].k&&good.includes(armOf(n))&&hasStu(n),'Roster chưa có Striker giáp này: cho Tank hoặc healer đứng đầu.',n=>STAT[n].r==='T')}`,from);}
 apop.addEventListener('click',e=>{if(e.target===apop||e.target.closest('.apx'))apClose();else if(e.target.closest('[data-stu]'))apClose();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClose();});
+// ===== pop1: swipe-down to close for #apop and #clog (the student sheet #gm has its own engine further
+// down). Every popup gets the same top grab bar: on the phone you drag the bar (or pull the #apop text
+// down from its top) to dismiss; on desktop Esc / × / backdrop already close. #clog keeps its own
+// shrink-into-the-speaker close animation, so its bar only detects the swipe and clicks its ×.
+(function(){
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const EASE='cubic-bezier(.32,.72,0,1)';
+ // follow=true: the box follows the finger and slides off before close() runs.
+ // follow=false: the bar only measures the swipe, then close() plays its own animation.
+ function sheet(box,grab,close,follow,dimEl,base,scroller){
+  if(!box||!grab)return;
+  let d=null;
+  const at=()=>{try{return new DOMMatrixReadOnly(getComputedStyle(box).transform).m42||0;}catch(_){return 0;}};
+  const dim=k=>{if(dimEl)dimEl.style.backgroundColor=`rgba(10,18,35,${(base*Math.max(0,Math.min(1,k))).toFixed(3)})`;};
+  const back=()=>{box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.backgroundColor='';dimEl.style.transition='';}};
+  const dismiss=()=>{const from=at(),ms=calm()?1:from>40?240:300,o={duration:ms,easing:EASE,fill:'forwards'};
+   const a=box.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${innerHeight}px)`}],o);
+   a.onfinish=()=>{box.getAnimations().forEach(x=>x.cancel());box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.backgroundColor='';dimEl.style.transition='';}close();};};
+  const drag=(y,id,moved)=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});return {y0:y,y,p:[[performance.now(),y]],id,moved};};
+  const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};
+  const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;d=drag(e.clientY,e.pointerId,false);
+   if(dimEl)dimEl.style.transition='none';
+   try{grab.setPointerCapture(e.pointerId);}catch(_){}};
+  const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
+   const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
+   if(!follow)return;
+   box.style.transition='none';
+   const y=dy<0?dy*.2:dy;
+   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y)/innerHeight);};
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;if(!s.moved)return;
+   if(e.type==='pointercancel')return back();
+   const dy=s.y-s.y0,v=speed(s);
+   if(dy>60||(v>.5&&dy>12))return follow?dismiss():close();
+   back();};
+  grab.addEventListener('pointerdown',down);grab.addEventListener('pointermove',move);
+  grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up);
+  grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();follow?dismiss():close();}});
+  // pulling the text DOWN while it is at its top drags the popup too (touch only, same as #gm)
+  if(scroller){let t=null;
+   scroller.addEventListener('touchstart',e=>{t=e.touches.length===1&&scroller.scrollTop<=0?{y:e.touches[0].clientY,on:false}:null;},{passive:true});
+   scroller.addEventListener('touchmove',e=>{if(!t)return;const y=e.touches[0].clientY;
+    if(!t.on){const dy=y-t.y;if(Math.abs(dy)<6)return;if(dy<0){t=null;return;}
+     t.on=true;d=drag(y,'tp',true);if(dimEl)dimEl.style.transition='none';}
+    e.preventDefault();move({clientY:y,pointerId:'tp'});},{passive:false});
+   const end=e=>{if(t&&t.on)up({type:e.type==='touchcancel'?'pointercancel':'pointerup',pointerId:'tp'});t=null;};
+   scroller.addEventListener('touchend',end);scroller.addEventListener('touchcancel',end);}
+ }
+ // #apop: bar + content pull-down, backdrop dims while dragging
+ sheet(apop.querySelector('.apb'),apop.querySelector('.grab'),apClose,true,apop,.38,document.getElementById('apC'));
+ // #clog: the same bar over its title bar; a swipe clicks its own × (its close animation stays its own)
+ const cb=document.querySelector('#clog .clog-box');
+ if(cb&&!cb.querySelector(':scope>.grab')){
+  cb.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div>');
+  sheet(cb,cb.querySelector(':scope>.grab'),()=>{const x=cb.querySelector('.clog-x');if(x)x.click();},false,null,0,null);
+ }
+})();
 // countdowns inside the popup (whenHTML band, e.g. the JFD season popup) tick once a second, only while it is open and the tab shows
 setInterval(()=>{if(apop.hidden||document.hidden)return;const now=Date.now();
  apop.querySelectorAll('.cd').forEach(el=>{const v=left(Math.max(0,+el.dataset.t-now));if(el.textContent!==v)el.textContent=v;});},1000);
@@ -1207,7 +1263,6 @@ function renderLive(){const now=new Date();
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></a>`;}).join('')+'</div>';
  document.getElementById('lupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
 renderLive();
-document.getElementById('lrf').addEventListener('click',renderLive);
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-raid.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#lgrid .cd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
@@ -3125,8 +3180,7 @@ stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',
   return out;},
  tips:['Cơ chế từng boss em đã tổng hợp ở mục Cơ chế boss. Xin thầy đọc kỹ các thẻ "Bắt buộc" trước khi xuất kích.',
   'Thứ tự thẻ mở đầu nên thử ở chế độ luyện tập trước. Không tốn vé.',
-  'Đánh đúng hệ giáp thì sát thương gấp đôi. Đó là điều cơ bản, thưa thầy.',
-  'Nếu cần tính lại thời gian theo đồng hồ máy, thầy bấm nút Refresh ở bảng bên cạnh.'],
+  'Đánh đúng hệ giáp thì sát thương gấp đôi. Đó là điều cơ bản, thưa thầy.'],
  touch:['…Thầy. Xin đừng chạm vào em khi em đang báo cáo.','Đây là hành vi không cần thiết. Em sẽ coi như chưa có chuyện gì.',
   '…Thầy có việc gì cần em xử lý sao ạ?','Nếu thầy rảnh như vậy, em có thể gửi thêm hồ sơ.'],
  pat:['……Thầy. Em không phải học sinh cần được dỗ dành.','…Lần này em bỏ qua. Xin thầy quay lại với lịch raid.','Tóc em sẽ rối mất… Nhưng, em không phản đối.'],
@@ -3258,7 +3312,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 (function(){const btn=document.getElementById('tbHelp'),pop=document.getElementById('hpop'),T=document.getElementById('hpopT'),B=document.getElementById('hpopB');if(!btn||!pop)return;
  const HELP={
   home:['Sảnh','Chạm học sinh trực ca: giữ ở đầu để xoa đầu, chạm má để chọc, giữ rồi kéo ở má để véo, kéo trên người để mắt nhìn theo, chạm người để nghe thoại.|Ban ngày là Arona, từ 18:00 đến 6:00 là Plana. Nút {thm} đổi giao diện sáng / tối.|Bấm một ô để vào màn đó. Nút › ở cạnh phải ẩn toàn bộ ô để ngắm học sinh.|Thanh trên cùng: 💠 Eligma và ⚔️ TA bấm vào là nhảy tới đúng mục. 🏠 luôn đưa bạn về sảnh.'],
-  's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|🔄 Refresh tính lại theo đồng hồ máy trên lịch đã lưu sẵn, không tải dữ liệu mới.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
+  's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
   's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
   's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
