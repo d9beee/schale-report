@@ -308,7 +308,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 .bpick{background:var(--sky-soft)}
 html[data-theme=dark] .bpick{background:#22253f}
 /* parallelogram tabs and buttons: skewed ~12° with a 6px radius; text upright-ish via the skew itself, so drop the extra italic */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.ttabs button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
+:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.ttabs button,.useg button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
   transform:skewX(var(--skw));border-radius:6px!important;font-style:normal}
 .tile .ttag{transform:skewX(var(--skw))}
 .rf:active,.go:active,.bnav button:active{transform:skewX(var(--skw)) scale(.96)}
@@ -1213,7 +1213,7 @@ html[data-theme=dark] :is(.rf,.bnav button,.bw button,.filters button,.bsel butt
  transform:skewX(var(--skw))}
 .ttabs{margin-inline:10px}
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg){background:rgba(255,255,255,.08)!important}
-:is(.ttabs,.gtabs .seg,.useg) button{transform:none!important;min-height:34px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important}
+:is(.ttabs,.gtabs .seg,.useg) button{transform:none!important;min-height:34px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important;border-radius:6px!important}
 /* chosen state, the same everywhere */
 :is(.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.ttabs button,.gtabs .seg button,.useg button,.uchips button).on{
  background:var(--btn-on)!important;color:#fff!important;border-color:var(--btn-on)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
@@ -2294,3 +2294,10 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 .utier .scard>b{bottom:var(--hh)}
 .utier .scard .us{bottom:calc(var(--nh) + var(--hh) + 3px)!important}
 .utier .scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + var(--hh) + 2px)!important}
+
+/* use6: Sensei removed the "Hot: ..." line from usage cards entirely (the numbers live on in the
+   student popup) — usage cards are plain power cards again, so the use4 overlay lifts are reset
+   to the power values. The .uhot rules above are dead now: no markup emits the element. */
+.utier .scard>b{bottom:0}
+.utier .scard .us{bottom:calc(var(--nh) + 3px)!important}
+.utier .scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + 2px)!important}

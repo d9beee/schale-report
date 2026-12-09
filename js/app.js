@@ -525,9 +525,9 @@ const uStarImg=(file,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/
 function uStars(f,u){const s=rget(fBase(f)).s;
  return u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${uStarImg('rp-star-ue',u)}</span>`:`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${uStarImg('rp-star',s)}</span>`;}
 function ugCards(el,items){el.className='sgrid';
- el.innerHTML=items.map(({f,hot})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f];
+ el.innerHTML=items.map(({f})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f];
   if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
-  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us usi">${uStars(f,u)}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b>${hot?`<span class="uhot">${hot}</span>`:''}</div>`;}).join('');}
+  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us usi">${uStars(f,u)}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b></div>`;}).join('');}
 const uGroup=(label,cls,desc,items,cnt)=>`<div class="utier"><div class="tier-badge ${cls}">${label}<small>${cnt===undefined?items.length:cnt} em</small></div><div class="tier-body"><p class="desc">${desc}</p><div class="ucards"></div></div></div>`;
 function uRender(){const uv=document.getElementById('uview');
  if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
@@ -538,7 +538,7 @@ function uRender(){const uv=document.getElementById('uview');
  if(UM.boss==='all'){ua.hidden=true;
   const by=UBANDS.map(()=>[]);
   Object.keys(UROW).forEach(f=>{const e=UST[fBase(f)],sc=e?e[0]:0,i=UBANDS.findIndex(b=>sc>=b[0]);
-   by[i].push({f,sc,hot:e&&e[2].length?`Hot: ${e[2][0][0]} ${fmtP(e[2][0][1]+e[2][0][2])}`:'Chưa được dùng ở kỳ nào gần đây'});});
+   by[i].push({f,sc});});
   groups=UBANDS.map((b,i)=>({label:b[1],cls:b[2],desc:b[3],items:by[i].sort((a,c)=>c.sc-a.sc)})).filter(g=>g.items.length);
  }else{const B=UBS[UM.boss],arms=Object.keys(B.arms).filter(a=>a!=='all');
   if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}">${UARM_L[a]}</button>`).join('');}
@@ -546,7 +546,7 @@ function uRender(){const uv=document.getElementById('uview');
   const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0;
   list.forEach(([n,o,bo])=>{const fs=UBASE[n];if(!fs)return;const tot=o+bo,gi=UBOSSG.findIndex(b=>tot>=b[0]);
    fs.forEach(f=>{if(seen.has(f))return;seen.add(f);if(gi<0){rest++;return;}
-    by[gi].push({f,hot:`${fmtP(tot)} · tự có ${fmtP(o)} · mượn ${fmtP(bo)}`});});});
+    by[gi].push({f});});});
   groups=UBOSSG.map((b,i)=>({label:b[1],cls:b[2],desc:`${b[0]}% trở lên trong số top rank JP ở ${UM.boss}${UM.arm!=='all'?' · '+UARM_L[UM.arm]:''} (kỳ gần nhất ${B.d}).`,items:by[i]})).filter(g=>g.items.length);
   if(rest)groups.push({label:'Dưới 5%',cls:'tb-u4',desc:`Còn ${rest} em trong roster của bạn dưới 5% ở kỳ này — mở popup của từng em để xem số chi tiết.`,items:[],cnt:rest});}
  uv.innerHTML=groups.map(g=>uGroup(g.label,g.cls,g.desc,g.items,g.cnt)).join('');
