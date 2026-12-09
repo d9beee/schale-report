@@ -2210,3 +2210,33 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 .clog-box>.grab:active{cursor:grabbing}
 .clog-box>.grab i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s}
 .clog-box>.grab:hover i{width:56px}
+/* mbx1 (09/12/2026): feedback mailbox in the lobby corner (#lobbyCast), built by app.js mbx1. The button reuses the speaker's
+   .rpn look; the tag "Hòm thư góp ý ở đây" and the small card open towards the middle of the screen (.lt = to the left,
+   .up = upwards), set by app.js from where the corner sits. */
+#mbx{position:relative;display:inline-flex;align-items:center}
+#mbx[hidden]{display:none!important}
+#mbx .mbx-b{transform-origin:50% 85%}
+#mbx .mbx-b img{object-fit:contain}
+#mbx .mbx-tag{position:absolute;top:50%;left:calc(100% + 10px);z-index:40;transform:translateY(-50%) scale(.92);opacity:0;pointer-events:none;
+ white-space:nowrap;padding:6px 12px;border-radius:999px;background:#fff;color:#1d2433;font-size:13px;font-weight:800;line-height:1.2;
+ box-shadow:0 4px 14px rgba(15,40,70,.22);transition:opacity .2s ease,transform .2s ease}
+#mbx .mbx-tag::before{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+#mbx.lt .mbx-tag{left:auto;right:calc(100% + 10px)}
+#mbx.lt .mbx-tag::before{left:auto;right:-5px}
+#mbx.tag .mbx-tag{opacity:1;transform:translateY(-50%)}
+#mbx .mbx-pop{position:absolute;top:calc(100% + 10px);left:0;z-index:60;width:min(270px,calc(100vw - 32px));box-sizing:border-box;padding:14px;
+ border-radius:16px;background:#fff;color:#1d2433;box-shadow:0 14px 36px rgba(15,40,70,.28);text-align:left}
+#mbx.lt .mbx-pop{left:auto;right:0}
+#mbx.up .mbx-pop{top:auto;bottom:calc(100% + 10px)}
+#mbx .mbx-pop[hidden]{display:none}
+#mbx .mbx-pop>b{display:block;font-size:16px;line-height:1.3}
+#mbx .mbx-pop p{margin:6px 0 12px;font-size:13px;line-height:1.5;opacity:.8}
+#mbx .mbx-go{display:block;padding:9px 12px;border-radius:999px;text-align:center;text-decoration:none;font-size:14px;font-weight:800;color:#fff;background:var(--sky)}
+#mbx .mbx-cl{display:block;width:100%;margin-top:6px;padding:7px 12px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;
+ color:inherit;background:color-mix(in srgb,currentColor 8%,transparent)}
+[data-theme="dark"] #mbx :is(.mbx-tag,.mbx-pop){background:#1e222d;color:#e8ecf4}
+@media (prefers-reduced-motion:reduce){#mbx .mbx-tag{transition:none}}
+/* mbx2 (09/12/2026, owner: "nhãn phía trên còn icon phía dưới"): the speaker class .rpn is pinned in the corner, so the mailbox
+   button escaped #mbx and the tag was left above it. #mbx now takes the speaker's spot (app.js copies it) and the button stays
+   inside #mbx, so the tag and the card open right beside the icon. */
+#mbx .mbx-b{position:relative!important;inset:auto!important;margin:0!important;flex:none}

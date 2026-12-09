@@ -1281,10 +1281,10 @@ const BAN=[
   ['Nagusa','S','elastic','Striker','DPS','ngoài top A','','skip','Không có trong bảng tier của Game8.'],
   ['Niya','S','heavy','Special','DPS','A','','skip','DPS Sonic có giảm DEF, nhưng bạn đã có Mika (Swimsuit) và Hanako (Swimsuit) mạnh hơn.']]},
  {s:'2026-12-08T02:00:00Z',e:'2026-12-22T01:59:59Z',st:[
-  ['Kokoro','M','special','Striker','Buffer','SS','','go','Buffer Mystic ở slot Striker: buff EX và giảm ATK boss. Banner mở ngay trước Perorodzilla (15/12, giáp Special) nên dùng được luôn.'],
+  ['Kokoro','M','special','Striker','Buffer','SS','','go','Buffer ở slot Striker. EX 2 cost đổi qua lại 2 dạng: tăng damage EX cho 1 đồng đội (tới 69,2%), rồi tăng damage đòn thường, Normal và Sub skill cho người đó (tới 69,2%). Lần đầu buff một Attacker thì buff kéo dài gấp 3. Normal giảm ATK boss tới 24,7%. Lưu ý: em mặc giáp Special, nên đừng mang vào Perorodzilla (15/12): boss đánh đạn Mystic, khắc giáp Special, ở độ khó cao em dễ gục.'],
   ['Kotone','E','special','Striker','Tank','S','','maybe','Tank giáp Special, buff EX và giảm DEF. Chỉ quay nếu còn dư pyroxene sau Kokoro.']]},
  {s:'2026-12-22T02:00:00Z',e:'2027-01-05T01:59:59Z',st:[
-  ['Kasumi (Swimsuit)','P','special','Special','Buffer','A','','skip','Đội Piercing của bạn đã có Himari, Fuuka (New Year), Seia.'],
+  ['Kasumi (Swimsuit)','P','special','Special','Buffer','A','','skip','Buffer ở slot Special: SS tăng hiệu quả Piercing cho cả đội (tới 30,2%), EX tăng damage khắc hệ boss giáp Heavy phải chịu (tới 41%). Hợp đội Piercing đánh boss giáp Heavy, nhưng Game8 chỉ xếp tier A.'],
   ['Seia (Swimsuit)','P','special','Striker','Buffer','SS','L','maybe','Buff EX lâu hơn Kisaki.'],
   ['Hasumi (Swimsuit)','P','light','Striker','DPS','S','L','pvp','SS+ PvP ở JP và bạn chưa có. Với raid thì chỉ tier S, không cần.'],
   ['Moe (Swimsuit)','S','special','Striker','DPS','ngoài top A','','skip','Không có trong bảng tier của Game8.'],
@@ -1300,12 +1300,12 @@ const BAN=[
   ['Saki (Swimsuit)','E','heavy','Striker','Buffer','A','','skip','3 debuff một lượt cho Gregorius.']]},
  {s:'2027-02-02T02:00:00Z',e:'2027-02-09T01:59:59Z',st:[
   ['Marina (Qipao)','P','heavy','Striker','DPS','A','','skip','Raid chỉ tier A (PvP S). Không cần.'],
-  ['Tomoe (Qipao)','M','special','Special','Buffer','S','','maybe','Gom 5 mục tiêu và buff/debuff cho đội Mystic.'],
+  ['Tomoe (Qipao)','M','special','Special','Buffer','S','','maybe','Gom 5 mục tiêu lại gần kèm buff hoặc debuff; BS và SS buff ATK lớn. Mạnh ở nội dung khó.'],
   ['Kanna','P','heavy','Special','DPS','ngoài top A','','skip','Không có trong bảng tier của Game8.'],
   ['Noa','M','special','Striker','Buffer','A','','skip','Focus Fire và giảm DEF, dùng ở Goz.']]},
  {s:'2027-02-09T02:00:00Z',e:'2027-02-23T01:59:59Z',st:[
   ['Hifumi (Racing)','E','special','Striker','DPS','S','L','maybe','Game8: rất hợp Hina (Dress), mà bạn đã có UE 3★. Đánh dấu boss giáp Light nhận thêm damage.'],
-  ['Azusa (Racing)','E','special','Special','Buffer','SS','L','go','Buffer Special đa dụng: buff damage và hồi máu diện rộng. Limited nên khó có lại.']]},
+  ['Azusa (Racing)','E','special','Special','Buffer','SS','L','go','Buffer ở slot Special, đa dụng: buff damage và hồi máu diện rộng. Limited nên khó có lại.']]},
  {s:'2027-02-23T02:00:00Z',e:'2027-03-02T01:59:59Z',st:[
   ['Miyo','S','elastic','Striker','Buffer','A','','skip','Buff tốc đánh cho Yesod phase 2.'],
   ['Fuyu','S','special','Striker','Buffer','S','','maybe','Giảm DEF chỉ 2 cost và buff tốc đánh; dùng ở Hieronymus, Binah.'],
@@ -1790,7 +1790,7 @@ const UEP={
  "Kayoko (New Year)":[2,"Buffer Mystic hàng đầu. UE40 thêm Buff Retention (+1900) + chỉ số giúp xoay 2 DPS mượt và khó gục ở Torment/Lunatic.","Buff Duration Extension (+1900) + ATK. Buffer Mystic hàng đầu. UE40 thêm Buff Retention (+1900) + chỉ số giúp xoay 2 DPS mượt và khó gục ở Torment/Lunatic.","Tier SS · Striker · Support (Mystic)","Ưu tiên: Cao (tối thiểu 3★) · UE50: Indoor S → SS (không cần) · UE60: Không ưu tiên"],
  "Kisaki (Swimsuit)":[2,"Striker Front giảm cost 3 đồng đội + tự tăng hồi cost. UE40 mở Buff Retention (+1900) và thêm HP trụ tuyến đầu.","Buff Duration Extension (+1900) + Range + Max HP. Striker Front giảm cost 3 đồng đội + tự tăng hồi cost. UE40 mở Buff Retention (+1900) và thêm HP trụ tuyến đầu.","Tier SS · Striker · Support (Sonic)","Ưu tiên: Cao (tối thiểu 3★) · UE50: Không cần UE50 · UE60: Không ưu tiên"],
  "Kokona":[1,"EX 2 cost hồi máu + SS giảm cost cả đội. Không có Buff Retention ở UE40 nên UE30 là mốc tối ưu Eligma.","Evasion (+304) + Healing 26.6%. EX 2 cost hồi máu + SS giảm cost cả đội. Không có Buff Retention ở UE40 nên UE30 là mốc tối ưu Eligma.","Tier SS · Striker · Healer (Piercing)","Ưu tiên: Trung bình (3★ dùng được; khó quá lên 2★) · UE50: Không cần UE50 · UE60: Không ưu tiên"],
- "Kokoro":[2,"Striker buffer Mystic. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội.","Buff Duration Extension (+1900) + ATK. Striker buffer Mystic. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội.","Tier SS · Striker · Support (Mystic)","Ưu tiên: Cao (tối thiểu 3★) · UE50: Không cần UE50 · UE60: Không ưu tiên"],
+ "Kokoro":[2,"Buffer slot Striker: buff damage EX rồi buff đòn thường cho 1 đồng đội. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội.","Buff Duration Extension (+1900) + ATK. Buffer slot Striker: buff damage EX rồi buff đòn thường cho 1 đồng đội. UE40 (Diver's Instinct+) mở Buff Retention (+1900), kéo dài thời gian buff cho đồng đội.","Tier SS · Striker · Support (Mystic)","Ưu tiên: Cao (tối thiểu 3★) · UE50: Không cần UE50 · UE60: Không ưu tiên"],
  "Mari (Pop Idol)":[2,"EX 2 cost hồi máu + tạo Overheal, dùng 3 lần giảm cost cả đội. UE40 cộng thẳng Healing lớn giúp khiên Overheal dày hơn hẳn.","Healing (+1749 + 26.6%). EX 2 cost hồi máu + tạo Overheal, dùng 3 lần giảm cost cả đội. UE40 cộng thẳng Healing lớn giúp khiên Overheal dày hơn hẳn.","Tier SS · Striker · Healer (Explosive)","Ưu tiên: Cao (tối thiểu 1★/UE30) · UE50: Không cần UE50 · UE60: Không ưu tiên"],
  "Mika":[3,"Hyper-carry FES Piercing, mọi đòn chắc chắn chí mạng. UE40 tăng mạnh khắc hệ Heavy; UE50 nâng Indoor S→SS và max ATK.","+Hiệu quả khắc hệ Piercing. Hyper-carry FES Piercing, mọi đòn chắc chắn chí mạng. UE40 tăng mạnh khắc hệ Heavy; UE50 nâng Indoor S→SS và max ATK.","Tier SS · Striker · Dealer (Piercing)","Ưu tiên: Rất cao (có thể lên 4★/UE60 nếu đua top) · UE50: Indoor S → SS · UE60: +10% hiệu quả khắc hệ"],
  "Nagisa":[2,"Khác Special buffer thuần, Nagisa gây sát thương AoE trực tiếp + giảm DEF + hồi máu. Nên lên UE40 (hoặc UE50 ở Gregorius/Kaiten).","Chỉ số tấn công / hồi máu. Khác Special buffer thuần, Nagisa gây sát thương AoE trực tiếp + giảm DEF + hồi máu. Nên lên UE40 (hoặc UE50 ở Gregorius/Kaiten).","Tier SS · Special · Dealer (Explosive)","Ưu tiên: Cao (có thể lên 3★/UE50 nếu thiếu dmg) · UE50: Địa hình lên SS (tùy chọn) · UE60: +0.5 Max Cost (whale)"],
@@ -1822,7 +1822,7 @@ const UEP={
  "Kikyou (Swimsuit)":[2,"Special đặt võng buff Crit DMG. UE40 cộng +8.956 Max HP giúp võng sống đủ 24s kích hoạt buff.","Max HP (+8956 + 26.6%). Special đặt võng buff Crit DMG. UE40 cộng +8.956 Max HP giúp võng sống đủ 24s kích hoạt buff.","Tier S · Special · Support (Sonic)","Ưu tiên: Trung bình–Cao (tối thiểu 1★) · UE50: Urban S → SS · UE60: Không ưu tiên"],
  "Koharu":[2,"Healer Striker hiếm vừa heal vừa gây damage. Đổi mảnh bằng xu TA lên UE40 không tốn Eligma.","ATK + Healing. Healer Striker hiếm vừa heal vừa gây damage. Đổi mảnh bằng xu TA lên UE40 không tốn Eligma.","Tier S · Striker · Healer (Explosive)","Ưu tiên: Cao (đổi xu Total Assault) · UE50: Không cần UE50 (dư xu thì lên) · UE60: Không ưu tiên"],
  "Kotama":[1,"Chỉ cần 3★ mở SS buff ATK cả đội; có thể đổi xu TA lên UE30 lấy thêm stat chuyển.","ATK. Chỉ cần 3★ mở SS buff ATK cả đội; có thể đổi xu TA lên UE30 lấy thêm stat chuyển.","Tier S · Special · Support (Explosive)","Ưu tiên: Thấp (đổi xu TA, không tốn Eligma) · UE50: Không cần · UE60: Không ưu tiên"],
- "Kotone":[1,"Tank Sonic tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma.","Max HP. Tank Sonic tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma.","Tier S · Striker · Tank (Explosive)","Ưu tiên: Trung bình · UE50: Không cần UE50 · UE60: Không ưu tiên"],
+ "Kotone":[1,"Tank tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma.","Max HP. Tank tự hồi máu & nạp đạn. UE30 đủ HP trụ sân, tiết kiệm Eligma.","Tier S · Striker · Tank (Explosive)","Ưu tiên: Trung bình · UE50: Không cần UE50 · UE60: Không ưu tiên"],
  "Kurumi":[1,"Tank tăng hồi cost rất mạnh + làm choáng. UE30 đủ trụ sân để phát huy skill.","Max HP / DEF. Tank tăng hồi cost rất mạnh + làm choáng. UE30 đủ trụ sân để phát huy skill.","Tier S · Striker · Tank (Explosive)","Ưu tiên: Trung bình · UE50: Urban S → SS · UE60: Không ưu tiên"],
  "Maki":[3,"BS giảm DEF cực mạnh + tự gây damage cao ở Binah. Đổi mảnh bằng xu TA lên UE50.","ATK / ATK SPD. BS giảm DEF cực mạnh + tự gây damage cao ở Binah. Đổi mảnh bằng xu TA lên UE50.","Tier S · Striker · Dealer (Piercing)","Ưu tiên: Cao (đổi xu Total Assault) · UE50: Địa hình lên SS · UE60: Tùy chọn (xu TA)"],
  "Makoto":[0,"Special Piercing AoE rất niche; chỉ nên đầu tư nếu dư Eligma hoặc thiếu AoE Chesed.","ATK. Special Piercing AoE rất niche; chỉ nên đầu tư nếu dư Eligma hoặc thiếu AoE Chesed.","Tier S · Special · Dealer (Piercing)","Ưu tiên: Thấp (rất niche Chesed/JFD) · UE50: Không cần · UE60: Không ưu tiên"],
@@ -3553,7 +3553,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   box.animate([{backgroundColor:CLR},{backgroundColor:DIM}],{duration:300});
   tm=setTimeout(()=>{box.classList.remove('intro');X.focus();},1500);};
  const close=()=>{if(!box.classList.contains('on')||busy)return;busy=true;clearTimeout(tm);
-  const end=()=>{box.classList.remove('on','intro');busy=false;try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');btn.focus();};
+  const end=()=>{box.classList.remove('on','intro');busy=false;try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
   if(calm())return end();
   const o={duration:220,easing:'ease-in',fill:'forwards'},a=B.animate([{transform:'none',opacity:1},{transform:at(),opacity:0}],o);
   box.animate([{backgroundColor:DIM},{backgroundColor:CLR}],o);
@@ -3921,3 +3921,61 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  eli.addEventListener('input',()=>{if(eliIn){eliIn.value=eli.value;eliIn.dispatchEvent(new Event('input',{bubbles:true}));eliIn.dispatchEvent(new Event('change',{bubbles:true}));}render();});
  if(eliIn)eliIn.addEventListener('input',()=>{if(eli.value!==eliIn.value){eli.value=eliIn.value;render();}});
  render();}catch(e){console.warn('[inv2]',e);}}
+// ===== mbx1 (owner 09/12/2026): feedback MAILBOX in the lobby corner (#lobbyCast), in the changelog speaker's spot.
+// While the newest changelog is unread the speaker stays (it wobbles, as before). Once it has been read (popup closed), the
+// speaker fades out and the mailbox (Icons/badge/rp-mailbox.png) slides up into its place, shakes like something is being
+// rummaged inside and shows the tag "Hòm thư góp ý ở đây" for a few seconds (hover / focus shows it again). Until the mailbox has
+// been opened once, it gives a small shake every 30 s while the lobby is in front. Tap = a small card: "Viết góp ý / báo lỗi"
+// opens the Google Form in a new tab (the "Phiên bản trang" box is pre-filled: changelog version read + site address) and
+// "Xem changelog" brings the speaker back and opens the changelog (closing it slides the mailbox back again).
+// Reduced-motion devices: no slide / shake. Lobby only (owner). The hook is the one-line REPLACE above, in the changelog close().
+{const cast=document.getElementById('lobbyCast'),spk=cast&&cast.querySelector('.rpn');
+ if(cast&&spk&&!document.getElementById('mbx'))try{
+ const FORM='https://docs.google.com/forms/d/e/1FAIpQLScOuZp-xNFAVhgRLsF4ifJQby7pBdfTfAmnxUFgzo5IJL2fdQ/viewform?usp=pp_url&entry.483045716=';
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ver=()=>{let v='';try{v=localStorage.getItem('ba_clog')||'';}catch(_){}return 'v'+(v||'?')+' · '+location.host;};
+ const w=document.createElement('div');w.id='mbx';w.className='mbx';w.hidden=true;
+ w.innerHTML=`<button type="button" class="rpn mbx-b" aria-haspopup="dialog" aria-expanded="false" aria-label="Hòm thư góp ý" title="Hòm thư góp ý"><img src="Icons/badge/rp-mailbox.png" alt="" draggable="false"></button>
+  <span class="mbx-tag" aria-hidden="true">Hòm thư góp ý ở đây</span>
+  <div class="mbx-pop" role="dialog" aria-label="Hòm thư góp ý" hidden><b>Hòm thư góp ý</b>
+   <p>Thấy thông tin sai, đánh giá chưa hợp lý hay có ý tưởng mới? Sensei gửi cho Schale nhé, không cần đăng nhập.</p>
+   <a class="mbx-go" target="_blank" rel="noopener">Viết góp ý / báo lỗi</a><button type="button" class="mbx-cl">Xem changelog</button></div>`;
+ cast.appendChild(w);
+ const b=w.querySelector('.mbx-b'),pop=w.querySelector('.mbx-pop'),go=w.querySelector('.mbx-go');
+ // tag / card open towards the middle of the screen, whichever corner #lobbyCast sits in
+ const side=()=>{const r=b.getBoundingClientRect();w.classList.toggle('lt',r.left+r.width/2>innerWidth/2);w.classList.toggle('up',r.top+r.height/2>innerHeight/2);};
+ const SH=[{transform:'rotate(0)'},{transform:'rotate(-14deg) translateY(-2px)'},{transform:'rotate(11deg)'},{transform:'rotate(-9deg) translateY(-1px)'},
+  {transform:'rotate(6deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}];
+ const shake=n=>{if(calm()||w.hidden)return;b.animate(SH,{duration:700,iterations:n||1,easing:'ease-in-out'});};
+ let tt=0;const tagOn=ms=>{side();w.classList.add('tag');clearTimeout(tt);if(ms)tt=setTimeout(()=>w.classList.remove('tag'),ms);},
+  tagOff=()=>{clearTimeout(tt);w.classList.remove('tag');};
+ const KO='ba_mbx_open';let opened=false;try{opened=localStorage.getItem(KO)==='1';}catch(_){}
+ const onHome=()=>{const h=document.getElementById('home');return !!h&&h.classList.contains('on')&&!document.hidden;};
+ setInterval(()=>{if(!opened&&!w.hidden&&pop.hidden&&onHome())shake(1);},30000);
+ const closePop=()=>{pop.hidden=true;b.setAttribute('aria-expanded','false');};
+ // mbx2: the speaker .rpn is pinned (absolute / fixed) in the corner, so the mailbox button (same class) escaped #mbx and the
+ // tag stayed behind, above it. Now #mbx itself takes the speaker's spot (read while the speaker is still shown) and the
+ // button sits still inside it (ui.css mbx2), so the tag always opens right next to the icon.
+ const pin=()=>{if(spk.style.display==='none')return;const cs=getComputedStyle(spk);
+  if(cs.position==='absolute'||cs.position==='fixed'){w.style.position=cs.position;['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]=cs[k]);}
+  else{w.style.position='';['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]='');}};
+ const showMbx=anim=>{pin();spk.style.display='none';w.hidden=false;side();if(!anim)return;
+  if(calm()){tagOn(4500);return;}
+  const a=w.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
+  a.onfinish=()=>{shake(2);tagOn(4500);};};
+ // called by the changelog's close() once the newest version counts as read
+ window.__clogSeen=()=>{if(calm()||spk.style.display==='none'){showMbx(true);return;}
+  const a=spk.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.6)'}],{duration:220,easing:'ease-in'});a.onfinish=()=>showMbx(true);};
+ b.addEventListener('click',e=>{e.stopPropagation();if(!pop.hidden)return closePop();
+  go.href=FORM+encodeURIComponent(ver());tagOff();side();pop.hidden=false;b.setAttribute('aria-expanded','true');
+  if(!opened){opened=true;try{localStorage.setItem(KO,'1');}catch(_){}}});
+ go.addEventListener('click',()=>closePop());
+ w.querySelector('.mbx-cl').addEventListener('click',e=>{e.stopPropagation();closePop();w.hidden=true;spk.style.display='';spk.click();});
+ b.addEventListener('mouseenter',()=>{if(pop.hidden)tagOn(0);});b.addEventListener('mouseleave',tagOff);
+ b.addEventListener('focus',()=>{if(pop.hidden)tagOn(0);});b.addEventListener('blur',tagOff);
+ document.addEventListener('click',e=>{if(!w.contains(e.target))closePop();});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+ addEventListener('hashchange',closePop);addEventListener('resize',side);
+ // start: newest changelog still unread = keep the speaker; already read = mailbox in place (no slide on every visit)
+ if(!spk.classList.contains('new'))showMbx(false);
+ }catch(e){console.warn('[mbx1]',e);}}
