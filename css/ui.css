@@ -2282,3 +2282,15 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 /* gtab1: student sheet third tab "Meta & Raid" (Game8 verdict + raid usage live here now) */
 .gbox[data-t=info] .gp-meta,.gbox[data-t=grow] .gp-meta,.gbox[data-t=meta] .gp-info,.gbox[data-t=meta] .gp-grow,.gbox[data-t=meta] .gsrc{display:none}
 #gtabs button[hidden]{display:none!important}
+
+/* use4: a usage card is the SAME box as a power card — the Hot line leaves the flow and joins the
+   photo's overlay stack (stars / discs / name all anchor inside the photo). An in-flow strip under
+   the photo broke that geometry three ways: the name (bottom:0 of the card) dropped into the strip,
+   the stars/discs (anchored to the photo) stayed behind -> "icons too high"; the photo's bottom
+   corners turned square mid-card -> "not rounded like the other side"; and the ::after scrim
+   (z-index 1, 50% of the taller card) painted over the strip -> the Hot text vanished. */
+.utier .scard{--hh:calc(11px*1.35*2 + 7px)}
+.utier .scard .uhot{position:absolute;left:0;right:0;bottom:0;z-index:2;height:var(--hh)}
+.utier .scard>b{bottom:var(--hh)}
+.utier .scard .us{bottom:calc(var(--nh) + var(--hh) + 3px)!important}
+.utier .scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + var(--hh) + 2px)!important}
