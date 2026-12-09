@@ -2,6 +2,59 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 10/12/2026 · pero9: chèn ảnh minh họa của Causew vào bộ chiêu Perorodzilla
+- Sensei gửi 11 ảnh gameplay từ guide Causew (đã đối chiếu md5: trùng hệt bản Muse tự tải từ doc) và yêu cầu đối chiếu kỹ với bộ chiêu trong repo trước khi chèn. **Đối chiếu từng ảnh với nội dung thẻ:** 03 laser thiêu Peroro-sama → thẻ Laser · 04 số Weak dội lên mặt boss (phản damage kể cả Peros 0 HP) → thẻ Truyền sát thương · 05 boss choáng mắt sao + mini Peroro → thẻ Groggy · 06 cutscene tia nhiệt + 07 giao diện kéo học sinh/vòng tầm → thẻ Tia nhiệt · 11 + 12 Peroro trên sân + đường ngắm → thẻ Triệu hồi & Hút · 13 vạch nón BKarin + 14 nổ max hits + 16 pattern góc xấu → thẻ Truyền sát thương (counter của thẻ này nói về khóa vị trí + DPS nón hẹp) · 17 Peroro nằm đất + mini cùng tồn tại → thẻ Groggy (minh họa đúng mục “Khung chuyển giao” của pero3).
+- Cách chèn: ảnh **giữ nguyên tên gốc, chỉ đổi đuôi sang WebP** (11 file, 11–69KB) đặt ở `Video/boss/Perorodzilla/` (thư mục riêng theo boss như Sensei chốt) theo luật DESIGN §13. Ô media của thẻ (`sk[4]`) nay nhận **mảng nhiều ảnh**: popup hiện ảnh đầu trong khung 16:9 + **dải ảnh thu nhỏ `.bxthumbs`** bên dưới, bấm để đổi ảnh chính (handler `data-bxm` cạnh handler `data-bxv`). Thẻ 1 ảnh vẫn dùng chuỗi như cũ. Peroro: thẻ Laser 1 ảnh · Triệu hồi 2 · Truyền sát thương 4 · Groggy 2 · Tia nhiệt 2. Thẻ Shiny / Aqua Ball / Burning / Địa hình không có ảnh trong số Sensei gửi nên để trống.
+- **Không chèn:** banner, meme Discord, 2 biểu đồ đội (xây đội + đội mẫu) và dải đội Strat#3 — không nằm trong 11 ảnh Sensei gửi; muốn gắn thêm thì Sensei nói.
+- Kiểm chứng: jsdom 26/26 (đủ media đúng thẻ, popup mở đúng ảnh đầu, bấm thumb đổi ảnh + viền .on chạy theo) + Chromium thật: popup thẻ Truyền sát thương tải đủ 4 ảnh, bấm thumb 3 đổi sang ảnh max-hits, đã tự xem ảnh chụp. Sửa `js/app.js`, `css/ui.css` (khối pero9), version ở `index.html` (`ui.css?d=20261210-pero9`, `app.js` thêm `-pero9`) + 11 file mới ở `Video/boss/`.
+
+## 10/12/2026 · pero8: ghi luật bố cục trang boss vào DESIGN.md
+- Sensei duyệt layout pero7 và chốt: **nhớ layout kiểu này, điền vào DESIGN luôn.**
+- Đã thêm vào `DESIGN.md` §13 (Cơ chế boss) một mục **“Bố cục trang boss (chốt 10/12/2026)”**: cột trái ~330px chỉ chứa chân dung/giới thiệu + đội gợi ý/chìa khóa (không chèn khối cao); cột phải mở đầu bằng hàng `.bxtop` (bảng chỉ số bên trái, lưới thẻ cơ chế lấp phần phải), Hồ sơ boss ở dưới; cả trang vừa một màn không cuộn; ≤820px xếp dọc. Boss chưa có `stb` thì cột phải bắt đầu bằng lưới thẻ như cũ.
+- Chỉ sửa tài liệu (`DESIGN.md` + mục này), không đổi code.
+
+## 10/12/2026 · pero7: bộ chiêu dời lên cạnh bảng Stats — lấp khoảng trống bên phải
+- Sensei xem ảnh kiểm chứng pero6: bảng chỉ rộng 430px ở đầu cột phải, **phần bên phải bảng vẫn trống**. Sensei chốt: dời bộ chiêu lên trên đó.
+- Đã gói bảng + lưới thẻ vào hàng flex `.bxtop` ở đầu cột phải `.bxm`: bảng bên trái (cố định 430px), khối thẻ `.bxcards` chiếm hết phần còn lại (lưới `auto-fill minmax(160px,1fr)` tự thích ứng bề ngang). ≤820px: `.bxtop` xếp dọc, bảng trên thẻ dưới.
+- Kiểm chứng trình duyệt thật (harness `t23.js`): máy tính 1440×900 — thẻ nằm cạnh bảng, mép phải lưới cách mép cột 12px, **cột phải hết cuộn hẳn** (scrollHeight = clientHeight 559); iPhone 430×932 — bảng hiện trọn màn đầu, thẻ xếp dưới. Đã tự xem cả 2 ảnh chụp trước khi giao. jsdom 17/17. Sửa `js/app.js`, `css/ui.css` (khối pero7), version ở `index.html` (`ui.css?d=20261210-pero7`, `app.js` thêm `-pero7`).
+
+## 10/12/2026 · pero6: bảng Stats lên đầu cột phải — hiện ngay, không phải cuộn
+- Sensei nhắc: bản pero5 để bảng ở cuối cột phải (`.bxm` có cuộn riêng) nên vẫn phải **cuộn mới thấy** — trái DESIGN §1 “thông tin gói trong 1 màn, hạn chế cuộn”. Lỗi của Muse: hai vòng trước chỉ kiểm tra DOM bằng jsdom, **không kiểm chứng hình ảnh thật** nên không thấy vấn đề này.
+- Đã dời `.bxstb` lên **đầu cột phải `.bxm`** (trước lưới thẻ cơ chế và Hồ sơ boss). Cột trái giữ nguyên như bản gốc; “dưới Hồ sơ boss” của pero5 không giữ được vì vị trí đó nằm trong vùng cuộn — đầu cột phải là vị trí duy nhất vừa không ép cột trái vừa hiện ngay.
+- **Kiểm chứng bằng trình duyệt thật lần này** (Chromium headless, harness `t23.js`): máy tính 1440×900 — bảng nằm trọn trong vùng hiện của cột (231–495px so với cột 219–851px), cả trang gồm bảng + 9 thẻ + Hồ sơ boss vừa một màn; iPhone 430×932 — bảng hiện trọn trong màn đầu (508–771px / 932px). jsdom 16/16. Chỉ sửa `js/app.js` + version (`-pero6`); CSS không đổi.
+- **Bẫy quy trình: sửa bố cục xong phải tự mở trang thật chụp/đo xem có phải cuộn không, đừng chỉ test DOM.**
+
+## 10/12/2026 · pero5: dời bảng Stats xuống dưới “Hồ sơ boss”
+- Sensei xem bản pero4: bảng để trong cột trái (khối đầu trang `.bxh`) làm cột trái cao lên, **ép hàng học sinh (đội gợi ý / chìa khóa ở `.bxt`) tràn xuống dưới**. Sensei chốt: chèn bảng **dưới khối “Hồ sơ boss”** (`.bxlore`, cột phải `.bxm`, dưới lưới thẻ cơ chế).
+- Đã dời nguyên khối `.bxstb` từ `.bxh` sang cuối `.bxm`, ngay sau `bxLore(k)`. Dữ liệu `stb`/`st`, CSS pero4 giữ nguyên; chỉ sửa `js/app.js` + version (`app.js` thêm `-pero5`).
+- **Bẫy bố cục trang boss:** cột trái chỉ rộng ~330px và chứa cả hàng học sinh bên dưới khối đầu trang — đừng chèn khối cao vào `.bxh`; nội dung phụ dài thuộc về cột phải `.bxm`.
+- Kiểm chứng: jsdom 16/16 (bảng không còn trong `.bxh`, nằm trong `.bxm` sau `.bxlore`, số liệu và các bổ sung pero3 còn nguyên).
+
+## 10/12/2026 · pero4: bảng Stats đầy đủ (Độ khó · HP · ATK) ở đầu trang Perorodzilla — sửa lại pero3
+- Sensei nhắc: yêu cầu là **chèn cả bảng độ khó + HP + ATK** vào trang Peroro ở mục Cơ Chế Boss; pero3 mới chỉ hiện 3 chỉ số cố định thành một chip nhỏ nên Sensei xem không thấy. Đã sửa đúng ý:
+  - Thêm trường `stb` cho Perorodzilla: 5 hàng **Normal 380.000/400 · Hard 1.100.000/650 · Very Hard 1.600.000/900 · Hardcore 2.500.000/1.400 · Extreme 8.000.000/6.000** (HP/ATK, theo bảng Causew).
+  - `bxPage` vẽ `.bxstb` (bảng `.mtx` gọn) ngay trong khối đầu trang, dưới đoạn giới thiệu; dòng `st` (DEF/Crit RES/Crit DMG RES cố định) thành chân bảng. **Chip `.bxmeta` trong hàng `.bxpills` của pero3 đã gỡ** — chỉ còn một chỗ hiện chỉ số, khỏi trùng.
+  - CSS: khối `pero4` cuối `ui.css` (bảng tối đa 430px, số tabular-nums, chân bảng `.bxstf`). Boss khác chưa có `stb` thì không hiện bảng.
+- **Bẫy: khi Sensei nói “bảng Stats cho hiện ở đầu trang”, phải hiện đủ cả bảng (độ khó/HP/ATK), đừng tự rút gọn thành mấy chỉ số cố định.**
+- Kiểm chứng: jsdom 14/14 (bảng 5 hàng đúng số ở đầu trang Peroro, chân bảng đủ 3 chỉ số cố định, hàng pills trở lại bình thường, boss khác không có bảng, các bổ sung pero3 còn nguyên). Sửa `js/app.js`, `css/ui.css`, version ở `index.html` (`ui.css?d=20261210-pero4`, `app.js` thêm `-pero4`).
+
+## 10/12/2026 · pero3: hiện chỉ số boss ở đầu trang Perorodzilla + bổ sung 3 ý từ guide Causew vào bộ chiêu
+- Nguồn bổ sung: “Blue Archive General Raid Strategy Guide” của Causew#5130 (Sensei đưa đọc 10/12; đã tổng hợp riêng, chỉ lấy ý đối chiếu, không chép nguyên văn).
+- **Chỉ số ở đầu trang boss:** thêm trường tùy chọn `st` cho boss — `bxPage` hiện nó thành một chip `.bxmeta` trong hàng `.bxpills` ở đầu trang. Perorodzilla là boss đầu tiên có: **“DEF 4.000 · Crit RES 100 · Crit DMG RES 5.000 — cố định từ Normal tới Extreme”** (bảng stats của Causew chỉ tới Extreme; Insane+ DEF đã tăng 6.000–7.000 như thẻ Truyền sát thương đang ghi, nên chip phải ghi rõ phạm vi Normal–Extreme kẻo mâu thuẫn nội bộ). Boss khác chưa có `st` thì không hiện gì.
+- **Bổ sung vào bộ chiêu Peroro (chỉ những ý guide hiện tại chưa có, cả bản chi tiết + đơn giản):**
+  - Thẻ **Laser**: laser bắn theo **mốc cố định** sau khi Peroro xuất hiện → đặt mồi triệu hồi **trước** mốc đó.
+  - Thẻ **Truyền sát thương**: mẹo **khóa vị trí** — chủ động hạ Peroro ở vị trí mong muốn, con đã gục nằm yên tại chỗ, giữ góc bắn cho DPS nón hẹp.
+  - Thẻ **Groggy & Small Peroro**: **khung chuyển giao** — khoảnh khắc Groggy đầy, Big Peroro đã gục và 5 Small Peroro cùng tồn tại trong tích tắc, AoE trúng cả hai lớp (Arisu tối đa 7 hit).
+- **Thẻ Tia nhiệt (Hyper Spiral) viết lại theo Causew — Sensei chốt 10/12:** bản cũ ghi “không né được” (theo NamuWiki/docx); Causew ghi tia **có giới hạn tầm — kéo học sinh xuống cực nam bản đồ là né được**, đòn chia **2 hit** nên heal chen giữa được, Extreme trở xuống không one-shot. Sensei chọn theo Causew: đã viết lại cả bản chi tiết + đơn giản (giữ lại lưu ý giáp Special máu giấy ở Torment+ vì không mâu thuẫn). **Bẫy: hai nguồn guide lớn trái nhau ở cơ chế này — khi đối chiếu nguồn mới, đừng tự trộn, phải hỏi Sensei.**
+- Kiểm chứng: jsdom 11/11 (chip hiện đúng ở đầu trang Peroro, boss khác không có chip, 9 thẻ còn nguyên, 3 bổ sung có mặt ở cả bản chi tiết/đơn giản, thẻ Tia nhiệt đã theo bản mới). Chỉ sửa `js/app.js` + version ở `index.html`; CSS không đổi (dùng lại `.bxmeta`). `?v=` của `app.js` thêm `-pero3`.
+
+## 09/12/2026 · tag1: hàn đuôi nhãn Pyroxene liền thành một khối với thân nhãn
+- Sensei phóng ảnh nhãn “Banner sau sẽ có bao nhiêu Pyroxene?” và thấy **cái rãnh ở giữa nhãn** — nhãn nhìn như ghép từ 2 hình. Đúng thật: thân nhãn là viên thuốc đầu tròn, còn đuôi tam giác là mảnh CSS riêng (`.pyro-tag::after` vẽ bằng border) gắn ở mép phải; đáy tam giác **phẳng** mà đầu viên thuốc **cong** nên chỉ chạm nhau một điểm ở giữa, hai bên hở thành rãnh tối.
+- **Đã sửa (chỉ CSS, sửa tại chỗ rule `.pyro-tag::after` trong khối pyro3):** bỏ tam giác border, thay bằng **hình vuông 11×11 xoay 45°** (nền `#ffd84a`, bo 2px) đặt `right:-5px` — nửa trái của hình vuông **lồng vào trong thân nhãn**, nửa phải nhô ra thành mũi nhọn; cùng màu + chồng lấp nên liền thành một khối, không còn rãnh. Đuôi vẫn không có bóng đổ như trước (bóng của nhãn chỉ theo thân).
+- Kiểm chứng: dựng lại đúng cụm nút bằng WebKit thật (Playwright, viewport 430) với CSS thật, chụp trước/sau — sau sửa nhãn chảy liền thành một khối bong bóng thoại, mũi nhọn hướng vào viên Pyroxene. (Ảnh Sensei gửi là bản live; code live khớp repo ở rule này nên sửa tại chỗ an toàn.)
+- **Bẫy:** đừng vẽ đuôi bong bóng bằng border-triangle chạm mép một hình đầu tròn — luôn hở rãnh hai bên; muốn liền khối thì cho đuôi **chồng vào trong thân** cùng màu.
+- Chỉ sửa CSS. `?d=` của `css/ui.css` → `20261209-tag1`. JS không đổi.
+
 ## 09/12/2026 · gtab3: nút ✕ popup bị bóp thành ellipse trên iPhone + đẩy hình học sinh sang phải
 - Sensei báo nút đóng popup `#gmx` trên iPhone Safari **không tròn mà thành ellipse dọc**. Đo bằng WebKit thật (Playwright, viewport 430×932 = iPhone 14 Pro Max) mới ra nguyên nhân thật: nút bị **bóp bề ngang 32 → 26,4px** (chiều cao vẫn 32) — hàng tab `.gtabs` chật, `.seg` chiếm gần hết, mà `#gmx` để `flex-shrink` mặc định = 1 nên WebKit được quyền bóp nó; `border-radius:50%` trên hộp 26×32 thành ellipse dọc. Chrome không bóp (rãnh vừa khung ở đó) nên đo trên Chrome/Mac luôn thấy tròn — **đo hình học phải đo ở engine đích**.
 - **Đã sửa (chỉ CSS, khối gtab3 cuối `ui.css`):** `.gtabs #gmx{flex:none!important}` — cấm co giãn, nút giữ đúng 32×32. Kiểm chứng lại trên WebKit thật ở 430×932: **32×32 ở cả theme sáng và tối**; hồi quy gtab1 (jsdom 14) vẫn đạt.
