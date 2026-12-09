@@ -579,7 +579,10 @@ function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
 document.getElementById('stumode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStuMode(b.dataset.m);});
 document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.boss=b.dataset.b;UM.arm='all';uRender();applyFilter();});
 document.getElementById('uarm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.arm=b.dataset.a;uRender();applyFilter();});
-if(UM.m==='u')setStuMode('u');
+/* use5: restore the saved mode only after the whole script has been evaluated — setStuMode calls
+   applyFilter, which reads FSEL (const, declared much later in this file); calling it here during
+   initial evaluation threw a TDZ ReferenceError that killed every block below (cast, BGM, Spine). */
+if(UM.m==='u')document.addEventListener('DOMContentLoaded',()=>setStuMode('u'));
 
 
 // bosses
