@@ -2301,3 +2301,9 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 .utier .scard>b{bottom:0}
 .utier .scard .us{bottom:calc(var(--nh) + 3px)!important}
 .utier .scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + 2px)!important}
+
+/* gtab2: the sheet tab track gained a third tab (Meta & Raid) — on phones the three nowrap labels
+   no longer fit one line, so the third tab was clipped off the sheet's right edge. On <=900px the
+   track wraps and the tabs share each row evenly (2 + 1); the desktop single row is unchanged.
+   (The <=420px shrink rule above was written for two tabs and stays as a first squeeze.) */
+@media (max-width:900px){.gtabs .seg{flex-wrap:wrap}.gtabs .seg button{flex:1 1 auto}}

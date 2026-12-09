@@ -2,6 +2,13 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 09/12/2026 · gtab2: tab “Meta & Raid” bị cắt khỏi popup trên điện thoại — rãnh tab popup cho xuống hàng ở ≤900px
+- Sensei chụp trên iPhone Safari (bản live): popup học sinh hiện 2 tab đầu, tab thứ ba **“Meta & Raid” bị cắt mất phần lớn ở mép phải**, nút ✕ đè lên. Nguyên nhân: rãnh tab `.gtabs .seg` là flex một hàng, nút cấm xuống hàng (`white-space:nowrap`, padding 0 16px, chữ 13.5px) — hồi chỉ có 2 tab thì vừa, gtab1 thêm tab thứ ba là tổng bề ngang vượt khung popup điện thoại (~395px cần so với ~322px có). Rule nén ở ≤420px (chữ 12.5px, padding 0 10px) cũng viết cho thời 2 tab nên không cứu nổi.
+- **Đã sửa (chỉ CSS, khối gtab2 cuối `ui.css`):** ở ≤900px, `.gtabs .seg{flex-wrap:wrap}` và `.gtabs .seg button{flex:1 1 auto}` — tab tự xuống hàng 2 + 1, mỗi hàng chia đều bề ngang rãnh, không tab nào bị cắt; nút ✕ giữ nguyên ở hàng đầu. Bản máy tính (>900px) giữ nguyên một hàng như cũ. `.seg` vốn đã có `min-width:0` nên co đúng khung.
+- **Bẫy:** thêm tab vào một rãnh flex `nowrap` thì phải tính lại tổng bề ngang ở màn hẹp nhất — hoặc cho rãnh xuống hàng ngay từ đầu. Các rãnh khác đã an toàn: `.ttabs` có `flex-wrap:wrap` sẵn, `.useg` chỉ 2 nút ngắn.
+- Kiểm chứng: hồi quy gtab1 (jsdom 14/14) vẫn đạt; phần xuống hàng là tính chất cấu trúc của flex-wrap nên không tràn được — chờ Sensei xác nhận trực quan trên iPhone sau khi push.
+- Chỉ sửa CSS. `?d=` của `css/ui.css` → `20261209-gtab2`. JS không đổi.
+
 ## 09/12/2026 · use6: bo góc 6px cho tab đang chọn ở mọi rãnh tab + bỏ dòng “Hot:” khỏi thẻ học sinh
 - Sensei báo từ chiều mà chưa hết: **khung tab đang chọn không có góc bo**. Đo computed style thì rõ: tab tier (`.ttabs`) và tab popup (`.gtabs .seg`) có sẵn `border-radius:6px` nhờ rule nghiêng chung, nhưng **nút gạt chế độ `.useg` bị thiếu trong danh sách rule đó → 0px, góc vuông hẳn** — đó là chỗ mắt nhìn thấy rõ nhất. **Đã sửa ở cấp hệ thống:** thêm `.useg button` vào danh sách rule nghiêng (khối BA DESIGN LANGUAGE) và ghi thẳng `border-radius:6px!important` vào rule nút-trong-rãnh `:is(.ttabs,.gtabs .seg,.useg) button` — từ nay mọi rãnh tab đều bo 6px ở cả nút đang chọn lẫn chưa chọn, không phụ thuộc danh sách rule khác. Đo lại: cả 3 rãnh đều 6px.
 - Sensei chốt **bỏ hẳn dòng chữ nhỏ “Hot: Hod · Light 100,4%” trên thẻ học sinh** ở tab Raid (mục Học sinh). Đã gỡ `<span class="uhot">` khỏi `ugCards` và gỡ luôn dữ liệu `hot` ở cả hai nhánh dựng thẻ của `uRender` (không để code chết). Số % không mất: vẫn xem được trong popup từng học sinh (tab Meta & Raid) và theo nhóm Trụ cột / Thường dùng / Ngách khi chọn boss.
