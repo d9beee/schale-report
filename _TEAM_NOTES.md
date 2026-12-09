@@ -2,6 +2,13 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 09/12/2026 · gtab3: nút ✕ popup bị bóp thành ellipse trên iPhone + đẩy hình học sinh sang phải
+- Sensei báo nút đóng popup `#gmx` trên iPhone Safari **không tròn mà thành ellipse dọc**. Đo bằng WebKit thật (Playwright, viewport 430×932 = iPhone 14 Pro Max) mới ra nguyên nhân thật: nút bị **bóp bề ngang 32 → 26,4px** (chiều cao vẫn 32) — hàng tab `.gtabs` chật, `.seg` chiếm gần hết, mà `#gmx` để `flex-shrink` mặc định = 1 nên WebKit được quyền bóp nó; `border-radius:50%` trên hộp 26×32 thành ellipse dọc. Chrome không bóp (rãnh vừa khung ở đó) nên đo trên Chrome/Mac luôn thấy tròn — **đo hình học phải đo ở engine đích**.
+- **Đã sửa (chỉ CSS, khối gtab3 cuối `ui.css`):** `.gtabs #gmx{flex:none!important}` — cấm co giãn, nút giữ đúng 32×32. Kiểm chứng lại trên WebKit thật ở 430×932: **32×32 ở cả theme sáng và tối**; hồi quy gtab1 (jsdom 14) vẫn đạt.
+- Kèm yêu cầu của Sensei: **hình học sinh trong popup bị chữ + vũ khí đè lên mặt** → ở ≤760px đẩy ảnh sang phải: `.gbox .gpor{right:-16%}` (trước −6%; ở khung 430px tương đương dịch phải ~43px), mặt tránh khỏi khối tên/sao/vũ khí bên trái. Bản máy tính không đổi.
+- **Bẫy:** phần tử kích thước cố định nằm trong hàng flex phải khai `flex:none` (hoặc `flex-shrink:0`), nhất là khi hàng có nguy cơ chật — engine sẽ bóp nó trước khi cho tràn. Chuẩn đo từ nay: viewport **430×932 (iPhone 14 Pro Max)**, thấp hơn cỡ Galaxy Quantum2 (~412×915) cũng phải ổn.
+- Chỉ sửa CSS. `?d=` của `css/ui.css` → `20261209-gtab3`. JS không đổi.
+
 ## 09/12/2026 · gtab2: tab “Meta & Raid” bị cắt khỏi popup trên điện thoại — rãnh tab popup cho xuống hàng ở ≤900px
 - Sensei chụp trên iPhone Safari (bản live): popup học sinh hiện 2 tab đầu, tab thứ ba **“Meta & Raid” bị cắt mất phần lớn ở mép phải**, nút ✕ đè lên. Nguyên nhân: rãnh tab `.gtabs .seg` là flex một hàng, nút cấm xuống hàng (`white-space:nowrap`, padding 0 16px, chữ 13.5px) — hồi chỉ có 2 tab thì vừa, gtab1 thêm tab thứ ba là tổng bề ngang vượt khung popup điện thoại (~395px cần so với ~322px có). Rule nén ở ≤420px (chữ 12.5px, padding 0 10px) cũng viết cho thời 2 tab nên không cứu nổi.
 - **Đã sửa (chỉ CSS, khối gtab2 cuối `ui.css`):** ở ≤900px, `.gtabs .seg{flex-wrap:wrap}` và `.gtabs .seg button{flex:1 1 auto}` — tab tự xuống hàng 2 + 1, mỗi hàng chia đều bề ngang rãnh, không tab nào bị cắt; nút ✕ giữ nguyên ở hàng đầu. Bản máy tính (>900px) giữ nguyên một hàng như cũ. `.seg` vốn đã có `min-width:0` nên co đúng khung.

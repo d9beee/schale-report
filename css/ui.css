@@ -2307,3 +2307,10 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
    track wraps and the tabs share each row evenly (2 + 1); the desktop single row is unchanged.
    (The <=420px shrink rule above was written for two tabs and stays as a first squeeze.) */
 @media (max-width:900px){.gtabs .seg{flex-wrap:wrap}.gtabs .seg button{flex:1 1 auto}}
+
+/* gtab3: WebKit shrinks #gmx (flex-shrink defaults to 1 and the tab row is over-full on
+   phones), squeezing the 32px circle to ~26px wide = a vertical ellipse at radius 50%.
+   Pin it with flex:none. Portrait on phones: shift right so the name/weapon block
+   stops covering the student's face. */
+.gtabs #gmx{flex:none!important}
+@media (max-width:760px){.gbox .gpor{right:-16%}}
