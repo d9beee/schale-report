@@ -308,7 +308,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 .bpick{background:var(--sky-soft)}
 html[data-theme=dark] .bpick{background:#22253f}
 /* parallelogram tabs and buttons: skewed ~12° with a 6px radius; text upright-ish via the skew itself, so drop the extra italic */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.ttabs button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin){
+:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.ttabs button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
   transform:skewX(var(--skw));border-radius:6px!important;font-style:normal}
 .tile .ttag{transform:skewX(var(--skw))}
 .rf:active,.go:active,.bnav button:active{transform:skewX(var(--skw)) scale(.96)}
@@ -1194,28 +1194,28 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
 :root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:var(--navy)}
 html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#8b7cf6}
 /* size + text */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttabs button,.gtabs .seg button){
+:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttabs button,.gtabs .seg button,.useg button,.uchips button){
  font:inherit;font-size:13.5px!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
 /* the display above would beat the browser's own [hidden] rule: "Xóa lọc" stays hidden until a filter is on */
 .sfil .fclr[hidden]{display:none!important}
 /* resting state */
-:is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){
+:is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.uchips button){
  background:var(--btn-bg)!important;color:var(--btn-ink)!important;border:1px solid var(--btn-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important}
-html[data-theme=dark] :is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
+html[data-theme=dark] :is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.uchips button){box-shadow:none!important}
 /* "Xóa lọc" = a reset: the red of the game's cancel buttons, same in both themes */
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
 /* boss picker keeps its armor colour stripe on the left */
 .bsel button{border-left:4px solid var(--c)!important}
 /* tab track (Tier list tiers, student sheet Info / Growth): the whole track leans -12° like a button; the tabs inside take its
    slant (no own skew, or they would lean twice) and are bare text until chosen. Side margin = room for the slanted edges. */
-:is(.ttabs,.gtabs .seg){background:rgba(110,125,150,.16)!important;border:0!important;border-radius:10px!important;padding:3px 6px!important;gap:4px!important;
+:is(.ttabs,.gtabs .seg,.useg){background:rgba(110,125,150,.16)!important;border:0!important;border-radius:10px!important;padding:3px 6px!important;gap:4px!important;
  transform:skewX(var(--skw))}
 .ttabs{margin-inline:10px}
-html[data-theme=dark] :is(.ttabs,.gtabs .seg){background:rgba(255,255,255,.08)!important}
-:is(.ttabs,.gtabs .seg) button{transform:none!important;min-height:34px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg){background:rgba(255,255,255,.08)!important}
+:is(.ttabs,.gtabs .seg,.useg) button{transform:none!important;min-height:34px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important}
 /* chosen state, the same everywhere */
-:is(.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.ttabs button,.gtabs .seg button).on{
+:is(.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.ttabs button,.gtabs .seg button,.useg button,.uchips button).on{
  background:var(--btn-on)!important;color:#fff!important;border-color:var(--btn-on)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
 .bsel button.on{border-left-color:var(--c)!important}
 /* very narrow phones: the two sheet tabs + close must fit one line */
@@ -2252,12 +2252,11 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 #mbx .mbx-b{position:relative!important;inset:auto!important;margin:0!important;flex:none}
 
 /* use1: Students usage mode (data/usage.js) — additive second view next to the power tiers */
-.useg{display:inline-flex;gap:4px;background:var(--sky-soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px;margin-bottom:10px}
-.useg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;padding:7px 16px;border-radius:var(--r-pill);cursor:pointer}
-.useg button.on{background:var(--sky);color:#fff}
+/* use3: the mode toggle is a tab track and the boss / armor rows are standalone buttons of the shared
+   BUTTONS & TABS system above (skew -12deg, 34px in a 3px track / 40px, --btn-on when chosen) — no pill
+   styling of their own here, only layout. Side margin leaves room for the track's slanted edges. */
+.useg{display:inline-flex;margin:0 10px 10px}
 .uchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.uchips button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:700;padding:6px 12px;border-radius:var(--r-pill);cursor:pointer}
-.uchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .uchips[hidden],#uview[hidden],.unote[hidden]{display:none!important}
 .unote{margin:0 0 12px}
 #tier.umode>.tier,#tier.umode #ttabs{display:none}
@@ -2269,7 +2268,10 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 .tb-u3{background:linear-gradient(160deg,#4fd6a4,var(--t-a))}
 .tb-u4{background:linear-gradient(160deg,#b7c3d0,var(--t-bc))}
 .tb-u1,.tb-u3,.tb-u4{color:#1a1a1a}
-.uhot{display:block;font-size:11px;line-height:1.35;color:var(--muted);padding:0 6px 7px;text-align:center}
+/* use3: the hot line always reserves the same two lines, so a usage card's height (and the frosted
+   overlay, which is 50% of the card) never depends on the label's length; the star / armor / ammo
+   icons on the card keep the power mode's fixed sizes. Longer text is cut after two lines. */
+.uhot{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:calc(11px*1.35*2 + 7px);box-sizing:border-box;font-size:11px;line-height:1.35;color:var(--muted);padding:0 6px 7px;text-align:center}
 .uinfo .urow{display:flex;align-items:baseline;gap:8px;padding:2px 0}
 .uinfo .urow span{flex:1}
 .uinfo .urow small{color:var(--muted);white-space:nowrap}

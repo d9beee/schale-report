@@ -518,10 +518,16 @@ const UBOSSG=[[60,'Trụ cột','tb-u1'],[25,'Thường dùng','tb-u2'],[5,'Ngá
 const UARM_L={all:'Gộp cả 3 giáp',light:'Giáp Light',heavy:'Giáp Heavy',elastic:'Giáp Elastic',base:'Giáp gốc'};
 const UM={m:LS.get('ba_stumode','p'),boss:'all',arm:'all'};
 const fmtP=x=>{const v=Math.round(x*10)/10;return (v%1?(''+v).replace('.',','):v)+'%';};
+const uStarImg=(file,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/badge/${file}.png" alt="" draggable="false" onerror="this.replaceWith('★')">`).join('');
+// use3: usage cards draw their stars exactly like sti1 does for the power cards (UE open = blue
+// rp-star-ue icons, otherwise yellow rp-star grade icons), at render time — sti1 itself only runs
+// once at load, so re-rendered usage cards used to fall back to yellow ★ characters for UE stars.
+function uStars(f,u){const s=rget(fBase(f)).s;
+ return u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${uStarImg('rp-star-ue',u)}</span>`:`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${uStarImg('rp-star',s)}</span>`;}
 function ugCards(el,items){el.className='sgrid';
  el.innerHTML=items.map(({f,hot})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f];
   if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
-  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b>${hot?`<span class="uhot">${hot}</span>`:''}</div>`;}).join('');}
+  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us usi">${uStars(f,u)}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b>${hot?`<span class="uhot">${hot}</span>`:''}</div>`;}).join('');}
 const uGroup=(label,cls,desc,items,cnt)=>`<div class="utier"><div class="tier-badge ${cls}">${label}<small>${cnt===undefined?items.length:cnt} em</small></div><div class="tier-body"><p class="desc">${desc}</p><div class="ucards"></div></div></div>`;
 function uRender(){const uv=document.getElementById('uview');
  if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
