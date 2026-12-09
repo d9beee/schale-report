@@ -2224,7 +2224,10 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 #mbx.lt .mbx-tag{left:auto;right:calc(100% + 10px)}
 #mbx.lt .mbx-tag::before{left:auto;right:-5px}
 #mbx.tag .mbx-tag{opacity:1;transform:translateY(-50%)}
-#mbx .mbx-pop{position:absolute;top:calc(100% + 10px);left:0;z-index:60;width:min(270px,calc(100vw - 32px));box-sizing:border-box;padding:14px;
+/* mbx3 (09/12/2026): .cast is pointer-events:none and the card inherits it, so taps fell through to the
+   student layer under it (card closed, Arona answered instead of the form opening). The button opts back
+   in via .rpn; the card must opt back in itself. */
+#mbx .mbx-pop{position:absolute;top:calc(100% + 10px);left:0;z-index:60;width:min(270px,calc(100vw - 32px));box-sizing:border-box;padding:14px;pointer-events:auto;
  border-radius:16px;background:#fff;color:#1d2433;box-shadow:0 14px 36px rgba(15,40,70,.28);text-align:left}
 #mbx.lt .mbx-pop{left:auto;right:0}
 #mbx.up .mbx-pop{top:auto;bottom:calc(100% + 10px)}
