@@ -504,6 +504,77 @@ const VIEW=[[],[],[],[],[]];
 // tier headers count what is really listed (the Roster screen can remove students)
 document.querySelectorAll('#tier .tier-badge small').forEach((s,i)=>s.textContent=[SSP,SS,S,A,BC][i].length+' em');
 document.querySelector('footer').insertAdjacentHTML('afterbegin',`<div class="fcast">${SSP.map(x=>avImg(x[0],'')).join('')}</div>`);
+// ===== use1: Students "raid usage" view — a second, additive mode next to the power tiers.
+// Data: data/usage.js (window.USAGE), built weekly by scripts/extract_usage.py from the YuzuTrends
+// feeds (Plana Stats): share of sampled JP top-ranked players fielding each student, own + borrowed.
+const UST=window.USAGE&&window.USAGE.st,UBS=window.USAGE&&window.USAGE.bs;
+const UROW={};VIEW.flat().forEach(x=>UROW[x[0]]=x);
+const UBASE={};Object.keys(UROW).forEach(f=>{(UBASE[fBase(f)]=UBASE[fBase(f)]||[]).push(f);});
+const UBANDS=[[2.5,'Dùng rất nhiều','tb-u1','Được top rank JP mang vào raid gần như mỗi kỳ trong ~6 tháng qua.'],
+ [1,'Dùng thường','tb-u2','Xuất hiện đều đặn ở các kỳ raid gần đây.'],
+ [0.25,'Ít dùng','tb-u3','Thỉnh thoảng mới được dùng, thường theo boss hoặc hệ giáp cụ thể.'],
+ [0,'Hầu như không dùng','tb-u4','~6 tháng qua gần như không xuất hiện trong raid ở top rank JP.']];
+const UBOSSG=[[60,'Trụ cột','tb-u1'],[25,'Thường dùng','tb-u2'],[5,'Ngách','tb-u3']];
+const UARM_L={all:'Gộp cả 3 giáp',light:'Giáp Light',heavy:'Giáp Heavy',elastic:'Giáp Elastic',base:'Giáp gốc'};
+const UM={m:LS.get('ba_stumode','p'),boss:'all',arm:'all'};
+const fmtP=x=>{const v=Math.round(x*10)/10;return (v%1?(''+v).replace('.',','):v)+'%';};
+function ugCards(el,items){el.className='sgrid';
+ el.innerHTML=items.map(({f,hot})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f];
+  if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
+  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b>${hot?`<span class="uhot">${hot}</span>`:''}</div>`;}).join('');}
+const uGroup=(label,cls,desc,items,cnt)=>`<div class="utier"><div class="tier-badge ${cls}">${label}<small>${cnt===undefined?items.length:cnt} em</small></div><div class="tier-body"><p class="desc">${desc}</p><div class="ucards"></div></div></div>`;
+function uRender(){const uv=document.getElementById('uview');
+ if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
+ const ub=document.getElementById('uboss'),ua=document.getElementById('uarm');
+ const bosses=Object.keys(UBS).sort((a,b)=>UBS[b].d<UBS[a].d?-1:1);
+ ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
+ let groups=[];
+ if(UM.boss==='all'){ua.hidden=true;
+  const by=UBANDS.map(()=>[]);
+  Object.keys(UROW).forEach(f=>{const e=UST[fBase(f)],sc=e?e[0]:0,i=UBANDS.findIndex(b=>sc>=b[0]);
+   by[i].push({f,sc,hot:e&&e[2].length?`Hot: ${e[2][0][0]} ${fmtP(e[2][0][1]+e[2][0][2])}`:'Chưa được dùng ở kỳ nào gần đây'});});
+  groups=UBANDS.map((b,i)=>({label:b[1],cls:b[2],desc:b[3],items:by[i].sort((a,c)=>c.sc-a.sc)})).filter(g=>g.items.length);
+ }else{const B=UBS[UM.boss],arms=Object.keys(B.arms).filter(a=>a!=='all');
+  if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}">${UARM_L[a]}</button>`).join('');}
+  else{ua.hidden=true;UM.arm='all';}
+  const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0;
+  list.forEach(([n,o,bo])=>{const fs=UBASE[n];if(!fs)return;const tot=o+bo,gi=UBOSSG.findIndex(b=>tot>=b[0]);
+   fs.forEach(f=>{if(seen.has(f))return;seen.add(f);if(gi<0){rest++;return;}
+    by[gi].push({f,hot:`${fmtP(tot)} · tự có ${fmtP(o)} · mượn ${fmtP(bo)}`});});});
+  groups=UBOSSG.map((b,i)=>({label:b[1],cls:b[2],desc:`${b[0]}% trở lên trong số top rank JP ở ${UM.boss}${UM.arm!=='all'?' · '+UARM_L[UM.arm]:''} (kỳ gần nhất ${B.d}).`,items:by[i]})).filter(g=>g.items.length);
+  if(rest)groups.push({label:'Dưới 5%',cls:'tb-u4',desc:`Còn ${rest} em trong roster của bạn dưới 5% ở kỳ này — mở popup của từng em để xem số chi tiết.`,items:[],cnt:rest});}
+ uv.innerHTML=groups.map(g=>uGroup(g.label,g.cls,g.desc,g.items,g.cnt)).join('');
+ uv.querySelectorAll('.utier').forEach((t,i)=>{if(groups[i].items.length)ugCards(t.querySelector('.ucards'),groups[i].items);
+  const sm=t.querySelector('.tier-badge small');if(sm)sm.dataset.t=sm.textContent;});
+ document.getElementById('unote').textContent=`Chỉ tính raid TA/GA · số liệu top rank JP (Plana Stats qua YuzuTrends, cập nhật ${window.USAGE.u}) · không phải xếp hạng sức mạnh. % = tỉ lệ người chơi trong mẫu dùng học sinh (tự có + đi mượn; tính gộp nhiều đội nên có thể hơn 100%).`;}
+function uInfo(n){if(!UST)return '';const e=UST[n];if(!e||!e[2].length||e[2][0][1]+e[2][0][2]<=0)return '';
+ const rows=e[2].slice(0,6).map(r=>`<div class="urow"><span>${r[0]}</span><b>${fmtP(r[1]+r[2])}</b><small>tự có ${fmtP(r[1])} · mượn ${fmtP(r[2])}</small></div>`).join('');
+ return `<div class="why uinfo"><b>Mức sử dụng raid gần đây · top rank JP</b><div class="uagg">Được dùng tương đương ≈ ${(''+e[0]).replace('.',',')} kỳ raid trong ~6 tháng (hạng ${e[1]} toàn bộ học sinh).</div>${rows}<div class="unote2">Chỉ tính TA/GA · Plana Stats qua YuzuTrends · cập nhật ${window.USAGE.u}</div></div>`;}
+function metaInfo(f){const n=fBase(f),g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
+ const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0];
+ // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
+ const why=(row&&row[4])||WHY[n];
+ const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
+ const u=uInfo(n),bk=bkLine(n);
+ if(!d&&!u&&!bk)return '';
+ return `<div class="bs ginfo">${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${u}${bk}</div>`;}
+const TIER_SUB0=document.getElementById('tierSub').textContent;
+function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
+ document.getElementById('tier').classList.toggle('umode',u);
+ document.querySelectorAll('#stumode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ document.getElementById('uview').hidden=!u;
+ document.getElementById('uboss').hidden=!u;
+ document.getElementById('unote').hidden=!u;
+ if(!u)document.getElementById('uarm').hidden=true;
+ document.getElementById('tierH').textContent=u?'Roster của bạn theo mức sử dụng raid':'Tier list roster của bạn';
+ document.getElementById('tierSub').textContent=u?'Xếp theo mức sử dụng thật ở raid TA/GA của top rank JP trong ~6 tháng gần nhất. Chọn một boss để xem học sinh trụ cột của boss đó. Bấm vào một học sinh để xem số chi tiết.':TIER_SUB0;
+ if(u)uRender();
+ applyFilter();}
+document.getElementById('stumode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStuMode(b.dataset.m);});
+document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.boss=b.dataset.b;UM.arm='all';uRender();applyFilter();});
+document.getElementById('uarm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.arm=b.dataset.a;uRender();applyFilter();});
+if(UM.m==='u')setStuMode('u');
+
 
 // bosses
 const AR={light:['ar-light','Giáp Light','t-exp','Explosive','var(--exp)'],heavy:['ar-heavy','Giáp Heavy','t-pie','Piercing','var(--pie)'],
@@ -1736,11 +1807,8 @@ function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>
   cell('DEF',A&&`<span class="ar ${A[0]}">${A[1].replace('Giáp ','')}</span>`),
   // the position plate already reads FRONT / MIDDLE / BACK (its alt carries the name), so no text after it
   cell('Position',st&&PLV[st.p]&&posIc(st.p))].join('');
- // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
- const why=(row&&row[4])||WHY[n];
- const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
  const ban=bn.map(([s,b])=>`🎟 Banner ${dshort(b.S)} → ${dshort(b.E)}${own?'':` · ${VD[s[7]]}`}`).join('<br>');
- return `<div class="bs ginfo"><div class="nr">${tags}</div>${facts?`<div class="sfacts">${facts}</div>`:''}${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${bkLine(n)}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
+ return `<div class="bs ginfo"><div class="nr">${tags}</div>${facts?`<div class="sfacts">${facts}</div>`:''}${ban?`<div class="why">${ban}</div>`:''}</div>${bioHTML(n)}`;}
 function uePick(n){const u=OWN[n],r=rget(n);
  return n in OWN?`<p class="gnote">Lv ${r.l} · ${r.s}★ · Kỹ năng EX ${r.k[0]} / ${r.k[1]} / ${r.k[2]} / ${r.k[3]} · <a href="#roster">sửa trong Roster</a></p>
   <h5>Mốc UE của bạn${n in UEX?' · đã sửa trên máy này':''}</h5><div class="uepick" data-n="${n}">${[0,1,2,3,4].map(v=>
@@ -1899,7 +1967,8 @@ function openStu(n){const gp=document.getElementById('gpor');gp.style.display=''
  // the portrait stands in the room of the screen the sheet was opened from (its background picture)
  const sc=document.querySelector('.screen.on');GM.style.setProperty('--room',sc?getComputedStyle(sc).backgroundImage:'none');
  document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);document.getElementById('gwep').innerHTML=wepHTML(n);
- document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-grow">${growBody(b)}</div>`;
+ const meta=metaInfo(n);document.getElementById('gtMeta').hidden=!meta;
+ document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-grow">${growBody(b)}</div><div class="gp-meta">${meta}</div>`;
  setGT('info');GM.classList.add('on');}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('.bl')){GM.classList.remove('on');return;}
@@ -2015,7 +2084,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
 const FSEL={r:new Set(),a:new Set(),m:new Set(),k:new Set(),p:new Set()};
 document.querySelectorAll('#tier .tier-badge small').forEach(s=>s.dataset.t=s.textContent);
 function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase(),on=Object.values(FSEL).some(s=>s.size);let tot=0;
- document.querySelectorAll('#tier .tier').forEach(t=>{let n=0;const cs=t.querySelectorAll('[data-n]');
+ (document.getElementById('tier').classList.contains('umode')?document.querySelectorAll('#uview .utier'):document.querySelectorAll('#tier .tier')).forEach(t=>{let n=0;const cs=t.querySelectorAll('[data-n]');
   cs.forEach(el=>{const d=el.dataset,mq=!q||d.n.includes(q),
    mf=!on||((!FSEL.r.size||[...FSEL.r].some(v=>(d.r||'').includes(v)))&&['a','m','k','p'].every(g=>!FSEL[g].size||FSEL[g].has(d[g])));
    el.classList.toggle('hide',!(mq&&mf));el.classList.toggle('hit',!!q&&mq&&mf);if(mq&&mf)n++;});

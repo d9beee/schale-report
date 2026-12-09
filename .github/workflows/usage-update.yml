@@ -1,0 +1,42 @@
+name: Update raid usage data
+
+# Every Tuesday 02:30 UTC = 09:30 Vietnam: rebuild data/usage.js from the
+# YuzuTrends plain-text feeds (Plana Stats raid usage) and commit ONLY when the
+# numbers actually changed (the build date stamp alone does not count).
+on:
+  schedule:
+    - cron: '30 2 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild usage data from the feeds
+        run: python3 scripts/extract_usage.py .
+
+      - name: Commit only if the numbers changed
+        run: |
+          strip() { sed -E 's/"u":"[0-9-]*"/"u":""/' "$1"; }
+          git show HEAD:data/usage.js > /tmp/usage_old.js 2>/dev/null || echo "" > /tmp/usage_old.js
+          if cmp -s <(strip /tmp/usage_old.js) <(strip data/usage.js); then
+            echo "Usage numbers unchanged - nothing to commit."
+            git checkout -- data/usage.js
+            exit 0
+          fi
+          D=$(date +%Y%m%d)
+          sed -i -E "s|data/usage\.js\?v=[0-9]+-use1|data/usage.js?v=${D}-use1|" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/usage.js index.html
+          git commit -m "usage: auto-update raid usage data (${D})"
+          git push

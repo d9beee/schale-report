@@ -44,7 +44,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261209-mbx3&v=20261207-bx8-uep1-myue1-dedup1-bxc1-scd1-sti2-gr2-inv2-bx9-weap1-bx10-pyro1-pyro3-pyro4-pyro5-pero1-scroll1-pyro6-pyro7-info1-info2">
+<link rel="stylesheet" href="css/ui.css?d=20261209-gtab1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -327,15 +327,19 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <!-- III -->
   <section class="block" id="tier">
-    <div class="sec-head"><div class="sec-num">3</div><div><h2>Tier list roster của bạn</h2><p>216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng Game8 JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
+    <div class="sec-head"><div class="sec-num">3</div><div><h2 id="tierH">Tier list roster của bạn</h2><p id="tierSub">216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng Game8 JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
 
-    <div class="card">
+    <div class="card" id="tchart">
       <h3>Phân bố tier × UE</h3>
       <div class="chart-box"><canvas id="dist"></canvas></div>
       <div class="note">Các tier cao gần như đã có UE hết. <span id="m4">130 em chưa mở UE (60% roster)</span> dồn chủ yếu ở tier A và B–C, phần lớn không cần đụng tới.</div>
     </div>
 
     <div class="tools">
+      <div class="useg" id="stumode" role="group" aria-label="Chế độ xem học sinh"><button type="button" data-m="p" class="on">Sức mạnh</button><button type="button" data-m="u">Mức sử dụng raid</button></div>
+      <div class="uchips" id="uboss" hidden></div>
+      <div class="uchips" id="uarm" hidden></div>
+      <p class="note unote" id="unote" hidden></p>
       <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all">Tất cả</button><button type="button" data-t="0">SS+</button><button type="button" data-t="1">SS</button><button type="button" data-t="2">S</button><button type="button" data-t="3">A</button><button type="button" data-t="4">B–C</button></div>
       <input id="q" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit, Kayoko)">
       <div class="legend">
@@ -365,6 +369,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 
     <div class="tier"><div class="tier-badge tb-bc">B–C<small>81 em</small></div>
       <div class="tier-body"><p class="desc">Không có trong bảng tổng của Game8 (từ A trở lên), nuôi theo sở thích. Ngoại lệ PvP: Game8 xếp Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
+    <div id="uview" hidden></div>
   </section>
 
   <!-- sources of the whole report + footer (moved here from the removed JP · KR · Global screen; the footer also gets the SS+ avatar row from JS) -->
@@ -563,7 +568,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="gm" id="gm"><div class="gbox" role="dialog" aria-modal="true" data-t="info">
   <div class="gl"><img class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
     <div class="gid"><span class="pin">Hồ sơ học sinh</span><h4 id="gmt"></h4><div class="gstar" id="gstar"></div><div class="gwep" id="gwep"></div></div></div>
-  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Thông tin cơ bản</button><button type="button" data-t="grow">Kỹ năng &amp; trang bị</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
+  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Thông tin cơ bản</button><button type="button" data-t="grow">Kỹ năng &amp; trang bị</button><button type="button" data-t="meta" id="gtMeta">Meta &amp; Raid</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
   <div class="gpane"><div id="gmb"></div>
   <p class="gsrc"><b>Cách đọc:</b> nâng theo số thứ tự 1 → 2 → 3…, mỗi dòng ghi cấp cần đạt. Skill: EX tối đa Lv5, BS/ES/SS tối đa Lv10. Mức <b>Lv7</b> là điểm dừng trước khi cần sách bậc cao; <b>Lv10</b> cần Secret Note. Từ UE 2★, ES nâng thành <b>ES+</b>. Trang bị tính theo bậc T1–T10.<br>
   Mức ưu tiên lấy từ <a href="https://game8.jp/blue-archive/669424" target="_blank" rel="noopener">Game8: スキルと装備強化優先度の早見表</a>; mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8. Tác dụng trang bị: <a href="https://bluearchive.wiki/wiki/Equipment" target="_blank" rel="noopener">Blue Archive Wiki</a>.</p>
@@ -657,8 +662,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
 <script src="data/weapons.js?v=20261208-weap1"></script>
+<script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
-<script src="js/app.js?d=20261209-mbx2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1"></script>
+<script src="js/app.js?d=20261209-gtab1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

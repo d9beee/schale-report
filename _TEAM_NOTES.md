@@ -2,6 +2,29 @@
 
 Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của repo). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 09/12/2026 · gtab1: popup học sinh thêm tab “Meta & Raid”
+- Sensei chốt tách nội dung đánh giá khỏi “Thông tin cơ bản”: popup `#gm` thêm tab thứ ba **Meta & Raid** (`data-t="meta"`, nút `#gtMeta`). Chuyển sang tab này: khối **“Vì sao mạnh · Game8 JP”**, khối **“Mức sử dụng raid gần đây · top rank JP”** (use1) và dòng 🎯 boss tiêu biểu (`bkLine`). “Thông tin cơ bản” chỉ còn: hàng tier/UE, bảng Type · Role · ATK · DEF · Position, dòng banner, tiểu sử (+ `uePick`).
+- Cách làm: hàm mới `metaInfo(f)` dựng 3 khối trên (logic “Vì sao mạnh” bê nguyên từ `stuInfo`, gồm cả fallback lấy lý do banner khi không có WHY); `stuInfo` bỏ hẳn 3 khối + 2 biến `why`/`d` (không để code chết). `openStu` thêm pane `.gp-meta` và **ẩn nút tab khi `metaInfo` rỗng**. CSS gtab1 nối tiếp rule ẩn pane có sẵn (`.gbox[data-t=...]`), không sửa rule gốc. `uInfo` thêm chốt: học sinh toàn 0% thì không sinh khối.
+- **Bẫy:** hiện tại **mọi** học sinh đã biết đều có ít nhất 1 khối meta (WHY / lý do banner / BK / số sử dụng) nên nút tab luôn hiện — chốt ẩn nút chỉ là phòng thủ cho học sinh tương lai chưa có dữ liệu nào, đừng tưởng lỗi nếu chưa thấy nó ẩn. Dòng 🎯 khi lên trang được bộ thay emoji của trang đổi thành icon `rp-boss.png` (alt="🎯") — kiểm nội dung thì tìm `.bk`, đừng tìm ký tự 🎯 trong text.
+- Kiểm chứng jsdom 14/14: 3 tab chuyển qua lại đúng, info hết WHY/số liệu/dòng boss, meta đủ 3 khối, tab Kỹ năng & trang bị không đổi.
+- Version: `css/ui.css?d=` → `20261209-gtab1`; `js/app.js` thêm `-gtab1`. (`data/usage.js` không đổi.)
+
+## 09/12/2026 · use2: chế độ Mức sử dụng raid giữ lại bảng “Phân bố tier × UE”
+- use1 ẩn luôn bảng biểu đồ `#tchart` khi qua chế độ sử dụng — Sensei báo mất bảng. **Đã sửa:** bỏ `#tchart` khỏi rule ẩn của `#tier.umode`; giờ chỉ ẩn 5 khối tier + `#ttabs` khi ở chế độ sử dụng, biểu đồ roster giữ nguyên ở cả 2 chế độ (nó là thông tin roster của bạn, không thuộc riêng mode nào). **Bẫy:** khi thêm chế độ xem mới, chỉ ẩn đúng phần đặc thù của chế độ cũ — phần thông tin chung của mục thì giữ lại.
+- Chỉ sửa CSS. `?d=`: `css/ui.css` → `20261209-use2`. JS không đổi.
+
+## 09/12/2026 · use1: mục Học sinh thêm chế độ “Mức sử dụng raid” (chạy song song tier sức mạnh)
+- Sensei chốt chạy **song song 2 chế độ, chỉ thêm không đập cũ**: nút gạt `[Sức mạnh | Mức sử dụng raid]` (`#stumode`, lưu `ba_stumode` qua helper `LS`) ở đầu khối `.tools` của `#tier`. Chế độ sức mạnh giữ nguyên 100% hành vi.
+- Chế độ sử dụng: mặc định chia 4 nhóm theo “điểm hot” 6 tháng (Dùng rất nhiều ≥2,5 · Dùng thường ≥1 · Ít dùng ≥0,25 · Hầu như không dùng) + nhãn `Hot: <boss> <%>` trên thẻ; chọn 1 boss thì xếp theo kỳ gần nhất của boss đó (Trụ cột ≥60% · Thường dùng 25–60% · Ngách 5–25%, dưới 5% gộp 1 dòng tổng), boss GA có thêm hàng chip hệ giáp (mặc định gộp = lấy % cao nhất trong 3 giáp). Popup học sinh thêm mục “Mức sử dụng raid gần đây” (hạng + từng kỳ: % tổng / tự có / mượn) ở **cả 2 chế độ**. Tìm kiếm + bộ lọc thuộc tính dùng chung cho cả 2 chế độ (`applyFilter` chọn khối theo mode). Dòng ghi chú bắt buộc dưới nút gạt: chỉ tính TA/GA, số liệu top rank JP, không phải xếp hạng sức mạnh.
+- Dữ liệu: `data/usage.js` do `scripts/extract_usage.py` sinh từ feed text của YuzuTrends (số gốc Plana Stats, mẫu 20.000 top rank JP) — **không sửa tay**. Workflow `.github/workflows/usage-update.yml` chạy thứ Ba 09:30 VN (sau pyro 30 phút), chỉ commit khi số đổi thật (bỏ qua mỗi dấu ngày `"u"`), có bump `data/usage.js?v=`. Lần đầu: 282 học sinh, 10 boss, 20 kỳ.
+- **Bẫy 1 — phạm vi feed:** feed theo học sinh chỉ chứa **~20 kỳ raid gần nhất (~6 tháng)** → boss lâu chưa tái xuất (Chesed, Kaiten, Hovercraft, Yesod, Kurokage…) **chưa có số**, chip boss chỉ hiện boss có kỳ trong cửa sổ này. **FRR (Chokmah/Set/Tiphareth) không có trong feed** (Plana Stats chỉ phủ TA/GA) → không có chip, giữ ghi chú tay như cũ.
+- **Bẫy 2 — % có thể >100%:** own+borrowed tính gộp nhiều đội trong mẫu nên tổng vượt 100% là bình thường (Aris (Armed) ở Shiro & Kuro tới 185,6%) — đừng “sửa” số này.
+- **Bẫy 3 — map tên theo Id:** tên học sinh lấy từ feed map sang tên trang qua `Icons/weapons/weapons.csv` theo **Id SchaleDB**, không map theo tên feed (tên feed khác tên trang ở vài em). Feed còn viết sai tên boss `Perorozilla` (thiếu chữ d) — script có bảng `BOSSDISP` sửa lại (`Perorodzilla`, `Shiro & Kuro`, `Hod`).
+- **Bẫy 4 — localStorage phải qua `LS`:** đọc/ghi trần `localStorage.getItem` làm chết script ở môi trường origin mờ (file://) — luôn dùng `LS.get/LS.set` như `ba_bxview`.
+- **Bẫy 5 — ngưỡng là ước lệ hiển thị:** 60/25/5 (theo boss) và 2,5/1/0,25 (tổng hợp) rút từ phân bố thật 09/12/2026; số % thật luôn hiện kèm trên thẻ để người đọc tự判断, đừng coi ngưỡng là “chuẩn game”.
+- Kiểm chứng jsdom 21/21: bật/tắt mode, 4 nhóm tổng hợp, chip boss + chip giáp GA, tìm kiếm trong mode sử dụng, popup có mục sử dụng, quay lại mode sức mạnh nguyên vẹn.
+- `?d=`: `css/ui.css` → `20261209-use1`; `js/app.js` thêm `-use1`; `data/usage.js?v=20261209-use1`.
+
 ## Việc sắp làm · 10/12/2026: sửa mục PvP
 - Sensei hẹn **ngày mai 10/12/2026** sửa mục PvP (`#s-pvp`, Tactical Challenge) — chưa chốt sửa gì cụ thể, mai Sensei nói rõ khi bắt đầu. Trước khi sửa vẫn như thường lệ: đọc `DESIGN.md`, `HANDOFF.md`, `CODEMAP.md` + mục team notes liên quan trước.
 
@@ -12,6 +35,23 @@ Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của 
   2. **Thiếu:** Kokoro còn **buff sát thương đòn đánh thường** — phần quan trọng không kém trong bộ kỹ năng mà câu đánh giá không nhắc.
   3. **Sai/tranh cãi:** Perorodzilla là đạn Mystic (xanh) — gợi ý mang Kokoro vào Peroro bị cho là **lỗi sai nghiêm trọng ở các độ khó cao hơn**, không phải “dùng được luôn”.
 - Mai làm: sửa câu đánh giá Kokoro (và rà các câu đánh giá banner tương tự nếu Sensei chốt), cân nhắc đề xuất nút report — phần này Sensei quyết làm hay không khi bắt đầu.
+
+## 09/12/2026 · bar3: riêng ở sảnh, thanh bar nhuộm xanh trời và trong hơn
+- Sensei chỉ ra: **sảnh không có cuộn** — không có gì chạy qua dưới thanh bar để blur làm nhòe, phía sau bar lại là nền trang phẳng, nên dù đã dùng kính `--lg-bg` (bar2) thì ở sảnh bar vẫn trông **đặc như bình thường** và vẫn nuốt icon info.
+- **Đã sửa:** thêm rule riêng theo màn hình đang mở — `html[data-theme=light] body:has(#home.on) .topbar` — khi sảnh là màn đang hiện (theme sáng), bar dùng gradient **xanh trời trong hơn** (`.62/.48/.56`) thay cho `--lg-bg`, để tự nó đọc ra chất kính ngay cả khi không có gì cuộn bên dưới. Các mục khác giữ nguyên bar2; theme tối không đổi (Sensei chỉ chê màu sáng).
+- **Bẫy:** hiệu ứng blur của topbar chỉ “có tác dụng nhìn thấy” ở màn có cuộn; màn tĩnh như sảnh muốn thấy kính phải dựa vào độ trong + sắc nhuộm của chính nền bar, đừng chỉ trông vào blur.
+- `?d=`: `css/ui.css` đổi `20261209-bar2` → `20261209-bar3` (chuỗi `?v=` thêm `-bar3`). JS không đổi.
+
+## 09/12/2026 · bar2: thanh bar dùng chung chất kính --lg-bg với mọi mục
+- Sensei xem ở sảnh: nền trắng phẳng .78 của bar1 vẫn sáng quá, làm **chìm mất icon info** (`rp-info.png` tông sáng) trên thanh bar. Sensei yêu cầu giảm độ đặc và “làm blur giống mọi mục khác”.
+- **Đã sửa:** `.topbar` bỏ nền phẳng, chuyển sang dùng đúng công thức kính chung của trang — `background:var(--lg-bg)` (gradient trắng .66/.48/.58 ở theme sáng, navy .82/.74/.80 ở theme tối) + `backdrop-filter:var(--lg-blur)` — giống hệt `.live` và `.dock`. Cả 2 theme đều đổi (rule tối trước đây cũng là nền phẳng .82 đè lên).
+- bar2 thay thế cách chỉnh của bar1; độ mờ tổng thể giờ ngang các khung kính khác nên icon và chữ trên bar nổi lại. **Bẫy:** đừng quay lại nền trắng phẳng cho topbar — tông sáng của icon info sẽ chìm trên nền trắng sáng, nhất là ở sảnh nền phòng sáng.
+- `?d=`: `css/ui.css` đổi `20261209-bar1` → `20261209-bar2` (chuỗi `?v=` thêm `-bar2`). JS không đổi.
+
+## 09/12/2026 · bar1: thanh bar trên cùng chuyển sang kính mờ
+- Sensei yêu cầu thanh bar (`.topbar`) có độ mờ. Trước đó bar1 nền gần như đặc (trắng .92 / tối .94 — chủ ý cũ để bar không bị ám màu hình phòng phía sau). Nay hạ nền xuống **trắng .78 (sáng) / navy .82 (tối)** trong khối `.topbar` ở `css/ui.css`; blur giữ nguyên `--lg-blur` (20px, điện thoại 14px) nên chữ trên bar vẫn rõ khi nội dung cuộn qua dưới.
+- Đây là **lệch có chủ ý khỏi DESIGN §5** (ghi topbar trắng 92% cố định) theo yêu cầu trực tiếp của Sensei — nếu sau này thấy bar bị ám màu phòng quá tay thì tăng lại độ đặc, đừng bỏ blur.
+- `?d=`: `css/ui.css` đổi `20261209-mbx3` → `20261209-bar1` (kèm `-bar1` cuối chuỗi `?v=`). JS không đổi.
 
 ## 09/12/2026 · mbx3: thẻ Hòm thư góp ý bấm xuyên xuống nhân vật, form không mở
 - Sensei báo: bấm “Viết góp ý / báo lỗi” trong thẻ Hòm thư (mbx1) thì **không mở tab Google Form** — thẻ chỉ đóng lại và Arona ở dưới đổi câu thoại. Muse kiểm chứng trên trang live: liên kết bị một lớp che, cú bấm rơi trúng lớp nhân vật.

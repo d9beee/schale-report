@@ -759,10 +759,17 @@ html[data-theme=dark] .live .live-top h2{color:#eef0ff!important;text-shadow:non
 /* cards inside the glass: almost solid so the text stays easy to read, with the same rim of light */
 .live :is(.lc,.bcard){background:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(20,45,80,.10);border:1px solid rgba(255,255,255,.7)}
 html[data-theme=dark] .live :is(.lc,.bcard){background:rgba(24,26,46,.80);border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-/* top bar: one fixed, almost solid colour on every screen (it used to take the tint of each room picture behind it) */
-.topbar{background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+/* top bar: bar2 (09/12/2026) — same glass as every other surface: the shared --lg-bg gradient
+   (white .66/.48/.58 light, navy .82/.74/.80 dark) + --lg-blur, exactly like .live and .dock.
+   bar1's flat white .78 was still bright enough in the lobby to wash out the rp-info icon. */
+.topbar{background:var(--lg-bg)!important;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
  box-shadow:inset 0 -1px 0 rgba(30,52,86,.10),0 6px 20px rgba(20,45,80,.12)!important}
-html[data-theme=dark] .topbar{background:rgba(20,22,40,.94)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.4)!important}
+html[data-theme=dark] .topbar{background:var(--lg-bg)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.4)!important}
+/* bar3 (09/12/2026): the lobby never scrolls, so nothing passes under the bar for its blur to soften
+   and the page bg behind it is flat — the shared glass still read as solid white there and washed out
+   the rp-info icon. While the lobby is the active screen (light theme), the bar takes a sky-tinted,
+   more translucent fill so it reads as glass on its own. Other screens keep the shared --lg-bg (bar2). */
+html[data-theme=light] body:has(#home.on) .topbar{background:linear-gradient(135deg,rgba(191,219,248,.62),rgba(158,196,240,.48) 55%,rgba(178,210,246,.56))!important}
 @media (max-width:900px){
  /* lighter blur on phones: hardly visible difference, much less GPU work while scrolling */
  :root{--lg-blur:blur(14px) saturate(1.8) brightness(1.04)}
@@ -2243,3 +2250,33 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
    button escaped #mbx and the tag was left above it. #mbx now takes the speaker's spot (app.js copies it) and the button stays
    inside #mbx, so the tag and the card open right beside the icon. */
 #mbx .mbx-b{position:relative!important;inset:auto!important;margin:0!important;flex:none}
+
+/* use1: Students usage mode (data/usage.js) — additive second view next to the power tiers */
+.useg{display:inline-flex;gap:4px;background:var(--sky-soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px;margin-bottom:10px}
+.useg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;padding:7px 16px;border-radius:var(--r-pill);cursor:pointer}
+.useg button.on{background:var(--sky);color:#fff}
+.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.uchips button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:700;padding:6px 12px;border-radius:var(--r-pill);cursor:pointer}
+.uchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.uchips[hidden],#uview[hidden],.unote[hidden]{display:none!important}
+.unote{margin:0 0 12px}
+#tier.umode>.tier,#tier.umode #ttabs{display:none}
+.utier{display:grid;grid-template-columns:96px minmax(0,1fr);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--paper);margin-bottom:16px}
+.utier .tier-badge{font-size:17px;line-height:1.2}
+.utier.fempty{display:none}
+.tb-u1{background:linear-gradient(160deg,#ffc53d,var(--t-ssp))}
+.tb-u2{background:linear-gradient(160deg,#5cc0ff,var(--t-s))}
+.tb-u3{background:linear-gradient(160deg,#4fd6a4,var(--t-a))}
+.tb-u4{background:linear-gradient(160deg,#b7c3d0,var(--t-bc))}
+.tb-u1,.tb-u3,.tb-u4{color:#1a1a1a}
+.uhot{display:block;font-size:11px;line-height:1.35;color:var(--muted);padding:0 6px 7px;text-align:center}
+.uinfo .urow{display:flex;align-items:baseline;gap:8px;padding:2px 0}
+.uinfo .urow span{flex:1}
+.uinfo .urow small{color:var(--muted);white-space:nowrap}
+.uinfo .uagg{margin:2px 0 4px}
+.uinfo .unote2{margin-top:4px;font-size:var(--fs-xs);color:var(--muted)}
+@media (max-width:900px){.utier{grid-template-columns:minmax(0,1fr)}}
+
+/* gtab1: student sheet third tab "Meta & Raid" (Game8 verdict + raid usage live here now) */
+.gbox[data-t=info] .gp-meta,.gbox[data-t=grow] .gp-meta,.gbox[data-t=meta] .gp-info,.gbox[data-t=meta] .gp-grow,.gbox[data-t=meta] .gsrc{display:none}
+#gtabs button[hidden]{display:none!important}
