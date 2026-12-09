@@ -13,6 +13,12 @@ Rút gọn 06/12/2026 (bản đầy đủ cũ nằm trong lịch sử git của 
   3. **Sai/tranh cãi:** Perorodzilla là đạn Mystic (xanh) — gợi ý mang Kokoro vào Peroro bị cho là **lỗi sai nghiêm trọng ở các độ khó cao hơn**, không phải “dùng được luôn”.
 - Mai làm: sửa câu đánh giá Kokoro (và rà các câu đánh giá banner tương tự nếu Sensei chốt), cân nhắc đề xuất nút report — phần này Sensei quyết làm hay không khi bắt đầu.
 
+## 09/12/2026 · mbx3: thẻ Hòm thư góp ý bấm xuyên xuống nhân vật, form không mở
+- Sensei báo: bấm “Viết góp ý / báo lỗi” trong thẻ Hòm thư (mbx1) thì **không mở tab Google Form** — thẻ chỉ đóng lại và Arona ở dưới đổi câu thoại. Muse kiểm chứng trên trang live: liên kết bị một lớp che, cú bấm rơi trúng lớp nhân vật.
+- **Nguyên nhân:** `.cast` đặt `pointer-events:none` (để bấm xuyên qua vùng trống của khung nhân vật) và thuộc tính này **kế thừa** xuống con cháu. Nút hòm thư có bật lại nhờ class `.rpn` (`pointer-events:auto`) nên mở thẻ được, nhưng thẻ `.mbx-pop` không khai báo gì → kế thừa `none` → bấm xuyên qua thẻ xuống lớp Live2D (vốn `pointer-events:auto`), đồng thời handler bấm-ra-ngoài của thẻ thấy target không nằm trong `#mbx` nên đóng thẻ. z-index không liên quan: phần tử `pointer-events:none` bị bỏ qua hoàn toàn khi xác định điểm bấm.
+- **Đã sửa:** thêm `pointer-events:auto` cho `#mbx .mbx-pop` trong `css/ui.css` (khối mbx3). JS không đổi. **Bẫy:** bất kỳ phần tử tương tác nào đặt bên trong `.cast` đều phải tự bật `pointer-events:auto`, nếu không sẽ bấm xuyên xuống nhân vật.
+- `?d=`: `css/ui.css` đổi `20261209-mbx2` → `20261209-mbx3`.
+
 ## 09/12/2026 · info2: icon rp-info nhỏ lại một nửa
 - Sensei xem bản info1 thấy icon `rp-info.png` **to quá mức cần thiết** → ảnh trong cả 3 chỗ (topbar, `details.qh`, `.bxq`) giảm còn **50%** kích thước nút, canh giữa như cũ; vùng bấm giữ nguyên nên bấm không khó hơn. Chỉ sửa CSS (khối info1 cuối `css/ui.css`), `app.js` không đổi.
 - `?v=`: `css/ui.css` thêm hậu tố `-info2`.
