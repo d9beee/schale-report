@@ -2480,3 +2480,44 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
  .pvlaw{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"law mean miss" "law s12 miss"}
  .pv-law{grid-area:law}.pv-mean{grid-area:mean}.pv-miss{grid-area:miss}.pv-s12{grid-area:s12}
 }
+
+/* ===== scan1 (10/12/2026): roster video scanner popup (#apop marker pattern, DESIGN §8) ===== */
+#apop:has(.scnpop) .apb{width:min(880px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
+.scn-note{font-size:var(--fs-sm);color:var(--muted-on-glass);line-height:1.55;margin:var(--s2) 0 var(--s3)}
+.scn-file{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);cursor:pointer;
+ background:var(--btn-bg);color:var(--ink);font-size:13.5px;font-weight:800;
+ border-radius:6px;transform:skewX(var(--skw));border:1px solid var(--line)}
+.scn-file span{transform:skewX(calc(var(--skw)*-1))}
+.scn-file:active{transform:skewX(var(--skw)) scale(.96)}
+.scn-prog{margin:var(--s3) 0}
+.scn-bar{height:10px;border-radius:var(--r-pill);background:var(--sky-soft);overflow:hidden}
+.scn-bar i{display:block;height:100%;width:0;background:var(--sky);border-radius:var(--r-pill);transition:width .25s}
+.scn-prog p{font-size:var(--fs-sm);color:var(--muted-on-glass);margin:var(--s1) 0 0;font-variant-numeric:tabular-nums}
+.scn-rows{display:flex;flex-direction:column;gap:var(--s2);max-height:46vh;overflow:auto;padding-right:var(--s1)}
+.scn-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);
+ background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s2) var(--s3)}
+.scn-row .rn{flex:1 1 150px}
+.scn-row label{display:inline-flex;flex-direction:column;gap:2px;font-size:var(--fs-xs);font-weight:800;color:var(--muted)}
+.scn-row input{width:52px;min-height:36px;font-size:16px;color:var(--ink);background:var(--bg);
+ border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+#scnApply{margin-top:var(--s3)}
+@media (max-width:900px){
+ #apop:has(.scnpop) .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
+ .scn-row input{min-height:44px}
+}
+.scn-row .rsk{display:inline-flex;flex-wrap:wrap;gap:var(--s2)}
+.scn-row .rgp{display:inline-flex;align-items:flex-end;gap:6px}
+.scn-row .rgl{font-style:normal;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;
+ text-transform:uppercase;color:var(--muted);padding-bottom:10px}
+/* scan5: uncertain gear tier candidates in the review table */
+.scn-gu{display:flex;gap:12px;flex-wrap:wrap;width:100%;font-size:var(--fs-xs);color:var(--muted)}
+.scn-gu button{margin-left:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+/* scan10: gear-only anchor frame */
+.scn-cal{position:relative;line-height:0}
+.scn-cal video{width:100%;border-radius:var(--r-md)}
+.scn-box{position:absolute;border:2px solid var(--ylw);border-radius:8px;cursor:move;touch-action:none;background:rgba(253,225,0,.08)}
+.scn-box span{position:absolute;top:-22px;left:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink);line-height:1}
+.scn-box i{position:absolute;right:-8px;bottom:-8px;width:18px;height:18px;border-radius:50%;background:var(--ylw);cursor:nwse-resize}
+.scn-calbtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.scn-calbtns button{color:var(--ink)}
+#scnTime{width:100%;margin-top:8px}

@@ -2191,6 +2191,452 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  document.getElementById('rreset').addEventListener('click',()=>{
   if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi bạn muốn xem roster mẫu hay roster trống.'))return;
   try{['ba_roster','ba_ue','ba_rbase','ba_gear'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
+ // ===== scan1 (10/12/2026): fill the roster from a screen recording. The player swipes through student
+ // detail screens (~1s each); frames are sampled in the browser, the name is OCR'd to spot each student,
+ // then level / stars / skills / UE / gear tiers are read from the same frame. Nothing is uploaded:
+ // Tesseract.js (open source) is lazy-loaded from CDN only when the scanner opens, and every value lands
+ // in an editable review table before anything is applied. Crop boxes are relative to the frame, tuned on
+ // a 2560x1440 recording of the Global client (English UI).
+ const SCAN={busy:false,stop:false};
+ const scanBtn=document.getElementById('rscan');
+ if(scanBtn)scanBtn.addEventListener('click',()=>{
+  apOpen(`<div class="scnpop">
+   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi</small><h4 id="apT">Quét video quay màn hình</h4></div></div>
+   <p class="scn-note">Quay màn hình game ở chế độ ngang, mở màn hình chi tiết một học sinh rồi vuốt qua từng em, <b>dừng khoảng 1 giây ở mỗi em</b>. Trang tự đọc tên, level, sao, cấp kỹ năng, UE và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Đọc xong bạn rà soát, sửa chỗ sai rồi mới áp dụng.</p>
+   <label class="scn-file"><input type="file" id="scnFile" accept="video/*" hidden><span>Chọn video…</span></label>
+   <div class="scn-prog" id="scnProg" hidden><div class="scn-bar"><i id="scnBar"></i></div><p id="scnMsg" role="status"></p></div>
+   <div id="scnOut"></div>
+  </div>`,scanBtn);
+  document.getElementById('scnFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanCalGear(f);});
+ });
+ const scanLoad=()=>window.Tesseract?Promise.resolve():new Promise((res,rej)=>{
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  s.onload=res;s.onerror=()=>rej(new Error('cdn'));document.head.append(s);});
+ // fuzzy name match against the roster list (OCR truncates long names, e.g. "Shun (Sma")
+ const scanMatch=raw=>{
+  const t=raw.replace(/[^A-Za-z() ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  if(t.length<3)return null;
+  let best=null,bs=0;
+  for(const [n] of RALL){const m=n.toLowerCase();
+   let sc=0;if(m===t)sc=100;else if(m.startsWith(t))sc=80+t.length;else if(t.startsWith(m))sc=70+m.length;
+   else{const a=t.split(' ')[0];if(a.length>=3&&m.split(' ')[0]===a)sc=40+a.length;}
+   if(sc>bs){bs=sc;best=n;}}
+  return bs>=43?best:null;};
+
+ // scan5: gear tier from three independent signals - equipment icon, T badge, gear level cap.
+ // Each student wears three fixed equipment categories, so a slot only matches 10 icons of its
+ // category (Icons/gear/<cat>_<tier>.webp, lazy-loaded when the scanner opens).
+ const gearIcons={};
+ const gearIconLoad=async()=>{
+  const cats=['hat','gloves','shoes','bag','badge','hairpin','charm','watch','necklace'];
+  await Promise.all(cats.flatMap(c=>Array.from({length:10},(_,i)=>i+1).map(t=>new Promise(res=>{
+   const im=new Image();im.onload=()=>{gearIcons[c+'_'+t]=im;res();};im.onerror=res;
+   im.src=`Icons/gear/${c}_${t}.webp`;}))));};
+ const gearCatOf=n=>{const m=window.GEARCAT||{};
+  return m[n]||m[n.replace(/ \(.*\)$/,'')]||null;};
+ // alpha-masked NCC of the slot crop against the 10 icons of one category; returns {tier:score}
+ const gearIconMatch=(vid,W,H,slot,cat,cv,cx)=>{
+  const cw=70;
+  const gx=GEARBOX?GEARBOX.x+slot*GEARBOX.w/3:.515+slot*.073;
+  const gy=GEARBOX?GEARBOX.y:.750,gw=GEARBOX?GEARBOX.w/3:.078,gh=GEARBOX?GEARBOX.h:.170;
+  cv.width=cw;cv.height=cw;cx.drawImage(vid,gx*W,gy*H,gw*W,gh*H,0,0,cw,cw);
+  const cell=cx.getImageData(0,0,cw,cw).data,scores={};
+  const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
+  for(let tier=1;tier<=10;tier++){
+   const im=gearIcons[cat+'_'+tier];if(!im){scores[tier]=-2;continue;}
+   let bs=-2;
+   for(const tw of [32,42,52,62]){
+    const th=Math.round(tw*im.height/im.width);if(th>=cw)continue;
+    tc.width=tw;tc.height=th;tx.clearRect(0,0,tw,th);tx.drawImage(im,0,0,tw,th);
+    const tp=tx.getImageData(0,0,tw,th).data,ink=[];
+    let mr=0,mg=0,mb=0;
+    for(let j=0;j<th;j++)for(let i=0;i<tw;i++){const o=(j*tw+i)*4;
+     if(tp[o+3]>40){ink.push([i,j,tp[o],tp[o+1],tp[o+2]]);mr+=tp[o];mg+=tp[o+1];mb+=tp[o+2];}}
+    if(ink.length<40)continue;
+    mr/=ink.length;mg/=ink.length;mb/=ink.length;
+    let tn=0;for(const p of ink){p[2]-=mr;p[3]-=mg;p[4]-=mb;tn+=p[2]*p[2]+p[3]*p[3]+p[4]*p[4];}
+    tn=Math.sqrt(tn);if(!tn)continue;
+    for(let dy=0;dy+th<cw;dy+=2)for(let dx=0;dx+tw<cw;dx+=2){
+     let pr=0,pg=0,pb=0;
+     for(const p of ink){const o=((dy+p[1])*cw+dx+p[0])*4;pr+=cell[o];pg+=cell[o+1];pb+=cell[o+2];}
+     pr/=ink.length;pg/=ink.length;pb/=ink.length;
+     let num=0,pn=0;
+     for(const p of ink){const o=((dy+p[1])*cw+dx+p[0])*4;
+      const dr=cell[o]-pr,dg=cell[o+1]-pg,db=cell[o+2]-pb;
+      num+=dr*p[2]+dg*p[3]+db*p[4];pn+=dr*dr+dg*dg+db*db;}
+     if(pn>0){const sc=num/(Math.sqrt(pn)*tn);if(sc>bs)bs=sc;}}}
+   scores[tier]=bs;}
+  return scores;};
+
+ // scan10: one draggable frame over the three gear slots only. The user anchors the gear
+ // row once, icon matching then runs inside that exact region instead of guessed ratios.
+ let GEARBOX=null,BADGEBOX=null;
+ function scanCalGear(file){
+  const out=document.getElementById('scnOut');if(!out){scanRun(file);return;}
+  const url=URL.createObjectURL(file);
+  out.innerHTML=`<p class="scn-hint">Kéo 3 khung nhỏ ôm đúng 3 huy hiệu T của 3 ô gear, kéo góc dưới-phải để đổi cỡ. Khung ôm càng sát huy hiệu, đọc tier càng chuẩn.</p>
+   <div class="scn-cal"><video id="scnVid" src="${url}" muted playsinline></video>
+   ${[0,1,2].map(i=>`<div class="scn-box" data-bb="${i}"><span>T${i+1}</span><i></i></div>`).join('')}</div>
+   <input type="range" id="scnTime" min="0" max="100" value="5" aria-label="Chọn khung hình">
+   <div class="scn-calbtns"><button type="button" id="scnGo" class="go">Bắt đầu quét</button>
+   <button type="button" id="scnSkip">Bỏ qua khung, quét tự động</button></div>`;
+  const vid=document.getElementById('scnVid');
+  let BB=LS.get('ba_badgebox')||[0,1,2].map(i=>({x:.533+i*.073,y:.845,w:.050,h:.058}));
+  const boxes=[...out.querySelectorAll('[data-bb]')];
+  const draw=()=>boxes.forEach((box,i)=>{const B=BB[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
+  draw();
+  vid.addEventListener('loadedmetadata',()=>{vid.currentTime=Math.min(1,vid.duration*.05);});
+  document.getElementById('scnTime').addEventListener('input',e=>{
+   if(vid.duration)vid.currentTime=vid.duration*e.target.value/100;});
+  boxes.forEach((box,i)=>box.addEventListener('pointerdown',e=>{
+   e.preventDefault();const resize=e.target.tagName==='I';
+   const r=box.parentElement.getBoundingClientRect();
+   const sx=e.clientX,sy=e.clientY,B0={...BB[i]};
+   const mv=ev=>{const dx=(ev.clientX-sx)/r.width,dy=(ev.clientY-sy)/r.height;
+    if(resize){BB[i].w=Math.max(.02,B0.w+dx);BB[i].h=Math.max(.02,B0.h+dy);}
+    else{BB[i].x=Math.min(.97,B0.x+dx);BB[i].y=Math.min(.97,B0.y+dy);}
+    draw();};
+   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);}));
+  document.getElementById('scnGo').addEventListener('click',()=>{
+   BADGEBOX=BB;GEARBOX=null;LS.set('ba_badgebox',BB);URL.revokeObjectURL(url);scanRun(file);});
+  document.getElementById('scnSkip').addEventListener('click',()=>{
+   BADGEBOX=null;GEARBOX=null;URL.revokeObjectURL(url);scanRun(file);});}
+
+ // scan14: whole-badge ZNCC on luma+red feature map. Templates keep natural aspect at
+ // height 24 (T10 is wider), patch from video is downscaled to the same height, never upscaled.
+ const badgeTpl={};
+ const featMap=p=>{const m=new Float32Array(p.length/4);
+  for(let i=0,j=0;i<p.length;i+=4,j++){
+   const y=.299*p[i]+.587*p[i+1]+.114*p[i+2];
+   m[j]=.65*y+.35*p[i];}
+  return m;};
+ const badgeLoad=async()=>{
+  const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
+  await Promise.all(Array.from({length:10},(_,i)=>i+1).map(t=>new Promise(res=>{
+   const im=new Image();
+   im.onload=()=>{const w=Math.max(12,Math.round(24*im.width/im.height))+6;
+    tc.width=w;tc.height=30;tx.fillStyle='#fff';tx.fillRect(0,0,w,30);
+    tx.drawImage(im,3,3,w-6,24);
+    badgeTpl[t]={w,h:30,map:featMap(tx.getImageData(0,0,w,30).data)};res();};
+   im.onerror=res;im.src=`Icons/badge-tier/t${t}.webp`;})));};
+ let lastBadgePatch=null;
+ const badgeWhole=(vid,W,H,slot,cv,cx)=>{
+  const BB=BADGEBOX&&BADGEBOX[slot];
+  const bx=Math.round((BB?BB.x:.540+slot*.073)*W),by=Math.round((BB?BB.y:.852)*H);
+  const bw=Math.round((BB?BB.w*1.25:.042)*W),bh=Math.round((BB?BB.h:.040)*H);
+  const pw=Math.max(30,Math.round(42*bw/Math.max(bh,1)*24/24));
+  cv.width=48;cv.height=24;cx.drawImage(vid,bx,by,bw,bh,0,0,48,24);
+  const patch=featMap(cx.getImageData(0,0,48,24).data);
+  for(let j=0;j<patch.length;j++)patch[j]=255-patch[j];
+  lastBadgePatch=patch;
+  const scores={};
+  for(let t=1;t<=10;t++){const tp=badgeTpl[t];if(!tp){scores[t]=-1;continue;}
+   let bs=-1;
+   for(let oy=-1;oy<=1;oy++)for(let ox=-2;ox<=6;ox++){
+    let sp=0,st=0,cnt=0;
+    for(let j=0;j<tp.h;j++){const py=j+oy;if(py<0||py>=24)continue;
+     for(let i=0;i<tp.w;i++){const px=i+ox;if(px<0||px>=48)continue;
+      sp+=patch[py*48+px];st+=tp.map[j*tp.w+i];cnt++;}}
+    if(cnt<tp.w*tp.h*.7)continue;
+    const mp=sp/cnt,mt=st/cnt;let num=0,dp2=0,dt2=0;
+    for(let j=0;j<tp.h;j++){const py=j+oy;if(py<0||py>=24)continue;
+     for(let i=0;i<tp.w;i++){const px=i+ox;if(px<0||px>=48)continue;
+      const dp=patch[py*48+px]-mp,dt=tp.map[j*tp.w+i]-mt;
+      num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}}
+    const den=Math.sqrt(dp2*dt2),sc=den?num/den:0;
+    if(sc>bs)bs=sc;}
+   scores[t]=bs;}
+  const learned=LS.get('ba_badgelearn')||{};
+  for(let t=1;t<=10;t++)for(const m of learned[t]||[]){
+   let sp=0,st=0;const n=Math.min(patch.length,m.length);
+   for(let j=0;j<n;j++){sp+=patch[j];st+=m[j];}
+   const mp=sp/n,mt=st/n;let num=0,dp2=0,dt2=0;
+   for(let j=0;j<n;j++){const dp=patch[j]-mp,dt=m[j]-mt;
+    num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
+   const den=Math.sqrt(dp2*dt2),sc=den?num/den:0;
+   if(sc>scores[t])scores[t]=sc;}
+  return scores;};
+
+ // scan19: deskewed digit signal. Blue-ink mask, cut the T (45% left), shear-correct
+ // the ~13.5 degree slant, normalize the digit alone to 24x28, ZNCC vs templates
+ // built the same way from Icons/badge-tier/.
+ const digitTpl={};
+ const blueDigit=(data,w,h)=>{
+  const blue=new Float32Array(w*h);let mx=0;
+  for(let j=0;j<w*h;j++){const r=data[j*4],g=data[j*4+1],b=data[j*4+2];
+   const s=Math.max(0,b-.55*r-.45*g);blue[j]=s;if(s>mx)mx=s;}
+  if(mx<35)return null;
+  const th=mx*.38;let minX=w,maxX=0,minY=h,maxY=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(blue[y*w+x]>=th){
+   if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+  const pw=maxX-minX+1,ph=maxY-minY+1;
+  if(pw<12||ph<8)return null;
+  const dx0=minX+pw*.45,dx1=maxX-pw*.11,dy0=minY+ph*.15,dy1=maxY-ph*.15;
+  const dw=dx1-dx0,dh=dy1-dy0;if(dw<4||dh<5)return null;
+  const out=new Float32Array(24*28),cxS=(dx0+dx1)/2,cyS=(dy0+dy1)/2;
+  const sxS=dw/24,syS=dh/28;
+  for(let dy=0;dy<28;dy++){
+   const sy=cyS+(dy-13.5)*syS,skew=-.24*(dy-13.5)*syS;
+   for(let dx=0;dx<24;dx++){
+    const sx=cxS+(dx-11.5)*sxS+skew;
+    const x0=Math.floor(sx),y0=Math.floor(sy);
+    if(x0<0||y0<0||x0>=w-1||y0>=h-1){out[dy*24+dx]=0;continue;}
+    const fx=sx-x0,fy=sy-y0,i=y0*w+x0;
+    out[dy*24+dx]=(blue[i]*(1-fx)+blue[i+1]*fx)*(1-fy)+
+     (blue[i+w]*(1-fx)+blue[i+w+1]*fx)*fy;}}
+  return out;};
+ const digitLoad=async()=>{
+  const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
+  await Promise.all(Array.from({length:10},(_,i)=>i+1).map(t=>new Promise(res=>{
+   const im=new Image();
+   im.onload=()=>{tc.width=im.width*3;tc.height=im.height*3;
+    tx.fillStyle='#fff';tx.fillRect(0,0,tc.width,tc.height);
+    tx.drawImage(im,0,0,tc.width,tc.height);
+    digitTpl[t]=blueDigit(tx.getImageData(0,0,tc.width,tc.height).data,tc.width,tc.height);
+    res();};
+   im.onerror=res;im.src=`Icons/badge-tier/t${t}.webp`;})));};
+ const digitScore=(vid,W,H,slot,cv,cx)=>{
+  const BB=BADGEBOX&&BADGEBOX[slot];
+  const bx=Math.round((BB?BB.x:.533+slot*.073)*W),by=Math.round((BB?BB.y:.845)*H);
+  const bw=Math.round((BB?BB.w:.050)*W),bh=Math.round((BB?BB.h:.058)*H);
+  cv.width=bw;cv.height=bh;cx.drawImage(vid,bx,by,bw,bh,0,0,bw,bh);
+  const vec=blueDigit(cx.getImageData(0,0,bw,bh).data,bw,bh);
+  if(!vec)return null;
+  const scores={};
+  for(let t=1;t<=10;t++){const tp=digitTpl[t];if(!tp){scores[t]=-1;continue;}
+   let sp=0,st=0;for(let j=0;j<vec.length;j++){sp+=vec[j];st+=tp[j];}
+   const mp=sp/vec.length,mt=st/vec.length;let num=0,dp2=0,dt2=0;
+   for(let j=0;j<vec.length;j++){const dp=vec[j]-mp,dt=tp[j]-mt;
+    num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
+   const den=Math.sqrt(dp2*dt2);scores[t]=den?num/den:-1;}
+  return scores;};
+ async function scanRun(file){
+  if(SCAN.busy)return;SCAN.busy=true;SCAN.stop=false;
+  const prog=document.getElementById('scnProg'),bar=document.getElementById('scnBar'),
+        msg=document.getElementById('scnMsg'),out=document.getElementById('scnOut');
+  prog.hidden=false;out.innerHTML='';
+  const say=(p,t)=>{bar.style.width=Math.round(p*100)+'%';msg.textContent=t;};
+  try{
+   say(0,'Đang tải bộ đọc chữ…');await Promise.all([scanLoad(),gearIconLoad(),badgeLoad(),digitLoad()]);
+   const worker=await Tesseract.createWorker('eng',1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_fast'});
+   const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;
+   vid.src=URL.createObjectURL(file);
+   await new Promise((res,rej)=>{vid.onloadedmetadata=res;vid.onerror=rej;});
+   const W=vid.videoWidth,H=vid.videoHeight,dur=vid.duration;
+   if(!W||!dur||dur>3600)throw new Error('video');
+   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+   // crop a relative box, upscale, optional grayscale+threshold (mode: 'inv' white-on-dark, 'bin' dark-on-light, '' plain)
+   const crop=(x,y,x2,y2,mode)=>{
+    const w=Math.max(8,Math.round((x2-x)*W)),h=Math.max(8,Math.round((y2-y)*H)),k=Math.max(2,Math.round(380/w)),pad=14;
+    cv.width=w*k+pad*2;cv.height=h*k+pad*2;cx.imageSmoothingEnabled=true;
+    cx.fillStyle=mode==='inv'?'#000':'#fff';cx.fillRect(0,0,cv.width,cv.height);
+    cx.drawImage(vid,x*W,y*H,w,h,pad,pad,w*k,h*k);
+    if(mode){const d=cx.getImageData(0,0,cv.width,cv.height),p=d.data;
+     for(let i=0;i<p.length;i+=4){let g=.3*p[i]+.59*p[i+1]+.11*p[i+2];if(mode==='inv')g=255-g;
+      const v=g>140?255:0;p[i]=p[i+1]=p[i+2]=v;}
+     cx.putImageData(d,0,0);}
+    return cv;};
+   const ocr=async(c,wl)=>{await worker.setParameters({tessedit_char_whitelist:wl,tessedit_pageseg_mode:'7'});
+    const {data}=await worker.recognize(c);return data.text.trim();};
+   const digits=s=>{const m=String(s).replace(/\D/g,'');return m?+m:null;};
+   // count star icons by colour clusters in a relative box (yellow = grade stars, blue = UE stars)
+   const stars=(x,y,x2,y2,blue)=>{
+    const w=Math.round((x2-x)*W),h=Math.round((y2-y)*H);
+    cv.width=w;cv.height=h;cx.drawImage(vid,x*W,y*H,w,h,0,0,w,h);
+    const p=cx.getImageData(0,0,w,h).data,col=new Array(w).fill(0);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4,r=p[o],g=p[o+1],b=p[o+2];
+     if(blue?(b>170&&g>140&&r<140):(r>200&&g>160&&b<120))col[i]++;}
+    let n=0,inRun=false;for(let i=0;i<w;i++){const on=col[i]>h*.18;
+     if(on&&!inRun){n++;inRun=true;}else if(!on)inRun=false;}
+    return n;};
+   // scan2: gear badges OCR poorly (small italic blue text), so each student is read on up to 3 stable
+   // frames and every field votes. Gear tier also cross-checks the gear level: a maxed piece sits at its tier cap
+   // (T3=30, T4=40, T5=45, T7=55, T9=65, T10=70), and level text votes far more reliably than the T badge.
+   // Slot pitch measured on the 2560x1440 recording: badges at x .537/.610/.682 (scan1 used .08 steps
+   // and drifted off the badge from slot 2 on - that was the messy gear).
+
+   // gear tier by template matching the badge digit (blue mask, 36x48). Templates for 2/5/7/8/9 are
+   // harvested from a real recording; gear-level inference below backs up any weak template match. Badge OCR alone was patternless (8->3, 9->0, 9->7).
+   const SCAN_TPL={2:'00000000e00000000f000000007000000003000000001000000000ff01fe000ff83fe000ff9fff800ffffffe00ffffffe00ffffffe00ffffffe00ffffffe00007c3fe0000381fe0000103fe0000003fe0000001fe0000003f80000007f80000007f8000000ff0000001fc0000003f80000007f8000001ff8000001ff0000001fe000000ffc000100ff0000301ff0000303ff0000307f8000030ff8000031ffffc0033ffffe0067ffffe00e7ffffe00c7ffffe00c7ffffc01c7ffff80380000000700000000e00000000e0000000700000000f00000000e00',5:'00000000e00000000f000000007000000003000000003000000003ff1fffe00ffbfffe00ffffffe00ffffffe00ffffffe00ffffffe00ffffffc00ffffff80000fe0000000fe0000000fe0000001fe0000003ff8000001ffc000001fff800003fffc00007fffe00007ffff00007ffff00007ffff00002ffff0000000ff0000000ff0000000ff0000000ff0000000ff0030000ff0030000fe0031807fe0031ffffe0033ffff80067ffff800e7ffff800c7fffe000c3fffc001c1fff8003800e0000700040000e00000000e00000007c0000000f80000000e00',7:'0000c0000000000000000000004fffffffc6ffffffff000000007c00000007e00000000e000000007000000003000000003000000003fffffff80fffffffc0fffffffc0fffffff80fffffff00fffffff00fffffff0000001fe0000001fe0000007fc0000007f8000000ff0000000ff0000000fe0000001fe0000007f80000007f8000000ff8000001ff0000001fe0000001fc0000007f80001007f8000300ff0000300ff0000301fe0000603fe0000607f80000e07f80000c07f80001c07f0000380000000700000000e00000003c0000000f00000000e00',8:'00000000e00000000f000000007000000003000000003000000003ff01fe000ff83fe000ffcfff800ffffffe00ffffffe00ffffffe00ffffffe00ffffffe0000fe0fe0000fe1fe0000fe3fe0000fe1fc0000ff3f80000ff7f80000ffff00000ffff000007ffe000007ffc000007ff800000fff800007ffff00007ffff00007fcff0000ff8ff0000fe0ff0001fe07f0033fe07f0031f80ff0033f80ff0031fffff0033ffffe0063ffffc00e1ffff800c0ffff000c07ffe001c07ffe0038007c000700038000e00000000e00000007c0000000f80000000e00',9:'00000000e00000000f000000007000000003000000003000000003ff00f8000ff81fc000ffcfff000ffffff800ffffffc00ffffffe00ffffffe00ffffffe0003fe3fe0001fc1fe0003f83fe0007f81fe0007fc3fe0007f81fe0007fc1fe0007f83fe0007fc7fe0007ffffc0007ffff80007ffff80003ffffc0001ffff80001ffff00001ff7f00000007f0000000fe0030001fe0030003fe0030007fc0030ffff80030ffff00060fffe000e1fffe000e3fff8000e3ffe0001c1ffe000380700000700200000e00000000e00000007c0000000f80000000f00',6:'00000000e00000000f000000007000000003000000003000000003ff801fe00ffc03fe00ff81ffe00ff8fffe00ff0fffe00ff1fffe00ff3fffc00ff7fff80000ff0000000ff0000000fe0000001fc0000001f9f800003f9fc00007fffe00007fffe00007ffff00007ffff80007ffffc000ffeff8000ffc7f8000ff07fc000ff07fc000ff07f8000fe07f0000fe07f0030fe0ff0030fe0ff0030ff1fe0070ffffe0070ffffe0070ffffc00e0ffff800c07fff000c03ffc001c01ff80038007c000700038000e00000000e00000007c0000001f80000003e00',4:'00000000e00000000f000000007000000003000000001000000001ffc007c00ffc00fe00ffc01fe00ffc03fe00ffc03fc00ff807fc00ff80ffc00ff81ffc00c003ffc008007ff8008007ff800000fff800001fff800003fff800007fff800007fff000007e7e00000fe7e00001fcfe00003f9fe00007f1fe00007f1ff0000fffffc001fffffc003fffffc003fffffc013fffffc033fffff8013fffff8011fffff0030003f80070007f800e0007f800c0007f800c0007f001c0007e00380000000700000000700000000e00000003c0000001f80000001e00',1:'00000000e00000000f000000007000000003000000001000000001ffc01f000ffc01f800ffc07f800ffc0ff800ffc1ff800ff87ff800ff8fff000ff9ffe000c07ffe00080fffe00080fffe000007ffe000007ffe0000079fe0000001fc0000001fc0000003fc0000003fc0000003fc0000003f80000003f80000003f80000007f80000007f80000007f80000007f00010007e00030007e0001000fe0001001fe0003001fe0007001fc000e001fc000c001fc000c003fc001c003fc00380000000700000000700000000e00000003c0000001f80000001e00',10:'00000000700000000700000000300000000100000000100000000000f007c0000f007c0083f01ff008ff07ff808ff07ff801ff0fff803ff0fff803fe0fff80ffe1f8fc0ffe1f8fc0ffe1f0fc0ffe3f0fc0ffe3f0fc0e7c3e0f8007c3e0f800fc7e0f800fc7e0f800fc7c1f800fc7c1f800fc7c1f800fcfc1f800f8fc1f801f8fc1f001f8fc3f001f8fc3f001f0fc3e001f0fc7e001f0fc7e003f0fcfc013f0fffc013f0fffc013f07ff8033f07ff8033e07ff0063e03fe0043e03fe0040000600080000600380000000300000000600000001e00000001c0',3:'00000000e00000000f000000007000000003000000001000000001ffc3fe000ffe3ff000ffffffc00ffffffe00ffffffe00ffffffe00ffffffe00ffffffe00c0381fe0080181fe0080001fe0000001fc0000003fc0000003fc00000fff800001fff000003ffc000003ffc000003ffc000003ffe000003fff000003fff80000007f80000007f80000007f80000007f80100007f8030000ff8013c01fe0013ffffe0033ffffe0073ffffc00e3ffffc00c3ffff800c3fffe001c1fffc003800f80007000f0000700000000e00000003c0000001f80000001e00'};
+   const tplInk={};for(const d in SCAN_TPL){const h=SCAN_TPL[d],ink=[];
+    for(let i=0;i<36*48;i++)if((parseInt(h[i>>2],16)>>(3-(i&3)))&1)ink.push(i);
+    tplInk[d]=ink;}
+   const gearDigit=x=>{
+    const bx=Math.round((x-.004)*W),by=Math.round(.848*H),bw=Math.round(.046*W),bh=Math.round(.054*H);
+    cv.width=bw;cv.height=bh;cx.drawImage(vid,bx,by,bw,bh,0,0,bw,bh);
+    const p=cx.getImageData(0,0,bw,bh).data,m=new Uint8Array(bw*bh);
+    for(let i=0;i<m.length;i++){const r=p[i*4],g=p[i*4+1],bl=p[i*4+2];
+     m[i]=bl>125&&r<115&&g>75&&g<205?1:0;}
+    const col=new Array(bw).fill(0),row=new Array(bh).fill(0);
+    for(let j=0;j<bh;j++)for(let i=0;i<bw;i++)if(m[j*bw+i]){col[i]++;row[j]++;}
+    let x0=0,x1=bw-1,y0=0,y1=bh-1;
+    while(x0<bw&&col[x0]<=4)x0++;while(x1>0&&col[x1]<=4)x1--;
+    while(y0<bh&&row[y0]<=4)y0++;while(y1>0&&row[y1]<=4)y1--;
+    if(x1-x0<10||y1-y0<10)return null;
+    const iw=x1-x0-5,ih=y1-y0-4,dx0=x0+3+Math.floor(iw*.42);
+    // digit bbox inside the right part of the badge interior
+    let dMinX=1e9,dMaxX=-1,dMinY=1e9,dMaxY=-1;
+    for(let j=y0+3;j<y1-2;j++)for(let i=dx0;i<x1-2;i++)if(m[j*bw+i]){
+     if(i<dMinX)dMinX=i;if(i>dMaxX)dMaxX=i;if(j<dMinY)dMinY=j;if(j>dMaxY)dMaxY=j;}
+    if(dMaxX<0)return null;
+    const dw=dMaxX-dMinX+1,dh=dMaxY-dMinY+1,dm=new Uint8Array(36*48);
+    for(let j=0;j<48;j++)for(let i=0;i<36;i++){
+     const ax=dMinX+i*dw/36,bx2=dMinX+(i+1)*dw/36,ay=dMinY+j*dh/48,by2=dMinY+(j+1)*dh/48;
+     let sum=0,cnt=0;
+     for(let sy=Math.floor(ay);sy<Math.ceil(by2);sy++)for(let sx=Math.floor(ax);sx<Math.ceil(bx2);sx++){
+      if(sx>=0&&sx<bw&&sy>=0&&sy<bh){sum+=m[sy*bw+sx];cnt++;}}
+     dm[j*36+i]=cnt&&sum/cnt>.35?1:0;}
+    const inkSet=new Set();for(let i=0;i<dm.length;i++)if(dm[i])inkSet.add(i);
+    const scores={};
+    for(const d in tplInk){const ink=tplInk[d];let bs=0;
+     for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){let inter=0;
+      for(const p of ink){const j=(p/36|0)+dy,i=p%36+dx;
+       if(j>=0&&j<48&&i>=0&&i<36&&inkSet.has(j*36+i))inter++;}
+      const sc=inter/Math.max(inkSet.size+ink.length-inter,1);if(sc>bs)bs=sc;}
+     scores[d]=bs;}
+    if(dw/dh<.95)scores[10]=0;
+    return scores;};
+   const found=new Map();let lastName=null,seenRun=0,cur=null;
+   const vote=(bag,v)=>{if(v!=null&&v!==0)bag[v]=(bag[v]||0)+1;};
+   const win=bag=>{const e=Object.entries(bag).sort((a,b)=>b[1]-a[1])[0];return e?+e[0]:null;};
+   const finish=()=>{if(!cur||found.has(cur.n))return;
+    const k=cur.k.map((b,i)=>win(b)??(i?10:5));
+    const g=[0,1,2].map(i=>{
+     // badge OCR errors are patternless (8->3, 9->0, 9->7), so a badge value needs 2+ votes to count;
+     // gear level votes are steadier, and a maxed piece sits at a multiple of 5
+     const bEnt=Object.entries(cur.g[i]).sort((a,b)=>b[1]-a[1]);
+     const badge=bEnt.length&&bEnt[0][1]>=.5&&(!bEnt[1]||bEnt[0][1]>bEnt[1][1]*1.15)?+bEnt[0][0]:null;
+     const lvBag={};Object.entries(cur.gl[i]).forEach(([v,c])=>{if(+v%5===0)lvBag[v]=c;});
+     const lv=win(lvBag)??win(cur.gl[i]);
+     const CAP={10:1,20:2,30:3,40:4,45:5,50:6,55:7,60:8,65:9,70:10};
+     const MAXL={1:10,2:20,3:30,4:40,5:45,6:50,7:55,8:60,9:65,10:70};
+     const lvVotes=lv?cur.gl[i][lv]||0:0;
+     const tot={};
+     for(let t=1;t<=10;t++){
+      if(lv&&lvVotes>=2&&MAXL[t]<lv){tot[t]=-9;continue;}
+      let sc=0;
+      if(CAP[lv]===t)sc+=2.2;
+      if(badge===t)sc+=1.2;
+      sc+=(cur.bz[i][t]||0)/Math.max(1,cur.caps)*.9+(cur.dg[i][t]||0)/Math.max(1,cur.caps)*.5;
+      if(cur.gi[i])sc+=Math.max(0,cur.gi[i][t]/Math.min(3,Math.max(1,cur.caps)))*(BADGEBOX?.8:2.4);
+      tot[t]=sc;}
+     const rank=Object.entries(tot).sort((x,y)=>y[1]-x[1]);
+     cur.gu=cur.gu||[];
+     if(rank[0][1]-rank[1][1]<.5){
+      const cand=new Set(rank.slice(0,3).map(r=>+r[0]));
+      const bzTop=Object.entries(cur.bz[i]).sort((x,y)=>y[1]-x[1])[0];
+      if(bzTop)cand.add(+bzTop[0]);
+      if(badge)cand.add(badge);
+      if(cur.gi[i]){const giTop=Object.entries(cur.gi[i]).sort((x,y)=>y[1]-x[1])[0];
+       if(giTop)cand.add(+giTop[0]);}
+      cur.gu[i]=[...cand].sort((x,y)=>x-y);
+     }else cur.gu[i]=null;
+     return rank[0][1]>0?+rank[0][0]:0;});
+    const wl=win(cur.wl);
+    const u=wl&&wl>=30?Math.min(4,Math.floor(wl/10)-2):cur.u;
+    found.set(cur.n,{o:1,s:cur.s,u,l:win(cur.lv)??90,k,g,gu:cur.gu,bp:cur.bp,bz:cur.bz,caps:cur.caps});};
+   const step=.2;
+   for(let t=0;t<dur&&!SCAN.stop;t+=step){
+    vid.currentTime=t;
+    await new Promise(res=>{const h=()=>{vid.removeEventListener('seeked',h);res();};
+     vid.addEventListener('seeked',h);setTimeout(res,400);});
+    say(t/dur,`Đang quét… ${found.size} học sinh đã nhận diện`);
+    const name=scanMatch(await ocr(crop(.055,.782,.30,.822,'inv'),
+     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz() '));
+    if(name!==lastName){finish();cur=null;lastName=name;seenRun=name?1:0;continue;}
+    if(!name||++seenRun<3||found.has(name))continue; // same student twice in a row = stable frame
+    if(!cur)cur={n:name,caps:0,lv:{},wl:{},k:[{},{},{},{}],g:[{},{},{}],gl:[{},{},{}],gi:[null,null,null],bz:[{},{},{}],bp:[null,null,null],dg:[{},{},{}],
+     s:Math.min(5,Math.max(1,stars(.200,.785,.278,.815,false)||5)),
+     u:Math.min(4,stars(.826,.704,.860,.736,true))};
+    if(cur.caps>=4)continue;
+    if(cur.caps<3){const cats=gearCatOf(name);
+     // bond-gear students: slot 3 sits next to the unique bond-gear slot, its icon
+     // contaminates the match, so that slot votes with badge + level only.
+     // Icon scores sum over up to 3 stable frames: one blurry frame cannot flip a tier.
+     const bond=(window.BONDGEAR||[]).includes(name.replace(/ \(.*\)$/,''));
+     if(cats)for(let i=0;i<3;i++){
+      const sc=gearIconMatch(vid,W,H,i,cats[i],cv,cx);
+      if(!cur.gi[i])cur.gi[i]=sc;
+      else for(let t=1;t<=10;t++)cur.gi[i][t]+=sc[t];}}
+    cur.caps++;
+    const skX=[.540,.625,.708,.790],gX=[.537,.610,.682];
+    for(let i=0;i<4;i++){const s=await ocr(crop(skX[i],.560,skX[i]+.075,.600,'bin'),'MAXLv.0123456789');
+     vote(cur.k[i],/MAX/i.test(s)?(i?10:5):digits(s));}
+    const lv=digits(await ocr(crop(.025,.825,.080,.855,'inv'),'Lv.0123456789'));
+    vote(cur.lv,lv&&lv>=1&&lv<=90?lv:null);
+    const wl=digits(await ocr(crop(.605,.628,.660,.660,''),'Lv.0123456789'));
+    vote(cur.wl,wl&&wl>=1&&wl<=60?wl:null);
+    for(let i=0;i<3;i++){
+     const gs=gearDigit(gX[i]);if(gs)for(const d in gs)cur.g[i][d]=(cur.g[i][d]||0)+gs[d]*.6;
+     const ds=digitScore(vid,W,H,i,cv,cx);if(ds)for(const d in ds)cur.dg[i][d]=(cur.dg[i][d]||0)+Math.max(0,ds[d]);
+     const bs=badgeWhole(vid,W,H,i,cv,cx);if(bs){for(const d in bs)cur.bz[i][d]=(cur.bz[i][d]||0)+Math.max(0,bs[d]);cur.bp[i]=lastBadgePatch;}
+     const gl=digits(await ocr(crop(gX[i]-.014,.770,gX[i]+.034,.800,''),'Lv.0123456789'));
+     vote(cur.gl[i],gl&&gl>=25&&gl<=70?gl%100:null);}
+   }
+   finish();
+
+   // intra-video calibration: slots read with high confidence become badge templates
+   // from this very video, then uncertain slots are re-scored against them
+   const calib={};
+   for(const [,r] of found)for(let i=0;i<3;i++){
+    if(!r.bp||!r.bp[i]||r.gu&&r.gu[i])continue;
+    const ent=Object.entries(r.bz[i]).sort((x,y)=>y[1]-x[1]);
+    if(ent.length>1&&ent[0][1]/Math.max(1,r.caps)>.75&&
+       (ent[0][1]-ent[1][1])/Math.max(1,r.caps)>.12){
+     const t=r.g[i];if(t>=1&&t<=10){calib[t]=calib[t]||[];calib[t].push(r.bp[i]);}}}
+   for(const [,r] of found)for(let i=0;i<3;i++){
+    if(!r.bp||!r.bp[i]||!(r.gu&&r.gu[i]))continue;
+    let bestT=r.g[i],bestS=-1;
+    for(let t=1;t<=10;t++)for(const m of calib[t]||[]){
+     const p=r.bp[i],n=Math.min(p.length,m.length);
+     let sp=0,st=0;for(let j=0;j<n;j++){sp+=p[j];st+=m[j];}
+     const mp=sp/n,mt=st/n;let num=0,dp2=0,dt2=0;
+     for(let j=0;j<n;j++){const dp=p[j]-mp,dt=m[j]-mt;
+      num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
+     const den=Math.sqrt(dp2*dt2),sc=den?num/den:0;
+     if(sc>bestS){bestS=sc;bestT=t;}}
+    if(bestS>.82){r.g[i]=bestT;r.gu[i]=null;}}
+   await worker.terminate();URL.revokeObjectURL(vid.src);
+   say(1,`Quét xong: nhận diện ${found.size} học sinh. Rà soát rồi bấm Áp dụng.`);
+   if(!found.size){out.innerHTML='<p class="scn-note">Không nhận diện được học sinh nào. Hãy quay ngang màn hình, dừng khoảng 1 giây ở mỗi em, và để giao diện game tiếng Anh.</p>';return;}
+   const num=(v,max,lab)=>`<label>${lab}<input type="number" inputmode="numeric" min="0" max="${max}" value="${v}"></label>`;
+   out.innerHTML=`<div class="scn-rows">${[...found].map(([n,r])=>`<div class="scn-row" data-n="${n}">
+     <span class="rn">${avImg(n,'av-s')}<b>${n}</b></span>
+     ${num(r.l,90,'Lv')}${num(r.s,5,'Sao')}${num(r.u,4,'UE')}
+     <span class="rsk"><span class="rgp rg-sk"><i class="rgl">Skill</i>${num(r.k[0],5,'EX')}${num(r.k[1],10,'N')}${num(r.k[2],10,'P')}${num(r.k[3],10,'S')}</span>
+     <span class="rgp rg-gr"><i class="rgl">Gear</i>${r.g.map((v,i)=>num(v,10,'T'+(i+1))).join('')}
+     ${r.gu&&r.gu.some(Boolean)?`<span class="scn-gu">${r.gu.map((c,i)=>c?`<span>Ô ${i+1} chưa chắc: ${c.map(t=>`<button type="button" data-gu="${i}:${t}">T${t}</button>`).join('')}</span>`:'').join('')}</span>`:''}</span></span>
+    </div>`).join('')}</div>
+    <p class="scn-note">Chỉ các em trong video được cập nhật, phần còn lại của roster giữ nguyên. Bậc gear đọc từ huy hiệu T nên dễ sai nhất — kiểm tra kỹ cột Gear.</p>
+    <button type="button" class="go" id="scnApply">Áp dụng vào roster</button>`;
+   out.querySelectorAll('[data-gu]').forEach(b=>b.addEventListener('click',()=>{
+    const [i,t]=b.dataset.gu.split(':').map(Number);
+    const inputs=b.closest('.scn-row').querySelectorAll('input');inputs[7+i].value=t;}));
+   document.getElementById('scnApply').addEventListener('click',()=>{
+    const M={};RALL.forEach(([n])=>{M[n]={...D[n],k:[...D[n].k],g:[...D[n].g]};});
+    out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
+     const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+     M[n]={o:1,l:cl(v[0],1,90),s:cl(v[1],1,5),u:cl(v[2],0,4),
+      k:[cl(v[3],1,5),cl(v[4],1,10),cl(v[5],1,10),cl(v[6],1,10)],
+      g:[cl(v[7],0,10),cl(v[8],0,10),cl(v[9],0,10)]};fix(M[n],'u');});
+    // learn from corrections: a gear slot the user changed becomes a badge template
+    // on this device only, so the same slot reads correctly next scan
+    const learned=LS.get('ba_badgelearn')||{};
+    out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,r=found.get(n);
+     const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
+     for(let i=0;i<3;i++)if(r&&r.bp&&r.bp[i]&&v[7+i]>=1&&v[7+i]<=10&&v[7+i]!==r.g[i]){
+      const t=v[7+i];learned[t]=learned[t]||[];
+      learned[t].push([...r.bp[i]].map(x=>Math.round(x)));
+      if(learned[t].length>8)learned[t]=learned[t].slice(-8);}});
+    LS.set('ba_badgelearn',learned);
+    if(confirm(`Áp dụng dữ liệu quét cho ${found.size} học sinh vào roster trên máy này?`))commit(M);});
+  }catch(e){
+   say(0,'Không quét được video này. Hãy thử video quay ngang màn hình, định dạng MP4/MOV thông thường.');
+  }finally{SCAN.busy=false;}
+ }
  // leaving with unsaved edits asks first
  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue='';}});
  count();

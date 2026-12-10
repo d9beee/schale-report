@@ -44,7 +44,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261210-pvp1">
+<link rel="stylesheet" href="css/ui.css?d=20261210-scan19">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -439,7 +439,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <input id="rq" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit)">
       <div class="filters" id="rfil"><button type="button" class="on" data-f="all">Tất cả</button><button type="button" data-f="no">Chưa có</button><button type="button" data-f="noue">Chưa UE</button><button type="button" data-f="ed">Đã sửa</button></div>
     </div>
-    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
+    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscan">Quét video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
     <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu và hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.</p>
     <div class="rlist" id="rlist"></div>
@@ -672,7 +672,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/weapons.js?v=20261208-weap1"></script>
 <script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
-<script src="js/app.js?d=20261210-why2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2"></script>
+<script src="data/gear-cat.js?v=20261210-scan8"></script>
+<script src="js/app.js?d=20261210-scan19&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan19"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
