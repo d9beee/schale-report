@@ -8,16 +8,30 @@
 (()=>{const b=document.getElementById('boot');if(!b)return;
  const R=document.documentElement;
  if(!R.classList.contains('booting')){b.remove();return;}
- let done=0;
+ let done=0,ready=false;
  // On phones, remove the boot layer without the CRT squeeze: Safari's collapsing bottom toolbar can otherwise reveal the
  // still-colored document canvas for a frame after the lobby is already visible.
  const phone=matchMedia('(max-width:900px)').matches;
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const off=()=>{if(done)return;done=1;R.classList.remove('booting');if(phone){b.remove();return;}b.classList.add('off');setTimeout(()=>b.remove(),260);};
  setTimeout(off,30000);
+ // boot1: stage progress bar + Arona's rotating line. The bar is tied to real milestones, not a fake %:
+ // shell up -> app parsed -> the long Spine wait (slow crawl toward 85%, never 100 on its own) -> lobbyready = 100%.
+ const fill=b.querySelector('.bp i'),msg=b.querySelector('#bootMsg');
+ const set=(pct,ms)=>{if(!fill)return;fill.style.transition=calm?'none':`width ${ms}ms cubic-bezier(.22,.61,.36,1)`;fill.style.width=pct+'%';};
+ const say=t=>{if(msg)msg.textContent=t;};
+ const later=(t,fn)=>setTimeout(()=>{if(!ready)fn();},t);
+ set(12,450);
+ const stage2=()=>{if(ready)return;set(42,500);say('Đang dọn phòng Schale cho Sensei…');
+  later(520,()=>set(85,8000));
+  later(3500,()=>say('Chỉ một chút nữa thôi'));
+  later(10000,()=>say('Mạng hơi chậm một chút, Sensei đợi Arona thêm tí nữa nha'));};
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',stage2,{once:true});else stage2();
  // shown at least 0.6 s so the screen never just flashes
  const once=new Promise(r=>setTimeout(r,600));
  const spine=new Promise(r=>window.lobbyReady?r():addEventListener('lobbyready',r,{once:true}));
- Promise.all([spine,once]).then(()=>requestAnimationFrame(off));
+ Promise.all([spine,once]).then(()=>{ready=true;say('Sắp vào được rồi Sensei!');set(100,260);
+  setTimeout(()=>requestAnimationFrame(off),calm?60:300);});
 })();
 // ===== TOUCH SCREENS: no pinch zoom (owner, 04/12/2026: zooming broke the layout, dock + cards slid left). iOS Safari ignores
 // user-scalable=no, so its pinch is cancelled here: Safari's own gesture events + any two-finger move. One-finger gestures

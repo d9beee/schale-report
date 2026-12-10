@@ -3744,7 +3744,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 
   // scroll gate: only unlock after the user reaches the end
   const check=()=>{if(atEnd())markRead();};
-  body.addEventListener('scroll',check,{passive:true});
+  // collapsing welcome header (boot1): the first 120px of scroll shrink .tos-hd via --tsh so the
+  // terms body gets the room; same rAF-throttled var pattern as the student sheet's --sh.
+  // Clamped at 0: iOS rubber-banding past the top would otherwise swell the header.
+  let tshQ=0;const tsh=()=>{tshQ=0;box.style.setProperty('--tsh',Math.max(0,Math.min(1,body.scrollTop/120)).toFixed(3));};
+  body.addEventListener('scroll',()=>{check();if(!tshQ)tshQ=requestAnimationFrame(tsh);},{passive:true});
   addEventListener('resize',check);
   aw.classList.add('lock');sync();
   // content may already fit (no scroll); re-check after layout/fonts settle

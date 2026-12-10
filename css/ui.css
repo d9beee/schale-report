@@ -1359,7 +1359,11 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
 /* touches the real top edge (top:0) and covers the LARGE viewport (lvh), so iOS 26 runs it under the floating Liquid Glass bars;
    !important beats the general phone anti-cut rules (max-width / height:auto on media) */
 #boot{position:fixed;left:0;top:0;width:100%;height:100lvh;min-height:100dvh;z-index:9999;display:grid;place-items:center;background:#000;cursor:progress;overflow:hidden}
-#boot .bt{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.75}
+#boot .bw{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px;text-align:center}
+/* boot1: stage progress bar + Arona's rotating line under the logo (js/boot.js drives both) */
+#boot .bp{width:min(64vw,300px);height:6px;border-radius:999px;background:rgba(255,255,255,.32);overflow:hidden}
+#boot .bp i{display:block;height:100%;width:0;border-radius:999px;background:#fff}
+#boot .bt{margin:0;min-height:20px;color:#fff;font:600 13.5px/1.5 system-ui,sans-serif;letter-spacing:.02em;opacity:.95;text-shadow:0 1px 6px rgba(21,48,77,.25)}
 /* scrolling locked on body ONLY: overflow:hidden on html makes iOS keep the small viewport */
 html.booting body{overflow:hidden;touch-action:none}
 /* Safari may clip fixed overlays to the web viewport while its translucent toolbar still reveals page pixels beneath it.
@@ -1375,8 +1379,7 @@ html.booting body>:not(#boot){visibility:hidden!important}
  html.booting::before,html.booting::after{content:"";position:fixed;z-index:10000;left:0;right:0;pointer-events:none;background:var(--bc)}
  html.booting::before{top:0;height:max(14px,env(safe-area-inset-top))}
  html.booting::after{bottom:0;height:max(14px,env(safe-area-inset-bottom))}
- #boot .bt{bottom:calc(200px + 24px + env(safe-area-inset-bottom))}
- #boot .lg{margin-bottom:200px}
+ #boot .bw{margin-bottom:200px}
 }
 /* coin flip: hold, one full turn around the vertical axis, hold */
 @keyframes bflip{0%,25%{transform:perspective(700px) rotateY(0)}75%,100%{transform:perspective(700px) rotateY(360deg)}}
@@ -1885,12 +1888,16 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
   background:rgba(10,20,42,.52);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .tos-box{width:min(760px,100%);max-height:min(92dvh,860px);display:flex;flex-direction:column;overflow:hidden;
   background:var(--lg-bg);border:1px solid var(--lg-rim);border-radius:var(--r-lg);box-shadow:var(--lg-drop),var(--lg-inset);color:var(--ink)}
-.tos-hd{position:relative;padding:22px 24px 16px;background:linear-gradient(180deg,rgba(21,151,240,.14),rgba(21,151,240,0));
+/* boot1: --tsh (0..1, driven by #tosBody scroll in app.js) collapses the welcome header so the
+   terms body gets the room; same scroll-driven var pattern as the student sheet's --sh */
+.tos-hd{position:relative;padding:calc(22px - 12px*var(--tsh,0)) 24px calc(16px - 8px*var(--tsh,0));background:linear-gradient(180deg,rgba(21,151,240,.14),rgba(21,151,240,0));
   border-bottom:1px solid var(--line)}
 .tos-hd::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sky)}
-.tos-ey{margin:0 0 6px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
-.tos-t{margin:0;font-size:var(--fs-xl);line-height:1.2;font-weight:800;font-style:italic;color:var(--ink)}
-.tos-sub{margin:8px 0 0;font-size:var(--fs-md);color:var(--muted-on-glass)}
+.tos-ey{margin:0 0 calc(6px*(1 - var(--tsh,0)));font-size:var(--fs-xs);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);
+  opacity:calc(1 - var(--tsh,0));max-height:calc(18px*(1 - var(--tsh,0)));overflow:hidden}
+.tos-t{margin:0;font-size:calc(var(--fs-xl) - 6px*var(--tsh,0));line-height:1.2;font-weight:800;font-style:italic;color:var(--ink)}
+.tos-sub{margin:calc(8px*(1 - var(--tsh,0))) 0 0;font-size:var(--fs-md);color:var(--muted-on-glass);
+  opacity:calc(1 - var(--tsh,0));max-height:calc(26px*(1 - var(--tsh,0)));overflow:hidden}
 .tos-body{flex:1 1 auto;min-height:180px;overflow:auto;overscroll-behavior:contain;padding:18px 24px;background:rgba(255,255,255,.28)}
 .tos-sec{padding:14px 0;border-bottom:1px solid var(--line)}
 .tos-sec:last-of-type{border-bottom:0;padding-bottom:4px}
