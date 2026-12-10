@@ -1,6 +1,6 @@
 # DESIGN · Ngôn ngữ thiết kế Schale Report
 
-Cập nhật: 02/12/2026. **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
+Cập nhật: 10/12/2026. **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
 Quy tắc ở đây thắng thói quen riêng. Muốn đổi quy tắc: hỏi người dùng trước, rồi sửa file này.
 
 Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
@@ -11,7 +11,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 - Report là **tablet Schale**: mỗi chức năng là một "màn" (sảnh, Dock, học sinh trực bên trái, phòng nền phía sau).
 - **60-30-10:** 60% nền phòng + kính, 30% cấu trúc navy, 10% màu nhấn.
-- **Thông tin nhanh gói trong 1 màn, hạn chế cuộn.** Chi tiết cất trong popup, "Xem nhanh" (`details.lqk`) hoặc nút **?** (`details.qh`).
+- **Thông tin nhanh gói trong 1 màn, hạn chế cuộn.** Chi tiết cất trong popup, "Xem nhanh" (`details.lqk`) hoặc nút **icon info** (`details.qh`).
 - **Icon thay chữ khi icon đã đủ nghĩa.** Tên đầy đủ: nhãn vàng khi rê chuột + `aria-label`.
 - Chạy được ở **≤900px** và **cả theme sáng / tối**. Không code chết, không code trùng, mỗi khối có comment tiếng Anh ngắn.
 
@@ -84,9 +84,10 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 |---|---|---|
 | Khung lớn (`.live`, `.pane>.block`) | `--lg-bg`: trắng sữa 48–66% (tối: navy sâu 74–82%) | `--lg-blur`: blur 20px · saturate 1.9 (điện thoại 14px) |
 | Thẻ trong kính (`.lc`, `.bcard`) | trắng 82% (tối: `rgba(24,26,46,.8)`) | không |
-| Thanh trên cùng | trắng 92% cố định (tối 94%) | `--lg-blur` |
+| Thanh trên cùng | cùng công thức kính chung `--lg-bg` như khung lớn — **không dùng nền phẳng** (chốt 09/12) | `--lg-blur` |
 | Popup / sheet | `--lg-bg`, nền mờ tối phía sau | `--lg-blur` |
 
+- **Ngoại lệ thanh bar ở sảnh, theme sáng (bar3):** gradient xanh trời trong hơn công thức chung, vì sảnh không cuộn nên blur không có gì để làm nhòe. Các màn khác và theme tối dùng công thức chung. Không quay lại nền trắng phẳng cho thanh bar.
 - **Viền sáng** `--lg-rim`: mép trên sáng nhất, mép dưới và hai bên nhạt hơn.
 - **Ánh sáng chéo** (`::before`): radial trắng ở góc trên trái, như ánh sáng trên kính cong.
 - **Bóng đổ** `--lg-drop`: mềm, xanh navy.
@@ -95,7 +96,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 ## 6. Nút · tab
 
 - **Nghiêng −12°** (`--skw`, `transform:skewX`) + bo **6px**: `.go`, `.rf`, tab, nút lọc, nút chọn boss, nhãn trạng thái.
-- **Chỉ nút điều khiển chung mới tròn:** Back, Home, sáng / tối, ?, BGM, nút × đóng popup.
+- **Chỉ nút điều khiển chung mới tròn:** Back, Home, sáng / tối, icon info, BGM, nút × đóng popup.
 - **Kích thước:** cao **40px**, chữ 13.5px đậm 800. Tab trong rãnh: 34px + rãnh 3px = 40px.
 - **2 trạng thái:**
   - bình thường: kính sáng `--btn-bg`, chữ navy (tối: kính trắng 14%, chữ sáng)
@@ -110,6 +111,8 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Role (`Icons/game/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
 - **Vị trí:** tấm FRONT / MIDDLE / BACK của game, hình chữ nhật bo góc.
 - **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
+- **Không dùng icon / emoji mặc định trong UI.** Lục trong repo tìm icon thật trước; thiếu icon nào thì **báo người dùng thêm** file `rp-*` vào `Icons/badge/` (mọi file trong `badge/` bắt đầu bằng `rp-`). Icon mới phải thêm vào bảng `MAP` của `js/icons.js`.
+- **Icon phải tương phản được với nền ở cả hai theme.** Icon tông sáng (vd `rp-info.png`) đặt trên nền kính sáng sẽ chìm: ở theme sáng, nút chứa icon đó phải có **đĩa nền mờ + viền mảnh** (chốt 10/12/2026).
 - **Không ghi nguồn / credit cho bộ icon RidhonPota.**
 
 ## 8. Nhãn · chú thích · popup
@@ -119,9 +122,10 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   Khung chứa phần tử có nhãn **không được cắt tràn** (`overflow:hidden`), nếu không nhãn sẽ bị che.
 - **Thẻ nhanh dùng chung** (TA/GA, FRR, JFD): `pills()` cho icon giáp / đạn cạnh tên, `whenHTML()` cho ô ngày 1 dòng + đếm ngược. Màn mới có giáp / lịch thì dùng 2 hàm này, không viết lại.
 - **Danh sách học sinh trong khung nhỏ** (đội gợi ý FRR, "Xem nhanh" TA/GA): thêm class **`.avo`**: chỉ avatar + huy hiệu ở góc, tên hiện ở nhãn vàng khi rê chuột, bấm vẫn mở hồ sơ.
-- **Nguồn / chú thích dài:** luôn nằm trong nút **?** cạnh tiêu đề (`details.qh` → `.qhp`), không để chữ mờ ở chân khung.
+- **Nguồn / chú thích dài:** luôn nằm trong nút **icon info** cạnh tiêu đề (`details.qh` → `.qhp`), không để chữ mờ ở chân khung. Icon info vẽ ở **50% cỡ vùng bấm**, vùng bấm giữ nguyên (≥44px trên điện thoại).
 - **Trạng thái mùa** (`.st`): Đang diễn ra (xanh lá) · Sắp mở (vàng) · Đã kết thúc (xám).
 - **Popup thông tin** (mẫu: `#apop`): kính ở giữa màn, đầu popup có icon + đường kẻ màu hệ, bảng thanh %, rồi danh sách học sinh trong roster. Điện thoại: sheet trượt từ dưới lên. Đóng bằng × / bấm ra ngoài / Esc. **Không làm popup chỉ có một đoạn chữ trơn.**
+- **Popup riêng cần cỡ khác popup chung:** đặt class marker trong nội dung và dùng selector `#apop:has(.marker)` để chỉnh cỡ riêng (mẫu: `.bxmtx`, `.pyrow`). **Không sửa `.apb` gốc.**
 - **Loa thông báo · Changelog** (thêm 05/12, người dùng duyệt; mẫu MomoTalk trong game):
   - **Loa:** icon `Icons/badge/rp-notice.png`, 52px, góc trên trái sảnh (trong `#lobbyCast`), dùng chung cho máy tính và điện thoại.
     - Chưa đọc bản mới nhất: loa lắc nhẹ, chấm đỏ `#ff4d6a` viền trắng nháy nhẹ ở góc trên trái (cùng chấm của ô sảnh).
@@ -146,6 +150,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   - sảnh lưới 2 cột (bento), TA/GA rộng gấp đôi
   - popup thành sheet từ dưới lên
   - vùng bấm ≥ 44px
+- **Chuẩn màn hình kiểm nghiệm (bắt buộc, chốt 10/12/2026):** mọi thay đổi có yếu tố điện thoại phải đo đạt ở cả **430×932 (iPhone 14 Pro Max)** và **412×915 (Galaxy Quantum2)** — đo bằng engine đích khi lỗi phụ thuộc engine (WebKit cho iPhone). Điểm gãy đang dùng: **≤900px** = điện thoại · **≥1100px** = thẻ banner xếp 2 cột · **≤820px** = trang boss xếp dọc.
 
 ## 10. Chuyển động
 
@@ -176,7 +181,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 2. Đủ theme sáng **và** tối? Đủ ≤900px?
 3. Vàng chỉ ở `.go`? Nút nghiêng −12°?
 4. Khung cạnh nhau cao bằng nhau?
-5. Thông tin dài đã cất vào ?, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
+5. Thông tin dài đã cất vào icon info, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
 6. Đã tăng `?v=` trong `index.html` và ghi vào `_TEAM_NOTES.md`?
 
 ## 13. Cơ chế boss (thêm 06/12/2026, người dùng duyệt)
@@ -185,5 +190,14 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Avatar đội** (`.bxa`): 44px tròn. Có trong roster = viền `--sky`; chưa có = xám mờ + vòng nét đứt. Số thứ tự thẻ mở đầu ở góc trên trái, thẻ thứ 4–5 viền nét đứt.
 - **Video / gif minh họa:** phần tử thứ 5 của mục `sk` (đường dẫn file). Video luôn tắt tiếng, chạy lặp, chỉ tải khi mở popup; ảnh động dùng `.gif` / `.webp`. Đặt file trong `Video/boss/`, tên không dấu cách.
 - **Cập nhật 06/12 (bx4), thay cho dòng "Thẻ cơ chế" ở trên:** mọi thẻ chung một lưới, không chia nhóm, không vạch màu; loại nhận biết bằng **chấm tròn 10px góc dưới phải** (cùng 3 màu), chú thích 3 chấm đặt trên lưới.
-- **Popup cơ chế** (`.bxpop`, theo ảnh mẫu chủ trang): luôn nền tối ở cả 2 theme (giống popup skill trong game). Thanh tiêu đề navy: ô icon bên trái, "**Tên** - EX Skill" căn giữa; khung video 16:9 viền 3px màu loại; dải chữ mô tả + "Cách xử lý" bên dưới.
+- **Popup cơ chế** (`.bxpop`): nền kính Liquid Glass theo theme (chốt lại 10/12/2026 — bản cũ ghi "luôn nền tối", không còn đúng). Bố cục theo popup skill trong game: ô icon bên trái, tên + loại chiêu + nhãn mức độ bên cạnh; khung media 16:9 viền 3px màu loại; dải chữ mô tả + "Cách xử lý" bên dưới.
 - **Bố cục trang boss (chốt 10/12/2026, người dùng duyệt — mẫu: Perorodzilla):** trang boss là lưới 2 cột. **Cột trái (~330px) chỉ gồm** chân dung + tên + hàng thông tin nhanh + đoạn giới thiệu (`.bxh`) và đội gợi ý / chìa khóa bên dưới (`.bxt`): **không chèn khối cao vào cột trái**, nó sẽ ép hàng học sinh tràn xuống. **Cột phải (`.bxm`):** hàng đầu tiên là khối `.bxtop` — **bảng chỉ số của boss (độ khó · HP · ATK, trường `stb`; dòng chỉ số cố định `st` làm chân bảng) nằm bên trái, lưới thẻ cơ chế lấp đầy phần bên phải**; Hồ sơ boss (`.bxlore`) nằm dưới cùng. Toàn bộ trang phải **vừa một màn hình, không cuộn** mới đạt (bảng chôn ở cuối cột phải là sai, vì cột phải cuộn riêng). **≤820px:** `.bxtop` xếp dọc — bảng trên, thẻ dưới. Boss chưa có `stb` thì cột phải bắt đầu thẳng bằng lưới thẻ như cũ.
+
+## 14. Thanh cuộn · pattern trình bày đã chốt (thêm 10/12/2026)
+
+- **Thanh cuộn toàn trang (scroll1):** mỏng kiểu viên thuốc nổi, track trong suốt, thumb màu theo theme (`--sb-t`); Firefox `scrollbar-width:thin`. Các chỗ chủ ý ẩn thanh cuộn (hàng cuộn ngang, rãnh chip) vẫn ẩn.
+- **Bảng rộng trên điện thoại → xếp thẻ dọc** (mẫu: bảng Pyroxene theo event, pyro8): ẩn đầu bảng, mỗi hàng thành một khối — tên + số tổng ở dòng đầu, các khoản thành phần thành nhãn–số bên dưới, ô trống / 0 thì ẩn. PC giữ nguyên dạng bảng. Không bắt người dùng vuốt ngang để đọc số.
+- **Đoạn chữ dài trên điện thoại → kẹp 2 dòng + nút "Xem thêm"** mở tại chỗ (mẫu: đánh giá banner, bnv1): nút chỉ hiện khi chữ thật sự bị kẹp. PC hiện đầy đủ.
+- **Hàng nút có nhiều mục trên điện thoại → 1 hàng cuộn ngang** ẩn thanh cuộn (mẫu: hàng ngày banner, bnv1), giống dải icon boss `#bsel`. Không để quấn nhiều hàng.
+- **Nhiều thẻ trên PC → xếp 2 cột bằng `column-count`** (mẫu: thẻ banner ≥1100px, bnv1): đầu thẻ bắc cả 2 cột, mỗi thẻ `break-inside:avoid`. Grid từng thử: hàng bị kéo theo thẻ cao nhất, phí chỗ hơn.
+- **Ảnh khác tỉ lệ khung trong popup → giữ tỉ lệ gốc + nền blur** (mẫu: popup chiêu boss, zoom1): lớp nền là chính bức ảnh phóng phủ kín + blur + tối đi; ảnh chính fit trọn, **zoom 1–4× bằng cuộn chuột / chụm 2 ngón, kéo để di chuyển**, bấm đúp đổi 1× ↔ 2,5×, đổi ảnh là reset zoom. Video không áp dụng.
