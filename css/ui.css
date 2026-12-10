@@ -2384,3 +2384,13 @@ html[data-theme=dark] .bmore{color:#b6a8ff}
  #apop .pyrow td[data-l]::before{content:attr(data-l) " ";color:var(--muted)}
  #apop .pyrow td.z{display:none}
 }
+
+/* ===== info3 (10/12/2026): rp-info.png is a WHITE glyph, so on light glass it vanished
+   (Sensei: nearly invisible in the light theme). Approved fix: a disc + thin ring behind
+   the icon, LIGHT theme only. The disc is translucent NAVY (the site's structure colour),
+   not white: a white disc would leave the white glyph invisible. Dark theme untouched. */
+html[data-theme=light] :is(.tb-help,.qh>summary),
+html[data-theme=light] #teams.bx .bxq{
+  background:rgba(30,43,62,.88);
+  box-shadow:inset 0 0 0 1px rgba(21,48,77,.3),0 1px 4px rgba(21,48,77,.2);
+}
