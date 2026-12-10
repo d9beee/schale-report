@@ -2,6 +2,10 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 10/12/2026 · clog13: Changelog 1.3 (10/12/2026)
+- Thêm mục `CLOG` 1.3 lên đầu (10 dòng): Mức sử dụng raid + tab Meta & Raid; mục dự báo Pyroxene; Banner gọn 2 cột/thu gọn + thẻ dọc event; đánh giá banner 23/03/2027; guide Peroro + Shiro & Kuro viết lại + zoom ảnh; vũ khí trong hồ sơ; Hòm thư góp ý; giao diện (icon info, bỏ Refresh, vuốt đóng popup, kính mờ, BGM Boss); sửa lỗi (bảng info cắt, nút ✕ iPhone, lỗi nạp trang khi đã bật chế độ sử dụng). Phạm vi = mọi thay đổi người dùng thấy được kể từ 1.2 (08/12).
+- Kiểm chứng Chromium thật (t39) 4/4: loa báo chưa đọc, popup mở đúng 1.3 với 10 dòng, đóng popup ghi `ba_clog=1.3` (nguồn cho nhãn phiên bản của Hòm thư). Version `-clog13` (chỉ `js/app.js`).
+
 ## 10/12/2026 · pyro8: bảng Pyroxene theo event thành thẻ dọc trên điện thoại
 - Sensei báo bảng “Pyroxene theo event” trong popup dự báo phải vuốt ngang trên điện thoại: đo thật 10 cột, rộng 829px trong khung 382px. PC giữ nguyên dạng bảng.
 - Cách làm: ô tên event thêm class `evn`, ô tổng `evt`, ô có số gắn `data-l` (nhãn cột), ô 0 gắn class `z`. CSS ≤900px: ẩn `thead`, mỗi hàng thành khối flex — tên + “Tổng” cùng một dòng (tên dài thì tổng tự xuống dòng), các khoản có số xếp thành nhãn–số bên dưới, ô 0 ẩn hẳn thay vì hiện “—”. **Chỉ là trình bày**: markup sinh từ cùng `data/pyro.js` + cùng danh sách cột như bảng, sheet cập nhật (thêm event/đổi số/cột có số) thì thẻ tự đổi theo, không bảo trì thêm; chỉ khi sheet thêm *loại khoản thu mới* mới phải sửa extractor + nhãn cột — việc này dạng bảng cũng vậy.

@@ -3648,7 +3648,18 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.2',d:'08/12/2026',t:'Schale Report 1.2',l:[
+(function(){const CLOG=[{v:'1.3',d:'10/12/2026',t:'Schale Report 1.3',l:[
+ 'Mục Học sinh có thêm chế độ xem <b>Mức sử dụng raid</b>: bấm nút gạt cạnh "Sức mạnh" để xem học sinh nào đang được dùng nhiều ở raid Nhật (số liệu người chơi top rank từ YuzuTrends, tự cập nhật hằng tuần). Chọn từng boss để xem ai là trụ cột, ai chỉ dùng ngách; boss nào lâu chưa mở lại thì chưa có số liệu.',
+ 'Hồ sơ học sinh có thêm tab <b>Meta & Raid</b>: "Vì sao mạnh" và mức sử dụng raid gần đây chuyển sang tab riêng cho gọn; tab "Thông tin cơ bản" chỉ còn tier, thông số, banner và tiểu sử.',
+ 'Mới ở mục Banner: <b>"Banner sau sẽ có bao nhiêu Pyroxene?"</b> — bấm viên Pyroxene ở góc khung để xem dự đoán Pyroxene thu được theo từng banner và từng event sắp tới (số liệu từ bảng cộng đồng Pyroxene Planner 3.0, tự cập nhật hằng tuần).',
+ 'Trang Banner gọn hơn: trên máy tính thẻ học sinh xếp 2 cột, vừa một màn hình; trên điện thoại mỗi đánh giá rút còn 2 dòng kèm nút "Xem thêm", còn bảng Pyroxene theo event xếp thành thẻ dọc — hết phải vuốt ngang.',
+ 'Đã có đánh giá cho đợt banner 23/03/2027: Suzumi (Magical) và Reisa (Magical) đều là hàng Limited đáng chiêu mộ. Shimiko (Magical) mới công bố ở Nhật nên tạm để "Chưa đánh giá" kèm bộ kỹ năng thật; chờ bản Nhật ra mắt sẽ cập nhật tiếp.',
+ 'Cơ chế boss: Perorodzilla và Shiro & Kuro viết lại kỹ theo cẩm nang cộng đồng — mỗi chiêu có bản Chi tiết / Đơn giản, kèm bảng chỉ số từng độ khó và ảnh minh họa thật trong trận. Ảnh trong popup chiêu giờ phóng to được bằng cuộn chuột hoặc chụm hai ngón rồi kéo để xem; phần khung thừa được lấp bằng nền mờ.',
+ 'Hồ sơ học sinh hiện thêm <b>vũ khí</b>: ảnh, tên và loại vũ khí nằm dưới hàng sao.',
+ 'Sảnh có <b>Hòm thư góp ý</b>: bấm biểu tượng hòm thư ở góc sảnh để gửi góp ý hoặc báo lỗi — mọi góp ý đều được đọc và cảm ơn Sensei đã chỉ ra chỗ chưa chuẩn, như đợt rà soát lại đánh giá Kokoro vừa rồi.',
+ 'Giao diện: các nút "?" đổi thành icon thông tin thống nhất toàn trang; bỏ nút Refresh ở TA/GA vì trang đã tự cập nhật; popup vuốt xuống để đóng; thanh trên cùng và thanh cuộn làm mới kiểu kính mờ. Mục Cơ chế Boss cũng có nhạc nền riêng từ bản này.',
+ 'Sửa lỗi: bảng thông tin ở mục Boss bị cắt mất một phần ở mép phải màn hình; nút đóng hồ sơ học sinh bị méo trên iPhone; một lỗi khiến trang không tải được khi đã bật sẵn chế độ Mức sử dụng raid.']},
+ {v:'1.2',d:'08/12/2026',t:'Schale Report 1.2',l:[
  'Kế hoạch UE đổi tên thành <b>Kế hoạch Đầu tư</b> và gói gọn trong một khung: 3 tab UE (Eligma) / Skill / Trang bị (Gear), lọc theo Raid sắp tới hoặc tier SS+ / SS / S. Em nào dùng cho raid sắp tới được xếp trước, sau đó tới tier. Nhập số Eligma đang có, dấu ✓ cho biết bước nào đủ Eligma để nâng. Bấm vào một em để xem đủ UE, skill, trang bị còn thiếu và vì sao nên đầu tư.',
  'Bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Pyroxene gập vào mục "Xem thêm", chỉ mở khi Sensei bấm. Vào màn luôn bắt đầu ở đầu trang.',
  'Roster: thêm 3 ô bậc trang bị (T1–T10) cho mỗi học sinh. Hai nhóm SKILL và GEAR có khung và nhãn màu riêng nên dễ phân biệt. Bậc trang bị được lưu cùng roster và đi theo Xuất / Nhập file.',
