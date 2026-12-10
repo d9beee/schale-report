@@ -1443,7 +1443,14 @@ const BAN=[
  // Manami / Urara: Game8 JP reviews (game8.jp/blue-archive/844626, 844627, updated 25/11/2026); window dates from ba.joexyz.online
  {s:'2027-03-09T02:00:00Z',e:'2027-03-23T01:59:59Z',st:[
   ['Urara','P','special','Special','Buffer','SS+','','go','Game8 JP 10/10, SS ở gần như mọi boss TA/GA, JFD và FRR (chỉ Geburah C). EX 2 cost: cho 1 đồng đội Cost Over (dùng EX khi chưa đủ cost, nợ tối đa 5 cost) + ATK +75,5% trong 25 giây. SS +17,3% ATK cả đội, BS cấp khiên cho người máu thấp nhất. Là người thứ 2 có Cost Over sau Nagisa (Swimsuit) bạn đã có, nên 2 người thay phiên được. Lưu ý: Cost Over chỉ chạy khi đội đủ người và chưa ai gục.'],
-  ['Manami','S','special','Striker','Tank','S','','maybe','Game8 JP 9/10. Tank giáp Special kiêm DPS phụ: EX tích damage cả đội gây lên boss trong 10 giây rồi nổ thành damage Sonic (giống Wakamo), BS tự nạp đạn và hồi máu. Tier SS ở Yesod, cùng đội với Mika (Swimsuit), Hanako (Swimsuit) bạn đã có. Ngoài Yesod chỉ ở mức C–B, nên quay khi Global sắp có Yesod.']]}
+  ['Manami','S','special','Striker','Tank','S','','maybe','Game8 JP 9/10. Tank giáp Special kiêm DPS phụ: EX tích damage cả đội gây lên boss trong 10 giây rồi nổ thành damage Sonic (giống Wakamo), BS tự nạp đạn và hồi máu. Tier SS ở Yesod, cùng đội với Mika (Swimsuit), Hanako (Swimsuit) bạn đã có. Ngoài Yesod chỉ ở mức C–B, nên quay khi Global sắp có Yesod.']]},
+ // Magical window: tiers from Game8 JP via data/tier.js (Suzumi + Reisa SS, Ui S, Tsukuyo A); Kamigame scores Reisa 9.6 / Suzumi 9.5 (kn-q.com rerun roundup, 06/12/2026); Shimiko (Magical) announced JP 08/12/2026, teaser kit only; window dates from ba.joexyz.online
+ {s:'2027-03-23T02:00:00Z',e:'2027-04-06T01:59:59Z',st:[
+  ['Suzumi (Magical)','S','special','Striker','Buffer','SS','L','go','Buffer limited chuyên Yesod: hỗ trợ đầu tiên buff được cả vật triệu hồi — tăng damage đòn thường, kỹ năng thường và vật triệu hồi (không tính phần EX), BS giảm né tránh của địch, dùng EX xong hồi cost rất nhanh. Ở Yesod Insane/Torment là gần như bắt buộc nếu đua thứ hạng; Drumbarka cũng dùng nhiều (32% người chơi top JP ở mùa gần nhất theo YuzuTrends), các boss khác ít đất dụng. Limited, lỡ đợt này là chờ rerun khoảng 1 năm.'],
+  ['Reisa (Magical)','S','special','Special','Healer','SS','L','go','Healer limited đa dụng hàng đầu ở slot Special: EX triệu hồi phân thân đứng sân 22 giây, cứ 4 giây hồi máu diện rộng (tổng gần 340% trị liệu) và buff ATK 22,3% cho đồng đội trong vùng; SS cộng +17,3% ATK thường trực, lại buff Crit DMG mạnh. Hồi máu và buff chung một slot nên đội nào cũng dùng được. Limited.'],
+  ['Shimiko (Magical)','E','light','Striker','DPS','chưa xếp','','new','Học sinh mới: JP công bố 08/12/2026, chưa ra mắt, chưa có điểm Game8 — kit theo SchaleDB: EX 4 cost gây 1.127% damage Explosive diện vòng tròn, PS +26,6% Crit DMG; nhưng NS cứ 30 giây lại giảm 16,8% kháng Crit DMG của đồng đội xung quanh để tự buff +54,6% ATK cho mình — mạnh cho bản thân mà nguy hiểm cho đội ở độ khó cao. Hàng thường trực, không limited; đánh giá chính thức sẽ cập nhật khi JP ra mắt.'],
+  ['Ui','E','light','Striker','Buffer','S','','maybe','Rerun hàng thường trực: EX giảm 50% cost EX cho 1 đồng đội và buff Crit DMG cho người đó — cặp bài trùng lâu năm với DPS chủ lực trong raid. Không limited, quay lệch ở banner khác vẫn có thể ra.'],
+  ['Tsukuyo','M','light','Striker','Tank','A','','skip','Tank Mystic thường trực: EX gây damage hình nón kèm khiêu khích, thỉnh thoảng dùng ở PvP hoặc khi đội Mystic thiếu tank. Hàng thường trực, không cần nhắm quay riêng.']]}
 ].map(b=>({...b,S:new Date(b.s),E:new Date(b.e)}));
 // banners from data/live.js: students written by hand keep their review; a new student gets verdict 'new' until reviewed
 if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
@@ -1462,7 +1469,7 @@ function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[a
  const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
   <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot">${slot} · ${ROLE[role]||role}</span><span class="tierb">Tier ${tier}</span></div>
-  <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div></div>`;}
+  <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div><button type="button" class="bmore" aria-expanded="false" hidden>Xem thêm</button></div>`;}
 // windows that have ended are dropped (owner 06/12: Ibuki / Iroha Swimsuit stayed on the list long after they closed). Runs on every
 // render, so a window that ends while the page is open disappears at the countdown flip (BSEL is reset to null there).
 function banPrune(now){for(let i=BAN.length;i--;)if(BAN[i].E<now)BAN.splice(i,1);}
@@ -1478,7 +1485,7 @@ function renderBan(){const now=new Date();banPrune(now);
   <div class="bt">${live||soon?`${soon?'Mở sau':'Còn lại'}: <span class="bcd" data-t="${t.getTime()}">${left(t-now)}</span>`:''}Giờ VN: ${VN(b.S)} → ${VN(b.E)}</div>
   ${b.st.map(stuRow).join('')}`;
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
- document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';}
+ document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();}
 // Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
 // cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
 // ===== Pyroxene forecast (pyro3): floating icon in #banners opens the shared #apop popup
@@ -1491,7 +1498,7 @@ function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n
  // Pyroxene per event (breakdown columns that are 0 for every event are dropped).
  // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
  const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
- const evT=`<div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td>${e.n}</td><td><b>${fn(e.tot)}</b></td>${cols.map(c=>`<td>${e[c[0]]?fn(e[c[0]]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const evT=`<div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td class="evn">${e.n}</td><td class="evt"><b>${fn(e.tot)}</b></td>${cols.map(c=>e[c[0]]?`<td data-l="${c[1]}">${fn(e[c[0]])}</td>`:`<td class="z">—</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  apOpen(`<div class="pyrow"><div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-pyroxene.png" alt=""><div><small>Pyroxene · dự đoán theo lịch JP</small><h4 id="apT">Banner sau sẽ có bao nhiêu Pyroxene?</h4></div></div>
   <p class="apq">Ước tính thu thêm từ hôm nay, cộng dồn nếu không chiêu mộ gì. <span>Cập nhật: ${P.u.split('-').reverse().join('/')}</span></p>
   <div class="lsched"><div class="lsg">${rows}</div></div>
@@ -1503,10 +1510,17 @@ const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn){pyroBtn.addEventLis
  const placeP=()=>{if(!banSec||!banFrame)return;if(mqP.matches){if(pyroBtn.parentElement!==banSec)banSec.appendChild(pyroBtn);}else if(pyroBtn.parentElement!==banFrame)banFrame.prepend(pyroBtn);};
  placeP();if(mqP.addEventListener)mqP.addEventListener('change',placeP);else if(mqP.addListener)mqP.addListener(placeP);}
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
+// bnv1: on phones a banner review starts clamped to 2 lines and the button opens it in place (PC uses 2 columns instead)
+function banClamp(){if(innerWidth>900)return;document.querySelectorAll('#bcard .bs').forEach(r=>{const w=r.querySelector('.why'),b=r.querySelector('.bmore');if(!w||!b||!w.clientHeight)return;
+ if(r.classList.contains('open')){b.hidden=false;b.textContent='Thu gọn';return;}
+ b.hidden=w.scrollHeight<=w.clientHeight+2;b.textContent='Xem thêm';});}
+document.getElementById('bcard').addEventListener('click',e=>{const b=e.target.closest('.bmore');if(!b)return;const r=b.closest('.bs'),open=r.classList.toggle('open');
+ b.setAttribute('aria-expanded',String(open));b.textContent=open?'Thu gọn':'Xem thêm';});
+addEventListener('resize',()=>banClamp());
 renderBan();
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-banner.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#bcard .bcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
- if(flip){BSEL=null;renderBan();}},1000);
+ banClamp();if(flip){BSEL=null;renderBan();}},1000);
 
 // PvP Global (Tactical Challenge). Season start = end of Global maintenance; S11 end is an estimate (S10 lasted 168 days)
 const PVS={n:11,bgm:"WE'RE CCC",t:'Ngoài trời',S:new Date('2026-09-08T06:00:00Z'),E:new Date('2027-02-23T06:00:00Z'),
