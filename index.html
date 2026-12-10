@@ -44,7 +44,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261210-boot1">
+<link rel="stylesheet" href="css/ui.css?d=20261210-pvp1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -204,12 +204,16 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <section class="live pv block" id="pvp">
     <div class="live-top">
-      <div><h2>⚔️ PvP · Tactical Challenge Global</h2><small id="pupd">Giờ Việt Nam (UTC+7)</small></div>
-      <button class="rf" id="prf">🔄 Refresh đồng hồ</button>
+      <div><h2>PvP · Tactical Challenge</h2><small id="pupd">Giờ Việt Nam (UTC+7)</small></div>
+      <button class="rf" id="prf" type="button"><img src="Icons/badge/rp-recheck.png" alt="">Làm mới</button>
     </div>
-    <div class="lgrid pg" id="pgrid"></div>
-    <div class="pmeta" id="pmeta"></div>
-    <p class="lnote">Lịch mùa và luật: <a href="https://bluearchive.wiki/wiki/Tactical_Challenge" target="_blank" rel="noopener">Blue Archive Wiki</a>, <a href="https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B311" target="_blank" rel="noopener">wikiru JP (S11)</a>, patch Global 8/9/2026. Meta S11 lấy từ tổng kết mùa của người chơi JP (<a href="https://note.com/yuzuhaccc/n/naef95d5b3621" target="_blank" rel="noopener">ろすと</a>, <a href="https://note.com/maple_blue/n/n50d2ce16180a" target="_blank" rel="noopener">Maple</a>), vì Global đang chạy đúng luật S11 mà JP đã chơi xong. Xem trước S12 theo <a href="https://game8.jp/blue-archive/650136" target="_blank" rel="noopener">Game8</a> (16/11/2026). Cập nhật 19/11/2026: muốn làm mới meta, nhắn Dia.</p>
+    <div id="pgrid"></div>
+    <div class="pvtabs" role="tablist" aria-label="Mục PvP">
+      <button class="pvtab" type="button" role="tab" data-pvtab="meta"><span>Meta</span></button>
+      <button class="pvtab" type="button" role="tab" data-pvtab="team"><span>Đội gợi ý</span></button>
+      <button class="pvtab" type="button" role="tab" data-pvtab="law"><span>Luật &amp; mùa tới</span></button>
+    </div>
+    <div id="pmeta"></div>
   </section>
   </div>
 </div>
@@ -668,7 +672,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/weapons.js?v=20261208-weap1"></script>
 <script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
-<script src="js/app.js?d=20261210-boot1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1"></script>
+<script src="js/app.js?d=20261210-pvp1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

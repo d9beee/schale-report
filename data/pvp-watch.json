@@ -1,0 +1,106 @@
+{
+ "jpLatest": 12,
+ "glCurrent": 11,
+ "glNext": 12,
+ "glNextDate": "",
+ "seasons": [
+  {
+   "n": 1,
+   "terrain": "Urban",
+   "jp": "2021/02/04",
+   "gl": "2021/11/09",
+   "bgm": "Mechanical Jungle",
+   "gimmick": ""
+  },
+  {
+   "n": 2,
+   "terrain": "Outdoors",
+   "jp": "2021/08/26",
+   "gl": "2022/04/19",
+   "bgm": "Virtual Storm",
+   "gimmick": ""
+  },
+  {
+   "n": 3,
+   "terrain": "Indoors",
+   "jp": "2021/12/15",
+   "gl": "2022/07/26",
+   "bgm": "Tech N Tech",
+   "gimmick": ""
+  },
+  {
+   "n": 4,
+   "terrain": "Urban",
+   "jp": "2022/09/07",
+   "gl": "2023/03/14",
+   "bgm": "PRST Marching",
+   "gimmick": ""
+  },
+  {
+   "n": 5,
+   "terrain": "Outdoors",
+   "jp": "2023/04/05",
+   "gl": "2023/10/17",
+   "bgm": "Luxury Cool",
+   "gimmick": ""
+  },
+  {
+   "n": 6,
+   "terrain": "Indoors",
+   "jp": "2023/11/08",
+   "gl": "2024/05/14",
+   "bgm": "ToK9 Train",
+   "gimmick": ""
+  },
+  {
+   "n": 7,
+   "terrain": "Urban",
+   "jp": "2024/05/08",
+   "gl": "2024/11/05",
+   "bgm": "Starting Pistol",
+   "gimmick": "Units hit by the bombardment will reduce their Recovery Boost by 50%."
+  },
+  {
+   "n": 8,
+   "terrain": "Outdoors",
+   "jp": "2024/11/06",
+   "gl": "2025/05/08",
+   "bgm": "NRG FielD",
+   "gimmick": "All covers will explode, and units around them will have their Evasion reduced by 80%."
+  },
+  {
+   "n": 9,
+   "terrain": "Indoors",
+   "jp": "2025/05/07",
+   "gl": "2025/10/21",
+   "bgm": "Action 68",
+   "gimmick": "Units hit by the bombardment will reduce their Evasion by 50%."
+  },
+  {
+   "n": 10,
+   "terrain": "Urban",
+   "jp": "2025/11/05",
+   "gl": "2026/03/24",
+   "bgm": "Laboratorium Occultum",
+   "gimmick": "HP of all units is increased by 400%."
+  },
+  {
+   "n": 11,
+   "terrain": "Outdoors",
+   "jp": "2026/05/20",
+   "gl": "2026/09/08",
+   "bgm": "WE'RE CCC",
+   "gimmick": "HP of all units is increased by 400%."
+  },
+  {
+   "n": 12,
+   "terrain": "Indoors",
+   "jp": "2026/11/11",
+   "gl": "",
+   "bgm": "Noble Hallway",
+   "gimmick": "HP of all units is increased by 200%, and decreases damage taken from a non-Weak hit by 50%."
+  }
+ ],
+ "alerted": [],
+ "checked": "2026-12-10"
+}

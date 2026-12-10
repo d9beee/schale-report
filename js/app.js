@@ -1539,10 +1539,10 @@ const PVM=[['Tank',[['Eimi','Tank tốt nhất S11: tự hồi rất nhiều, HP
  ['Special',[['Michiru (Dress)','Special tốt nhất: giảm cost đầu trận, hồi máu 2 cost.',1],['Reisa (Magical)','Mồi nhử HP cao, hồi máu diện rộng.'],['Yakumo','Gom 5 địch vào một chỗ.'],['Iroha','AoE Mystic theo số mục tiêu, phá nhanh Reisa (Magical).'],['Utaha','4 tháp súng làm mồi nhử, kèm damage Piercing.'],['Shiroko (Swimsuit)','Tăng tốc xoay EX, giảm DEF.'],['Atsuko (Swimsuit)','Hồi máu 2 cost.']]]];
 // teams built from the player's roster: [title, strikers, specials, why]
 const PVT=[
- ['🛡️ Đội thủ',['Eimi','Tsubaki','Hoshino (Armed)','Hanako (Swimsuit)'],['Michiru (Dress)','Reisa (Magical)'],'Hai tank trụ tốt nhất bạn có và hai AoE đánh xuyên tank. Michiru (Dress) cho EX ra sớm, Reisa (Magical) làm mồi nhử và hồi máu. Người chơi JP khuyên luôn có <b>Eimi</b> trong đội thủ để chặn Hasumi (Swimsuit).'],
- ['⚔️ Đánh đội thường',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Shiroko (Swimsuit)'],'Cùng khung với đội đánh phổ biến nhất S11 JP (Eimi, Tsubaki, Kanoe, Hasumi (Swimsuit) + Yakumo, Michiru (Dress)). Bạn chưa có Hasumi (Swimsuit) và Yakumo nên mình thay bằng Hanako (Swimsuit) và Shiroko (Swimsuit).'],
- ['⚔️ Gặp Special Iroha / Utaha',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Utaha'],'Như đội trên nhưng đổi sang Utaha: tháp súng hứng đạn pháo của Iroha.'],
- ['⚔️ Gặp đội có Yakumo',['Cherino','Hoshino','Eimi','Shiroko*Terror'],['Iroha','Utaha'],'Nhiều tank nên bị gom vẫn sống; Cherino đánh dấu DPS địch cho cả đội dồn bắn; Iroha và Utaha kéo dài trận. Khung "nhiều tank + Cherino" lấy từ người chơi JP; Eimi và Shiroko*Terror là mình chọn theo roster của bạn.']];
+ ['Đội thủ',['Eimi','Tsubaki','Hoshino (Armed)','Hanako (Swimsuit)'],['Michiru (Dress)','Reisa (Magical)'],'Hai tank trụ tốt nhất bạn có và hai AoE đánh xuyên tank. Michiru (Dress) cho EX ra sớm, Reisa (Magical) làm mồi nhử và hồi máu. Người chơi JP khuyên luôn có <b>Eimi</b> trong đội thủ để chặn Hasumi (Swimsuit).'],
+ ['Đánh đội thường',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Shiroko (Swimsuit)'],'Cùng khung với đội đánh phổ biến nhất S11 JP (Eimi, Tsubaki, Kanoe, Hasumi (Swimsuit) + Yakumo, Michiru (Dress)). Bạn chưa có Hasumi (Swimsuit) và Yakumo nên mình thay bằng Hanako (Swimsuit) và Shiroko (Swimsuit).'],
+ ['Gặp Special Iroha / Utaha',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Utaha'],'Như đội trên nhưng đổi sang Utaha: tháp súng hứng đạn pháo của Iroha.'],
+ ['Gặp đội có Yakumo',['Cherino','Hoshino','Eimi','Shiroko*Terror'],['Iroha','Utaha'],'Nhiều tank nên bị gom vẫn sống; Cherino đánh dấu DPS địch cho cả đội dồn bắn; Iroha và Utaha kéo dài trận. Khung "nhiều tank + Cherino" lấy từ người chơi JP; Eimi và Shiroko*Terror là mình chọn theo roster của bạn.']];
 const PVN={n:12,bgm:'Noble Hallway',t:'Trong nhà',jp:'11/11/2026',
  rule:['+200% HP (S11 là +400%); theo wiki EN, đòn <b>không khắc hệ bị giảm 50% damage</b>.','Đầu trận hai đội đứng xa nhau hơn; mỗi bên có một <b>Sweeper</b> với HP tự giảm dần.','FEVER giống S11.'],
  top:['Iroha','Marina','Shiroko*Terror','Shiroko (Swimsuit)','Hasumi (Swimsuit)','Michiru (Dress)'],
@@ -1552,49 +1552,98 @@ const pnm=n=>n in OWN?nm(n):`<span class="chip no" data-stu="${n}">${avImg(n,'av
 let PRW=LS.get('ba_pvp_rw','srv');
 function nextUTC(h,now){const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(t<=now)t.setUTCDate(t.getUTCDate()+1);return t;}
 const vnHM=d=>d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+// pvp1 rebuild (owner 10/12): one slim clock strip always on the first screen + tabs (Meta / Đội gợi ý /
+// Luật & mùa tới) so each view is about one screen; the long explanations live in the info popup.
+// short countdown for the strip pills (left() is too long: "0 ngày 18:45:08")
+const pvLeft=ms=>{if(ms<=0)return '0p';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ return d?`${d} ngày ${h}g`:h?`${h}g ${String(m).padStart(2,'0')}p`:`${m}p ${String(Math.floor(ms%6e4/1e3)).padStart(2,'0')}s`;};
+const pvDate=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'});
 function renderPvp(){const now=new Date(),s=PVS,run=Math.floor((now-s.S)/864e5),pct=Math.min(100,Math.max(0,(now-s.S)/(s.E-s.S)*100));
  const rw=nextUTC(PRW==='srv'?5:14,now),tk=nextUTC(19,now),over=now>s.E;
  document.getElementById('pgrid').innerHTML=`
- <div class="lc"><div class="mode">MÙA HIỆN TẠI<span class="st ${over?'soon':'on'}">${over?'Có thể đã sang S12':'Đang diễn ra'}</span></div>
-  <h3>Season ${s.n} · ${s.t}</h3><div class="row">Nhạc nền "${s.bgm}" · đã chạy ${run} ngày</div>
-  <div class="pbar"><i style="width:${pct.toFixed(1)}%"></i></div>
-  <div class="when">Bắt đầu: <b>${VN(s.S)}</b><br>Kết thúc (ước tính): <b>${VN(s.E)}</b><br>
-   ${over?'Đã qua mốc ước tính. Kiểm tra thông báo trong game.':`Còn khoảng: <span class="cd pcd" data-t="${s.E.getTime()}">${left(s.E-now)}</span>`}</div>
-  <div class="row">Chưa có thông báo ngày kết thúc. Mình ước tính theo S10 Global (dài 168 ngày).</div></div>
- <div class="lc"><div class="mode">NHẬN THƯỞNG NGÀY<span class="st soon">Mỗi ngày</span></div>
-  <h3>${vnHM(rw)} giờ VN</h3><div class="row">Pyroxene + Tactical Coin theo hạng lúc bạn bấm nhận</div>
-  <div class="when">Mốc tiếp theo: <span class="cd pcd" data-t="${rw.getTime()}">${left(rw-now)}</span></div>
-  <div class="row">Đánh hết vé để leo hạng rồi mới bấm nhận. ${PRW==='srv'?'Mình đang tính 14:00 giờ server (12:00 VN). Wiki EN ghi 14:00 UTC (21:00 VN).':'Đang tính theo 14:00 UTC (21:00 VN) như wiki EN.'}
-   <button class="rwt" id="prw" type="button">${PRW==='srv'?'Game của bạn mở nhận lúc 21:00? Bấm để đổi giờ':'Bấm để đổi về 12:00 VN'}</button></div></div>
- <div class="lc"><div class="mode">VÉ ĐÁNH<span class="st on">5 vé / ngày</span></div>
-  <h3>Hồi vé lúc ${vnHM(tk)}</h3><div class="row">04:00 giờ server · nạp thêm 5 vé tốn 60 pyroxene</div>
-  <div class="when">Hồi vé sau: <span class="cd pcd" data-t="${tk.getTime()}">${left(tk-now)}</span></div>
-  <div class="row">Nhớ bấm nhận credit: kho credit PvP đầy ở 100.000.</div></div>`;
+ <div class="pvclock">
+  <div class="pvseason">
+   <div class="pvr1"><b>Season ${s.n} · ${s.t}</b><span class="pvbadge${over?' over':''}">${over?'Có thể đã sang S'+(s.n+1):'Đang diễn ra'}</span>
+    <button class="pvinfo" id="pvInfo" type="button" aria-label="Chi tiết mùa và giờ nhận thưởng"><img src="Icons/badge/rp-info.png" alt=""></button></div>
+   <div class="pbar"><i style="width:${pct.toFixed(1)}%"></i></div>
+   <div class="pvdates"><span>${pvDate(s.S)}</span><span>đã chạy ${run} ngày</span><span>${over?'đã qua mốc ước tính':'kết thúc ~'+pvDate(s.E)}</span></div>
+  </div>
+  <div class="pvpills">
+   <div class="pvpill"><div class="pvk">Nhận thưởng ngày</div><div class="pvv">${vnHM(rw)} <span>còn <span class="pcd" data-t="${rw.getTime()}">${pvLeft(rw-now)}</span></span></div></div>
+   <div class="pvpill"><div class="pvk">Hồi vé · 5 vé/ngày</div><div class="pvv">${vnHM(tk)} <span>còn <span class="pcd" data-t="${tk.getTime()}">${pvLeft(tk-now)}</span></span></div></div>
+  </div>
+ </div>`;
  document.getElementById('pupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+function pvInfoHTML(){const s=PVS;
+ return `<div class="pvpop"><h3>Season ${s.n} · ${s.t}</h3>
+ <p>Nhạc nền "${s.bgm}". Bắt đầu <b>${VN(s.S)}</b>, kết thúc ước tính <b>${VN(s.E)}</b> — chưa có thông báo ngày kết thúc, mình ước tính theo S10 Global (dài 168 ngày).</p>
+ <h3>Nhận thưởng ngày</h3>
+ <p>Pyroxene + Tactical Coin theo hạng lúc bạn bấm nhận. Đánh hết vé để leo hạng rồi mới bấm nhận.
+ ${PRW==='srv'?'Mình đang tính 14:00 giờ server (12:00 VN). Wiki EN ghi 14:00 UTC (21:00 VN).':'Đang tính theo 14:00 UTC (21:00 VN) như wiki EN.'}</p>
+ <button class="rwt" id="prw" type="button">${PRW==='srv'?'Game của bạn mở nhận lúc 21:00? Bấm để đổi giờ':'Bấm để đổi về 12:00 VN'}</button>
+ <h3>Vé đánh</h3>
+ <p>5 vé/ngày, hồi lúc 04:00 giờ server (02:00 VN); nạp thêm 5 vé tốn 60 Pyroxene. Nhớ bấm nhận credit: kho credit PvP đầy ở 100.000.</p></div>`;}
+// meta chip without data-stu: tapping it opens the "why" popup (which holds a real chip for the profile)
+const PVW={};PVM.forEach(([g,L])=>L.forEach(([n,w,t])=>PVW[n]={g,w,t}));
+const pvChip=(n,t)=>`<button class="chip pvchip" type="button" data-pwhy="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${t?'<span class="pstar">★</span>':''}${n in OWN?'':'<span class="ue u0">Chưa có</span>'}</button>`;
+// slim chip for team/miss/S12 rows: avatar + name only (pnm's type icons + UE badge made chips wrap to 5 rows)
+const pvSlim=n=>`<span class="chip" data-stu="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${n in OWN?'':'<span class="ue u0">Chưa có</span>'}</span>`;
 function renderPvpMeta(){const now=new Date(),s=PVS,N=PVN;
  const miss=[...new Set(PVM.flatMap(g=>g[1].map(x=>x[0])))].filter(n=>!(n in OWN)).map(n=>{
-  const b=BAN.find(x=>x.E>=now&&x.st.some(z=>z[0]===n));return `<li>${pnm(n)} ${b?`· có banner Global <b>${dshort(b.S)} → ${dshort(b.E)}</b>`:'· chưa có banner trong lịch'}</li>`;}).join('');
+  const b=BAN.find(x=>x.E>=now&&x.st.some(z=>z[0]===n));return `<li>${pvSlim(n)}<span>${b?`có banner Global <b>${dshort(b.S)} → ${dshort(b.E)}</b>`:'chưa có banner trong lịch'}</span></li>`;}).join('');
  document.getElementById('pmeta').innerHTML=`
- <div class="lc"><h4>📜 Luật Season ${s.n}</h4><ul class="rl">${s.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <h4>💡 Nghĩa là gì khi xếp đội</h4><ul class="rl">${s.mean.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="lc pmm"><h4>🏆 Meta S${s.n} <span class="tierb">· <span class="pstar">★</span> = mạnh nhất mỗi vai trò</span></h4>
-  ${PVM.map(([g,L])=>`<div class="ptier"><b>${g}</b><div><div class="chips">${L.map(([n,,t])=>`<span class="pone">${pnm(n)}${t?'<span class="pstar">★</span>':''}</span>`).join('')}</div>
-   <ul class="why pwhy">${L.map(([n,w])=>`<li><b>${n}</b>: ${w}</li>`).join('')}</ul></div></div>`).join('')}</div>
- <div class="lc wide"><h4>🧩 Đội gợi ý từ roster của bạn</h4>
-  ${PVT.map(([t,st,sp,w])=>`<div class="pteam"><div class="k">${t}</div><div class="chips">${st.map(pnm).join('')}<span class="plus">+</span>${sp.map(pnm).join('')}</div><div class="why">${w}</div></div>`).join('')}
-  <p class="sub" style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">PvP đánh tự động: EX được dùng lần lượt theo thứ tự ô <b>trái → giữa → phải</b> khi đủ cost, nên xếp người cần ra EX trước vào ô bên trái. Các đội trên là mình ghép từ meta JP S11 và roster của bạn, chưa phải đội đã có người kiểm chứng trên Global. Ở hạng cao, bạn chỉ thấy Striker đầu tiên và 2 Special của đối thủ; xem đủ đội của họ trong lịch sử trận sau khi đánh.</p></div>
- <div class="lc"><h4>🎯 Học sinh meta bạn chưa có</h4><ul class="rl" style="list-style:none;padding:0">${miss}</ul>
-  <div class="why" style="font-size:12.6px">Hasumi (Swimsuit) là món đáng giá nhất nếu bạn muốn leo PvP: DPS mạnh nhất S11 và vẫn ở top SS của S12 bên JP.</div></div>
- <div class="lc"><h4>🔭 Mùa tới: Season ${N.n} · ${N.t}</h4><div class="row">JP đã mở ${N.jp} ("${N.bgm}"). Global có thể theo sau khoảng tháng 2/2027.</div>
-  <ul class="rl">${N.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="k" style="font-size:12px;font-weight:800;color:var(--muted)">Top S12 JP (Game8)</div><div class="chips">${N.top.map(pnm).join('')}</div>
-  <div class="k" style="font-size:12px;font-weight:800;color:var(--muted)">Đội mẫu S12 của Game8</div><div class="chips">${N.team[0].map(pnm).join('')}<span class="plus">+</span>${N.team[1].map(pnm).join('')}</div></div>`;}
+ <div class="pvpane" data-pvpane="meta">
+  <p class="pvhint">Bấm vào học sinh để xem vì sao mạnh · <span class="pstar">★</span> = mạnh nhất mỗi vai trò</p>
+  <div class="pvmeta">${PVM.map(([g,L])=>`<div class="lc pvrole"><h4>${g}</h4><div class="chips">${L.map(([n,,t])=>pvChip(n,t)).join('')}</div></div>`).join('')}</div>
+ </div>
+ <div class="pvpane" data-pvpane="team">
+  <div class="pvteams">${PVT.map(([t,st,sp,w])=>`<div class="lc pvteam"><h4>${t}</h4><div class="chips">${st.map(pvSlim).join('')}<span class="plus">+</span>${sp.map(pvSlim).join('')}</div><p class="why pvwhy">${w}</p><button class="pvmore" type="button">Xem thêm</button></div>`).join('')}</div>
+  <p class="pvhint">PvP đánh tự động: EX dùng lần lượt theo thứ tự ô <b>trái → giữa → phải</b> khi đủ cost — xếp người cần ra EX trước vào ô bên trái. Các đội ghép từ meta JP S11 và roster của bạn, chưa có người kiểm chứng trên Global.</p>
+ </div>
+ <div class="pvpane" data-pvpane="law">
+  <div class="pvlaw">
+   <div class="lc pv-law"><h4>Luật Season ${s.n}</h4><ul class="rl">${s.rule.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="lc pv-mean"><h4>Nghĩa là gì khi xếp đội</h4><ul class="rl">${s.mean.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="lc pv-miss"><h4>Học sinh meta bạn chưa có</h4><ul class="rl pvmiss" style="list-style:none;padding:0">${miss}</ul>
+    <div class="why">Hasumi (Swimsuit) là món đáng giá nhất nếu bạn muốn leo PvP: DPS mạnh nhất S11 và vẫn ở top SS của S12 bên JP.</div></div>
+   <div class="lc pv-s12"><button class="pvexp" type="button" aria-expanded="false">Mùa tới: Season ${N.n} · ${N.t}<span class="pvarr">▸</span></button>
+    <div class="pvexpbody" hidden><div class="row">JP đã mở ${N.jp} ("${N.bgm}"). Global có thể theo sau khoảng tháng 2/2027.</div>
+     <ul class="rl">${N.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
+     <div class="pvk2">Top S12 JP (Game8)</div><div class="chips">${N.top.map(pvSlim).join('')}</div>
+     <div class="pvk2">Đội mẫu S12 của Game8</div><div class="chips">${N.team[0].map(pvSlim).join('')}<span class="plus">+</span>${N.team[1].map(pvSlim).join('')}</div></div></div>
+  </div>
+  <p class="lnote">Lịch mùa và luật: <a href="https://bluearchive.wiki/wiki/Tactical_Challenge" target="_blank" rel="noopener">Blue Archive Wiki</a>, <a href="https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B311" target="_blank" rel="noopener">wikiru JP (S11)</a>, patch Global 8/9/2026. Meta S11 lấy từ tổng kết mùa của người chơi JP (<a href="https://note.com/yuzuhaccc/n/naef95d5b3621" target="_blank" rel="noopener">ろすと</a>, <a href="https://note.com/maple_blue/n/n50d2ce16180a" target="_blank" rel="noopener">Maple</a>), vì Global đang chạy đúng luật S11 mà JP đã chơi xong. Xem trước S12 theo <a href="https://game8.jp/blue-archive/650136" target="_blank" rel="noopener">Game8</a> (16/11/2026). Cập nhật 19/11/2026: muốn làm mới meta, nhắn Dia.</p>
+ </div>`;
+ pvTab(LS.get('ba_pvptab','meta'));}
+function pvTab(name){if(!document.querySelector(`[data-pvpane="${name}"]`))name='meta';
+ document.querySelectorAll('.pvtab').forEach(t=>{const on=t.dataset.pvtab===name;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);});
+ document.querySelectorAll('.pvpane').forEach(p=>p.classList.toggle('on',p.dataset.pvpane===name));
+ LS.set('ba_pvptab',name);pvClamp();}
+function pvClamp(){document.querySelectorAll('.pvteam').forEach(card=>{
+ const w=card.querySelector('.pvwhy'),b=card.querySelector('.pvmore');if(!w||!b)return;
+ b.hidden=!w.classList.contains('open')&&w.scrollHeight<=w.clientHeight+1;});}
 renderPvp();renderPvpMeta();
 document.getElementById('prf').addEventListener('click',renderPvp);
-document.getElementById('pgrid').addEventListener('click',e=>{if(!e.target.closest('#prw'))return;
- PRW=PRW==='srv'?'utc':'srv';LS.set('ba_pvp_rw',PRW);renderPvp();});
+document.querySelector('.pvtabs').addEventListener('click',e=>{const t=e.target.closest('.pvtab');if(t)pvTab(t.dataset.pvtab);});
+addEventListener('resize',()=>{if(document.querySelector('#s-pvp.on'))pvClamp();});
+document.addEventListener('click',e=>{
+ if(e.target.closest('#pvInfo')){apOpen(pvInfoHTML(),e.target.closest('#pvInfo'));return;}
+ if(e.target.closest('#prw')){PRW=PRW==='srv'?'utc':'srv';LS.set('ba_pvp_rw',PRW);renderPvp();
+  document.getElementById('apC').innerHTML=pvInfoHTML();return;}
+ const pc=e.target.closest('.pvchip');
+ if(pc){const n=pc.dataset.pwhy,m=PVW[n];if(!m)return;
+  apOpen(`<div class="pvpop"><div class="chips">${pnm(n)}${m.t?'<span class="pstar">★</span>':''}</div>
+   <p class="pvrole-k">${m.g}${m.t?' · mạnh nhất vai trò':''}</p><p>${m.w}</p>
+   ${n in OWN?'':'<p>Bạn chưa có học sinh này.</p>'}
+   <p class="pvhint">Bấm vào thẻ học sinh để xem hồ sơ.</p></div>`,pc);return;}
+ const more=e.target.closest('.pvmore');
+ if(more){const w=more.parentElement.querySelector('.pvwhy'),open=w.classList.toggle('open');
+  more.textContent=open?'Thu gọn':'Xem thêm';return;}
+ const exp=e.target.closest('.pvexp');
+ if(exp){const body=exp.nextElementSibling,open=body.hidden;body.hidden=!open;
+  exp.setAttribute('aria-expanded',open);exp.querySelector('.pvarr').textContent=open?'▾':'▸';}});
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-pvp.on'))return;const now=Date.now();let flip=false;
- document.querySelectorAll('#pgrid .pcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
+ document.querySelectorAll('#pgrid .pcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=pvLeft(ms);});
  if(flip)renderPvp();},1000);
 
 // skill & equipment upgrade priority (Game8 早見表, stars 1–3): [EX,BS,ES,SS], [[slot1,★],[slot2,★],[slot3,★]], Game8 UE

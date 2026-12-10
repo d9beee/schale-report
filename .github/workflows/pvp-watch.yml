@@ -1,0 +1,65 @@
+name: Watch PvP seasons
+
+# Every Tuesday 02:45 UTC = 09:45 Vietnam: check the Tactical Challenge season
+# table on bluearchive.wiki. PvP meta has no data feed, so this automates the
+# trigger, not the writing: when JP gets a new season, when the next Global
+# season gets a start date, or when a Global season actually starts, it opens
+# a GitHub issue with a checklist and source links. State (and which alerts
+# already fired) lives in data/pvp-watch.json, committed only when it changes.
+on:
+  schedule:
+    - cron: '45 2 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Check PvP seasons
+        run: python3 scripts/watch_pvp.py . | tee /tmp/pvp_alerts.txt
+
+      - name: Open an issue for each new alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep '^ALERT ' /tmp/pvp_alerts.txt | while read -r _ key title; do
+            body=$(cat <<'EOF'
+          Workflow canh mùa PvP phát hiện thay đổi. Meta PvP không có nguồn dữ liệu tự động, nên việc viết nội dung vẫn do người/agent làm — issue này là điểm kích hoạt kèm checklist.
+
+          ## Nguồn tra cứu (theo thứ tự ưu tiên)
+          - wikiru.jp 戦術対抗戦 (tổng quan mùa, đội tham khảo, đội thủ đáng chú ý, học sinh chủ chốt): https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6
+          - Game8 JP (top học sinh + đội mẫu theo mùa)
+          - note.com của người chơi top JP (tổng kết/phân tích meta)
+          - Bảng mùa JP/Global: https://bluearchive.wiki/wiki/Arena
+
+          ## Checklist
+          - [ ] Research meta mùa mới, đối chiếu ít nhất 2 nguồn; số chưa kiểm chứng thì ghi rõ, không bịa
+          - [ ] Cập nhật PVS / PVM / PVT / PVN trong js/app.js (luật mùa, meta + vì sao mạnh, đội gợi ý, xem trước mùa tới)
+          - [ ] Tăng khóa cache trong index.html + tăng phiên bản điều khoản (ba_terms_v*)
+          - [ ] Ghi _TEAM_NOTES.md và nghiệm thu mục PvP ở 430x932 + 412x915 + máy tính
+          EOF
+          )
+            gh issue create --title "$title" --body "$body"
+          done
+
+      - name: Commit state only if it changed
+        run: |
+          if git diff --quiet -- data/pvp-watch.json && [ -z "$(git status --porcelain -- data/pvp-watch.json)" ]; then
+            echo "PvP season state unchanged - nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pvp-watch.json
+          git commit -m "pvp: season watch state update ($(date +%Y%m%d))"
+          git push

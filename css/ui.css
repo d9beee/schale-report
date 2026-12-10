@@ -2401,3 +2401,82 @@ html[data-theme=light] #teams.bx .bxq{
   background:rgba(30,43,62,.88);
   box-shadow:inset 0 0 0 1px rgba(21,48,77,.3),0 1px 4px rgba(21,48,77,.2);
 }
+
+/* ===== pvp1 (10/12/2026): PvP rebuilt to one screen — slim clock strip + Meta / Đội gợi ý / Luật & mùa tới
+   tabs, long explanations in the info popup. Tab track reuses the .ttabs tokens/geometry. ===== */
+#pvp{margin-top:6px;padding:16px 14px}
+#s-pvp .live-top{flex-wrap:nowrap}
+#prf{flex:none}
+#prf img{width:16px;height:16px}
+.pvclock{display:flex;flex-direction:column;gap:10px;background:var(--lg-bg);border:1px solid var(--lg-rim);
+ border-radius:var(--r-lg);box-shadow:var(--lg-drop),var(--lg-inset);padding:12px 14px}
+.pvr1{display:flex;align-items:center;gap:9px}
+.pvr1 b{font-size:var(--fs-lg);font-weight:800}
+.pvbadge{font-size:10.5px;font-weight:800;color:#0d6e43;background:rgba(33,179,127,.16);
+ border:1px solid rgba(33,179,127,.4);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pvbadge.over{color:#9a6a00;background:rgba(240,162,58,.16);border-color:rgba(240,162,58,.45)}
+html[data-theme=dark] .pvbadge{color:#4ade9e}
+.pvinfo{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+ display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px var(--line)}
+.pvinfo img{width:17px;height:17px}
+html[data-theme=light] .pvinfo{background:rgba(30,43,62,.88);box-shadow:inset 0 0 0 1px rgba(21,48,77,.3),0 1px 4px rgba(21,48,77,.2)}
+.pvseason .pbar{margin:10px 0 4px}
+.pvdates{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;color:var(--muted-on-glass)}
+.pvpills{display:flex;gap:10px}
+.pvpill{flex:1;background:linear-gradient(135deg,rgba(21,151,240,.10),rgba(0,174,239,.04));
+ border:1px solid rgba(21,151,240,.18);border-radius:var(--r-md);padding:9px 13px}
+html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246,.16),rgba(139,124,246,.05));border-color:rgba(139,124,246,.25)}
+.pvk{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.pvv{font-size:19px;font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pvv span{font-size:12.5px;font-weight:600;color:var(--muted-on-glass)}
+.pvtabs{display:flex;gap:4px;margin:12px 10px 0;padding:3px 6px;border-radius:10px;
+ background:rgba(110,125,150,.16);transform:skewX(var(--skw))}
+html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
+.pvtab{flex:1;min-height:38px;border:0;background:transparent;color:var(--btn-ink);
+ font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;padding:0 4px}
+/* DESIGN §6: slanted tabs round 6px. Scoped with #s-pvp because base.css .live button{border-radius:999px}
+   outranks a lone .pvtab class and turned the chosen tab into a pill (owner caught it 10/12). */
+#s-pvp .pvtab,#s-pvp .pvmore,#s-pvp .pvexp{border-radius:6px}
+#s-pvp .pvinfo{border-radius:50%}
+.pvtab.on{background:var(--btn-on);color:#fff;box-shadow:0 2px 6px rgba(15,40,70,.22)}
+.pvpane{display:none;margin-top:14px}
+.pvpane.on{display:block}
+.pvhint{margin:0 2px 12px;font-size:var(--fs-sm);font-weight:600;color:var(--muted-on-glass);line-height:1.55}
+/* DESIGN: frames side by side are always equal height (stretch), never align-items:start */
+.pvmeta,.pvlaw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[data-pvpane="law"] .lnote{margin:12px 2px 0}
+.pvteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.pvmiss li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pvmiss li>span{font-size:var(--fs-sm);color:var(--muted-on-glass)}
+.pvrole h4,.pvteam h4{margin:0 0 10px;font-size:var(--fs-md);font-weight:800}
+.pvrole h4{letter-spacing:.05em;text-transform:uppercase;color:var(--sky)}
+.pvchip{font:inherit;cursor:pointer}
+/* compact chips + cards inside PvP only: the meta/team grids are chip-width bound */
+#pmeta .lc{--lpy:13px;--lpx:14px}
+/* color must be declared: meta chips are <button>s and .live button sets font but not color, so the
+   name took the UA buttontext colour — white on the owner's Chrome, invisible on the white chip */
+#pmeta .chip{font-size:12.5px;padding:3px 9px 3px 3px;gap:6px;color:var(--ink)}
+#pmeta .chip .av-s{width:22px;height:22px}
+.pstar{color:#f5a623}
+.pvwhy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 0}
+.pvwhy.open{-webkit-line-clamp:unset}
+.pvmore{margin-top:5px;border:0;background:none;color:var(--sky);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:2px 0}
+.pvmore[hidden]{display:none}
+.pvexp{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;
+ font:inherit;font-size:var(--fs-md);font-weight:800;color:var(--ink);cursor:pointer;padding:2px 0;text-align:left}
+.pvexpbody{margin-top:10px}
+.pvk2{margin:12px 0 7px;font-size:12px;font-weight:800;color:var(--muted)}
+.pvpop h3{margin:16px 0 6px;font-size:var(--fs-lg)}
+.pvpop h3:first-child{margin-top:0}
+.pvpop p{margin:0 0 8px;line-height:1.6}
+.pvpop .pvrole-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:10px 0 4px}
+@media (min-width:901px){
+ .pvclock{flex-direction:row;align-items:center;gap:26px}
+ .pvseason{flex:1.25;min-width:0}
+ .pvpills{flex:1}
+ .pvtab{flex:none;padding:0 30px}
+ /* law tab: balance the columns (mean + S12 stack against law / miss) and stretch to one bottom line;
+    DOM order stays law, mean, miss, S12 for the phone's single column */
+ .pvlaw{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"law mean miss" "law s12 miss"}
+ .pv-law{grid-area:law}.pv-mean{grid-area:mean}.pv-miss{grid-area:miss}.pv-s12{grid-area:s12}
+}

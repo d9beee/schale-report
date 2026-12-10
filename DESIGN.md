@@ -103,6 +103,8 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   - đang chọn: `--btn-on` = navy (tối: tím Plana)
 - **Bấm:** `scale(.96)`. Nút chưa dùng được (ví dụ "Lưu" chưa sửa gì): xám, không có hiệu ứng bấm.
 - **Bộ lọc dạng icon** (role / vị trí / đạn / giáp): chỉ có icon, không khung; đang chọn thì có vòng quanh icon.
+- **Màu chữ nút khai tường minh:** mọi nút mới tự khai `color` (thường `--ink` hoặc `--btn-ink`). `.live button` trong `base.css` chỉ đặt font, không đặt màu — nút không khai màu sẽ lấy màu mặc định của trình duyệt, có máy là trắng trên nền trắng, mất chữ (bẫy pvp1, 10/12/2026: chip Meta mất tên học sinh trên Chrome của Sensei, môi trường kiểm chứng lại hiện đen nên không bắt được).
+- **Bo góc nút trong `.live`:** `base.css` có `.live button{border-radius:999px}` độ ưu tiên cao hơn một class đơn — nút/tab mới đặt trong `.live` mà khai bo góc bằng class đơn sẽ bị đè thành viên thuốc. Khai kèm scope id của màn (ví dụ `#s-pvp .pvtab{border-radius:6px}`) hoặc đưa vào danh sách hệ nút sẵn có trong `ui.css`. Kiểm chứng bằng computed style đối chiếu mẫu thật (`.ttabs`), không chỉ nhìn code.
 
 ## 7. Icon
 
@@ -179,8 +181,8 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 1. Dùng token có sẵn (màu, cỡ chữ, khoảng cách, bo góc), không đặt số lẻ.
 2. Đủ theme sáng **và** tối? Đủ ≤900px?
-3. Vàng chỉ ở `.go`? Nút nghiêng −12°?
-4. Khung cạnh nhau cao bằng nhau?
+3. Vàng chỉ ở `.go`? Nút nghiêng −12° bo 6px? Nút mới đã khai `color` tường minh và bo góc thắng được `.live button` chưa (kiểm computed style, mục 6)?
+4. Khung cạnh nhau cao bằng nhau (`stretch`, không `align-items:start`)? Cột lệch nhau thì cân lại bố cục, không để khung lơ lửng kết thúc giữa chừng?
 5. Thông tin dài đã cất vào icon info, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
 6. Đã tăng `?v=` trong `index.html` và ghi vào `_TEAM_NOTES.md`?
 
