@@ -112,7 +112,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Vị trí:** tấm FRONT / MIDDLE / BACK của game, hình chữ nhật bo góc.
 - **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
 - **Không dùng icon / emoji mặc định trong UI.** Lục trong repo tìm icon thật trước; thiếu icon nào thì **báo người dùng thêm** file `rp-*` vào `Icons/badge/` (mọi file trong `badge/` bắt đầu bằng `rp-`). Icon mới phải thêm vào bảng `MAP` của `js/icons.js`.
-- **Icon phải tương phản được với nền ở cả hai theme.** Icon tông sáng (vd `rp-info.png`) đặt trên nền kính sáng sẽ chìm: ở theme sáng, nút chứa icon đó phải có **đĩa nền mờ + viền mảnh** (chốt 10/12/2026).
+- **Icon phải tương phản được với nền ở cả hai theme.** Icon tông sáng (vd `rp-info.png`) đặt trên nền kính sáng sẽ chìm: ở theme sáng, nút chứa icon đó phải có **đĩa nền mờ + viền mảnh**, và **đĩa phải tương phản với chính glyph của icon** — `rp-info.png` là glyph trắng nên đĩa là navy mờ, đĩa trắng thì glyph vẫn chìm (chốt 10/12/2026, info3).
 - **Không ghi nguồn / credit cho bộ icon RidhonPota.**
 
 ## 8. Nhãn · chú thích · popup
