@@ -2564,3 +2564,4 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 #s-new .nw-tab{transform:skewX(-12deg);border-radius:8px}
 /* new7: mailbox hover tag removed (label under icon already says it); no hover shift */
 #mbx .mbx-tag{display:none!important}
+#mbx a.nw-ic{text-decoration:none}

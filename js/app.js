@@ -3317,7 +3317,7 @@ const decHash=s=>{try{return decodeURIComponent(s)}catch(e){return s}}; // a han
 const zScrOf=a=>{const t=a&&document.getElementById(decHash((a.getAttribute('href')||'').slice(1)));return t&&t.closest('.screen');};
 function zVis(a){if(!a||!a.isConnected)return null;const r=a.getBoundingClientRect();
  return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth?r:null;}
-const zCand=sc=>[...document.querySelectorAll('#home .tile,#dock a,.tb-res a')].filter(a=>zScrOf(a)===sc);
+const zCand=sc=>[...document.querySelectorAll('#home .tile,#dock a,.tb-res a,#mbx a.nw-ic')].filter(a=>zScrOf(a)===sc);
 function zOrigin(sc){const t=ZM.tap&&performance.now()-ZM.tapT<1200&&zScrOf(ZM.tap)===sc?ZM.tap:null;
  // the tapped element's box taken at the moment of the tap = FLIP "First"
  if(t&&ZM.tapR&&ZM.tapR.width>4){ZM.orig[sc.id]=t;return ZM.tapR;}
@@ -5179,13 +5179,13 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
  const mbx=document.getElementById('mbx');
  if(mbx&&!document.getElementById('nwCluster')){const c=document.createElement('span');c.id='nwCluster';c.className='nw-cluster';
-  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: Changelog và lộ trình người mới" title="Changelog · Người mới bắt đầu từ đâu">›</button><span class="nw-more" hidden><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><button type="button" class="rpn nw-ic" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></button></span>`;
+  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: Changelog và lộ trình người mới" title="Changelog · Người mới bắt đầu từ đâu">›</button><span class="nw-more" hidden><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><a class="rpn nw-ic" href="#s-new" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></a></span>`;
   const mb=mbx.querySelector('.mbx-b');if(mb&&!mb.querySelector('.nw-lab')){const l=document.createElement('span');l.className='nw-lab';l.textContent='Góp ý';mb.appendChild(l);}
   mbx.appendChild(c);
   const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
   const setOpen=o=>{more.hidden=!o;arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
   setOpen(LS.get('ba_corner_open',0)===1);
   arrow.addEventListener('click',e=>{e.stopPropagation();setOpen(more.hidden);});
-  more.querySelector('[data-act="new"]').addEventListener('click',e=>{e.stopPropagation();location.hash='#s-new';});
+  
   more.querySelector('[data-act="clog"]').addEventListener('click',e=>{e.stopPropagation();const cl=mbx.querySelector('.mbx-cl');if(cl)cl.click();});}
 }
