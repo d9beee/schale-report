@@ -2511,3 +2511,41 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 
 .scn-cal{overflow:hidden}
 }}
+/* new1 (11/12/2026): newbie roadmap screen + lobby corner cluster. DESIGN: fs scale only, skewed CTA,
+   explicit colors on every new control, glass formula, interactive bits inside .cast get pointer-events. */
+#s-new .nw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#s-new .nw-tab{height:40px;padding:0 18px;border:1px solid var(--line,rgba(21,48,77,.18));border-radius:999px;background:var(--btn-bg,rgba(255,255,255,.6));color:var(--ink);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+#s-new .nw-tab.on{background:var(--sky,#1597f0);border-color:transparent;color:#fff}
+#s-new .nw-steps{display:grid;gap:10px}
+@media(min-width:901px){#s-new .nw-steps{grid-template-columns:1fr 1fr}}
+#s-new .nw-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--lg-bg);backdrop-filter:blur(20px);border:1px solid var(--line,rgba(21,48,77,.14))}
+@media(max-width:900px){#s-new .nw-step{backdrop-filter:blur(14px)}}
+#s-new .nw-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky,#1597f0);color:#fff;font-weight:800;font-size:var(--fs-sm);display:grid;place-items:center}
+#s-new .nw-step.done .nw-num{background:#21b37f}
+#s-new .nw-bd{flex:1;min-width:0}
+#s-new .nw-bd h3{margin:2px 0 4px;font-size:var(--fs-md);color:var(--ink)}
+#s-new .nw-step.done h3{text-decoration:line-through;opacity:.6}
+#s-new .nw-bd p{margin:0 0 10px;font-size:var(--fs-sm);line-height:1.55;color:var(--muted-on-glass,var(--muted))}
+#s-new .nw-go{display:inline-block;height:40px;line-height:40px;padding:0 18px;border-radius:6px;transform:skewX(-12deg);background:var(--ylw,#fde100);color:#15304d;font-size:var(--fs-sm);font-weight:800;text-decoration:none}
+#s-new .nw-go span{display:block;transform:skewX(12deg)}
+#s-new .nw-chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line,rgba(21,48,77,.25));background:transparent;color:#21b37f;font-size:var(--fs-lg);font-weight:900;cursor:pointer}
+#s-new .nw-prog{margin:14px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--muted-on-glass,var(--muted))}
+#mbx .nw-cluster{display:inline-flex;align-items:center;gap:6px;pointer-events:auto}
+#mbx .nw-arrow{width:32px;height:44px;border:0;border-radius:999px;background:var(--lg-bg);backdrop-filter:blur(14px);color:var(--ink);font-size:var(--fs-lg);font-weight:800;cursor:pointer;pointer-events:auto}
+#mbx .nw-more{display:inline-flex;gap:6px}
+#mbx .nw-more[hidden]{display:none!important}
+#mbx .nw-ic{pointer-events:auto;cursor:pointer}
+#mbx .nw-ic img{object-fit:contain}
+#mbx .nw-ic{position:static;width:44px;height:44px;flex:none}
+/* new2: corner cluster icons one size (52px, same as mailbox) */
+#mbx .nw-arrow{width:52px;height:52px;border-radius:50%}
+#mbx .nw-ic{width:52px;height:52px}
+/* new3: labels under corner icons, wider spacing */
+#mbx{gap:14px;align-items:flex-start}
+#mbx .nw-cluster{gap:14px;align-items:flex-start}
+#mbx .nw-more{gap:14px}
+#mbx .mbx-b,#mbx .nw-ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;height:auto}
+#mbx .mbx-b img,#mbx .nw-ic img{width:52px;height:52px;flex:none}
+#mbx .nw-lab{font-size:var(--fs-xs);font-weight:700;color:var(--ink);background:var(--lg-bg);backdrop-filter:blur(14px);border-radius:999px;padding:2px 10px;white-space:nowrap}
+#mbx .nw-arrow{margin-top:4px}
+#mbx,#mbx .nw-cluster,#mbx .nw-more{gap:22px}

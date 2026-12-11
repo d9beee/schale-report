@@ -5140,3 +5140,52 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // start: newest changelog still unread = keep the speaker; already read = mailbox in place (no slide on every visit)
  if(!spk.classList.contains('new'))showMbx(false);
  }catch(e){console.warn('[mbx1]',e);}}
+
+// ===== new1 (11/12/2026): newbie roadmap (#s-new) + lobby corner cluster next to the feedback mailbox.
+// Owner's design: collapsed = feedback mailbox only; the arrow expands to show changelog + roadmap icons.
+// Roadmap: 3 stages, numbered steps linking to existing screens, checkboxes remembered via LS.
+// Fest selector article lives in stage 1 (ticket usable until 15/12/2026 08:59 VN; after that the step
+// stays as history but the deadline line hides itself).
+{const NW=[
+ {n:'Mới bắt đầu',steps:[
+  ['Quay lại lượt hướng dẫn, giữ Shun','Lượt quay x10 hướng dẫn được quay lại tối đa 10 lần và giữ kết quả tốt nhất. Trong 17 học sinh ra mắt, Shun đáng giữ nhất: buff cost đầu trận, lõi PvP, không farm được. Có Shun, hoặc một trong Shun/Aru/Iori, là bắt đầu chơi được — đừng reset tài khoản săn đội hình hoàn hảo.',''],
+  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn','Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. Roster trống: Hanako (Swimsuit) gánh cày ải và AoE, hoặc Rio dùng ngon ngay ở 3 sao. Đã có đội cơ bản hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu — Nagisa (Swimsuit) đứng hạng 1 mức sử dụng raid JP. Muốn quân bài hiếm dài hạn: Aris (Armed) hoặc Kei, khoảng tháng 11/2027 mới rerun. Tránh Wakamo, Shiroko*Terror, Mika (Swimsuit): ít đất raid hoặc tốn UE. Chọn trùng lấy 50 Eligma + 100 Eleph chỉ đáng khi đã có đủ các em trụ cột.',''],
+  ['Giữ Pyroxene, xem banner trước khi chiêu mộ','Học sinh limited lỡ đợt này phải chờ khoảng một năm. Xem ai sắp tới và ai đáng chờ trước khi tiêu đá.','#banners','Xem Banner Global'],
+  ['Dựng một đội đủ vai, đúng màu đạn','Một tank, DPS chủ lực, buffer và healer. Đạn khắc giáp quyết định đội có qua màn hay không.','#tier','Xem mục Học sinh'],
+  ['Nâng tập trung một đội, biết điểm dừng','Dàn trải tài nguyên cho nhiều em là sai lầm tốn kém nhất đầu game. Nâng đội chính tới mốc ổn rồi mới mở rộng.','#ue','Xem Kế hoạch Đầu tư'],
+  ['Ưu tiên việc hằng ngày và sự kiện','Nhiệm vụ, sự kiện và cửa hàng đổi quà cho tài nguyên đều đặn. Đừng bỏ lỡ chỉ vì mải cày map.','#tasks','Xem Nhiệm vụ'],
+  ['Đủ mạnh rồi mới xem cơ chế boss','Raid là đích đến sau khi đội cơ bản đã ổn. Vào sớm chỉ tốn lượt và nản.','#teams','Xem Cơ chế boss']]},
+ {n:'Đã có đội cơ bản',steps:[
+  ['Mở rộng đội theo từng màu đạn','Raid đổi giáp theo mùa. Chuẩn bị DPS cho Explosive, Mystic, Piercing và Sonic thay vì một đội dùng mọi nơi.','#tier','Xem mục Học sinh'],
+  ['Kiểm tra roster, tìm chỗ hổng','Thiếu buffer hay healer ở màu đạn nào thì banner sắp tới là nơi bổ sung, không phải quay theo cảm tính.','#roster','Mở Roster'],
+  ['Đầu tư chiều sâu cho trụ cột raid','Em nào dùng ở nhiều boss thì nâng trước. Mức sử dụng raid cho biết ai là trụ cột thật.','#tier','Xem mức sử dụng'],
+  ['Đọc cơ chế boss mùa này','Đội gợi ý và điểm cần tránh nằm sẵn theo từng boss, đọc trước khi vào đánh.','#teams','Xem Cơ chế boss']]},
+ {n:'Đang đánh raid',steps:[
+  ['Xem đội gợi ý theo boss hiện tại','Đội mẫu theo độ khó, kèm học sinh chìa khóa không thay thế được.','#teams','Xem Cơ chế boss'],
+  ['Đối chiếu mức sử dụng của top JP','Ai đang được dùng thật ở độ khó cao, tránh đầu tư theo tin đồn.','#tier','Xem mức sử dụng'],
+  ['Lên kế hoạch banner dài hạn','Tính Pyroxene tới banner limited quan trọng, tránh hụt đá đúng đợt cần.','#banners','Xem Banner Global'],
+  ['PvP khi đã ổn định raid','Meta PvP đổi theo mùa, chỉ nên đầu tư riêng khi đội raid đã xong.','#pvp','Xem PvP']]}];
+ const tabs=document.getElementById('nwTabs'),box=document.getElementById('nwSteps'),prog=document.getElementById('nwProg');
+ if(tabs&&box){let stage=LS.get('ba_new_stage',0);if(!(stage>=0&&stage<NW.length))stage=0;
+  const done=LS.get('ba_new_done',{});
+  const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}">${d.n}</button>`).join('');
+   const d=NW[stage];let dn=0;
+   box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,ok=!!done[k];if(ok)dn++;
+    return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<a class="nw-go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}">${ok?'✓':''}</button></div>`}).join('');
+   prog.textContent=dn===d.steps.length?'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.':`Đã xong ${dn}/${d.steps.length} bước ở giai đoạn này.`;
+   tabs.querySelectorAll('.nw-tab').forEach(b=>b.onclick=()=>{stage=+b.dataset.i;LS.set('ba_new_stage',stage);render();});
+   box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();});};
+  render();}
+ // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
+ const mbx=document.getElementById('mbx');
+ if(mbx&&!document.getElementById('nwCluster')){const c=document.createElement('span');c.id='nwCluster';c.className='nw-cluster';
+  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: Changelog và lộ trình người mới" title="Changelog · Người mới bắt đầu từ đâu">›</button><span class="nw-more" hidden><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><button type="button" class="rpn nw-ic" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></button></span>`;
+  const mb=mbx.querySelector('.mbx-b');if(mb&&!mb.querySelector('.nw-lab')){const l=document.createElement('span');l.className='nw-lab';l.textContent='Góp ý';mb.appendChild(l);}
+  mbx.appendChild(c);
+  const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
+  const setOpen=o=>{more.hidden=!o;arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
+  setOpen(LS.get('ba_corner_open',0)===1);
+  arrow.addEventListener('click',e=>{e.stopPropagation();setOpen(more.hidden);});
+  more.querySelector('[data-act="new"]').addEventListener('click',e=>{e.stopPropagation();location.hash='#s-new';});
+  more.querySelector('[data-act="clog"]').addEventListener('click',e=>{e.stopPropagation();const cl=mbx.querySelector('.mbx-cl');if(cl)cl.click();});}
+}
