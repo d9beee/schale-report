@@ -5107,7 +5107,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const side=()=>{const r=b.getBoundingClientRect();w.classList.toggle('lt',r.left+r.width/2>innerWidth/2);w.classList.toggle('up',r.top+r.height/2>innerHeight/2);};
  const SH=[{transform:'rotate(0)'},{transform:'rotate(-14deg) translateY(-2px)'},{transform:'rotate(11deg)'},{transform:'rotate(-9deg) translateY(-1px)'},
   {transform:'rotate(6deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}];
- const shake=n=>{if(calm()||w.hidden)return;b.animate(SH,{duration:700,iterations:n||1,easing:'ease-in-out'});};
+ const shake=n=>{if(calm()||w.hidden||b.matches(':hover'))return;b.animate(SH,{duration:700,iterations:n||1,easing:'ease-in-out'});};
  let tt=0;const tagOn=ms=>{side();w.classList.add('tag');clearTimeout(tt);if(ms)tt=setTimeout(()=>w.classList.remove('tag'),ms);},
   tagOff=()=>{clearTimeout(tt);w.classList.remove('tag');};
  const KO='ba_mbx_open';let opened=false;try{opened=localStorage.getItem(KO)==='1';}catch(_){}
@@ -5132,7 +5132,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   if(!opened){opened=true;try{localStorage.setItem(KO,'1');}catch(_){}}});
  go.addEventListener('click',()=>closePop());
  w.querySelector('.mbx-cl').addEventListener('click',e=>{e.stopPropagation();closePop();w.hidden=true;spk.style.display='';spk.click();});
- b.addEventListener('mouseenter',()=>{if(pop.hidden)tagOn(0);});b.addEventListener('mouseleave',tagOff);
+ b.addEventListener('mouseenter',()=>{});b.addEventListener('mouseleave',tagOff);
  b.addEventListener('focus',()=>{if(pop.hidden)tagOn(0);});b.addEventListener('blur',tagOff);
  document.addEventListener('click',e=>{if(!w.contains(e.target))closePop();});
  addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
