@@ -2,6 +2,9 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 11/12/2026 · shimiko1: cập nhật câu Shimiko (Magical) sau ra mắt JP, giữ chưa xếp
+- Sensei chốt cập nhật câu chữ ngay, giữ tier "chưa xếp". Research 11/12: JP ra mắt 09/12/2026, banner tới 23/12, thường trực (gamer/gamewith); kit YuzuTrends/SchaleDB (EX 4 cost 1.127% Explosive diện tròn, NS -16,8% kháng Crit DMG đồng đội quanh mình để tự +54,6% ATK, thêm sát thương địch cỡ trung); đánh giá nhanh đội Kamigame qua salinabo: DPS Explosive AoE đơn giản, đất dụng chính JFD Breakthrough, có thể Kaiten phase 1/Gregorio; ý kiến cộng đồng cần UE4 mới phát huy; wikiru đã có đội JFD Breakthrough dùng Shimiko (Magical) ☆4. Chưa thấy trang điểm Game8/Kamigame riêng cho bản Magical, chưa có dữ liệu raid (Kaiten GA JP mở 16/12) nên KHÔNG gán tier/verdict. Chỉ sửa câu trong `BAN` + comment nguồn; changelog cũ giữ nguyên. Khóa cache `d=20261211-shimiko1`, đuôi `-shimiko1`. Xét lại tier sau 16/12.
+
 ## 11/12/2026 · gearfont1: chữ chọn tier gear đậm rõ (góp ý hòm thư 20:48)
 - Người dùng báo phần chọn tier gear ở Roster chữ quá mờ (máy tính). Nguyên nhân: nhãn ô gear (Hat/Badge/Watch) dùng `--muted` 11.5px/700 trên nền kính nhuộm cam, ô chọn nền kính trong `--btn-bg`. Sửa trong khối gr1 `css/ui.css`: nhãn + ô chọn gear dùng `color:var(--ink)`, đậm 800; ô chọn nền đặc `var(--paper)`, viền cam `#e07b12` 55%. Không đụng nhóm Skill. Kiểm chứng Chromium 1440×900 + 430×932 + 412×915, hai theme: computed color sáng `rgb(21,48,77)` trên trắng, tối `rgb(231,233,251)` trên `rgb(24,26,46)`, 13px/800. Khóa cache `d=20261211-gearfont1` (ui.css).
 
