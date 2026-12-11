@@ -2002,8 +2002,9 @@ body.tos-lock{overflow:hidden}
 @media (max-width:900px){#rlist .rr .rsk{grid-template-columns:minmax(0,1fr)}}
 #rlist .rr .rgl{flex:none;min-width:48px;box-sizing:border-box;text-align:center;font-style:normal;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;
  padding:2px 8px;border-radius:var(--r-pill);color:#fff;line-height:1.4;background:var(--gc)}
-#rlist .rr .rg-gr label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
-#rlist .rr .rg-gr select{min-width:54px}
+#rlist .rr .rg-gr label{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:var(--ink);white-space:nowrap}
+/* gearfont1 (11/12/2026, mailbox feedback): gear tier picker text was too faint — full ink, bolder, solid paper select */
+#rlist .rr .rg-gr select{min-width:54px;font-weight:800;color:var(--ink);background:var(--paper);border-color:color-mix(in srgb,#e07b12 55%,transparent)}
 /* inv2 (08/12/2026): "Kế hoạch Đầu tư" in one compact box (#invest, built by app.js inv2; owner dislikes long pages).
    Header + Eligma box, slanted tabs UE / Skill / Gear, filter chips, one summary line, a list that scrolls inside the box
    (never a horizontal scrollbar), a "đạt mốc" line, the old UE sections folded in "Xem thêm", and the detail window.

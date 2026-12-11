@@ -2,6 +2,9 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 11/12/2026 · gearfont1: chữ chọn tier gear đậm rõ (góp ý hòm thư 20:48)
+- Người dùng báo phần chọn tier gear ở Roster chữ quá mờ (máy tính). Nguyên nhân: nhãn ô gear (Hat/Badge/Watch) dùng `--muted` 11.5px/700 trên nền kính nhuộm cam, ô chọn nền kính trong `--btn-bg`. Sửa trong khối gr1 `css/ui.css`: nhãn + ô chọn gear dùng `color:var(--ink)`, đậm 800; ô chọn nền đặc `var(--paper)`, viền cam `#e07b12` 55%. Không đụng nhóm Skill. Kiểm chứng Chromium 1440×900 + 430×932 + 412×915, hai theme: computed color sáng `rgb(21,48,77)` trên trắng, tối `rgb(231,233,251)` trên `rgb(24,26,46)`, 13px/800. Khóa cache `d=20261211-gearfont1` (ui.css).
+
 ## 11/12/2026 · audit1: rà code thừa/lỗi/tối ưu trên HEAD b3e2759 (code đã chứa scan52)
 - Lỗi đã sửa: guard `BAN` rỗng ở `fillShell` + status Sora (lịch banner cạn là crash toàn trang lúc nạp, `renderBan` đã guard từ trước); guard `LV.raids`/`LV.banners` như `LV.jfd`; thêm meta `theme-color` (script head + `setThm` ghi vào meta không tồn tại từ trước); `awGuard` tự gỡ listener (audio pool dùng chung, trước đây rò theo số câu thoại); helper `decHash` bọc `decodeURIComponent` ở 5 chỗ (hash `#%` giết `route()`).
 - Xóa code chết: `pcA`/`pcD` + CSS `.pc*`, `banPrune` lặp 3 dòng, key `ba_test` không xóa (thêm `LS.del`), ~120 selector CSS chết (boss/guide/PvP cũ, `.uhot`, `.duo`, `.pmeta`…) giảm ~8,3 KB, rule trùng (`.sec-head h2` sớm, `pyroSway` 38–52°, khối `.apop:has(.bxpop)` ≤900px trùng, `--cy2`). **Bẫy: class sinh động (`.d1–.d7`, `.p1–.p3`, `.spine-player*`, `.bxmtx`) grep thường tưởng chết — đã loại trừ thủ công, đừng xóa.**
