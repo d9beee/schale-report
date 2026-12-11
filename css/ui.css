@@ -2501,6 +2501,9 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 .scn-row input{width:52px;min-height:36px;font-size:16px;color:var(--ink);background:var(--bg);
  border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
 #scnApply{margin-top:var(--s3)}
+#scnExport{margin-top:var(--s3);margin-left:10px;color:var(--ink);background:var(--btn);
+ border:1px solid var(--line);border-radius:6px;transform:skewX(-12deg);
+ padding:10px 18px;font-weight:700;cursor:pointer}
 @media (max-width:900px){
  #apop:has(.scnpop) .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
  .scn-row input{min-height:44px}
@@ -2519,5 +2522,14 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 .scn-box span{position:absolute;top:-22px;left:0;font-size:var(--fs-xs);font-weight:700;color:var(--ink);line-height:1}
 .scn-box i{position:absolute;right:-8px;bottom:-8px;width:18px;height:18px;border-radius:50%;background:var(--ylw);cursor:nwse-resize}
 .scn-calbtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.scn-calbtns button{color:var(--ink)}
+.scn-calbtns button{color:var(--ink);background:var(--btn);border:1px solid var(--line);
+ border-radius:6px;transform:skewX(-12deg);padding:10px 18px;font-weight:700;cursor:pointer}
+.scn-calbtns button.go{background:var(--ylw);color:#15304d;border-color:transparent}
 #scnTime{width:100%;margin-top:8px}
+
+.scn-box[data-gb],.scn-box[data-mb],.scn-box[data-cb]{transform:skewX(-12deg);border-radius:10px}
+.scn-cal.zoom{transform:scale(1.8);cursor:grab}
+.scn-cal.zoom .scn-box i{width:8px;height:8px}
+.scn-cal.zoom .scn-box span{font-size:7px}
+
+.scn-cal{overflow:hidden}

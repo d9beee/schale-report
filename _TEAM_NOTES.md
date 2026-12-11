@@ -2,6 +2,77 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 11/12/2026 · scan52: bỏ phiếu ZNCC badge, tách T8/T9/T10 bằng hình học, gear level lấy median khung nét
+- Chẩn đoán từ dữ liệu kiểm scan51: gear desktop đúng 82,7% (124/150), iPhone 55,3% (73/132); riêng argmax ZNCC của badge đúng **0/150** slot desktop. Kết luận: badge trắng-nền không thể là tín hiệu chính, lỗi T9→T10 (×8) và T9→T8 (×5) đều do gear level bị đọc thành 70/60 trên khung mờ.
+- Bỏ hẳn phiếu ZNCC badge khỏi điểm tier (vẫn giữ `bz`/`bp` để xuất dữ liệu kiểm). Thay bằng hình học trên pill: đếm **số cụm mực** theo cột (`lastBadgeGlyph`) — "T8"/"T9" cho 2 cụm, "T10" cho 3 cụm; ≥3 cụm cộng điểm T10, đúng 2 cụm thì trừ T10. Ngưỡng "T10 phải rộng" (scan51) giờ chỉ là điều kiện phụ.
+- `glMedian(a,q)`: gear level chốt theo **median các khung nét**, không theo túi phiếu. Mỗi slot giữ tối đa 12 lần đọc `pixLevel` kèm `sharpOf()` (năng lượng cạnh của crop 3×); chỉ giữ các lần đọc ≥70% độ nét cao nhất, rồi median + luật đa số ±5. Một khung mờ đọc "70" không còn tự chiếm tier.
+- Bỏ auto-lock T8+ chỉ từ gear level (luật cũ `<10` → `<=7`): T8/T9/T10 phải có 2/3 tín hiệu đồng thuận, hoặc thắng điểm rõ, hoặc thành chip rà soát. T10 vẫn cần badge/icon/cụm mực xác nhận.
+- Sửa lỗi tiềm ẩn `cur.gu[i].length` khi `gu` là `null`; calibration trong cùng video chỉ được đổi tier khi tier đó nằm trong danh sách ứng viên đã nghi ngờ.
+- **Bẫy**: `text-indent` của read tool thêm 1 space — luôn đo indent thật bằng raw read trước khi edit. Khóa cache `d=20261211-scan52`, đuôi `-scan52`.
+
+## 11/12/2026 · scan51: dò khung tự động, chuẩn hóa huy hiệu, gộp cấp/badge/icon, nhớ khung theo tỉ lệ
+- Triển khai đủ 6 trụ cột: (1) `detectAnchor(vid)` phát hiện hàng cyan huy hiệu → tính tỉ lệ/xoay/dịch 10 nhóm khung không cần kéo thủ công, nút "Tự dò khung" gọi thẳng; (2) chuẩn hóa huy hiệu qua `featMap` đảo mực trắng nền → trích đặc trưng sáng, ZNCC đúng cực tính; (3) bỏ phiếu ba tín hiệu (cấp gear/badge/icon), tỉa cây ứng viên theo trần cấp học sinh + tier cao trước, T10 không tự khóa qua cấp gear; (4) `bondMaskRect(IB)` tính vùng che tách khỏi slot 3, bắt đầu `IB.x+IB.w*1.15` rộng `.95*IB.w`; (5) `ba_boxes51` nhớ 10 nhóm khung riêng mỗi tỉ lệ màn, khóa `(W/H).toFixed(2)`; (6) worker Tesseract dùng lại + badge samples từ IndexedDB chỉ load một lần, `gearDigit` đọc BADGEBOX không phải LVBOX, sửa cú pháp `const pattMap→const patch=featMap`. Khóa cache `d=20261211-scan51`, đuôi `-scan51`.
+
+## 11/12/2026 · scan46: khung Tên/Lv HS/Skill/UE + đọc theo tọa độ gốc video
+- Sensei báo video iPhone vẫn không quét được cả hai định dạng và đề xuất thêm khung tên, Lv, skill, UE. Đúng bệnh: chỉ gear có khung kéo, tên/Lv/skill/UE vẫn tọa độ cố định desktop; chuẩn hóa cắt giữa scan45 còn làm lệch hệ tọa độ khung kéo. Nay thêm 4 khung Tên, Lv HS, Skill (chia đều 4 ô), UE; đọc thẳng theo tọa độ gốc video, bỏ chuẩn hóa. Khóa cache `d=20261211-scan46`, đuôi nối `-scan46`.
+
+## 11/12/2026 · scan45: chuẩn hóa mọi tỉ lệ video về 2560×1440
+- Sensei báo video iPhone không quét được cả MOV lẫn MP4: MOV mang metadata dọc 1290×2796, MP4 ngang 2796×1290 tỉ lệ 2,17 khác desktop 1,78 nên mọi tọa độ lệch. Nay mỗi khung hình được vẽ vào canvas chuẩn 2560×1440 cắt giữa trước khi đọc, mọi vùng đọc dùng không gian chuẩn này. Khóa cache `d=20261211-scan45`, đuôi nối `-scan45`.
+
+## 11/12/2026 · scan43: Shiroko*Terror không còn quét thành Shiroko
+- Sensei báo Shiroko*Terror bị nhận thành Shiroko: bộ khớp tên xóa ký tự `*` nên mất phần phân biệt. Nay giữ `*` khi chuẩn hóa tên OCR. Khóa cache `d=20261211-scan43`, đuôi nối `-scan43`.
+
+## 11/12/2026 · scan41: xuất dữ liệu kiểm (giai đoạn 0 kế hoạch bàn giao)
+- Theo kế hoạch bàn giao scanner gear: bảng rà soát thêm nút “Xuất dữ liệu kiểm”, tải JSON gồm thông tin video, đáp án sau sửa, kết quả scanner trước sửa, ứng viên và điểm tín hiệu từng em. Dữ liệu chỉ tải về máy user, không gửi đi đâu. Khóa cache `d=20261211-scan41`, đuôi nối `-scan41`.
+
+## 11/12/2026 · scan40: tô xám che bond gear lên canvas + trần cấp học sinh
+- Theo tư vấn ngoài Sensei mang về: vùng che nay tô trực tiếp màu xám trung tính `#9ea4ab` lên mọi vùng cắt đọc trước khi OCR/so mẫu, thay vì chỉ bỏ tín hiệu theo chồng lấp khung. Thêm ràng buộc cấp học sinh: tier cao có trần cấp vượt cấp học sinh bị loại. Khóa cache `d=20261211-scan40`, đuôi nối `-scan40`.
+
+## 11/12/2026 · scan38: khung Crop gear nghiêng + phóng to đặt khung
+- Khung Crop gear nghiêng hình bình hành như khung G và khung che. Màn đặt khung thêm nút “Phóng to đặt khung” phóng vùng gear 1,8× để kéo G1–G3 sát nhất, bấm lại để thu nhỏ. Khóa cache `d=20261211-scan38`, đuôi nối `-scan38`.
+
+## 11/12/2026 · scan35: khung khóa vùng hình bình hành theo viền thẻ gear
+- Sensei gửi ảnh khung thẻ gear và yêu cầu vùng khóa đúng hình viền khung nghiêng. Các khung đặt vùng (T, Lv, G, Crop gear, Che bond gear) nay cắt hình bình hành bằng `clip-path` nghiêng theo thẻ, ôm sát ô gear hơn khung chữ nhật. Khóa cache `d=20261211-scan35`, đuôi nối `-scan35`.
+
+## 11/12/2026 · scan33: vùng che cấm quét mọi tín hiệu
+- Sensei báo che rồi vẫn quét vào: scan32 chỉ bỏ tín hiệu icon. Nay ô nào có tâm khung T, Lv hoặc G nằm trong vùng che thì bỏ qua toàn bộ tín hiệu của ô đó — cấp, huy hiệu, chữ số, icon. Khóa cache `d=20261211-scan33`, đuôi nối `-scan33`.
+
+## 11/12/2026 · scan32: vùng che bond gear, cấm quét
+- Ý của Sensei: màn đặt khung thêm khung đen “Che bond gear” kéo/đổi cỡ (nhớ qua `ba_maskbox`); ô gear nào tâm khung icon nằm trong vùng che thì bỏ tín hiệu icon của ô đó, tránh bond gear T2 lọt vào kết quả như trường hợp Eimi. Khóa cache `d=20261211-scan32`, đuôi nối `-scan32`.
+
+## 11/12/2026 · scan30: user tự crop vùng gear cho bản thứ hai
+- Theo hẹn trưa nay: màn đặt khung thêm khung lớn “Crop gear” kéo/đổi cỡ ôm vùng gear của bản video thứ hai (nhớ qua `ba_cropbox`), khung xem phóng to khi quét dùng đúng vùng user crop. Gỡ luật scan29 chốt thẳng T8+ theo cấp đúng trần vì Sensei test sai nhiều hơn, quay về bỏ phiếu 2/3. Khóa cache `d=20261211-scan30`, đuôi nối `-scan30`.
+
+## 11/12/2026 · scan29: phân xử cặp T8/T9/T10 bằng cấp đúng trần
+- Sensei báo sai số còn lại chỉ quanh T8/T9 và T9/T10. Trần cấp của ba tier này là 60/65/70 cách xa nhau, nên cấp gear nhất quán bằng đúng trần từ T8 trở lên chốt thẳng, không qua bỏ phiếu. OCR vùng gear phóng to chỉ nhận chữ số, bỏ chữ Lv. khỏi danh sách ký tự. Khóa cache `d=20261210-scan29`, đuôi nối `-scan29`.
+
+## 11/12/2026 · scan28: hiện khung vùng gear phóng to khi quét
+- Sensei hỏi sao không thấy video crop thứ hai: bản cắt phóng to trước đây chỉ chạy ngầm trong canvas. Nay hiện khung xem trực tiếp vùng gear phóng to ngay dưới thanh tiến trình trong lúc quét. Khóa cache `d=20261210-scan28`, đuôi nối `-scan28`.
+
+## 11/12/2026 · scan27: bản thứ hai cắt vùng gear phóng to đọc song song
+- Ý của Sensei: cùng video chạy hai bản cùng lúc, bản toàn màn hình lấy tên/skill/cấp/gear, bản thứ hai cắt hẹp quanh gear phóng to đọc lại. Triển khai: mỗi khung ổn định, vùng Lv. từng ô được cắt riêng phóng 3× và OCR lại, bỏ phiếu chung với lần đọc toàn màn hình; đối chiếu qua bỏ phiếu cấp + huy hiệu + icon như cũ. Khóa cache `d=20261210-scan27`, đuôi nối `-scan27`.
+
+## 11/12/2026 · scan26: quay về bỏ phiếu 2/3
+- Sensei test scan25 đối chiếu 3/3: sai số nhiều hơn, yêu cầu về lại cái cũ. Khôi phục bỏ phiếu 2/3 của scan24, giữ nguyên chín khung khóa vùng. Khóa cache `d=20261210-scan26`, đuôi nối `-scan26`.
+
+## 11/12/2026 · scan25: đối chiếu 3/3 mới chốt số
+- Sensei đánh giá scanner hôm nay 8/10, hỏi buộc đối chiếu 3/3 thì sao. Triển khai: cấp gear đúng trần + huy hiệu + icon phải cùng chỉ một tier mới chốt lặng; thiếu nhất trí thì ô bị đánh dấu chưa chắc, hiện nút ứng viên gồm đáp án của từng tín hiệu để user chọn, giá trị điền sẵn là đáp án gộp điểm cao nhất. Đánh đổi: ít sai lặng hơn, nhiều ô phải rà soát tay hơn. Khóa cache `d=20261210-scan25`, đuôi nối `-scan25`.
+
+## 11/12/2026 · scan24: khóa vùng hình gear, ba tín hiệu đối chiếu
+- Ý của Sensei: màn đặt khung thêm 3 khung G1–G3 ôm hình món gear (nhớ qua `ba_iconbox`), so khớp icon cắt đúng trong khung đã neo. Cả ba tín hiệu — cấp gear, huy hiệu, icon — giờ đều đọc trong vùng user khóa và bỏ phiếu 2/3 đối chiếu lẫn nhau. Khóa cache `d=20261210-scan24`, đuôi nối `-scan24`.
+
+## 11/12/2026 · scan23: khóa vùng Lv. của 3 ô gear
+- Ý của Sensei: màn đặt khung thêm 3 khung Lv1–Lv3 kéo/đổi cỡ ôm đúng chữ Lv. của 3 ô gear (nhớ qua `ba_lvbox`), OCR cấp gear cắt đúng trong khung đã neo thay tọa độ tự động. Khóa cache `d=20261210-scan23`, đuôi nối `-scan23`.
+
+## 11/12/2026 · scan22: ba tín hiệu bỏ phiếu 2/3
+- Ý của Sensei: soi cả ba cùng lúc. Cấp gear đúng trần, chữ số huy hiệu và icon gear mỗi tín hiệu một phiếu; tier nào được từ 2 phiếu chốt ngay. Không ai đủ 2 phiếu thì cấp đúng trần (trừ T10) vẫn chốt như scan20, còn lại gộp điểm + nút ứng viên. Khóa cache `d=20261210-scan22`, đuôi nối `-scan22`.
+
+## 11/12/2026 · scan21: T10 cần huy hiệu hoặc icon đồng ý
+- Sensei test scan20: có cải thiện nhưng lỗi đổi chiều, món T9 bị nhận thành T10. Nguyên nhân: OCR cấp gear đọc oan 70 là lỗi đã biết. Sửa: chốt tier bằng cấp đúng trần vẫn giữ, riêng T10 phải có huy hiệu hoặc icon gear cùng chỉ T10 mới chốt, không thì quay về gộp tín hiệu. Khóa cache `d=20261210-scan21`, đuôi nối `-scan21`.
+
+## 11/12/2026 · scan20: cấp gear đúng trần thì chốt tier
+- Ý của Sensei: đối chiếu cấp gear với trần tier (T1=10, T2=20, T3=30, T4=40, T5=45, T6=50, T7=55, T8=60, T9=65, T10=70), không nhận ngưỡng dưới. Triển khai: cấp gear nhất quán ≥2 khung và bằng đúng trần một tier thì chốt tier đó, chỉ bị ghi đè khi cả chữ số huy hiệu lẫn icon gear cùng chỉ sang tier khác; cấp vượt trần loại cứng như scan14; gear chưa tối đa quay về gộp tín hiệu + nút ứng viên. Khóa cache `d=20261210-scan20`, đuôi nối `-scan20`.
+
 ## Chốt ngày 10–11/12/2026 (Muse chốt cuối)
 - **Đã xong và chờ Sensei chép/push:** pvp1 xây lại mục PvP (tab Meta/Đội gợi ý/Luật & mùa tới, vừa một màn), pvpwatch workflow canh mùa PvP + cron soạn nháp S12 (chạy 12/12), ban3 đánh giá Kisaki/Shiroko (Swimsuit)/Reijo, bio1 BIO đủ 282/282, why2 “Vì sao mạnh” 32 em SS/S/A (còn 96 em không tier đợt 3), scanner roster từ video scan1→scan19.
 - **Scanner — trạng thái chốt:** đọc gear bằng gộp tín hiệu icon trang bị (90 icon `Icons/gear/`, T10 từ bluearchive.wiki) + huy hiệu T1–T10 (`Icons/badge-tier/`, Sensei chụp) + chữ số + cấp gear loại cứng; neo 3 khung huy hiệu kéo tay; học từ lần sửa trong trình duyệt (`ba_badgelearn`); tự hiệu chỉnh nội video. Đo tốt nhất 12/15 ô gear đúng trên video desktop Sensei; lỗi còn lại dồn ở ô 3 em bond gear (danh sách 63 em trong `data/gear-cat.js`, icon bond gear đủ 63 file `Icons/bond-gear/`). **Bẫy:** ZNCC huy hiệu quyết chính tụt 6/15 (mẫu nền trắng vs viên thuốc tối trong video); loại trừ icon ô 3 bond gear làm mất tín hiệu phân biệt; cộng trọng số khiến icon nhiễu át huy hiệu đúng. Sensei tạm dừng vòng cải thiện scanner khuya 11/12 sau nhiều vòng thử không nhích trên máy thật. Tham khảo ngoài: Joe chỉ quét kho đồ, không quét gear đang đeo; công cụ đọc gear đang đeo duy nhất là phần mềm desktop Python/RapidOCR.

@@ -223,6 +223,21 @@ const WHY={
 // saved progress (this browser only): UE overrides the player marked in the growth popup
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+// scan51: badge-learning shifted from localStorage to IndexedDB. Patches are large numeric arrays and
+// localStorage re-parsed the whole blob on every read; IndexedDB stores them keyed by tier without
+// stringifying the rest. `ba_badgelearn` (scan17) migrates in once, then the old key is dropped.
+const IDB=(()=>{let dp=null;
+ const open=()=>dp||(dp=new Promise((res,rej)=>{try{const r=indexedDB.open('schale_badge',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('learn'))d.createObjectStore('learn');};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));
+ const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{
+  let tx;try{tx=db.transaction('learn',mode);}catch(e){rej(e);return;}
+  const st=tx.objectStore('learn');const q=fn(st);
+  tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error);}));
+ return {async get(k){try{return await run('readonly',st=>st.get(k));}catch(e){return null;}},
+  async set(k,v){try{await run('readwrite',st=>st.put(v,k));return true;}catch(e){return false;}},
+  async all(){try{return await run('readonly',st=>st.getAll());}catch(e){return null;}}};
+})();
 const UEX=LS.get('ba_ue',{});
 // roster base, chosen once on the first visit (popup in the ROSTER block): 'demo' = the owner's roster written in this code,
 // 'empty' = nobody owned and no UE until the visitor marks them. A browser that already saved roster / UE edits = 'demo', never asked.
@@ -2198,13 +2213,30 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  // in an editable review table before anything is applied. Crop boxes are relative to the frame, tuned on
  // a 2560x1440 recording of the Global client (English UI).
  const SCAN={busy:false,stop:false};
+ // scan51: one Tesseract worker per page (created on first scan, reused after) and badge samples
+ // loaded once from IndexedDB. Rebuilding both per scan was the main mobile timeout.
+ let OCR_WORKER=null;
+ const badgeLearn={};
+ const workerGet=async()=>{if(OCR_WORKER)return OCR_WORKER;
+  await scanLoad();
+  OCR_WORKER=await Tesseract.createWorker('eng',1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_fast'});
+  return OCR_WORKER;};
+ // pull 2-D arrays of learned patches; migrate the old localStorage blob once, then drop it.
+ const loadBadgeLearn=async()=>{
+  let migrated=false;
+  try{const old=LS.get('ba_badgelearn',null);
+   if(old&&typeof old==='object'){for(const t in old)if(Array.isArray(old[t]))
+    await IDB.set(+t,old[t].map(a=>[...a]));migrated=true;}}catch(e){}
+  for(let t=1;t<=10;t++){const a=await IDB.get(t);badgeLearn[t]=Array.isArray(a)?a:[];}
+  if(migrated)try{localStorage.removeItem('ba_badgelearn');}catch(e){}};
  const scanBtn=document.getElementById('rscan');
  if(scanBtn)scanBtn.addEventListener('click',()=>{
   apOpen(`<div class="scnpop">
    <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi</small><h4 id="apT">Quét video quay màn hình</h4></div></div>
    <p class="scn-note">Quay màn hình game ở chế độ ngang, mở màn hình chi tiết một học sinh rồi vuốt qua từng em, <b>dừng khoảng 1 giây ở mỗi em</b>. Trang tự đọc tên, level, sao, cấp kỹ năng, UE và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Đọc xong bạn rà soát, sửa chỗ sai rồi mới áp dụng.</p>
    <label class="scn-file"><input type="file" id="scnFile" accept="video/*" hidden><span>Chọn video…</span></label>
-   <div class="scn-prog" id="scnProg" hidden><div class="scn-bar"><i id="scnBar"></i></div><p id="scnMsg" role="status"></p></div>
+   <div class="scn-prog" id="scnProg" hidden><div class="scn-bar"><i id="scnBar"></i></div><p id="scnMsg" role="status"></p>
+   <canvas id="scnZoom" width="720" height="180" style="width:100%;border-radius:8px;display:block;margin-top:8px" aria-label="Vùng gear phóng to đang đọc"></canvas></div>
    <div id="scnOut"></div>
   </div>`,scanBtn);
   document.getElementById('scnFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanCalGear(f);});
@@ -2214,7 +2246,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   s.onload=res;s.onerror=()=>rej(new Error('cdn'));document.head.append(s);});
  // fuzzy name match against the roster list (OCR truncates long names, e.g. "Shun (Sma")
  const scanMatch=raw=>{
-  const t=raw.replace(/[^A-Za-z() ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  const t=raw.replace(/[^A-Za-z()* ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
   if(t.length<3)return null;
   let best=null,bs=0;
   for(const [n] of RALL){const m=n.toLowerCase();
@@ -2237,8 +2269,9 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  // alpha-masked NCC of the slot crop against the 10 icons of one category; returns {tier:score}
  const gearIconMatch=(vid,W,H,slot,cat,cv,cx)=>{
   const cw=70;
-  const gx=GEARBOX?GEARBOX.x+slot*GEARBOX.w/3:.515+slot*.073;
-  const gy=GEARBOX?GEARBOX.y:.750,gw=GEARBOX?GEARBOX.w/3:.078,gh=GEARBOX?GEARBOX.h:.170;
+  const IB=ICONBOX&&ICONBOX[slot];
+  const gx=IB?IB.x:.515+slot*.073;
+  const gy=IB?IB.y:.750,gw=IB?IB.w:.078,gh=IB?IB.h:.170;
   cv.width=cw;cv.height=cw;cx.drawImage(vid,gx*W,gy*H,gw*W,gh*H,0,0,cw,cw);
   const cell=cx.getImageData(0,0,cw,cw).data,scores={};
   const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
@@ -2270,48 +2303,164 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
 
  // scan10: one draggable frame over the three gear slots only. The user anchors the gear
  // row once, icon matching then runs inside that exact region instead of guessed ratios.
- let GEARBOX=null,BADGEBOX=null;
+ let GEARBOX=null,BADGEBOX=null,LVBOX=null,ICONBOX=null,CROPBOX=null,MASKBOX=null,NAMEBOX=null,SKILLBOX=null,UEBOX=null,STULVBOX=null,YSTARBOX=null,BSTARBOX=null;
  function scanCalGear(file){
   const out=document.getElementById('scnOut');if(!out){scanRun(file);return;}
   const url=URL.createObjectURL(file);
-  out.innerHTML=`<p class="scn-hint">Kéo 3 khung nhỏ ôm đúng 3 huy hiệu T của 3 ô gear, kéo góc dưới-phải để đổi cỡ. Khung ôm càng sát huy hiệu, đọc tier càng chuẩn.</p>
+  out.innerHTML=`<p class="scn-hint">Bấm <b>Tự dò khung</b> để trang tự tìm vị trí ô gear trên mọi tỉ lệ màn hình (máy tính, iPhone, Android); chỉ khi tự dò lệch mới kéo khung thủ công: Tên, Lv HS, Skill, UE; 3 khung T ôm huy hiệu tier, 3 khung Lv ôm chữ Lv. và 3 khung G ôm hình món gear, kéo góc dưới-phải để đổi cỡ. Ba tín hiệu đối chiếu lẫn nhau nên khung ôm càng sát, đọc càng chuẩn.</p>
    <div class="scn-cal"><video id="scnVid" src="${url}" muted playsinline></video>
-   ${[0,1,2].map(i=>`<div class="scn-box" data-bb="${i}"><span>T${i+1}</span><i></i></div>`).join('')}</div>
+   ${[0,1,2].map(i=>`<div class="scn-box" data-bb="${i}"><span>T${i+1}</span><i></i></div>`).join('')}
+   ${[0,1,2].map(i=>`<div class="scn-box" data-lb="${i}"><span>Lv${i+1}</span><i></i></div>`).join('')}
+   ${[0,1,2].map(i=>`<div class="scn-box" data-gb="${i}"><span>G${i+1}</span><i></i></div>`).join('')}
+   <div class="scn-box" data-cb="0" style="border:3px dashed #ff5a8a;background:rgba(255,90,138,.06);z-index:1"><span style="top:2px;left:6px;color:#ff5a8a">Crop gear</span><i style="background:#ff5a8a"></i></div>
+   <div class="scn-box" data-nb="0" style="border-color:#7c5cff"><span style="color:#7c5cff">Tên</span><i></i></div>
+   <div class="scn-box" data-vb="0" style="border-color:#7c5cff"><span style="color:#7c5cff">Lv HS</span><i></i></div>
+   <div class="scn-box" data-sb="0" style="border-color:#00a3a3"><span style="color:#00a3a3">Skill</span><i></i></div>
+   <div class="scn-box" data-ub="0" style="border-color:#00a3a3"><span style="color:#00a3a3">UE</span><i></i></div>
+   <div class="scn-box" data-yb="0" style="border-color:#e6a700"><span style="color:#e6a700">Sao vàng</span><i></i></div>
+   <div class="scn-box" data-xb="0" style="border-color:#2d69f6"><span style="color:#2d69f6">Sao xanh</span><i></i></div>
+   <div class="scn-box" data-mb="0" style="border:3px solid #222;background:rgba(0,0,0,.45);z-index:2"><span style="top:2px;left:6px;color:#fff">Che bond gear</span><i style="background:#222"></i></div></div>
    <input type="range" id="scnTime" min="0" max="100" value="5" aria-label="Chọn khung hình">
-   <div class="scn-calbtns"><button type="button" id="scnGo" class="go">Bắt đầu quét</button>
+   <div class="scn-calbtns"><button type="button" id="scnAutoBtn">Tự dò khung</button>
+   <button type="button" id="scnZoomBtn">Phóng to đặt khung</button>
+   <button type="button" id="scnGo" class="go">Bắt đầu quét</button>
    <button type="button" id="scnSkip">Bỏ qua khung, quét tự động</button></div>`;
   const vid=document.getElementById('scnVid');
   let BB=LS.get('ba_badgebox')||[0,1,2].map(i=>({x:.533+i*.073,y:.845,w:.050,h:.058}));
+  let LB=LS.get('ba_lvbox')||[0,1,2].map(i=>({x:.523+i*.073,y:.770,w:.048,h:.030}));
+  let GB=LS.get('ba_iconbox')||[0,1,2].map(i=>({x:.515+i*.073,y:.750,w:.078,h:.170}));
+  let CB=[LS.get('ba_cropbox')||{x:.500,y:.740,w:.300,h:.190}];
+  let MB=[LS.get('ba_maskbox')||{x:.755,y:.750,w:.078,h:.170}];
+  let NB=[LS.get('ba_namebox')||{x:.055,y:.782,w:.305,h:.040}];
+  let VB=[LS.get('ba_stulvbox')||{x:.025,y:.825,w:.055,h:.030}];
+  let SB=[LS.get('ba_skillbox')||{x:.540,y:.560,w:.325,h:.040}];
+  let UB=[LS.get('ba_uebox')||{x:.605,y:.628,w:.055,h:.032}];
+  let YB=[LS.get('ba_ystarbox')||{x:.200,y:.785,w:.078,h:.030}];
+  let XB=[LS.get('ba_bstarbox')||{x:.826,y:.704,w:.034,h:.032}];
   const boxes=[...out.querySelectorAll('[data-bb]')];
-  const draw=()=>boxes.forEach((box,i)=>{const B=BB[i];
+  const lboxes=[...out.querySelectorAll('[data-lb]')];
+  const gboxes=[...out.querySelectorAll('[data-gb]')];
+  const cboxes=[...out.querySelectorAll('[data-cb]')];
+  const mboxes=[...out.querySelectorAll('[data-mb]')];
+  const nboxes=[...out.querySelectorAll('[data-nb]')];
+  const vboxes=[...out.querySelectorAll('[data-vb]')];
+  const sboxes=[...out.querySelectorAll('[data-sb]')];
+  const uboxes=[...out.querySelectorAll('[data-ub]')];
+  const yboxes=[...out.querySelectorAll('[data-yb]')];
+  const xboxes=[...out.querySelectorAll('[data-xb]')];
+  const draw=()=>{boxes.forEach((box,i)=>{const B=BB[i];
    box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
    box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
-  draw();
-  vid.addEventListener('loadedmetadata',()=>{vid.currentTime=Math.min(1,vid.duration*.05);});
+   lboxes.forEach((box,i)=>{const B=LB[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
+   gboxes.forEach((box,i)=>{const B=GB[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
+   cboxes.forEach((box,i)=>{const B=CB[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
+   mboxes.forEach((box,i)=>{const B=MB[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});};
+  const draw2=(els,arr)=>els.forEach((box,i)=>{const B=arr[i];
+   box.style.left=B.x*100+'%';box.style.top=B.y*100+'%';
+   box.style.width=B.w*100+'%';box.style.height=B.h*100+'%';});
+  const drawAll=()=>{draw();draw2(nboxes,NB);draw2(vboxes,VB);draw2(sboxes,SB);draw2(uboxes,UB);draw2(yboxes,YB);draw2(xboxes,XB);};
+  drawAll();
+  // scan51: manual boxes are remembered per aspect ratio, so a 16:9 desktop recording and a
+  // 19.5:9 phone recording each keep their own fine-tuned frame instead of fighting over one.
+  const boxesKey=()=>vid.videoWidth&&vid.videoHeight?(vid.videoWidth/vid.videoHeight).toFixed(2):'';
+  const savedBoxes=LS.get('ba_boxes51',{});
+  vid.addEventListener('loadedmetadata',()=>{
+   const S=savedBoxes[boxesKey()];
+   if(S){const put=(arr,src)=>{if(!Array.isArray(src))return;
+    src.forEach((b,i)=>{if(arr[i]&&b)Object.assign(arr[i],b);});};
+    put(BB,S.badge);put(LB,S.lv);put(GB,S.icon);put(CB,S.crop);put(MB,S.mask);
+    put(NB,S.name);put(VB,S.stulv);put(SB,S.skill);put(UB,S.ue);put(YB,S.ystar);put(XB,S.bstar);
+    drawAll();}
+   vid.currentTime=Math.min(1,vid.duration*.05);});
   document.getElementById('scnTime').addEventListener('input',e=>{
    if(vid.duration)vid.currentTime=vid.duration*e.target.value/100;});
-  boxes.forEach((box,i)=>box.addEventListener('pointerdown',e=>{
+  const drag=(box,arr,i)=>box.addEventListener('pointerdown',e=>{
    e.preventDefault();const resize=e.target.tagName==='I';
    const r=box.parentElement.getBoundingClientRect();
-   const sx=e.clientX,sy=e.clientY,B0={...BB[i]};
+   const sx=e.clientX,sy=e.clientY,B0={...arr[i]};
    const mv=ev=>{const dx=(ev.clientX-sx)/r.width,dy=(ev.clientY-sy)/r.height;
-    if(resize){BB[i].w=Math.max(.02,B0.w+dx);BB[i].h=Math.max(.02,B0.h+dy);}
-    else{BB[i].x=Math.min(.97,B0.x+dx);BB[i].y=Math.min(.97,B0.y+dy);}
-    draw();};
+    if(resize){arr[i].w=Math.max(.015,B0.w+dx);arr[i].h=Math.max(.015,B0.h+dy);}
+    else{arr[i].x=Math.min(.97,B0.x+dx);arr[i].y=Math.min(.97,B0.y+dy);}
+    drawAll();};
    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
-   addEventListener('pointermove',mv);addEventListener('pointerup',up);}));
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+  boxes.forEach((box,i)=>drag(box,BB,i));
+  lboxes.forEach((box,i)=>drag(box,LB,i));
+  gboxes.forEach((box,i)=>drag(box,GB,i));
+  cboxes.forEach((box,i)=>drag(box,CB,i));
+  mboxes.forEach((box,i)=>drag(box,MB,i));
+  nboxes.forEach((box,i)=>drag(box,NB,i));
+  vboxes.forEach((box,i)=>drag(box,VB,i));
+  sboxes.forEach((box,i)=>drag(box,SB,i));
+  uboxes.forEach((box,i)=>drag(box,UB,i));
+  yboxes.forEach((box,i)=>drag(box,YB,i));
+  xboxes.forEach((box,i)=>drag(box,XB,i));
+  const calEl=out.querySelector('.scn-cal');
+  let zoomOrigin={x:65,y:80};
+  const applyZoom=()=>{calEl.style.transformOrigin=zoomOrigin.x+'% '+zoomOrigin.y+'%';};
+  applyZoom();
+  // scan51: zero-config anchoring. Run landmark detection on the current frame and move every
+  // box onto the detected equipment row; manual dragging stays available as fine-tuning.
+  document.getElementById('scnAutoBtn').addEventListener('click',async e=>{
+   const btn=e.currentTarget;btn.disabled=true;
+   const old=out.querySelector('.scn-hint').textContent;
+   out.querySelector('.scn-hint').textContent='Đang dò vị trí ô gear trên khung hình…';
+   await new Promise(res=>{if(vid.readyState>=2)res();
+    else vid.addEventListener('loadeddata',res,{once:true});});
+   const A=detectAnchor(vid);
+   if(A){BB=A.badge;LB=A.lv;GB=A.icon;CB=A.crop;NB=A.name;VB=A.stulv;SB=A.skill;UB=A.ue;
+    YB=A.ystar;XB=A.bstar;drawAll();
+    out.querySelector('.scn-hint').textContent=
+     `Đã dò khung: nhịp ô gear ${Math.round(A.conf.pitch*1000)/10}% bề ngang, lệch chuẩn ${Math.round(A.conf.pen*100)}%. Kiểm tra khung rồi bấm Bắt đầu quét, hoặc kéo chỉnh nếu cần.`;}
+   else out.querySelector('.scn-hint').textContent=old+' (Không dò được khung: '+(anchorWhy||'không rõ lý do')+'. Hãy kéo chọn khung thủ công.)';
+   btn.disabled=false;});
+  document.getElementById('scnZoomBtn').addEventListener('click',e=>{
+   calEl.classList.toggle('zoom');
+   e.target.textContent=calEl.classList.contains('zoom')?'Thu nhỏ lại':'Phóng to đặt khung';});
+  // pan the zoomed view: left-drag on empty frame area moves the zoom center anywhere
+  calEl.addEventListener('pointerdown',e=>{
+   if(!calEl.classList.contains('zoom')||e.target.closest('.scn-box'))return;
+   e.preventDefault();const r=calEl.getBoundingClientRect();
+   const sx=e.clientX,sy=e.clientY,o0={...zoomOrigin};
+   const mv=ev=>{zoomOrigin.x=Math.max(0,Math.min(100,o0.x-(ev.clientX-sx)/r.width*100));
+    zoomOrigin.y=Math.max(0,Math.min(100,o0.y-(ev.clientY-sy)/r.height*100));applyZoom();};
+   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);});
+  // wheel zoom 1x-3x around cursor
+  let zoomScale=1.8;
+  calEl.addEventListener('wheel',e=>{
+   if(!calEl.classList.contains('zoom'))return;e.preventDefault();
+   zoomScale=Math.max(1.2,Math.min(3,zoomScale+(e.deltaY<0?.2:-.2)));
+   calEl.style.transform='scale('+zoomScale+')';},{passive:false});
   document.getElementById('scnGo').addEventListener('click',()=>{
-   BADGEBOX=BB;GEARBOX=null;LS.set('ba_badgebox',BB);URL.revokeObjectURL(url);scanRun(file);});
+   BADGEBOX=BB;LVBOX=LB;ICONBOX=GB;CROPBOX=CB[0];MASKBOX=MB[0];NAMEBOX=NB[0];STULVBOX=VB[0];SKILLBOX=SB[0];UEBOX=UB[0];YSTARBOX=YB[0];BSTARBOX=XB[0];GEARBOX=null;
+   // remember these boxes for this aspect ratio (scan51)
+   const k=boxesKey();if(k){savedBoxes[k]={badge:BB,lv:LB,icon:GB,crop:CB,mask:MB,name:NB,
+    stulv:VB,skill:SB,ue:UB,ystar:YB,bstar:XB};LS.set('ba_boxes51',savedBoxes);}
+   LS.set('ba_badgebox',BB);LS.set('ba_lvbox',LB);LS.set('ba_iconbox',GB);LS.set('ba_cropbox',CB[0]);LS.set('ba_maskbox',MB[0]);LS.set('ba_namebox',NB[0]);LS.set('ba_stulvbox',VB[0]);LS.set('ba_skillbox',SB[0]);LS.set('ba_uebox',UB[0]);LS.set('ba_ystarbox',YB[0]);LS.set('ba_bstarbox',XB[0]);URL.revokeObjectURL(url);scanRun(file);});
   document.getElementById('scnSkip').addEventListener('click',()=>{
-   BADGEBOX=null;GEARBOX=null;URL.revokeObjectURL(url);scanRun(file);});}
+   BADGEBOX=null;LVBOX=null;ICONBOX=null;CROPBOX=null;MASKBOX=null;NAMEBOX=null;STULVBOX=null;SKILLBOX=null;UEBOX=null;YSTARBOX=null;BSTARBOX=null;GEARBOX=null;URL.revokeObjectURL(url);scanRun(file);});}
 
  // scan14: whole-badge ZNCC on luma+red feature map. Templates keep natural aspect at
  // height 24 (T10 is wider), patch from video is downscaled to the same height, never upscaled.
+ // scan51: white-template vs dark-pill mismatch fixed by ink normalisation. Each feature map is
+ // contrast-stretched before ZNCC, and the badge's ink-run width is measured to separate T10 from T8/T9.
  const badgeTpl={};
- const featMap=p=>{const m=new Float32Array(p.length/4);
+ const featMap=(p,inkDark)=>{const m=new Float32Array(p.length/4);let mn=1e9,mx=-1e9;
   for(let i=0,j=0;i<p.length;i+=4,j++){
    const y=.299*p[i]+.587*p[i+1]+.114*p[i+2];
-   m[j]=.65*y+.35*p[i];}
+   m[j]=.65*y+.35*p[i];
+   if(m[j]<mn)mn=m[j];if(m[j]>mx)mx=m[j];}
+  const sp=mx-mn||1;
+  for(let j=0;j<m.length;j++)m[j]=inkDark?255-(m[j]-mn)/sp*255:(m[j]-mn)/sp*255;
   return m;};
  const badgeLoad=async()=>{
   const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
@@ -2320,18 +2469,26 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    im.onload=()=>{const w=Math.max(12,Math.round(24*im.width/im.height))+6;
     tc.width=w;tc.height=30;tx.fillStyle='#fff';tx.fillRect(0,0,w,30);
     tx.drawImage(im,3,3,w-6,24);
-    badgeTpl[t]={w,h:30,map:featMap(tx.getImageData(0,0,w,30).data)};res();};
+    badgeTpl[t]={w,h:30,ar:(w-6)/24,map:featMap(tx.getImageData(0,0,w,30).data,true)};res();};
    im.onerror=res;im.src=`Icons/badge-tier/t${t}.webp`;})));};
- let lastBadgePatch=null;
+ let lastBadgePatch=null,lastBadgeWide=0,lastBadgeGlyph=0;
  const badgeWhole=(vid,W,H,slot,cv,cx)=>{
   const BB=BADGEBOX&&BADGEBOX[slot];
   const bx=Math.round((BB?BB.x:.540+slot*.073)*W),by=Math.round((BB?BB.y:.852)*H);
   const bw=Math.round((BB?BB.w*1.25:.042)*W),bh=Math.round((BB?BB.h:.040)*H);
-  const pw=Math.max(30,Math.round(42*bw/Math.max(bh,1)*24/24));
   cv.width=48;cv.height=24;cx.drawImage(vid,bx,by,bw,bh,0,0,48,24);
-  const patch=featMap(cx.getImageData(0,0,48,24).data);
-  for(let j=0;j<patch.length;j++)patch[j]=255-patch[j];
+  const patch=featMap(cx.getImageData(0,0,48,24).data,false); // video pill = bright ink on dark
   lastBadgePatch=patch;
+  // scan52: T10 geometry. "T10" leaves three separate ink groups in the crop while "T8"/"T9"
+  // leave two, so the group count separates 8/9/10 without trusting ZNCC (which was wrong on
+  // 150/150 desktop slots). The widest ink run stays as a secondary hint.
+  {let run=0,mx=0;const col=[];
+   for(let j=6;j<18;j++){let a=-1,b2=-1;
+    for(let i=0;i<48;i++){const v=patch[j*48+i];if(v>150){if(a<0)a=i;b2=i;col[i]=(col[i]||0)+1;}}
+    if(a>=0){run=b2-a+1;if(run>mx)mx=run;}}
+   let groups=0,blank=99;
+   for(let i=0;i<48;i++){if(col[i]){if(blank>=2)groups++;blank=0;}else blank++;}
+   lastBadgeWide=mx/48;lastBadgeGlyph=Math.min(4,groups);}
   const scores={};
   for(let t=1;t<=10;t++){const tp=badgeTpl[t];if(!tp){scores[t]=-1;continue;}
    let bs=-1;
@@ -2349,8 +2506,8 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     const den=Math.sqrt(dp2*dt2),sc=den?num/den:0;
     if(sc>bs)bs=sc;}
    scores[t]=bs;}
-  const learned=LS.get('ba_badgelearn')||{};
-  for(let t=1;t<=10;t++)for(const m of learned[t]||[]){
+  // learned dark-pill patches (IndexedDB, loaded once per scan into badgeLearn)
+  for(let t=1;t<=10;t++)for(const m of badgeLearn[t]||[]){
    let sp=0,st=0;const n=Math.min(patch.length,m.length);
    for(let j=0;j<n;j++){sp+=patch[j];st+=m[j];}
    const mp=sp/n,mt=st/n;let num=0,dp2=0,dt2=0;
@@ -2413,6 +2570,138 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
    const den=Math.sqrt(dp2*dt2);scores[t]=den?num/den:-1;}
   return scores;};
+ // ===== scan51: cross-platform auto-anchor ==========================================
+ // Detect the equipment row on one calibration frame by clustering cyan tier-badge ink
+ // (the T1-T10 pill text is cyan on every device), then map the desktop-tuned boxes through
+ // the detected translation + uniform scale. Returns null when confidence is low; callers
+ // then fall back to the proportional desktop ratios. Manual boxes always win.
+ let anchorWhy='';
+  const anchorFail=r=>{anchorWhy=r;if(window.console)try{console.info('[anchor] '+r);}catch(_){}return null;};
+  const detectAnchor=vid=>{
+  anchorWhy='';
+  const sw=400,sh=Math.max(120,Math.round(sw*vid.videoHeight/vid.videoWidth));
+  const cA=document.createElement('canvas');cA.width=sw;cA.height=sh;
+  const xA=cA.getContext('2d',{willReadFrequently:true});xA.drawImage(vid,0,0,sw,sh);
+  const p=xA.getImageData(0,0,sw,sh).data;
+  const cyan=o=>{const r=p[o],g=p[o+1],b=p[o+2];return b>125&&b-r>45&&g>90&&b+g>r+120;};
+  const x0=Math.floor(sw*.38),x1=Math.floor(sw*.88),y0=Math.floor(sh*.58),y1=Math.floor(sh*.97);
+  let bestRow=-1,bestC=0;
+  for(let y=y0;y<y1;y++){let c=0;for(let x=x0;x<x1;x++)if(cyan((y*sw+x)*4))c++;if(c>bestC){bestC=c;bestRow=y;}}
+  const by0=Math.max(y0,bestRow-Math.round(sh*.02)),by1=Math.min(y1,bestRow+Math.round(sh*.03));
+  const col=new Array(sw).fill(0);
+  for(let y=by0;y<by1;y++)for(let x=x0;x<x1;x++)if(cyan((y*sw+x)*4))col[x]++;
+  const clusters=[];let s=-1;
+  for(let x=x0;x<x1;x++){const on=col[x]>1;
+   if(on&&s<0)s=x;else if(!on&&s>=0){if(x-s>=Math.round(sw*.015))clusters.push([s,x-1]);s=-1;}}
+  if(s>=0&&s<x1)clusters.push([s,x1-1]);
+  if(clusters.length<3)return anchorFail('chỉ thấy '+clusters.length+' cụm cyan trên khung dò');
+  let best=null;
+  for(let a=0;a+2<clusters.length;a++){
+   const C=[clusters[a],clusters[a+1],clusters[a+2]],cs=C.map(c=>(c[0]+c[1])/2);
+   const g1=cs[1]-cs[0],g2=cs[2]-cs[1];
+   if(g1<sw*.03||g2<sw*.03)continue;
+   const pen=Math.abs(g1-g2)/((g1+g2)/2);
+   if(!best||pen<best.pen)best={C,pen,cs};
+  }
+  if(!best)return anchorFail('không tìm được 3 cụm cyan cách đều');
+  if(best.pen>.35)return anchorFail('ba cụm cyan lệch nhau '+Math.round(best.pen*100)+'% - khung hình có thể đang che ô gear');
+  let top=bestRow,bot=bestRow;
+  for(let y=bestRow;y>=y0;y--){let c=0;for(let x=best.C[1][0];x<=best.C[1][1];x++)if(cyan((y*sw+x)*4))c++;if(!c)break;top=y;}
+  for(let y=bestRow;y<y1;y++){let c=0;for(let x=best.C[1][0];x<=best.C[1][1];x++)if(cyan((y*sw+x)*4))c++;if(!c)break;bot=y;}
+  const badgeH=Math.max(.012,(bot-top+1)/sh);
+  const badgeY=(top+bot)/2/sh;
+  const rowCenter=best.cs[1]/sw;
+  // one pitch of the badge row, measured in normalised X. A phone widens the frame (19.5:9,
+  // 20:9) while the game keeps UI size tied to height, so X compresses and Y does not: the
+  // Y factor is the X factor corrected by the aspect ratio against the 16:9 reference.
+  const ar=(vid.videoWidth||16)/(vid.videoHeight||9);
+  const pitch=((best.cs[2]-best.cs[0])/2)/sw;
+  const sx=Math.max(.4,Math.min(2.5,pitch/.073)),sy=sx*ar/(16/9);
+  const mapX=dx=>rowCenter+(dx-.558)*sx,mapY=dy=>badgeY+(dy-.874)*sy;
+  const M=(dx,dy,dw,dh)=>({x:mapX(dx),y:mapY(dy),w:dw*sx,h:dh*sy});
+  const badge=best.C.map(([a,b2])=>{const c=(a+b2)/2/sw,bw=Math.max(.035,(b2-a)/sw*1.2);
+   return {x:c-bw/2,y:badgeY-badgeH*.65,w:bw,h:badgeH*1.3};});
+  if(window.console)try{console.info('[anchor] ok',{clusters:clusters.length,pitch:+pitch.toFixed(4),
+    sx:+sx.toFixed(3),sy:+sy.toFixed(3),pen:+best.pen.toFixed(3),ar:+ar.toFixed(3),
+    badgeY:+badgeY.toFixed(3),rowCenter:+rowCenter.toFixed(3)});}catch(_){}
+  return {badge,icon:[0,1,2].map(i=>M(.515+i*.073,.750,.078,.170)),
+   lv:[0,1,2].map(i=>M(.523+i*.073,.770,.048,.030)),
+   crop:[M(.500,.740,.300,.190)],name:[M(.055,.782,.305,.040)],
+   stulv:[M(.025,.825,.055,.030)],skill:[M(.540,.560,.325,.040)],
+   ue:[M(.605,.628,.055,.032)],ystar:[M(.200,.785,.078,.030)],bstar:[M(.826,.704,.034,.032)],
+   conf:{pitch,sx,sy,rowCenter,badgeY,ar,pen:best.pen}};
+ };
+ // gear-level digit templates: render 0-9 bold-italic (the in-game gear font is ~13.5° italic),
+ // deskew and normalise to 20x28. Reading "60"/"65"/"70" directly kills the false "70" OCR reads.
+ const pixDigit=[];
+ const pixNorm=(mask,w,h,x0,y0,x1,y1)=>{
+  const OW=20,OH=28,out=new Float32Array(OW*OH),dw=x1-x0+1,dh=y1-y0+1;
+  for(let oy=0;oy<OH;oy++)for(let ox=0;ox<OW;ox++){
+   const gx=Math.min(x1,Math.floor(x0+ox/OW*dw)),gy=Math.min(y1,Math.floor(y0+oy/OH*dh));
+   out[oy*OW+ox]=mask[gy*w+gx];}
+  return out;};
+ const pixBuild=()=>{
+  if(pixDigit.length)return;pixBuild._=1;
+  const c=document.createElement('canvas');c.width=24;c.height=34;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  for(let d=0;d<10;d++){
+   x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,24,34);
+   x.fillStyle='#fff';x.font='italic 900 30px Arial, Helvetica, sans-serif';
+   x.textAlign='center';x.textBaseline='middle';
+   x.setTransform(1,0,-.24,1,0,0);x.fillText(String(d),13,18);x.setTransform(1,0,0,1,0,0);
+   const data=x.getImageData(0,0,24,34).data,w=24,h=34,m=new Uint8Array(w*h);
+   let x0=w,x1=-1,y0=h,y1=-1;
+   for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const v=data[(y*w+xx)*4];m[y*w+xx]=v>110?1:0;
+    if(m[y*w+xx]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}}
+   pixDigit[d]=x1<0?null:pixNorm(m,w,h,x0,y0,x1,y1);
+  }};
+ // read the gear level straight from the crop: minority-polarity text mask, split glyphs by
+ // column gaps, take the last 1-2 glyphs (the number after "Lv."), ZNCC against pixDigit.
+ const pixLevel=cv2=>{
+  pixBuild();
+  const w=cv2.width,h=cv2.height;if(w<10||h<6)return null;
+  const d=cv2.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const g=new Float32Array(w*h);let lo=255,hi=0;
+  for(let i=0;i<g.length;i++){const y=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];g[i]=y;if(y<lo)lo=y;if(y>hi)hi=y;}
+  const th=(lo+hi)/2||1;let hiN=0;for(let i=0;i<g.length;i++)if(g[i]>th)hiN++;
+  const brightIsText=hiN<=g.length/2,m=new Uint8Array(w*h);
+  for(let i=0;i<g.length;i++)m[i]=(brightIsText?g[i]>th:g[i]<th)?1:0;
+  const col=new Array(w).fill(0);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x])col[x]++;
+  const thr=Math.max(1,Math.round(h*.08)),runs=[];let s=-1,gap=0;
+  for(let x=0;x<w;x++){
+   if(col[x]>thr){if(s<0)s=x;gap=0;}
+   else if(s>=0){if(++gap>=2){runs.push([s,x-gap]);s=-1;}}}
+  if(s>=0)runs.push([s,w-1]);
+  const dig=runs.filter(r=>r[1]-r[0]+1>=Math.max(3,Math.round(w*.05)));
+  if(!dig.length)return null;
+  let str='';
+  for(const [rx0,rx1] of dig.slice(-2)){
+   let gx0=w,gx1=-1,gy0=h,gy1=-1;
+   for(let y=0;y<h;y++)for(let x=rx0;x<=rx1;x++)if(m[y*w+x]){
+    if(x<gx0)gx0=x;if(x>gx1)gx1=x;if(y<gy0)gy0=y;if(y>gy1)gy1=y;}
+   if(gx1<gx0)continue;
+   const vec=pixNorm(m,w,h,gx0,gy0,gx1,gy1);
+   let bestD=-1,bestS=-2;
+   for(let k=0;k<10;k++){const tp=pixDigit[k];if(!tp)continue;
+    let sp=0,st=0;for(let j=0;j<vec.length;j++){sp+=vec[j];st+=tp[j];}
+    const mp=sp/vec.length,mt=st/vec.length;let num=0,dp2=0,dt2=0;
+    for(let j=0;j<vec.length;j++){const dp=vec[j]-mp,dt=tp[j]-mt;num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
+    const den=Math.sqrt(dp2*dt2),sc=den?num/den:-2;
+    if(sc>bestS){bestS=sc;bestD=k;}}
+   if(bestD>=0&&bestS>.35)str+=bestD;
+  }
+  const n=+str;
+  return str&&Number.isFinite(n)&&n>=25&&n<=70?n:null;
+ };
+ // slot-3 bond-gear isolation: the 4th (bond) slot's T2 badge sits just past slot 3's right
+ // edge. Paint that overlap grey so it cannot pollute slot 3, without disabling slot-3 icon match.
+ const bondMaskRect=()=>{
+  // slot 4's column sits one pitch to the right of slot 3; its T2 pill overlaps slot 3's
+  // lower-right corner. Mask exactly that column, leaving slot 3's own crop intact.
+  const IB=(ICONBOX&&ICONBOX[2])||{x:.661,y:.750,w:.078,h:.170};
+  return {x:IB.x+IB.w*1.15,y:IB.y,w:IB.w*.95,h:IB.h};
+ };
  async function scanRun(file){
   if(SCAN.busy)return;SCAN.busy=true;SCAN.stop=false;
   const prog=document.getElementById('scnProg'),bar=document.getElementById('scnBar'),
@@ -2421,19 +2710,46 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   const say=(p,t)=>{bar.style.width=Math.round(p*100)+'%';msg.textContent=t;};
   try{
    say(0,'Đang tải bộ đọc chữ…');await Promise.all([scanLoad(),gearIconLoad(),badgeLoad(),digitLoad()]);
-   const worker=await Tesseract.createWorker('eng',1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_fast'});
+   await loadBadgeLearn();
+   const worker=await workerGet();
    const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;
    vid.src=URL.createObjectURL(file);
    await new Promise((res,rej)=>{vid.onloadedmetadata=res;vid.onerror=rej;});
-   const W=vid.videoWidth,H=vid.videoHeight,dur=vid.duration;
+   const dur=vid.duration;
+   // read in the video's own coordinates: user-dragged boxes are ratios of the raw
+   // frame, so any aspect (desktop, iPhone) works once boxes are placed on it.
+   const W=vid.videoWidth,H=vid.videoHeight,norm=vid;
+   const refreshNorm=()=>{};
    if(!W||!dur||dur>3600)throw new Error('video');
    const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+   // scan51: zero-config auto-anchor. With no manual boxes, read one calibration frame and
+   // derive every ROI from the detected equipment row (see detectAnchor). Manual boxes win.
+   if(!BADGEBOX&&!ICONBOX){
+    say(.02,'Đang tự dò vị trí ô gear…');
+    const seek=t=>new Promise(res=>{const h=()=>{vid.removeEventListener('seeked',h);res();};
+     vid.addEventListener('seeked',h);setTimeout(res,400);vid.currentTime=t;});
+    await seek(Math.min(1,Math.max(.1,dur*.06)));
+    const A=detectAnchor(vid);
+    if(A){BADGEBOX=A.badge;LVBOX=A.lv;ICONBOX=A.icon;CROPBOX=A.crop[0];NAMEBOX=A.name[0];
+     STULVBOX=A.stulv[0];SKILLBOX=A.skill[0];UEBOX=A.ue[0];YSTARBOX=A.ystar[0];BSTARBOX=A.bstar[0];}
+     else say(.02,'Không tự dò được khung ('+(anchorWhy||'lý do không rõ')+'). Đang dùng tỉ lệ mặc định của bản desktop.');
+   }
+   // masks painted on the read canvas before any crop: manual bond mask + auto slot-3 bond overlap
+   let ACTIVE_MASKS=[];
+   const setMasks=name=>{
+    ACTIVE_MASKS=[];
+    const bond=(window.BONDGEAR||[]).includes(name.replace(/ \(.*\)$/,''));
+    if(bond)ACTIVE_MASKS.push(bondMaskRect());
+    if(MASKBOX)ACTIVE_MASKS.push(MASKBOX);
+   };
    // crop a relative box, upscale, optional grayscale+threshold (mode: 'inv' white-on-dark, 'bin' dark-on-light, '' plain)
    const crop=(x,y,x2,y2,mode)=>{
     const w=Math.max(8,Math.round((x2-x)*W)),h=Math.max(8,Math.round((y2-y)*H)),k=Math.max(2,Math.round(380/w)),pad=14;
     cv.width=w*k+pad*2;cv.height=h*k+pad*2;cx.imageSmoothingEnabled=true;
     cx.fillStyle=mode==='inv'?'#000':'#fff';cx.fillRect(0,0,cv.width,cv.height);
-    cx.drawImage(vid,x*W,y*H,w,h,pad,pad,w*k,h*k);
+    cx.drawImage(norm,x*W,y*H,w,h,pad,pad,w*k,h*k);
+    for(const Mk of ACTIVE_MASKS){cx.fillStyle='#9ea4ab';
+     cx.fillRect(pad+(Mk.x-x)*W*k,pad+(Mk.y-y)*H*k,Mk.w*W*k,Mk.h*H*k);}
     if(mode){const d=cx.getImageData(0,0,cv.width,cv.height),p=d.data;
      for(let i=0;i<p.length;i+=4){let g=.3*p[i]+.59*p[i+1]+.11*p[i+2];if(mode==='inv')g=255-g;
       const v=g>140?255:0;p[i]=p[i+1]=p[i+2]=v;}
@@ -2445,7 +2761,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    // count star icons by colour clusters in a relative box (yellow = grade stars, blue = UE stars)
    const stars=(x,y,x2,y2,blue)=>{
     const w=Math.round((x2-x)*W),h=Math.round((y2-y)*H);
-    cv.width=w;cv.height=h;cx.drawImage(vid,x*W,y*H,w,h,0,0,w,h);
+    cv.width=w;cv.height=h;cx.drawImage(norm,x*W,y*H,w,h,0,0,w,h);
     const p=cx.getImageData(0,0,w,h).data,col=new Array(w).fill(0);
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4,r=p[o],g=p[o+1],b=p[o+2];
      if(blue?(b>170&&g>140&&r<140):(r>200&&g>160&&b<120))col[i]++;}
@@ -2464,8 +2780,10 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    const tplInk={};for(const d in SCAN_TPL){const h=SCAN_TPL[d],ink=[];
     for(let i=0;i<36*48;i++)if((parseInt(h[i>>2],16)>>(3-(i&3)))&1)ink.push(i);
     tplInk[d]=ink;}
-   const gearDigit=x=>{
-    const bx=Math.round((x-.004)*W),by=Math.round(.848*H),bw=Math.round(.046*W),bh=Math.round(.054*H);
+   const gearDigit=i=>{
+    const BB=BADGEBOX&&BADGEBOX[i];
+    const bx=Math.round((BB?BB.x:.533+i*.073)*W),by=Math.round((BB?BB.y:.848)*H),
+     bw=Math.round((BB?BB.w:.046)*W),bh=Math.round((BB?BB.h:.054)*H);
     cv.width=bw;cv.height=bh;cx.drawImage(vid,bx,by,bw,bh,0,0,bw,bh);
     const p=cx.getImageData(0,0,bw,bh).data,m=new Uint8Array(bw*bh);
     for(let i=0;i<m.length;i++){const r=p[i*4],g=p[i*4+1],bl=p[i*4+2];
@@ -2502,79 +2820,193 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    const found=new Map();let lastName=null,seenRun=0,cur=null;
    const vote=(bag,v)=>{if(v!=null&&v!==0)bag[v]=(bag[v]||0)+1;};
    const win=bag=>{const e=Object.entries(bag).sort((a,b)=>b[1]-a[1])[0];return e?+e[0]:null;};
+   // scan52: edge energy of a crop. Used to keep only crisp per-frame gear-level reads:
+   // motion blur is what turns "65" into the false "70" that pushed T9 gear up to T10.
+   const sharpOf=cv2=>{
+    const w=cv2.width,h=cv2.height;if(w<8||h<6)return 0;
+    const d=cv2.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    let s=0,n=0;
+    for(let y=0;y<h;y++)for(let x=0;x<w-1;x++){
+     const i=(y*w+x)*4,j=i+4;
+     s+=Math.abs(.299*d[i]+.587*d[i+1]+.114*d[i+2]-(.299*d[j]+.587*d[j+1]+.114*d[j+2]));n++;}
+    return n?s/n:0;};
+   // scan52: gear level per sharp frame, median over time. A single blurred read (the usual
+   // false "70") cannot own the tier any more: it is an outlier unless the median agrees with it.
+   const glMedian=(a,q)=>{
+    if(!a||!a.length)return null;
+    let v=a;
+    if(q&&q.length===a.length){
+     const mx=Math.max(...q);
+     // keep only reads from frames at least 70% as crisp as the crispest seen for this slot
+     if(mx>0){const top=a.filter((_,i)=>q[i]>=mx*.7);if(top.length)v=top;}
+    }
+    const s=v.slice().sort((x,y)=>x-y),n=s.length,med=s[n>>1];
+    const near=s.filter(x=>Math.abs(x-med)<=5).length;
+    if(n>=3&&near*2<n)return null; // reads contradict each other, no majority value
+    if(n>=2&&near<2)return null;   // two frames, two different numbers: nothing learned
+    return med;};
    const finish=()=>{if(!cur||found.has(cur.n))return;
     const k=cur.k.map((b,i)=>win(b)??(i?10:5));
     const g=[0,1,2].map(i=>{
      // badge OCR errors are patternless (8->3, 9->0, 9->7), so a badge value needs 2+ votes to count;
      // gear level votes are steadier, and a maxed piece sits at a multiple of 5
      const bEnt=Object.entries(cur.g[i]).sort((a,b)=>b[1]-a[1]);
-     const badge=bEnt.length&&bEnt[0][1]>=.5&&(!bEnt[1]||bEnt[0][1]>bEnt[1][1]*1.15)?+bEnt[0][0]:null;
+     let badge=bEnt.length&&bEnt[0][1]>=.5&&(!bEnt[1]||bEnt[0][1]>bEnt[1][1]*1.15)?+bEnt[0][0]:null;
+     // scan52: modal number of ink groups in the badge crop - 2 for "T8"/"T9", 3 for "T10".
+     const bgEnt=Object.entries(cur.bg[i]).filter(e=>+e[0]>=2).sort((a,b)=>b[1]-a[1]);
+     const glyphs=bgEnt.length&&(!bgEnt[1]||bgEnt[0][1]>=bgEnt[1][1])?+bgEnt[0][0]:0;
+     // scan51: a T10 badge must be physically wider than a single digit; a narrow ink run in
+     // the pill crop is a mis-read of T8/T9 and is dropped rather than trusted.
+     if(badge===10&&(cur.bw[i]||0)<.5&&glyphs<3)badge=null;
+     // scan52: gear level comes from the median of the per-frame readings, not from the vote bag.
+     // One blurred frame reading "70" is an outlier and cannot own the tier on its own.
+     const glMed=glMedian(cur.gls[i],cur.glq[i]);
      const lvBag={};Object.entries(cur.gl[i]).forEach(([v,c])=>{if(+v%5===0)lvBag[v]=c;});
-     const lv=win(lvBag)??win(cur.gl[i]);
+     const lv=glMed??win(lvBag)??win(cur.gl[i]);
      const CAP={10:1,20:2,30:3,40:4,45:5,50:6,55:7,60:8,65:9,70:10};
      const MAXL={1:10,2:20,3:30,4:40,5:45,6:50,7:55,8:60,9:65,10:70};
      const lvVotes=lv?cur.gl[i][lv]||0:0;
-     const tot={};
+     const stuLv=win(cur.lv);
+     const tot={},allowed={};
      for(let t=1;t<=10;t++){
-      if(lv&&lvVotes>=2&&MAXL[t]<lv){tot[t]=-9;continue;}
+      // scan51: hard-prune impossible tiers before scoring badges/icons. A tier whose level
+      // cap is below the read gear level, or above the student level (T8+), cannot exist.
+      if((lv&&lvVotes>=2&&MAXL[t]<lv)||(stuLv&&MAXL[t]>stuLv&&t>=8)){tot[t]=-9;continue;}
+      allowed[t]=1;
       let sc=0;
       if(CAP[lv]===t)sc+=2.2;
       if(badge===t)sc+=1.2;
-      sc+=(cur.bz[i][t]||0)/Math.max(1,cur.caps)*.9+(cur.dg[i][t]||0)/Math.max(1,cur.caps)*.5;
+      // scan52: the badge ZNCC argmax was wrong on 150/150 desktop slots, so it no longer votes.
+      // What survives on the pill is geometry: "T10" splits into three ink groups where "T8"
+      // and "T9" give two, so the group count is what separates 8/9/10 now.
+      if(glyphs>=3)sc+=t===10?.9:(t>=8?-.25:0);
+      else if(glyphs===2&&t===10)sc-=.6;
+      sc+=(cur.dg[i][t]||0)/Math.max(1,cur.caps)*1.1;
       if(cur.gi[i])sc+=Math.max(0,cur.gi[i][t]/Math.min(3,Math.max(1,cur.caps)))*(BADGEBOX?.8:2.4);
       tot[t]=sc;}
      const rank=Object.entries(tot).sort((x,y)=>y[1]-x[1]);
      cur.gu=cur.gu||[];
+     // scan20: a consistent gear level sitting exactly at a tier cap decides the tier.
+     // Most worn gear is maxed, and level text votes far more reliably than the badge.
+     // Only overridden when badge digit and gear icon both point at another tier.
+     // scan22: three signals vote together - gear level at cap, badge digit, gear icon.
+     // Any tier named by at least two of the three is decided outright.
+     const giTop=cur.gi[i]?+Object.entries(cur.gi[i]).sort((x,y)=>y[1]-x[1])[0][0]:null;
+     const votes={};
+     if(lv&&lvVotes>=2&&CAP[lv]&&allowed[CAP[lv]])votes[CAP[lv]]=(votes[CAP[lv]]||0)+1;
+     if(badge&&allowed[badge])votes[badge]=(votes[badge]||0)+1;
+     if(giTop&&allowed[giTop])votes[giTop]=(votes[giTop]||0)+1;
+     const agreed=Object.entries(votes).find(([t,c])=>c>=2&&allowed[+t]);
+     if(agreed){cur.gu[i]=null;return +agreed[0];}
+     if(lv&&lvVotes>=2&&CAP[lv]&&CAP[lv]<=7){cur.gu[i]=null;return CAP[lv];}
      if(rank[0][1]-rank[1][1]<.5){
       const cand=new Set(rank.slice(0,3).map(r=>+r[0]));
-      const bzTop=Object.entries(cur.bz[i]).sort((x,y)=>y[1]-x[1])[0];
-      if(bzTop)cand.add(+bzTop[0]);
+      // scan52: the ZNCC argmax no longer contributes a candidate - it never matched on desktop.
+      // Geometry can still add 10, because three ink groups only happens on a two-digit tier.
+      if(glyphs>=3)cand.add(10);
       if(badge)cand.add(badge);
       if(cur.gi[i]){const giTop=Object.entries(cur.gi[i]).sort((x,y)=>y[1]-x[1])[0];
        if(giTop)cand.add(+giTop[0]);}
       cur.gu[i]=[...cand].sort((x,y)=>x-y);
      }else cur.gu[i]=null;
-     return rank[0][1]>0?+rank[0][0]:0;});
+     // scan51: T10 is never locked from gear level alone - the 70 cap alone scores 10, so an
+     // unconfirmed 10 stays a review candidate until badge or icon also says T10.
+     const topX=rank[0][1]>0?+rank[0][0]:0;
+     if(topX===10&&badge!==10&&giTop!==10&&glyphs<3){const u0=cur.gu[i]||[];cur.gu[i]=u0.length?u0:[9,10];}
+     return topX;});
     const wl=win(cur.wl);
     const u=wl&&wl>=30?Math.min(4,Math.floor(wl/10)-2):cur.u;
     found.set(cur.n,{o:1,s:cur.s,u,l:win(cur.lv)??90,k,g,gu:cur.gu,bp:cur.bp,bz:cur.bz,caps:cur.caps});};
-   const step=.2;
+   const step=.1; // slower pass: twice the frames, name settles before gear voting
+   // scan51: cheap sharpness gate on the name strip. Swipe/blur frames score low and are
+   // skipped before any Tesseract call, which keeps a 30-60s phone video from timing out.
+   const gateC=document.createElement('canvas');gateC.width=64;gateC.height=20;
+   const gateX=gateC.getContext('2d',{willReadFrequently:true});
+   const sharpness=()=>{
+    const nb=NAMEBOX||{x:.055,y:.782,w:.305,h:.040};
+    gateX.drawImage(norm,Math.max(0,nb.x)*W,Math.max(0,nb.y)*H,nb.w*W,nb.h*H,0,0,64,20);
+    const p=gateX.getImageData(0,0,64,20).data,g=new Float32Array(64*20);
+    for(let i=0;i<g.length;i++)g[i]=.3*p[i*4]+.59*p[i*4+1]+.11*p[i*4+2];
+    let e=0;for(let y=0;y<20;y++)for(let x=1;x<64;x++)e+=Math.abs(g[y*64+x]-g[y*64+x-1]);
+    return e/(64*20);};
    for(let t=0;t<dur&&!SCAN.stop;t+=step){
     vid.currentTime=t;
     await new Promise(res=>{const h=()=>{vid.removeEventListener('seeked',h);res();};
      vid.addEventListener('seeked',h);setTimeout(res,400);});
+    refreshNorm();
+    if(sharpness()<1.6)continue; // blurred swipe frame, no usable text
     say(t/dur,`Đang quét… ${found.size} học sinh đã nhận diện`);
-    const name=scanMatch(await ocr(crop(.055,.782,.30,.822,'inv'),
-     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz() '));
-    if(name!==lastName){finish();cur=null;lastName=name;seenRun=name?1:0;continue;}
-    if(!name||++seenRun<3||found.has(name))continue; // same student twice in a row = stable frame
-    if(!cur)cur={n:name,caps:0,lv:{},wl:{},k:[{},{},{},{}],g:[{},{},{}],gl:[{},{},{}],gi:[null,null,null],bz:[{},{},{}],bp:[null,null,null],dg:[{},{},{}],
-     s:Math.min(5,Math.max(1,stars(.200,.785,.278,.815,false)||5)),
-     u:Math.min(4,stars(.826,.704,.860,.736,true))};
+    const name=scanMatch(await ocr(NAMEBOX?crop(NAMEBOX.x,NAMEBOX.y,NAMEBOX.x+NAMEBOX.w,NAMEBOX.y+NAMEBOX.h,'inv'):crop(.055,.782,.36,.822,'inv'),
+     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()* '));
+    if(name&&name!==lastName){finish();cur=null;lastName=name;seenRun=1;continue;}
+    if(!name)continue; // OCR missed a frame: keep current student, do not reset
+    setMasks(name);
+    if(++seenRun<2||found.has(name))continue; // same student twice = stable frame
+    if(!cur)cur={n:name,caps:0,lv:{},wl:{},k:[{},{},{},{}],g:[{},{},{}],gl:[{},{},{}],gls:[[],[],[]],glq:[[],[],[]],gi:[null,null,null],bz:[{},{},{}],bp:[null,null,null],dg:[{},{},{}],bw:[0,0,0],bg:[{},{},{}],
+     s:Math.min(5,Math.max(1,(YSTARBOX?stars(YSTARBOX.x,YSTARBOX.y,YSTARBOX.x+YSTARBOX.w,YSTARBOX.y+YSTARBOX.h,false):stars(.200,.785,.278,.815,false))||5)),
+     u:Math.min(4,BSTARBOX?stars(BSTARBOX.x,BSTARBOX.y,BSTARBOX.x+BSTARBOX.w,BSTARBOX.y+BSTARBOX.h,true):stars(.826,.704,.860,.736,true))};
+    // scan51: consensus cutoff - stop re-reading this stationary student as soon as every
+    // gear slot has two agreeing level votes; the swipe frames that follow add nothing.
+    {let done=true;
+     for(let i=0;i<3;i++){const top=Object.entries(cur.gl[i]).sort((x,y)=>y[1]-x[1])[0];
+      if(!top||top[1]<2){done=false;break;}}
+     if(done&&cur.caps>=2)continue;}
     if(cur.caps>=4)continue;
-    if(cur.caps<3){const cats=gearCatOf(name);
-     // bond-gear students: slot 3 sits next to the unique bond-gear slot, its icon
-     // contaminates the match, so that slot votes with badge + level only.
-     // Icon scores sum over up to 3 stable frames: one blurry frame cannot flip a tier.
-     const bond=(window.BONDGEAR||[]).includes(name.replace(/ \(.*\)$/,''));
+    if(cur.caps<4){const cats=gearCatOf(name);
+     // gear-icon matching runs for all three slots, INCLUDING slot 3 for bond-gear students;
+     // the 4th-slot overlap is neutralised by the grey mask (setMasks) before the crop instead.
      if(cats)for(let i=0;i<3;i++){
-      const sc=gearIconMatch(vid,W,H,i,cats[i],cv,cx);
+      const sc=gearIconMatch(norm,W,H,i,cats[i],cv,cx);
       if(!cur.gi[i])cur.gi[i]=sc;
       else for(let t=1;t<=10;t++)cur.gi[i][t]+=sc[t];}}
     cur.caps++;
     const skX=[.540,.625,.708,.790],gX=[.537,.610,.682];
-    for(let i=0;i<4;i++){const s=await ocr(crop(skX[i],.560,skX[i]+.075,.600,'bin'),'MAXLv.0123456789');
+    for(let i=0;i<4;i++){const sx=SKILLBOX?SKILLBOX.x+SKILLBOX.w*i/4:skX[i],
+     sw=SKILLBOX?SKILLBOX.w/4*.92:.075,sy=SKILLBOX?SKILLBOX.y:.560,sh=SKILLBOX?SKILLBOX.h:.040;
+     const s=await ocr(crop(sx,sy,sx+sw,sy+sh,'bin'),'MAXLv.0123456789');
      vote(cur.k[i],/MAX/i.test(s)?(i?10:5):digits(s));}
-    const lv=digits(await ocr(crop(.025,.825,.080,.855,'inv'),'Lv.0123456789'));
+    const lv=digits(await ocr(STULVBOX?crop(STULVBOX.x,STULVBOX.y,STULVBOX.x+STULVBOX.w,STULVBOX.y+STULVBOX.h,'inv'):crop(.025,.825,.080,.855,'inv'),'Lv.0123456789'));
     vote(cur.lv,lv&&lv>=1&&lv<=90?lv:null);
-    const wl=digits(await ocr(crop(.605,.628,.660,.660,''),'Lv.0123456789'));
+    const wl=digits(await ocr(UEBOX?crop(UEBOX.x,UEBOX.y,UEBOX.x+UEBOX.w,UEBOX.y+UEBOX.h,''):crop(.605,.628,.660,.660,''),'Lv.0123456789'));
     vote(cur.wl,wl&&wl>=1&&wl<=60?wl:null);
     for(let i=0;i<3;i++){
-     const gs=gearDigit(gX[i]);if(gs)for(const d in gs)cur.g[i][d]=(cur.g[i][d]||0)+gs[d]*.6;
-     const ds=digitScore(vid,W,H,i,cv,cx);if(ds)for(const d in ds)cur.dg[i][d]=(cur.dg[i][d]||0)+Math.max(0,ds[d]);
-     const bs=badgeWhole(vid,W,H,i,cv,cx);if(bs){for(const d in bs)cur.bz[i][d]=(cur.bz[i][d]||0)+Math.max(0,bs[d]);cur.bp[i]=lastBadgePatch;}
-     const gl=digits(await ocr(crop(gX[i]-.014,.770,gX[i]+.034,.800,''),'Lv.0123456789'));
-     vote(cur.gl[i],gl&&gl>=25&&gl<=70?gl%100:null);}
+     // a slot whose badge/level/icon box sits mostly under a grey mask is skipped entirely
+     // (scan33) - this is what keeps the bond-gear T2 out when the user masks manually.
+     const inMask=B=>{if(!B||!ACTIVE_MASKS.length)return false;
+      return ACTIVE_MASKS.some(Mk=>{
+       const ox=Math.max(0,Math.min(B.x+B.w,Mk.x+Mk.w)-Math.max(B.x,Mk.x));
+       const oy=Math.max(0,Math.min(B.y+B.h,Mk.y+Mk.h)-Math.max(B.y,Mk.y));
+       return ox*oy>B.w*B.h*.25;});};
+     const masked=inMask(BADGEBOX&&BADGEBOX[i])||inMask(LVBOX&&LVBOX[i])||inMask(ICONBOX&&ICONBOX[i]);
+     if(masked)continue;
+     const gs=gearDigit(i);if(gs)for(const d in gs)cur.g[i][d]=(cur.g[i][d]||0)+gs[d]*.6;
+     const ds=digitScore(norm,W,H,i,cv,cx);if(ds)for(const d in ds)cur.dg[i][d]=(cur.dg[i][d]||0)+Math.max(0,ds[d]);
+     const bs=badgeWhole(norm,W,H,i,cv,cx);if(bs){for(const d in bs)cur.bz[i][d]=(cur.bz[i][d]||0)+Math.max(0,bs[d]);cur.bp[i]=lastBadgePatch;cur.bw[i]=Math.max(cur.bw[i]||0,lastBadgeWide);
+      if(lastBadgeGlyph)cur.bg[i][lastBadgeGlyph]=(cur.bg[i][lastBadgeGlyph]||0)+1;}
+     const LB=LVBOX&&LVBOX[i];
+     const gl=digits(await ocr(LB?crop(LB.x,LB.y,LB.x+LB.w,LB.y+LB.h,''):
+      crop(gX[i]-.014,.770,gX[i]+.034,.800,''),'Lv.0123456789'));
+     vote(cur.gl[i],gl&&gl>=25&&gl<=70?gl%100:null);
+     // scan27: second view - gear strip cropped and upscaled 3x, read again and vote.
+     // Same video, same moment; the zoomed strip gives OCR a larger, cleaner target.
+     const zx=LB?LB.x:gX[i]-.014,zy=LB?LB.y:.770,zw=LB?LB.w:.048,zh=LB?LB.h:.030;
+     const zc=document.createElement('canvas'),zx2=zc.getContext('2d',{willReadFrequently:true});
+     const pv=document.getElementById('scnZoom');
+     if(pv&&i===0){const px=pv.getContext('2d');
+      const C=CROPBOX||{x:.500,y:.740,w:.300,h:.190};px.drawImage(norm,C.x*W,C.y*H,C.w*W,C.h*H,0,0,pv.width,pv.height);}
+     zc.width=Math.round(zw*W*3);zc.height=Math.round(zh*H*3);
+     zx2.imageSmoothingEnabled=true;
+     zx2.drawImage(norm,zx*W,zy*H,zw*W,zh*H,0,0,zc.width,zc.height);
+     const gl2=digits(await ocr(zc,'0123456789'));
+     vote(cur.gl[i],gl2&&gl2>=25&&gl2<=70?gl2%100:null);
+     // scan51: deskewed digit-template read of the same strip. Directly separates 60/65/70,
+     // which is where Tesseract kept returning a false 70.
+     const pl=pixLevel(zc);if(pl){
+      // scan52: keep the raw pixel read with the sharpness of the frame it came from; the
+      // per-slot median is taken over the crisp frames only.
+      const pv5=Math.round(pl/5)*5;
+      vote(cur.gl[i],pl);
+      if(pv5>=25&&pv5<=70&&cur.gls[i].length<12){cur.gls[i].push(pv5);cur.glq[i].push(sharpOf(zc));}}}
    }
    finish();
 
@@ -2598,8 +3030,8 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
       num+=dp*dt;dp2+=dp*dp;dt2+=dt*dt;}
      const den=Math.sqrt(dp2*dt2),sc=den?num/den:0;
      if(sc>bestS){bestS=sc;bestT=t;}}
-    if(bestS>.82){r.g[i]=bestT;r.gu[i]=null;}}
-   await worker.terminate();URL.revokeObjectURL(vid.src);
+    if(bestS>.82&&(!Array.isArray(r.gu[i])||r.gu[i].includes(bestT))){r.g[i]=bestT;r.gu[i]=null;}}
+   URL.revokeObjectURL(vid.src); // Tesseract worker is kept warm for the next scan (scan51)
    say(1,`Quét xong: nhận diện ${found.size} học sinh. Rà soát rồi bấm Áp dụng.`);
    if(!found.size){out.innerHTML='<p class="scn-note">Không nhận diện được học sinh nào. Hãy quay ngang màn hình, dừng khoảng 1 giây ở mỗi em, và để giao diện game tiếng Anh.</p>';return;}
    const num=(v,max,lab)=>`<label>${lab}<input type="number" inputmode="numeric" min="0" max="${max}" value="${v}"></label>`;
@@ -2611,27 +3043,38 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      ${r.gu&&r.gu.some(Boolean)?`<span class="scn-gu">${r.gu.map((c,i)=>c?`<span>Ô ${i+1} chưa chắc: ${c.map(t=>`<button type="button" data-gu="${i}:${t}">T${t}</button>`).join('')}</span>`:'').join('')}</span>`:''}</span></span>
     </div>`).join('')}</div>
     <p class="scn-note">Chỉ các em trong video được cập nhật, phần còn lại của roster giữ nguyên. Bậc gear đọc từ huy hiệu T nên dễ sai nhất — kiểm tra kỹ cột Gear.</p>
-    <button type="button" class="go" id="scnApply">Áp dụng vào roster</button>`;
+    <button type="button" class="go" id="scnApply">Áp dụng vào roster</button>
+    <button type="button" id="scnExport">Xuất dữ liệu kiểm</button>`;
    out.querySelectorAll('[data-gu]').forEach(b=>b.addEventListener('click',()=>{
     const [i,t]=b.dataset.gu.split(':').map(Number);
     const inputs=b.closest('.scn-row').querySelectorAll('input');inputs[7+i].value=t;}));
-   document.getElementById('scnApply').addEventListener('click',()=>{
+   document.getElementById('scnExport').addEventListener('click',()=>{
+    const rows=[...out.querySelectorAll('.scn-row')].map(el=>{
+     const n=el.dataset.n,r=found.get(n);
+     const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
+     return {name:n,answer:{l:v[0],s:v[1],u:v[2],k:v.slice(3,7),g:v.slice(7,10)},
+      scanner:{l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,gu:r.gu},
+      signals:{bz:r.bz,caps:r.caps}};});
+    const blob=new Blob([JSON.stringify({video:{w:W,h:H,dur},rows},null,1)],
+     {type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='scan-test-data.json';a.click();URL.revokeObjectURL(a.href);});
+   document.getElementById('scnApply').addEventListener('click',async()=>{
     const M={};RALL.forEach(([n])=>{M[n]={...D[n],k:[...D[n].k],g:[...D[n].g]};});
     out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
      const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
      M[n]={o:1,l:cl(v[0],1,90),s:cl(v[1],1,5),u:cl(v[2],0,4),
       k:[cl(v[3],1,5),cl(v[4],1,10),cl(v[5],1,10),cl(v[6],1,10)],
       g:[cl(v[7],0,10),cl(v[8],0,10),cl(v[9],0,10)]};fix(M[n],'u');});
-    // learn from corrections: a gear slot the user changed becomes a badge template
-    // on this device only, so the same slot reads correctly next scan
-    const learned=LS.get('ba_badgelearn')||{};
+    // scan51: corrections feed badge learning in IndexedDB (capped 12-16/tier). A slot the user
+    // changed becomes a dark-pill sample from this very video, used by ZNCC on later scans.
+    const add={};
     out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,r=found.get(n);
      const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
      for(let i=0;i<3;i++)if(r&&r.bp&&r.bp[i]&&v[7+i]>=1&&v[7+i]<=10&&v[7+i]!==r.g[i]){
-      const t=v[7+i];learned[t]=learned[t]||[];
-      learned[t].push([...r.bp[i]].map(x=>Math.round(x)));
-      if(learned[t].length>8)learned[t]=learned[t].slice(-8);}});
-    LS.set('ba_badgelearn',learned);
+      const t=v[7+i];(add[t]=add[t]||[]).push([...r.bp[i]].map(x=>Math.round(x)));}});
+    for(const t in add){const cur=Array.isArray(badgeLearn[t])?badgeLearn[t].slice():[];
+     cur.push(...add[t]);while(cur.length>16)cur.shift();badgeLearn[t]=cur;await IDB.set(+t,cur);}
     if(confirm(`Áp dụng dữ liệu quét cho ${found.size} học sinh vào roster trên máy này?`))commit(M);});
   }catch(e){
    say(0,'Không quét được video này. Hãy thử video quay ngang màn hình, định dạng MP4/MOV thông thường.');
