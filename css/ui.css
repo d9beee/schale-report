@@ -2565,3 +2565,8 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 /* new7: mailbox hover tag removed (label under icon already says it); no hover shift */
 #mbx .mbx-tag{display:none!important}
 #mbx a.nw-ic{text-decoration:none}
+/* voice1: title gate — logo stops flipping once ready, tap prompt pulses */
+#boot.ready{cursor:pointer}
+#boot.ready .lg{animation:none}
+#boot.ready .bt{font-size:var(--fs-lg);font-weight:800;animation:btPulse 1.6s ease-in-out infinite}
+@keyframes btPulse{0%,100%{opacity:.65}50%{opacity:1}}

@@ -8,12 +8,12 @@
 (()=>{const b=document.getElementById('boot');if(!b)return;
  const R=document.documentElement;
  if(!R.classList.contains('booting')){b.remove();return;}
- let done=0,ready=false;
+ let done=0,ready=false;window.__lobbyMute=1;window.__bgmHold=true;
  // On phones, remove the boot layer without the CRT squeeze: Safari's collapsing bottom toolbar can otherwise reveal the
  // still-colored document canvas for a frame after the lobby is already visible.
  const phone=matchMedia('(max-width:900px)').matches;
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const off=()=>{if(done)return;done=1;R.classList.remove('booting');if(phone){b.remove();return;}b.classList.add('off');setTimeout(()=>b.remove(),260);};
+ const off=()=>{if(done)return;done=1;window.__lobbyMute=0;if(typeof window.__bgmHold==='function'&&!document.body.classList.contains('tos-lock'))window.__bgmHold(false);R.classList.remove('booting');if(phone){b.remove();return;}b.classList.add('off');setTimeout(()=>b.remove(),260);};
  setTimeout(off,30000);
  // boot1: stage progress bar + Arona's rotating line. The bar is tied to real milestones, not a fake %:
  // shell up -> app parsed -> the long Spine wait (slow crawl toward 85%, never 100 on its own) -> lobbyready = 100%.
@@ -30,8 +30,21 @@
  // shown at least 0.6 s so the screen never just flashes
  const once=new Promise(r=>setTimeout(r,600));
  const spine=new Promise(r=>window.lobbyReady?r():addEventListener('lobbyready',r,{once:true}));
- Promise.all([spine,once]).then(()=>{ready=true;say('Sắp vào được rồi Sensei!');set(100,260);
-  setTimeout(()=>requestAnimationFrame(off),calm?60:300);});
+ Promise.all([spine,once]).then(()=>{ready=true;set(100,260);
+  // voice1 (owner 12/12/2026): title-screen gate. Logo stops flipping, "Chạm để vào" shows; the tap
+  // (which also unlocks audio) plays a random student's "Blue Archive" title line while Arona/Plana stay
+  // muted (window.__lobbyMute, honoured by the Audio wrapper in app.js); lobby opens when the line ends.
+  b.classList.add('ready');say('Chạm để vào');
+  let tapped=0;const go=()=>{if(tapped||done)return;tapped=1;say('');
+   const list=window.TITLE_VOICE||[];if(!list.length){off();return;}
+   const f=list[Math.floor(Math.random()*list.length)];
+   const a=new Audio('Voice/title/'+f);let ended=0;
+   const fin=()=>{if(ended)return;ended=1;off();};
+   a.addEventListener('ended',fin);a.addEventListener('error',fin);
+   setTimeout(fin,6000);
+   const pr=a.play();if(pr&&pr.catch)pr.catch(fin);};
+  b.addEventListener('pointerdown',go,{once:true});
+  b.addEventListener('keydown',go,{once:true});});
 })();
 // ===== TOUCH SCREENS: no pinch zoom (owner, 04/12/2026: zooming broke the layout, dock + cards slid left). iOS Safari ignores
 // user-scalable=no, so its pinch is cancelled here: Safari's own gesture events + any two-finger move. One-finger gestures

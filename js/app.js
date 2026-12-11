@@ -20,7 +20,7 @@ const MEDIA=new Set();
   let a=POOL.find(x=>(x.paused||x.ended)&&!x.__hid&&!x.__fading&&!(x.__t>now-200));
   if(a){MEDIA.delete(a);a.onended=a.onerror=a.oncanplay=null;try{a.pause();}catch(_){}a.volume=1;a.__fading=0;a.loop=false;if(src)a.src=src;}
   else a=new N(src);
-  a.__t=now;a.__own=window.__scr||'home';MEDIA.add(a);
+  a.__t=now;a.__own=window.__scr||'home';a.muted=!!(window.__lobbyMute&&src&&String(src).includes('Spine/game/voice/'));MEDIA.add(a);
   if(!a.__l){a.__l=1;a.addEventListener('play',duck);a.addEventListener('pause',duck);a.addEventListener('ended',()=>{MEDIA.delete(a);duck();});}
   return a;};
  W.prototype=N.prototype;window.Audio=W;}}
