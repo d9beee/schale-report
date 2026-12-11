@@ -30,6 +30,7 @@
 <!-- tab icon: stu.png is only the fallback, js/app.js setFav swaps in the black & white SCHALE logo of the shift.
      iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile version saved from icon_export.html -->
 <link rel="apple-touch-icon" href="Icons/brand/apple-touch-icon-white.png">
+<meta name="theme-color" content="#6CC4FF">
 <!-- theme before paint = the lobby shift by Vietnam time (06:00-18:00 Arona / light, else Plana / dark), the SAME rule as byTime()
      in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
      Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
@@ -43,8 +44,8 @@ html.booting{--bc:#6CC4FF}html.booting[data-theme="dark"]{--bc:#1E222D}
 html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261211-scan52">
+<link rel="stylesheet" href="css/base.css?d=20261211-audit1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
+<link rel="stylesheet" href="css/ui.css?d=20261211-scan52-audit1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -147,7 +148,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="live-top">
       <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
         <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
-        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch"><img src="Icons/badge/rp-info.png" alt=""></summary>
+        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
         </details></div>
         <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
@@ -165,7 +166,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="live block" id="frr">
     <div class="live-top">
       <div><div class="hrow"><h2>Final Restriction Release · Global</h2>
-        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn"><img src="Icons/badge/rp-info.png" alt=""></summary>
+        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
           <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
           <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
@@ -183,11 +184,11 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <section class="live bn block" id="banners">
     <!-- floating Pyroxene icon: opens the forecast popup (pyro3) -->
-    <button type="button" class="pyro-flo" id="pyroBtn" aria-label="Banner sau sẽ có bao nhiêu Pyroxene?"><img class="pyro-ico" src="Icons/badge/rp-pyroxene.png" alt=""><span class="pyro-tag" aria-hidden="true">Banner sau sẽ có bao nhiêu Pyroxene?</span></button>
+    <button type="button" class="pyro-flo" id="pyroBtn" aria-label="Banner sau sẽ có bao nhiêu Pyroxene?"><img loading="lazy" decoding="async" class="pyro-ico" src="Icons/badge/rp-pyroxene.png" alt=""><span class="pyro-tag" aria-hidden="true">Banner sau sẽ có bao nhiêu Pyroxene?</span></button>
     <div class="live-top">
       <div><div class="hrow"><h2>🎟️ Upcoming Global Banners</h2>
         <!-- source note behind a "?" next to the title, same as TA/GA -->
-        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch"><img src="Icons/badge/rp-info.png" alt=""></summary>
+        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <p class="qhp">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a>. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
         </details></div>
         <small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
@@ -205,7 +206,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="live pv block" id="pvp">
     <div class="live-top">
       <div><h2>PvP · Tactical Challenge</h2><small id="pupd">Giờ Việt Nam (UTC+7)</small></div>
-      <button class="rf" id="prf" type="button"><img src="Icons/badge/rp-recheck.png" alt="">Làm mới</button>
+      <button class="rf" id="prf" type="button"><img loading="lazy" decoding="async" src="Icons/badge/rp-recheck.png" alt="">Làm mới</button>
     </div>
     <div id="pgrid"></div>
     <div class="pvtabs" role="tablist" aria-label="Mục PvP">
@@ -354,11 +355,11 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <span class="tag t-exp">Explosive</span><span class="tag t-pie">Piercing</span><span class="tag t-mys">Mystic</span><span class="tag t-son">Sonic</span><span class="tag t-cor">Corrosive</span>        <span>· icon góc thẻ = hệ đạn · <b style="color:#e8a800">★</b> = số mốc UE</span>
       </div>
       <div class="sfil" id="sfil">
-        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img class="rlic" src="Icons/game/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img class="rlic" src="Icons/game/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img class="rlic" src="Icons/game/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img class="rlic" src="Icons/game/Role_Vehicle.png" alt=""></button></div>
+        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Vehicle.png" alt=""></button></div>
         <div class="fr"><b>Hệ đạn</b><button type="button" class="fb" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div>
         <div class="fr"><b>Giáp</b><button type="button" class="fb" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div>
         <div class="fr"><b>Loại</b><button type="button" class="fb" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" data-g="k" data-v="0">SPECIAL</button></div>
-        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img class="psic" src="Icons/game/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img class="psic" src="Icons/game/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img class="psic" src="Icons/game/pos-back.png" alt=""></button>
+        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-back.png" alt=""></button>
           <span class="fcnt" id="fcnt"></span><button type="button" class="fclr" id="fclr" hidden>✕ Xóa lọc</button></div>
       </div>
     </div>
@@ -425,7 +426,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
   </section>
 
-  <footer><div class="flogo"><img src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ ở mục Credits phía trên.</small></footer>
+  <footer><div class="flogo"><img loading="lazy" decoding="async" src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img loading="lazy" decoding="async" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ ở mục Credits phía trên.</small></footer>
   </div>
 </div>
 
@@ -462,7 +463,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <button type="button" class="bxar" id="bnext" aria-label="Boss sau">›</button>
       <span class="bxcnt" id="bcnt"></span>
       <div class="filters bxref"><button type="button" data-bx="mtx">Khắc hệ</button><button type="button" data-bx="ord">Thẻ mở màn</button>
-        <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn"><img src="Icons/badge/rp-info.png" alt=""></summary>
+        <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <div class="qhp"><p><b>Màu thẻ:</b> Bắt buộc = làm sai là gần như thua · Cẩn thận = bẫy dễ dính · Mẹo = tăng điểm, tối ưu. Bấm một thẻ để xem chi tiết và cách xử lý; trong popup dùng ‹ › hoặc phím mũi tên để qua thẻ khác.</p>
           <p><b>Avatar sáng</b> = học sinh bạn có, <b>mờ viền nét đứt</b> = chưa có (mượn của bạn bè / club hoặc xem gợi ý thay thế). Số ở góc avatar = thứ tự thẻ mở đầu, số viền nét đứt là thẻ thứ 4–5.</p>
           <p>Số liệu skill: Blue Archive Wiki (bản Total Assault). Giáp, đội mẫu và độ khó: Kamigame (10/11/2026) và Game8. Icon skill: SchaleDB và Blue Archive Wiki; vài icon được ghép theo thứ tự skill nên có thể lệch. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p></div>
@@ -532,8 +533,6 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="note">Thứ tự "Thẻ mở đầu gợi ý" ở từng boss là mình suy ra theo quy tắc trên và vai trò của từng học sinh, <b>không phải timeline (TL) có sẵn</b>. Muốn leo hạng cao thì làm theo TL top của mùa đó. Nguồn: <a href="https://x.com/BlueArchive_kg2/status/2059154172373836095" target="_blank" rel="noopener">Game8 (X, 26/5/2026)</a>, <a href="https://game8.jp/blue-archive/642762" target="_blank" rel="noopener">Game8: cách xếp đội hình</a>.</div>
     </div>
 
-    <div class="card">
-      </div>
     </div><!-- /#bInfo · the boss list card that sat here was replaced by #bosses (06/12); the PvP and Map / Mission / Hard cards
          were removed earlier (copy in _old/boss_pvp_map_cards.html) -->
   </section>
@@ -574,7 +573,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </main>
 
 <div class="gm" id="gm"><div class="gbox" role="dialog" aria-modal="true" data-t="info">
-  <div class="gl"><img class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
+  <div class="gl"><img loading="lazy" decoding="async" class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
     <div class="gid"><span class="pin">Hồ sơ học sinh</span><h4 id="gmt"></h4><div class="gstar" id="gstar"></div><div class="gwep" id="gwep"></div></div></div>
   <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Thông tin cơ bản</button><button type="button" data-t="grow">Kỹ năng &amp; trang bị</button><button type="button" data-t="meta" id="gtMeta">Meta &amp; Raid</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
   <div class="gpane"><div id="gmb"></div>
@@ -655,8 +654,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="clog" id="clog" role="dialog" aria-modal="true" aria-labelledby="clogT">
   <div class="clog-box">
     <div class="clog-hd">
-      <div class="clog-sp" aria-hidden="true"><img src="Icons/badge/rp-notice.png" alt="">Changelog</div>
-      <div class="clog-br"><img src="Icons/badge/rp-notice.png" alt=""><span id="clogT">Changelog</span></div>
+      <div class="clog-sp" aria-hidden="true"><img loading="lazy" decoding="async" src="Icons/badge/rp-notice.png" alt="">Changelog</div>
+      <div class="clog-br"><img loading="lazy" decoding="async" src="Icons/badge/rp-notice.png" alt=""><span id="clogT">Changelog</span></div>
       <button class="clog-x" type="button" aria-label="Đóng Changelog">×</button>
     </div>
     <div class="clog-bd"><nav class="clog-ls" aria-label="Các phiên bản"></nav><article class="clog-tx"></article></div>
@@ -673,7 +672,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261211-scan52&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52"></script>
+<script src="js/app.js?d=20261211-scan52-audit1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

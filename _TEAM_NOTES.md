@@ -2,6 +2,12 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 11/12/2026 · audit1: rà code thừa/lỗi/tối ưu trên HEAD b3e2759 (code đã chứa scan52)
+- Lỗi đã sửa: guard `BAN` rỗng ở `fillShell` + status Sora (lịch banner cạn là crash toàn trang lúc nạp, `renderBan` đã guard từ trước); guard `LV.raids`/`LV.banners` như `LV.jfd`; thêm meta `theme-color` (script head + `setThm` ghi vào meta không tồn tại từ trước); `awGuard` tự gỡ listener (audio pool dùng chung, trước đây rò theo số câu thoại); helper `decHash` bọc `decodeURIComponent` ở 5 chỗ (hash `#%` giết `route()`).
+- Xóa code chết: `pcA`/`pcD` + CSS `.pc*`, `banPrune` lặp 3 dòng, key `ba_test` không xóa (thêm `LS.del`), ~120 selector CSS chết (boss/guide/PvP cũ, `.uhot`, `.duo`, `.pmeta`…) giảm ~8,3 KB, rule trùng (`.sec-head h2` sớm, `pyroSway` 38–52°, khối `.apop:has(.bxpop)` ≤900px trùng, `--cy2`). **Bẫy: class sinh động (`.d1–.d7`, `.p1–.p3`, `.spine-player*`, `.bxmtx`) grep thường tưởng chết — đã loại trừ thủ công, đừng xóa.**
+- Tối ưu: 2 nền PNG nặng nhất sang WebP (`BG/Event_Main_Stage_Bg_60000.webp` 1,35 MB→115 KB, `BG/Angel_24_Store.webp` 945→95 KB; PNG cũ còn trong repo, không ai tham chiếu nữa), `loading=lazy` cho img màn ẩn. Chưa làm (cần vòng riêng): render lười roster/boss, lazy `usage.js`, `defer` script. File thừa chờ Sensei quyết: `css/ui.css.backup-loading-safari-*`, `data/bio.js`, `data/boss_icons.json`, `data/student_status.json`.
+- Kiểm chứng Chromium headless 1440×900 + 430×932 + 412×915, hai theme, nạp lại với trạng thái đã lưu, hash `#%`, `BAN` rỗng: không lỗi mới. WebKit không chạy được trên máy kiểm nghiệm. Khóa cache `d=20261211-audit1` (base), `d=20261211-scan52-audit1` (ui/app), đuôi `-audit1`. Chi tiết: `AUDIT_REPORT.md` trong gói audit1.
+
 ## 11/12/2026 · scan52: bỏ phiếu ZNCC badge, tách T8/T9/T10 bằng hình học, gear level lấy median khung nét
 - Chẩn đoán từ dữ liệu kiểm scan51: gear desktop đúng 82,7% (124/150), iPhone 55,3% (73/132); riêng argmax ZNCC của badge đúng **0/150** slot desktop. Kết luận: badge trắng-nền không thể là tín hiệu chính, lỗi T9→T10 (×8) và T9→T8 (×5) đều do gear level bị đọc thành 70/60 trên khung mờ.
 - Bỏ hẳn phiếu ZNCC badge khỏi điểm tier (vẫn giữ `bz`/`bp` để xuất dữ liệu kiểm). Thay bằng hình học trên pill: đếm **số cụm mực** theo cột (`lastBadgeGlyph`) — "T8"/"T9" cho 2 cụm, "T10" cho 3 cụm; ≥3 cụm cộng điểm T10, đúng 2 cụm thì trừ T10. Ngưỡng "T10 phải rộng" (scan51) giờ chỉ là điều kiện phụ.
@@ -12,6 +18,23 @@ Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). M�
 
 ## 11/12/2026 · scan51: dò khung tự động, chuẩn hóa huy hiệu, gộp cấp/badge/icon, nhớ khung theo tỉ lệ
 - Triển khai đủ 6 trụ cột: (1) `detectAnchor(vid)` phát hiện hàng cyan huy hiệu → tính tỉ lệ/xoay/dịch 10 nhóm khung không cần kéo thủ công, nút "Tự dò khung" gọi thẳng; (2) chuẩn hóa huy hiệu qua `featMap` đảo mực trắng nền → trích đặc trưng sáng, ZNCC đúng cực tính; (3) bỏ phiếu ba tín hiệu (cấp gear/badge/icon), tỉa cây ứng viên theo trần cấp học sinh + tier cao trước, T10 không tự khóa qua cấp gear; (4) `bondMaskRect(IB)` tính vùng che tách khỏi slot 3, bắt đầu `IB.x+IB.w*1.15` rộng `.95*IB.w`; (5) `ba_boxes51` nhớ 10 nhóm khung riêng mỗi tỉ lệ màn, khóa `(W/H).toFixed(2)`; (6) worker Tesseract dùng lại + badge samples từ IndexedDB chỉ load một lần, `gearDigit` đọc BADGEBOX không phải LVBOX, sửa cú pháp `const pattMap→const patch=featMap`. Khóa cache `d=20261211-scan51`, đuôi `-scan51`.
+
+## 11/12/2026 · sau scan50: Sensei chốt đổi hướng, không trông vào OCR 100%
+- Mốc đo thật cùng 50 em: desktop 2560×1440 gear đúng 124/150 = 82,7% (lỗi dồn T9 lệch hệ thống: 10→T10, 8→T8, 4→T6, 1→T5); iPhone nhận 44/50 em, gear 73/132 = 55,3%, thiếu Hanako (Swimsuit), Nagisa, Satsuki (Swimsuit), Fuuka, Hina, Asuna (School). **Bẫy: phải sửa tay ô sai rồi mới xuất dữ liệu kiểm; xuất nguyên không làm thước đo được.**
+- Muse tự scale khung iPhone chỉ đạt 6/50 so với mốc 44/50 Sensei tự đặt nên không giao bộ khung đó; chạy lại bằng tọa độ Sensei timeout ~15 phút (giới hạn máy kiểm nghiệm, không phải kết luận về khung) — giữ nguyên tọa độ Sensei, không tự scale lại.
+- Sensei chốt tìm cách khác, chưa chọn giữa: (1) so khớp mẫu thay OCR cho trường cố định (avatar/mẫu chữ tên, mẫu chữ số, huy hiệu tier nguyên viên thuốc; Tesseract dự phòng), (2) nhập Justin's Planner (JSON chuẩn chung nhưng bên Justin cũng nhập tay, chỉ hưởng ké người đã nhập sẵn; chỉ lưu tier gear, không lưu cấp), (3) nhập tay siêu nhanh bấm icon tier. Tham chiếu FleetingComet (desktop Python, RapidOCR ONNX + OpenCV so khớp mẫu): khóa cứng 1280×720, đọc ảnh chụp sắc nét từng trang thay video nén. Đã giao bản tổng hợp tiếng Anh về toàn bộ quá trình OCR kèm zip code cho người ngoài phân tích. Claude tiếp scan51/scan52 ở trên; **chưa có số đo sau scan52** — cần quét lại cùng 50 em desktop/iPhone so mốc 82,7%/55,3%.
+
+## 11/12/2026 · scan50: cắt khung dày gấp đôi, tối đa 6 khung/em
+- Sensei đề xuất quét chậm lại, nhận tên trước rồi đối chiếu gear nhiều lần, chấp nhận thời gian quét gấp đôi để đổi độ đúng. scan50 lấy mẫu khung dày gấp đôi, đọc tối đa 6 khung cho mỗi em. Khóa cache `d=20261211-scan50`, đuôi `-scan50`.
+
+## 11/12/2026 · scan49: nhận tên 2 khung, khung mờ không hủy cả em
+- Bản trước chỉ nhận 36/50 em: một khung mờ là hủy luôn em đang quét dở. scan49 nới nhận diện còn 2 khung tên khớp và bỏ qua khung xấu thay vì hủy em. Khóa cache `d=20261211-scan49`, đuôi `-scan49`.
+
+## 11/12/2026 · scan48: phóng to rồi kéo điểm xem tự do
+- Sensei yêu cầu kéo điểm phóng tới bất cứ đâu: màn đặt khung khi phóng to kéo chuột trái trên vùng trống để di chuyển điểm xem tự do (không cố định ở gear), lăn chuột phóng 1,2–3× tại chỗ đang xem, điểm chỉnh cỡ và nhãn khung tự nhỏ lại khi phóng. Khóa cache `d=20261211-scan48`, đuôi `-scan48`.
+
+## 11/12/2026 · scan47: thêm khung Sao vàng + Sao xanh kéo được
+- Hai vùng sao trước đây cố định theo desktop nên trên iPhone không chạm tới sao, trang đành để mặc định 1 sao. scan47 thêm khung Sao vàng ôm hàng sao học sinh và khung Sao xanh ôm sao UE ở góc súng, kéo được như các khung khác. **Bẫy: khung phải ôm sát vùng chữ/sao.** Khóa cache `d=20261211-scan47`, đuôi `-scan47`.
 
 ## 11/12/2026 · scan46: khung Tên/Lv HS/Skill/UE + đọc theo tọa độ gốc video
 - Sensei báo video iPhone vẫn không quét được cả hai định dạng và đề xuất thêm khung tên, Lv, skill, UE. Đúng bệnh: chỉ gear có khung kéo, tên/Lv/skill/UE vẫn tọa độ cố định desktop; chuẩn hóa cắt giữa scan45 còn làm lệch hệ tọa độ khung kéo. Nay thêm 4 khung Tên, Lv HS, Skill (chia đều 4 ô), UE; đọc thẳng theo tọa độ gốc video, bỏ chuẩn hóa. Khóa cache `d=20261211-scan46`, đuôi nối `-scan46`.

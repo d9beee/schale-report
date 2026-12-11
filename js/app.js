@@ -222,7 +222,8 @@ const WHY={
 
 // saved progress (this browser only): UE overrides the player marked in the growth popup
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}};
 // scan51: badge-learning shifted from localStorage to IndexedDB. Patches are large numeric arrays and
 // localStorage re-parsed the whole blob on every read; IndexedDB stores them keyed by tier without
 // stringifying the rest. `ba_badgelearn` (scan17) migrates in once, then the old key is dropped.
@@ -834,8 +835,6 @@ const MTX={E:{light:200,heavy:100,special:50,elastic:50,composite:100},P:{light:
  M:{light:100,heavy:50,special:200,elastic:100,composite:50},S:{light:100,heavy:50,special:150,elastic:200,composite:50},
  C:{light:50,heavy:150,special:100,elastic:100,composite:200}};
 const AM={E:['t-exp','Explosive'],P:['t-pie','Piercing'],M:['t-mys','Mystic'],S:['t-son','Sonic'],C:['t-cor','Corrosive']};
-const pcA=v=>`<span class="pc ${v>=200?'w':v>100?'e':v<100?'r':'n'}">${v}%</span>`;
-const pcD=v=>`<span class="pc ${v>100?'r':v<100?'w':'n'}">${v}%</span>`;
 // per-boss walkthrough (fl) and what each listed student does (ro)
 const GUIDE={
  Binah:{fl:['Mở trận: tung giảm DEF trước (Kanna (Swimsuit)), rồi buff, rồi mới xả EX của DPS. DEF Binah 5.000–7.200, không giảm DEF thì damage rất thấp.',
@@ -1223,7 +1222,7 @@ const SCHED=[
 const LV=window.LIVE&&window.LIVE.d;
 const near=(p,q)=>Math.abs(new Date(p)-new Date(q))<3*864e5;
 const bkey=b=>BOSS_KEYS.find(k=>b.toLowerCase().startsWith(k.toLowerCase()))||b;
-if(LV)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find(x=>x.m===r.m&&x.k===k&&near(x.s,r.s));
+if(LV&&LV.raids)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find(x=>x.m===r.m&&x.k===k&&near(x.s,r.s));
  if(o){o.s=r.s;o.e=r.e;return;}
  if(!a.length)return;const B=BOSSES3.find(b=>keyOf(b)===k);
  SCHED.push({m:r.m,k,n:B?B.n:r.b,a,s:r.s,e:r.e,x:'Tự thêm theo lịch dự đoán của ba.joexyz.online'});});
@@ -1475,13 +1474,11 @@ const BAN=[
   ['Tsukuyo','M','light','Striker','Tank','A','','skip','Tank Mystic thường trực: EX gây damage hình nón kèm khiêu khích, thỉnh thoảng dùng ở PvP hoặc khi đội Mystic thiếu tank. Hàng thường trực, không cần nhắm quay riêng.']]}
 ].map(b=>({...b,S:new Date(b.s),E:new Date(b.e)}));
 // banners from data/live.js: students written by hand keep their review; a new student gets verdict 'new' until reviewed
-if(LV){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
+if(LV&&LV.banners){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
   if(!b)BAN.push(b={s:g.s,e:g.e,S:new Date(g.s),E:new Date(g.e),st:[]});
   g.st.forEach(([n,am,ar,slot,role,lim])=>{if(!b.st.some(x=>x[0]===n))
    b.st.push([n,am,ar,slot,role,'chưa xếp',lim,'new','Tự thêm từ lịch banner dự đoán (ba.joexyz.online), chưa có nhận xét riêng.']);});});
  BAN.sort((p,q)=>p.S-q.S);}
-banPrune(new Date());
-banPrune(new Date());
 banPrune(new Date());
 const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
@@ -3189,7 +3186,7 @@ function renderCalc(){const eli=Math.max(0,+eliIn.value||0),pyr=Math.max(0,+pyrI
   `${fmt(pyr)} pyroxene = <b>${pulls}</b> lượt quay (120/lượt). Mốc chắc chắn có học sinh là 200 lượt (24.000 pyroxene)${pulls>=200?': bạn đã đủ':`: còn thiếu ${fmt(24000-pyr)}`}.${nx?` Banner nên quay tiếp theo: <b>${nx[0]}</b> (${dshort(nx[1])}).`:''}`;
  if(typeof renderTasks==='function')renderTasks();}
 eliIn.addEventListener('input',renderCalc);pyrIn.addEventListener('input',renderCalc);
-document.getElementById('cstore').textContent=LS.set('ba_test',1)?'':'(Trình duyệt này đang chặn lưu dữ liệu: thay đổi sẽ mất khi tải lại trang.)';
+const storeOk=LS.set('ba_test',1);LS.del('ba_test');document.getElementById('cstore').textContent=storeOk?'':'(Trình duyệt này đang chặn lưu dữ liệu: thay đổi sẽ mất khi tải lại trang.)';
 document.getElementById('ureset').addEventListener('click',()=>{if(confirm('Xoá các mốc UE đã sửa trên máy này và quay về roster gốc?'))saveRoster({});});
 
 // ===== Nhiệm vụ (replaces MomoTalk): to-do list built from the report's live data, tick to complete =====
@@ -3316,7 +3313,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 // measures its start / end boxes made screens opened from a scrolled lobby (PvP, UE...) grow from the middle
 function zJump(y,el){const H=document.documentElement,b=H.style.scrollBehavior;H.style.scrollBehavior='auto';
  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,y);H.style.scrollBehavior=b;}
-const zScrOf=a=>{const t=a&&document.getElementById(decodeURIComponent((a.getAttribute('href')||'').slice(1)));return t&&t.closest('.screen');};
+const decHash=s=>{try{return decodeURIComponent(s)}catch(e){return s}}; // a hand-typed '#%' hash must not kill route()
+const zScrOf=a=>{const t=a&&document.getElementById(decHash((a.getAttribute('href')||'').slice(1)));return t&&t.closest('.screen');};
 function zVis(a){if(!a||!a.isConnected)return null;const r=a.getBoundingClientRect();
  return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth?r:null;}
 const zCand=sc=>[...document.querySelectorAll('#home .tile,#dock a,.tb-res a')].filter(a=>zScrOf(a)===sc);
@@ -3390,7 +3388,7 @@ let curScr=null;
  mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);}
 function zUI(sc){document.getElementById('tbTitle').textContent=sc.dataset.title;document.getElementById('tbBack').hidden=sc.id==='home';
  document.querySelectorAll('#dock a').forEach(a=>a.classList.toggle('on',zScrOf(a)===sc));}
-function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let el=document.getElementById(h),sc=el&&el.closest('.screen');
+function route(){const h=decHash(location.hash.slice(1))||'home';let el=document.getElementById(h),sc=el&&el.closest('.screen');
  if(!sc){sc=document.getElementById('home');el=null;}
  if(zReverse(sc)){zUI(sc);return;}
  zClean();
@@ -3442,9 +3440,11 @@ function fillShell(){const now=new Date();
  const r=T('tRaid');pic(r,bossLobby(fr.k));
  r.querySelector('.ttag').textContent=fl?`${fm} · còn ${days(fr.E-now)} ngày`:now<fr.S?`${fm} · mở sau ${days(fr.S-now)} ngày`:'';
  r.querySelector('small').textContent=`${fm} ${fr.n}: ${when(fr,fl)}`+(other?` · ${other[2]} ${other[0].n}: ${when(other[0],other[1])}`:'');if(anyOn)dot(r);
- const cb=BAN[curBan(now)],bl=cb.S<=now&&now<=cb.E,top=cb.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||cb.st[0],b=T('tBan');
- pic(b,porImg(top[0],''));b.querySelector('.ttag').textContent=bl?`Còn ${days(cb.E-now)} ngày`:`Mở sau ${days(cb.S-now)} ngày`;
- b.querySelector('small').textContent=cb.st.map(s=>s[0]).join(' · ');if(bl)dot(b);
+ const cb=BAN[curBan(now)],bl=!!cb&&cb.S<=now&&now<=cb.E,b=T('tBan');
+ if(cb){const top=cb.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||cb.st[0];
+  pic(b,porImg(top[0],''));b.querySelector('.ttag').textContent=bl?`Còn ${days(cb.E-now)} ngày`:`Mở sau ${days(cb.S-now)} ngày`;
+  b.querySelector('small').textContent=cb.st.map(s=>s[0]).join(' · ');if(bl)dot(b);}
+ else{b.querySelector('.ttag').textContent='';b.querySelector('small').textContent='Chưa có lịch banner mới';}
  // Dock badges (phone): days left of the open raid / banner, roster size
  const dl=RAIDS.filter(x=>x[1]).map(x=>days(x[0].E-now)),sb=(id,v,t)=>{const e=T(id);if(e){e.textContent=v;e.title=t||'';}};
  sb('dTA',dl.length?Math.min(...dl):'',dl.length?`Raid đang mở, còn ${Math.min(...dl)} ngày`:'');
@@ -3779,8 +3779,10 @@ const AW='Spine/game/voice/';
 const awUrl=f=>AW+f.split('/').pop().replace(/\.(ogg\.mp3|mp3|ogg)$/i,'').toLowerCase()+'.ogg';
 // safety net for a voice line (sp42e): the next step waited only for "ended" / "error", and on a first (uncached) visit a file could
 // stall without sending either, so the room scene never reached the greeting. Now it also goes on at length + 1.5s (6s while unknown).
-const awGuard=(au,nx)=>{let t=setTimeout(nx,6000);const arm=()=>{const d=au.duration;if(isFinite(d)&&d>0){clearTimeout(t);t=setTimeout(nx,d*1000+1500);}};
- au.addEventListener('loadedmetadata',arm);au.addEventListener('ended',()=>clearTimeout(t));au.addEventListener('pause',()=>{if(!au.ended)clearTimeout(t);});};
+const awGuard=(au,nx)=>{let t=setTimeout(()=>{off();nx();},6000);const off=()=>{au.removeEventListener('loadedmetadata',arm);au.removeEventListener('ended',end);au.removeEventListener('pause',pau);};
+ const arm=()=>{const d=au.duration;if(isFinite(d)&&d>0){clearTimeout(t);t=setTimeout(()=>{off();nx();},d*1000+1500);}};
+ const end=()=>{clearTimeout(t);off();},pau=()=>{if(!au.ended){clearTimeout(t);off();}};
+ au.addEventListener('loadedmetadata',arm);au.addEventListener('ended',end);au.addEventListener('pause',pau);};
 const VO_A={start:[[['Arona/Arona_Default_TTS','Arona/Arona_Work_In_1'],['Sensei! Arona đợi Sensei mãi đó!','Sensei! Arona đợi Sensei mãi đó!'],['12','12']],
   [['Arona/Arona_Work_In_2'],['Mình bắt tay vào làm việc thôi!'],['25']],[['Arona/Arona_Work_In_3'],['Sensei có muốn làm việc gì đặc biệt không ạ?'],['31']],
   [['Arona/Arona_Work_In_4'],['Việc gì Arona cũng giúp Sensei được hết!'],['32']]],
@@ -4248,7 +4250,7 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  {const W=window.WARM=window.WARM||[];W.push({sc,go:()=>{if(!P&&!tried)wake();}});
   if(!W.t){W.t=1;
    document.addEventListener('pointerdown',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
-    const t=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))),s=t&&t.closest('.screen'),w=s&&W.find(x=>x.sc===s);
+    const t=document.getElementById(decHash(a.getAttribute('href').slice(1))),s=t&&t.closest('.screen'),w=s&&W.find(x=>x.sc===s);
     if(w&&!w.done){w.done=1;w.go();}},{capture:true,passive:true});}}
  let seen=false;
  const enter=()=>{if(!on()){P&&P.pause&&P.pause();mStop(au);return;}wake();say(seen?next():LOGIN);seen=true;};
@@ -4336,8 +4338,8 @@ window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().
 // Banner: Sora at the Angel 24 counter, sells the next banner from the live schedule
 stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',lookA:false,
  login:'H-hoan nghênh quý khách! …À, Sensei! Em là Sora, nhân viên Angel 24. Hôm nay em giới thiệu banner giúp Sensei ạ.',
- status:()=>{const now=new Date(),out=[],cb=BAN[curBan(now)],live=cb.S<=now&&now<=cb.E;
-  out.push(live?`Banner đang tuyển dụng: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày để chiêu mộ các em ấy về Schale ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
+ status:()=>{const now=new Date(),out=[],cb=BAN[curBan(now)],live=!!cb&&cb.S<=now&&now<=cb.E;
+  if(cb)out.push(live?`Banner đang tuyển dụng: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày để chiêu mộ các em ấy về Schale ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
   const nb=BAN.flatMap(x=>x.E>=now?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x]):[])[0];
   out.push(nb?`Món em khuyên mua: ${nb[0]}, mở ngày ${dshort(nb[1].S)}. Sensei để dành pyroxene từ giờ nhé ạ.`:'Hiện chưa có học sinh nào đáng quay, Sensei cứ để dành pyroxene ạ.');
   out.push('Mốc chắc chắn có học sinh là 200 lượt, tức 24.000 pyroxene. Mua sỉ… à không, quay một lèo là lời nhất ạ!');
@@ -4444,7 +4446,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 (function(){
  const HS=[location.hash||'#home'];
  addEventListener('hashchange',()=>{const h=location.hash||'#home',i=HS.lastIndexOf(h);if(i>=0)HS.length=i+1;else HS.push(h);});
- const scrOfH=h=>{const t=document.getElementById(decodeURIComponent((h||'#home').slice(1)));return (t&&t.closest('.screen'))||document.getElementById('home');};
+ const scrOfH=h=>{const t=document.getElementById(decHash((h||'#home').slice(1)));return (t&&t.closest('.screen'))||document.getElementById('home');};
  // where "back" goes: the last earlier entry that is on another screen (else the lobby)
  const backTo=()=>{const cur=curScr;for(let i=HS.length-2;i>=0;i--){const s=scrOfH(HS[i]);if(s!==cur)return {h:HS[i],s,n:HS.length-1-i};}
   return {h:'#home',s:document.getElementById('home'),n:0};};
@@ -5034,7 +5036,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   ['pointerdown','keydown'].forEach(ev=>sm.addEventListener(ev,()=>{tap=true;}));
   more.addEventListener('toggle',()=>{if(more.open&&!tap)more.open=false;tap=false;});
   const top=()=>{more.open=false;for(let e=sec;e;e=e.parentElement)if(e.scrollTop)e.scrollTop=0;window.scrollTo(0,0);};
-  const go=()=>{const id=decodeURIComponent(location.hash.slice(1)),t=id&&document.getElementById(id);
+  const go=()=>{const id=decHash(location.hash.slice(1)),t=id&&document.getElementById(id);
    if(t&&scr.contains(t))[0,60,250,600].forEach(ms=>setTimeout(top,ms));};
   window.addEventListener('hashchange',go);go();}
  const $=s=>sec.querySelector(s),eli=$('.inv-eli input');eli.value=eliIn?eliIn.value:'';

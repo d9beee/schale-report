@@ -16,11 +16,8 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 /* ===== SCHALE TABLET STYLE ===== (cut corners removed: every corner is rounded now) */
 .metric{border-top:4px solid var(--sky)}
 .sec-num{border-radius:4px;width:50px}
-.sec-head h2{font-style:italic;letter-spacing:-.015em}
 .sec-head:after{content:"";flex:1;min-width:30px;height:10px;align-self:center;background:repeating-linear-gradient(-55deg,var(--sky) 0 3px,transparent 3px 10px);opacity:.28}
 .go,.rf,.bnav button{border-radius:0!important;padding-left:20px!important;padding-right:20px!important}
-.schale{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3em;font-size:var(--fs-xs);color:var(--sky);margin-bottom:6px}
-.schale svg{width:26px;height:26px}
 
 /* nav extras */
 .totop{position:fixed;left:16px;bottom:16px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:var(--sky);color:#fff;font-size:18px;font-weight:800;cursor:pointer;
@@ -55,15 +52,13 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 .av-m{width:32px;height:32px;border-radius:var(--r-md)}
 .gtop h4{display:flex;align-items:center;gap:10px}
 /* boss art */
-.bhero{aspect-ratio:650/200;max-height:180px;margin:-4px 0 10px;overflow:hidden;border-radius:var(--r-md);
-  background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),linear-gradient(180deg,var(--sky-soft),transparent)}
-.bpor{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+
 .bh h4{display:flex;align-items:center;gap:10px}
-.bico{width:40px;height:40px;object-fit:contain;object-position:center;flex:none;border-radius:var(--r-md)}
+
 .bsi{width:20px;height:20px;object-fit:contain;object-position:center;border-radius:var(--icr);vertical-align:middle;margin:-3px 6px 0 -4px}
 .lc h3{display:flex;align-items:center;gap:10px}
 .lci{width:46px;height:46px;object-fit:contain;object-position:center;flex:none;border:2px solid rgba(255,255,255,.7);border-radius:var(--r-md)}
-@media (max-width:820px){.bhero{max-height:130px}}
+
 /* boss portrait = its own picture band across the top of the TA/GA card (bleeds to the card edges); no text sits on it */
 .lc{position:relative;overflow:hidden;--lpy:var(--s4);--lpx:var(--s4)}
 /* the band bleeds by exactly the card's own padding (--lpy top, --lpx sides), so it always meets the card edges, whatever padding
@@ -86,10 +81,7 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 html[data-theme=dark] .sc .pbg{opacity:.26}
 /* growth popup header */
 .gbox{position:relative}
-.ghead{position:relative;height:150px;margin:-16px -20px 6px;padding:0 20px 12px;display:flex;align-items:flex-end;overflow:hidden;
-  background:linear-gradient(135deg,var(--sky-soft),var(--paper) 75%)}
-.ghead .gtop{position:relative;z-index:1;width:100%}
-.ghead h4{text-shadow:0 1px 10px var(--paper)}
+
 .gpor{position:absolute;right:56px;top:-6px;height:340px;width:auto;pointer-events:none}
 /* banner card: portrait of the top pick */
 .bcard{position:relative;overflow:hidden}
@@ -104,13 +96,13 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
 html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff}
 html[data-theme=dark] body{background-image:linear-gradient(rgba(139,124,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,124,246,.06) 1px,transparent 1px)}
 html[data-theme=dark] .lede,html[data-theme=dark] .lede strong{color:var(--ink)}
-html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.boss,.guide,.armor,.lc,.bcard,.gbox,.tools input,.step .dot){background:var(--paper);color:var(--ink)}
-html[data-theme=dark] :is(.boss .def,.lc .when,.bcard .bt,.gtop button){background:#22253f;color:var(--ink)}
-html[data-theme=dark] :is(.guide .gp,.guide .ros .rt,.bs .why,.gnote,.mx li){color:#cfd3ef}
-html[data-theme=dark] :is(.bl,.guide h5,.gbox h5,.sc .bk,.chip .bk2){color:#b6a8ff}
-html[data-theme=dark] .mx .must,html[data-theme=dark] .legend3 .must{background:#3a1d2a}
-html[data-theme=dark] .mx .warn,html[data-theme=dark] .legend3 .warn{background:#3a2e17}
-html[data-theme=dark] .mx .tip,html[data-theme=dark] .legend3 .tip{background:#1d2845}
+html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.armor,.lc,.bcard,.gbox,.tools input,.step .dot){background:var(--paper);color:var(--ink)}
+html[data-theme=dark] :is(.lc .when,.bcard .bt,.gtop button){background:#22253f;color:var(--ink)}
+html[data-theme=dark] :is(.bs .why,.gnote,.mx li){color:#cfd3ef}
+html[data-theme=dark] :is(.bl,.gbox h5,.sc .bk,.chip .bk2){color:#b6a8ff}
+html[data-theme=dark] .mx .must{background:#3a1d2a}
+html[data-theme=dark] .mx .warn{background:#3a2e17}
+html[data-theme=dark] .mx .tip{background:#1d2845}
 html[data-theme=dark] .mx .must b{background:linear-gradient(transparent 58%,#6b2a3c 58%)}
 html[data-theme=dark] .mx .warn b{background:linear-gradient(transparent 58%,#6b5220 58%)}
 html[data-theme=dark] .sk .sf{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.12)}
@@ -178,7 +170,6 @@ section.block{scroll-margin-top:calc(var(--tb) + 12px)}
 .lnote{color:var(--muted);opacity:1}.lnote a{color:var(--sky)}
 .lc,.bcard{border:1px solid var(--line);background:#fbfdff}
 .bpick{background:#fff6d2;color:var(--navy)}
-.sec-head h2{color:var(--navy)}
 /* student list: tier tabs + grid of cards (tab look: BUTTONS & TABS block) */
 .ttabs{display:flex;flex-wrap:wrap}
 .ttabs button{font:inherit;border:0;cursor:pointer}
@@ -258,7 +249,7 @@ html[data-theme=dark] .bpick{background:#2e2a17;color:var(--ink)}
 body *:not(.zmove){clip-path:none!important}
 .tile{border-radius:var(--r-md);box-shadow:0 4px 14px rgba(30,52,86,.18)}
 .notice{border-radius:var(--r-lg);overflow:hidden}
-.card,.metric,.guide,.calc-row,.sources,.lc,.bcard,.bpick,.sc{border-radius:var(--r-md)}
+.card,.metric,.calc-row,.sources,.lc,.bcard,.bpick,.sc{border-radius:var(--r-md)}
 .scard{border-radius:var(--r-md);overflow:hidden;box-shadow:0 2px 8px rgba(30,52,86,.1)}
 .gm .gbox{border-radius:var(--r-lg)}
 .gbox .gl{border-radius:var(--r-lg) 0 0 var(--r-lg)}
@@ -302,7 +293,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 @media (max-width:900px){.cast .dlg{left:12px;right:30%;bottom:10px;padding:16px 12px 10px}.dlg p{font-size:var(--fs-sm);min-height:0}}
 /* ===== BA DESIGN LANGUAGE (60-30-10, skewed tabs, ? help, lobby HUD hide) ===== */
 /* 30% navy structure, 10% accents: cyan = secondary actions, lemon yellow only for the main CTA (.go: "go there / enter") */
-:root{--navy:#1e2b3e;--ylw:#fde100;--ylw2:#d4bc00;--cy:#00aeef;--cy2:#0090c7;--skw:-12deg}
+:root{--navy:#1e2b3e;--ylw:#fde100;--ylw2:#d4bc00;--cy:#00aeef;--skw:-12deg}
 .go{background:var(--ylw)!important;color:var(--navy)!important;border:0!important;font-weight:800!important;box-shadow:inset 0 -3px 0 var(--ylw2)!important}
 .tile .ttag,.gid .pin{background:var(--cy);color:#fff}
 .bpick{background:var(--sky-soft)}
@@ -386,7 +377,7 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
    lobby = Shittim Chest painted in CSS (the wallpaper's own room is an animated Spine scene with Arona/Plana sitting in it):
    day = sky and water, night (Plana's shift) = dark sky with stars */
 #s-raid.screen{background:#1e2b3e url(../BG/Raid_Bg.png?v=hd1) center/cover no-repeat fixed}
-.screen[data-cast="ue"]{background:#1e2b3e url(../BG/Event_Main_Stage_Bg_60000.png?v=hd1) center/cover no-repeat fixed}
+.screen[data-cast="ue"]{background:#1e2b3e url(../BG/Event_Main_Stage_Bg_60000.webp?v=audit1) center/cover no-repeat fixed}
 #home.screen{background:
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(255,255,255,.55),transparent 70%),
   linear-gradient(180deg,#5fb8f2 0%,#9fd6f7 38%,#e4f5fd 56%,#bfe6f8 57%,#8fd0f0 75%,#6ec0ea 100%) fixed}
@@ -398,7 +389,7 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
 :is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
 /* PvP = Momoka's Bounty / Commissions room (Week_Bg.png); Banner = Sora's Angel 24 shop (Angel_24_Store.png, same in dark: open 24/7) */
 .screen[data-cast="pvp"]{background:#1e2b3e url(../BG/Week_Bg.png?v=hd1) center/cover no-repeat fixed}
-.screen[data-cast="banner"]{background:#1e2b3e url(../BG/Angel_24_Store.png) center/cover no-repeat fixed}
+.screen[data-cast="banner"]{background:#1e2b3e url(../BG/Angel_24_Store.webp?v=audit1) center/cover no-repeat fixed}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) :is(.cast,.cast .l2d,.cast .spn,.pane){background:transparent!important}
 :is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::before,:is(.screen[data-cast="pvp"],.screen[data-cast="banner"]) .cast::after{display:none!important}
 :is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::before,:is(#s-raid,#s-frr,.screen[data-cast="ue"],#home) .cast::after{display:none!important}
@@ -500,7 +491,7 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .sf .sv .rlic{width:20px;height:20px;vertical-align:0}
 .sf .sl2{font-style:normal;opacity:.5}
 /* boss notes + checklist: the row of student chips under the sentence (js noteKeys) */
-.mx .sk-k,.guide .ck .sk-k{margin-top:8px}
+.mx .sk-k{margin-top:8px}
 /* Type = the same label as the Học sinh grid card (.scard .sl): UPPERCASE, weight 800, white text on a coloured pill;
    colours user-picked: Striker red #BB302E, Special blue #2D69F6 (white text reads on both themes, no dark-mode variant) */
 .sf .ty{display:inline-block;padding:1px 8px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.6}
@@ -585,9 +576,8 @@ html,body{overflow-x:clip}
 .pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important}
 .metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))!important}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
-.pmeta{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}
-.lgrid.pg{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
-.pane :is(.card,.lc,.block,.boss,.tasks,.tk,.lprep,.ls,.pair,.metric){min-width:0;overflow-wrap:anywhere}
+
+.pane :is(.card,.lc,.block,.tasks,.tk,.lprep,.ls,.pair,.metric){min-width:0;overflow-wrap:anywhere}
 .pane :is(img,video,canvas,svg,table){max-width:100%}
 /* tables wrap between words only: the "anywhere" rule above let the table squeeze a column down to one letter
    ("Mi ễn ph í"); a table still too wide for the window scrolls sideways inside its frame */
@@ -599,16 +589,16 @@ html,body{overflow-x:clip}
  #s-raid .lsched .lsg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  /* PvP meta block: Luật / chưa có / mùa tới side by side on one row, then Meta and the suggested teams across the full width
     (Meta's Tank / DPS / Special groups sit side by side), so no column is left empty and every row keeps one height */
- .pmeta>.pmm{order:4;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s2) var(--s5);align-content:start}
- .pmeta>.pmm>h4{grid-column:1/-1}
- .pmeta>.pmm .ptier{border-bottom:0;padding:0}
+ 
+ 
+ 
  /* the 3 role columns share one row grid (subgrid): group name / chips / notes start at the same height in every column, and
     one student per line so chip rows line up across Tank, DPS and Special */
- .pmeta>.pmm .ptier{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
- .pmeta>.pmm .ptier>div{display:contents}
- .pmeta>.pmm .ptier .chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:start}
- .pmeta>.pmm .ptier .pwhy{align-self:start;margin:0}
- .pmeta>.lc.wide{order:5}
+ 
+ 
+ 
+ 
+ 
  /* Kế hoạch UE: the four rules become a full-width strip (2 text columns) and the stop lanes sit 2 per row underneath */
  #ue .grid2{grid-template-columns:minmax(0,1fr)!important}
  #ue .grid2>.card:first-child ul{columns:2 320px;column-gap:var(--s5)}
@@ -616,7 +606,7 @@ html,body{overflow-x:clip}
  #ue .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--s2) var(--s4)}
  .screen.on:not(#home)>.pane{min-height:calc(100vh - var(--tb));min-height:calc(100dvh - var(--tb));display:flex;flex-direction:column;padding-bottom:18px}
  .screen.on:not(#home)>.pane>.block:last-child{flex:1 0 auto}
-}
+}}
 /* desktop TA/GA: nothing is cut; the two boss cards are ALWAYS the same height (open or closed "Xem nhanh": the other card
    stretches to match, its button stays at the bottom), season list = 4 even columns */
 @media (min-width:901px){
@@ -794,17 +784,17 @@ html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pa
 @media (max-width:900px){
  html,body{overflow-x:clip;max-width:100%}
  #app,.screen,.screen.on,.pane{max-width:100vw;min-width:0}
- :is(.screen,.pane,.lgrid,.lsg,.grid2,.duo,.pmeta,.bpage,.cards,.tiles,.metrics,.pairs,.steps,.lanes,.live,.lc,.bcard,.card,.guide,.armor,.lprep,.tools,.sfil,.live-top,.calc-in)>*{min-width:0;max-width:100%}
+ :is(.screen,.pane,.lgrid,.lsg,.grid2,.bpage,.cards,.tiles,.metrics,.pairs,.steps,.lanes,.live,.lc,.bcard,.card,.armor,.lprep,.tools,.sfil,.live-top,.calc-in)>*{min-width:0;max-width:100%}
  /* two-up blocks -> one column: TA/GA boss cards, PvP, banners, boss pages, armor teams */
- .lgrid,.lgrid.pg,.pmeta,.duo,.duo .lgrid,.grid2,.bpage,.mx{grid-template-columns:minmax(0,1fr)!important}
+ .lgrid,.grid2,.bpage,.mx{grid-template-columns:minmax(0,1fr)!important}
  /* season list (Lịch TA / GA sắp tới): 2 columns, 1 on very narrow phones */
  .lsg{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important}
  .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
  /* cards keep their content: no fixed height, no cut-off rows (the "Phải nhớ" list at the bottom of a boss card) */
- :is(.lc,.bcard,.card,.guide,.live,.lprep,#live){height:auto!important;max-height:none!important;min-height:0}
+ :is(.lc,.bcard,.card,.live,.lprep,#live){height:auto!important;max-height:none!important;min-height:0}
  #live .lc{overflow:hidden}
  /* rows of badges / tags / chips wrap onto new lines */
- :is(.live-top,.lc .row,.lc .mode,.lprep .keys,.lsched .la,.lsched .ls b,.bcard .bh,.bs .nr,.guide .gr,.guide .gl,.step-top,.nhead,.tools,.legend,.sfil .fr,.calc-in,.bnav,.bsel,.ttabs){flex-wrap:wrap}
+ :is(.live-top,.lc .row,.lc .mode,.lprep .keys,.lsched .la,.lsched .ls b,.bcard .bh,.bs .nr,.step-top,.nhead,.tools,.legend,.sfil .fr,.calc-in,.bnav,.bsel,.ttabs){flex-wrap:wrap}
  .live-top>*{flex:1 1 auto}
  .live-top .rf{white-space:normal;text-align:center}
  .pane{overflow-wrap:break-word;word-break:normal}
@@ -813,7 +803,7 @@ html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pa
  .calc input{width:100%;max-width:100%}
  .tbl-wrap{overflow-x:auto;max-width:100%}
  .lane{grid-template-columns:minmax(0,1fr)}
- .ptier{grid-template-columns:64px minmax(0,1fr)}
+ 
 }
 @media (max-width:400px){
  .lsg{grid-template-columns:minmax(0,1fr)!important}
@@ -827,12 +817,12 @@ html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pa
  --muted-on-glass:#3a4b61}
 html[data-theme=dark]{--muted-on-glass:#cfd3f0}
 /* radii: big frames 22 · cards 14 · every chip / tag / badge fully round */
-:is(.card,.lc,.bcard,.guide,.armor,.sc,.metric,.calc-row,.boss,.tasks,.tk,.lprep,.ls,.pair,.lane,.scard,.tier){border-radius:var(--r-md)!important}
+:is(.card,.lc,.bcard,.armor,.sc,.metric,.calc-row,.tasks,.tk,.lprep,.ls,.pair,.lane,.scard,.tier){border-radius:var(--r-md)!important}
 :is(.ue,.tag,.ar,.slot,.dif,.st,.vd,.lim,.pill,.tierb,.chip,.nm,.ttag,.ntag){border-radius:var(--r-pill)!important}
 /* text: the stray 12.5 / 12.6 / 12.8 / 13.5 sizes snap to the scale */
-:is(.why,.lnote,.sub,.desc,.note,.gnote,.ld,.lc .row,.boss .meta,.skd,.tk-t small){font-size:var(--fs-sm)!important;line-height:1.5}
-:is(.mx li,.rl,.lc .rl,.lprep .rl,.guide,.card p,.card li,.sk .se){font-size:var(--fs-md);line-height:1.55}
-:is(.k,.lm,.mode,.boss .k,.armor .k,.lprep .k,.subhead){font-size:var(--fs-xs)!important;letter-spacing:.06em}
+:is(.why,.lnote,.sub,.desc,.note,.gnote,.ld,.lc .row,.skd,.tk-t small){font-size:var(--fs-sm)!important;line-height:1.5}
+:is(.mx li,.rl,.lc .rl,.lprep .rl,.card p,.card li){font-size:var(--fs-md);line-height:1.55}
+:is(.k,.lm,.mode,.armor .k,.lprep .k){font-size:var(--fs-xs)!important;letter-spacing:.06em}
 /* secondary text on glass panels gets a darker grey: the old --muted fell under 4.5:1 contrast over bright room pictures */
 :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pane>.block) :is(.sec-head p,.lnote,.live-top small,.ld,.lm,.mode,.why,.sub,.note){color:var(--muted-on-glass)!important}
 
@@ -898,7 +888,7 @@ html[data-theme=dark] :is(.lsched .ls,.tk,.tk-ck,.pair,.lane,.calc-row){border-c
 img.bai{display:inline-block;width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin:0 .1em;
  filter:drop-shadow(0 1px 1px rgba(20,40,70,.25));user-select:none;-webkit-user-drag:none;pointer-events:none}
 /* an icon inside a picture box must not take the picture rules (.scard .ph img = 100% × 100% covered the whole student card) */
-:is(.scard,.tbg,.bhero,.gl,.cast) img.bai{position:static!important;width:1.3em!important;height:1.3em!important;max-width:none;object-fit:contain!important;
+:is(.scard,.tbg,.gl,.cast) img.bai{position:static!important;width:1.3em!important;height:1.3em!important;max-width:none;object-fit:contain!important;
  transform:none!important;margin:0!important;vertical-align:-.25em}
 .scard .gico img.bai{width:14px!important;height:14px!important;vertical-align:-2px}
 html[data-theme=dark] img.bai{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
@@ -925,8 +915,7 @@ html[data-theme=dark] .flogo img+img{filter:none}
 @media (max-width:900px){.tb-logo{display:none}}
 .flogo{display:flex;justify-content:center;align-items:center;gap:16px;margin:4px 0 10px}
 .flogo img{height:36px;width:auto}
-.srv{display:inline-block;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:var(--r-pill);padding:1px 8px;vertical-align:2px}
-html[data-theme=dark] .srv{background:var(--sky)}
+
 /* ===== student profile BOTTOM SHEET (JS adds .sheet to the profile box): docked to the bottom edge on every window size,
    rounded top corners only, rises with the Apple curve, always full height (one stop; drag down closes). Drags and the
    spring back are a transform (GPU only, no relayout) */
@@ -1257,7 +1246,7 @@ html:not(.rempty) #home .rhint,html.rempty #home .notice.owner{display:none!impo
 #home :is(#tBan,#tPvp,#tUe) .tbg::before{content:"";position:absolute;inset:0 -12%;z-index:-2;transform:skewX(var(--usk));pointer-events:none;
  background:var(--room) center/cover no-repeat}
 #home #tPvp{--room:url(../BG/Week_Bg.png?v=hd1)}
-#home #tUe{--room:url(../BG/Event_Main_Stage_Bg_60000.png?v=hd1)}
+#home #tUe{--room:url(../BG/Event_Main_Stage_Bg_60000.webp?v=audit1)}
 #home #tBan{--room:url(../BG/BG_Convenience.jpg)}
 html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
 /* the shop front sits in the upper half of the picture (the lower half is the car park) */
@@ -1412,9 +1401,7 @@ html[data-theme=dark] .vd.skip{background:rgba(255,255,255,.16);color:#e3e6fa}
 .noav{display:inline-block;background:linear-gradient(135deg,#cfe0f2,#eef4fb)}
 html[data-theme=dark] .noav{background:linear-gradient(135deg,#3a3f6e,#262946)}
 /* PvP meta notes: one line per student under the chips, instead of one block of text */
-.pone{display:inline-flex;align-items:center;gap:4px}
-.pwhy{margin:6px 0 0;padding-left:16px}
-.pwhy li{margin:2px 0}
+
 /* PvP "change reward hour" switch: a real small button, readable */
 .live .rwt{display:inline-flex;margin-top:6px;min-height:30px;align-items:center;font-size:var(--fs-sm)!important;font-weight:700;border:1px solid var(--btn-bd)!important;cursor:pointer}
 /* one-line legend under a card title (Kế hoạch UE "✓") */
@@ -1611,7 +1598,7 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  .clog-box{height:calc(100dvh - 2*var(--s2))}
  .clog-bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .clog-ls{display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
- .clog-ls button{flex:none;width:auto;min-height:44px;border-bottom:0;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) var(--s4)}
+ .clog-ls button{flex:none;width:auto;min-height:44px;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) var(--s4)}
  .clog-ls button.on{border-bottom-color:var(--sky)}
  .clog-tx{padding:var(--s4)}
 }
@@ -1662,11 +1649,10 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxph{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--muted-on-glass)}
 /* mechanic cards */
 #teams.bx .bxm{grid-area:m;overflow:auto;display:flex;flex-direction:column;gap:var(--s3)}
-#teams.bx :is(.bxg,.bxc).must{--k:#e2456b}
-#teams.bx :is(.bxg,.bxc).warn{--k:#ee8a1f}
-#teams.bx :is(.bxg,.bxc).tip{--k:var(--sky)}
-#teams.bx .bxg h5{margin:0 0 var(--s2);display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
-#teams.bx .bxg h5 small{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--k);color:#fff;display:inline-grid;place-items:center;font-size:var(--fs-xs);letter-spacing:0}
+#teams.bx :is(.bxc).must{--k:#e2456b}
+#teams.bx :is(.bxc).warn{--k:#ee8a1f}
+#teams.bx :is(.bxc).tip{--k:var(--sky)}
+
 #teams.bx .bxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--s2)}
 #teams.bx .bxc{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:var(--s2);min-height:60px;padding:var(--s2) var(--s2) var(--s2) calc(var(--s2) + 4px);
  border-radius:var(--r-md);background:var(--paper);cursor:pointer;box-shadow:inset 4px 0 0 var(--k),0 1px 3px rgba(30,43,62,.1);transition:transform .15s,box-shadow .15s}
@@ -1698,7 +1684,7 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxbtn{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:var(--s2)}
 /* popups (in #apop) */
 .apop .bxpi{object-fit:contain;background:var(--navy)}
-.apop .bxjp{display:block;margin-top:2px}
+
 .apop .bxlab.must{color:#e2456b}.apop .bxlab.warn{color:#ee8a1f}.apop .bxlab.tip{color:var(--sky)}
 .apop .bxv{display:block;width:100%;max-height:46vh;object-fit:contain;margin-top:var(--s3);border-radius:var(--r-md);background:#000}
 .apop .bxpd{margin-top:var(--s3);font-size:var(--fs-md);line-height:1.55}
@@ -1972,11 +1958,8 @@ html[data-theme=dark] .tos-agree.lock .tos-check{background:rgba(255,255,255,.04
 body.tos-lock{overflow:hidden}
 .tos.hide{opacity:0;pointer-events:none;transition:opacity .22s ease}
 .tos-body:focus-visible{outline-offset:-2px;outline:2px solid var(--sky)}
-/* dedup1 (07/12/2026): a stale copy of the CƠ CHẾ BOSS blocks used to sit here and override the boss popup; removed */
-@media (max-width:900px){
- .apop:has(.bxpop){padding:0}
- .apop:has(.bxpop) .apb{width:100%;max-height:90vh}
-}
+/* dedup1 (07/12/2026): a stale copy of the CƠ CHẾ BOSS blocks used to sit here and override the boss popup; removed.
+   audit1: the duplicated <=900px .apop:has(.bxpop) block that followed was identical to the bx5 one above; removed too. */
 /* bxc1 (07/12/2026, owner: boss icon files are square 1:1 now, the icon must sit dead centre, never shifted or cropped).
    Last block of the file on purpose, so it beats every older strip rule (bx2 absolute + inset, old chip margins, cover crop).
    Strip button = grid that centres one cell; the icon is a plain square in that cell: no position / margin / transform left. */
@@ -2127,8 +2110,7 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 #s-banner #banners .live-top{margin-right:60px!important}
 #s-banner .pyro-flo{width:52px;height:52px;z-index:4;background:none;border:0;padding:0;cursor:pointer}
 #banners .pyro-flo{position:absolute;top:14px;right:16px}
-#s-banner .pyro-ico{width:100%;height:100%;object-fit:contain;transform:rotate(45deg);filter:drop-shadow(0 4px 8px rgba(20,45,80,.25));animation:pyroSway 2.8s ease-in-out infinite alternate}
-@keyframes pyroSway{from{transform:rotate(38deg)}to{transform:rotate(52deg)}}
+#s-banner .pyro-ico{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(20,45,80,.25));animation:pyroSway 2.8s ease-in-out infinite alternate}
 #s-banner .pyro-tag{position:absolute;top:50%;right:calc(100% + 10px);transform:translateY(-50%) translateX(6px);background:#ffd84a;color:var(--navy);font-size:var(--fs-sm);font-weight:800;white-space:nowrap;padding:var(--s1) var(--s3);border-radius:var(--r-pill);box-shadow:0 4px 12px rgba(20,45,80,.18);opacity:0;pointer-events:none;animation:pyroTag 9s ease-in-out infinite}
 /* tag1: the tail is a rotated square tucked INTO the pill (one solid piece) — the old
    border-triangle only touched the pill's round end at one point, leaving a notched gap */
@@ -2281,7 +2263,7 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 /* use3: the hot line always reserves the same two lines, so a usage card's height (and the frosted
    overlay, which is 50% of the card) never depends on the label's length; the star / armor / ammo
    icons on the card keep the power mode's fixed sizes. Longer text is cut after two lines. */
-.uhot{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:calc(11px*1.35*2 + 7px);box-sizing:border-box;font-size:11px;line-height:1.35;color:var(--muted);padding:0 6px 7px;text-align:center}
+
 .uinfo .urow{display:flex;align-items:baseline;gap:8px;padding:2px 0}
 .uinfo .urow span{flex:1}
 .uinfo .urow small{color:var(--muted);white-space:nowrap}
@@ -2299,12 +2281,6 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
    the stars/discs (anchored to the photo) stayed behind -> "icons too high"; the photo's bottom
    corners turned square mid-card -> "not rounded like the other side"; and the ::after scrim
    (z-index 1, 50% of the taller card) painted over the strip -> the Hot text vanished. */
-.utier .scard{--hh:calc(11px*1.35*2 + 7px)}
-.utier .scard .uhot{position:absolute;left:0;right:0;bottom:0;z-index:2;height:var(--hh)}
-.utier .scard>b{bottom:var(--hh)}
-.utier .scard .us{bottom:calc(var(--nh) + var(--hh) + 3px)!important}
-.utier .scard .ph :is(.am.ai,.rd){bottom:calc(var(--nh) + var(--hh) + 2px)!important}
-
 /* use6: Sensei removed the "Hot: ..." line from usage cards entirely (the numbers live on in the
    student popup) — usage cards are plain power cards again, so the use4 overlay lifts are reset
    to the power values. The .uhot rules above are dead now: no markup emits the element. */
@@ -2533,3 +2509,4 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 .scn-cal.zoom .scn-box span{font-size:7px}
 
 .scn-cal{overflow:hidden}
+}}
