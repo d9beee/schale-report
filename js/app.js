@@ -5197,10 +5197,44 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // Roadmap: 3 stages, numbered steps linking to existing screens, checkboxes remembered via LS.
 // Fest selector article lives in stage 1 (ticket usable until 15/12/2026 08:59 VN; after that the step
 // stays as history but the deadline line hides itself).
-{const NW=[
+{const openD=new Set();
+ // new15: steps 1-2 carry a student strip + a dropdown button; the panel groups the named students by
+ // situation with avatar + one clear reason each. Custom rows, not nm(): nm() chips carry the owner's
+ // UE / not-owned badge, which is wrong advice for a brand-new account.
+ const nwRow=(n,note,cls='')=>`<div class="nw-row${cls?' '+cls:''}"><span class="nw-av" data-stu="${n}" role="button" tabindex="0" title="Xem hồ sơ ${n}">${avImg(n,'nw-ava')}</span><div class="nw-rt"><b class="stu" data-stu="${n}">${n}</b>${stuBd(n)}<p class="nostu">${note}</p></div></div>`;
+ const nwGrp=(label,rows,note='')=>`<div class="nw-grp"><div class="nw-glab">${label}</div>${rows}${note?`<p class="nw-gnote nostu">${note}</p>`:''}</div>`;
+ const nwDrop=(st,k)=>{const open=openD.has(k);
+  return `<div class="nw-strip">${st[4].strip.map(n=>`<span class="nw-mini" data-stu="${n}" role="button" tabindex="0" title="Xem hồ sơ ${n}">${avImg(n,'nw-minia')}<small>${n}</small></span>`).join('')}</div><button type="button" class="nw-drop" data-k="${k}" aria-expanded="${open}" aria-controls="nw-d-${k}"><span>Xem chi tiết từng em</span><i aria-hidden="true"></i></button><div class="nw-detail" id="nw-d-${k}"${open?'':' hidden'}>${st[4].html}</div>`;};
+ const NW=[
  {n:'Mới bắt đầu',steps:[
-  ['Quay lại lượt hướng dẫn, ưu tiên Aru','Lượt quay x10 hướng dẫn được quay lại tối đa 10 lần, giữ kết quả tốt nhất. Thứ tự ưu tiên: Aru trước, vì đầu game đi camp toàn giáp đỏ; kế đến Iori. Đủ DPS rồi mới lấy hỗ trợ Ako, Iroha để buff và bổ trợ sát thương, Hibiki khi thiếu diện rộng Mystic. Shun một mình không phải lựa chọn ưu tiên — chỉ thật sự mạnh khi ra cùng Aru trong một lượt x10, nhờ buff cost đầu trận. Không ra cặp này cũng đừng reset tài khoản săn đội hình hoàn hảo.',''],
-  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn',(Date.now()<Date.parse('2026-12-15T08:59:00+07:00')?'Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. ':'Vé kỷ niệm 5 năm đã hết hạn dùng 15/12/2026, phần này giữ làm tham khảo cho đợt vé chọn sau. ')+' Roster trống: Hanako (Swimsuit) gánh cày ải và AoE, hoặc Rio dùng ngon ngay ở 3 sao. Đã có đội cơ bản hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu — Nagisa (Swimsuit) đứng hạng 1 mức sử dụng raid JP. Muốn quân bài hiếm dài hạn: Aris (Armed) hoặc Kei, khoảng tháng 11/2027 mới rerun. Tránh Wakamo, Shiroko*Terror, Mika (Swimsuit): ít đất raid hoặc tốn UE. Chọn trùng lấy 50 Eligma + 100 Eleph chỉ đáng khi đã có đủ các em trụ cột.',''],
+  ['Quay lại lượt hướng dẫn, ưu tiên Aru','Lượt quay x10 hướng dẫn được quay lại tối đa 10 lần, giữ kết quả tốt nhất. Ưu tiên Aru trước, kế đến Iori; đủ DPS rồi mới xét Ako, Iroha, Hibiki. Shun chỉ thật sự đáng giữ khi ra cùng Aru.','',null,
+   {strip:['Aru','Iori','Ako','Iroha','Hibiki','Shun'],html:
+    nwGrp('Lấy trước',
+     nwRow('Aru','Ưu tiên số 1. Đầu game đi camp gặp nhiều giáp đỏ (Light), Aru gánh sát thương diện rộng nên qua màn nhanh.')
+     +nwRow('Iori','Ưu tiên kế tiếp sau Aru, bổ sung DPS để đội đầu game đủ sát thương.'))
+    +nwGrp('Đủ DPS rồi mới xét',
+     nwRow('Ako','Hỗ trợ buff sát thương cho DPS chủ lực. Chỉ lấy khi đội đã có DPS đứng sân.')
+     +nwRow('Iroha','Bổ trợ sát thương cho đội, cũng chỉ xét sau khi đã đủ DPS.')
+     +nwRow('Hibiki','Chọn khi đội thiếu sát thương diện rộng Mystic.'))
+    +nwGrp('Trường hợp đặc biệt',
+     nwRow('Shun','Một mình Shun không phải lựa chọn ưu tiên. Chỉ thật sự mạnh khi ra cùng Aru trong một lượt x10, nhờ buff cost đầu trận giúp Aru xả chiêu sớm.'),
+     'Không ra cặp Aru + Shun cũng đừng reset tài khoản săn đội hình hoàn hảo: giữ kết quả tốt nhất trong 10 lần rồi chơi tiếp.')}],
+  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn',(Date.now()<Date.parse('2026-12-15T08:59:00+07:00')?'Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. ':'Vé kỷ niệm 5 năm đã hết hạn dùng 15/12/2026, phần này giữ làm tham khảo cho đợt vé chọn sau. ')+'Roster trống: Hanako (Swimsuit) hoặc Rio. Đã có đội cơ bản và hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu.','',null,
+   {strip:['Hanako (Swimsuit)','Rio','Nagisa (Swimsuit)','Aris (Armed)','Kei','Wakamo','Shiroko*Terror','Mika (Swimsuit)'],html:
+    nwGrp('Roster còn trống',
+     nwRow('Hanako (Swimsuit)','Gánh cày ải và sát thương diện rộng, giúp qua màn đầu game nhanh. Đổi lại đây là lựa chọn cày ải, không phải trụ cột raid.')
+     +nwRow('Rio','Dùng ngon ngay ở 3 sao, hỗ trợ được nhiều đội. Hợp cả khi mới bắt đầu lẫn khi hướng tới raid.'))
+    +nwGrp('Đã có đội cơ bản, hướng tới raid',
+     nwRow('Rio','Ngang hàng đầu với Nagisa (Swimsuit) ở nhóm này, dùng được ngay không cần chờ nâng sao.')
+     +nwRow('Nagisa (Swimsuit)','Ngang hàng đầu với Rio ở nhóm này, đứng hạng 1 mức sử dụng raid JP.'))
+    +nwGrp('Muốn quân bài hiếm dài hạn',
+     nwRow('Aris (Armed)','Ít cơ hội lấy lại, khoảng tháng 11/2027 mới rerun. Chỉ chọn khi đội cơ bản đã ổn.')
+     +nwRow('Kei','Ít cơ hội lấy lại, khoảng tháng 11/2027 mới rerun. Chỉ chọn khi đội cơ bản đã ổn.'))
+    +nwGrp('Không ưu tiên dùng vé',
+     nwRow('Wakamo','Ít đất raid hoặc tốn UE mới phát huy, vé nên dành cho em dùng được ngay.','avoid')
+     +nwRow('Shiroko*Terror','Ít đất raid hoặc tốn UE mới phát huy, vé nên dành cho em dùng được ngay.','avoid')
+     +nwRow('Mika (Swimsuit)','Ít đất raid hoặc tốn UE mới phát huy, vé nên dành cho em dùng được ngay.','avoid'),
+     'Chọn trùng lấy 50 Eligma + 100 Eleph chỉ đáng khi đã có đủ các em trụ cột.')}],
   ['Giữ Pyroxene, xem banner trước khi chiêu mộ','Học sinh limited lỡ đợt này phải chờ khoảng một năm. Xem ai sắp tới và ai đáng chờ trước khi tiêu đá.','#banners','Xem Banner Global'],
   ['Dựng một đội đủ vai, đúng màu đạn','Một tank, DPS chủ lực, buffer và healer. Đạn khắc giáp quyết định đội có qua màn hay không.','#tier','Xem mục Học sinh'],
   ['Nâng tập trung một đội, biết điểm dừng','Dàn trải tài nguyên cho nhiều em là sai lầm tốn kém nhất đầu game. Nâng đội chính tới mốc ổn rồi mới mở rộng.','#ue','Xem Kế hoạch Đầu tư'],
@@ -5222,11 +5256,15 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}">${d.n}</button>`).join('');
    const d=NW[stage];let dn=0;
    box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,ok=!!done[k];if(ok)dn++;
-    return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<a class="nw-go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
+    return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
    prog.textContent=dn===d.steps.length?'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.':`Đã xong ${dn}/${d.steps.length} bước ở giai đoạn này.`;
    tabs.querySelectorAll('.nw-tab').forEach(b=>b.onclick=()=>{stage=+b.dataset.i;LS.set('ba_new_stage',stage);render();});
-   box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();if(window.__nwSync)window.__nwSync();});};
-  render();}
+   box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();if(window.__nwSync)window.__nwSync();});
+   box.querySelectorAll('.nw-drop').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=document.getElementById('nw-d-'+k),open=p.hidden;
+    p.hidden=!open;b.setAttribute('aria-expanded',String(open));open?openD.add(k):openD.delete(k);});};
+  render();
+  box.addEventListener('keydown',e=>{const t=e.target.closest('.nw-mini,.nw-av');
+   if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openStu(t.dataset.stu);}});}
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
  const mbx=document.getElementById('mbx');
  if(mbx&&!document.getElementById('nwCluster')){const c=document.createElement('span');c.id='nwCluster';c.className='nw-cluster';

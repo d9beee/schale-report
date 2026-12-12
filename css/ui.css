@@ -2641,3 +2641,53 @@ html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
  .topbar .tb-home{display:none} /* Dock already has Sảnh; room for the gear */
 }
 
+
+/* new15 (12/12/2026): roadmap steps 1-2 = short summary + student avatar strip + dropdown button
+   (same bar-and-chevron language as details.lqk). Panel groups students by situation, avatar + reason.
+   One clean block; explicit colors; avatar corners use the game-icon radius. */
+#s-new .nw-strip{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3)}
+#s-new .nw-mini{display:flex;flex-direction:column;align-items:center;gap:3px;width:92px;cursor:pointer;color:var(--ink)}
+#s-new .nw-mini:focus-visible,#s-new .nw-av:focus-visible{outline:2px solid var(--focus,#0b5ed7);outline-offset:2px;border-radius:var(--r-md)}
+#s-new .nw-minia{width:44px;height:44px;flex:none;object-fit:cover;border-radius:27%;box-shadow:0 1px 4px rgba(21,48,77,.25)}
+#s-new .nw-mini small{font-size:var(--fs-xs);font-weight:700;line-height:1.25;text-align:center;color:var(--muted-on-glass,var(--muted))}
+#s-new .nw-drop{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;padding:0 var(--s3);
+ border:1px solid rgba(255,255,255,.65);border-radius:var(--r-md);background:rgba(255,255,255,.45);
+ color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
+#s-new .nw-drop i{margin-left:auto;width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+ transform:rotate(45deg);transition:transform .22s cubic-bezier(.32,.72,0,1)}
+#s-new .nw-drop[aria-expanded=true] i{transform:rotate(-135deg)}
+#s-new .nw-drop:focus-visible{outline:2px solid var(--focus,#0b5ed7);outline-offset:2px}
+#s-new .nw-detail{margin-top:var(--s2);animation:nwDrop .22s cubic-bezier(.32,.72,0,1)}
+@keyframes nwDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#s-new .nw-detail{animation:none}#s-new .nw-drop i{transition:none}}
+#s-new .nw-grp{padding:var(--s3);border-radius:var(--r-md);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.65)}
+#s-new .nw-grp+.nw-grp{margin-top:var(--s2)}
+#s-new .nw-glab{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-ink,#0b6bcb);margin-bottom:var(--s2)}
+#s-new .nw-row{display:flex;gap:var(--s3);align-items:flex-start}
+#s-new .nw-row+.nw-row{margin-top:var(--s3)}
+#s-new .nw-av{flex:none;cursor:pointer;border-radius:27%}
+#s-new .nw-ava{width:48px;height:48px;display:block;object-fit:cover;border-radius:27%;box-shadow:0 1px 4px rgba(21,48,77,.25)}
+#s-new .nw-row.avoid .nw-ava{filter:grayscale(.65);opacity:.8}
+#s-new .nw-rt{flex:1;min-width:0}
+#s-new .nw-rt b{font-size:var(--fs-sm);color:var(--ink)}
+#s-new .nw-rt p{margin:2px 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--muted-on-glass,var(--muted))}
+#s-new .nw-gnote{margin:var(--s3) 0 0;padding-top:var(--s2);border-top:1px dashed rgba(21,48,77,.2);
+ font-size:var(--fs-sm);line-height:1.5;font-weight:700;color:var(--ink)}
+html[data-theme=dark] #s-new .nw-drop{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] #s-new .nw-grp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] #s-new .nw-gnote{border-top-color:rgba(255,255,255,.18)}
+@media(max-width:900px){#s-new .nw-minia{width:40px;height:40px}}
+/* new15 fix from rendered check: a skewed card shifts sideways by height x tan(6deg), so the tall
+   expandable steps 1-2 must not skew or their text column slants off the card on phones. */
+#s-new .nw-step:has(.nw-drop){transform:none}
+#s-new .nw-step:has(.nw-drop)>*{transform:none}
+/* new15 rendered-check fixes: long strip names must not break mid-word; group label stays readable
+   in dark theme (the --sky-ink token is not declared in code yet, so the light fallback leaked);
+   on phones the checkbox moves to the card corner so the detail text gets the full card width. */
+html[data-theme=dark] #s-new .nw-glab{color:#b6a8ff}
+html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline-color:#cfc8ff}
+@media(max-width:900px){
+ #s-new .nw-step:has(.nw-drop){position:relative;padding:14px 12px;gap:8px}
+ #s-new .nw-step:has(.nw-drop) .nw-chk{position:absolute;top:8px;right:8px}
+ #s-new .nw-step:has(.nw-drop) h3{padding-right:48px}
+}
