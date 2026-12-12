@@ -1366,10 +1366,12 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
 @keyframes rot-turn{0%,25%{transform:rotate(90deg)}55%,100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){#rot svg{animation:none}}
 /* ===== BOOT SCREEN (#boot, js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo while the lobby and its Spine load
-   (every window size since 03/12, the owner's call: the desktop loading video is gone), then the 0.25s CRT switch-off on desktop ===== */
+   (every window size since 03/12, the owner's call: the desktop loading video is gone), then the 0.25s CRT switch-off on desktop.
+   #boot background is var(--bc) (theme colour, declared on html in index.html, NOT scoped to html.booting): boot.js removes
+   .booting before adding .off, and a #000 default here made the loading screen flash black for the whole CRT (ux2) ===== */
 /* touches the real top edge (top:0) and covers the LARGE viewport (lvh), so iOS 26 runs it under the floating Liquid Glass bars;
    !important beats the general phone anti-cut rules (max-width / height:auto on media) */
-#boot{position:fixed;left:0;top:0;width:100%;height:100lvh;min-height:100dvh;z-index:9999;display:grid;place-items:center;background:#000;cursor:progress;overflow:hidden}
+#boot{position:fixed;left:0;top:0;width:100%;height:100lvh;min-height:100dvh;z-index:9999;display:grid;place-items:center;background:var(--bc,#000);cursor:progress;overflow:hidden}
 #boot .bw{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px;text-align:center}
 /* boot1: stage progress bar + Arona's rotating line under the logo (js/boot.js drives both) */
 #boot .bp{width:min(64vw,300px);height:6px;border-radius:999px;background:rgba(255,255,255,.32);overflow:hidden}

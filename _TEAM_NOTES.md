@@ -2,6 +2,10 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 12/12/2026 · ux2: hết nháy đen khi tắt TV ở máy tính (cộng dồn ux1, thay thế ux1)
+- Sensei báo: chạm vào sảnh ở máy tính, màn loading nháy sang tối thay vì chạy tắt TV. Nguyên nhân: `boot.js` gỡ class `booting` trước khi gắn `.off`, mà màu nền theme `--bc` chỉ khai trong `html.booting` và `#boot` mặc định `background:#000` — lớp loading tụt về đen suốt 0,25s CRT (đo thật: nền `rgb(108,196,255)` → `rgb(0,0,0)` ngay khung đầu, animation vẫn chạy 261ms trên nền đen). Sửa: `--bc` khai trên `html`/`html[data-theme="dark"]` (index.html), `#boot{background:var(--bc,#000)}` (ui.css). **Bẫy: đừng scope màu boot theo `.booting`, class này bị gỡ trước animation.**
+- Điện thoại giữ nguyên không CRT, cắt thẳng vào sảnh — Sensei chốt ưu tiên mượt, ít animation là đúng. Khóa cache `d=20261212-ux2` (ui.css).
+
 ## 12/12/2026 · ux1: sửa audit UI/UX một gói (cộng dồn trên fil13, thay thế fil13)
 - Rãnh tab chọn-một về đúng chuẩn DESIGN §6: cao 40px (`--trk-h`), tab con 34px (`--trk-tab`) + đệm 3px (`--trk-pad`), bo rãnh `--r-md` 14px (`--trk-r`), chữ 13.5px. **Một khối CSS duy nhất** trong BUTTONS & TABS giữ mọi rãnh (Tier, sheet học sinh, Sức mạnh/Mức sử dụng, PvP, Người mới, tuần banner, Đầu tư, boss/giáp mức sử dụng, `#bf`, `#rfil`); đã gỡ các rule rãnh copy riêng ở pvp1/new11/new12/new13/fil13 — **bẫy: đừng copy rule rãnh sang màn mới, thêm selector vào khối chung**.
 - Tab Tier một hàng cuộn ngang ẩn thanh cuộn ở 430/412 (trước quấn 2 hàng cao 86px, sau 40px, scrollWidth 390 > clientWidth 356/338); `#bf`/`#rfil` vào rãnh liền mạch; dải icon boss nút 40px icon 34px (vẫn nhận diện được trong ảnh nghiệm thu). `#uarm` không hiện với dữ liệu usage hiện tại (không boss GA nào có hơn 1 loại giáp) nhưng cùng selector khối chung, computed style đúng 14px/nowrap.
