@@ -1,0 +1,180 @@
+# DESIGN · Ngôn ngữ thiết kế Schale Report
+
+Cập nhật: 02/12/2026. **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
+Quy tắc ở đây thắng thói quen riêng. Muốn đổi quy tắc: hỏi người dùng trước, rồi sửa file này.
+
+Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
+
+---
+
+## 1. Nguyên tắc chung
+
+- Report là **tablet Schale**: mỗi chức năng là một "màn" (sảnh, Dock, học sinh trực bên trái, phòng nền phía sau).
+- **60-30-10:** 60% nền phòng + kính, 30% cấu trúc navy, 10% màu nhấn.
+- **Thông tin nhanh gói trong 1 màn, hạn chế cuộn.** Chi tiết cất trong popup, "Xem nhanh" (`details.lqk`) hoặc nút **?** (`details.qh`).
+- **Icon thay chữ khi icon đã đủ nghĩa.** Tên đầy đủ: nhãn vàng khi rê chuột + `aria-label`.
+- Chạy được ở **≤900px** và **cả theme sáng / tối**. Không code chết, không code trùng, mỗi khối có comment tiếng Anh ngắn.
+
+## 2. Màu
+
+### Theme sáng · Arona (06:00–18:00 giờ VN)
+| Token | Giá trị | Dùng cho |
+|---|---|---|
+| `--bg` | `#f3f8fd` (+ lưới 28px mờ) | nền trang |
+| `--paper` | `#ffffff` | giấy, thẻ |
+| `--ink` | `#15304d` | chữ chính |
+| `--muted` | `#5d7088` | chữ phụ |
+| `--muted-on-glass` | `#3a4b61` | chữ phụ trên kính (đạt 4.5:1) |
+| `--sky` | `#1597f0` | màu nhấn |
+| `--sky-soft` | `#e3f2ff` | nền nhấn nhạt |
+| `--cy` | `#00aeef` | hành động phụ, vạch tiêu đề |
+| `--navy` | `#1e2b3e` | cấu trúc, chữ nút, trạng thái "đang chọn" |
+| thanh trình duyệt | `#6CC4FF` | `window.THC.light` |
+
+### Theme tối · Plana (18:00–06:00)
+| Token | Giá trị |
+|---|---|
+| `--bg` | `#0e0f1d` |
+| `--paper` | `#181a2e` |
+| `--ink` | `#e7e9fb` |
+| `--muted` / `--muted-on-glass` | `#9aa0c4` / `#cfd3f0` |
+| `--sky` (màu nhấn) | **tím Plana `#8b7cf6`** |
+| `--sky-soft` / `--cyan` | `#25224a` / `#b6a8ff` |
+| thanh trình duyệt | `#1E222D` |
+
+### Màu riêng
+- **Vàng chanh `--ylw:#fde100`** (viền đáy `--ylw2:#d4bc00`): **CHỈ cho nút CTA chính `.go`**.
+- **Nhãn trạng thái:** vàng `#ffd84a` (thời gian còn lại, nhãn rê chuột) · hồng `#ff7fa6` (đang diễn ra / cần làm).
+- **Tier:** SS+ `#f5a400` · SS `#ff5c8a` · S `#1597f0` · A `#21b37f` · B–C `#94a3b5`.
+- **Đạn / giáp: MỘT bộ duy nhất** (nền tròn icon SchaleDB, gộp ngày 02/12):
+
+| Màu | Token | Đạn | Giáp |
+|---|---|---|---|
+| đỏ `#a3242a` | `--exp` | Explosive | Light |
+| cam nâu `#b0733a` | `--pie` | Piercing | Heavy |
+| xanh dương `#3a6ea5` | `--mys` | Mystic | Special |
+| tím `#8c3aa3` | `--son` | Sonic | Elastic |
+| xanh ngọc `#2e7f78` | `--cor` | Corrosive | Composite |
+
+  `--ic-*` (nền tròn icon) trỏ về các token trên: muốn đổi màu hệ thì chỉ sửa `--exp…--cor` trong `css/base.css`.
+- **Cơ chế boss:** Bắt buộc (đỏ hồng) · Cẩn thận (cam) · Mẹo (xanh).
+- **Popup khắc hệ:** Khắc / Chịu tốt = xanh lá `#16a362` · Mạnh = xanh lá nhạt · Thường = xám · Tránh = đỏ `#b4192f`.
+
+## 3. Chữ
+
+- **Font:** `Segoe UI Variable Display, Segoe UI, Yu Gothic UI, Hiragino Sans, Noto Sans, system-ui`.
+- **5 cỡ chữ (UI v2):** `--fs-xs` 11.5 · `--fs-sm` 13 · `--fs-md` 14.5 · `--fs-lg` 17 · `--fs-xl` 22. Không tự đặt cỡ lẻ (12.5, 12.8…).
+- **Nhãn nhỏ** (`.k`, `.lm`, `.mode`): 11.5px, đậm 800, VIẾT HOA, giãn chữ .06em.
+- **Tiêu đề mục:** đậm, nghiêng, có vạch cyan nghiêng −12° phía trước (`.sec-head h2::before`, `.live-top h2::before`).
+- **Số** (đếm ngược, %): đậm 800, `font-variant-numeric:tabular-nums`, màu `--sky`.
+
+## 4. Khoảng cách · bo góc
+
+- **5 bước khoảng cách:** `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 24.
+- **3 mức bo góc, không có mức thứ 4:**
+  - `--r-lg` **22px**: khung lớn (kính, popup, sheet)
+  - `--r-md` **14px**: thẻ, ô, popup "?", icon boss (`--radius` = 14 cho code cũ)
+  - `--r-pill` **999px**: chip, tag, nhãn, badge
+- **Không còn góc cắt** (`clip-path: polygon`) ở bất cứ đâu.
+- Ngoại lệ có chủ đích: nút nghiêng bo **6px** (xem mục 6); icon game bo **27%** (`--icr`).
+
+## 5. Chất liệu kính (Liquid Glass)
+
+| Lớp | Nền | Blur |
+|---|---|---|
+| Khung lớn (`.live`, `.pane>.block`) | `--lg-bg`: trắng sữa 48–66% (tối: navy sâu 74–82%) | `--lg-blur`: blur 20px · saturate 1.9 (điện thoại 14px) |
+| Thẻ trong kính (`.lc`, `.bcard`) | trắng 82% (tối: `rgba(24,26,46,.8)`) | không |
+| Thanh trên cùng | trắng 92% cố định (tối 94%) | `--lg-blur` |
+| Popup / sheet | `--lg-bg`, nền mờ tối phía sau | `--lg-blur` |
+
+- **Viền sáng** `--lg-rim`: mép trên sáng nhất, mép dưới và hai bên nhạt hơn.
+- **Ánh sáng chéo** (`::before`): radial trắng ở góc trên trái, như ánh sáng trên kính cong.
+- **Bóng đổ** `--lg-drop`: mềm, xanh navy.
+- Trình duyệt không có `backdrop-filter`: dùng nền gần đặc.
+
+## 6. Nút · tab
+
+- **Nghiêng −12°** (`--skw`, `transform:skewX`) + bo **6px**: `.go`, `.rf`, tab, nút lọc, nút chọn boss, nhãn trạng thái.
+- **Chỉ nút điều khiển chung mới tròn:** Back, Home, sáng / tối, ?, BGM, nút × đóng popup.
+- **Kích thước:** cao **40px**, chữ 13.5px đậm 800. Tab trong rãnh: 34px + rãnh 3px = 40px.
+- **2 trạng thái:**
+  - bình thường: kính sáng `--btn-bg`, chữ navy (tối: kính trắng 14%, chữ sáng)
+  - đang chọn: `--btn-on` = navy (tối: tím Plana)
+- **Bấm:** `scale(.96)`. Nút chưa dùng được (ví dụ "Lưu" chưa sửa gì): xám, không có hiệu ứng bấm.
+- **Bộ lọc dạng icon** (role / vị trí / đạn / giáp): chỉ có icon, không khung; đang chọn thì có vòng quanh icon.
+
+## 7. Icon
+
+- **Đạn / giáp (bộ SchaleDB, `Icons/game/Type_Attack.png`, `Type_Defense.png`):** hình cho biết **LOẠI** (kiếm = đạn, khiên = giáp), **màu nền tròn** cho biết **HỆ** (bảng mục 2).
+  Cỡ: 24px thường · 40px bộ lọc · 26px góc thẻ học sinh · 22px cạnh tên boss · 18px trong lịch · 30px tiêu đề popup.
+- **Role (`Icons/game/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
+- **Vị trí:** tấm FRONT / MIDDLE / BACK của game, hình chữ nhật bo góc.
+- **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
+- **Không ghi nguồn / credit cho bộ icon RidhonPota.**
+
+## 8. Nhãn · chú thích · popup
+
+- **Nhãn trạng thái** (`#home .tile .ttag`): viên vàng / hồng, có đuôi nhọn, nằm trên mép thẻ.
+- **Nhãn rê chuột** (`.lpill::after`): cùng kiểu viên vàng có đuôi, bật lên nhẹ. Thiết bị cảm ứng không hiện.
+  Khung chứa phần tử có nhãn **không được cắt tràn** (`overflow:hidden`), nếu không nhãn sẽ bị che.
+- **Thẻ nhanh dùng chung** (TA/GA, FRR, JFD): `pills()` cho icon giáp / đạn cạnh tên, `whenHTML()` cho ô ngày 1 dòng + đếm ngược. Màn mới có giáp / lịch thì dùng 2 hàm này, không viết lại.
+- **Danh sách học sinh trong khung nhỏ** (đội gợi ý FRR, "Xem nhanh" TA/GA): thêm class **`.avo`**: chỉ avatar + huy hiệu ở góc, tên hiện ở nhãn vàng khi rê chuột, bấm vẫn mở hồ sơ.
+- **Nguồn / chú thích dài:** luôn nằm trong nút **?** cạnh tiêu đề (`details.qh` → `.qhp`), không để chữ mờ ở chân khung.
+- **Trạng thái mùa** (`.st`): Đang diễn ra (xanh lá) · Sắp mở (vàng) · Đã kết thúc (xám).
+- **Popup thông tin** (mẫu: `#apop`): kính ở giữa màn, đầu popup có icon + đường kẻ màu hệ, bảng thanh %, rồi danh sách học sinh trong roster. Điện thoại: sheet trượt từ dưới lên. Đóng bằng × / bấm ra ngoài / Esc. **Không làm popup chỉ có một đoạn chữ trơn.**
+- **Loa thông báo · Changelog** (thêm 05/12, người dùng duyệt; mẫu MomoTalk trong game):
+  - **Loa:** icon `Icons/badge/rp-notice.png`, 52px, góc trên trái sảnh (trong `#lobbyCast`), dùng chung cho máy tính và điện thoại.
+    - Chưa đọc bản mới nhất: loa lắc nhẹ, chấm đỏ `#ff4d6a` viền trắng nháy nhẹ ở góc trên trái (cùng chấm của ô sảnh).
+    - Đã đọc (đóng popup một lần): loa đứng yên, chấm tắt.
+  - **Popup `#clog`:** nền giấy `--paper`, bo `--r-md`, nền sau tối mờ. Thanh tiêu đề màu `--sky`: xanh Arona ban ngày, tím Plana ban đêm. Có icon loa, chữ "Changelog" và nút × bên phải.
+    - Thân popup: 1/3 trái là danh sách bản (ngày + số bản, bản đang xem có vạch `--sky`); 2/3 phải là nội dung, cuộn được.
+    - ≤900px: popup gần kín màn, danh sách bản thành một hàng ngang phía trên nội dung.
+  - **Chuyển động:**
+    - Mở: phóng ra từ loa (0,5s), màn chào kín màu (loa to + chữ "Changelog") giữ khoảng 1s, rồi co lên thành thanh tiêu đề.
+    - Đóng: thu nhanh về loa (0,22s).
+    - Giảm chuyển động: chỉ hiện mờ dần, loa không lắc.
+
+## 9. Bố cục
+
+- **Các khung nằm cạnh nhau trên một hàng LUÔN cao bằng nhau,** kể cả khi một khung mở rộng: `align-items:stretch`, nút chính ở đáy bằng `margin-top:auto`. **KHÔNG BAO GIỜ `align-items:start`.**
+- Khung bị kéo dài mà trống: xử lý bằng nội dung / bố cục, không làm khung thấp hơn khung bên cạnh.
+- **Phần mở rộng** ("Xem nhanh"…) đóng sẵn, người dùng bấm mới mở.
+- **Mỗi màn có ảnh phòng riêng,** phủ hết chiều ngang (`BG/`, `Spine/*/assets/*_Bg.png`), có bản đêm cho theme tối nếu ảnh có.
+- **Màn có học sinh:** Spine bên trái + khung thoại kiểu game. **Màn không có học sinh:** một khung kính rộng toàn màn.
+- **≤900px:**
+  - Dock kính nổi ở đáy
+  - sảnh lưới 2 cột (bento), TA/GA rộng gấp đôi
+  - popup thành sheet từ dưới lên
+  - vùng bấm ≥ 44px
+
+## 10. Chuyển động
+
+- **Mở / đóng màn:** màn mới phóng ra từ ô vừa bấm và thu lại về ô đó. Đường cong `cubic-bezier(.32,.72,0,1)`.
+- **Popup:** mờ dần + nảy nhẹ (`cubic-bezier(.2,1.25,.3,1)`). Thanh % chạy ra lần lượt, cách nhau 40ms.
+- **Sheet học sinh:** kéo xuống để đóng, 2 nấc trên điện thoại.
+- **Màn loading:** logo SCHALE lật như đồng xu, tắt kiểu CRT (0,25s).
+- Hệ thống bật **"giảm chuyển động"** thì mọi animation chạy xong ngay.
+
+## 11. Âm thanh
+
+- **Mỗi màn có BGM riêng** (`TR` trong khối BGM của `js/app.js`), mặc định 50%. Tên file trong `BGM/` **không có dấu cách**.
+- Khi học sinh nói, BGM nhỏ còn 20% âm lượng đang đặt.
+- Chạm học sinh thì có tiếng "pop" ngắn (tạo bằng Web Audio, không cần file).
+
+## 12. Khả năng truy cập
+
+- **Tương phản:** chữ nhỏ trên kính khoảng 4.5:1 ở cả hai theme.
+- **Bàn phím:** có viền focus; Esc đóng popup / màn.
+- **Nút chỉ có icon:** luôn có `aria-label`.
+- **Vùng bấm trên điện thoại:** ≥ 44px.
+
+---
+
+## Khi thêm thành phần mới: kiểm tra nhanh
+
+1. Dùng token có sẵn (màu, cỡ chữ, khoảng cách, bo góc), không đặt số lẻ.
+2. Đủ theme sáng **và** tối? Đủ ≤900px?
+3. Vàng chỉ ở `.go`? Nút nghiêng −12°?
+4. Khung cạnh nhau cao bằng nhau?
+5. Thông tin dài đã cất vào ?, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
+6. Đã tăng `?v=` trong `index.html` và ghi vào `_TEAM_NOTES.md`?

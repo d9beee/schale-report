@@ -1,17 +1,4 @@
-# Local-only files: tests, helpers, backups, notes for the next session (never part of the site)
-_old/
-_backup/
-error/
-HANDOFF.md
-*.log
-*.backup-*
-*.ps1
-!make_map.ps1
-spr_test.html
-Spine/spr_test/
-bgm_test.html
-icon_export.html
-Icons/favicon.svg
-Icons/apple-touch-icon-black.png
-data/tier_g8.json
-tier_pr.md
+node_modules/
+test-results/
+playwright-report/
+.DS_Store

@@ -1,0 +1,22 @@
+{
+  "plugins": ["stylelint-declaration-strict-value"],
+  "referenceFiles": ["css/base.css"],
+  "rules": {
+    "no-unknown-custom-properties": [true, { "severity": "warning" }],
+    "scale-unlimited/declaration-strict-value": [
+      ["/color$/", "font-size", "border-radius"],
+      {
+        "ignoreValues": ["inherit", "initial", "unset", "none", "transparent", "currentColor", "0", "50%", "6px"],
+        "message": "Dùng token trong DESIGN.md (var(--...)) thay vì giá trị tự đặt: \"${value}\" ở \"${property}\"",
+        "severity": "warning"
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "align-items": ["start", "flex-start"],
+        "clip-path": ["/polygon/"]
+      },
+      { "message": "DESIGN.md mục 9 cấm align-items:start; mục 4 cấm clip-path polygon (góc cắt)." }
+    ]
+  }
+}

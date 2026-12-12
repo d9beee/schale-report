@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- no page zoom on phones (owner, 04/12): pinch zoom broke the layout. maximum-scale / user-scalable = Android;
+     iOS Safari ignores them, so js/boot.js blocks the pinch gesture and css/base.css blocks double-tap zoom -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6CC4FF">
+<title>Schale Report: Tier list và lộ trình UE Blue Archive</title>
+<!-- Schale Report · code & Vietnamese text © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved; do not copy or republish them without permission.
+     Game images, icons and game data belong to their owners (NEXON Games / Yostar · Blue Archive) and the sources in the credits (end of the Học sinh screen). -->
+<meta name="author" content="d9beee">
+<meta name="copyright" content="Code và chữ tiếng Việt © 2026 d9beee. Hình ảnh, icon và dữ liệu game thuộc NEXON Games / Yostar và các chủ sở hữu.">
+<link rel="icon" type="image/png" href="Icons/brand/stu.png">
+<!-- tab icon: stu.png is only the fallback, js/app.js setFav swaps in the black & white SCHALE logo of the shift.
+     iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile version saved from icon_export.html -->
+<link rel="apple-touch-icon" href="Icons/brand/apple-touch-icon-white.png">
+<!-- theme before paint = the lobby shift by Vietnam time (06:00-18:00 Arona / light, else Plana / dark), the SAME rule as byTime()
+     in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
+     Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
+<script>(function(){var R=document.documentElement,h,x=location.hash.slice(1);try{h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false})%24}catch(e){h=new Date().getHours()}
+window.THC={light:'#6CC4FF',dark:'#1E222D'};R.dataset.theme=h>=6&&h<18?'light':'dark';if(!x||x==='home')R.classList.add('booting');
+var sch=document.createElement('meta');sch.name='color-scheme';sch.content=R.dataset.theme;document.head.append(sch);
+document.querySelector('meta[name="theme-color"]').content=THC[R.dataset.theme]})()</script>
+<!-- critical boot colours (inline, so nothing can delay them): --bc = the boot colour of the theme, used by css/ui.css too -->
+<style>
+html.booting{--bc:#6CC4FF}html.booting[data-theme="dark"]{--bc:#1E222D}
+html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
+</style>
+<!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
+<link rel="stylesheet" href="css/base.css?v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
+<link rel="stylesheet" href="css/ui.css?v=20261201-why-1-live-1-opti10-frr6-bgm2-aoi1-jfdbg1-tapop4-ds1-sync4-avo1-lbg2-rbg3-bgm7-rol1-bdg1-sf3-scg2-aud1-aud2-zg1-sht3-aud3b-cr2-lk6-pA2-rot1-spn1-jmap5-icf1-jmap8-chi8-rst1-lic1-jmap12-pf3-lite1">
+<!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
+</head>
+<body>
+<!-- boot screen (js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo on every window size (the desktop video was dropped 03/12) -->
+<div id="boot" aria-hidden="true">
+  <img class="lg" src="Icons/brand/schale.png" alt="">
+  <p class="bt">Đang tải · chạm để vào</p></div>
+<script src="js/boot.js?v=20261203-novid-spn1-lic1-nz5-lite1"></script>
+
+<header class="topbar" id="topbar">
+  <button class="tb-back" id="tbBack" type="button" aria-label="Về sảnh" hidden>‹</button>
+  <img class="tb-logo" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()">
+  <h1 class="tb-title" id="tbTitle">Schale Report</h1>
+  <button class="tb-help" id="tbHelp" type="button" aria-label="Hướng dẫn màn này" aria-expanded="false" aria-controls="hpop">?</button>
+  <div class="tb-res">
+    <a class="res" href="#tasks" title="Nhiệm vụ cần làm"><i>📋</i><b id="rTask">0/0</b><small>nhiệm vụ</small></a>
+    <a class="res" href="#tier" title="Học sinh trong roster"><i>👥</i><b id="rStu">216</b><small>học sinh</small></a>
+    <a class="res" href="#calc" title="Eligma đang có (sửa trong Kế hoạch UE)"><i>💠</i><b id="rEli">2.595</b><small>Eligma</small></a>
+    <a class="res" href="#live" title="Total Assault"><i>⚔️</i><b id="rTA">TA</b></a>
+    <a class="res" href="#banners" title="Banner nên quay tiếp theo"><i>🎟️</i><b id="rBan">Banner</b></a>
+  </div>
+  <button class="tb-ic" id="thm" type="button" aria-label="Đổi giao diện sáng/tối">
+    <svg class="vi i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/><path d="M17 3.5l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="currentColor" opacity=".7"/></svg>
+    <svg class="vi i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"/></g></svg>
+  </button>
+  <div class="bgm-ctl" id="bgmCtl">
+    <button class="tb-ic bgm-btn" id="bgmBtn" type="button" aria-label="Bật/tắt nhạc nền" aria-pressed="true" title="Nhạc nền (di chuột để chỉnh âm lượng)">
+      <span class="bgm-vis" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="bgm-off" aria-hidden="true">🔇</span>
+    </button>
+    <div class="bgm-pop" id="bgmPop" role="group" aria-label="Âm lượng nhạc nền">
+      <span class="bgm-pct" id="bgmPct">50%</span>
+      <input type="range" id="bgmVol" min="0" max="100" value="50" aria-label="Âm lượng nhạc nền">
+    </div>
+  </div>
+  <a class="tb-ic" href="#home" aria-label="Về sảnh" title="Về sảnh">🏠</a>
+</header>
+<nav class="dock" id="dock" aria-label="Chuyển màn nhanh">
+  <a href="#home"><i>🏠</i><span>Sảnh</span></a>
+  <a href="#live"><i>⚔️</i><span>TA/GA</span><b class="bd" id="dTA"></b></a>
+  <a href="#banners"><i>🎟️</i><span>Banner</span><b class="bd" id="dBan"></b></a>
+  <a href="#tier"><i>👥</i><span>Học sinh</span><b class="bd info" id="dStu"></b></a>
+  <a href="#tasks"><i>📋</i><span>Nhiệm vụ</span><b class="bd" id="dTask"></b></a>
+</nav>
+
+<main id="app">
+
+<div class="screen" id="home" data-title="Schale Report">
+  <aside class="cast lobby" id="lobbyCast"></aside>
+  <div class="pane">
+    <div class="tiles">
+      <a class="tile big" href="#live" id="tRaid" data-ic="⚔️"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Total Assault · Grand Assault</b><small></small></span></a>
+      <a class="tile wide" href="#banners" id="tBan" data-ic="🎟️"><div class="tbg"></div><span class="ttag pink"></span><span class="tlab"><b>Banner Global</b><small></small></span></a>
+      <a class="tile" href="#pvp" id="tPvp" data-ic="🏆"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Tactical Challenge</b><small>PvP · đồng hồ, meta, đội</small></span></a>
+      <a class="tile" href="#tier" id="tStu" data-ic="👥"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Học sinh</b><small>Tier list roster</small></span></a>
+      <a class="tile" href="#ue" id="tUe" data-ic="💠"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Kế hoạch UE</b><small>Máy tính Eligma · thứ tự nâng</small></span></a>
+      <a class="tile" href="#teams" id="tBoss" data-ic="🎯"><div class="tbg"></div><span class="tlab"><b>Cơ chế boss</b><small>15 boss · khắc hệ · đội hình</small></span></a>
+      <a class="tile" href="#tasks" id="tTask" data-ic="📋"><div class="tbg"></div><span class="ttag"></span><span class="tlab"><b>Nhiệm vụ</b><small>Việc cần làm · tích nhanh</small></span></a>
+      <!-- Roster (the former empty slot; id tSrv kept so the grid rules of that cell stay as they are) -->
+      <a class="tile flat" href="#roster" id="tSrv" data-ic="🧩"><div class="tbg"></div><span class="tlab"><b>Roster</b><small>Sửa học sinh, UE, level</small></span></a>
+      <a class="tile lock" href="#jfd" id="tLock" title="Joint Firing Drill"><div class="tbg"></div><span class="ttag"></span>
+        <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.5" r="1.8" fill="#5b6b82"/></svg>
+        <span class="tlab"><b>Joint Firing Drill</b><small></small></span></a>
+      <!-- Final Restriction Release (Global name of 制約解除決戦): small card like Joint Firing Drill (frrTile in app.js), opens #s-frr -->
+      <a class="tile lock" href="#frr" id="tFrr" title="Final Restriction Release"><div class="tbg"></div><span class="ttag"></span>
+        <svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.5" r="1.8" fill="#5b6b82"/></svg>
+        <span class="tlab"><b>Final Restriction Release</b><small></small></span></a>
+    </div>
+    <section class="notice owner">
+      <div class="nhead"><span class="ntag">Thông báo</span><span class="kicker">Schale Tactical Report · 17/11/2026</span></div>
+      <h2>216 học sinh, có <em>15/16 SS+</em>. Giờ chỉ cần tiêu Eligma cho đúng.</h2>
+      <p class="lede"><strong>Bạn không cần quay gacha thêm. Bạn đã nâng xong Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ và Hare (Camp) lên UE 1★.</strong> Với 2.595 Eligma còn lại, nên chi theo đúng lịch raid sắp tới: Seia UE 1★ trước Grand Assault Binah (1/12), Kayoko (New Year) UE 1★ trước Perorodzilla (15/12), rồi Kokona UE 2★. Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE.</p>
+      <div class="metrics">
+        <div class="metric"><b>15/16</b><span>SS+ đã sở hữu</span><small id="m1">14 em đã có UE 2★ trở lên · thiếu Urara (mới ở JP)</small></div>
+        <div class="metric"><b id="m2">9</b><span>SS+/SS chưa mở UE</span><small>chưa lên 5★</small></div>
+        <div class="metric"><b id="m3">2.595</b><span>Eligma còn lại</span><small id="m3s">đủ cho 3 bước ở mục ②, dư khoảng 195</small></div>
+        <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
+      </div>
+      <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ ở cuối màn Học sinh.</p>
+    </section>
+    <!-- newcomer hint: replaces the owner's notice above when the visitor chose an empty roster (html.rempty, js RBASE) -->
+    <section class="notice rhint">
+      <div class="nhead"><span class="ntag">Bắt đầu</span><span class="kicker">Roster của bạn</span></div>
+      <h2 id="rhT">Roster của bạn đang trống</h2>
+      <p class="lede">Vào <a href="#roster"><strong>Roster</strong></a>, đánh dấu "Có" cho học sinh bạn đang có rồi bấm <strong>Lưu</strong>. Tìm theo tên rồi bấm "Có hết" để đánh dấu cả nhóm cho nhanh. Tier list, đội hình boss và kế hoạch UE sẽ tính theo roster của bạn.</p>
+    </section>
+    <!-- authorship line, like the game's version text in a lobby corner (css: #home .cred) -->
+    <p class="cred">Schale Report · © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a> · dự án fan</p>
+  </div>
+</div>
+
+<div class="screen" id="s-raid" data-title="Total Assault · Grand Assault" data-cast="raid">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="live block" id="live">
+    <div class="live-top">
+      <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
+        <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
+        <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch">?</summary>
+          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Refresh tính lại theo giờ máy bạn trên lịch đã lưu sẵn, không tải dữ liệu mới. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
+        </details></div>
+        <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
+      <button class="rf" id="lrf">🔄 Refresh: tìm boss hôm nay</button>
+    </div>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="lsched" id="lsched"></div>
+  </section>
+  </div>
+</div>
+
+<!-- Final Restriction Release (Global name of 制約解除決戦): Plana on duty (she guides this mode in the game), filled by renderFrr() -->
+<div class="screen" id="s-frr" data-title="Final Restriction Release" data-cast="frr">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="live block" id="frr">
+    <div class="live-top">
+      <div><div class="hrow"><h2>Final Restriction Release · Global</h2>
+        <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn">?</summary>
+          <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
+          <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
+          <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
+        </details></div>
+        <small id="fupd">Giờ Việt Nam (UTC+7)</small></div>
+    </div>
+    <div class="lgrid" id="fgrid"></div>
+    <div class="lsched" id="fsched"></div>
+  </section>
+  </div>
+</div>
+
+<div class="screen" id="s-banner" data-title="Banner Global" data-cast="banner">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="live bn block" id="banners">
+    <div class="live-top">
+      <div><div class="hrow"><h2>🎟️ Upcoming Global Banners</h2>
+        <!-- source note behind a "?" next to the title, same as TA/GA -->
+        <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch">?</summary>
+          <p class="qhp">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a>. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
+        </details></div>
+        <small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
+    </div>
+    <div class="bw" id="bw"></div>
+    <div class="bcard" id="bcard"></div>
+    <div class="bpick"><b>Đáng dành pyroxene nhất:</b> <span id="bpick"></span></div>
+  </section>
+  </div>
+</div>
+
+<div class="screen" id="s-pvp" data-title="Tactical Challenge · PvP" data-cast="pvp">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="live pv block" id="pvp">
+    <div class="live-top">
+      <div><h2>⚔️ PvP · Tactical Challenge Global</h2><small id="pupd">Giờ Việt Nam (UTC+7)</small></div>
+      <button class="rf" id="prf">🔄 Refresh đồng hồ</button>
+    </div>
+    <div class="lgrid pg" id="pgrid"></div>
+    <div class="pmeta" id="pmeta"></div>
+    <p class="lnote">Lịch mùa và luật: <a href="https://bluearchive.wiki/wiki/Tactical_Challenge" target="_blank" rel="noopener">Blue Archive Wiki</a>, <a href="https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B311" target="_blank" rel="noopener">wikiru JP (S11)</a>, patch Global 8/9/2026. Meta S11 lấy từ tổng kết mùa của người chơi JP (<a href="https://note.com/yuzuhaccc/n/naef95d5b3621" target="_blank" rel="noopener">ろすと</a>, <a href="https://note.com/maple_blue/n/n50d2ce16180a" target="_blank" rel="noopener">Maple</a>), vì Global đang chạy đúng luật S11 mà JP đã chơi xong. Xem trước S12 theo <a href="https://game8.jp/blue-archive/650136" target="_blank" rel="noopener">Game8</a> (16/11/2026). Cập nhật 19/11/2026: muốn làm mới meta, nhắn Dia.</p>
+  </section>
+  </div>
+</div>
+
+<div class="screen" id="s-ue" data-title="Kế hoạch UE" data-cast="ue">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <!-- I -->
+  <section class="block" id="ue">
+    <div class="sec-head"><div class="sec-num">1</div><div><h2>Đầu tư UE thế nào cho đúng</h2><p>UE chỉ mở khi học sinh đạt 5★; mọi mốc sau đó tốn eleph của chính học sinh đó.</p></div></div>
+
+    <div class="card">
+      <h3>Mỗi mốc UE cho gì, tốn bao nhiêu</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Mốc</th><th>Eleph thêm</th><th>Eligma (cộng dồn từ 3★)</th><th>Nhận được</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ue u0">Not Equipped</span></td><td>—</td><td>—</td><td>Chưa tới 5★ nên chưa có UE</td></tr>
+          <tr><td><span class="ue u1">UE 1★</span></td><td>Miễn phí khi lên 5★</td><td><b>900</b></td><td>Cộng ATK / HP / hồi máu</td></tr>
+          <tr><td><span class="ue u2">UE 2★</span></td><td>120</td><td><b>1.500</b> (+600)</td><td><b>Passive+</b>: cộng thêm chỉ số vào passive</td></tr>
+          <tr><td><span class="ue u3">UE 3★</span></td><td>180</td><td><b>2.400</b> (+900)</td><td><b>Tăng địa hình</b>: +1 bậc ở 1 trong 3 địa hình</td></tr>
+          <tr><td><span class="ue u3">UE 4★</span></td><td>200</td><td><b>3.400</b> (+1.000)</td><td>Striker: +10% hiệu quả khắc hệ · Special: +0.5 cost tối đa</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Giá eleph bắt đầu từ 1 Eligma, tăng 1 sau mỗi 20 mảnh mua cho cùng một học sinh, tối đa 5 Eligma/mảnh. Một số học sinh có eleph trong shop Total Assault, Grand Assault, PvP: lấy ở đó trước. Wiki ghi UE 4★ là mốc cao nhất hiện tại; nếu server của bạn chưa có thì bỏ qua.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Bốn quy tắc chi Eligma</h3>
+        <ul>
+          <li><b>UE chỉ đáng tiền khi sức mạnh tăng theo chỉ số:</b> DPS, healer, tank và mọi Striker (đứng trên sân nên cần HP). Buffer Special buff theo %, không cần UE.</li>
+          <li><b>Buffer Striker: mở UE 1★ rồi dừng.</b> 5★ đã đủ HP để trụ ở Torment.</li>
+          <li><b>UE 3★/4★ chỉ cho DPS chủ lực.</b> UE 3★ khi raid đúng địa hình; UE 4★ cộng thẳng +10% damage.</li>
+          <li><b>DPS chỉ dùng cho một boss: mượn thay vì nâng.</b> Mượn bản max UE của bạn bè hoặc club vào đúng tuần đó. Không đổ thêm cho Hasumi (Track) (tier B).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Điểm dừng cho từng học sinh</h3>
+        <p class="sub lgd"><b>✓</b> = học sinh trong roster của bạn đã tới mốc của hàng đó</p>
+        <div class="lanes">
+          <div class="lane"><div class="lab">Không cần UE<small>buffer Special</small></div><div class="names"><span class="nm">Ibuki (Swimsuit)</span><span class="nm">Ako</span><span class="nm">Himari</span><span class="nm">Fuuka (New Year)</span><span class="nm">Reisa (Magical)</span></div></div>
+          <div class="lane" data-t="1"><div class="lab">UE 1★ rồi dừng<small>900 Eligma</small></div><div class="names"><span class="nm">Hare (Camp)</span><span class="nm">Seia</span><span class="nm">Kayoko (New Year)</span><span class="nm">Aru (Dress)</span><span class="nm">Seia (Swimsuit)</span><span class="nm">Hikari</span></div></div>
+          <div class="lane" data-t="2"><div class="lab">Lên UE 2★<small>+600 Eligma</small></div><div class="names"><span class="nm">Kokona</span></div></div>
+          <div class="lane" data-t="2"><div class="lab">Dừng ở UE 2★<small>đã đủ</small></div><div class="names"><span class="nm">Shiroko (Swimsuit)</span><span class="nm">Michiru (Dress)</span><span class="nm">Iroha (Swimsuit)</span><span class="nm">Satsuki (Swimsuit)</span><span class="nm">Kisaki</span><span class="nm">Rio</span><span class="nm">Nagisa (Swimsuit)</span><span class="nm">Kei</span><span class="nm">Hoshino (Swimsuit)</span><span class="nm">Mari (Pop Idol)</span><span class="nm">Himari (Armed)</span></div></div>
+          <div class="lane" data-t="3"><div class="lab">UE 3★ khi đúng địa hình<small>+900 Eligma</small></div><div class="names"><span class="nm">Mika (Swimsuit)</span><span class="nm">Aris (Armed)</span><span class="nm">Hoshino (Armed)</span><span class="nm">Shiroko*Terror</span><span class="nm">Wakamo</span></div></div>
+          <div class="lane" data-t="4"><div class="lab">UE 4★<small>+1.000 Eligma</small></div><div class="names"><span class="nm">Hina (Dress)</span><span class="nm">Hanako (Swimsuit)</span><span class="nm">Neru (School)</span><span class="nm">Mika</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- II -->
+  <section class="block" id="steps">
+    <div class="sec-head"><div class="sec-num">2</div><div><h2>Thứ tự nâng UE cho roster của bạn</h2><p>Ngân sách: <b>2.595 Eligma</b>. Bước 1–3 tốn tối đa 2.400, xếp theo lịch raid sắp tới.</p></div></div>
+    <div class="card calc" id="calc">
+      <h3>🧮 Máy tính Eligma &amp; pyroxene</h3>
+      <div class="calc-in">
+        <label>Eligma đang có<input id="eli" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label>Pyroxene đang có<input id="pyr" type="number" min="0" step="1" inputmode="numeric" placeholder="ví dụ 24000"></label>
+      </div>
+      <div id="cplan"></div>
+      <p class="sum" id="csum"></p>
+      <p class="sum" id="cpyro"></p>
+      <div class="note">Bấm vào thẻ học sinh tier SS+, SS, S để cập nhật mốc UE bạn vừa nâng. Trang tự lưu trên trình duyệt này, rồi tính lại mọi số liệu. <span id="cstore"></span> <button class="linkbtn" id="ureset" type="button">Khôi phục roster gốc</button></div>
+    </div>
+    <div class="steps">
+      <div class="step card done"><div class="dot">✓</div>
+        <div class="step-top"><h3>Đã xong: Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ · Hare (Camp) lên UE 1★</h3><span class="pill">Hoàn thành</span></div>
+        <p>Mấy em này đã tới điểm dừng hợp lý, không cần đổ thêm Eligma. Hare (Camp) là buffer Striker nên dừng ở UE 1★.</p>
+      </div>
+      <div class="step card"><div class="dot">1</div>
+        <div class="step-top"><h3>Seia: mở UE 1★</h3><span class="pill">Trước 1/12 · tối đa 900</span></div>
+        <p>Grand Assault Binah (1/12) có giáp Heavy. Seia buff Piercing và giảm cost cho Mika, Neru (School), lại đứng slot Striker nên cần HP từ UE để trụ ở Torment.</p>
+        <ul><li>Còn lại sau bước này: khoảng 1.695 Eligma.</li></ul>
+      </div>
+      <div class="step card"><div class="dot">2</div>
+        <div class="step-top"><h3>Kayoko (New Year): mở UE 1★</h3><span class="pill">Trước 15/12 · tối đa 900</span></div>
+        <p>Total Assault Perorodzilla (15/12) có giáp Special. Kayoko (New Year) buff Mystic cho Aris (Armed), Hoshino (Armed), Kei.</p>
+        <ul><li>Còn lại: khoảng 795 Eligma.</li></ul>
+      </div>
+      <div class="step card"><div class="dot">3</div>
+        <div class="step-top"><h3>Kokona: UE 1★ → 2★</h3><span class="pill">Sau đó · +600</span></div>
+        <p>Healer Striker tier SS, chìa khóa ở Hieronymus và Kurokage. Nâng xong là healer chính của bạn đều đã ở UE 2★.</p>
+        <ul><li>Còn lại: khoảng 195 Eligma. Để dành, không chi lẻ.</li></ul>
+      </div>
+      <div class="step card"><div class="dot">4</div>
+        <div class="step-top"><h3>UE 4★ cho DPS chủ lực</h3><span class="pill">Khi tích lại đủ 1.000</span></div>
+        <p>Hina (Dress), Hanako (Swimsuit), Neru (School), Mika đã UE 3★. Mốc tiếp theo là UE 4★ (+1.000): +10% hiệu quả khắc hệ, cộng thẳng vào damage. Mika (Swimsuit), Aris (Armed), Hoshino (Armed) chỉ lên UE 3★ (+900) khi raid rơi đúng địa hình được cộng.</p>
+        <ul><li>Nếu bạn muốn đánh Binah hạng cao hơn thay vì nâng Kokona: dùng 1.000 cho UE 4★ của Neru (School) hoặc Hina (Dress) sau bước 1. Khi đó Kayoko (New Year) phải chờ Eligma của tháng sau.</li><li>Để sau: Aru (Dress), Seia (Swimsuit), mỗi em cũng chỉ cần UE 1★.</li></ul>
+      </div>
+      <div class="step card"><div class="dot">5</div>
+        <div class="step-top"><h3>Học sinh chỉ dùng cho một boss</h3><span class="pill">Khi cần</span></div>
+        <p>Suzumi (Magical), Yuuka (Track), Kanoe, Sena (Casual) là Striker: mở UE 1★ khi lịch raid ra đúng boss. Reisa (Magical) là Special, dùng luôn. Với DPS chỉ mạnh ở một boss, mượn bản max UE thường lời hơn tự nâng.</p>
+      </div>
+      <div class="note">Số Eligma ở trên là mức tối đa, tính khi phải mua toàn bộ eleph bằng Eligma. Học sinh nào đã có sẵn eleph, hoặc mua được eleph trong shop Total Assault / Grand Assault / PvP, sẽ tốn ít hơn.</div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<div class="screen" id="s-task" data-title="Nhiệm vụ" data-cast="tasks">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="block tasks" id="tasks">
+    <div class="tk-top">
+      <div class="ttabs" id="tkTabs"><button type="button" class="on" data-c="all">Tất cả</button><button type="button" data-c="daily">Hằng ngày</button><button type="button" data-c="raid">Raid</button><button type="button" data-c="banner">Banner</button><button type="button" data-c="ue">Kế hoạch UE</button><button type="button" data-c="jfd">Joint Firing Drill</button></div>
+      <div class="tk-prog"><b id="tkCnt">0/0</b><small>việc đã xong</small><div class="pbar"><i id="tkBar"></i></div></div>
+    </div>
+    <div class="tk-list" id="tkList"></div>
+    <div class="tk-foot"><p class="lnote" id="tkNote">Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE trong report. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam. Dấu tích lưu trên trình duyệt này.</p>
+      <button class="go tk-all" id="tkAll" type="button">✓ Hoàn thành tất cả</button></div>
+  </section>
+  </div>
+</div>
+
+<div class="screen" id="s-stu" data-title="Học sinh" data-cast="students">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <!-- III -->
+  <section class="block" id="tier">
+    <div class="sec-head"><div class="sec-num">3</div><div><h2>Tier list roster của bạn</h2><p>216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng Game8 JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
+
+    <div class="card">
+      <h3>Phân bố tier × UE</h3>
+      <div class="chart-box"><canvas id="dist"></canvas></div>
+      <div class="note">Các tier cao gần như đã có UE hết. <span id="m4">130 em chưa mở UE (60% roster)</span> dồn chủ yếu ở tier A và B–C, phần lớn không cần đụng tới.</div>
+    </div>
+
+    <div class="tools">
+      <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all">Tất cả</button><button type="button" data-t="0">SS+</button><button type="button" data-t="1">SS</button><button type="button" data-t="2">S</button><button type="button" data-t="3">A</button><button type="button" data-t="4">B–C</button></div>
+      <input id="q" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit, Kayoko)">
+      <div class="legend">
+        <span class="tag t-exp">Explosive</span><span class="tag t-pie">Piercing</span><span class="tag t-mys">Mystic</span><span class="tag t-son">Sonic</span><span class="tag t-cor">Corrosive</span>        <span>· icon góc thẻ = hệ đạn · <b style="color:#e8a800">★</b> = số mốc UE</span>
+      </div>
+      <div class="sfil" id="sfil">
+        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img class="rlic" src="Icons/game/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img class="rlic" src="Icons/game/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img class="rlic" src="Icons/game/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img class="rlic" src="Icons/game/Role_Vehicle.png" alt=""></button></div>
+        <div class="fr"><b>Hệ đạn</b><button type="button" class="fb" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div>
+        <div class="fr"><b>Giáp</b><button type="button" class="fb" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div>
+        <div class="fr"><b>Loại</b><button type="button" class="fb" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" data-g="k" data-v="0">SPECIAL</button></div>
+        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img class="psic" src="Icons/game/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img class="psic" src="Icons/game/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img class="psic" src="Icons/game/pos-back.png" alt=""></button>
+          <span class="fcnt" id="fcnt"></span><button type="button" class="fclr" id="fclr" hidden>✕ Xóa lọc</button></div>
+      </div>
+    </div>
+
+    <div class="tier"><div class="tier-badge tb-ssp">SS+<small>15 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 1 JP. Nhóm dùng được ở gần như mọi nội dung endgame.</p><div class="cards" id="ssp"></div></div></div>
+
+    <div class="tier"><div class="tier-badge tb-ss">SS<small>18 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 2 JP. Chủ lực theo từng loại giáp hoặc buffer khó thay. Mari (Pop Idol) và Himari (Armed) mới bị Game8 hạ từ SS+ xuống đây.</p><div class="cards" id="ss"></div></div></div>
+
+    <div class="tier"><div class="tier-badge tb-s">S<small>32 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 3 JP. Mạnh theo boss hoặc cơ chế cụ thể. Theo Game8: Yuuka (Track) cho Goz / Shiro &amp; Kuro, Kanoe cho Perorodzilla, Sena (Casual) cho Kurokage, Haruka (Dress) cho Drum Crab, Misaki (Swimsuit) cho Gregorius.</p><div class="chips" id="s"></div></div></div>
+
+    <div class="tier"><div class="tier-badge tb-a">A<small>70 em</small></div>
+      <div class="tier-body"><p class="desc">Tier 4 JP. Có công dụng rõ ở vài boss hoặc chế độ, nhưng thường có bản thay thế tốt hơn.</p><div class="chips" id="a"></div></div></div>
+
+    <div class="tier"><div class="tier-badge tb-bc">B–C<small>81 em</small></div>
+      <div class="tier-body"><p class="desc">Không có trong bảng tổng của Game8 (từ A trở lên), nuôi theo sở thích. Ngoại lệ PvP: Game8 xếp Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
+  </section>
+
+  <!-- sources of the whole report + footer (moved here from the removed JP · KR · Global screen; the footer also gets the SS+ avatar row from JS) -->
+  <section class="block sources" id="sources">
+    <!-- credits: who owns what the page shows; the d9beee copyright covers only the code and the Vietnamese text -->
+    <div class="card" id="credits">
+      <h3>Credits &amp; bản quyền</h3>
+      <ul>
+        <li><b>Blue Archive</b>: logo, hình học sinh, ảnh nền, icon, Spine, nhạc và dữ liệu game © NEXON Games / Yostar. Trang dùng cho mục đích fan, phi thương mại, không liên kết với NEXON hay Yostar.</li>
+        <li><a href="https://schaledb.com" target="_blank" rel="noopener">SchaleDB</a>: danh sách học sinh JP, avatar, ảnh toàn thân, hệ đạn, giáp, vai trò, vị trí.</li>
+        <li><a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>: lịch banner và lịch TA / GA bên Global (dự đoán).</li>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a> (株式会社ゲームエイト): xếp hạng tier và bài boss. Trang chỉ ghi lại tier, đánh giá đầy đủ xem trên Game8.</li>
+        <li><a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>: icon game (vai trò, vị trí, huy hiệu, Joint Firing Drill), luật chơi, skill boss.</li>
+        <li>Một số icon giao diện: bộ icon do cộng đồng người chơi chia sẻ.</li>
+      </ul>
+      <p class="lnote">Code và chữ tiếng Việt của Schale Report © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a>. Hình ảnh và dữ liệu ở trên thuộc chủ sở hữu của chúng. Bạn là chủ sở hữu và muốn gỡ hoặc sửa ghi công, mở issue trên GitHub.</p>
+    </div>
+    <div class="card">
+      <h3>Nguồn</h3>
+      <ol>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 30/11/2026)</a></li>
+        <li><a href="https://www.bluestacks.com/ko/blog/game-guides/blue-archive/ba-tier-list-ko.html" target="_blank" rel="noopener">BlueStacks KR: 블루 아카이브 티어 리스트 (11/2026)</a></li>
+        <li><a href="https://www.gacha.gg/blue-archive/tier-list" target="_blank" rel="noopener">gacha.gg: Blue Archive tier list (12/11/2026)</a></li>
+        <li><a href="https://www.gamsgo.com/ja/blog/blue-archive-character-tier-list" target="_blank" rel="noopener">GamsGo JP: ブルアカ最強キャラTier表 2026</a></li>
+        <li><a href="https://mollulog.net/raids" target="_blank" rel="noopener">mollulog: Total / Grand Assault</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Unique_weapons" target="_blank" rel="noopener">Blue Archive Wiki: Unique weapons</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Shop" target="_blank" rel="noopener">Blue Archive Wiki: Shop (Eligma)</a></li>
+        <li><a href="https://kamigame.jp/bluearchive/page/142954441589444800.html" target="_blank" rel="noopener">Kamigame: 総力戦のボス一覧 (cập nhật 10/11/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/774215" target="_blank" rel="noopener">Game8: Goz Torment (né đoàn tàu bằng Yuuka (Track))</a></li>
+        <li><a href="https://game8.jp/blue-archive/812580" target="_blank" rel="noopener">Game8: Perorodzilla trong nhà (9/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/675587" target="_blank" rel="noopener">Game8: Shiro &amp; Kuro trong nhà</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">Blue Archive Wiki: skill chi tiết của 15 boss Total Assault</a></li>
+        <li><a href="https://game8.jp/blue-archive/733809" target="_blank" rel="noopener">Game8: Yesod</a></li>
+        <li><a href="https://game8.jp/blue-archive/675588" target="_blank" rel="noopener">Game8: Hieronymus đô thị (8/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/670832" target="_blank" rel="noopener">Game8: Kurokage, Grand Assault (5/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/829987" target="_blank" rel="noopener">Game8: Geburah, Grand Assault (10/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/685890" target="_blank" rel="noopener">Game8: Gregorius Torment (7/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/786114" target="_blank" rel="noopener">Game8: Drum Crab (9/2026)</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Combat_basics" target="_blank" rel="noopener">Blue Archive Wiki: bảng khắc hệ (có Corrosive / Composite)</a></li>
+        <li><a href="https://kamigame.jp/bluearchive/page/142824712756579518.html" target="_blank" rel="noopener">Kamigame: thêm Corrosive và Composite (1/2026)</a></li>
+        <li><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12327576267" target="_blank" rel="noopener">Yahoo! 知恵袋: chưa có học sinh / boss Corrosive (4/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/699441" target="_blank" rel="noopener">Game8: Kei (Mystic, giáp Composite)</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer><div class="flogo"><img src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ ở mục Credits phía trên.</small></footer>
+  </div>
+</div>
+
+<!-- Roster: the player's own students (this browser only); rows are built by the ROSTER script -->
+<div class="screen" id="s-roster" data-title="Roster của tôi" data-cast="roster">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <section class="block" id="roster">
+    <div class="sec-head"><div><h2>Roster của tôi</h2><p>Sửa học sinh đang có, số sao, mốc UE, level và cấp kỹ năng. Bấm Lưu là cả report tính lại theo roster này. Dữ liệu chỉ nằm trên trình duyệt này: muốn sang máy khác thì Xuất file rồi Nhập file ở máy kia.</p></div></div>
+    <div class="tools">
+      <input id="rq" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit)">
+      <div class="filters" id="rfil"><button type="button" class="on" data-f="all">Tất cả</button><button type="button" data-f="no">Chưa có</button><button type="button" data-f="noue">Chưa UE</button><button type="button" data-f="ed">Đã sửa</button></div>
+    </div>
+    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
+      <input type="file" id="rfile" accept=".json,application/json" hidden></div>
+    <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu và hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.</p>
+    <div class="rlist" id="rlist"></div>
+  </section>
+  </div>
+</div>
+
+<div class="screen" id="s-boss" data-title="Cơ chế boss · Đội hình" data-cast="boss">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <!-- IV -->
+  <section class="block" id="teams">
+    <div class="sec-head"><div class="sec-num">4</div><div><h2>BOSS và ĐỘI HÌNH</h2><p>Dấu * = học sinh chưa mở UE. Đội vẫn chạy được, nhưng có UE sẽ trụ lâu hơn và gây nhiều damage hơn.</p></div></div>
+
+    <div class="card">
+      <h3>Đạn nào khắc giáp nào</h3>
+      <div class="pairs">
+        <div class="pair"><div class="big"><span class="tag t-exp">Explosive</span><span class="arrow">➜</span><span class="ar ar-light">Light</span></div><small>Kiếm đỏ khắc khiên đỏ</small></div>
+        <div class="pair"><div class="big"><span class="tag t-pie">Piercing</span><span class="arrow">➜</span><span class="ar ar-heavy">Heavy</span></div><small>Kiếm vàng khắc khiên vàng</small></div>
+        <div class="pair"><div class="big"><span class="tag t-mys">Mystic</span><span class="arrow">➜</span><span class="ar ar-special">Special</span></div><small>Kiếm xanh khắc khiên xanh</small></div>
+        <div class="pair"><div class="big"><span class="tag t-son">Sonic</span><span class="arrow">➜</span><span class="ar ar-elastic">Elastic</span></div><small>Kiếm tím khắc khiên tím</small></div>
+        <div class="pair" style="border-color:#9fdcbc"><div class="big"><span class="tag t-cor">Corrosive</span><span class="arrow">➜</span><span class="ar ar-comp">Composite</span></div><small>Xanh lá đậm khắc xanh lá nhạt · mới</small></div>
+      </div>
+      <div class="note">Cùng màu là khắc nhau: icon kiếm là đạn của học sinh, icon khiên là giáp của boss. Đánh đúng hệ thì damage được nhân lên rất nhiều so với đánh sai hệ.</div>
+
+      <div class="tbl-wrap" style="margin-top:14px"><table class="mtx">
+        <thead><tr><th>Đạn ↓ · Giáp →</th><th><span class="ar ar-light">Light</span></th><th><span class="ar ar-heavy">Heavy</span></th><th><span class="ar ar-special">Special</span></th><th><span class="ar ar-elastic">Elastic</span></th><th><span class="ar ar-comp">Composite</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t-exp">Explosive</span></td><td class="w">200%</td><td class="n">100%</td><td class="r">50%</td><td class="r">50%</td><td class="n">100%</td></tr>
+          <tr><td><span class="tag t-pie">Piercing</span></td><td class="r">50%</td><td class="w">200%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+          <tr><td><span class="tag t-mys">Mystic</span></td><td class="n">100%</td><td class="r">50%</td><td class="w">200%</td><td class="n">100%</td><td class="r">50%</td></tr>
+          <tr><td><span class="tag t-son">Sonic</span></td><td class="n">100%</td><td class="r">50%</td><td class="e">150%</td><td class="w">200%</td><td class="r">50%</td></tr>
+          <tr><td><span class="tag t-cor">Corrosive</span></td><td class="r">50%</td><td class="e">150%</td><td class="n">100%</td><td class="n">100%</td><td class="w">200%</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">Bảng này dùng được cả hai chiều. Khi bạn đánh boss: tìm hàng đạn của DPS. Khi boss đánh bạn: tìm hàng đạn của boss để biết Striker giáp nào chỉ nhận 50% (ô đỏ). Mỗi thẻ boss bên dưới đã ghi sẵn “Boss bắn” và “Striker chịu tốt”.</div>
+
+      <!-- the "Đạn Corrosive và giáp Composite" box that sat here was removed (copy in _old/boss_newtype_corrosive.html) -->
+    </div>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="armor" style="--c:var(--exp)"><h4><span class="tag t-exp">Explosive</span><span class="arrow">➜</span><span class="ar ar-light">Giáp Light</span></h4>
+        <div class="k">DPS</div><div class="v">Hina (Dress), Iroha (Swimsuit)</div>
+        <div class="k">Support / Special</div><div class="v">Hoshino (Swimsuit), Mari (Pop Idol); Kisaki, Ibuki (Swimsuit)*, Nagisa (Swimsuit)</div></div>
+      <div class="armor" style="--c:var(--pie)"><h4><span class="tag t-pie">Piercing</span><span class="arrow">➜</span><span class="ar ar-heavy">Giáp Heavy</span></h4>
+        <div class="k">DPS</div><div class="v">Neru (School), Mika</div>
+        <div class="k">Support / Special</div><div class="v">Seia*; Himari (Armed), Kisaki, Rio</div></div>
+      <div class="armor" style="--c:var(--mys)"><h4><span class="tag t-mys">Mystic</span><span class="arrow">➜</span><span class="ar ar-special">Giáp Special</span></h4>
+        <div class="k">DPS</div><div class="v">Aris (Armed), Hoshino (Armed), Shiroko*Terror, Wakamo, Makoto (Swimsuit)</div>
+        <div class="k">Support / Special</div><div class="v">Kei, Kayoko (New Year)*; Rio, Shiroko (Swimsuit)</div></div>
+      <div class="armor" style="--c:var(--son)"><h4><span class="tag t-son">Sonic</span><span class="arrow">➜</span><span class="ar ar-elastic">Giáp Elastic</span></h4>
+        <div class="k">DPS</div><div class="v">Mika (Swimsuit) đơn mục tiêu, Hanako (Swimsuit) AoE</div>
+        <div class="k">Support / Special</div><div class="v">Hikari; Kisaki, Nagisa (Swimsuit)</div></div>
+    </div>
+
+    <div class="card" id="order">
+      <h3>Xếp đội và thẻ EX mở đầu</h3>
+      <div class="grid2">
+        <ul style="margin:0">
+          <li><b>Thứ tự ô trong đội hình = chỗ đứng khi vào trận.</b> Người đứng gần boss ăn các đòn nhắm "người gần nhất", ví dụ Binah dồn đòn lên 4 Striker gần nhất. Đặt tank vào ô đứng trước, DPS xa ra.</li>
+          <li><b>Không cài gì thì 3 thẻ đầu tiên trên tay là ngẫu nhiên.</b> Vì vậy người chơi raid hay thoát ra vào lại tới khi được thẻ đúng.</li>
+          <li><b>Cài thẻ mở đầu</b> trong màn chọn đội (raid, drill…; không áp dụng cho PvP và cốt truyện chính). JP từ 27/5/2026 cài được <b>5 thẻ</b> (Unrestricted Battle 9). Bản Global của bạn có thể vẫn là 3.</li>
+          <li>Theo Game8: cài A B C D E thì <b>A, B, C có sẵn trên tay</b>, dùng xong mới tới D rồi E. Họ cũng nhắc là thứ tự thẻ mở đầu <b>phụ thuộc vị trí xếp đội</b>. Đây là cách hiểu của họ, chưa phải thông báo chính thức.</li>
+          <li><b>Thẻ đã lên tay thì bấm thẻ nào trước cũng được</b>, miễn đủ cost.</li>
+        </ul>
+        <ul class="mx" style="margin:0">
+          <li class="must"><span class="lab">Quy tắc</span>Xếp thẻ mở đầu theo thứ tự: <b>① debuff boss</b> (giảm DEF: Kanna (Swimsuit), Mine) → <b>② buff lên DPS</b> (Kisaki, Aru (Dress), Hoshino (Swimsuit), Hare (Camp), Fuuka (New Year) giảm cost cho DPS) → <b>③ EX của DPS</b> → <b>④ thẻ chép EX</b> (Rio) ngay sau EX của DPS.</li>
+          <li class="warn"><span class="lab">Cẩn thận</span>Buff có thời hạn. Đừng tung buff quá sớm khi chưa đủ cost cho EX của DPS ngay sau đó.</li>
+          <li class="tip"><span class="lab">Mẹo</span>Thử thứ tự thẻ và chỗ đứng ở <b>chế độ luyện tập (không tốn vé)</b> trước khi đánh thật. Nếu Global chỉ cài được 3 thẻ, bỏ qua thẻ thứ 4–5 (số viền nét đứt) trong gợi ý bên dưới.</li>
+        </ul>
+      </div>
+      <div class="note">Thứ tự "Thẻ mở đầu gợi ý" ở từng boss là mình suy ra theo quy tắc trên và vai trò của từng học sinh, <b>không phải timeline (TL) có sẵn</b>. Muốn leo hạng cao thì làm theo TL top của mùa đó. Nguồn: <a href="https://x.com/BlueArchive_kg2/status/2059154172373836095" target="_blank" rel="noopener">Game8 (X, 26/5/2026)</a>, <a href="https://game8.jp/blue-archive/642762" target="_blank" rel="noopener">Game8: cách xếp đội hình</a>.</div>
+    </div>
+
+    <div class="card">
+      <h3>15 boss: chọn 1 boss để xem cơ chế, khắc hệ và đội hình</h3>
+      <p class="sub" style="color:var(--muted);font-size:13px;margin-bottom:6px">Mỗi trang hiện 1 boss: bên trái là từng skill và cách xử lý, bên phải là khắc hệ hai chiều, diễn biến trận, vai trò từng học sinh và checklist. Bấm tên boss hoặc dùng nút Boss trước / Boss sau.</p>
+      <p class="sub" style="color:var(--muted);font-size:13px;margin-bottom:10px">Mỗi thẻ boss liệt kê từng skill theo tên gốc (EN · JP): skill đó làm gì, số liệu theo độ khó, và <b>cách xử lý</b>. Chữ tô đậm là chỗ cần chú ý. Chip viền nét đứt là học sinh bạn chưa có, cần mượn của bạn bè hoặc club. Số liệu skill lấy từ Blue Archive Wiki (bản Total Assault); giáp, đội mẫu và độ khó theo Kamigame (10/11/2026) và Game8. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p>
+      <div class="legend3"><span class="must"><b>BẮT BUỘC</b>: làm sai là gần như thua</span><span class="warn"><b>CẨN THẬN</b>: bẫy dễ dính</span><span class="tip"><b>MẸO</b>: tăng điểm, tối ưu</span></div>
+      <div class="filters" id="bf">
+        <button class="on" data-a="all">Tất cả</button>
+        <button data-a="light">Giáp Light</button>
+        <button data-a="heavy">Giáp Heavy</button>
+        <button data-a="special">Giáp Special</button>
+        <button data-a="elastic">Giáp Elastic</button>
+      </div>
+      <div class="bsel" id="bsel"></div>
+      <div id="bosses"></div>
+      <div class="bnav"><button id="bprev">← Boss trước</button><span id="bcnt"></span><button id="bnext">Boss sau →</button></div>
+      <div class="note">Theo mollulog, sắp tới là Grand Assault Binah (1/12, ngoài trời, giáp Light / Heavy / Elastic) và Total Assault Perorodzilla (15/12, trong nhà, giáp Special). Lịch có thể lệch theo server. Riêng Tiphareth (FRR): Game8 chọn Nozomi là DPS Sonic chí mạng tốt nhất.</div>
+    </div>
+    <!-- the PvP and Map / Mission / Hard cards that sat here were removed (copy in _old/boss_pvp_map_cards.html) -->
+  </section>
+
+  </div>
+</div>
+
+<!-- the "JP · KR · Global" screen was removed (copy in _old/servers_screen.html); its sources list + footer now close the Học sinh screen -->
+
+<!-- Joint Firing Drill guide: opened from the lobby card, no student on duty (full-width panel), 4 tabs. The first one ("Mùa này")
+     shows the running season's rules + the suggested team at once; it, the types and rewards tabs and the season line are filled
+     by JS from the JFD schedule; the room picture follows the season's terrain (data-g). -->
+<div class="screen" id="s-jfd" data-title="Joint Firing Drill" data-cast="jfd">
+  <aside class="cast"></aside>
+  <div class="pane">
+  <!-- the game's exercise select screen: city map + location cards (js jfdMap, css "JFD MAP") -->
+  <div class="jmap" id="jfdMap"></div>
+  <!-- hidden for now (owner 04/12: "tạm thời bỏ", rethinking it); js still fills it, remove "hidden" to bring it back -->
+  <section class="block" id="jfd" hidden>
+    <div class="sec-head"><div class="sec-num">J</div><div><h2>Joint Firing Drill · cho người mới</h2><p id="jfdCd"></p></div></div>
+    <div class="ttabs" id="jfdTabs" role="tablist"><button type="button" role="tab" data-p="s" class="on">Mùa này</button><button type="button" role="tab" data-p="a">Cách chơi</button><button type="button" role="tab" data-p="b">Kiểu đề</button><button type="button" role="tab" data-p="d">Thưởng</button></div>
+    <div class="jp" data-p="s"><div id="jfdNow"></div><div id="jfdTeam"></div></div>
+    <div class="jp" data-p="a" hidden><div class="jgrid">
+      <div class="jk"><h4>🔓 Mở khóa</h4><p>Xong <b>Mission 5 Act 3</b> (Chương 5, màn 3) là vào được. Mỗi đợt mở <b>1 tuần</b>, giữa các đợt có vài tuần nghỉ.</p></div>
+      <div class="jk"><h4>🎫 Vé</h4><p>Mỗi ngày nhận <b>3 vé</b> lúc reset server; vé chưa dùng được giữ lại, tối đa <b>6 vé</b>. Chạy thử (nút xanh) <b>không tốn vé</b>.</p></div>
+      <div class="jk"><h4>📶 Chọn độ khó</h4><p>Có <b>4 phase</b> (địch Lv 25 · 40 · 65 · 78). Phase cao điểm cao hơn nhưng có thêm luật đặc biệt. Mẹo: chạy thử phase định đánh trước để xem đội có kịp giờ không.</p></div>
+      <div class="jk"><h4>👥 3 màn, 3 đội riêng</h4><p>Một lượt gồm <b>3 màn</b>, mỗi màn một đội. Học sinh đã ra trận ở màn trước <b>không dùng lại</b> được trong cùng lượt, nên cần đủ người cho 3 đội. Đánh thua thì học sinh vẫn dùng lại được.</p></div>
+      <div class="jk"><h4>⏱ Tính điểm</h4><p>Điểm mỗi màn theo <b>thời gian còn lại</b> và độ khó; cộng 3 màn thành tổng điểm. Điểm càng cao, càng nhiều coin.</p></div>
+      <div class="jk"><h4>🤝 Mượn &amp; quét</h4><p>Mượn học sinh của bạn trong club như ở raid. Đánh xong 1 lượt, các vé còn lại dùng để <b>quét</b> (sweep) mà không cần đánh lại.</p></div>
+    </div></div>
+    <div class="jp" data-p="b" hidden><div class="jgrid" id="jfdType"></div></div>
+    <div class="jp" data-p="d" hidden><div id="jfdRw"></div></div>
+    <p class="lnote">Nguồn: <a href="https://bluearchive.wiki/wiki/Joint_Firing_Drill" target="_blank" rel="noopener">Blue Archive Wiki · Joint Firing Drill</a> (luật, lịch Global, mốc thưởng), <a href="https://bluearchive.fandom.com/wiki/Joint_Firepower_Exercise" target="_blank" rel="noopener">Fandom · Joint Firepower Exercise</a> (mở khóa, cấp địch), bảng địa hình ở <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki · Characters</a> (đọc 24/11/2026).</p>
+  </section>
+  </div>
+</div>
+
+</main>
+
+<div class="gm" id="gm"><div class="gbox" role="dialog" aria-modal="true" data-t="info">
+  <div class="gl"><img class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
+    <div class="gid"><span class="pin">Hồ sơ học sinh</span><h4 id="gmt"></h4><div class="gstar" id="gstar"></div></div></div>
+  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Thông tin cơ bản</button><button type="button" data-t="grow">Kỹ năng &amp; trang bị</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
+  <div class="gpane"><div id="gmb"></div>
+  <p class="gsrc"><b>Cách đọc:</b> nâng theo số thứ tự 1 → 2 → 3…, mỗi dòng ghi cấp cần đạt. Skill: EX tối đa Lv5, BS/ES/SS tối đa Lv10. Mức <b>Lv7</b> là điểm dừng trước khi cần sách bậc cao; <b>Lv10</b> cần Secret Note. Từ UE 2★, ES nâng thành <b>ES+</b>. Trang bị tính theo bậc T1–T10.<br>
+  Mức ưu tiên lấy từ <a href="https://game8.jp/blue-archive/669424" target="_blank" rel="noopener">Game8: スキルと装備強化優先度の早見表</a>; mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8. Tác dụng trang bị: <a href="https://bluearchive.wiki/wiki/Equipment" target="_blank" rel="noopener">Blue Archive Wiki</a>.</p>
+  </div></div>
+</div></div>
+
+<button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
+<div class="hpop" id="hpop" role="dialog" aria-label="Hướng dẫn"><h4 id="hpopT"></h4><ul id="hpopB"></ul></div>
+<button class="hud-tg" id="hudTg" type="button" aria-label="Ẩn các ô chức năng để ngắm học sinh" title="Ẩn / hiện các ô chức năng">›</button>
+
+<!-- phone turned sideways: covers the page and asks to turn back (css/ui.css "ROTATE BLOCK") -->
+<div id="rot" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><line x1="29" y1="50" x2="35" y2="50"/></svg><b>Xoay dọc điện thoại nhé</b><small>Schale Report chỉ hỗ trợ màn hình dọc trên điện thoại.</small></div>
+
+<!-- daily schedule / banners written by GitHub Actions; no ?v key because the file changes on its own (site still works without it) -->
+<script src="data/live.js"></script>
+<!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
+<script src="data/tier.js"></script>
+<script src="js/app.js?v=20261128-phone-nozoom-1-nolobbyfade-tkgo-5-cherinohs-2-cheek-2-bossjump-1-eli-1-growab-2-tier1130-4-live-2-manami-2-opti6-cab2-frr6-bgm2-sdbic2-bgm6-jfdbg1-tapop4-sync2-avo1-rbg3-bgm8-rol1-bdg1-sf2-aud1-aud3-zg1-sht3-aud3b-tier1-fav2-cr1-hlp1-form1-esc2-lk1-rbh1-spn1-jfo1-jmap4-apcd1-icf1-chi8-pos1-all1-rst1-lic1-nz2-alt1"></script>
+<script src="js/icons.js?v=20261203-jfd1-icf1"></script>
+<script src="js/compact.js?v=20261201-frr2-aud3c"></script>
+<script src="js/a11y.js?v=202611281405"></script>
+<script src="js/bossfit.js?v=20261202-frr1-aud3c-pA2"></script>
+</body>
+</html>
