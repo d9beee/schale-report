@@ -1508,21 +1508,35 @@ function renderBan(){const now=new Date();banPrune(now);
 // Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
 // cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
 // ===== Pyroxene forecast (pyro3): floating icon in #banners opens the shared #apop popup
+// pyro9: the balance box lives here now (moved out of the investment calculator); it reuses the old
+// ba_pyr key so a balance typed there carries over, and each banner row adds cum on top of it.
 function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
+ const saved=LS.get('ba_pyr','');
  const rows=P.weeks.filter(w=>w.b).slice(0,10).map((w,i)=>
   `<div class="bl ls${i===0?' next':''}" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
    <span class="lrw"><b>${w.b}</b></span>
    <span class="ld">${dd(new Date(w.s))} → ${dd(new Date(w.e))} · +${fn(w.inc)} tuần này</span>
-   <span class="ld">≈ <span class="pcum">${fn(w.cum)}</span> cộng dồn</span></div>`).join('');
+   <span class="ld pyro-tot" data-cum="${w.cum}"></span></div>`).join('');
  // Pyroxene per event (breakdown columns that are 0 for every event are dropped).
  // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
  const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
  const evT=`<div class="tbl-wrap"><table><thead><tr><th>Event</th><th>Tổng</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${P.events.map(e=>`<tr><td class="evn">${e.n}</td><td class="evt"><b>${fn(e.tot)}</b></td>${cols.map(c=>e[c[0]]?`<td data-l="${c[1]}">${fn(e[c[0]])}</td>`:`<td class="z">—</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  apOpen(`<div class="pyrow"><div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-pyroxene.png" alt=""><div><small>Pyroxene · dự đoán theo lịch JP</small><h4 id="apT">Banner sau sẽ có bao nhiêu Pyroxene?</h4></div></div>
   <p class="apq">Ước tính thu thêm từ hôm nay, cộng dồn nếu không chiêu mộ gì. <span>Cập nhật: ${P.u.split('-').reverse().join('/')}</span></p>
+  <div class="pyro-bal"><label for="pyroBal">Pyroxene đang có</label>
+   <span class="pyro-bal-in"><img src="Icons/badge/rp-pyroxene.png" alt=""><input id="pyroBal" type="number" min="0" step="1" inputmode="numeric" placeholder="ví dụ 24000" value="${saved}"></span>
+   <span class="pyro-bal-sum" role="status"></span></div>
   <div class="lsched"><div class="lsg">${rows}</div></div>
   <h5 class="aph5"><img class="pyro-ev-ic" src="Icons/badge/rp-event.png" alt=""> Pyroxene theo event</h5>${evT}
-  <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p></div>`,from);}
+  <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p></div>`,from);
+ const inp=document.getElementById('pyroBal'),sum=document.querySelector('#apop .pyro-bal-sum'),tots=[...document.querySelectorAll('#apop .pyro-tot')];
+ const upd=()=>{const has=inp.value.trim()!=='',bal=Math.max(0,Math.floor(+inp.value||0));LS.set('ba_pyr',has?bal:'');
+  tots.forEach(el=>{const cum=+el.dataset.cum,tot=bal+cum;
+   el.innerHTML=has?`≈ <span class="pcum">${fn(tot)}</span> nếu không tiêu · ${fn(Math.floor(tot/120))} lượt${tot>=24000?' · đủ mốc 24.000':''}`
+    :`≈ <span class="pcum">+${fn(cum)}</span> cộng dồn thu thêm`;});
+  sum.innerHTML=has?`Hiện tại <b>${fn(bal)}</b> = <b>${fn(Math.floor(bal/120))}</b> lượt quay (120/lượt)${bal>=24000?', đã đủ mốc chắc chắn 24.000':`, còn thiếu <b>${fn(24000-bal)}</b> tới mốc chắc chắn 24.000`}. Mỗi banner dưới đây đã cộng số này.`
+   :'Nhập số đang có, mỗi banner dưới đây sẽ cộng dồn thêm nếu không tiêu. Trang tự lưu trên trình duyệt này.';};
+ inp.addEventListener('input',upd);upd();}
 const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn){pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
  /* pyro7: on phones the button moves out of #banners to #s-banner so CSS can pin it fixed under the topbar */
  const mqP=window.matchMedia('(max-width:900px)'),banSec=document.getElementById('s-banner'),banFrame=document.getElementById('banners');
@@ -3161,16 +3175,16 @@ function planFor(eli){let left=eli,blocked=false;
   if(!blocked&&left>=cost){left-=cost;return {n,t,why,st:'ok',cost};}
   const short=blocked?0:cost-left;blocked=true;return {n,t,why,st:short?'short':'wait',cost,short};});
  return {rows,left};}
-const eliIn=document.getElementById('eli'),pyrIn=document.getElementById('pyr');
-eliIn.value=LS.get('ba_eli',RBASE==='empty'?0:2595);pyrIn.value=LS.get('ba_pyr','');
+const eliIn=document.getElementById('eli');
+eliIn.value=LS.get('ba_eli',RBASE==='empty'?0:2595);
 // raising a UE level spends Eligma: ask how much was used (default = the plan's max; less if the student's own shards
 // covered part of it) and take it off the saved stock before the page reloads. false = the player cancelled
 const spendEli=(n,t)=>{const cur=OWN[n]||0;if(t<=cur)return true;const max=CUM[t]-CUM[cur];
  const a=prompt(`${n} lên UE ${t}★: bạn đã dùng bao nhiêu Eligma?\nTối đa ${fmt(max)}; ít hơn nếu đã có sẵn mảnh của em ấy. Nhập 0 nếu không muốn trừ.`,max);
  if(a===null)return false;const used=+String(a).replace(/\D/g,'')||0;
  LS.set('ba_eli',Math.max(0,(+eliIn.value||0)-used));return true;};
-function renderCalc(){const eli=Math.max(0,+eliIn.value||0),pyr=Math.max(0,+pyrIn.value||0),p=planFor(eli);
- LS.set('ba_eli',eli);LS.set('ba_pyr',pyrIn.value===''?'':pyr);
+function renderCalc(){const eli=Math.max(0,+eliIn.value||0),p=planFor(eli);
+ LS.set('ba_eli',eli);
  // steps already in the roster leave the numbered list; one line under it still names them
  const todo=p.rows.filter(r=>r.st!=='done'),fin=p.rows.filter(r=>r.st==='done');
  document.getElementById('cplan').innerHTML=(todo.length?todo.map((r,i)=>`<div class="calc-row ${r.st}"><span class="i">${i+1}</span>
@@ -3181,11 +3195,8 @@ function renderCalc(){const eli=Math.max(0,+eliIn.value||0),pyr=Math.max(0,+pyrI
  document.getElementById('csum').innerHTML=`Với <b>${fmt(eli)}</b> Eligma: nâng được <b>${nOk}</b> bước, còn dư <b>${fmt(p.left)}</b>.`;
  document.getElementById('m3').textContent=fmt(eli);document.getElementById('rEli').textContent=fmt(eli);
  document.getElementById('m3s').textContent=nOk?`đủ cho ${nOk} bước ở mục ②, dư khoảng ${fmt(p.left)}`:'chưa đủ cho bước kế tiếp ở mục ②';
- const pulls=Math.floor(pyr/120),nx=BAN.flatMap(x=>x.E>=new Date()?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x.S]):[])[0];
- document.getElementById('cpyro').innerHTML=pyrIn.value===''?'Nhập pyroxene để xem bạn quay được bao nhiêu lượt.':
-  `${fmt(pyr)} pyroxene = <b>${pulls}</b> lượt quay (120/lượt). Mốc chắc chắn có học sinh là 200 lượt (24.000 pyroxene)${pulls>=200?': bạn đã đủ':`: còn thiếu ${fmt(24000-pyr)}`}.${nx?` Banner nên quay tiếp theo: <b>${nx[0]}</b> (${dshort(nx[1])}).`:''}`;
  if(typeof renderTasks==='function')renderTasks();}
-eliIn.addEventListener('input',renderCalc);pyrIn.addEventListener('input',renderCalc);
+eliIn.addEventListener('input',renderCalc);
 const storeOk=LS.set('ba_test',1);LS.del('ba_test');document.getElementById('cstore').textContent=storeOk?'':'(Trình duyệt này đang chặn lưu dữ liệu: thay đổi sẽ mất khi tải lại trang.)';
 document.getElementById('ureset').addEventListener('click',()=>{if(confirm('Xoá các mốc UE đã sửa trên máy này và quay về roster gốc?'))saveRoster({});});
 
@@ -3324,7 +3335,7 @@ function wrapStu(root){if(!root)return;const re=new RegExp(STUSRC,'gu'),hits=[];
 wrapStu(document.body);
 // parts that re-render: wrap again after each redraw
 const stuMO=new MutationObserver(ms=>ms.forEach(m=>wrapStu(m.target)));
-['bcard','bpick','cpyro','csum'].forEach(id=>{const el=document.getElementById(id);if(el)stuMO.observe(el,{childList:true});});
+['bcard','bpick','csum'].forEach(id=>{const el=document.getElementById(id);if(el)stuMO.observe(el,{childList:true});});
 
 // ===== game shell: one screen at a time (hash = screen or a section inside it), student + line on the left =====
 const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mình bắt đầu từ đâu?'],
@@ -4444,7 +4455,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const HELP={
   home:['Sảnh','Chạm học sinh trực ca: giữ ở đầu để xoa đầu, chạm má để chọc, giữ rồi kéo ở má để véo, kéo trên người để mắt nhìn theo, chạm người để nghe thoại.|Ban ngày là Arona, từ 18:00 đến 6:00 là Plana. Nút {thm} đổi giao diện sáng / tối.|Bấm một ô để vào màn đó. Nút › ở cạnh phải ẩn toàn bộ ô để ngắm học sinh.|Thanh trên cùng: 💠 Eligma và ⚔️ TA bấm vào là nhảy tới đúng mục. 🏠 luôn đưa bạn về sảnh.'],
   's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
-  's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
+  's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Bấm viên Pyroxene ở góc khung để xem dự báo: nhập số Pyroxene đang có, mỗi banner cộng dồn thêm nếu không tiêu.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
   's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
@@ -5077,7 +5088,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   <div class="inv-bar"><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span>${l}</span></button>`).join('')}</div>
    <div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}>${l}</button>`).join('')}</div></div>
   <p class="inv-note"></p><div class="inv-list"></div><p class="inv-done"></p></div>
- <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Pyroxene</summary></details>`;
+ <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Eligma</summary></details>`;
  host.parentNode.insertBefore(sec,host);
  const more=sec.querySelector('.inv-more');more.append(host);{const st=document.getElementById('steps');if(st)more.append(st);}
  // inv3 (owner): the screen always opens at the TOP (the Kế hoạch Đầu tư box) and "Xem thêm" stays CLOSED until the visitor taps it.

@@ -607,7 +607,7 @@ html,body{overflow-x:clip}
  #ue .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--s2) var(--s4)}
  .screen.on:not(#home)>.pane{min-height:calc(100vh - var(--tb));min-height:calc(100dvh - var(--tb));display:flex;flex-direction:column;padding-bottom:18px}
  .screen.on:not(#home)>.pane>.block:last-child{flex:1 0 auto}
-}}
+}
 /* desktop TA/GA: nothing is cut; the two boss cards are ALWAYS the same height (open or closed "Xem nhanh": the other card
    stretches to match, its button stays at the bottom), season list = 4 even columns */
 @media (min-width:901px){
@@ -2165,6 +2165,31 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 #apop .pyrow .ls{background:var(--paper)}
 #apop .pyrow .ld{color:var(--ink);opacity:.85;font-weight:600}
 #apop .pyrow .ls.next{background:var(--sky-soft);border-left-color:#ffd84a}
+
+/* ===== pyro9: balance box in the Pyroxene popup; each banner row totals balance + cum ===== */
+#apop .pyrow{--sky-ink:#0b6bcb;--focus:#0b5ed7;--ph:#66758a}
+html[data-theme=dark] #apop .pyrow{--sky-ink:#b6a8ff;--focus:#cfc8ff;--ph:#8e94b8}
+#apop .pyrow .pcum{color:var(--sky-ink)}
+#apop .pyro-bal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s3);
+ padding:10px var(--s3);border-radius:var(--r-md);background:var(--sky-soft)}
+#apop .pyro-bal label{font-size:var(--fs-sm);font-weight:800;color:var(--ink)}
+#apop .pyro-bal-in{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;box-sizing:border-box;
+ border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper)}
+#apop .pyro-bal-in:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+#apop .pyro-bal-in img{width:24px;height:24px;flex:none;object-fit:contain}
+#apop .pyro-bal-in input{width:132px;border:0;padding:0;background:transparent;color:var(--ink);
+ font:inherit;font-size:16px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#apop .pyro-bal-in input:focus{outline:none}
+#apop .pyro-bal-in input{appearance:textfield;-moz-appearance:textfield}
+#apop .pyro-bal-in input::-webkit-outer-spin-button,#apop .pyro-bal-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#apop .pyro-bal-in input::placeholder{color:var(--ph);font-weight:600}
+#apop .pyro-bal-sum{flex:1 1 280px;font-size:var(--fs-sm);line-height:1.5;color:var(--muted-on-glass)}
+#apop .pyro-bal-sum b{color:var(--sky-ink);font-variant-numeric:tabular-nums}
+@media (max-width:900px){
+ #apop .pyro-bal-in{flex:1 1 180px}
+ #apop .pyro-bal-in input{width:100%;min-width:0}
+ #apop .pyro-bal-sum{flex-basis:100%}
+}
 /* ===== stu3: STRIKER / SPECIAL pill in the student popup header takes the card colours ===== */
 .gstar .slot.st,.gstar .slot.sp{color:#fff;font-weight:800;border-color:transparent;border-radius:var(--r-pill);padding:1px 8px;line-height:1.6}
 .gstar .slot.st{background:#BB302E}
@@ -2523,7 +2548,6 @@ html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246
 .scn-cal.zoom .scn-box span{font-size:7px}
 
 .scn-cal{overflow:hidden}
-}}
 /* new1 (11/12/2026): newbie roadmap screen + lobby corner cluster. DESIGN: fs scale only, skewed CTA,
    explicit colors on every new control, glass formula, interactive bits inside .cast get pointer-events. */
 #s-new .nw-steps{display:grid;gap:10px}

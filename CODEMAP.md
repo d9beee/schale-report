@@ -103,6 +103,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | **Màn Roster** (sửa, lưu, xuất/nhập file) | `===== ROSTER screen (#roster)` |
 | Số liệu trang đầu + "điểm dừng" theo roster | `===== metrics + stop lanes` |
 | Banner: vẽ tuần, chọn tuần | `function renderBan` · `function curBan` |
+| Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |
 | Đổi sáng / tối | `===== theme toggle` |
@@ -129,6 +130,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | `ba_ue` | mốc UE đã sửa | popup, Nhiệm vụ, Roster |
 | `ba_roster` | có/chưa có, sao, Lv, skill (chỉ phần khác mặc định) | Roster |
 | `ba_theme` | sáng / tối | nút sáng/tối |
+| `ba_pyr` | Pyroxene đang có (ô nhập trong popup dự báo Banner) | popup Pyroxene (`pyroPop`) |
 | (nhiệm vụ đã tích) | xem `tkGet` | Nhiệm vụ |
 
 ## 6. Thư mục ảnh
