@@ -1184,8 +1184,8 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
    Two states only: resting = light glass with navy text (dark: faint white glass, light text); chosen = navy (dark: Plana purple).
    Lemon yellow stays for the one main action ".go" (open / go there). Tabs that sit in a track (Tier list, student sheet) are
    34px inside a 3px track = 40px. Icon-only filters (role / position / ammo / armor) keep their bare game icon. */
-:root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:var(--navy)}
-html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#8b7cf6}
+:root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:#0b6bcb} /* chosen = Arona blue (set4) */
+html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#6b5ce6} /* chosen = Plana purple, white text 4.89:1 */
 /* size + text */
 :is(.go,.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.uchips button){
  font:inherit;font-size:13.5px!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
@@ -2641,7 +2641,3 @@ html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
  .topbar .tb-home{display:none} /* Dock already has Sảnh; room for the gear */
 }
 
-/* settings selected tab = cast colour (set3): Arona blue in light, Plana purple in dark.
-   Shades darkened one step so white bold text stays >=4.5:1 (#0b6bcb 5.28:1, #6b5ce6 4.89:1). */
-#setPop .settabs button.on{background:#0b6bcb!important;border-color:#0b6bcb!important}
-html[data-theme=dark] #setPop .settabs button.on{background:#6b5ce6!important;border-color:#6b5ce6!important}
