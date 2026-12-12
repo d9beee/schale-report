@@ -2,6 +2,29 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 12/12/2026 · ux1: sửa audit UI/UX một gói (cộng dồn trên fil13, thay thế fil13)
+- Rãnh tab chọn-một về đúng chuẩn DESIGN §6: cao 40px (`--trk-h`), tab con 34px (`--trk-tab`) + đệm 3px (`--trk-pad`), bo rãnh `--r-md` 14px (`--trk-r`), chữ 13.5px. **Một khối CSS duy nhất** trong BUTTONS & TABS giữ mọi rãnh (Tier, sheet học sinh, Sức mạnh/Mức sử dụng, PvP, Người mới, tuần banner, Đầu tư, boss/giáp mức sử dụng, `#bf`, `#rfil`); đã gỡ các rule rãnh copy riêng ở pvp1/new11/new12/new13/fil13 — **bẫy: đừng copy rule rãnh sang màn mới, thêm selector vào khối chung**.
+- Tab Tier một hàng cuộn ngang ẩn thanh cuộn ở 430/412 (trước quấn 2 hàng cao 86px, sau 40px, scrollWidth 390 > clientWidth 356/338); `#bf`/`#rfil` vào rãnh liền mạch; dải icon boss nút 40px icon 34px (vẫn nhận diện được trong ảnh nghiệm thu). `#uarm` không hiện với dữ liệu usage hiện tại (không boss GA nào có hơn 1 loại giáp) nhưng cùng selector khối chung, computed style đúng 14px/nowrap.
+- STRIKER/SPECIAL đổi sắc độ theo nền viên (giữ đảo trắng↔đen fil7, không viền `--sky`): nền trắng `#b3121f`/`#0b6bcb`, nền tối `#ff8a94`/`#8ecbff`; đo thật cả 20 viên lọc × sáng/tối × 430/412 không viên nào dưới 4.5:1 (STRIKER chọn 6.71 sáng/6.95 tối, SPECIAL chưa chọn 5.28 sáng/8.74 tối). Vị trí giữ chỉ chữ FRONT/MIDDLE/BACK (fil2). DESIGN §6/§7 đã cập nhật theo hai chốt này để audit sau không báo lỗi giả.
+- Vùng bấm 44px bằng pseudo-element (không phóng icon): `#gmx` 32→44, `.pvinfo` 30→44, `.bxar` 36→44, `.bxq` 22→44. Cỡ chữ lẻ trong bảng audit về token; bo 10/12/16px về `--r-md`; badge dock chữ 11.5px, badge 20px (không tràn, xem ảnh Học sinh).
+- Kiểm chứng Chromium headless shell 430×932 + 412×915, sáng/tối + desktop 1440: mọi rãnh đo được cao 40/tab 34/chữ 13.5/bo 14. WebKit trên VM thiếu lib hệ thống, không chạy được — iPhone Safari thật chờ Sensei (nhất là cuộn ngang Tier, `backdrop-filter`, `100dvh`). Khóa cache `d=20261212-ux1` (ui.css).
+
+## 12/12/2026 · fil1: bộ lọc Học sinh viên bo tròn kiểu SchaleDB
+- Sensei duyệt canvas phương án A: viên nền tối bo tròn, icon kèm chữ đậm, chọn = viền sky. Thêm nhãn chữ cho vai trò (Tank/Dealer/Healer/Support/T.S.) và vị trí (FRONT/MIDDLE/BACK), trước đây chỉ icon. Ngoại lệ bo tròn đã ghi vào DESIGN §6. Khóa cache `d=20261212-fil1`, đuôi `-fil1`.
+
+## 12/12/2026 · new11: gói gộp lỗi Sensei gom sáng 12/12
+- Nền mục Người mới: `BG/BG_CS_PR_06.webp` (Sensei thêm file, nhớ push kèm). Nút info Người mới có nội dung riêng (trước dính nội dung Sảnh vì thiếu khóa `s-new` trong HELP).
+- Câu reroll: ưu tiên Aru (đầu game giáp đỏ), kế Iori, đủ DPS mới lấy Ako/Iroha, Hibiki khi thiếu diện rộng Mystic; Aru + Shun một lượt x10 là tốt, không reset săn hoàn hảo.
+- Changelog mở từ cụm icon: neo hiệu ứng vào đúng icon loa (`window.__clogAnchor`), không hoán đổi hòm thư/loa nữa nên hết mở sai vị trí Góp ý và hết dịch cụm icon sau khi đóng.
+- Tab giai đoạn Người mới đồng bộ chuẩn PvP (DESIGN §6): rãnh nghiêng -12°, tab bo 6px, chọn = navy `--btn-on`. Banner/UE/boss đã dùng hệ nút chung sẵn.
+- Gồm cả new9/new10 (ẩn icon khi đủ 15/15, icon 40px cột 88px, hạn vé Fest tự đổi chữ). Khóa cache `d=20261212-new12`, đuôi `-new9-new10-new11-new12`. new12: rãnh tab liền mạch chuẩn PvP cho tuần banner, tab Đầu tư, chọn boss; quy tắc đã ghi vào DESIGN §6.
+
+## 12/12/2026 · new9: ẩn mục Người mới khi xong 3 tab + thu nhỏ cụm icon + sửa hạn vé Fest
+- Tích đủ 15/15 bước (7+4+4, khóa `ba_new_done`) thì icon sách Người mới ẩn khỏi cụm góc sảnh, nhãn mũi tên còn "Changelog"; bỏ tích bất kỳ bước nào icon hiện lại ngay (`window.__nwSync`). Lối vào phụ: hash `#s-new` vẫn mở được.
+- Cụm icon Góp ý/Changelog/Người mới thu nhỏ 52px xuống 40px cùng cỡ icon thanh bar, cột 88px (new10: cột 52px làm nhãn Changelog/Người mới chồng nhau), mũi tên 40px, giữ nhãn dưới icon.
+- Bước vé Fest: sau 08:59 15/12/2026 chữ tự đổi thành đã hết hạn, giữ nguyên vị trí/khóa tích (trước đây comment hứa tự ẩn nhưng code không có).
+- Khóa cache `d=20261212-new10`, đuôi `-new9-new10`. Kiểm chứng Chromium 430x932: chưa đủ bước icon hiện, đủ 15/15 icon ẩn, ảnh icon 40px.
+
 ## 12/12/2026 · voice1: màn hình đăng nhập voice line "Blue Archive"
 - Sensei chốt đêm 11/12: chạm lần đầu có delay như load game, voice line chạy hết mới vào sảnh, giữ trạng thái chạm mới vào tới khi có phản hồi mới. Tải 283/286 file Title từ bluearchive.wiki Category:Characters_audio (thiếu Eimi (Casual), Kotori (Casual), Serina (Nurse)), tổng ~5 MB, để ở `Voice/title/`, danh sách `data/voice-title.js` (`window.TITLE_VOICE`).
 - Luồng: boot load Spine xong thì logo Schale ngừng quay, hiện "Chạm để vào"; chạm phát random 1 câu "Blue Archive", Arona/Plana mute trong lúc chờ (`window.__lobbyMute`, Audio wrapper trong app.js tôn trọng với `Spine/game/voice/`), câu chạy hết/lỗi/6 giây thì vào sảnh và unmute. Deep link không qua cổng. Khóa cache `d=20261212-voice2`, đuôi `-voice1-voice2`. voice2: BGM cũng giữ im (`__bgmHold`) suốt loading + lúc chạm phát voice line, vào sảnh mới fade nhạc lên; không thả hold nếu cổng điều khoản đang mở.

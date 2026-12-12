@@ -1,6 +1,6 @@
 # DESIGN · Ngôn ngữ thiết kế Schale Report
 
-Cập nhật: 10/12/2026. **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
+Cập nhật: 12/12/2026 (ux1). **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
 Quy tắc ở đây thắng thói quen riêng. Muốn đổi quy tắc: hỏi người dùng trước, rồi sửa file này.
 
 Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
@@ -97,12 +97,13 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 - **Nghiêng −12°** (`--skw`, `transform:skewX`) + bo **6px**: `.go`, `.rf`, tab, nút lọc, nút chọn boss, nhãn trạng thái.
 - **Chỉ nút điều khiển chung mới tròn:** Back, Home, sáng / tối, icon info, BGM, nút × đóng popup.
-- **Kích thước:** cao **40px**, chữ 13.5px đậm 800. Tab trong rãnh: 34px + rãnh 3px = 40px.
+- **Rãnh tab liền mạch (Sensei chốt 12/12/2026, mẫu chuẩn PvP `.pvtabs`):** mọi hàng tab **chỉ chọn một** (giai đoạn, tuần banner, UE/Skill/Gear, boss, tier, PvP, loại boss `#bf`, lọc Roster `#rfil`) nằm trong **một khung nền kính liên tục** nghiêng −12°, không bị khoảng trống cắt quãng. Tab bên trong không viền riêng, không thẻ rời; chỉ tab đang chọn mới có mảng `--btn-on` nổi trong rãnh. Thẻ nghiêng rời cách nhau bằng gap là sai chuẩn, dù từng tab đúng nghiêng/bo góc. **Một khối CSS duy nhất** (khối BUTTONS & TABS trong `css/ui.css`) giữ hình học mọi rãnh — không copy rule rãnh sang từng màn, không chồng lớp đè.
+- **Kích thước (ép đúng chuẩn, ux1 12/12/2026):** rãnh cao **40px** (`--trk-h`), bo `--trk-r` = `--r-md` 14px, chữ 13.5px đậm 800. Tab trong rãnh: `--trk-tab` 34px + `--trk-pad` 3px trên/dưới = 40px, bo 6px. Hàng dài (Tier, tuần banner, chọn boss/giáp mức sử dụng) **một hàng cuộn ngang** ẩn thanh cuộn, tab `flex:none` — không quấn nhiều hàng, không ép vừa khít. Dải icon boss `.bsel` không phải tab chữ: nút 40×40px, icon 34px, không nghiêng.
 - **2 trạng thái:**
   - bình thường: kính sáng `--btn-bg`, chữ navy (tối: kính trắng 14%, chữ sáng)
   - đang chọn: `--btn-on` = navy (tối: tím Plana)
 - **Bấm:** `scale(.96)`. Nút chưa dùng được (ví dụ "Lưu" chưa sửa gì): xám, không có hiệu ứng bấm.
-- **Bộ lọc dạng icon** (role / vị trí / đạn / giáp): chỉ có icon, không khung; đang chọn thì có vòng quanh icon.
+- **Bộ lọc học sinh dạng viên bo tròn kiểu SchaleDB (Sensei chốt 12/12/2026, fil1→fil7):** icon kèm chữ đậm 800, **đang chọn đảo nền trắng↔đen theo theme** (sáng: chưa chọn nền trắng kính, chọn nền đen chữ trắng; tối: ngược lại) — viên đảo màu là đủ biết đang chọn, **không thêm viền `--sky`, không viền vòng quanh icon**. Icon role 32px tự đảo màu theo nền viên (nền sáng icon tối, nền tối icon trắng). STRIKER đỏ / SPECIAL xanh chọn sắc độ theo nền viên để mọi tổ hợp đạt ≥4.5:1 (nền trắng: `#b3121f`/`#0b6bcb`; nền tối `#23262e`: `#ff8a94`/`#8ecbff`). **Quy tắc phân biệt (Sensei chốt 12/12/2026): chọn một = tab nghiêng trong rãnh liền mạch; chọn nhiều = viên thuốc bo tròn.**
 - **Màu chữ nút khai tường minh:** mọi nút mới tự khai `color` (thường `--ink` hoặc `--btn-ink`). `.live button` trong `base.css` chỉ đặt font, không đặt màu — nút không khai màu sẽ lấy màu mặc định của trình duyệt, có máy là trắng trên nền trắng, mất chữ (bẫy pvp1, 10/12/2026: chip Meta mất tên học sinh trên Chrome của Sensei, môi trường kiểm chứng lại hiện đen nên không bắt được).
 - **Bo góc nút trong `.live`:** `base.css` có `.live button{border-radius:999px}` độ ưu tiên cao hơn một class đơn — nút/tab mới đặt trong `.live` mà khai bo góc bằng class đơn sẽ bị đè thành viên thuốc. Khai kèm scope id của màn (ví dụ `#s-pvp .pvtab{border-radius:6px}`) hoặc đưa vào danh sách hệ nút sẵn có trong `ui.css`. Kiểm chứng bằng computed style đối chiếu mẫu thật (`.ttabs`), không chỉ nhìn code.
 
@@ -111,7 +112,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Đạn / giáp (bộ SchaleDB, `Icons/game/Type_Attack.png`, `Type_Defense.png`):** hình cho biết **LOẠI** (kiếm = đạn, khiên = giáp), **màu nền tròn** cho biết **HỆ** (bảng mục 2).
   Cỡ: 24px thường · 40px bộ lọc · 26px góc thẻ học sinh · 22px cạnh tên boss · 18px trong lịch · 30px tiêu đề popup.
 - **Role (`Icons/game/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
-- **Vị trí:** tấm FRONT / MIDDLE / BACK của game, hình chữ nhật bo góc.
+- **Vị trí:** trong bộ lọc Học sinh chỉ chữ nghiêng đậm FRONT / MIDDLE / BACK như SchaleDB (Sensei chốt 12/12/2026, fil2 — không gắn icon `pos-*.png` vào viên lọc). Tấm vị trí của game vẫn dùng ở badge trong popup học sinh (`posIc`).
 - **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
 - **Không dùng icon / emoji mặc định trong UI.** Lục trong repo tìm icon thật trước; thiếu icon nào thì **báo người dùng thêm** file `rp-*` vào `Icons/badge/` (mọi file trong `badge/` bắt đầu bằng `rp-`). Icon mới phải thêm vào bảng `MAP` của `js/icons.js`.
 - **Icon phải tương phản được với nền ở cả hai theme.** Icon tông sáng (vd `rp-info.png`) đặt trên nền kính sáng sẽ chìm: ở theme sáng, nút chứa icon đó phải có **đĩa nền mờ + viền mảnh**, và **đĩa phải tương phản với chính glyph của icon** — `rp-info.png` là glyph trắng nên đĩa là navy mờ, đĩa trắng thì glyph vẫn chìm (chốt 10/12/2026, info3).

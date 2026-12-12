@@ -4410,6 +4410,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm thẻ để mở hồ sơ: thông tin cơ bản và thứ tự nâng kỹ năng, trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
+  's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],
   's-jfd':['Joint Firing Drill','Tab "Mùa này" mở sẵn: giáp, địa hình, luật từng phase của đợt đang mở và đội gợi ý ngay bên dưới. Các tab sau: Cách chơi, Kiểu đề, Thưởng.|Dòng dưới tiêu đề đếm giờ đợt đang mở (hoặc ngày mở đợt sau) theo giờ Việt Nam.|Đội gợi ý lọc từ roster của bạn: đúng hệ đạn khắc giáp địch và bậc địa hình S / A, 6 người mỗi nhóm, chỉ hiện khi có đợt đang mở.']};
  const cur=()=>{const s=document.querySelector('.screen.on');return s?s.id:'home';};
  // {thm} = the theme button's own moon / sun drawings (an emoji 🌙 / ☀ would be turned into the JFD terrain icons by icons.js)
@@ -4644,7 +4645,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  ls.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...ls.children].indexOf(b));});
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.32,.72,0,1)',DIM='rgba(15,40,70,.45)',CLR='rgba(15,40,70,0)';
  // the speaker's spot as a transform of the (centred) box: grow from / shrink into it
- const at=()=>{const r=btn.getBoundingClientRect(),q=B.getBoundingClientRect();
+ const at=()=>{const src=window.__clogAnchor||btn;const r=src.getBoundingClientRect(),q=B.getBoundingClientRect();
   return `translate(${Math.round(r.left+r.width/2-q.left-q.width/2)}px,${Math.round(r.top+r.height/2-q.top-q.height/2)}px) scale(.06)`;};
  let tm=0,busy=false;
  const open=()=>{if(box.classList.contains('on'))return;pick(0);box.classList.add('on');
@@ -4653,7 +4654,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   box.animate([{backgroundColor:CLR},{backgroundColor:DIM}],{duration:300});
   tm=setTimeout(()=>{box.classList.remove('intro');X.focus();},1500);};
  const close=()=>{if(!box.classList.contains('on')||busy)return;busy=true;clearTimeout(tm);
-  const end=()=>{box.classList.remove('on','intro');busy=false;try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
+  const end=()=>{box.classList.remove('on','intro');busy=false;const fromCluster=!!window.__clogAnchor;window.__clogAnchor=null;if(fromCluster){try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');return;}try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
   if(calm())return end();
   const o={duration:220,easing:'ease-in',fill:'forwards'},a=B.animate([{transform:'none',opacity:1},{transform:at(),opacity:0}],o);
   box.animate([{backgroundColor:DIM},{backgroundColor:CLR}],o);
@@ -5148,8 +5149,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // stays as history but the deadline line hides itself).
 {const NW=[
  {n:'Mới bắt đầu',steps:[
-  ['Quay lại lượt hướng dẫn, giữ Shun','Lượt quay x10 hướng dẫn được quay lại tối đa 10 lần và giữ kết quả tốt nhất. Trong 17 học sinh ra mắt, Shun đáng giữ nhất: buff cost đầu trận, lõi PvP, không farm được. Có Shun, hoặc một trong Shun/Aru/Iori, là bắt đầu chơi được — đừng reset tài khoản săn đội hình hoàn hảo.',''],
-  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn','Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. Roster trống: Hanako (Swimsuit) gánh cày ải và AoE, hoặc Rio dùng ngon ngay ở 3 sao. Đã có đội cơ bản hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu — Nagisa (Swimsuit) đứng hạng 1 mức sử dụng raid JP. Muốn quân bài hiếm dài hạn: Aris (Armed) hoặc Kei, khoảng tháng 11/2027 mới rerun. Tránh Wakamo, Shiroko*Terror, Mika (Swimsuit): ít đất raid hoặc tốn UE. Chọn trùng lấy 50 Eligma + 100 Eleph chỉ đáng khi đã có đủ các em trụ cột.',''],
+  ['Quay lại lượt hướng dẫn, giữ Shun','Lượt quay x10 hướng dẫn được quay lại tối đa 10 lần và giữ kết quả tốt nhất. Trong 17 học sinh ra mắt, Shun đáng giữ nhất: buff cost đầu trận, lõi PvP, không farm được. Banner reroll ưu tiên Aru vì đầu game toàn giáp đỏ đi camp, kế đến Iori. Đủ DPS rồi mới lấy hỗ trợ như Ako, Iroha để buff và bổ trợ sát thương, Hibiki khi thiếu diện rộng Mystic. Ra cả Aru lẫn Shun trong một lượt x10 thì quá tốt, không ra cũng đừng reset tài khoản săn đội hình hoàn hảo.',''],
+  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn',(Date.now()<Date.parse('2026-12-15T08:59:00+07:00')?'Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. ':'Vé kỷ niệm 5 năm đã hết hạn dùng 15/12/2026, phần này giữ làm tham khảo cho đợt vé chọn sau. ')+' Roster trống: Hanako (Swimsuit) gánh cày ải và AoE, hoặc Rio dùng ngon ngay ở 3 sao. Đã có đội cơ bản hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu — Nagisa (Swimsuit) đứng hạng 1 mức sử dụng raid JP. Muốn quân bài hiếm dài hạn: Aris (Armed) hoặc Kei, khoảng tháng 11/2027 mới rerun. Tránh Wakamo, Shiroko*Terror, Mika (Swimsuit): ít đất raid hoặc tốn UE. Chọn trùng lấy 50 Eligma + 100 Eleph chỉ đáng khi đã có đủ các em trụ cột.',''],
   ['Giữ Pyroxene, xem banner trước khi chiêu mộ','Học sinh limited lỡ đợt này phải chờ khoảng một năm. Xem ai sắp tới và ai đáng chờ trước khi tiêu đá.','#banners','Xem Banner Global'],
   ['Dựng một đội đủ vai, đúng màu đạn','Một tank, DPS chủ lực, buffer và healer. Đạn khắc giáp quyết định đội có qua màn hay không.','#tier','Xem mục Học sinh'],
   ['Nâng tập trung một đội, biết điểm dừng','Dàn trải tài nguyên cho nhiều em là sai lầm tốn kém nhất đầu game. Nâng đội chính tới mốc ổn rồi mới mở rộng.','#ue','Xem Kế hoạch Đầu tư'],
@@ -5174,7 +5175,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<a class="nw-go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
    prog.textContent=dn===d.steps.length?'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.':`Đã xong ${dn}/${d.steps.length} bước ở giai đoạn này.`;
    tabs.querySelectorAll('.nw-tab').forEach(b=>b.onclick=()=>{stage=+b.dataset.i;LS.set('ba_new_stage',stage);render();});
-   box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();});};
+   box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();if(window.__nwSync)window.__nwSync();});};
   render();}
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
  const mbx=document.getElementById('mbx');
@@ -5185,7 +5186,19 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
   const setOpen=o=>{more.hidden=!o;arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
   setOpen(LS.get('ba_corner_open',0)===1);
+  // new9 (12/12/2026): all 15 steps done = hide the roadmap icon from the corner cluster
+  // (secondary entry: #s-new hash still opens it; unticking any step brings the icon back)
+  const book=c.querySelector('[data-act="new"]');
+  window.__nwSync=()=>{const dn=LS.get('ba_new_done',{});let all=true;
+   NW.forEach((d,si)=>d.steps.forEach((_,i)=>{if(!dn[si+'-'+i])all=false;}));
+   if(book)book.style.display=all?'none':'';
+   arrow.setAttribute('aria-label',all?'Mở thêm: Changelog':'Mở thêm: Changelog và lộ trình người mới');};
+  window.__nwSync();
   arrow.addEventListener('click',e=>{e.stopPropagation();setOpen(more.hidden);});
   
-  more.querySelector('[data-act="clog"]').addEventListener('click',e=>{e.stopPropagation();const cl=mbx.querySelector('.mbx-cl');if(cl)cl.click();});}
+  more.querySelector('[data-act="clog"]').addEventListener('click',e=>{e.stopPropagation();
+   // new11: open changelog anchored at this icon; do not swap mailbox/speaker (that opened from the
+   // mailbox spot and shifted the whole cluster after closing)
+   window.__clogAnchor=e.currentTarget;
+   const spk=document.querySelector('#lobbyCast .rpn');if(spk)spk.click();});}
 }

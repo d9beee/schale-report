@@ -171,7 +171,8 @@ section.block{scroll-margin-top:calc(var(--tb) + 12px)}
 .lc,.bcard{border:1px solid var(--line);background:#fbfdff}
 .bpick{background:#fff6d2;color:var(--navy)}
 /* student list: tier tabs + grid of cards (tab look: BUTTONS & TABS block) */
-.ttabs{display:flex;flex-wrap:wrap}
+.ttabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ttabs::-webkit-scrollbar{display:none}
 .ttabs button{font:inherit;border:0;cursor:pointer}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
 .scard{position:relative;background:#fff;border:1px solid var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
@@ -299,7 +300,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 .bpick{background:var(--sky-soft)}
 html[data-theme=dark] .bpick{background:#22253f}
 /* parallelogram tabs and buttons: skewed ~12° with a 6px radius; text upright-ish via the skew itself, so drop the extra italic */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.ttabs button,.useg button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
+:is(.go,.rf,.bnav button,.bw button,.filters button,.uepick button,.ttabs button,.useg button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
   transform:skewX(var(--skw));border-radius:6px!important;font-style:normal}
 .tile .ttag{transform:skewX(var(--skw))}
 .rf:active,.go:active,.bnav button:active{transform:skewX(var(--skw)) scale(.96)}
@@ -697,8 +698,8 @@ html:has(.gm.on){overflow:hidden}
  .dock a.on{background:rgba(21,151,240,.15);color:var(--sky)}
  .dock a.on i{transform:translateY(-1px) scale(1.08)}
  .dock a.on::after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sky)}
- .dock .bd{position:absolute;top:0;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;
-  font-size:10px;font-weight:800;line-height:18px;text-align:center;white-space:nowrap;box-shadow:0 0 0 2px rgba(255,255,255,.95);font-variant-numeric:tabular-nums}
+ .dock .bd{position:absolute;top:0;left:calc(50% + 5px);min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);background:#ff3b30;color:#fff;
+  font-size:var(--fs-xs);font-weight:800;line-height:20px;text-align:center;white-space:nowrap;box-shadow:0 0 0 2px rgba(255,255,255,.95);font-variant-numeric:tabular-nums}
  .dock .bd:empty{display:none}
  .dock .bd.info{background:var(--sky)}
  .dock .bd{transform-origin:0 0;transition:transform .55s var(--spring),color .2s}
@@ -794,7 +795,7 @@ html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pa
  :is(.lc,.bcard,.card,.live,.lprep,#live){height:auto!important;max-height:none!important;min-height:0}
  #live .lc{overflow:hidden}
  /* rows of badges / tags / chips wrap onto new lines */
- :is(.live-top,.lc .row,.lc .mode,.lprep .keys,.lsched .la,.lsched .ls b,.bcard .bh,.bs .nr,.step-top,.nhead,.tools,.legend,.sfil .fr,.calc-in,.bnav,.bsel,.ttabs){flex-wrap:wrap}
+ :is(.live-top,.lc .row,.lc .mode,.lprep .keys,.lsched .la,.lsched .ls b,.bcard .bh,.bs .nr,.step-top,.nhead,.tools,.legend,.sfil .fr,.calc-in,.bnav,.bsel){flex-wrap:wrap}
  .live-top>*{flex:1 1 auto}
  .live-top .rf{white-space:normal;text-align:center}
  .pane{overflow-wrap:break-word;word-break:normal}
@@ -814,6 +815,7 @@ html.lite[data-theme=dark] :is(.live,:is(#s-raid,#s-task,.screen[data-cast]) .pa
 :root{--fs-xs:11.5px;--fs-sm:13px;--fs-md:14.5px;--fs-lg:17px;--fs-xl:22px;
  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;
  --r-lg:22px;--r-md:14px;--r-pill:999px;
+ --trk-h:40px;--trk-tab:34px;--trk-pad:3px;--trk-r:var(--r-md);
  --muted-on-glass:#3a4b61}
 html[data-theme=dark]{--muted-on-glass:#cfd3f0}
 /* radii: big frames 22 · cards 14 · every chip / tag / badge fully round */
@@ -1106,7 +1108,7 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
  #s-jfd .jl2{--x:.44}
  /* words wrap between words only (the phone anti-cut rule lets text break anywhere, that is what split "Shooting") */
  #s-jfd .jcard :is(b,i,.jinfo){overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
- #s-jfd .jinfo{width:auto!important;min-width:86%;max-width:100%;white-space:nowrap;font-size:12.5px!important}
+ #s-jfd .jinfo{width:auto!important;min-width:86%;max-width:100%;white-space:nowrap;font-size:var(--fs-sm)!important}
 }
 /* season popup (js jfdPop) inside the shared matchup popup #apop: its header / date band / section titles come from that popup;
    only the rule rows are new = game icon + plain text, the same glass row as the matchup bars */
@@ -1121,13 +1123,13 @@ html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-colo
     row 3: Nhiệm vụ | Joint Firing Drill | Final Restriction Release | Roster (3 each: room for the boss / exercise name + time left) */
  #home .tiles{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:1fr 1fr .55fr!important;gap:16px 14px!important;position:relative}
  #home .tiles .tile:not(#tSrv,#tLock,#tFrr) b{font-size:clamp(15px,1.3vw,22px)!important}
- #home .tiles .tile:not(#tSrv,#tLock,#tFrr) small{font-size:12px}
+ #home .tiles .tile:not(#tSrv,#tLock,#tFrr) small{font-size:var(--fs-sm)}
  #home .tiles #tRaid{grid-area:1/1/2/7!important}#home .tiles #tBan{grid-area:1/7/2/10!important}#home .tiles #tStu{grid-area:1/10/2/13!important}
  #home .tiles #tPvp{grid-area:2/1/3/5!important}#home .tiles #tUe{grid-area:2/5/3/9!important}#home .tiles #tBoss{grid-area:2/9/3/13!important}
  #home .tiles #tTask{grid-area:3/1/4/4!important}#home .tiles #tLock{grid-area:3/4/4/7!important}#home .tiles #tFrr{grid-area:3/7/4/10!important}
  #home .tiles #tSrv{grid-area:3/10/4/13!important}
  /* the controller-button marks the game prints above its menu */
- #home .tiles::before{content:"△ ✕ ＋ ○";position:absolute;right:6px;top:-24px;font-size:12px;font-weight:700;letter-spacing:.35em;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(20,40,70,.5)}
+ #home .tiles::before{content:"△ ✕ ＋ ○";position:absolute;right:6px;top:-24px;font-size:var(--fs-sm);font-weight:700;letter-spacing:.35em;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(20,40,70,.5)}
 }
 /* locked Joint Firing Drill / Final Restriction Release card (between seasons, every window size): shown, but can't be entered
    (js: a tap only shakes it, .nope); the "mở sau … ngày" line says when it opens */
@@ -1168,8 +1170,9 @@ html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-sha
 .gtabs{border-bottom:0!important;padding:12px 14px 8px!important;align-items:center!important;gap:8px!important}
 .gtabs .seg{display:inline-flex;min-width:0}
 .gtabs .seg button{clip-path:none!important;transition:background .2s,box-shadow .2s}
-.gtabs #gmx{margin:0 0 0 auto!important;width:32px!important;height:32px!important;border-radius:50%!important;clip-path:none!important;
+.gtabs #gmx{position:relative;z-index:1;margin:0 0 0 auto!important;width:32px!important;height:32px!important;border-radius:50%!important;clip-path:none!important;
  background:rgba(110,125,150,.18)!important;color:var(--ink)!important;font-size:14px}
+.gtabs #gmx::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 .gpane :is(.bs,.gbio,.uepick,.grw){border-radius:var(--r-md)}
 html[data-theme=dark] .gm .gbox{border-color:rgba(255,255,255,.12)!important}
 html[data-theme=dark] .gbox .gr{background:rgba(24,26,46,.84)!important}
@@ -1184,32 +1187,51 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
 :root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:var(--navy)}
 html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#8b7cf6}
 /* size + text */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttabs button,.gtabs .seg button,.useg button,.uchips button){
+:is(.go,.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.uchips button){
  font:inherit;font-size:13.5px!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
 /* the display above would beat the browser's own [hidden] rule: "Xóa lọc" stays hidden until a filter is on */
 .sfil .fclr[hidden]{display:none!important}
 /* resting state */
-:is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.uchips button){
+:is(.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){
  background:var(--btn-bg)!important;color:var(--btn-ink)!important;border:1px solid var(--btn-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important}
-html[data-theme=dark] :is(.rf,.bnav button,.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.uchips button){box-shadow:none!important}
+html[data-theme=dark] :is(.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
 /* "Xóa lọc" = a reset: the red of the game's cancel buttons, same in both themes */
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
-/* boss picker keeps its armor colour stripe on the left */
-.bsel button{border-left:4px solid var(--c)!important}
-/* tab track (Tier list tiers, student sheet Info / Growth): the whole track leans -12° like a button; the tabs inside take its
-   slant (no own skew, or they would lean twice) and are bare text until chosen. Side margin = room for the slanted edges. */
-:is(.ttabs,.gtabs .seg,.useg){background:rgba(110,125,150,.16)!important;border:0!important;border-radius:10px!important;padding:3px 6px!important;gap:4px!important;
- transform:skewX(var(--skw))}
-.ttabs{margin-inline:10px}
-html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg){background:rgba(255,255,255,.08)!important}
-:is(.ttabs,.gtabs .seg,.useg) button{transform:none!important;min-height:34px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important;border-radius:6px!important}
+/* tab track (ux1, DESIGN §6): EVERY choose-one row lives in this one block — Tier, sheet tabs, mode switch,
+   PvP, newbie stages, banner weeks, investment tabs, usage boss/armor, boss type (#bf), roster filter (#rfil).
+   The whole track leans -12° like a button; tabs inside take its slant (no own skew) and are bare text until
+   chosen. Geometry: --trk-h 40 = --trk-tab 34 + --trk-pad 3 top/bottom, radius --trk-r, tab radius 6px.
+   Side margins below leave room for the slanted edges. Do not copy this block per screen. */
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;box-sizing:border-box;
+ padding:var(--trk-pad) 6px!important;border:0!important;border-radius:var(--trk-r)!important;
+ background:rgba(110,125,150,.16)!important;transform:skewX(var(--skw))}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){background:rgba(255,255,255,.08)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button{transform:none!important;height:var(--trk-tab);min-height:var(--trk-tab)!important;
+ padding:0 14px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;
+ box-shadow:none!important;border-radius:6px!important;font:inherit;font-size:13.5px!important;font-weight:800!important;
+ font-style:normal!important;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ cursor:pointer;white-space:nowrap;flex:none}
+/* rows whose tabs share the full width evenly */
+:is(.pvtabs,#s-new .nw-tabs,#rfil) button{flex:1;padding:0 4px!important}
+/* long rows scroll sideways in one line instead of wrapping (Tier, banner weeks, usage pickers) */
+:is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg){overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+:is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg)::-webkit-scrollbar{display:none}
+.gtabs .seg{flex:1 1 auto;min-width:0}
+#ttabs{flex:1 1 280px;min-width:0}
+#ttabs button{min-width:58px}
+/* per-row placement only (look comes from the track above) */
+.ttabs,#bw,.inv-tabs,#uboss,#uarm{margin-inline:10px}
+.pvtabs{margin:12px 10px 0}
+#s-new .nw-tabs{margin:20px 10px 32px}
+#bf{margin:0 6px}
+#rfil{margin:0 10px;flex:1 1 360px}
 /* chosen state, the same everywhere */
-:is(.bw button,.filters button,.bsel button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.ttabs button,.gtabs .seg button,.useg button,.uchips button).on{
+:is(.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))).on,
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button.on{
  background:var(--btn-on)!important;color:#fff!important;border-color:var(--btn-on)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
-.bsel button.on{border-left-color:var(--c)!important}
 /* very narrow phones: the two sheet tabs + close must fit one line */
-@media (max-width:420px){.gm .gtabs .seg button{padding:0 10px!important;font-size:12.5px!important}}
+@media (max-width:420px){.gm .gtabs .seg button{padding:0 8px!important}}
 /* a main button that can't be used yet (Roster "Lưu" before any edit): greyed, no press effect */
 .go:disabled{filter:grayscale(1);opacity:.5;cursor:default}
 /* ===== ROSTER screen: one glass row per student (name · owned · stars · UE · level · 4 skills); phone = 2 lines ===== */
@@ -1615,20 +1637,21 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
    Everything is scoped to #teams.bx so the old .bsel / .bpage rules of the previous page don't leak in. */
 #teams.bx{display:flex;flex-direction:column;gap:var(--s3)}
 #teams.bx .bxbar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
-#teams.bx .bxtab,#teams.bx .bxref{margin:0;flex:none;flex-wrap:nowrap;display:flex;align-items:center;gap:var(--s2)}
-#teams.bx .bsel{flex:1 1 220px;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:thin;position:relative;padding:4px 2px;margin:0;border:0;background:none}
-#teams.bx .bsel button{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;border-radius:var(--r-md);cursor:pointer;display:grid;place-items:center;
+#teams.bx .bxref{margin:0;flex:none;flex-wrap:nowrap;display:flex;align-items:center;gap:var(--s2)}
+#teams.bx .bsel{flex:1 1 220px;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:thin;position:relative;padding:0 2px;margin:0;border:0;background:none}
+#teams.bx .bsel button{all:unset;box-sizing:border-box;flex:none;width:40px;height:40px;border-radius:var(--r-md);cursor:pointer;display:grid;place-items:center;
  background:var(--btn-bg,rgba(255,255,255,.6));box-shadow:inset 0 0 0 2px transparent;transition:transform .15s,box-shadow .15s}
 #teams.bx .bsel button::before,#teams.bx .bsel button::after{content:none}
-#teams.bx .bsel button .bsi{width:38px;height:38px;margin:0;border-radius:var(--icr,27%);object-fit:cover}
+#teams.bx .bsel button .bsi{width:34px;height:34px;margin:0;border-radius:var(--icr,27%);object-fit:cover}
 #teams.bx .bsel button:hover{transform:translateY(-2px)}
 #teams.bx .bsel button.on{background:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)}
 #teams.bx .bsel button:focus-visible{box-shadow:inset 0 0 0 2px var(--cy)}
-#teams.bx .bxar{flex:none;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;background:var(--btn-bg,rgba(255,255,255,.6));color:var(--ink);font-size:var(--fs-lg);font-weight:800;line-height:1}
+#teams.bx .bxar{position:relative;z-index:1;flex:none;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;background:var(--btn-bg,rgba(255,255,255,.6));color:var(--ink);font-size:var(--fs-lg);font-weight:800;line-height:1}
+#teams.bx .bxar::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 #teams.bx .bxar:active{transform:scale(.96)}
 #teams.bx .bxcnt{flex:none;font-size:var(--fs-xs);font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 /* page */
-#teams.bx .bpage{display:none;margin:0;padding:0;border:0;background:none;box-shadow:none}
+#teams.bx .bpage{display:none;margin:0;padding:0;border:0;border-radius:var(--r-md);background:none;box-shadow:none}
 #teams.bx .bpage.cur{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:'h m' 't m';
  gap:var(--s3);align-items:stretch;max-height:calc(100dvh - var(--tb,64px) - 150px)}
 #teams.bx .bpage.flash{animation:bxflash 1.2s ease 2}
@@ -1666,7 +1689,8 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxt{grid-area:t;display:flex;flex-direction:column;gap:var(--s2)}
 #teams.bx .bxk{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass)}
 #teams.bx .bxk small{font-size:var(--fs-xs);font-weight:600;letter-spacing:0;text-transform:none}
-#teams.bx .bxq{width:22px;height:22px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--sky-soft);color:var(--sky);font-weight:800;font-size:var(--fs-xs)}
+#teams.bx .bxq{position:relative;z-index:1;flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--sky-soft);color:var(--sky);font-weight:800;font-size:var(--fs-xs)}
+#teams.bx .bxq::after{content:"";position:absolute;inset:-11px;border-radius:50%}
 #teams.bx .bxrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 #teams.bx .bxa{position:relative;flex:none;width:44px;height:44px;cursor:pointer}
 #teams.bx .bxa .bxav{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--sky-soft);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--sky)}
@@ -1740,9 +1764,9 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxtab{order:1}
 #teams.bx #bprev{order:2}#teams.bx .bxcnt{order:3;min-width:44px;text-align:center}#teams.bx #bnext{order:4}
 #teams.bx .bxref{order:5;margin-left:auto}
-#teams.bx .bxbar .bsel{order:6;flex:1 1 100%;width:100%;height:auto;max-height:none;min-height:0;flex-wrap:wrap;overflow:visible;gap:var(--s2);padding:var(--s1) 0}
-#teams.bx .bxbar .bsel button{width:52px;height:52px;flex:0 0 52px}
-#teams.bx .bxbar .bsel button .bsi{width:44px;height:44px;max-width:none;max-height:none;flex:none}
+#teams.bx .bxbar .bsel{order:6;flex:1 1 100%;width:100%;height:auto;max-height:none;min-height:0;flex-wrap:wrap;overflow:visible;gap:var(--s2);padding:0}
+#teams.bx .bxbar .bsel button{width:40px;height:40px;flex:0 0 40px}
+#teams.bx .bxbar .bsel button .bsi{width:34px;height:34px;max-width:none;max-height:none;flex:none}
 #teams.bx .bpage.cur{max-height:calc(100dvh - var(--tb,64px) - 210px)}
 /* icon dead centre in its square (owner 06/12: it sat far to the right): the old chip rules gave .bsi a margin / shift, so it is
    pinned with inset:0 + margin:auto and every old offset is cleared; the whole row is centred in the bar */
@@ -1796,9 +1820,9 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
 }
 @media (max-width:900px){
  #teams.bx .bxcnt{margin-left:0}
- #teams.bx .bxbar .bsel{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:var(--s2) var(--s1);scrollbar-width:none}
- #teams.bx .bxbar .bsel button{width:48px;height:48px;flex:0 0 48px}
- #teams.bx .bxbar .bsel button .bsi{width:40px;height:40px}
+ #teams.bx .bxbar .bsel{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:0 var(--s1);scrollbar-width:none}
+ #teams.bx .bxbar .bsel button{width:40px;height:40px;flex:0 0 40px}
+ #teams.bx .bxbar .bsel button .bsi{width:34px;height:34px}
 }
 /* bx5 (06/12, owner: "popup nằm lệch sang trái"): the bx4 rule ".apop:has(.bxpop){width:...}" sized the full-screen overlay
    (#apop = fixed, inset 0, flex centre) instead of the card, so the overlay shrank to 920px on the left and lost its dim.
@@ -1824,7 +1848,7 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
 /* bx7 (06/12, owner): the yellow name label on a team avatar showed "Name · role…" cut off. Now the whole text shows: as wide as
    the text up to 300px, longer labels wrap onto a 2nd line (rounded box instead of a pill), never an ellipsis */
 @media (hover:hover){#teams.bx .bxa:hover::before{width:max-content;max-width:min(300px,80vw);white-space:normal;overflow:visible;text-overflow:clip;
- overflow-wrap:normal;word-break:normal;text-align:center;line-height:1.35;padding:4px 10px;border-radius:10px}}
+ overflow-wrap:normal;word-break:normal;text-align:center;line-height:1.35;padding:4px 10px;border-radius:var(--r-md)}}
 #teams.bx .bxa:hover{z-index:6}
 /* bx8 (06/12, owner screenshot "khung ngoài cùng không fill hết toàn bộ nội dung"): on phones the outer frame stopped mid-page
    and the cards, boss profile and team spilled out below it. Cause: the bx2 line "#teams.bx .bpage.cur{max-height:calc(100dvh
@@ -1846,7 +1870,7 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
    One row per student still under the suggested UE stop; .ok = fits in the Eligma typed in the calculator */
 .myue .mu-sum{margin:6px 0 0;line-height:1.5}
 .myue .mul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.myue .mu{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(45,105,246,.06);cursor:pointer;transition:background .15s}
+.myue .mu{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);background:rgba(45,105,246,.06);cursor:pointer;transition:background .15s}
 .myue .mu:hover{background:rgba(45,105,246,.13)}
 .myue .mu.ok{box-shadow:inset 3px 0 0 #21b37f}
 .myue .mu.ok .mu-n b::after{content:" \2713";color:#21b37f}
@@ -1860,12 +1884,12 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
   .sfacts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
   .sf{padding:5px 3px;align-items:center;text-align:center}
   .sf small{font-size:9px;letter-spacing:.03em}
-  .sf .sv{justify-content:center;min-height:20px;font-size:10.5px;gap:2px;white-space:nowrap}
+  .sf .sv{justify-content:center;min-height:20px;font-size:var(--fs-xs);gap:2px;white-space:nowrap}
   .sf .sv .rlic{width:14px;height:14px}
   .sf .ty,.sf .sv .tag,.sf .sv .ar{font-size:9.5px;padding:1px 5px;white-space:nowrap}
-  .grw{gap:6px;align-items:center;font-size:12.5px}
+  .grw{gap:6px;align-items:center;font-size:var(--fs-sm)}
   .grw>span:first-child{min-width:0;flex:1}
-  .grw .lv{font-size:10.5px;padding:2px 6px;flex-shrink:0;max-width:48%;white-space:normal;text-align:right;line-height:1.25}
+  .grw .lv{font-size:var(--fs-xs);padding:2px 6px;flex-shrink:0;max-width:48%;white-space:normal;text-align:right;line-height:1.25}
 }
 
 /* ===== INTRO / TERMS (first visit, one-time) ===== */
@@ -1965,9 +1989,9 @@ body.tos-lock{overflow:hidden}
    Strip button = grid that centres one cell; the icon is a plain square in that cell: no position / margin / transform left. */
 #teams.bx .bxbar .bsel button{display:grid!important;place-items:center!important;padding:0!important;overflow:hidden;line-height:0;text-align:center}
 #teams.bx .bxbar .bsel button .bsi{position:static!important;inset:auto!important;float:none!important;display:block;box-sizing:border-box;
- width:44px!important;height:44px!important;aspect-ratio:1/1;max-width:none;max-height:none;margin:0!important;padding:0;border:0;
+ width:34px!important;height:34px!important;aspect-ratio:1/1;max-width:none;max-height:none;margin:0!important;padding:0;border:0;
  transform:none!important;translate:none!important;justify-self:center;align-self:center;object-fit:contain;object-position:50% 50%}
-@media (max-width:900px){#teams.bx .bxbar .bsel button .bsi{width:40px!important;height:40px!important}}
+@media (max-width:900px){#teams.bx .bxbar .bsel button .bsi{width:34px!important;height:34px!important}}
 /* boss icon next to the boss name (hero) */
 #teams.bx .bxht h3{align-items:center}
 #teams.bx .bxico{display:block;box-sizing:border-box;flex:none;width:34px;height:34px;aspect-ratio:1/1;margin:0;padding:0;
@@ -1996,7 +2020,7 @@ body.tos-lock{overflow:hidden}
    each starting with a coloured tag: SKILL (sky, EX / N / P / S) and GEAR (amber, 3 slots T1-T10, slot name from Game8 when known). */
 #rlist .rr .rsk{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
 #rlist .rr .rgp{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 6px;min-height:36px;box-sizing:border-box;
- padding:4px 8px 4px 4px;border-radius:10px;border:1.5px solid var(--gc);background:color-mix(in srgb,var(--gc) 9%,transparent)}
+ padding:4px 8px 4px 4px;border-radius:var(--r-md);border:1.5px solid var(--gc);background:color-mix(in srgb,var(--gc) 9%,transparent)}
 #rlist .rr .rg-sk{--gc:var(--sky)}
 #rlist .rr .rg-gr{--gc:#e07b12}
 @media (max-width:900px){#rlist .rr .rsk{grid-template-columns:minmax(0,1fr)}}
@@ -2018,19 +2042,16 @@ body.tos-lock{overflow:hidden}
 #invest .inv-eli input{width:88px;border:0;padding:2px 0;background:transparent;color:inherit;font:inherit;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 #invest .inv-eli input:focus{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
 #invest .inv-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0 10px}
-#invest .inv-tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding-left:4px}
-#invest .inv-tabs button{transform:skewX(-12deg);border:0;border-radius:8px;padding:8px 18px;cursor:pointer;font:inherit;font-weight:800;
- color:inherit;background:color-mix(in srgb,currentColor 9%,transparent)}
-#invest .inv-tabs button>span{display:inline-block;transform:skewX(12deg)}
-#invest .inv-tabs button.on{background:var(--sky);color:#fff}
+/* inv-tabs look = shared tab track (BUTTONS & TABS block); only the span reset stays here */
+#invest .inv-tabs button>span{display:inline-block}
 #invest .inv-chips{display:flex;flex-wrap:wrap;gap:6px}
 #invest .inv-chips button{border:1px solid rgba(127,140,160,.35);border-radius:var(--r-pill);padding:5px 12px;cursor:pointer;
  background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700}
 #invest .inv-chips button.on{background:var(--sky);border-color:var(--sky);color:#fff}
-#invest .inv-note{margin:0 0 8px;padding:10px 14px;border-radius:12px;font-size:var(--fs-sm);line-height:1.5;
+#invest .inv-note{margin:0 0 8px;padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-sm);line-height:1.5;
  background:color-mix(in srgb,currentColor 5%,transparent)}
 #invest .inv-list{display:grid;gap:6px;max-height:min(420px,55vh);overflow:hidden auto;overscroll-behavior:contain;padding-right:2px}
-#invest .inv-r{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:9px 14px;border-radius:12px;cursor:pointer;
+#invest .inv-r{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:9px 14px;border-radius:var(--r-md);cursor:pointer;
  border:1px solid rgba(127,140,160,.22);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;text-align:left}
 #invest .inv-r:hover,#invest .inv-r:focus-visible{border-color:var(--sky);outline:0}
 #invest .inv-r .av-s,.inv-dlg .av-s{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -2048,12 +2069,11 @@ body.tos-lock{overflow:hidden}
  font-size:var(--fs-xs);font-weight:800;white-space:nowrap;vertical-align:1px}
 [data-theme="dark"] :is(#invest,.inv-dlg) .inv-rt{color:#ff8aa6}
 #invest .inv-more{margin-top:var(--s3)}
-#invest .inv-more>summary{cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:700;font-size:var(--fs-sm);
+#invest .inv-more>summary{cursor:pointer;padding:10px 14px;border-radius:var(--r-md);font-weight:700;font-size:var(--fs-sm);
  background:color-mix(in srgb,currentColor 5%,transparent)}
 #invest .inv-more[open]>summary{margin-bottom:var(--s3)}
 @media (max-width:900px){
  #invest .inv{padding:var(--s3)}
- #invest .inv-tabs button{padding:7px 12px;font-size:var(--fs-sm)}
  #invest .inv-r{padding:8px 10px;gap:10px}
  #invest .inv-r .av-s{width:30px;height:30px}
  #invest .inv-list{max-height:60vh}}
@@ -2341,13 +2361,10 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
  #bcard .bh,#bcard .bt{column-span:all}
  #bcard .bs{border-bottom:0;padding:7px 0;min-width:0;break-inside:avoid}
 }
-.bmore{align-self:flex-start;margin-top:2px;padding:2px 0;background:none;border:0;color:var(--sky);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bmore{align-self:flex-start;margin-top:2px;padding:2px 0;background:none;border:0;color:var(--sky);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
 html[data-theme=dark] .bmore{color:#b6a8ff}
 @media (min-width:901px){.bmore{display:none}}
 @media (max-width:900px){
- #bw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
- #bw::-webkit-scrollbar{display:none}
- #bw button{flex:none}
  #bcard .why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  #bcard .bs.open .why{display:block}
 }
@@ -2389,33 +2406,27 @@ html[data-theme=light] #teams.bx .bxq{
  border-radius:var(--r-lg);box-shadow:var(--lg-drop),var(--lg-inset);padding:12px 14px}
 .pvr1{display:flex;align-items:center;gap:9px}
 .pvr1 b{font-size:var(--fs-lg);font-weight:800}
-.pvbadge{font-size:10.5px;font-weight:800;color:#0d6e43;background:rgba(33,179,127,.16);
+.pvbadge{font-size:var(--fs-xs);font-weight:800;color:#0d6e43;background:rgba(33,179,127,.16);
  border:1px solid rgba(33,179,127,.4);padding:2px 8px;border-radius:999px;white-space:nowrap}
 .pvbadge.over{color:#9a6a00;background:rgba(240,162,58,.16);border-color:rgba(240,162,58,.45)}
 html[data-theme=dark] .pvbadge{color:#4ade9e}
-.pvinfo{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
+.pvinfo{position:relative;z-index:1;margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;
  display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px var(--line)}
+.pvinfo::after{content:"";position:absolute;inset:-7px;border-radius:50%}
 .pvinfo img{width:17px;height:17px}
 html[data-theme=light] .pvinfo{background:rgba(30,43,62,.88);box-shadow:inset 0 0 0 1px rgba(21,48,77,.3),0 1px 4px rgba(21,48,77,.2)}
 .pvseason .pbar{margin:10px 0 4px}
-.pvdates{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:600;color:var(--muted-on-glass)}
+.pvdates{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-xs);font-weight:600;color:var(--muted-on-glass)}
 .pvpills{display:flex;gap:10px}
 .pvpill{flex:1;background:linear-gradient(135deg,rgba(21,151,240,.10),rgba(0,174,239,.04));
  border:1px solid rgba(21,151,240,.18);border-radius:var(--r-md);padding:9px 13px}
 html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246,.16),rgba(139,124,246,.05));border-color:rgba(139,124,246,.25)}
-.pvk{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
-.pvv{font-size:19px;font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pvv span{font-size:12.5px;font-weight:600;color:var(--muted-on-glass)}
-.pvtabs{display:flex;gap:4px;margin:12px 10px 0;padding:3px 6px;border-radius:10px;
- background:rgba(110,125,150,.16);transform:skewX(var(--skw))}
-html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
-.pvtab{flex:1;min-height:38px;border:0;background:transparent;color:var(--btn-ink);
- font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;padding:0 4px}
-/* DESIGN §6: slanted tabs round 6px. Scoped with #s-pvp because base.css .live button{border-radius:999px}
-   outranks a lone .pvtab class and turned the chosen tab into a pill (owner caught it 10/12). */
-#s-pvp .pvtab,#s-pvp .pvmore,#s-pvp .pvexp{border-radius:6px}
+.pvk{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.pvv{font-size:var(--fs-lg);font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pvv span{font-size:var(--fs-sm);font-weight:600;color:var(--muted-on-glass)}
+/* .pvtabs/.pvtab look = shared tab track (BUTTONS & TABS block) */
+#s-pvp .pvmore,#s-pvp .pvexp{border-radius:6px}
 #s-pvp .pvinfo{border-radius:50%}
-.pvtab.on{background:var(--btn-on);color:#fff;box-shadow:0 2px 6px rgba(15,40,70,.22)}
 .pvpane{display:none;margin-top:14px}
 .pvpane.on{display:block}
 .pvhint{margin:0 2px 12px;font-size:var(--fs-sm);font-weight:600;color:var(--muted-on-glass);line-height:1.55}
@@ -2432,26 +2443,26 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 #pmeta .lc{--lpy:13px;--lpx:14px}
 /* color must be declared: meta chips are <button>s and .live button sets font but not color, so the
    name took the UA buttontext colour — white on the owner's Chrome, invisible on the white chip */
-#pmeta .chip{font-size:12.5px;padding:3px 9px 3px 3px;gap:6px;color:var(--ink)}
+#pmeta .chip{font-size:var(--fs-sm);padding:3px 9px 3px 3px;gap:6px;color:var(--ink)}
 #pmeta .chip .av-s{width:22px;height:22px}
 .pstar{color:#f5a623}
 .pvwhy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 0 0}
 .pvwhy.open{-webkit-line-clamp:unset}
-.pvmore{margin-top:5px;border:0;background:none;color:var(--sky);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:2px 0}
+.pvmore{margin-top:5px;border:0;background:none;color:var(--sky);font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer;padding:2px 0}
 .pvmore[hidden]{display:none}
 .pvexp{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;
  font:inherit;font-size:var(--fs-md);font-weight:800;color:var(--ink);cursor:pointer;padding:2px 0;text-align:left}
 .pvexpbody{margin-top:10px}
-.pvk2{margin:12px 0 7px;font-size:12px;font-weight:800;color:var(--muted)}
+.pvk2{margin:12px 0 7px;font-size:var(--fs-sm);font-weight:800;color:var(--muted)}
 .pvpop h3{margin:16px 0 6px;font-size:var(--fs-lg)}
 .pvpop h3:first-child{margin-top:0}
 .pvpop p{margin:0 0 8px;line-height:1.6}
-.pvpop .pvrole-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:10px 0 4px}
+.pvpop .pvrole-k{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:10px 0 4px}
 @media (min-width:901px){
  .pvclock{flex-direction:row;align-items:center;gap:26px}
  .pvseason{flex:1.25;min-width:0}
  .pvpills{flex:1}
- .pvtab{flex:none;padding:0 30px}
+ .pvtab{flex:none;padding:0 30px!important}
  /* law tab: balance the columns (mean + S12 stack against law / miss) and stretch to one bottom line;
     DOM order stays law, mean, miss, S12 for the phone's single column */
  .pvlaw{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"law mean miss" "law s12 miss"}
@@ -2504,7 +2515,7 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 .scn-calbtns button.go{background:var(--ylw);color:#15304d;border-color:transparent}
 #scnTime{width:100%;margin-top:8px}
 
-.scn-box[data-gb],.scn-box[data-mb],.scn-box[data-cb]{transform:skewX(-12deg);border-radius:10px}
+.scn-box[data-gb],.scn-box[data-mb],.scn-box[data-cb]{transform:skewX(-12deg);border-radius:var(--r-md)}
 .scn-cal.zoom{transform:scale(1.8);cursor:grab}
 .scn-cal.zoom .scn-box i{width:8px;height:8px}
 .scn-cal.zoom .scn-box span{font-size:7px}
@@ -2513,12 +2524,9 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 }}
 /* new1 (11/12/2026): newbie roadmap screen + lobby corner cluster. DESIGN: fs scale only, skewed CTA,
    explicit colors on every new control, glass formula, interactive bits inside .cast get pointer-events. */
-#s-new .nw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-#s-new .nw-tab{height:40px;padding:0 18px;border:1px solid var(--line,rgba(21,48,77,.18));border-radius:999px;background:var(--btn-bg,rgba(255,255,255,.6));color:var(--ink);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
-#s-new .nw-tab.on{background:var(--sky,#1597f0);border-color:transparent;color:#fff}
 #s-new .nw-steps{display:grid;gap:10px}
 @media(min-width:901px){#s-new .nw-steps{grid-template-columns:1fr 1fr}}
-#s-new .nw-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--lg-bg);backdrop-filter:blur(20px);border:1px solid var(--line,rgba(21,48,77,.14))}
+#s-new .nw-step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r-md);background:var(--lg-bg);backdrop-filter:blur(20px);border:1px solid var(--line,rgba(21,48,77,.14))}
 @media(max-width:900px){#s-new .nw-step{backdrop-filter:blur(14px)}}
 #s-new .nw-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky,#1597f0);color:#fff;font-weight:800;font-size:var(--fs-sm);display:grid;place-items:center}
 #s-new .nw-step.done .nw-num{background:#21b37f}
@@ -2528,7 +2536,7 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 #s-new .nw-bd p{margin:0 0 10px;font-size:var(--fs-sm);line-height:1.55;color:var(--muted-on-glass,var(--muted))}
 #s-new .nw-go{display:inline-block;height:40px;line-height:40px;padding:0 18px;border-radius:6px;transform:skewX(-12deg);background:var(--ylw,#fde100);color:#15304d;font-size:var(--fs-sm);font-weight:800;text-decoration:none}
 #s-new .nw-go span{display:block;transform:skewX(12deg)}
-#s-new .nw-chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line,rgba(21,48,77,.25));background:transparent;color:#21b37f;font-size:var(--fs-lg);font-weight:900;cursor:pointer}
+#s-new .nw-chk{flex:none;width:44px;height:44px;border-radius:var(--r-md);border:2px solid var(--line,rgba(21,48,77,.25));background:transparent;color:#21b37f;font-size:var(--fs-lg);font-weight:900;cursor:pointer}
 #s-new .nw-prog{margin:14px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--muted-on-glass,var(--muted))}
 #mbx .nw-cluster{display:inline-flex;align-items:center;gap:6px;pointer-events:auto}
 #mbx .nw-arrow{width:32px;height:44px;border:0;border-radius:999px;background:var(--lg-bg);backdrop-filter:blur(14px);color:var(--ink);font-size:var(--fs-lg);font-weight:800;cursor:pointer;pointer-events:auto}
@@ -2552,16 +2560,12 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 /* new4: game check icons in roadmap checkboxes */
 #s-new .nw-chk{border:0;background:none;padding:6px}
 #s-new .nw-chk img{width:100%;height:100%;object-fit:contain;display:block}
-#s-new .nw-tabs{gap:16px}
-#s-new .nw-tabs{margin-bottom:22px}
 #s-new .nw-steps{gap:16px}
-/* new5: more air between tabs, frame below, and step cards */
-#s-new .nw-tabs{gap:24px;margin:20px 0 32px}
+/* new5: more air between step cards (tab spacing lives in the shared track block) */
 #s-new .nw-steps{gap:20px}
 /* new6: skewed step cards (game style), content counter-skewed */
-#s-new .nw-step{transform:skewX(-6deg);border-radius:10px;padding:16px 22px}
+#s-new .nw-step{transform:skewX(-6deg);padding:16px 22px}
 #s-new .nw-step>*{transform:skewX(6deg)}
-#s-new .nw-tab{transform:skewX(-12deg);border-radius:8px}
 /* new7: mailbox hover tag removed (label under icon already says it); no hover shift */
 #mbx .mbx-tag{display:none!important}
 #mbx a.nw-ic{text-decoration:none}
@@ -2570,3 +2574,43 @@ html[data-theme=dark] .pvtabs{background:rgba(255,255,255,.08)}
 #boot.ready .lg{animation:none}
 #boot.ready .bt{font-size:var(--fs-lg);font-weight:800;animation:btPulse 1.6s ease-in-out infinite}
 @keyframes btPulse{0%,100%{opacity:.65}50%{opacity:1}}
+/* new9 (12/12/2026): corner cluster icons shrink to topbar size (40px, like .tb-ic) */
+#mbx .mbx-b,#mbx .nw-ic{width:52px}
+#mbx .mbx-b img,#mbx .nw-ic img{width:40px;height:40px}
+#mbx .nw-arrow{width:40px;height:40px}
+#mbx{gap:14px}
+/* new10: labels wider than the 52px column overlapped; widen columns, keep 40px icons */
+#mbx .mbx-b,#mbx .nw-ic{width:88px}
+#mbx{gap:8px}
+/* new11: Người mới background (stage tabs = shared tab track, BUTTONS & TABS block) */
+.screen[data-cast="new"]{background:#1e2b3e url(../BG/BG_CS_PR_06.webp) center/cover no-repeat fixed}
+/* fil10 (12/12/2026): student multi-select filters = SchaleDB round pills, one clean block.
+   Selected inverts with theme; role icon flips with pill background; no icon ring. */
+#sfil .fb{display:inline-flex!important;align-items:center;gap:7px;min-height:40px!important;padding:7px 16px 7px 10px!important;
+ border-radius:999px!important;transform:none!important;font-weight:800!important;font-size:13.5px!important;box-shadow:none!important;
+ background:rgba(255,255,255,.72)!important;color:var(--navy)!important;border:1px solid rgba(30,52,86,.16)!important}
+#sfil .fb.on{background:#23262e!important;color:#fff!important;border-color:transparent!important}
+#sfil .fb .rlic{width:32px;height:32px;object-fit:contain;filter:invert(1)}
+#sfil .fb.on .rlic{filter:none}
+#sfil .fb .tag,#sfil .fb .ar{background:none!important;color:inherit!important;padding:0!important}
+#sfil .fb *{outline:none!important;box-shadow:none!important}
+#sfil .fb img{border:0!important;border-radius:0!important;background:none!important}
+#sfil .fb[data-g="k"],#sfil .fb[data-g="p"]{font-style:italic;padding:7px 18px!important}
+/* STRIKER red / SPECIAL blue, shade picked by pill background so every state clears 4.5:1 (ux1):
+   white pill -> deep shades, dark pill (#23262e) -> light shades */
+#sfil .fb[data-g="k"][data-v="1"]{color:#b3121f!important}
+#sfil .fb[data-g="k"][data-v="0"]{color:#0b6bcb!important}
+#sfil .fb.on[data-g="k"][data-v="1"]{color:#ff8a94!important}
+#sfil .fb.on[data-g="k"][data-v="0"]{color:#8ecbff!important}
+html[data-theme=dark] #sfil .fb{background:#23262e!important;color:#fff!important;border-color:transparent!important}
+html[data-theme=dark] #sfil .fb.on{background:#fff!important;color:#23262e!important}
+html[data-theme=dark] #sfil .fb .rlic{filter:none}
+html[data-theme=dark] #sfil .fb.on .rlic{filter:invert(1)}
+html[data-theme=dark] #sfil .fb[data-g="k"][data-v="1"]{color:#ff8a94!important}
+html[data-theme=dark] #sfil .fb[data-g="k"][data-v="0"]{color:#8ecbff!important}
+html[data-theme=dark] #sfil .fb.on[data-g="k"][data-v="1"]{color:#b3121f!important}
+html[data-theme=dark] #sfil .fb.on[data-g="k"][data-v="0"]{color:#0b6bcb!important}
+#sfil .fb :is(.tag,.ar)::before{box-shadow:none!important}
+/* fil13: mode switch + tier tabs share one line (both are 40px tracks from the shared block) */
+#tier .tools{align-items:center!important;gap:14px}
+#tier .useg{margin:0 10px}

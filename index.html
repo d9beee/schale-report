@@ -45,7 +45,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261211-audit1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261212-voice2">
+<link rel="stylesheet" href="css/ui.css?d=20261212-ux1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -57,7 +57,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <p class="bt" id="bootMsg">Arona đang kiểm tra tính xác thực, Sensei chờ chút nha!</p>
   </div>
 </div>
-<script src="data/voice-title.js?d=20261212-voice2"></script>
+<script src="data/voice-title.js?d=20261212-fil13"></script>
 <script src="js/boot.js?d=20261210-boot1&v=20261203-novid-spn1-lic1-nz5-lite1"></script>
 
 <header class="topbar" id="topbar">
@@ -370,11 +370,11 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <span class="tag t-exp">Explosive</span><span class="tag t-pie">Piercing</span><span class="tag t-mys">Mystic</span><span class="tag t-son">Sonic</span><span class="tag t-cor">Corrosive</span>        <span>· icon góc thẻ = hệ đạn · <b style="color:#e8a800">★</b> = số mốc UE</span>
       </div>
       <div class="sfil" id="sfil">
-        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Tanker.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Healer.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Supporter.png" alt=""></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Vehicle.png" alt=""></button></div>
+        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Tanker.png" alt=""><span>Tank</span></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""><span>Dealer</span></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Healer.png" alt=""><span>Healer</span></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Supporter.png" alt=""><span>Support</span></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Vehicle.png" alt=""><span>T.S.</span></button></div>
         <div class="fr"><b>Hệ đạn</b><button type="button" class="fb" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div>
         <div class="fr"><b>Giáp</b><button type="button" class="fb" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div>
         <div class="fr"><b>Loại</b><button type="button" class="fb" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" data-g="k" data-v="0">SPECIAL</button></div>
-        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-front.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-middle.png" alt=""></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><img loading="lazy" decoding="async" class="psic" src="Icons/game/pos-back.png" alt=""></button>
+        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><span>FRONT</span></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><span>MIDDLE</span></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><span>BACK</span></button>
           <span class="fcnt" id="fcnt"></span><button type="button" class="fclr" id="fclr" hidden>✕ Xóa lọc</button></div>
       </div>
     </div>
@@ -687,7 +687,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261212-voice2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2"></script>
+<script src="js/app.js?d=20261212-fil13&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>
