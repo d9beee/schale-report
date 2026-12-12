@@ -2,6 +2,11 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 12/12/2026 · clog14: Changelog 1.4 + bài đăng Facebook
+- Thêm mục 1.4 (12/12/2026) lên đầu mảng `CLOG` trong `js/app.js`, đúng định dạng cũ: Người mới 3 giai đoạn, nhận diện học sinh từ video (nói thẳng vẫn sai sót nhất là Tier Gear, rà sửa tay trước khi Lưu, video máy tính nét hơn điện thoại), màn đăng nhập voice "Blue Archive", PvP một trang 3 tab, bộ lọc viên thuốc + rãnh liền mạch + audit giao diện, BIO đủ 282/282, Shimiko chưa xếp, sửa lỗi điện thoại. Khóa cache `d=20261212-clog14` (app.js), đuôi `-clog14`.
+- Bài đăng Facebook soạn kèm trong gói (`bai-facebook-1.4.md`, không chép vào repo): giữ định vị web đồng hành cùng AI cho casual, nội dung tham khảo không phải chân lý, pro/top 1xx dùng web khác; nêu tỉ lệ sai nhận diện theo đợt đo (gear desktop đúng ~83%, điện thoại thấp hơn) và vẫn cần người kiểm duyệt Raid/Boss, làm chung ghi công trên web.
+- Cron `schale-changelog-1-4` hẹn 16:29 cùng ngày phải hủy sau khi gói này giao, tránh soạn trùng.
+
 ## 12/12/2026 · ux2: hết nháy đen khi tắt TV ở máy tính (cộng dồn ux1, thay thế ux1)
 - Sensei báo: chạm vào sảnh ở máy tính, màn loading nháy sang tối thay vì chạy tắt TV. Nguyên nhân: `boot.js` gỡ class `booting` trước khi gắn `.off`, mà màu nền theme `--bc` chỉ khai trong `html.booting` và `#boot` mặc định `background:#000` — lớp loading tụt về đen suốt 0,25s CRT (đo thật: nền `rgb(108,196,255)` → `rgb(0,0,0)` ngay khung đầu, animation vẫn chạy 261ms trên nền đen). Sửa: `--bc` khai trên `html`/`html[data-theme="dark"]` (index.html), `#boot{background:var(--bc,#000)}` (ui.css). **Bẫy: đừng scope màu boot theo `.booting`, class này bị gỡ trước animation.**
 - Điện thoại giữ nguyên không CRT, cắt thẳng vào sảnh — Sensei chốt ưu tiên mượt, ít animation là đúng. Khóa cache `d=20261212-ux2` (ui.css).

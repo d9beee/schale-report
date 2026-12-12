@@ -4596,7 +4596,15 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.3',d:'10/12/2026',t:'Schale Report 1.3',l:[
+(function(){const CLOG=[{v:'1.4',d:'12/12/2026',t:'Schale Report 1.4',l:[
+ 'Mới: mục <b>Người mới bắt đầu từ đâu</b> — lộ trình 3 giai đoạn (Mới bắt đầu / Đã có đội cơ bản / Đang đánh raid), làm theo thứ tự rồi đánh dấu khi xong; tích đủ cả 3 giai đoạn thì mục tự ẩn. Trong đó có hướng dẫn reroll giữ Shun và cách chọn vé Fest theo roster (vé dùng tới 08:59 sáng 15/12/2026).',
+ 'Mới: <b>nhận diện học sinh từ video</b> ở mục Roster của tôi, nút "Quét video": quay màn hình lướt qua danh sách học sinh trong game, trang tự đọc tên, level, sao, kỹ năng, UE và bậc trang bị để điền roster đỡ phải nhập tay từng em. Tính năng vẫn đang cải thiện nên <b>vẫn có sai sót, nhất là bậc trang bị (Tier Gear)</b> — Sensei rà lại và sửa tay các ô sai trước khi bấm Lưu; video quay trên máy tính, càng nét càng đọc đúng, điện thoại sai nhiều hơn.',
+ 'Màn hình đăng nhập như trong game: tải xong hiện "Chạm để vào", chạm một cái sẽ có một học sinh ngẫu nhiên nói câu "Blue Archive" rồi mới vào sảnh; nhạc nền giữ im suốt lúc chờ, vào sảnh mới phát. Trên máy tính, màn chờ tắt kiểu TV cũ và không còn nháy đen.',
+ 'Mục PvP làm lại gọn trong một trang: đồng hồ mùa nén lại, 3 tab <b>Meta / Đội gợi ý / Luật &amp; mùa tới</b>, bấm vào học sinh để xem vì sao mạnh.',
+ 'Bộ lọc học sinh đổi sang viên bo tròn có icon kèm chữ như SchaleDB, viên đang chọn đảo màu trắng/đen theo giao diện sáng/tối cho dễ nhận biết. Mọi hàng tab chọn một (Tier, PvP, Người mới, Boss, Roster…) nằm trong một rãnh liền mạch; hàng Tier trên điện thoại cuộn ngang một hàng thay vì quấn hai hàng. Đợt này cũng rà soát toàn bộ giao diện: chữ dễ đọc hơn, vùng bấm to hơn, màu STRIKER/SPECIAL rõ hơn ở cả hai giao diện.',
+ 'Hồ sơ học sinh đã đủ tiểu sử cho cả 282 em. Shimiko (Magical) cập nhật theo bản Nhật vừa ra mắt, tạm giữ "chưa xếp" chờ dữ liệu raid thật.',
+ 'Sửa lỗi: ảnh popup chiêu boss không hiện trên điện thoại; vuốt đóng popup bị nháy ngược; icon thông tin bị chìm ở giao diện sáng; chữ chọn bậc trang bị đậm rõ hơn theo góp ý của Sensei.']},
+ {v:'1.3',d:'10/12/2026',t:'Schale Report 1.3',l:[
  'Mục Học sinh có thêm chế độ xem <b>Mức sử dụng raid</b>: bấm nút gạt cạnh "Sức mạnh" để xem học sinh nào đang được dùng nhiều ở raid Nhật (số liệu người chơi top rank từ YuzuTrends, tự cập nhật hằng tuần). Chọn từng boss để xem ai là trụ cột, ai chỉ dùng ngách; boss nào lâu chưa mở lại thì chưa có số liệu.',
  'Hồ sơ học sinh có thêm tab <b>Meta & Raid</b>: "Vì sao mạnh" và mức sử dụng raid gần đây chuyển sang tab riêng cho gọn; tab "Thông tin cơ bản" chỉ còn tier, thông số, banner và tiểu sử.',
  'Mới ở mục Banner: <b>"Banner sau sẽ có bao nhiêu Pyroxene?"</b> — bấm viên Pyroxene ở góc khung để xem dự đoán Pyroxene thu được theo từng banner và từng event sắp tới (số liệu từ bảng cộng đồng Pyroxene Planner 3.0, tự cập nhật hằng tuần).',
