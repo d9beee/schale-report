@@ -2640,3 +2640,8 @@ html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
  #setPop .apb{width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  .topbar .tb-home{display:none} /* Dock already has Sảnh; room for the gear */
 }
+
+/* settings selected tab = cast colour (set3): Arona blue in light, Plana purple in dark.
+   Shades darkened one step so white bold text stays >=4.5:1 (#0b6bcb 5.28:1, #6b5ce6 4.89:1). */
+#setPop .settabs button.on{background:#0b6bcb!important;border-color:#0b6bcb!important}
+html[data-theme=dark] #setPop .settabs button.on{background:#6b5ce6!important;border-color:#6b5ce6!important}

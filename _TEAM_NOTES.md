@@ -2,6 +2,9 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 12/12/2026 · set3: tab đang chọn trong Cài đặt màu Arona/Plana (cộng dồn set2)
+- Sensei bắt: tab đang chọn trong popup Cài đặt ở theme sáng đang navy `--btn-on`, đáng lẽ màu Arona. Sửa riêng `#setPop .settabs button.on`: sáng xanh Arona `#0b6bcb`, tối tím Plana `#6b5ce6` — đậm hơn `--sky #1597f0`/`#8b7cf6` một nấc để chữ trắng đậm đạt 5,28:1/4,89:1. Các rãnh khác giữ `--btn-on` navy/tím như cũ, đây là ngoại lệ có chủ đích của Cài đặt, đã ghi DESIGN mục 2. Khóa cache `d=20261212-set3` (ui.css).
+
 ## 12/12/2026 · set2: đảo màu icon bánh răng theo theme (cộng dồn set1)
 - Sensei test set1: logic theme + thủ công/tự động ổn, nhưng đĩa navy + bánh răng trắng lạc quẻ giữa các vòng trắng trên thanh bar. Sửa: bỏ đĩa navy, nút Cài đặt dùng đúng vòng `.tb-ic` như nút kề bên; glyph trắng đảo đen (`filter:brightness(0)`) ở theme sáng, giữ trắng ở theme tối. Icon đầu popup Cài đặt đảo tương tự. **Bẫy: icon glyph trắng trên thanh bar thì đảo màu glyph theo theme, đừng chế đĩa nền riêng.** Khóa cache `d=20261212-set2` (ui.css).
 
