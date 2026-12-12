@@ -1203,17 +1203,17 @@ html[data-theme=dark] :is(.rf,.bnav button,.filters button,.uepick button,.sfil 
    The whole track leans -12° like a button; tabs inside take its slant (no own skew) and are bare text until
    chosen. Geometry: --trk-h 40 = --trk-tab 34 + --trk-pad 3 top/bottom, radius --trk-r, tab radius 6px.
    Side margins below leave room for the slanted edges. Do not copy this block per screen. */
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;box-sizing:border-box;
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;box-sizing:border-box;
  padding:var(--trk-pad) 6px!important;border:0!important;border-radius:var(--trk-r)!important;
  background:rgba(110,125,150,.16)!important;transform:skewX(var(--skw))}
-html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){background:rgba(255,255,255,.08)!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button{transform:none!important;height:var(--trk-tab);min-height:var(--trk-tab)!important;
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){background:rgba(255,255,255,.08)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button{transform:none!important;height:var(--trk-tab);min-height:var(--trk-tab)!important;
  padding:0 14px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;
  box-shadow:none!important;border-radius:6px!important;font:inherit;font-size:13.5px!important;font-weight:800!important;
  font-style:normal!important;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
  cursor:pointer;white-space:nowrap;flex:none}
 /* rows whose tabs share the full width evenly */
-:is(.pvtabs,#s-new .nw-tabs,#rfil) button{flex:1;padding:0 4px!important}
+:is(.pvtabs,.settabs,#s-new .nw-tabs,#rfil) button{flex:1;padding:0 4px!important}
 /* long rows scroll sideways in one line instead of wrapping (Tier, banner weeks, usage pickers) */
 :is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg){overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 :is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg)::-webkit-scrollbar{display:none}
@@ -1228,7 +1228,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.
 #rfil{margin:0 10px;flex:1 1 360px}
 /* chosen state, the same everywhere */
 :is(.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))).on,
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button.on{
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button.on{
  background:var(--btn-on)!important;color:#fff!important;border-color:var(--btn-on)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
 /* very narrow phones: the two sheet tabs + close must fit one line */
 @media (max-width:420px){.gm .gtabs .seg button{padding:0 8px!important}}
@@ -2616,3 +2616,27 @@ html[data-theme=dark] #sfil .fb.on[data-g="k"][data-v="0"]{color:#0b6bcb!importa
 /* fil13: mode switch + tier tabs share one line (both are 40px tracks from the shared block) */
 #tier .tools{align-items:center!important;gap:14px}
 #tier .useg{margin:0 10px}
+
+/* ===== SETTINGS popup (set1) ===== */
+/* gear glyph is white: invert to black on the light circle, keep white on the dark circle (set2) */
+#setBtn img{width:24px;height:24px;object-fit:contain;filter:brightness(0)}
+html[data-theme=dark] #setBtn img{filter:none}
+.bgm-off img{width:26px;height:26px;object-fit:contain;display:block}
+#setPop .apb{width:min(460px,100%)}
+#setPop .aph{--c:var(--sky)}
+#setPop .setapic{display:grid;place-items:center;background:#eef2f7}
+#setPop .setapic img{width:34px;height:34px;object-fit:contain;filter:brightness(0)}
+html[data-theme=dark] #setPop .setapic{background:#22253f}
+html[data-theme=dark] #setPop .setapic img{filter:none}
+#setPop .setk{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted));margin:16px 0 8px}
+#setPop .settabs{margin:0 10px}
+#setPop .setnote{font-size:var(--fs-sm);line-height:1.5;color:var(--muted-on-glass,var(--muted));margin:10px 2px 0}
+#setPop .setnow{margin-top:18px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);font-size:var(--fs-sm);line-height:1.55;color:var(--ink)}
+html[data-theme=dark] #setPop .setnow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+#setPop .setnow b{color:#0b6bcb}
+html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
+@media(max-width:900px){
+ #setPop{align-items:flex-end;padding:0}
+ #setPop .apb{width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .topbar .tb-home{display:none} /* Dock already has Sảnh; room for the gear */
+}

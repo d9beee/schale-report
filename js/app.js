@@ -3260,10 +3260,51 @@ const setFav=t=>{const f=FAV[t];if(!favLink||!f)return;if(f[3]){favLink.href=f[3
   f[3]=c.toDataURL('image/png');if(document.documentElement.dataset.theme===t)favLink.href=f[3];};
  img.src=f[0];};
 // the button holds two vector icons (moon / sun); CSS shows the one for the theme you can switch to, so only the labels change here
-const setThm=t=>{document.documentElement.dataset.theme=t;setFav(t);const meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=THC[t];if(scheme)scheme.content=t;thm.title=t==='dark'?'Giao diện Arona (sáng)':'Giao diện Plana (tối)';thm.setAttribute('aria-label',thm.title);};
+const setThm=t=>{document.documentElement.dataset.theme=t;setFav(t);const meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=THC[t];if(scheme)scheme.content=t;thm.title=t==='dark'?'Chuyển giao diện sáng':'Chuyển giao diện tối';thm.setAttribute('aria-label',thm.title);};
 setThm(document.documentElement.dataset.theme);
-// the button only swaps for the current shift (not saved: the next load starts from the shift again, see the <head> script)
-thm.addEventListener('click',()=>setThm(dark()?'light':'dark'));
+// ===== settings (set1): auto by Vietnam time / manual theme + lobby cast, chosen independently =====
+// One source of truth, saved in ba_settings. The theme button ONLY flips light/dark (never the cast);
+// pressing it while auto switches to manual, keeping whoever is on shift. Cast changes go through
+// window.castShow (Spine block below); theme changes never touch the cast and vice versa.
+const vnHour=()=>{try{return +new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false})%24}catch(e){return new Date().getHours()}};
+const autoCast=()=>{const h=vnHour();return h>=6&&h<18?'Arona':'Plana'};
+const SET=Object.assign({mode:'auto',theme:document.documentElement.dataset.theme,cast:autoCast()},LS.get('ba_settings',{}));
+if(SET.mode!=='manual')SET.mode='auto';
+if(SET.theme!=='light'&&SET.theme!=='dark')SET.theme='light';
+if(SET.cast!=='Arona'&&SET.cast!=='Plana')SET.cast='Arona';
+window.BA_SET=SET;
+const curTheme=()=>SET.mode==='auto'?(autoCast()==='Arona'?'light':'dark'):SET.theme;
+const curCast=()=>SET.mode==='auto'?autoCast():SET.cast;
+function applySet(save=true){
+ if(save)LS.set('ba_settings',SET);
+ setThm(curTheme());
+ if(window.castShow)window.castShow(curCast());
+ document.querySelectorAll('#setMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.mode));
+ document.querySelectorAll('#setTheme button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.theme));
+ document.querySelectorAll('#setCast button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.cast));
+ const mw=document.getElementById('setManualWrap'),an=document.getElementById('setAutoNote'),now=document.getElementById('setNow');
+ if(mw)mw.hidden=SET.mode!=='manual';
+ if(an)an.hidden=SET.mode!=='auto';
+ if(now)now.innerHTML=`Hiện tại: giao diện <b>${curTheme()==='dark'?'Tối':'Sáng'}</b> · ${SET.mode==='auto'?'Theo giờ':'Thủ công'} · <b>${curCast()}</b> đang trực sảnh.`;
+}
+thm.addEventListener('click',()=>{
+ if(SET.mode==='auto'){SET.cast=autoCast();SET.theme=curTheme()==='dark'?'light':'dark';SET.mode='manual';}
+ else SET.theme=SET.theme==='dark'?'light':'dark';
+ applySet();});
+document.querySelectorAll('#setMode button').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.v==='manual'&&SET.mode==='auto'){SET.theme=curTheme();SET.cast=curCast();}
+ SET.mode=b.dataset.v;applySet();}));
+document.querySelectorAll('#setTheme button').forEach(b=>b.addEventListener('click',()=>{SET.theme=b.dataset.v;applySet();}));
+document.querySelectorAll('#setCast button').forEach(b=>b.addEventListener('click',()=>{SET.cast=b.dataset.v;applySet();}));
+const setPop=document.getElementById('setPop');
+const openSet=o=>{setPop.hidden=!o;setPop.classList.toggle('in',o);};
+document.getElementById('setBtn').addEventListener('click',()=>openSet(setPop.hidden));
+document.getElementById('setX').addEventListener('click',()=>openSet(false));
+setPop.addEventListener('click',e=>{if(e.target===setPop)openSet(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!setPop.hidden)openSet(false);});
+applySet(false);
+// auto mode follows the clock while the page stays open (theme + cast together, by time)
+setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000);
 
 // ===== back-to-top button (shows after 700px of scroll) =====
 const tt=document.getElementById('totop');
@@ -4109,7 +4150,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
    lobbySwap(name,o.el);if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
-   if(auto&&typeof setThm==='function')setThm(name==='Plana'?'dark':'light');})
+   })
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
    else if(!cur&&window.lobbyFallback){lobbyFallback();ready();}
@@ -4117,9 +4158,10 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
    setTimeout(()=>lobbySay(e.V==='mix'?`File Spine của ${name} khác đời thư viện với ${other}, nên ${name} chưa lên ca được, Sensei.`
     :e.V&&e.V!=='?'?`Không mở được file Spine của ${name} (đời ${e.V}). Hôm nay ${cur||'Hina'} trực thay nhé, Sensei.`
     :`Chưa có file Spine của ${name} trong thư mục ${CH[name].dir}, nên ${cur||'Hina'} trực thay ca này, Sensei.`),1500);});}
- function tick(){const t=byTime();if(manual&&manual.slot!==t)manual=null;const want=manual?manual.name:t;
-  if(want!==cur&&want!==pending&&!(cache[want+'_tried']&&!made[want]))show(want,!manual);}
- document.getElementById('thm').addEventListener('click',()=>{manual={name:dark()?'Plana':'Arona',slot:byTime()};delete cache[manual.name+'_tried'];tick();});
+ // cast comes from settings (set1): manual cast, or by time in auto. Theme is NOT decided here.
+ function tick(){const S=window.BA_SET,want=S&&S.mode==='manual'?S.cast:byTime();
+  if(want!==cur&&want!==pending&&!(cache[want+'_tried']&&!made[want]))show(want,false);}
+ window.castShow=name=>{delete cache[name+'_tried'];tick();};
  tick();setInterval(tick,60000);
  window.spineLoad=load;
  // the window resized while the lobby was hidden (another screen open): its WebGL canvases kept the old size / GL viewport, and

@@ -1,6 +1,6 @@
 # DESIGN · Ngôn ngữ thiết kế Schale Report
 
-Cập nhật: 12/12/2026 (ux1). **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
+Cập nhật: 12/12/2026 (set2 — đảo màu icon bánh răng theo theme; gồm set1 — Cài đặt giao diện/người trực; gồm cả design21 — nhập phần đã duyệt của bản vá v2-draft: token chữ đạt tương phản, quy tắc đo thật, độ mới dữ liệu, trạng thái giao diện, kiểm tra tự động; các đề xuất đổi hình/đảo chốt cũ chưa nhập, chờ Sensei chốt từng mục). Token mới trong mục 2 là luật cho chỗ mới/sửa tới; code chưa khai token nào thì khai đúng giá trị ở đây khi chạm vào chỗ đó, không tự đổi hàng loạt trong gói khác. **Mọi AI / người sửa giao diện đọc file này trước** (cùng `_TEAM_NOTES.md` và `CODEMAP.md`).
 Quy tắc ở đây thắng thói quen riêng. Muốn đổi quy tắc: hỏi người dùng trước, rồi sửa file này.
 
 Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
@@ -13,6 +13,8 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **60-30-10:** 60% nền phòng + kính, 30% cấu trúc navy, 10% màu nhấn.
 - **Thông tin nhanh gói trong 1 màn, hạn chế cuộn.** Chi tiết cất trong popup, "Xem nhanh" (`details.lqk`) hoặc nút **icon info** (`details.qh`).
 - **Icon thay chữ khi icon đã đủ nghĩa.** Tên đầy đủ: nhãn vàng khi rê chuột + `aria-label`.
+- **Chuẩn truy cập: mục tiêu WCAG 2.2 mức AA** (mục 12), trừ ngoại lệ Sensei đã chốt và ghi rõ ở mục 12 (khóa phóng to trang, chặn xoay ngang). Chuẩn riêng của dự án (vùng bấm 44px…) có thể cao hơn AA.
+- **Luật nào kiểm tra được bằng máy thì để máy kiểm** (mục 18: `npm run check`).
 - Chạy được ở **≤900px** và **cả theme sáng / tối**. Không code chết, không code trùng, mỗi khối có comment tiếng Anh ngắn.
 
 ## 2. Màu
@@ -23,13 +25,17 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 | `--bg` | `#f3f8fd` (+ lưới 28px mờ) | nền trang |
 | `--paper` | `#ffffff` | giấy, thẻ |
 | `--ink` | `#15304d` | chữ chính |
-| `--muted` | `#5d7088` | chữ phụ |
+| `--muted` | `#5d7088` | chữ phụ (4,75:1 trên `--bg`; trên `--sky-soft` chỉ 4,45:1, ở đó dùng `--muted-on-glass`) |
 | `--muted-on-glass` | `#3a4b61` | chữ phụ trên kính (đạt 4.5:1) |
-| `--sky` | `#1597f0` | màu nhấn |
+| `--sky` | `#1597f0` | màu nhấn: **chỉ tô nền / viền / icon lớn, không làm màu chữ nhỏ** (3,13:1 trên `--paper`, 2,93:1 trên `--bg`) |
 | `--sky-soft` | `#e3f2ff` | nền nhấn nhạt |
-| `--cy` | `#00aeef` | hành động phụ, vạch tiêu đề |
+| `--cy` | `#00aeef` | vạch tiêu đề, trang trí; chỉ 2,53:1 trên trắng nên **không làm chữ**, hành động phụ dạng chữ dùng `--sky-ink` |
 | `--navy` | `#1e2b3e` | cấu trúc, chữ nút, trạng thái "đang chọn" |
 | thanh trình duyệt | `#6CC4FF` | `window.THC.light` |
+| `--sky-ink` | `#0b6bcb` | **chữ nhấn** (số, %, liên kết, nút phụ dạng chữ): 5,28:1 trên `--paper`, 4,94:1 trên `--bg`, 4,63:1 trên `--sky-soft` |
+| `--ok-ink` | `#0f7d4b` | chữ "Khắc / Chịu tốt" (5,18:1 trên trắng); `#16a362` chỉ dùng cho nền / chấm |
+| `--ph` | `#66758a` | chữ gợi ý (placeholder), 4,69:1 trên trắng |
+| `--focus` | `#0b5ed7` | viền focus bàn phím, ≥5,1:1 trên mọi nền sáng |
 
 ### Theme tối · Plana (18:00–06:00)
 | Token | Giá trị |
@@ -38,14 +44,17 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 | `--paper` | `#181a2e` |
 | `--ink` | `#e7e9fb` |
 | `--muted` / `--muted-on-glass` | `#9aa0c4` / `#cfd3f0` |
-| `--sky` (màu nhấn) | **tím Plana `#8b7cf6`** |
+| `--sky` (màu nhấn) | **tím Plana `#8b7cf6`** (5,15:1 trên `--paper` tối; chỉ 4,49:1 trên `--sky-soft` tối, chữ nhỏ ở đó dùng `--sky-ink`) |
 | `--sky-soft` / `--cyan` | `#25224a` / `#b6a8ff` |
 | thanh trình duyệt | `#1E222D` |
+| `--sky-ink` | `#b6a8ff` (= `--cyan`, ≥7:1 trên mọi nền tối) |
+| `--focus` | `#cfc8ff` (≥9,5:1 trên mọi nền tối) |
+| `--ph` | `#8e94b8` (5,77:1 trên `--paper` tối, 5,03:1 trên `--sky-soft` tối) |
 
 ### Màu riêng
 - **Vàng chanh `--ylw:#fde100`** (viền đáy `--ylw2:#d4bc00`): **CHỈ cho nút CTA chính `.go`**.
-- **Nhãn trạng thái:** vàng `#ffd84a` (thời gian còn lại, nhãn rê chuột) · hồng `#ff7fa6` (đang diễn ra / cần làm).
-- **Tier:** SS+ `#f5a400` · SS `#ff5c8a` · S `#1597f0` · A `#21b37f` · B–C `#94a3b5`.
+- **Nhãn trạng thái:** vàng `#ffd84a` (thời gian còn lại, nhãn rê chuột) · hồng `#ff7fa6` (đang diễn ra / cần làm). **Chữ trong nhãn luôn là `--ink`** (9,72:1 trên vàng, 5,66:1 trên hồng); chữ trắng chỉ 1,38:1 và 2,38:1, cấm.
+- **Tier:** SS+ `#f5a400` · SS `#ff5c8a` · S `#1597f0` · A `#21b37f` · B–C `#94a3b5`. **Chỉ dùng làm màu nền, không bao giờ làm màu chữ** (2,06–3,13:1 trên trắng); ô tier luôn có chữ tier (SS+, SS…), không chỉ màu. Chữ trên ô tier khi sửa tới phải đạt ≥4,5:1 (ứng viên đã đo: `--navy` đạt 4,57–6,93:1 ở cả 5 tier; đổi màu chữ tier là đổi hình, làm gói riêng có ảnh duyệt).
 - **Đạn / giáp: MỘT bộ duy nhất** (nền tròn icon SchaleDB, gộp ngày 02/12):
 
 | Màu | Token | Đạn | Giáp |
@@ -57,8 +66,16 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 | xanh ngọc `#2e7f78` | `--cor` | Corrosive | Composite |
 
   `--ic-*` (nền tròn icon) trỏ về các token trên: muốn đổi màu hệ thì chỉ sửa `--exp…--cor` trong `css/base.css`.
-- **Cơ chế boss:** Bắt buộc (đỏ hồng) · Cẩn thận (cam) · Mẹo (xanh).
-- **Popup khắc hệ:** Khắc / Chịu tốt = xanh lá `#16a362` · Mạnh = xanh lá nhạt · Thường = xám · Tránh = đỏ `#b4192f`.
+
+- **Cơ chế boss:** Bắt buộc (đỏ hồng) · Cẩn thận (cam) · Mẹo (xanh), luôn kèm chú thích chữ — không để người dùng đoán nghĩa chỉ từ màu chấm (cam `#ee8a1f` chỉ 2,53:1, đỏ hồng `#e2456b` chỉ 3,96:1 trên trắng).
+- **Popup khắc hệ:** Khắc / Chịu tốt = xanh lá `#16a362` (làm chữ thì dùng `--ok-ink` `#0f7d4b`) · Mạnh = xanh lá nhạt · Thường = xám · Tránh = đỏ `#b4192f` (6,73:1 trên trắng, đạt). Khắc / Tránh ghi bằng chữ kèm mũi tên (▲ khắc, ▼ tránh), không chỉ xanh / đỏ.
+
+### Quy tắc tương phản (đo thật 12/12/2026)
+
+- **Chữ thường ≥4,5:1; chữ lớn (≥17px đậm hoặc ≥22px) và thành phần giao diện / icon ≥3:1.** Số tương phản ghi trong mục này đã tính bằng công thức WCAG; màu mới phải đo trước khi ghi vào đây.
+- **Màu không bao giờ là tín hiệu duy nhất.** Đạn / giáp: hình (kiếm / khiên) cho LOẠI nhưng **HỆ chỉ có màu**, nên trong popup, bảng và `aria-label` phải ghi tên hệ bằng chữ; chỗ rộng thêm mã 1 chữ cái (E / P / M / S / C).
+- **Chữ trên kính:** `--muted-on-glass` `#3a4b61` chỉ đạt 4,5:1 khi nền sau kính đủ sáng (8,9:1 trên trắng, nhưng kính trắng 48% trên vùng ảnh phòng rất tối chỉ còn ~2,1:1). Mỗi ảnh phòng mới phải kiểm bằng mắt / đo ở vùng tối nhất sau khung kính chứa chữ. axe-core không đo được chữ trên nền ảnh, mục này kiểm tay.
+- **Theme + người trực (set1, Sensei chốt 12/12/2026):** hai chế độ trong popup **Cài đặt** (nút bánh răng `rp-setting.png` trên thanh bar; glyph trắng đảo đen trên vòng trắng ở theme sáng, giữ trắng trên vòng tối ở theme tối — cùng hệ vòng `.tb-ic`, không đĩa navy riêng). **Theo giờ:** ẩn hết tùy chọn dưới, 06:00–18:00 sáng + Arona trực, ngoài khung tối + Plana trực (giờ VN), tự đổi khi qua mốc lúc trang đang mở. **Thủ công:** mới hiện hai rãnh riêng Sáng/Tối và Arona/Plana, chọn độc lập. **Nút chuyển theme trên thanh bar chỉ đổi sáng/tối, không liên quan Arona/Plana** — bấm khi đang Theo giờ thì tự chuyển Thủ công, giữ nguyên người đang trực. Lựa chọn lưu khóa `ba_settings` qua helper `LS`; script inline trong `<head>` đọc chế độ thủ công trước khi vẽ (kèm `theme-color` + `color-scheme` + `--bc`, **không scope `--bc` theo `.booting`**, bẫy ux2) để không nháy màu. Ca Spine chỉ nhận người trực từ Cài đặt (`window.castShow`), không tự đổi theme nữa. Điện thoại ẩn nút nhà trên thanh bar (Dock đã có Sảnh) để lấy chỗ cho bánh răng.
 
 ## 3. Chữ
 
@@ -66,7 +83,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **5 cỡ chữ (UI v2):** `--fs-xs` 11.5 · `--fs-sm` 13 · `--fs-md` 14.5 · `--fs-lg` 17 · `--fs-xl` 22. Không tự đặt cỡ lẻ (12.5, 12.8…).
 - **Nhãn nhỏ** (`.k`, `.lm`, `.mode`): 11.5px, đậm 800, VIẾT HOA, giãn chữ .06em.
 - **Tiêu đề mục:** đậm, nghiêng, có vạch cyan nghiêng −12° phía trước (`.sec-head h2::before`, `.live-top h2::before`).
-- **Số** (đếm ngược, %): đậm 800, `font-variant-numeric:tabular-nums`, màu `--sky`.
+- **Số** (đếm ngược, %): đậm 800, `font-variant-numeric:tabular-nums`, màu `--sky-ink` (số ≥22px đậm vẫn được dùng `--sky`).
 
 ## 4. Khoảng cách · bo góc
 
@@ -92,11 +109,15 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Ánh sáng chéo** (`::before`): radial trắng ở góc trên trái, như ánh sáng trên kính cong.
 - **Bóng đổ** `--lg-drop`: mềm, xanh navy.
 - Trình duyệt không có `backdrop-filter`: dùng nền gần đặc.
+- **Ngân sách kính (máy yếu):** tối đa **2 lớp `backdrop-filter` nhìn thấy cùng lúc**. Thẻ trong kính không blur (đã đúng).
 
 ## 6. Nút · tab
 
 - **Nghiêng −12°** (`--skw`, `transform:skewX`) + bo **6px**: `.go`, `.rf`, tab, nút lọc, nút chọn boss, nhãn trạng thái.
 - **Chỉ nút điều khiển chung mới tròn:** Back, Home, sáng / tối, icon info, BGM, nút × đóng popup.
+- **Vùng bấm ≥44px trên cảm ứng, tách khỏi kích thước hiển thị:** rãnh 40px, tab 34px, nút `.bsel` 40×40px giữ nguyên hình dạng; vùng bấm thật phải đạt 44px và **đo thật** (Playwright / chạm thử), không kê công thức `::after` chưa kiểm chứng — tab trong rãnh cuộn ngang bị `overflow` cắt pseudo-element ở hai đầu hàng và vùng bấm kề nhau dễ chồng nhau. Mẫu pseudo đã dùng được: `#gmx`, `.pvinfo`, `.bxar`, `.bxq` (ux1).
+- **Focus bàn phím:** mọi phần tử bấm được có `:focus-visible` rõ: `outline:2px solid var(--focus); outline-offset:2px`. Không `outline:none` mà không có thay thế.
+- **Thao tác kéo / vuốt phải có đường thay thế bằng nút / phím.** Hiện trạng: cổng điều khoản đã bấm Enter/Space trên núm trượt được; sheet học sinh có nút × và phím Enter trên thanh kéo; popup chiêu boss đã có nút đặt lại 1× (zoom1), còn thiếu nút +/− zoom — bổ sung khi chạm vào popup đó, đừng ghi là đã có.
 - **Rãnh tab liền mạch (Sensei chốt 12/12/2026, mẫu chuẩn PvP `.pvtabs`):** mọi hàng tab **chỉ chọn một** (giai đoạn, tuần banner, UE/Skill/Gear, boss, tier, PvP, loại boss `#bf`, lọc Roster `#rfil`) nằm trong **một khung nền kính liên tục** nghiêng −12°, không bị khoảng trống cắt quãng. Tab bên trong không viền riêng, không thẻ rời; chỉ tab đang chọn mới có mảng `--btn-on` nổi trong rãnh. Thẻ nghiêng rời cách nhau bằng gap là sai chuẩn, dù từng tab đúng nghiêng/bo góc. **Một khối CSS duy nhất** (khối BUTTONS & TABS trong `css/ui.css`) giữ hình học mọi rãnh — không copy rule rãnh sang từng màn, không chồng lớp đè.
 - **Kích thước (ép đúng chuẩn, ux1 12/12/2026):** rãnh cao **40px** (`--trk-h`), bo `--trk-r` = `--r-md` 14px, chữ 13.5px đậm 800. Tab trong rãnh: `--trk-tab` 34px + `--trk-pad` 3px trên/dưới = 40px, bo 6px. Hàng dài (Tier, tuần banner, chọn boss/giáp mức sử dụng) **một hàng cuộn ngang** ẩn thanh cuộn, tab `flex:none` — không quấn nhiều hàng, không ép vừa khít. Dải icon boss `.bsel` không phải tab chữ: nút 40×40px, icon 34px, không nghiêng.
 - **2 trạng thái:**
@@ -113,7 +134,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   Cỡ: 24px thường · 40px bộ lọc · 26px góc thẻ học sinh · 22px cạnh tên boss · 18px trong lịch · 30px tiêu đề popup.
 - **Role (`Icons/game/Role_*.png`):** hình trắng không nền, navy ở theme sáng, trắng ở theme tối.
 - **Vị trí:** trong bộ lọc Học sinh chỉ chữ nghiêng đậm FRONT / MIDDLE / BACK như SchaleDB (Sensei chốt 12/12/2026, fil2 — không gắn icon `pos-*.png` vào viên lọc). Tấm vị trí của game vẫn dùng ở badge trong popup học sinh (`posIc`).
-- **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`).
+- **Emoji được thay bằng icon game** qua `js/icons.js` (bảng `MAP`). **HTML nguồn không chứa emoji làm nhãn** (hiện còn 📋👥💠⚔️🎟️🎫🎯🏆🏠📶🔇🔓🤝🧩🧮 trong chip / Dock / ô sảnh / nút — dọn dần khi chạm vào chỗ đó): JS lỗi hoặc trình đọc màn hình sẽ hiện/đọc sai. Thay bằng `<img alt="">` hoặc nền CSS kèm `aria-label` / chữ ẩn.
 - **Không dùng icon / emoji mặc định trong UI.** Lục trong repo tìm icon thật trước; thiếu icon nào thì **báo người dùng thêm** file `rp-*` vào `Icons/badge/` (mọi file trong `badge/` bắt đầu bằng `rp-`). Icon mới phải thêm vào bảng `MAP` của `js/icons.js`.
 - **Icon phải tương phản được với nền ở cả hai theme.** Icon tông sáng (vd `rp-info.png`) đặt trên nền kính sáng sẽ chìm: ở theme sáng, nút chứa icon đó phải có **đĩa nền mờ + viền mảnh**, và **đĩa phải tương phản với chính glyph của icon** — `rp-info.png` là glyph trắng nên đĩa là navy mờ, đĩa trắng thì glyph vẫn chìm (chốt 10/12/2026, info3).
 - **Không ghi nguồn / credit cho bộ icon RidhonPota.**
@@ -122,7 +143,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 - **Nhãn trạng thái** (`#home .tile .ttag`): viên vàng / hồng, có đuôi nhọn, nằm trên mép thẻ.
 - **Nhãn rê chuột** (`.lpill::after`): cùng kiểu viên vàng có đuôi, bật lên nhẹ. Thiết bị cảm ứng không hiện.
-  Khung chứa phần tử có nhãn **không được cắt tràn** (`overflow:hidden`), nếu không nhãn sẽ bị che.
+  Khung chứa phần tử có nhãn **không được cắt tràn** (`overflow:hidden`), nếu không nhãn sẽ bị che. Nhãn cũng phải hiện khi **focus bàn phím** (`:focus-visible`), không chỉ khi rê chuột; thông tin quan trọng không chỉ nằm ở hover.
 - **Thẻ nhanh dùng chung** (TA/GA, FRR, JFD): `pills()` cho icon giáp / đạn cạnh tên, `whenHTML()` cho ô ngày 1 dòng + đếm ngược. Màn mới có giáp / lịch thì dùng 2 hàm này, không viết lại.
 - **Danh sách học sinh trong khung nhỏ** (đội gợi ý FRR, "Xem nhanh" TA/GA): thêm class **`.avo`**: chỉ avatar + huy hiệu ở góc, tên hiện ở nhãn vàng khi rê chuột, bấm vẫn mở hồ sơ.
 - **Nguồn / chú thích dài:** luôn nằm trong nút **icon info** cạnh tiêu đề (`details.qh` → `.qhp`), không để chữ mờ ở chân khung. Icon info vẽ ở **50% cỡ vùng bấm**, vùng bấm giữ nguyên (≥44px trên điện thoại).
@@ -153,7 +174,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   - sảnh lưới 2 cột (bento), TA/GA rộng gấp đôi
   - popup thành sheet từ dưới lên
   - vùng bấm ≥ 44px
-- **Chuẩn màn hình kiểm nghiệm (bắt buộc, chốt 10/12/2026):** mọi thay đổi có yếu tố điện thoại phải đo đạt ở cả **430×932 (iPhone 14 Pro Max)** và **412×915 (Galaxy Quantum2)** — đo bằng engine đích khi lỗi phụ thuộc engine (WebKit cho iPhone). Điểm gãy đang dùng: **≤900px** = điện thoại · **≥1100px** = thẻ banner xếp 2 cột · **≤820px** = trang boss xếp dọc.
+- **Chuẩn màn hình kiểm nghiệm (bắt buộc, chốt 10/12/2026):** mọi thay đổi có yếu tố điện thoại phải đo đạt ở cả **430×932 (iPhone 14 Pro Max)** và **412×915 (Galaxy Quantum2)** — đo bằng engine đích khi lỗi phụ thuộc engine (WebKit cho iPhone). Điểm gãy đang dùng: **≤900px** = điện thoại · **≥1100px** = thẻ banner xếp 2 cột · **≤820px** = trang boss xếp dọc. Bộ kiểm tra tự động đo thêm **820×1180 (tablet)** và **1280×800 (laptop)** để phát hiện tràn ngang; chưa có bố cục riêng cho dải tablet/điện thoại nằm ngang thì chỉ ghi nhận kết quả đo, không tự thiết kế lại. Không có thanh cuộn ngang ở bất kỳ cỡ nào; bảng / code rộng cuộn trong khung riêng.
 
 ## 10. Chuyển động
 
@@ -162,6 +183,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Sheet học sinh:** kéo xuống để đóng, 2 nấc trên điện thoại.
 - **Màn loading:** logo SCHALE lật như đồng xu, tắt kiểu CRT (0,25s).
 - Hệ thống bật **"giảm chuyển động"** thì mọi animation chạy xong ngay.
+- **Token chuyển động** (đặt tên cho số đang dùng, khai khi chạm vào chỗ đó): `--dur-fast` .12s (bấm) · `--dur-base` .22s (đóng popup) · `--dur-open` .5s (mở màn / popup) · `--ease-out` `cubic-bezier(.32,.72,0,1)` · `--ease-pop` `cubic-bezier(.2,1.25,.3,1)`. Không đặt thời lượng / đường cong lẻ.
 
 ## 11. Âm thanh
 
@@ -171,21 +193,15 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 ## 12. Khả năng truy cập
 
-- **Tương phản:** chữ nhỏ trên kính khoảng 4.5:1 ở cả hai theme.
-- **Bàn phím:** có viền focus; Esc đóng popup / màn.
-- **Nút chỉ có icon:** luôn có `aria-label`.
-- **Vùng bấm trên điện thoại:** ≥ 44px.
+- **Mục tiêu: WCAG 2.2 mức AA**, trừ hai ngoại lệ Sensei đã chốt dưới đây. Tương phản phải **đo thật** (quy tắc ở mục 2), không ước lượng bằng mắt.
+- **Bàn phím:** viền focus rõ (mục 6); Esc đóng popup / màn; mọi chức năng dùng được bằng bàn phím; thao tác kéo có đường thay thế (mục 6).
+- **Nút chỉ có icon:** luôn có `aria-label`. `<html lang="vi">`; thứ tự tiêu đề (h1 → h2…) không nhảy cấp; mỗi màn có tiêu đề rõ.
+- **Vùng bấm trên điện thoại:** ≥ 44px, đo thật (mục 6).
+- Thông tin quan trọng không chỉ nằm ở màu (mục 2) hay chỉ nằm ở hover (mục 8).
+- Thông báo ngắn (toast, "Đã lưu") có `role="status"` / `aria-live="polite"`.
+- **Ngoại lệ đã chốt, không tự gỡ:** (1) thẻ viewport khóa phóng to trang (`maximum-scale=1.0, user-scalable=no`, Sensei chốt 04/12 vì pinch zoom làm vỡ bố cục) — test viewport trong bộ kiểm tra tự động đỏ ở điểm này là cố ý; (2) màn chặn xoay ngang `#rot` trên điện thoại (Sensei chốt 03/12 "chặn luôn, không cho xoay"). Muốn đổi hai điểm này phải hỏi Sensei và thử trên iPhone thật trước.
 
 ---
-
-## Khi thêm thành phần mới: kiểm tra nhanh
-
-1. Dùng token có sẵn (màu, cỡ chữ, khoảng cách, bo góc), không đặt số lẻ.
-2. Đủ theme sáng **và** tối? Đủ ≤900px?
-3. Vàng chỉ ở `.go`? Nút nghiêng −12° bo 6px? Nút mới đã khai `color` tường minh và bo góc thắng được `.live button` chưa (kiểm computed style, mục 6)?
-4. Khung cạnh nhau cao bằng nhau (`stretch`, không `align-items:start`)? Cột lệch nhau thì cân lại bố cục, không để khung lơ lửng kết thúc giữa chừng?
-5. Thông tin dài đã cất vào icon info, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
-6. Đã tăng `?v=` trong `index.html` và ghi vào `_TEAM_NOTES.md`?
 
 ## 13. Cơ chế boss (thêm 06/12/2026, người dùng duyệt)
 
@@ -204,3 +220,59 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 - **Hàng nút có nhiều mục trên điện thoại → 1 hàng cuộn ngang** ẩn thanh cuộn (mẫu: hàng ngày banner, bnv1), giống dải icon boss `#bsel`. Không để quấn nhiều hàng.
 - **Nhiều thẻ trên PC → xếp 2 cột bằng `column-count`** (mẫu: thẻ banner ≥1100px, bnv1): đầu thẻ bắc cả 2 cột, mỗi thẻ `break-inside:avoid`. Grid từng thử: hàng bị kéo theo thẻ cao nhất, phí chỗ hơn.
 - **Ảnh khác tỉ lệ khung trong popup → giữ tỉ lệ gốc + nền blur** (mẫu: popup chiêu boss, zoom1): lớp nền là chính bức ảnh phóng phủ kín + blur + tối đi; ảnh chính fit trọn, **zoom 1–4× bằng cuộn chuột / chụm 2 ngón, kéo để di chuyển**, bấm đúp đổi 1× ↔ 2,5×, đổi ảnh là reset zoom. Video không áp dụng.
+
+## 15. Độ mới của dữ liệu · roster mẫu (thêm 12/12/2026, design21)
+
+- **Mọi khối có ngày** (banner, TA/GA, FRR, JFD, kế hoạch UE, tier) hiển thị **"Cập nhật <ngày> · nguồn"** trong icon info hoặc chip nhỏ cạnh tiêu đề. Lịch Global dự đoán gắn chip **"Dự đoán"** (xám, có icon info giải thích), không dùng màu mới.
+- **Nội dung có mốc ngày phải có hạn:** câu khuyên kiểu "trước 1/12" **không viết cứng trong HTML**; sinh từ dữ liệu có trường `exp` (ngày hết hạn). Qua mốc, UI tự ẩn câu đó hoặc đổi thành "đã qua". Mục "Mùa" dùng `.st` (Đang diễn ra / Sắp mở / Đã kết thúc) đã có sẵn, hãy dùng chung.
+- **Cảnh báo dữ liệu cũ:** khối có lịch cập nhật mà quá **14 ngày** chưa cập nhật thì hiện chip "Dữ liệu có thể cũ". Không gắn cảnh báo này cho nội dung tĩnh (guide boss, BIO…) — ở đó ghi ngày rà soát trong icon info là đủ.
+- **Roster mẫu:** khi người dùng **chưa lưu roster thật**, mọi câu kiểu "Bạn đã nâng xong…", "Bạn có 2.595 Eligma" phải đổi sang giọng trung tính "Roster mẫu…" kèm nhãn **"Roster mẫu"** ở sảnh. Chỉ dùng giọng "của bạn" sau khi bấm **Lưu**.
+- **Khóa lưu trên trình duyệt:** khóa mới đặt theo quy ước `ba_*` và **luôn đọc/ghi qua helper `LS.get / LS.set`**, không dùng `localStorage` trần (chết ở origin mờ — bẫy trong HANDOFF).
+
+## 16. Chia sẻ (thêm 12/12/2026, design21)
+
+- **Hash ổn định:** `#banners`, `#live`, `#tier` không đổi tên. Muốn đổi thì giữ bí danh cũ.
+- **Ảnh xem trước:** `og:image` riêng **1200×630** (tên trang + banner / boss hiện tại) và `twitter:card = summary_large_image`. Không dùng icon apple-touch làm ảnh xem trước (hiện trạng đang dùng, sửa khi có ảnh 1200×630).
+
+## 17. Trạng thái giao diện · ô nhập · lớp chồng (thêm 12/12/2026, design21)
+
+- **Đang tải:** khung xương (skeleton) bằng khối kính đúng kích thước, không để bố cục nhảy; màn loading toàn app chỉ lần đầu.
+- **Trống:** icon game + 1 câu ngắn + 1 nút hành động (vd roster trống → "Mở Roster").
+- **Lỗi / mất mạng:** 1 câu ngắn + nút **"Thử lại"**; nếu có dữ liệu đã lưu thì vẫn hiện kèm nhãn "Dữ liệu đã lưu".
+- **Toast** ("Đã lưu", "Đã xuất file"): kính, nằm trên Dock, 3 giây, `role="status"`.
+- **Nút nguy hiểm** (Bắt đầu lại, xóa roster): chữ `--danger` `#b4192f` (6,73:1 trên trắng), **luôn có hộp xác nhận**. Không dùng vàng `--ylw`.
+- **Ô nhập / tìm kiếm:** cao **44px**, bo `--r-md`, viền kính, focus theo mục 6; chữ **≥16px trên điện thoại** (iOS tự phóng to khi focus vào ô nhỏ hơn 16px); placeholder `--ph`; có nút × xóa nội dung.
+- **Lớp chồng (z-index) — hiện trạng, không tự đặt thang mới:** `.apop` 120 · `.tos` 140 · `#boot` 9999 · `#rot` 2147483647, còn lại là giá trị nhỏ 0–80 trong từng màn. Thêm lớp mới thì đối chiếu bảng này và chụp kiểm chứng chồng lớp thật; muốn chuẩn hóa thành token phải lập bảng đối chiếu giá trị thật và làm gói riêng.
+
+## 18. Kiểm tra tự động (thêm 12/12/2026, design21)
+
+Bộ công cụ nằm ở gốc repo (xem `README-TOOLING.md`, đã push 12/12/2026). `npm run check` = **Stylelint** (`.stylelintrc.json`) + **luật riêng** (`tools/check-rules.mjs`) + **Playwright / axe-core** (`tests/`). **Trạng thái:** Stylelint và luật riêng đã chạy thật; phần Playwright **chưa chạy thử** trong môi trường soạn gói — lần chạy đầu trên máy Sensei có thể cần chỉnh nhỏ, đừng tin là đã xanh sẵn.
+
+| Luật trong file này | Ai kiểm |
+|---|---|
+| Dùng token màu / cỡ chữ / bo góc, không giá trị lẻ (mục 2–4) | Stylelint (cảnh báo, hạ ngưỡng dần) |
+| Cấm `align-items:start`, cấm `clip-path: polygon` (mục 4, 9) | Stylelint (lỗi) |
+| Vàng chỉ ở `.go` (mục 2) | `check-rules.mjs` |
+| Sửa `css/` / `js/` thì tăng khóa cache + ghi `_TEAM_NOTES.md` | `check-rules.mjs` |
+| Tương phản, `aria-label`, `lang` (mục 12) | axe-core (WCAG 2.2 AA), 2 theme |
+| Không tràn ngang; vùng bấm ≥44px trên điện thoại (mục 6, 9) | Playwright, 430/412/820/1280 |
+| Chữ trên nền ảnh phòng, hover-only, nội dung hết hạn | **Kiểm tay** (máy chưa đo được) |
+
+- **Baseline là cái khóa (ratchet), không phải chỗ giấu lỗi:** chỉ chạy `npm run baseline` khi lỗi **giảm**, hoặc khi Sensei chấp nhận tạm và có ghi lý do trong `_TEAM_NOTES.md`. Test viewport khóa zoom đỏ là ngoại lệ đã chốt (mục 12), không "sửa" bằng baseline.
+- Agent sửa code: chạy `npm run check` khi môi trường cho phép và dán kết quả trước khi báo xong; không chạy được thì nói rõ chưa chạy, không báo xanh thay. Luồng giao việc giữ nguyên: agent trả file + đường dẫn đích, **Sensei chép, kiểm localhost, tự push** — không tự đổi sang nhánh/pull request khi chưa được chốt.
+- Đổi luật trong file này thì **cập nhật cấu hình kiểm tra tương ứng** cùng lúc.
+
+---
+
+## Khi thêm thành phần mới: kiểm tra nhanh
+
+1. Dùng token có sẵn (màu, cỡ chữ, khoảng cách, bo góc), không đặt số lẻ.
+2. Đủ theme sáng **và** tối? Đủ ≤900px?
+3. Vàng chỉ ở `.go`? Nút nghiêng −12° bo 6px? Nút mới đã khai `color` tường minh và bo góc thắng được `.live button` chưa (kiểm computed style, mục 6)?
+4. Khung cạnh nhau cao bằng nhau (`stretch`, không `align-items:start`)? Cột lệch nhau thì cân lại bố cục, không để khung lơ lửng kết thúc giữa chừng?
+5. Thông tin dài đã cất vào icon info, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
+6. Đã tăng khóa cache trong `index.html` (chèn `d=` riêng, không thay nguyên chuỗi `?v=`) và ghi vào `_TEAM_NOTES.md`?
+7. Chữ nhỏ dùng `--sky-ink` (không dùng `--sky`/`--cy`)? Màu tier chỉ làm nền? Có thông tin nào chỉ dựa vào màu hoặc hover không? Chữ trên kính đã kiểm ở vùng ảnh tối nhất chưa?
+8. Vùng bấm ≥44px đo thật, có focus rõ, thao tác kéo có đường thay thế bằng nút/phím?
+9. Khối có ngày đã có "Cập nhật" / "Dự đoán" và hạn (`exp`)? Chưa lưu roster thật thì chữ vẫn giọng "Roster mẫu"? Khóa lưu mới là `ba_*` qua helper `LS`?
+10. `npm run check` đã chạy (hoặc đã nói rõ chưa chạy được)? Lỗi mới đã xử lý, không giấu bằng baseline?

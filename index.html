@@ -35,7 +35,7 @@
      in js/app.js, so the Spine loading later never flips it. THC = the two browser-bar colours, ONE place (setThm in app.js reads it).
      Opening on the lobby also sets html.booting here, before first paint, so js/boot.js knows to show the loading screen. -->
 <script>(function(){var R=document.documentElement,h,x=location.hash.slice(1);try{h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false})%24}catch(e){h=new Date().getHours()}
-window.THC={light:'#6CC4FF',dark:'#1E222D'};R.dataset.theme=h>=6&&h<18?'light':'dark';if(!x||x==='home')R.classList.add('booting');
+window.THC={light:'#6CC4FF',dark:'#1E222D'};R.dataset.theme=h>=6&&h<18?'light':'dark';try{var st=JSON.parse(localStorage.getItem('ba_settings')||'null');if(st&&st.mode==='manual'&&(st.theme==='light'||st.theme==='dark'))R.dataset.theme=st.theme}catch(e){}if(!x||x==='home')R.classList.add('booting');
 var sch=document.createElement('meta');sch.name='color-scheme';sch.content=R.dataset.theme;document.head.append(sch);
 var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=THC[R.dataset.theme]})()</script>
 <!-- critical boot colours (inline, so nothing can delay them): --bc = the boot colour of the theme, used by css/ui.css too -->
@@ -45,7 +45,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261211-audit1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1">
-<link rel="stylesheet" href="css/ui.css?d=20261212-ux2">
+<link rel="stylesheet" href="css/ui.css?d=20261212-set2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -79,14 +79,15 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="bgm-ctl" id="bgmCtl">
     <button class="tb-ic bgm-btn" id="bgmBtn" type="button" aria-label="Bật/tắt nhạc nền" aria-pressed="true" title="Nhạc nền (di chuột để chỉnh âm lượng)">
       <span class="bgm-vis" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="bgm-off" aria-hidden="true">🔇</span>
+      <span class="bgm-off" aria-hidden="true"><img src="Icons/badge/rp-mute.png" alt=""></span>
     </button>
     <div class="bgm-pop" id="bgmPop" role="group" aria-label="Âm lượng nhạc nền">
       <span class="bgm-pct" id="bgmPct">50%</span>
       <input type="range" id="bgmVol" min="0" max="100" value="50" aria-label="Âm lượng nhạc nền">
     </div>
   </div>
-  <a class="tb-ic" href="#home" aria-label="Về sảnh" title="Về sảnh">🏠</a>
+  <button class="tb-ic" id="setBtn" type="button" aria-label="Cài đặt" title="Cài đặt"><img src="Icons/badge/rp-setting.png" alt=""></button>
+  <a class="tb-ic tb-home" href="#home" aria-label="Về sảnh" title="Về sảnh">🏠</a>
 </header>
 <nav class="dock" id="dock" aria-label="Chuyển màn nhanh">
   <a href="#home"><i>🏠</i><span>Sảnh</span></a>
@@ -666,6 +667,33 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </div>
 
 <!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
+<!-- Settings (set1): auto = by Vietnam time, nothing else shown; manual reveals theme + lobby cast,
+     chosen independently. The top-bar theme button only flips light/dark, never the cast. -->
+<div class="apop" id="setPop" hidden role="dialog" aria-modal="true" aria-label="Cài đặt">
+ <div class="apb">
+  <button class="apx" id="setX" type="button" aria-label="Đóng">×</button>
+  <div class="aph"><span class="apic setapic"><img src="Icons/badge/rp-setting.png" alt=""></span>
+   <div><small>Cài đặt</small><h4>Giao diện &amp; người trực</h4></div></div>
+  <p class="setnote">Nút mặt trăng/mặt trời trên thanh bar đổi nhanh sáng/tối và tự chuyển sang <b>Thủ công</b>. Muốn về tự động thì chọn <b>Theo giờ</b> ở đây.</p>
+  <div class="setk">Giao diện</div>
+  <div class="settabs" id="setMode">
+   <button type="button" data-v="auto">Theo giờ</button><button type="button" data-v="manual">Thủ công</button>
+  </div>
+  <div id="setManualWrap" hidden>
+   <div class="setk">Chế độ thủ công</div>
+   <div class="settabs" id="setTheme">
+    <button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button>
+   </div>
+   <div class="setk">Người trực sảnh</div>
+   <div class="settabs" id="setCast">
+    <button type="button" data-v="Arona">Arona</button><button type="button" data-v="Plana">Plana</button>
+   </div>
+   <p class="setnote">Sáng/tối và người trực chọn riêng: đổi theme không đổi người trực, đổi người trực không đổi theme.</p>
+  </div>
+  <p class="setnote" id="setAutoNote">06:00–18:00 giao diện sáng, Arona trực; ngoài khung giao diện tối, Plana trực (giờ Việt Nam). Không có tùy chọn thêm.</p>
+  <div class="setnow" id="setNow"></div>
+ </div>
+</div>
 <div class="clog" id="clog" role="dialog" aria-modal="true" aria-labelledby="clogT">
   <div class="clog-box">
     <div class="clog-hd">
@@ -687,7 +715,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/usage.js?v=20261209-use1"></script>
 <script src="data/pyro.js?v=20261208-pyro1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261212-new14&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14"></script>
+<script src="js/app.js?d=20261212-set1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

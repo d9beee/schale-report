@@ -2,6 +2,15 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 12/12/2026 · set2: đảo màu icon bánh răng theo theme (cộng dồn set1)
+- Sensei test set1: logic theme + thủ công/tự động ổn, nhưng đĩa navy + bánh răng trắng lạc quẻ giữa các vòng trắng trên thanh bar. Sửa: bỏ đĩa navy, nút Cài đặt dùng đúng vòng `.tb-ic` như nút kề bên; glyph trắng đảo đen (`filter:brightness(0)`) ở theme sáng, giữ trắng ở theme tối. Icon đầu popup Cài đặt đảo tương tự. **Bẫy: icon glyph trắng trên thanh bar thì đảo màu glyph theo theme, đừng chế đĩa nền riêng.** Khóa cache `d=20261212-set2` (ui.css).
+
+## 12/12/2026 · set1: Cài đặt giao diện + người trực sảnh (gồm DESIGN design21)
+- Thêm nút bánh răng Cài đặt trên thanh bar (`Icons/badge/rp-setting.png`, **file mới phải push kèm**; glyph trắng nên đĩa navy ở theme sáng) và popup `#setPop` dùng `.apop/.apb`, rãnh `.settabs` thêm vào khối BUTTONS & TABS chung. Điện thoại ẩn nút nhà trên thanh bar (Dock đã có Sảnh). Icon mute `rp-mute.png` thay emoji 🔇 trong nút BGM.
+- Logic Sensei chốt: **Theo giờ = ẩn hết phần dưới** (06:00–18:00 sáng + Arona, ngoài khung tối + Plana, giờ VN, tự đổi qua mốc khi trang đang mở); **Thủ công mới hiện** rãnh Sáng/Tối và rãnh Arona/Plana, chọn riêng. **Nút chuyển theme chỉ đổi sáng/tối, không đổi người trực**; bấm khi đang Theo giờ tự chuyển Thủ công giữ nguyên người trực. Lưu `ba_settings` qua `LS`; script `<head>` đọc thủ công trước khi vẽ chống nháy. **Bẫy: đừng gắn lại theme với ca Spine** — `show()` không còn gọi `setThm`, người trực đi qua `window.castShow`, theme chỉ do Cài đặt/nút theme quyết.
+- Kiểm chứng Chromium trên bản sao repo: mặc định Theo giờ ẩn phần dưới; bấm nút theme → Thủ công + Tối + Arona vẫn trực, lưu đúng `ba_settings`; Thủ công + Plana + Sáng giữ nguyên theme; quay về Theo giờ ẩn phần dưới; tải lại trang giữ Thủ công/Tối/Plana. Chụp 1440×900 + 430×932 + 412×915. WebKit/iPhone thật chờ Sensei. Khóa cache `d=20261212-set1` (ui.css + app.js), đuôi `-set1`.
+- `DESIGN.md` trong gói này **gồm cả design21** (Nhóm A + sửa Nhóm C của v2-draft) cộng luật Cài đặt ở mục 2 — chép file này là đủ, không cần chép gói design21 riêng nữa. Nhóm B vẫn chưa nhập/chưa chốt.
+
 ## 12/12/2026 · new14: sửa câu reroll hết đá nhau (cộng dồn trên clog14)
 - Sensei chốt lại thứ tự reroll lượt x10 hướng dẫn (tối đa 10 lần): **Aru trước** (đầu game đi camp toàn giáp đỏ), kế **Iori**, đủ DPS mới lấy hỗ trợ **Ako/Iroha**, **Hibiki** khi thiếu diện rộng Mystic. **Shun một mình không phải lựa chọn ưu tiên — chỉ thật sự mạnh khi ra cùng Aru trong một lượt x10** nhờ buff cost đầu trận; không ra cặp này không reset săn hoàn hảo. Bỏ câu cũ "Shun đáng giữ nhất" và tiêu đề bước "giữ Shun" (nay "ưu tiên Aru") vì đá với thứ tự trên; Changelog 1.4 + bài Facebook cũng đổi "reroll giữ Shun" → "reroll ưu tiên Aru". **Bẫy: đừng viết lại Shun là em đáng giữ nhất trong reroll.** Khóa cache `d=20261212-new14` (app.js), đuôi `-new14`.
 
