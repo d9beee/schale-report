@@ -1537,11 +1537,420 @@ function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n
   sum.innerHTML=has?`Hiện tại <b>${fn(bal)}</b> = <b>${fn(Math.floor(bal/120))}</b> lượt quay (120/lượt)${bal>=24000?', đã đủ mốc chắc chắn 24.000':`, còn thiếu <b>${fn(24000-bal)}</b> tới mốc chắc chắn 24.000`}. Mỗi banner dưới đây đã cộng số này.`
    :'Nhập số đang có, mỗi banner dưới đây sẽ cộng dồn thêm nếu không tiêu. Trang tự lưu trên trình duyệt này.';};
  inp.addEventListener('input',upd);upd();}
-const pyroBtn=document.getElementById('pyroBtn');if(pyroBtn){pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
- /* pyro7: on phones the button moves out of #banners to #s-banner so CSS can pin it fixed under the topbar */
+const pyroBtn=document.getElementById('pyroBtn'),gachaBtn=document.getElementById('gachaBtn');
+if(pyroBtn){pyroBtn.addEventListener('click',()=>pyroPop(pyroBtn));
+ if(gachaBtn)gachaBtn.addEventListener('click',()=>gcPop(gachaBtn));
+ /* pyro7: on phones the buttons move out of #banners to #s-banner so CSS can pin them fixed under the topbar.
+    gacha1: the recruitment icon rides in the same row, left of the Pyroxene icon, and moves with it. */
  const mqP=window.matchMedia('(max-width:900px)'),banSec=document.getElementById('s-banner'),banFrame=document.getElementById('banners');
- const placeP=()=>{if(!banSec||!banFrame)return;if(mqP.matches){if(pyroBtn.parentElement!==banSec)banSec.appendChild(pyroBtn);}else if(pyroBtn.parentElement!==banFrame)banFrame.prepend(pyroBtn);};
+ const placeP=()=>{if(!banSec||!banFrame)return;
+  [gachaBtn,pyroBtn].forEach(b=>{if(!b)return;
+   if(mqP.matches){if(b.parentElement!==banSec)banSec.appendChild(b);}
+   else if(b.parentElement!==banFrame)banFrame.prepend(b);});};
  placeP();if(mqP.addEventListener)mqP.addEventListener('change',placeP);else if(mqP.addListener)mqP.addListener(placeP);}
+
+// ===== gacha1: recruitment simulator (envelope opening, current Global banner) =====
+// Pool: data/gacha.js (permanent Global students from SchaleDB); pickups come from the live BAN window,
+// so a limited pickup is added back even though she is not in the permanent pool. Rates: 1 star 78.5%,
+// 2 star 18.5%, 3 star 3% (6% on a Fest window), featured 0.7% inside the 3 star rate, tenth slot of a
+// 10-pull is 2 star or better. Pity: pull 100 guarantees a 3 star with a 50/50 featured; pull 200 is
+// the spark, the featured banner student is received outright. Obtaining her resets that target's pity. The simulated wallet is
+// 24,000 Pyroxene and resets every day (VN date); it never touches ba_pyr. State: ba_gacha via LS.
+const gcDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
+function gcLoad(){
+ const s=LS.get('ba_gacha',null)||{};
+ const st={day:s.day||'',wallet:typeof s.wallet==='number'?s.wallet:24000,
+  charge:s.charge&&typeof s.charge==='object'?s.charge:{},
+  total:s.total||0,total3:s.total3||0,seen:Array.isArray(s.seen)?s.seen:[],target:s.target||''};
+ if(st.day!==gcDay()){st.day=gcDay();st.wallet=24000;}
+ return st;
+}
+const gcSave=st=>LS.set('ba_gacha',st);
+function gcBanner(){
+ const now=new Date(),b=BAN[curBan(now)];if(!b)return null;
+ const pool=new Map((window.GACHA_POOL?window.GACHA_POOL.s:[]).map(r=>[r[0],r]));
+ const info=n=>{const r=pool.get(n);if(r)return{name:r[0],rar:r[1],am:r[2],ar:r[3],slot:r[4],role:r[5]};
+  const s=b.st.find(x=>x[0]===n);
+  return s?{name:n,rar:3,am:s[1],ar:{light:'l',heavy:'h',special:'s',elastic:'e',composite:'c'}[s[2]]||'s',slot:s[3],role:s[4]}:null;};
+ const targets=b.st.map(s=>info(s[0])).filter(x=>x&&x.rar===3);
+ return{b,live:b.S<=now&&now<=b.E,fest:b.st.some(s=>s[6]==='F'),targets:targets.length?targets:b.st.map(s=>info(s[0])).filter(Boolean),info,pool};
+}
+function gcPop(from){
+ const G=gcBanner();if(!G||!window.GACHA_POOL)return;
+ const st=gcLoad();gcSave(st);
+ let target=G.targets.find(t=>t.name===st.target)||G.targets[0];
+ const chOf=()=>st.charge[target.name]||{n:0,pity:false};
+ const fn=n=>n.toLocaleString('vi-VN');
+ apOpen(`<div class="gacharow">
+  <div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-recruitment.png" alt=""><div>
+   <small>Gacha mô phỏng · ${G.live?'banner Global đang mở':'banner Global sắp mở'} ${dshort(G.b.S)} → ${dshort(G.b.E)}${G.fest?' · FEST':''}</small>
+   <h4 id="apT">Thử mở phong bì tuyển dụng?</h4></div></div>
+  <div class="gc-tgts" role="group" aria-label="Chọn học sinh đang tuyển dụng">
+   <span class="gc-tgt-lab">Đang tuyển dụng:</span>
+   ${G.targets.map(t=>`<button type="button" class="gc-tgt" data-gct="${t.name}" aria-pressed="${t.name===target.name}">${avImg(t.name,'av-s')}${t.name}</button>`).join('')}
+  </div>
+  <div class="gc-meta" role="status"></div>
+  <canvas class="gc-cv" width="430" height="560" tabindex="0" aria-label="Phong bì hồ sơ ứng tuyển: kéo ngang dưới nắp để cắt, giữ mép kéo nhẹ để nghiêng hé, vuốt mạnh để xem hồ sơ kế tiếp"></canvas>
+  <div class="gc-controls">
+   <button type="button" class="gc-pull" data-gcn="1"><img src="Icons/badge/rp-x1.png" alt="">Quay x1 · 120</button>
+   <button type="button" class="gc-pull gc-main go" data-gcn="10"><img src="Icons/badge/rp-x10.png" alt="">Quay x10 · 1.200</button>
+   <button type="button" class="gc-skip" disabled>Bỏ qua</button>
+  </div>
+  <p class="gc-hint" role="status"></p>
+  <p class="apnone">Mô phỏng giải trí, không liên quan tài khoản game. Tỉ lệ ${G.fest?'Fest: 3★ 6%':'1★ 78,5% · 2★ 18,5% · 3★ 3%'}, học sinh đang tuyển dụng 0,7%, suất thứ 10 của x10 bảo đảm từ 2★. Pity 100 bảo đảm 3★ với 50/50 ra em đang tuyển dụng, lượt 200 là spark: nhận thẳng em trong banner. Ví mô phỏng 24.000 Pyroxene, reset mỗi ngày; pool học sinh thường trực Global cập nhật ${window.GACHA_POOL.u.split('-').reverse().join('/')} (SchaleDB).</p>
+ </div>`,from);
+ const root=document.querySelector('#apop .gacharow'),cv=root.querySelector('.gc-cv'),ctx=cv.getContext('2d');
+ const metaEl=root.querySelector('.gc-meta'),hintEl=root.querySelector('.gc-hint'),skipBtn=root.querySelector('.gc-skip');
+ const pullBtns=[...root.querySelectorAll('.gc-pull')];
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const W=430,H=560,NAVY='#17365d',RC={1:'#2ea8e0',2:'#e8a00c',3:'#a855f7'};
+ const ARM={l:['Light','#a3242a'],h:['Heavy','#b0733a'],s:['Special','#3a6ea5'],e:['Elastic','#8c3aa3'],c:['Composite','#2e7f78']};
+ const AMH={E:'#a3242a',P:'#b0733a',M:'#3a6ea5',S:'#8c3aa3',C:'#2e7f78'};
+ let stage='idle',results=[],idx=0,cut=0,cutDir=1,stageT=0,flipStart=0,lastBatch3=0,lastNote='';
+ let tilt=0,tiltTarget=0,cardX=0,cardXTarget=0,flying=null,drag=null,sparks=[],bits=[];
+ const imgs={};
+ const img=src=>{if(!imgs[src]){const im=new Image();im.src=src;imgs[src]=im;}return imgs[src];};
+ const envImg=img('Icons/gacha/schale-envelope-back-clean.png');
+ const fileImg=r=>img('Icons/gacha/gacha_r'+r+'.png');
+ const newImg=img('Icons/gacha/new.png');
+ const avOf=n=>img('Avatar_Collection/'+avFile(n)+'.webp');
+ G.targets.forEach(t=>avOf(t.name));[1,2,3].forEach(fileImg);
+ function meta(){
+  const ch=chOf();
+  metaEl.innerHTML=`<span class="gc-wallet"><img src="Icons/badge/rp-pyroxene.png" alt="">${fn(st.wallet)}</span>`+
+   `<span>${ch.pity?`Spark ${ch.n}/200 · lượt 200 nhận thẳng ${target.name}`:`Pity ${ch.n}/100 · lượt 100: 3★, 50/50 ${target.name}`}</span>`+
+   `<span>Đã quay ${fn(st.total)} lượt · 3★: ${st.total3}${st.total?' ('+(100*st.total3/st.total).toFixed(1).replace('.',',')+'%)':''}</span>`;
+  pullBtns.forEach(b=>b.disabled=!(stage==='idle'||stage==='summary'));
+  skipBtn.disabled=!(stage==='cut'||stage==='stack');
+  skipBtn.textContent=stage==='cut'?'Mở nhanh':stage==='stack'?'Xem hết':'Bỏ qua';
+  root.querySelectorAll('.gc-tgt').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.gct===target.name));
+   b.disabled=!(stage==='idle'||stage==='summary');});
+ }
+ const hint=t=>{hintEl.textContent=t;};
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const poolBy=rar=>window.GACHA_POOL.s.filter(r=>r[1]===rar).map(r=>G.info(r[0]));
+ function rollOne(tenth){
+  const ch=chOf();let stu;
+  if(ch.pity&&ch.n>=199){stu=target;lastNote='Spark 200: nhận thẳng '+target.name+' trong banner.';}
+  else if(!ch.pity&&ch.n>=99){
+   if(Math.random()<0.5){stu=target;lastNote='Pity 100: thắng 50/50, ra '+target.name+'!';}
+   else{stu=pick(poolBy(3).filter(x=>x.name!==target.name));ch.pity=true;
+    lastNote='Pity 100: thua 50/50, ra '+stu.name+'. Lượt 200 spark nhận thẳng '+target.name+'.';}
+  }else{
+   const r3=G.fest?6:3,r=Math.random()*100;
+   if(r<0.7)stu=target;
+   else if(r<r3)stu=pick(poolBy(3).filter(x=>x.name!==target.name));
+   else if(tenth||r<r3+18.5)stu=pick(poolBy(2));
+   else stu=pick(poolBy(1));
+  }
+  st.total++;if(stu.rar===3)st.total3++;
+  if(stu.name===target.name){ch.n=0;ch.pity=false;}else ch.n++;
+  st.charge[target.name]=ch;
+  return{...stu,isNew:false};
+ }
+ function pull(n){
+  if(stage!=='idle'&&stage!=='summary')return;
+  if(st.day!==gcDay()){st.day=gcDay();st.wallet=24000;}
+  const cost=n*120;
+  if(st.wallet<cost){hint('Hết Pyroxene mô phỏng hôm nay rồi Sensei. Ví reset về 24.000 vào ngày mai.');meta();return;}
+  st.wallet-=cost;lastNote='';results=[];
+  for(let i=0;i<n;i++)results.push(rollOne(n===10&&i===9));
+  results.sort((a,b)=>a.rar-b.rar);
+  const seen=new Set(st.seen),inBatch=new Set();
+  results.forEach(r=>{r.isNew=!seen.has(r.name)&&!inBatch.has(r.name);inBatch.add(r.name);seen.add(r.name);avOf(r.name);});
+  st.seen=[...seen];
+  lastBatch3=results.filter(r=>r.rar===3).length;
+  idx=0;cut=0;tilt=tiltTarget=0;cardX=cardXTarget=0;flying=null;
+  stage='cut';stageT=performance.now();
+  hint('Kéo ngang dưới nắp phong bì để cắt niêm phong. Kéo từ trái sang phải hoặc ngược lại đều được.');
+  gcSave(st);meta();
+ }
+ function openBag(){
+  stage='open';stageT=performance.now();bits=[];
+  for(let i=0;i<26;i++)bits.push({x:90+Math.random()*250,y:200,vx:(Math.random()-.5)*2.4,vy:-1-Math.random()*2.4,r:Math.random()*6.28,s:3+Math.random()*5});
+  meta();
+ }
+ function toStack(){
+  stage='stack';flipStart=performance.now();
+  hint(results.length>1?'Giữ mép trái/phải kéo nhẹ để nghiêng hé mép các hồ sơ phía sau. Vuốt mạnh hơn để xem em kế tiếp.'
+   :'Vuốt trái hoặc phải để xem kết quả.');
+  meta();
+ }
+ function toSummary(){
+  stage='summary';tiltTarget=0;cardXTarget=0;
+  hint('Phong bì này có '+lastBatch3+' hồ sơ 3★.'+(lastNote?' '+lastNote:'')+' Quay tiếp hoặc đổi em đang tuyển dụng ở trên.');
+  gcSave(st);meta();
+ }
+ const advance=dir=>{if(stage==='stack'&&!flying)flying={dir,t:0};};
+ pullBtns.forEach(b=>b.addEventListener('click',()=>pull(+b.dataset.gcn)));
+ skipBtn.addEventListener('click',()=>{if(stage==='cut'){cut=1;openBag();}else if(stage==='stack'){flying=null;toSummary();}});
+ root.querySelectorAll('.gc-tgt').forEach(b=>b.addEventListener('click',()=>{
+  if(stage!=='idle'&&stage!=='summary')return;
+  target=G.targets.find(t=>t.name===b.dataset.gct)||target;st.target=target.name;gcSave(st);meta();
+  hint('Đã chọn '+target.name+' là học sinh đang tuyển dụng. Pity/spark của em này được giữ riêng.');
+ }));
+ cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')advance(-1);if(e.key==='ArrowRight')advance(1);});
+ const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
+ const cutMove=p=>{const prog=cutDir>0?(p.x-80)/270:(350-p.x)/270;
+  cut=Math.max(cut,Math.min(1,prog));if(cut>=0.95&&stage==='cut')openBag();};
+ cv.addEventListener('pointerdown',e=>{
+  cv.focus();const p=pos(e);drag={x0:p.x,x:p.x,t:performance.now(),vx:0};
+  if(stage==='cut'&&p.y>120&&p.y<270){cutDir=p.x<W/2?1:-1;drag.cutting=true;cutMove(p);}
+  try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  e.preventDefault();
+ });
+ cv.addEventListener('pointermove',e=>{
+  if(!drag)return;const p=pos(e),now=performance.now();
+  drag.vx=(p.x-drag.x)/Math.max(1,now-drag.t)*16;drag.x=p.x;drag.t=now;
+  if(stage==='cut'&&drag.cutting)cutMove(p);
+  else if(stage==='stack'&&!flying){
+   const dx=p.x-drag.x0,adx=Math.abs(dx);
+   if(adx<=70){tiltTarget=(dx===0?0:Math.sign(dx))*15*adx/70;cardXTarget=dx*0.22;}
+   else{tiltTarget=Math.sign(dx)*15*Math.max(0,1-(adx-70)/90);cardXTarget=dx-Math.sign(dx)*38;}
+  }
+  e.preventDefault();
+ });
+ const endDrag=()=>{
+  if(!drag)return;
+  if(stage==='stack'&&!flying){
+   const dx=drag.x-drag.x0;
+   if(Math.abs(dx)>85||(Math.abs(dx)>45&&Math.abs(drag.vx)>9))advance(dx>0?1:-1);
+   else{tiltTarget=0;cardXTarget=0;}
+  }
+  drag=null;
+ };
+ cv.addEventListener('pointerup',endDrag);
+ cv.addEventListener('pointercancel',endDrag);
+ /* ---------- canvas drawing ---------- */
+ const rr=(x,y,w,h,r)=>{r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
+ function star(cx,cy,r,color){ctx.save();ctx.fillStyle=color;ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*0.45:r;
+   const x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();ctx.fill();ctx.restore();}
+ const stars=(cx,cy,n,r)=>{for(let i=0;i<n;i++)star(cx+(i-(n-1)/2)*(r*2.3),cy,r,'#f7b731');};
+ function drawAvatar(name,x,y,w,h,r){
+  ctx.save();rr(x,y,w,h,r);ctx.clip();
+  const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#cfeeff');g.addColorStop(1,'#8fd0f5');
+  ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  const im=avOf(name);
+  if(im.complete&&im.naturalWidth){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+   ctx.drawImage(im,x+(w-im.naturalWidth*s)/2,y+(h-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);}
+  ctx.restore();
+ }
+ function rainbow(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);
+  ['#ff8fab','#ffc93c','#7ee787','#56ccf2','#a855f7'].forEach((c,i)=>g.addColorStop(i/4,c));return g;}
+ function pill(cx,cy,text,color){
+  ctx.save();ctx.font='800 12px system-ui';const w=ctx.measureText(text).width+22;
+  ctx.fillStyle=color;rr(cx-w/2,cy-11,w,22,11);ctx.fill();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,cx,cy+0.5);ctx.restore();
+  return w;
+ }
+ function drawProfile(r,cx,cy,w,h,rot,alpha){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*Math.PI/180);ctx.globalAlpha=alpha==null?1:alpha;
+  ctx.shadowColor='rgba(10,40,80,.35)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;
+  ctx.fillStyle='#fffdf6';rr(-w/2,-h/2,w,h,14);ctx.fill();ctx.shadowColor='transparent';
+  ctx.strokeStyle=r.rar===3?rainbow(-w/2,w/2):'rgba(23,54,93,.18)';
+  ctx.lineWidth=r.rar===3?4:1.5;rr(-w/2+2,-h/2+2,w-4,h-4,12);ctx.stroke();
+  ctx.fillStyle=r.rar===3?rainbow(-w/2,w/2):RC[r.rar];
+  rr(-w/2,-h/2,w,36,14);ctx.fill();ctx.fillRect(-w/2,-h/2+22,w,14);
+  ctx.fillStyle='#fff';ctx.font='800 13px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('HỒ SƠ ỨNG TUYỂN',-w/2+14,-h/2+18);
+  ctx.textAlign='right';ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
+  drawAvatar(r.name,-w/2+16,-h/2+48,w-32,h*0.4,10);
+  ctx.fillStyle=NAVY;ctx.font='800 26px system-ui';ctx.textAlign='center';
+  ctx.fillText(r.name,0,h/2-96);
+  stars(0,h/2-68,r.rar,10);
+  const amT='Đạn '+(TYPE[r.am]?TYPE[r.am][1]:r.am),arT='Giáp '+ARM[r.ar][0];
+  ctx.font='800 12px system-ui';
+  const w1=ctx.measureText(amT).width+22,w2=ctx.measureText(arT).width+22,gap=8,tot=w1+w2+gap;
+  pill(-tot/2+w1/2,h/2-38,amT,AMH[r.am]||NAVY);
+  pill(tot/2-w2/2,h/2-38,arT,ARM[r.ar][1]);
+  ctx.fillStyle='#5a7292';ctx.font='700 12.5px system-ui';
+  ctx.fillText(r.slot+' · '+r.role,0,h/2-12);
+  if(r.name===target.name){
+   ctx.save();ctx.translate(w/2-46,-h/2+62);ctx.rotate(0.22);
+   ctx.fillStyle='#e8930c';rr(-42,-13,84,26,13);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='800 11px system-ui';ctx.textAlign='center';ctx.fillText('ĐANG TUYỂN',0,1);ctx.restore();
+  }
+  if(r.isNew&&newImg.complete&&newImg.naturalWidth){
+   ctx.save();ctx.translate(-w/2+42,-h/2+62);ctx.rotate(-0.22);
+   ctx.drawImage(newImg,-38,-17,76,34);ctx.restore();
+  }
+  ctx.restore();
+ }
+ function drawFileCard(r,cx,cy,w,h,rot,alpha,scaleX){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*Math.PI/180);ctx.scale(scaleX==null?1:scaleX,1);
+  ctx.globalAlpha=alpha==null?1:alpha;
+  ctx.shadowColor='rgba(10,40,80,.32)';ctx.shadowBlur=16;ctx.shadowOffsetY=8;
+  ctx.fillStyle='#fff';rr(-w/2,-h/2,w,h,10);ctx.fill();ctx.shadowColor='transparent';
+  const im=fileImg(r.rar);
+  ctx.save();rr(-w/2,-h/2,w,h,10);ctx.clip();
+  if(im.complete&&im.naturalWidth){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+   ctx.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);}
+  else{ctx.fillStyle=r.rar===1?'#bfe9fb':r.rar===2?'#ffe9a8':'#f3d9ff';ctx.fillRect(-w/2,-h/2,w,h);}
+  ctx.restore();
+  ctx.strokeStyle='rgba(23,54,93,.2)';ctx.lineWidth=1.5;rr(-w/2,-h/2,w,h,10);ctx.stroke();
+  ctx.restore();
+ }
+ function drawScissors(x,y,dir,t){
+  ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+  const open=0.32+0.22*Math.sin(t/90);
+  ctx.strokeStyle='#42566e';ctx.lineWidth=3.4;ctx.lineCap='round';
+  [-open,open].forEach(a=>{ctx.beginPath();ctx.moveTo(-16,Math.sin(a)*22);ctx.lineTo(24,-Math.sin(a)*10);ctx.stroke();});
+  ctx.lineWidth=3;[-1,1].forEach(s=>{ctx.beginPath();ctx.arc(-24,s*13,8,0,6.29);ctx.stroke();});
+  ctx.fillStyle='#e5484d';ctx.beginPath();ctx.arc(0,0,4,0,6.29);ctx.fill();
+  ctx.restore();
+ }
+ function drawEnvelope(cx,cy,scale,alpha,count,showCut,flapLift){
+  flapLift=flapLift||0;
+  const w=270*scale,h=355*scale,x=cx-w/2,y=cy-h/2;
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.shadowColor='rgba(10,40,80,.30)';ctx.shadowBlur=20;ctx.shadowOffsetY=10;
+  ctx.fillStyle='#fff';rr(x,y,w,h,6);ctx.fill();ctx.shadowColor='transparent';
+  ctx.save();rr(x,y,w,h,6);ctx.clip();
+  if(envImg.complete&&envImg.naturalWidth)ctx.drawImage(envImg,x,y,w,h);
+  else{ctx.fillStyle='#19b8e6';ctx.fillRect(x,y,w,h*0.18);}
+  if(flapLift>0){ /* the cut flap flies up as a cyan band */
+   ctx.save();ctx.translate(0,-flapLift*110*scale);ctx.rotate(-flapLift*0.18);
+   ctx.fillStyle='#19b8e6';ctx.beginPath();
+   ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-18*scale,y+62*scale);ctx.lineTo(x+18*scale,y+62*scale);
+   ctx.closePath();ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+  ctx.strokeStyle='rgba(23,54,93,.25)';ctx.lineWidth=1.5;rr(x,y,w,h,6);ctx.stroke();
+  const cutY=y+h*0.185;
+  if(showCut){
+   const cxp=cutDir>0?x+cut*w:x+w-cut*w;
+   ctx.save();ctx.setLineDash([7,6]);ctx.strokeStyle='#e5484d';ctx.lineWidth=2.5;
+   ctx.beginPath();
+   if(cutDir>0){ctx.moveTo(cxp,cutY);ctx.lineTo(x+w-8,cutY);}
+   else{ctx.moveTo(x+8,cutY);ctx.lineTo(cxp,cutY);}
+   ctx.stroke();ctx.restore();
+   if(cut>0){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(cutDir>0?x:cxp,cutY-3,cut*w,6);}
+   drawScissors(cxp,cutY,cutDir,performance.now());
+  }
+  ctx.fillStyle=NAVY;rr(cx-78*scale,y+h-30*scale,156*scale,22*scale,11*scale);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 '+Math.round(11.5*scale)+'px system-ui';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(count>1?count+' hồ sơ ứng tuyển':'1 hồ sơ ứng tuyển',cx,y+h-18*scale);
+  ctx.restore();
+ }
+ function bg(t){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#63bdf2');g.addColorStop(.62,'#cdeffd');g.addColorStop(1,'#eef9ff');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  [[70,74,52],[128,64,38],[338,58,46],[392,72,34],[52,492,44],[382,508,54]].forEach((c,i)=>{
+   ctx.beginPath();ctx.ellipse(c[0]+Math.sin(t/2600+i)*7,c[1],c[2],c[2]*.34,0,0,6.29);ctx.fill();});
+  ctx.fillStyle=NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('ĐĂNG TIN TUYỂN DỤNG · NHẬN HỒ SƠ',W/2,34);
+ }
+ function drawStack(t,rise){
+  const remain=results.length-idx,sign=tilt===0?1:Math.sign(tilt),fac=Math.abs(tilt)/15;
+  const cy=302+(1-rise)*130,sc=0.82+0.18*rise,cw=248*sc,ch=352*sc;
+  let hasGold=false;
+  for(let j=results.length-1;j>idx;j--){
+   const i=j-idx,r=results[j];if(r.rar===3)hasGold=true;
+   const ox=sign*fac*i*9+i*1.6,oy=-i*2.2,rot=tilt*(0.25+0.75*i/Math.max(1,remain));
+   drawFileCard(r,W/2+ox,cy+oy,cw,ch,rot,1,1);
+   if(fac>0.08){ctx.save();ctx.translate(W/2+ox,cy+oy);ctx.rotate(rot*Math.PI/180);
+    ctx.fillStyle=r.rar===3?rainbow(-cw/2,cw/2):RC[r.rar];ctx.globalAlpha=Math.min(1,fac*1.4);
+    if(sign>0)ctx.fillRect(cw/2-8,-ch/2+12,8,ch-24);else ctx.fillRect(-cw/2,-ch/2+12,8,ch-24);
+    ctx.restore();}
+  }
+  if(hasGold&&fac>0.45&&Math.random()<0.35)
+   sparks.push({x:W/2+sign*(cw/2+fac*remain*9),y:cy-120+Math.random()*240,vx:sign*(.4+Math.random()),vy:-.6-Math.random(),life:1});
+  const front=results[idx];
+  if(front){
+   let fx=W/2+cardX,frot=tilt*0.38+cardX*0.03;
+   if(flying){const p=flying.t,e=p*p;fx+=flying.dir*e*430;frot+=flying.dir*e*22;
+    drawProfile(front,fx,cy-e*40,cw,ch,frot,1-p*0.25);}
+   else{
+    const fp=calm?1:Math.max(0,Math.min(1,(t-flipStart)/480));
+    if(fp<1&&rise>=1){
+     const sx=Math.max(0.06,Math.abs(Math.cos(fp*Math.PI)));
+     if(fp<0.5)drawFileCard(front,fx,cy,cw,ch,frot,1,sx);
+     else{ctx.save();ctx.translate(fx,cy);ctx.scale(sx,1);ctx.translate(-fx,-cy);
+      drawProfile(front,fx,cy,cw,ch,frot,1);ctx.restore();}
+     if(fp>=0.5&&!front.__buzz){front.__buzz=1;if(front.rar===3&&navigator.vibrate)navigator.vibrate(35);}
+    }else drawProfile(front,fx,cy,cw,ch,frot,1);
+   }
+  }
+  ctx.fillStyle=NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';
+  ctx.fillText('Hồ sơ '+Math.min(idx+1,results.length)+'/'+results.length,W/2,66);
+  if(Math.abs(tilt)>3){ctx.font='700 13px system-ui';ctx.fillStyle='#33597f';
+   ctx.fillText('Đang nghiêng '+Math.round(Math.abs(tilt))+'° — buông tay để trả về',W/2,522);}
+ }
+ function drawSummary(){
+  ctx.fillStyle=NAVY;ctx.font='800 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('Kết quả tuyển dụng',W/2,86);
+  ctx.font='700 14px system-ui';ctx.fillStyle='#33597f';
+  ctx.fillText(results.length+' hồ sơ · '+lastBatch3+' hồ sơ 3★',W/2,116);
+  if(results.length===1){drawProfile(results[0],W/2,322,232,330,0,1);return;}
+  const cols=5,cw=74,ch=126,gap=7,x0=(W-(cols*cw+(cols-1)*gap))/2,y0=138;
+  results.forEach((r,i)=>{
+   const x=x0+(i%cols)*(cw+gap),y=y0+Math.floor(i/cols)*(ch+gap);
+   ctx.save();
+   ctx.shadowColor='rgba(10,40,80,.22)';ctx.shadowBlur=8;ctx.shadowOffsetY=4;
+   ctx.fillStyle='#fffdf6';rr(x,y,cw,ch,10);ctx.fill();ctx.shadowColor='transparent';
+   ctx.strokeStyle=r.rar===3?rainbow(x,x+cw):RC[r.rar];ctx.lineWidth=r.rar===3?3.5:1.6;
+   rr(x,y,cw,ch,10);ctx.stroke();
+   drawAvatar(r.name,x+6,y+6,cw-12,54,7);
+   ctx.fillStyle=NAVY;ctx.font='800 11px system-ui';ctx.textAlign='center';
+   ctx.fillText(r.name,x+cw/2,y+74,cw-6);
+   stars(x+cw/2,y+90,r.rar,6);
+   ctx.font='800 9.5px system-ui';
+   ctx.fillStyle=AMH[r.am]||NAVY;ctx.fillText('Đạn '+(TYPE[r.am]?TYPE[r.am][1]:r.am),x+cw/2,y+106);
+   ctx.fillStyle=ARM[r.ar][1];ctx.fillText('Giáp '+ARM[r.ar][0],x+cw/2,y+119);
+   if(r.isNew&&newImg.complete&&newImg.naturalWidth)ctx.drawImage(newImg,x+3,y+3,36,16);
+   ctx.restore();
+  });
+  if(lastBatch3>0&&Math.random()<0.25)
+   sparks.push({x:40+Math.random()*350,y:130,vx:(Math.random()-.5)*.6,vy:.7+Math.random(),life:1});
+ }
+ let lastT=performance.now();
+ function frame(t){
+  if(apop.hidden||!cv.isConnected)return; /* popup closed: stop the loop */
+  const dt=Math.min(50,t-lastT);lastT=t;
+  tilt+=(tiltTarget-tilt)*0.16;cardX+=(cardXTarget-cardX)*0.22;
+  if(flying){flying.t+=dt/(calm?1:340);
+   if(flying.t>=1){flying=null;idx++;cardX=cardXTarget=0;tiltTarget=0;flipStart=t;
+    if(idx>=results.length)toSummary();}}
+  bg(t);
+  if(stage==='idle'){
+   drawEnvelope(W/2,300+(calm?0:Math.sin(t/700)*6),1,1,10,false,0);
+   ctx.fillStyle=NAVY;ctx.font='800 16px system-ui';ctx.textAlign='center';
+   ctx.fillText('Chọn x1 hoặc x10 để nhận phong bì hồ sơ',W/2,522);
+  }else if(stage==='cut'){
+   drawEnvelope(W/2,300,1,1,results.length,true,0);
+   ctx.fillStyle=NAVY;ctx.font='800 16px system-ui';ctx.textAlign='center';
+   ctx.fillText(cut===0?'Kéo ngang dưới nắp phong bì để cắt':'Đã cắt '+Math.round(cut*100)+'% — kéo tiếp nào',W/2,522);
+  }else if(stage==='open'){
+   const p=calm?1:Math.max(0,Math.min(1,(t-stageT)/820)),e=1-Math.pow(1-p,3);
+   drawEnvelope(W/2,300+e*170,1-e*0.12,1-e,results.length,false,e);
+   drawStack(t,e);
+   bits=bits.filter(b=>b.y<580);
+   bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=0.09;b.r+=0.08;
+    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle='#fff3cf';
+    ctx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);ctx.restore();});
+   if(p>=1)toStack();
+  }else if(stage==='stack')drawStack(t,1);
+  else if(stage==='summary')drawSummary();
+  sparks=sparks.filter(s=>s.life>0);
+  sparks.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.life-=0.022;star(s.x,s.y,6*s.life+2,'rgba(247,183,49,'+s.life+')');});
+  requestAnimationFrame(frame);
+ }
+ function fit(){
+  const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||430;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(w*H/W*dpr);
+  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+ }
+ fit();addEventListener('resize',fit);
+ hint('Ví mô phỏng 24.000 Pyroxene mỗi ngày. Chọn em đang tuyển dụng rồi bấm Quay x1 hoặc x10.');
+ meta();requestAnimationFrame(frame);
+}
+
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 // bnv1: on phones a banner review starts clamped to 2 lines and the button opens it in place (PC uses 2 columns instead)
 function banClamp(){if(innerWidth>900)return;document.querySelectorAll('#bcard .bs').forEach(r=>{const w=r.querySelector('.why'),b=r.querySelector('.bmore');if(!w||!b||!w.clientHeight)return;

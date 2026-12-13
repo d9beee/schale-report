@@ -104,6 +104,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Số liệu trang đầu + "điểm dừng" theo roster | `===== metrics + stop lanes` |
 | Banner: vẽ tuần, chọn tuần | `function renderBan` · `function curBan` |
 | Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
+| Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`) · khóa `ba_gacha` |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |
 | Đổi sáng / tối | `===== theme toggle` |
@@ -131,8 +132,9 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | `ba_roster` | có/chưa có, sao, Lv, skill (chỉ phần khác mặc định) | Roster |
 | `ba_theme` | sáng / tối | nút sáng/tối |
 | `ba_pyr` | Pyroxene đang có (ô nhập trong popup dự báo Banner) | popup Pyroxene (`pyroPop`) |
+| `ba_gacha` | Ví mô phỏng 24.000 reset mỗi ngày, Pity/spark từng pickup, thống kê, đã thấy | popup Gacha (`gcPop`) |
 | (nhiệm vụ đã tích) | xem `tkGet` | Nhiệm vụ |
 
 ## 6. Thư mục ảnh
 
-`Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* (all files, incl. rp-st-*, rp-home, rp-star*, rp-tr-*) (icon thay emoji) · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.
+`Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* (all files, incl. rp-st-*, rp-home, rp-star*, rp-tr-*, rp-recruitment, rp-x1, rp-x10) (icon thay emoji) · `gacha/` mặt hồ sơ theo sao + phong bì Schale · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.
