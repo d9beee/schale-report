@@ -2,6 +2,10 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 14/12/2026 · opt5: cụm Góp ý thụt vào + background sảnh điện thoại mờ mép (cộng dồn opt4)
+- Sensei chụp iPhone sảnh tối: icon Góp ý sát mép trái hơn khoảng trên; background sảnh điện thoại ngay mép viền chưa mờ dần như mục khác. Đo thật Chromium: icon trái 36px, trên 70px (430×932, 412×915, 1440×900 như nhau) — `#mbx{margin-left:34px}` đưa trái thành 70px bằng trên, cả điện thoại lẫn máy tính; nhãn/mũi tên/ẩn Người mới 15/15/zoom anchor giữ nguyên.
+- **Cơ chế fade:** mục khác trên điện thoại vẽ ảnh phòng trên `#roomBg` với mask `linear-gradient(#000 62%,transparent)`; sảnh dùng `#lobbyScene` (Spine) không mask nên mép cứng — áp đúng mask đó cho `#lobbyScene` ở ≤900px, không chế hiệu ứng khác. Cache `d=20261214-opt5`, đuôi `-opt5`. Kiểm Chromium sảnh 430/412 sáng/tối + 1440, reload trạng thái lưu; WebKit/iPhone thật chờ Sensei.
+
 ## 13/12/2026 · opt4: popup Quét AI j7x6 đúng chất liệu kính DESIGN (cộng dồn opt3)
 - Sensei chụp popup theme tối nền phẳng, nút xám phẳng, góc nút nghiêng bị cắt cụt. Gốc: `html[data-theme=dark] .apb` nền phẳng `rgba(26,29,52,.9)` đè `--lg-bg` nên blur vô hình — đổi về `var(--lg-bg)` (mọi popup tối thành kính đúng DESIGN mục 5). Nút Chọn video/ảnh là hành động chính → vàng `--ylw` chữ `--navy` như `.go`; Dừng quét/Xuất dữ liệu kính `--btn-bg` chữ `--btn-ink` khai tường minh, cao 44px; thanh tiến trình rãnh kính + gradient `--sky→--btn-on`; hộp log và hàng rà soát thẻ kính trong popup (trắng 55%/tối 5%, bo `--r-md`, viền sáng), hết xám phẳng.
 - **Bẫy mất góc nút nghiêng:** `skewX(-12deg)` đẩy góc trên trái ra ngoài ~5px, `.apb{overflow:auto}` cắt cụt — mọi nút nghiêng trong `.scnpop` (chọn file, dừng, áp dụng, xuất, nút căn khung scanner cũ) chừa `margin-left:8px`, giữ bo 6px mục 6. Kèm sửa selector `#j7Apply/#j7Export` (trước chỉ có `#aiApply/#aiExport` nên nút bản j7 thiếu margin/chiều cao).

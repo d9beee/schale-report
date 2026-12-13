@@ -1,10 +1,4 @@
-# opt4 — popup Quét AI j7x6 đúng DESIGN (cộng dồn opt3, nền repo 2dd688d)
-
-Chép vào repo:
-- index.html → gốc repo
-- _TEAM_NOTES.md → gốc repo (nguyên file, chép đè)
-- css/base.css, css/ui.css → css/
-- js/app.js → js/
-File mới: không có.
-Chép xong Ctrl+F5. Sensei tự kiểm localhost rồi push.
-Ảnh nghiệm thu trong anh-nghiem-thu/ (không chép vào repo).
+# opt5 (cộng dồn opt4, nền repo 2dd688d)
+Chép: index.html + _TEAM_NOTES.md (nguyên file) -> gốc repo; css/base.css + css/ui.css -> css/; js/app.js -> js/. File mới: không có. Chép xong Ctrl+F5.
+- Icon Góp ý: trái 36px -> 70px = trên 70px, cả điện thoại lẫn máy tính.
+- Background sảnh điện thoại: áp mask fade của #roomBg (mục khác) cho #lobbyScene.
