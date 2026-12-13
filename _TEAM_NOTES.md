@@ -2,6 +2,16 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 13/12/2026 · opt4: popup Quét AI j7x6 đúng chất liệu kính DESIGN (cộng dồn opt3)
+- Sensei chụp popup theme tối nền phẳng, nút xám phẳng, góc nút nghiêng bị cắt cụt. Gốc: `html[data-theme=dark] .apb` nền phẳng `rgba(26,29,52,.9)` đè `--lg-bg` nên blur vô hình — đổi về `var(--lg-bg)` (mọi popup tối thành kính đúng DESIGN mục 5). Nút Chọn video/ảnh là hành động chính → vàng `--ylw` chữ `--navy` như `.go`; Dừng quét/Xuất dữ liệu kính `--btn-bg` chữ `--btn-ink` khai tường minh, cao 44px; thanh tiến trình rãnh kính + gradient `--sky→--btn-on`; hộp log và hàng rà soát thẻ kính trong popup (trắng 55%/tối 5%, bo `--r-md`, viền sáng), hết xám phẳng.
+- **Bẫy mất góc nút nghiêng:** `skewX(-12deg)` đẩy góc trên trái ra ngoài ~5px, `.apb{overflow:auto}` cắt cụt — mọi nút nghiêng trong `.scnpop` (chọn file, dừng, áp dụng, xuất, nút căn khung scanner cũ) chừa `margin-left:8px`, giữ bo 6px mục 6. Kèm sửa selector `#j7Apply/#j7Export` (trước chỉ có `#aiApply/#aiExport` nên nút bản j7 thiếu margin/chiều cao).
+- Không đổi logic quét/log/credit j7x6 AGPL. Cache `d=20261213-opt4`, đuôi `-opt4`. Kiểm Chromium 1440 sáng/tối + 430×932 + 412×915, chụp cận nút trước/sau, reload trạng thái lưu, không lỗi console; WebKit/iPhone thật chờ Sensei.
+
+## 13/12/2026 · opt3: đồng bộ ngôn ngữ thiết kế với DESIGN.md (Giai đoạn 3 optimization)
+- Khai token còn thiếu đúng giá trị DESIGN mục 2 (--sky-ink/--ok-ink/--ph/--focus/--danger sáng, --sky-ink/--ph/--focus tối); chữ nhỏ color:var(--sky)/var(--cy) → --sky-ink toàn site (số đếm ngược lớn giữ --sky theo mục 3); vàng --ylw chỉ còn .go — nhãn .ttag/.pin, sao thẻ, khung scanner chuyển vàng nhãn #ffd84a, nút bước Người mới thêm class .go thật; nhãn hồng chữ --ink (cấm chữ trắng); xanh tier làm chữ → --ok-ink/--ink.
+- Cỡ chữ lẻ gom về thang --fs-* (giữ cố ý: 13.5px chữ rãnh tab, 16px ô nhập chống iOS phóng, badge ≤10px); bo góc lẻ gom về 22/14/999 + nút nghiêng 6px; align-items:start cuối cùng (base.css .bpage/.lane) → stretch; outline focus var(--sky)/outline:0 → var(--focus).
+- Không đổi logic, không sửa nội dung banner/boss/scanner. Cache d=20261213-opt3, đuôi -opt3. Kiểm Chromium 1440 sáng/tối 7 màn + 430/412, bấm tab/viên lọc thật, reload trạng thái lưu; WebKit/iPhone thật chờ Sensei.
+
 ## 13/12/2026 · ai5-lai: bản lai chính, một nút Quét ảnh/video (Sensei chốt)
 - Sensei chốt về **bản lai** sau A/B video 216 em máy thật: lai ai2 **213 em/hơn 2 phút** > sạch v2 nguồn 181/3 phút > sạch ai3 173/1p58 > beta ~100. Một nút duy nhất nhãn **Quét ảnh/video** (`#rscanj7`, không ghi AI/j7x6 trên nút, credit j7x6 giữ trong popup/Credits); gỡ nút Quét video cũ + Quét AI (beta). **Code scanner cũ còn chết trong app.js, dọn sau khi push.** Cache `d=20261213-ai5lai`, export `engine:'ai-lai'`.
 - Logic lai ai2 giữ nguyên (seek fps kit 5/3,2/2,4/1,8, MAD 7,0, frame nét nhất, không loại nhóm 1 frame, OCR lô PSM 6, cứu hộ multi-crop PSM 7/8 + strip, khớp tên 0,62 + chặn mơ hồ, đọc Lv) + ghép 2 thứ hay của v2 nguồn: **seek theo sự kiện** (seeked+readyState, canplay dự phòng, trần 600ms, chống kẹt iPhone VFR) và **OCR đa ngưỡng 150/195 phóng 3×** thử lại sau multi-crop khi tên chưa khớp. Không lấy fps 4 của v2 (chậm).
