@@ -1,3 +1,8 @@
+## 14/12/2026 · opt8: cụm Góp ý về sát mép trái, truy vết lỗi sửa 3 lần (cộng dồn opt7)
+- **Nguyên nhân gốc:** cột nút `#mbx .mbx-b/.nw-ic` rộng 88px (new10, để nhãn không chồng), icon 40px căn giữa cột nên icon tự thụt 24px vào trong cụm. opt5 đặt margin-left:34px đo theo icon thành trái 70px (quá xa); opt7 đặt cụm right:12px nhưng icon vẫn cách mép phải 36px (12+24). Cả hai lần đều canh mép theo cụm, không trừ 24px thụt trong cột. Giả thuyết dính icon Changelog: sai một phần — cụm mở rộng 356px/đóng 136px/ẩn Người mới 246px nhưng icon Góp ý không đổi vị trí theo trạng thái; bề rộng cụm không gây lệch, cột 88px căn giữa mới gây.
+- **Sửa:** gỡ rule vị trí opt5/opt7b, một khối opt8: #mbx fixed top:70px left:12px, icon align-self:flex-start sát trái cột, nhãn translateX(-24px) về dưới icon. Icon trái 12px = khoảng dưới thanh bar 12px (top 70 - bar 58), cả máy tính/điện thoại. Cache d=20261214-opt8, đuôi -opt8.
+- Nghiệm thu Playwright 3 nền tảng sáng/tối, đã mở xem ảnh: Chromium 1440×900, Chromium Android 412×915, WebKit 430×932 — icon x=12, y=70 cả 3, nhãn không chồng, không tràn ngang. 404 tài nguyên phụ trong bản sao kiểm nghiệm (thiếu file mới hơn nền sao chép), không lỗi JS. npm run check chưa chạy (thiếu node_modules).
+
 ## 14/12/2026 · opt7: sửa một lần lỗi 1-6,8-11 + cụm Góp ý sang phải (cộng dồn opt6)
 - Gacha: vòng tay kéo chạy theo lưỡi kéo; điện thoại canvas 34dvh + hàng nút dính đáy popup, hết bị ngắt. Nút Làm mới icon rp-load. Biểu đồ tier×UE animation trái→phải.
 - Hàng tab boss raid/popup học sinh/nhiệm vụ + dải icon boss: mở rộng wrap thấy hết, bỏ vuốt ngang (Sensei chốt, đè DESIGN mục 6 hàng dài cuộn ngang cho các hàng này).

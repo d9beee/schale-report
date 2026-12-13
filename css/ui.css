@@ -2838,7 +2838,6 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 html[data-theme=dark] .scn-log{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 /* opt5: mailbox icon left inset equals its top inset (36px -> 70px, phone + desktop);
    phone lobby scene fades at the edge like #roomBg on other screens (same mask) */
-#mbx{margin-left:34px}
 @media (max-width:900px){#lobbyScene{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}}
 
 /* opt7 (14/12/2026, Sensei): tab rows show everything, no sideways swipe; boss icons wrap;
@@ -2855,12 +2854,14 @@ html[data-theme=dark] .scn-log{background:rgba(255,255,255,.05);border-color:rgb
 .lqk>.lnote{padding:var(--s3);margin:0}
 html:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden}
 body:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden;overscroll-behavior:none}
-/* opt7b (Sensei): feedback cluster at the RIGHT edge, phone + desktop; right gap = gap below
-   the top bar (top 70 - bar 58 = 12px). Cluster expands leftwards so nothing overflows. */
-#mbx{margin-left:0;left:auto!important;right:12px;flex-direction:row-reverse}
-#mbx .nw-cluster{flex-direction:row-reverse}
-#mbx .nw-more{flex-direction:row-reverse}
-#mbx .nw-arrow{transform:rotate(180deg)!important}
-#mbx{position:fixed!important;top:70px!important;right:12px!important;left:auto!important;z-index:60}
+/* opt8 (14/12/2026, Sensei): feedback cluster back at the LEFT edge, phone + desktop.
+   Root cause of 3 failed fixes: the button column was 88px wide with a 40px icon centred
+   in it, so the icon sat 24px inside the cluster — positioning the cluster 12px from an
+   edge put the icon 36px from it. Column stays 88px so the wide labels do not overlap,
+   but the icon aligns to the column's left edge and the label shifts back under it:
+   cluster left 12px => icon exactly 12px from the left edge = gap below the top bar
+   (top 70 - bar 58). */
+#mbx{position:fixed!important;top:70px!important;left:12px!important;right:auto!important;margin:0;z-index:90!important}
+#mbx .mbx-b img,#mbx .nw-ic img{align-self:flex-start}
+#mbx .nw-lab{transform:translateX(-24px)}
 body:not(:has(#home.on)) #mbx{display:none!important}
-#mbx{z-index:90!important}
