@@ -1804,7 +1804,7 @@ function gcPop(from){
   const open=0.32+0.22*Math.sin(t/90);
   ctx.strokeStyle='#42566e';ctx.lineWidth=3.4;ctx.lineCap='round';
   [-open,open].forEach(a=>{ctx.beginPath();ctx.moveTo(-16,Math.sin(a)*22);ctx.lineTo(24,-Math.sin(a)*10);ctx.stroke();});
-  ctx.lineWidth=3;[-1,1].forEach(s=>{ctx.beginPath();ctx.arc(-24,s*13,8,0,6.29);ctx.stroke();});
+  ctx.lineWidth=3;[-open,open].forEach(a=>{ctx.beginPath();ctx.arc(-16-Math.cos(a)*9,Math.sin(a)*22+Math.sin(a)*9,8,0,6.29);ctx.stroke();}); /* opt7: handle rings ride the blades */
   ctx.fillStyle='#e5484d';ctx.beginPath();ctx.arc(0,0,4,0,6.29);ctx.fill();
   ctx.restore();
  }
@@ -4031,7 +4031,7 @@ const ds=[[3,'UE 3★','#f5b52e'],[2,'UE 2★','#1597f0'],[1,'UE 1★','#21b37f'
 function drawDist(){const chTx=()=>dark()?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();
 const chart=new Chart(document.getElementById('dist'),{type:'bar',
  data:{labels:groups.map((g,i)=>['SS+','SS','S','A','B–C'][i]+` (${g.length})`),datasets:ds},
- options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+ options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:750,easing:'easeOutQuart',delay:c=>c.datasetIndex*90,x:{from:0}}, /* opt7: bars grow left to right */
   scales:{x:{stacked:true,grid:{color:'rgba(21,80,140,.08)'}},y:{stacked:true,grid:{display:false},ticks:{font:{weight:'600'}}}},
   plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'rectRounded'}}}}});
 new ResizeObserver(()=>chart.resize()).observe(document.querySelector('.chart-box'));
@@ -6072,7 +6072,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const pin=()=>{if(spk.style.display==='none')return;const cs=getComputedStyle(spk);
   if(cs.position==='absolute'||cs.position==='fixed'){w.style.position=cs.position;['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]=cs[k]);}
   else{w.style.position='';['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]='');}};
- const showMbx=anim=>{pin();spk.style.display='none';w.hidden=false;side();if(!anim)return;
+ const showMbx=anim=>{pin();document.body.appendChild(w);spk.style.display='none';w.hidden=false;side(); /* opt7: cluster lives on body so the right-edge fixed spot escapes .cast overflow */if(!anim)return;
   if(calm()){tagOn(4500);return;}
   const a=w.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
   a.onfinish=()=>{shake(2);tagOn(4500);};};

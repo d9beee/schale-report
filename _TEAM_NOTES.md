@@ -1,3 +1,10 @@
+## 14/12/2026 · opt7: sửa một lần lỗi 1-6,8-11 + cụm Góp ý sang phải (cộng dồn opt6)
+- Gacha: vòng tay kéo chạy theo lưỡi kéo; điện thoại canvas 34dvh + hàng nút dính đáy popup, hết bị ngắt. Nút Làm mới icon rp-load. Biểu đồ tier×UE animation trái→phải.
+- Hàng tab boss raid/popup học sinh/nhiệm vụ + dải icon boss: mở rộng wrap thấy hết, bỏ vuốt ngang (Sensei chốt, đè DESIGN mục 6 hàng dài cuộn ngang cho các hàng này).
+- Popup chiêu boss/học sinh/changelog khóa cuộn nền (html/body :has overflow hidden). Chữ khung lọc đội thêm đệm --s3.
+- Cụm Góp ý sang mép phải cả máy tính/điện thoại: phải 12px = khoảng dưới thanh bar 12px (top 70, bar 58), mở sang trái, #mbx chuyển lên body để thoát .cast overflow. Cache d=20261214-opt7, đuôi -opt7.
+- Nghiệm thu Playwright thật 3 nền tảng sáng/tối: Chromium 1440×900, Chromium Android 412×915 cảm ứng, WebKit 430×932 (cài deps hệ thống trên VM). Ảnh đã mở xem lại từng ảnh tiêu biểu, không popup roster che. npm run check thiếu node_modules (stylelint not found).
+
 ## 14/12/2026 · opt6: sửa gấp lỗi 7 popup học sinh vuốt khựng/nảy (cộng dồn opt5)
 - Nguyên nhân: header thu nhỏ theo cuộn ghi lại grid-template-rows/font-size/padding mỗi khung hình qua biến --sh, iOS layout lại toàn sheet giữa lúc vuốt. Popup FRR/Roster (#apop) chỉ overflow:auto nên mượt.
 - Sửa: dải chân dung điện thoại cố định 210px, gỡ listener scroll --sh, .gpane thêm touch-action:pan-y + -webkit-overflow-scrolling:touch. Giữ vuốt đóng, ×, Esc. Cache d=20261214-opt6, đuôi -opt6.
