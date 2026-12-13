@@ -2,6 +2,21 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 13/12/2026 · gacha10: mép 3★ hồng, bỏ xếp sao, VFX hồi hộp + nền theo sao (cộng dồn gacha9)
+- Năm ý Sensei chốt: mép nghiêng 3★ màu `#FEC1FF`; bỏ xếp độ hiếm tăng dần (giữ thứ tự bốc, 3★ nằm đâu cũng được); tới hồ sơ 3★ chưa biết là ai chạy VFX silhouette + vòng cyan lan + halo tâm ngắm ~1,2 giây, bấm bỏ qua; lật ra 3★ nền hồng tím tia sáng/tam giác bay như hình mẫu (chỉ nền/VFX, không bảng Admission/thông tin thêm); 1★/2★ nền xanh cùng kiểu ít VFX hơn. Khóa cache `d=20261213-gacha10`.
+
+## 13/12/2026 · gacha9: chỉ nắm mép hồ sơ mới nghiêng (cộng dồn gacha8)
+- Sensei nhắc ý gốc: chỉ nắm **mép trái hoặc phải** của card mới được nghiêng, vuốt nhẹ ở giữa mà card cũng nghiêng theo là sai. Vùng mép: x≤152 hoặc x≥278 (tọa độ logic 430, card 91–339) trong thân card; nắm giữa thì hồ sơ chỉ trượt theo tay, `tiltTarget=0`, ngưỡng vuốt qua giữ nguyên. Hint đổi chữ cho khớp. Khóa cache `d=20261213-gacha9`.
+
+## 13/12/2026 · gacha8: cột trái popup gacha máy tính hết khoảng trống kéo giãn (cộng dồn gacha7)
+- Ảnh nghiệm thu gacha7 lộ lỗi ngay trong hình: grid hai cột kéo giãn các hàng cột trái theo chiều cao canvas, khoảng trống lớn giữa từng khối, nút quay cao không đều. Sửa: hàng cột trái `auto` dồn lên trên với `row-gap:16px`, ghi chú tỉ lệ ghim đáy cột, hàng nút căn giữa. Khóa cache `d=20261213-gacha8`.
+
+## 13/12/2026 · gacha7: popup gacha máy tính mở rộng chiều ngang, hết cuộn chuột (cộng dồn gacha6)
+- Sensei sửa: yêu cầu là mở rộng **chiều ngang**, bản gacha6 kéo dài chiều cao làm người dùng phải cuộn chuột nhiều. Máy tính ≥901px chuyển hai cột: trái là tiêu đề/chọn pickup/ví-pity/nút quay/hint/ghi chú, phải là canvas rộng `min(52dvh,560px)`; popup rộng tới 1120px, cao tối đa 94dvh, vừa một màn không cuộn ở 1440×900 trở lên. Điện thoại giữ nguyên một cột. Khóa cache `d=20261213-gacha7`.
+
+## 13/12/2026 · gacha6: nghiêng giả 3D như cầm chồng thẻ + popup máy tính to hơn nữa (cộng dồn gacha5)
+- Sensei gửi ảnh Pokemon TCG Pocket: ý gốc là chồng thẻ nghiêng 3D quanh trục dọc, cạnh chồng lộ từng lớp mép thẻ, không phải quạt 2D. `drawStack` viết lại giả 3D trong Canvas 2D: yaw tối đa ~33° theo tay, mặt hồ sơ thu hẹp `cos(yaw)` + skew nhẹ, mỗi hồ sơ phía sau lệch thành lớp mép màu theo sao (3★ cầu vồng) ở phía xa, vệt sáng hologram quét mặt trước theo góc nghiêng; ngưỡng hé/vuốt qua giữ nguyên. Popup máy tính Sensei vẫn chê nhỏ: 780→920px, canvas 48→55dvh. Khóa cache `d=20261213-gacha6`.
+
 ## 13/12/2026 · gacha5: khóa vuốt xuống đóng popup khi đang gacha (cộng dồn gacha4)
 - Sensei test iPhone: vuốt xem hồ sơ tay tự nhiên hơi đi xuống, cử chỉ vuốt-xuống-đóng quá nhạy nên đang gacha thì thoát luôn. Chốt: chỉ nhạy vuốt đóng khi **chưa quay** (idle) và **đã xem hết** (summary); từ lúc bấm Quay qua cắt phong bì, chồng hồ sơ, xem từng em thì khóa hẳn cả kéo thanh `.grab` lẫn kéo nội dung từ đỉnh (`apSwipeLock`, đặt trong `meta()` theo stage, `apClose()` gỡ khóa). Thoát giữa chừng bằng nút ×/Esc. Khóa cache `d=20261213-gacha5` (ui.css + app.js).
 

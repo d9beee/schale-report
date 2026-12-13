@@ -2755,6 +2755,10 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 #apop .gc-wallet{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--sky-ink);
  font-variant-numeric:tabular-nums}
 #apop .gc-wallet img{width:20px;height:20px;object-fit:contain}
+#apop .gc-prog{display:block;width:100%;height:10px;border-radius:var(--r-pill);overflow:hidden;
+ background:rgba(23,54,93,.14);box-shadow:inset 0 0 0 1px rgba(23,54,93,.12)}
+#apop .gc-prog i{display:block;height:100%;border-radius:inherit;
+ background:linear-gradient(90deg,var(--sky),#a855f7);transition:width .4s ease}
 #apop .gc-cv{display:block;width:min(100%,38.4dvh);height:auto;aspect-ratio:430/560;
  margin:0 auto;border-radius:var(--r-md);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #apop .gc-controls{display:flex;gap:var(--s2);align-items:stretch;padding:0 8px}
@@ -2770,9 +2774,21 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 #apop .gc-pull:disabled,#apop .gc-skip:disabled{opacity:.5;cursor:default}
 #apop .gc-hint{min-height:20px;margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink);text-align:center}
 @media (min-width:901px){
- /* gacha2: desktop popup scales with the screen (Sensei: gacha1 size was phone-sized on PC) */
- #apop:has(.gacharow) .apb{width:min(780px,96vw);max-height:96dvh;padding:22px 26px 20px}
- #apop .gc-cv{width:min(100%,48dvh)}
+ /* gacha7: desktop popup grows SIDEWAYS, not taller (Sensei: widening by height forced
+    mouse-wheel scrolling). Two columns: controls/meta/notes left, canvas right; the whole
+    popup fits one screen with no scroll at 1440x900 and up. */
+ #apop:has(.gacharow) .apb{width:min(1120px,97vw);max-height:94dvh;padding:22px 30px 20px}
+ #apop .gacharow{display:grid;grid-template-columns:minmax(330px,1fr) auto;
+  grid-template-areas:"head cv" "tgts cv" "meta cv" "controls cv" "hint cv" "note cv";
+  grid-template-rows:auto auto auto auto auto 1fr;
+  column-gap:28px;row-gap:16px;align-content:start}
+ #apop .gacharow .aph{grid-area:head}
+ #apop .gc-tgts{grid-area:tgts}
+ #apop .gc-meta{grid-area:meta}
+ #apop .gc-cv{grid-area:cv;width:min(52dvh,560px);align-self:center}
+ #apop .gc-controls{grid-area:controls;flex-wrap:wrap;padding:0 10px;align-items:center}
+ #apop .gc-hint{grid-area:hint;text-align:left}
+ #apop .gacharow>.apnone{grid-area:note;align-self:end;margin:0}
  #apop .gc-meta,#apop .gc-hint{font-size:var(--fs-md)}
  #apop .gc-tgt{min-height:48px;font-size:var(--fs-md)}
  #apop .gc-tgt .av-s{width:38px;height:38px}

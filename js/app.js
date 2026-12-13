@@ -1606,7 +1606,7 @@ function gcPop(from){
  const W=430,H=560,NAVY='#17365d',RC={1:'#2ea8e0',2:'#e8a00c',3:'#a855f7'};
  const ARM={l:['Light','#a3242a'],h:['Heavy','#b0733a'],s:['Special','#3a6ea5'],e:['Elastic','#8c3aa3'],c:['Composite','#2e7f78']};
  const AMH={E:'#a3242a',P:'#b0733a',M:'#3a6ea5',S:'#8c3aa3',C:'#2e7f78'};
- let stage='idle',results=[],idx=0,cut=0,cutDir=1,stageT=0,flipStart=0,lastBatch3=0,lastNote='';
+ let stage='idle',results=[],idx=0,cut=0,cutDir=1,stageT=0,flipStart=0,revealUntil=0,lastBatch3=0,lastNote='';
  let tilt=0,tiltTarget=0,cardX=0,cardXTarget=0,flying=null,drag=null,sparks=[],bits=[];
  const imgs={};
  const img=src=>{if(!imgs[src]){const im=new Image();im.src=src;imgs[src]=im;}return imgs[src];};
@@ -1619,7 +1619,8 @@ function gcPop(from){
   const ch=chOf();
   metaEl.innerHTML=`<span class="gc-wallet"><img src="Icons/badge/rp-pyroxene.png" alt="">${fn(st.wallet)}</span>`+
    `<span>${ch.pity?`Spark ${ch.n}/200 · lượt 200 nhận thẳng ${target.name}`:`Pity ${ch.n}/100 · lượt 100: 3★, 50/50 ${target.name}`}</span>`+
-   `<span>Đã quay ${fn(st.total)} lượt · 3★: ${st.total3}${st.total?' ('+(100*st.total3/st.total).toFixed(1).replace('.',',')+'%)':''}</span>`;
+   `<span>Đã quay ${fn(st.total)} lượt · 3★: ${st.total3}${st.total?' ('+(100*st.total3/st.total).toFixed(1).replace('.',',')+'%)':''}</span>`+
+   `<span class="gc-prog" role="img" aria-label="${ch.pity?'Spark':'Pity'} ${ch.n}/${ch.pity?200:100}"><i style="width:${Math.min(100,ch.n/(ch.pity?2:1))}%"></i></span>`;
   apSwipeLock=!(stage==='idle'||stage==='summary'); // locked from pull until summary (Sensei, iPhone)
   pullBtns.forEach(b=>b.disabled=!(stage==='idle'||stage==='summary'));
   skipBtn.disabled=!(stage==='cut'||stage==='stack');
@@ -1656,7 +1657,7 @@ function gcPop(from){
   if(st.wallet<cost){hint('Hết Pyroxene mô phỏng hôm nay rồi Sensei. Ví reset về 24.000 vào ngày mai.');meta();return;}
   st.wallet-=cost;lastNote='';results=[];
   for(let i=0;i<n;i++)results.push(rollOne(n===10&&i===9));
-  results.sort((a,b)=>a.rar-b.rar);
+  /* gacha10: keep rolled order, a 3-star can sit anywhere in the stack */
   const seen=new Set(st.seen),inBatch=new Set();
   results.forEach(r=>{r.isNew=!seen.has(r.name)&&!inBatch.has(r.name);inBatch.add(r.name);seen.add(r.name);avOf(r.name);});
   st.seen=[...seen];
@@ -1671,9 +1672,10 @@ function gcPop(from){
   for(let i=0;i<26;i++)bits.push({x:90+Math.random()*250,y:200,vx:(Math.random()-.5)*2.4,vy:-1-Math.random()*2.4,r:Math.random()*6.28,s:3+Math.random()*5});
   meta();
  }
+ const armReveal=()=>{const r=results[idx];revealUntil=r&&r.rar===3&&!calm?performance.now()+1200:0;flipStart=revealUntil||performance.now();};
  function toStack(){
-  stage='stack';flipStart=performance.now();
-  hint(results.length>1?'Giữ mép trái/phải kéo nhẹ để nghiêng hé mép các hồ sơ phía sau. Vuốt mạnh hơn để xem em kế tiếp.'
+  stage='stack';armReveal();
+  hint(results.length>1?'Nắm mép trái hoặc phải của hồ sơ kéo nhẹ để nghiêng hé mép phía sau. Vuốt ở giữa để xem em kế tiếp.'
    :'Vuốt trái hoặc phải để xem kết quả.');
   meta();
  }
@@ -1695,7 +1697,8 @@ function gcPop(from){
  const cutMove=p=>{const prog=cutDir>0?(p.x-80)/270:(350-p.x)/270;
   cut=Math.max(cut,Math.min(1,prog));if(cut>=0.95&&stage==='cut')openBag();};
  cv.addEventListener('pointerdown',e=>{
-  cv.focus();const p=pos(e);drag={x0:p.x,x:p.x,t:performance.now(),vx:0};
+  cv.focus();const p=pos(e);
+  if(stage==='stack'&&revealUntil&&performance.now()<revealUntil){revealUntil=0;flipStart=performance.now();}drag={x0:p.x,x:p.x,t:performance.now(),vx:0,edge:(p.x<=152||p.x>=278)&&p.y>110&&p.y<495}; // gacha9: tilt only from the card edges
   if(stage==='cut'&&p.y>120&&p.y<270){cutDir=p.x<W/2?1:-1;drag.cutting=true;cutMove(p);}
   try{cv.setPointerCapture(e.pointerId);}catch(_){}
   e.preventDefault();
@@ -1706,7 +1709,8 @@ function gcPop(from){
   if(stage==='cut'&&drag.cutting)cutMove(p);
   else if(stage==='stack'&&!flying){
    const dx=p.x-drag.x0,adx=Math.abs(dx);
-   if(adx<=70){tiltTarget=(dx===0?0:Math.sign(dx))*15*adx/70;cardXTarget=dx*0.22;}
+   if(!drag.edge){tiltTarget=0;cardXTarget=dx*0.55;} // centre swipe slides the profile, never tilts
+   else if(adx<=70){tiltTarget=(dx===0?0:Math.sign(dx))*15*adx/70;cardXTarget=dx*0.22;}
    else{tiltTarget=Math.sign(dx)*15*Math.max(0,1-(adx-70)/90);cardXTarget=dx-Math.sign(dx)*38;}
   }
   e.preventDefault();
@@ -1839,6 +1843,33 @@ function gcPop(from){
   ctx.restore();
  }
  function bg(t){
+  // gacha10: stack background follows the front profile - pink/purple VFX for 3-star,
+  // the same scene in blue with fewer effects for 1/2-star; sky elsewhere.
+  const front=(stage==='stack'||stage==='open')?results[idx]:null;
+  if(front){
+   const three=front.rar===3;
+   const g=ctx.createLinearGradient(0,0,W,H);
+   if(three){g.addColorStop(0,'#c9b8f5');g.addColorStop(.45,'#f3c6ee');g.addColorStop(1,'#ffd9ec');}
+   else{g.addColorStop(0,'#a8d8f8');g.addColorStop(.55,'#cdeffd');g.addColorStop(1,'#eef9ff');}
+   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+   const glow=ctx.createRadialGradient(W/2,290,30,W/2,290,300);
+   glow.addColorStop(0,three?'rgba(255,255,255,.85)':'rgba(255,255,255,.55)');
+   glow.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+   ctx.save();ctx.globalAlpha=three?0.35:0.16;ctx.fillStyle='#fff';
+   for(let i=0;i<(three?5:3);i++){ctx.save();ctx.translate(W/2,300);ctx.rotate(-0.7+i*0.35+Math.sin(t/3000+i)*0.03);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-26,-420);ctx.lineTo(26,-420);ctx.closePath();ctx.fill();ctx.restore();}
+   ctx.restore();
+   const tris=three?14:6;
+   for(let i=0;i<tris;i++){
+    const seed=i*137.5,x=(seed+t/(three?28:55)*(1+i%3))%(W+40)-20,
+     y=(seed*1.7+Math.sin(t/900+i)*14)%H,s=5+(i%4)*3;
+    ctx.save();ctx.translate(x,y);ctx.rotate(t/1600+i);
+    ctx.fillStyle=three?'rgba(94,234,212,.75)':'rgba(255,255,255,.7)';
+    ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s,s);ctx.lineTo(-s,s);ctx.closePath();ctx.fill();ctx.restore();}
+   ctx.fillStyle=three?'#7c3a6e':NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText('ĐĂNG TIN TUYỂN DỤNG · NHẬN HỒ SƠ',W/2,34);
+   return;
+  }
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#63bdf2');g.addColorStop(.62,'#cdeffd');g.addColorStop(1,'#eef9ff');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='rgba(255,255,255,.75)';
@@ -1848,40 +1879,72 @@ function gcPop(from){
   ctx.fillText('ĐĂNG TIN TUYỂN DỤNG · NHẬN HỒ SƠ',W/2,34);
  }
  function drawStack(t,rise){
+  // gacha6: pseudo-3D tilt like holding a card stack (Sensei's Pokemon TCG Pocket reference):
+  // the stack yaws around its vertical axis, the face foreshortens, each profile behind peeks
+  // out as a coloured edge on the far side, and a shine band sweeps the front profile.
   const remain=results.length-idx,sign=tilt===0?1:Math.sign(tilt),fac=Math.abs(tilt)/15;
   const cy=302+(1-rise)*130,sc=0.82+0.18*rise,cw=248*sc,ch=352*sc;
+  const yaw=fac*0.58,sx=Math.cos(yaw),skew=-sign*fac*0.055;
+  const with3D=(cx,fn)=>{ctx.save();ctx.translate(cx,cy);ctx.transform(sx,skew,0,1,0,0);ctx.translate(-cx,-cy);fn();ctx.restore();};
   let hasGold=false;
   for(let j=results.length-1;j>idx;j--){
    const i=j-idx,r=results[j];if(r.rar===3)hasGold=true;
-   const ox=sign*fac*i*9+i*1.6,oy=-i*2.2,rot=tilt*(0.25+0.75*i/Math.max(1,remain));
-   drawFileCard(r,W/2+ox,cy+oy,cw,ch,rot,1,1);
-   if(fac>0.08){ctx.save();ctx.translate(W/2+ox,cy+oy);ctx.rotate(rot*Math.PI/180);
-    ctx.fillStyle=r.rar===3?rainbow(-cw/2,cw/2):RC[r.rar];ctx.globalAlpha=Math.min(1,fac*1.4);
-    if(sign>0)ctx.fillRect(cw/2-8,-ch/2+12,8,ch-24);else ctx.fillRect(-cw/2,-ch/2+12,8,ch-24);
-    ctx.restore();}
+   const ox=-sign*fac*i*8.5+i*1.2,oy=-i*1.8;
+   with3D(W/2+ox,()=>drawFileCard(r,W/2+ox,cy+oy,cw,ch,tilt*0.1,1,1));
+   if(fac>0.05){ctx.save();
+    const ex=W/2+ox-sign*(cw*sx/2)- (sign>0?fac*9:0);
+    ctx.fillStyle=r.rar===3?'#FEC1FF':RC[r.rar]; /* gacha10: 3-star edge is pink */
+    ctx.globalAlpha=Math.min(1,0.25+fac*1.1);
+    ctx.beginPath();
+    ctx.moveTo(ex,cy+oy-ch/2+10+fac*8);ctx.lineTo(ex+fac*9+3,cy+oy-ch/2+14);
+    ctx.lineTo(ex+fac*9+3,cy+oy+ch/2-14);ctx.lineTo(ex,cy+oy+ch/2-10-fac*8);
+    ctx.closePath();ctx.fill();ctx.restore();}
   }
   if(hasGold&&fac>0.45&&Math.random()<0.35)
-   sparks.push({x:W/2+sign*(cw/2+fac*remain*9),y:cy-120+Math.random()*240,vx:sign*(.4+Math.random()),vy:-.6-Math.random(),life:1});
+   sparks.push({x:W/2-sign*(cw*sx/2+fac*remain*8),y:cy-120+Math.random()*240,vx:-sign*(.4+Math.random()),vy:-.6-Math.random(),life:1});
   const front=results[idx];
   if(front){
-   let fx=W/2+cardX,frot=tilt*0.38+cardX*0.03;
+   let fx=W/2+cardX,frot=tilt*0.12+cardX*0.03;
    if(flying){const p=flying.t,e=p*p;fx+=flying.dir*e*430;frot+=flying.dir*e*22;
     drawProfile(front,fx,cy-e*40,cw,ch,frot,1-p*0.25);}
+   else if(revealUntil&&t<revealUntil){
+    /* gacha10: 3-star suspense - silhouette file, expanding rings, halo crosshair */
+    const rp=1-(revealUntil-t)/1200;
+    drawFileCard(front,fx,cy,cw,ch,frot,1,1);
+    ctx.save();
+    for(let i=0;i<3;i++){const rr2=((rp*1.4+i/3)%1)*190+30;
+     ctx.strokeStyle='rgba(34,211,238,'+(0.75*(1-rr2/230)).toFixed(3)+')';ctx.lineWidth=3;
+     ctx.beginPath();ctx.arc(fx,cy-40,rr2,0,6.29);ctx.stroke();}
+    const hs=44+Math.sin(t/140)*4;
+    ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(fx,cy-150,hs,0,6.29);ctx.stroke();
+    ctx.beginPath();ctx.arc(fx,cy-150,hs*0.42,0,6.29);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(fx,cy-150-hs*0.42);ctx.lineTo(fx,cy-150-hs*0.1);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,'+(0.25+rp*0.55).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(fx,cy-40,60+rp*90,0,6.29);ctx.fill();
+    ctx.restore();
+   }
    else{
     const fp=calm?1:Math.max(0,Math.min(1,(t-flipStart)/480));
     if(fp<1&&rise>=1){
-     const sx=Math.max(0.06,Math.abs(Math.cos(fp*Math.PI)));
-     if(fp<0.5)drawFileCard(front,fx,cy,cw,ch,frot,1,sx);
-     else{ctx.save();ctx.translate(fx,cy);ctx.scale(sx,1);ctx.translate(-fx,-cy);
-      drawProfile(front,fx,cy,cw,ch,frot,1);ctx.restore();}
+     const fx2=Math.max(0.06,Math.abs(Math.cos(fp*Math.PI)));
+     if(fp<0.5)with3D(fx,()=>drawFileCard(front,fx,cy,cw,ch,frot,1,fx2));
+     else with3D(fx,()=>{ctx.save();ctx.translate(fx,cy);ctx.scale(fx2,1);ctx.translate(-fx,-cy);
+      drawProfile(front,fx,cy,cw,ch,frot,1);ctx.restore();});
      if(fp>=0.5&&!front.__buzz){front.__buzz=1;if(front.rar===3&&navigator.vibrate)navigator.vibrate(35);}
-    }else drawProfile(front,fx,cy,cw,ch,frot,1);
+    }else with3D(fx,()=>drawProfile(front,fx,cy,cw,ch,frot,1));
+    if(fac>0.04){ /* holographic shine sweeping with the yaw */
+     ctx.save();rr(fx-cw*sx/2,cy-ch/2,cw*sx,ch,14);ctx.clip();
+     const gx=fx+sign*fac*cw*0.55,g=ctx.createLinearGradient(gx-cw*0.45,cy-ch/2,gx+cw*0.45,cy+ch/2);
+     g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,'+(0.30*fac).toFixed(3)+')');
+     g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
+     ctx.fillRect(fx-cw/2,cy-ch/2,cw,ch);ctx.restore();}
    }
   }
   ctx.fillStyle=NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';
   ctx.fillText('Hồ sơ '+Math.min(idx+1,results.length)+'/'+results.length,W/2,66);
   if(Math.abs(tilt)>3){ctx.font='700 13px system-ui';ctx.fillStyle='#33597f';
-   ctx.fillText('Đang nghiêng '+Math.round(Math.abs(tilt))+'° — buông tay để trả về',W/2,522);}
+   ctx.fillText('Đang nghiêng '+Math.round(Math.abs(tilt)*2.2)+'° — buông tay để trả về',W/2,522);}
  }
  function drawSummary(){
   ctx.fillStyle=NAVY;ctx.font='800 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -1916,7 +1979,7 @@ function gcPop(from){
   const dt=Math.min(50,t-lastT);lastT=t;
   tilt+=(tiltTarget-tilt)*0.16;cardX+=(cardXTarget-cardX)*0.22;
   if(flying){flying.t+=dt/(calm?1:340);
-   if(flying.t>=1){flying=null;idx++;cardX=cardXTarget=0;tiltTarget=0;flipStart=t;
+   if(flying.t>=1){flying=null;idx++;cardX=cardXTarget=0;tiltTarget=0;armReveal();
     if(idx>=results.length)toSummary();}}
   bg(t);
   if(stage==='idle'){
