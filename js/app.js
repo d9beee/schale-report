@@ -1845,7 +1845,7 @@ function gcPop(from){
  function bg(t){
   // gacha10: stack background follows the front profile - pink/purple VFX for 3-star,
   // the same scene in blue with fewer effects for 1/2-star; sky elsewhere.
-  const front=(stage==='stack'||stage==='open')?results[idx]:null;
+  const front=stage==='stack'?results[idx]:null; /* gacha11: pink bg waits for the stack, no early spoiler */
   if(front){
    const three=front.rar===3;
    const g=ctx.createLinearGradient(0,0,W,H);
@@ -1923,6 +1923,11 @@ function gcPop(from){
     ctx.fillStyle='rgba(255,255,255,'+(0.25+rp*0.55).toFixed(3)+')';
     ctx.beginPath();ctx.arc(fx,cy-40,60+rp*90,0,6.29);ctx.fill();
     ctx.restore();
+   }
+   else if(rise<1){
+    /* gacha11: while the stack rises out of the envelope the front profile stays
+       face-down, so a 3-star in first position is not spoiled before the VFX */
+    drawFileCard(front,fx,cy,cw,ch,frot,1,1);
    }
    else{
     const fp=calm?1:Math.max(0,Math.min(1,(t-flipStart)/480));

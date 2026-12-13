@@ -2,6 +2,9 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 13/12/2026 · gacha11: 3★ ở vị trí đầu không lộ mặt khi chồng trồi ra (cộng dồn gacha10)
+- Sensei bắt lỗi: 3★ nằm ngay đầu chồng thì hiện hẳn luôn, không úp. Nguyên nhân: lúc chồng trồi khỏi phong bì (`rise<1`) mặt trước vẽ thẳng hồ sơ. Sửa: trong lúc trồi, mặt trước luôn úp mặt hồ sơ theo sao, vào chồng mới chạy VFX/lật. Khóa cache `d=20261213-gacha11`.
+
 ## 13/12/2026 · gacha10: mép 3★ hồng, bỏ xếp sao, VFX hồi hộp + nền theo sao (cộng dồn gacha9)
 - Năm ý Sensei chốt: mép nghiêng 3★ màu `#FEC1FF`; bỏ xếp độ hiếm tăng dần (giữ thứ tự bốc, 3★ nằm đâu cũng được); tới hồ sơ 3★ chưa biết là ai chạy VFX silhouette + vòng cyan lan + halo tâm ngắm ~1,2 giây, bấm bỏ qua; lật ra 3★ nền hồng tím tia sáng/tam giác bay như hình mẫu (chỉ nền/VFX, không bảng Admission/thông tin thêm); 1★/2★ nền xanh cùng kiểu ít VFX hơn. Khóa cache `d=20261213-gacha10`.
 
