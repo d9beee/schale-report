@@ -2708,7 +2708,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  const badgeLearn={};
  const workerGet=async()=>{if(OCR_WORKER)return OCR_WORKER;
   await scanLoad();
-  OCR_WORKER=await Tesseract.createWorker('eng',1,{langPath:'https://tessdata.projectnaptha.com/4.0.0_fast'});
+  OCR_WORKER=await Tesseract.createWorker('eng',1,{langPath:'https://tessdata.projectnaptha.com/4.0.0'});
   return OCR_WORKER;};
  // pull 2-D arrays of learned patches; migrate the old localStorage blob once, then drop it.
  const loadBadgeLearn=async()=>{
@@ -3568,6 +3568,362 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   }catch(e){
    say(0,'Không quét được video này. Hãy thử video quay ngang màn hình, định dạng MP4/MOV thông thường.');
   }finally{SCAN.busy=false;}
+ }
+ // ===== ai1 (13/12/2026): AI roster scanner beta (ba-scanner-kit by j7x6, AGPL-3.0) =====
+ // YOLO11n finds the Basic Info panel + nameplate once, the video is then sampled with that locked
+ // ROI, consecutive frames of one student are grouped by the nameplate strip, and the sharpest frame
+ // of each group goes through the skill/gear CNN + Tesseract name/level OCR. Everything runs in the
+ // browser: the video/image never leaves the device, and results land in the same editable review
+ // table pattern as scan1 before anything is applied. Models: models/ai-scanner/*.onnx (see
+ // NOTICE-AI-SCANNER.md). The old scanner stays available next to this beta.
+ const AI_SCAN={busy:false,stop:false,sessions:null};
+ const aiBtn=document.getElementById('rscanai');
+ if(aiBtn)aiBtn.addEventListener('click',()=>{
+  apOpen(`<div class="scnpop aiscnpop">
+   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi · Beta</small><h4 id="apT">Quét học sinh bằng AI</h4></div></div>
+   <p class="scn-note">Chọn <b>video quay màn hình chi tiết học sinh</b> (Basic Info) — lướt chậm, mỗi học sinh dừng khoảng 1 giây — hoặc một ảnh chụp màn hình đó. AI tự tìm bảng thông tin, đọc tên, level, sao/UE, kỹ năng và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Lần đầu trang tải thêm khoảng <b>11 MB model</b>. Đọc xong bạn rà soát, sửa ô chưa chắc rồi mới áp dụng.</p>
+   <label class="scn-file"><input type="file" id="aiFile" accept="video/*,image/*" hidden><span>Chọn video hoặc ảnh…</span></label>
+   <div class="scn-prog" id="aiProg" hidden><div class="scn-bar"><i id="aiBar"></i></div><p id="aiMsg" role="status"></p>
+   <button type="button" id="aiStop" class="scn-stop">Dừng quét</button></div>
+   <div id="aiOut"></div>
+   <p class="scn-credit">Model và phương pháp quét AI: <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a> · AGPL-3.0 · Bản beta, hãy kiểm tra lại các ô được đánh dấu chưa chắc.</p>
+  </div>`,aiBtn);
+  document.getElementById('aiFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)aiScanRun(f);});
+  document.getElementById('aiStop').addEventListener('click',()=>{AI_SCAN.stop=true;});
+ });
+ const aiLoadOrt=()=>window.ort?Promise.resolve():new Promise((res,rej)=>{
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.min.js';
+  s.onload=res;s.onerror=()=>rej(new Error('ort-cdn'));document.head.append(s);});
+ const aiSessions=async say=>{
+  if(AI_SCAN.sessions)return AI_SCAN.sessions;
+  say(.02,'Đang tải bộ chạy AI…');await aiLoadOrt();
+  ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+  ort.env.wasm.numThreads=Math.min(4,navigator.hardwareConcurrency||1);
+  say(.05,'Đang tải model AI (khoảng 11 MB, chỉ lần đầu)…');
+  const opt={executionProviders:['wasm'],graphOptimizationLevel:'all'};
+  const [det,sg]=await Promise.all([
+   ort.InferenceSession.create('models/ai-scanner/roster_detector.onnx',opt),
+   ort.InferenceSession.create('models/ai-scanner/skill_gear_cnn.onnx',opt)]);
+  return AI_SCAN.sessions={det,sg};};
+ // exact Ultralytics letterbox to 640x640 (kit MODEL_SPEC §1); source is a video/image/canvas
+ const aiLetterbox=(src,W,H)=>{
+  const S=640,scale=Math.min(S/W,S/H),nw=Math.max(1,Math.round(W*scale)),nh=Math.max(1,Math.round(H*scale));
+  const padX=Math.floor((S-nw)/2),padY=Math.floor((S-nh)/2);
+  const cv=document.createElement('canvas');cv.width=S;cv.height=S;
+  const cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.fillStyle='rgb(114,114,114)';cx.fillRect(0,0,S,S);
+  cx.drawImage(src,0,0,W,H,padX,padY,nw,nh);
+  const rgba=cx.getImageData(0,0,S,S).data,plane=S*S,data=new Float32Array(3*plane);
+  for(let i=0;i<plane;i++){const p=i*4;data[i]=rgba[p]/255;data[plane+i]=rgba[p+1]/255;data[2*plane+i]=rgba[p+2]/255;}
+  return {data,scale,padX,padY};};
+ const aiDetect=async(sess,src,W,H)=>{
+  const {data,scale,padX,padY}=aiLetterbox(src,W,H);
+  const out=await sess.det.run({images:new ort.Tensor('float32',data,[1,3,640,640])});
+  const raw=out[Object.keys(out)[0]].data,A=8400;
+  let panel=null,nameplate=null,cards=0;
+  for(let i=0;i<A;i++){
+   let cls=0,conf=-1;
+   for(let c=0;c<12;c++){const v=raw[(4+c)*A+i];if(v>conf){conf=v;cls=c;}}
+   if(conf<.36)continue;
+   const xc=(raw[i]-padX)/scale,yc=(raw[A+i]-padY)/scale,bw=raw[2*A+i]/scale,bh=raw[3*A+i]/scale;
+   const box={cls,conf,x0:Math.max(0,xc-bw/2),y0:Math.max(0,yc-bh/2),x1:Math.min(W,xc+bw/2),y1:Math.min(H,yc+bh/2)};
+   if(cls<=9){if(bw>=24&&bh>=28)cards++;}
+   else if(conf>=.42&&cls===10){if(!panel||conf>panel.conf)panel=box;}
+   else if(conf>=.42&&cls===11){if(!nameplate||conf>nameplate.conf)nameplate=box;}
+  }
+  return {panel,nameplate,cards};};
+ const aiCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
+ const aiScratch={};const aiTmp=(k,w,h)=>{let c=aiScratch[k];if(!c){c=aiCanvas(w,h);aiScratch[k]=c;}return c;};
+ const aiCropData=(src,x0,y0,x1,y1)=>{
+  const w=Math.max(1,Math.round(x1-x0)),h=Math.max(1,Math.round(y1-y0)),cv=aiCanvas(w,h);
+  const cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.drawImage(src,x0,y0,w,h,0,0,w,h);
+  return {cv,cx,w,h,data:cx.getImageData(0,0,w,h).data};};
+ // white-on-dark text crop -> black-on-white, 2x, padded (kit _prep_white_on_dark)
+ const aiPrepText=(src,x0,y0,x1,y1)=>{
+  const w=Math.max(4,Math.round(x1-x0)),h=Math.max(4,Math.round(y1-y0));
+  const cv=aiCanvas(w*2+24,h*2+24),cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+  cx.imageSmoothingEnabled=true;cx.drawImage(src,x0,y0,w,h,12,12,w*2,h*2);
+  const im=cx.getImageData(0,0,cv.width,cv.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=g>175?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
+  cx.putImageData(im,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,4);cx.fillRect(0,cv.height-4,cv.width,4);cx.fillRect(0,0,4,cv.height);cx.fillRect(cv.width-4,0,4,cv.height);return cv;};
+ const aiIsGold=(r,g,b)=>r>=215&&g>=175&&b<=130&&(r-b)>=85;
+ // Basic Info features from one snapshot (kit _extract_detail_features + level strip under the name)
+ const aiExtract=(snap,panel,nameplate,stripCv)=>{
+  const W=snap.width,H=snap.height;
+  const nx0=Math.max(0,Math.round(nameplate.x0)),ny0=Math.max(0,Math.round(nameplate.y0));
+  const nx1=Math.min(W,Math.round(nameplate.x1)),ny1=Math.min(H,Math.round(nameplate.y1));
+  const nw=nx1-nx0,nh=ny1-ny0;if(nw<80||nh<20)return null;
+  const stripY0=ny0+Math.max(1,Math.round(nw*.010)),stripY1=Math.min(ny1,ny0+Math.max(14,Math.round(nw*.118)));
+  const strip=aiCropData(snap,nx0,stripY0,nx1,stripY1),sp=strip.data,sh=strip.h;
+  const colCount=(x,test)=>{let n=0;for(let y=0;y<sh;y++){const o=(y*strip.w+x)*4;if(test(sp[o],sp[o+1],sp[o+2]))n++;}return n;};
+  let heartX1=-1,inHeart=false,gap=0;
+  for(let x=0;x<Math.round(nw*.24);x++){
+   if(colCount(x,(r,g,b)=>r>165&&b>120&&(r-g)>18)>=3){inHeart=true;gap=0;heartX1=x;}
+   else if(inHeart&&++gap>=6)break;}
+  heartX1=heartX1<0?nx0+Math.round(nw*.11):nx0+heartX1;
+  let goldX0=-1;
+  for(let x=Math.round(nw*.24);x<Math.min(nw,Math.round(nw*.85));x++)
+   if(colCount(x,aiIsGold)>=3){goldX0=nx0+x;break;}
+  if(goldX0<0||goldX0<=heartX1+12)goldX0=nx0+Math.round(nw*.56);
+  // hug the white name glyphs: a wide blank crop makes Tesseract return empty for short names
+  let tx0=-1,tx1=-1;
+  for(let x=heartX1-nx0+2;x<goldX0-nx0-2;x++){
+   if(colCount(x,(r,g,b)=>r>190&&g>190&&b>190)>=2){if(tx0<0)tx0=x;tx1=x;}}
+  const nameCv=(tx0>=0&&tx1-tx0>=12)
+   ?aiPrepText(snap,nx0+Math.max(0,tx0-4),stripY0,nx0+tx1+5,stripY1)
+   :aiPrepText(snap,heartX1+3,stripY0,Math.max(heartX1+10,goldX0-3),stripY1);
+  // level sits under the name at the left edge of the nameplate ("Lv.90" + XP bar)
+  const lvCv=aiPrepText(snap,nx0+Math.round(nw*.008),ny0+Math.round(nw*.124),nx0+Math.round(nw*.145),Math.min(ny1,ny0+Math.round(nw*.188)));
+  const px0=Math.max(0,Math.round(panel.x0)),py0=Math.max(0,Math.round(panel.y0));
+  const px1=Math.min(W,Math.round(panel.x1)),py1=Math.min(H,Math.round(panel.y1));
+  const cw=px1-px0,ch=py1-py0;if(cw<150||ch<120)return null;
+  // span-based cyan UE ruler (kit MODEL_SPEC §4): never count separated cyan runs
+  const wx0=px0+Math.round(cw*.61),wy0=py0+Math.round(ch*.680);
+  const wbox=aiCropData(snap,wx0,wy0,px0+Math.round(cw*.798),py0+Math.round(ch*.752)),wp=wbox.data;
+  const cyan=[];for(let x=0;x<wbox.w;x++){let n=0;
+   for(let y=0;y<wbox.h;y++){const o=(y*wbox.w+x)*4;
+    if(wp[o+2]>=185&&wp[o+1]>=165&&(wp[o+2]-wp[o])>=35)n++;}
+   cyan.push(n>=2);}
+  let last=-1;for(let x=cyan.length-1;x>=0;x--)if(cyan[x]){last=x;break;}
+  let grade='';
+  if(last>=0){let first=last,g=0;const maxGap=Math.max(5,Math.floor(cw*.016));
+   for(let x=last-1;x>=0;x--){if(cyan[x]){first=x;g=0;}else if(++g>maxGap)break;}
+   const span=(last-first+1)/cw;
+   if(span>=.015)grade=span<.048?'UE30':span<.080?'UE40':span<.111?'UE50':'UE60';}
+  if(!grade){
+   const gx1=Math.min(nx1,goldX0+Math.round(nw*.34)),flags=[];
+   for(let x=goldX0-nx0;x<gx1-nx0;x++)flags.push(colCount(x,aiIsGold)>=2);
+   let runs=0,i=0;const minW=Math.max(3,Math.round(nw*.012));
+   while(i<flags.length){if(!flags[i]){i++;continue;}let j=i;while(j<flags.length&&flags[j])j++;
+    if(j-i>=minW)runs++;i=j;}
+   if(runs>=1&&runs<=5)grade=runs+'★';}
+  // 4 skill strips + 3 gear pills -> [7,3,40,80] CNN tensor (kit MODEL_SPEC §3)
+  const boxes=[
+   ...[.032,.223,.413,.603].map(o=>[px0+cw*o,py0+ch*.468,px0+cw*(o+.165),py0+ch*.540]),
+   ...[.015,.186,.357].map(o=>[px0+cw*o,py0+ch*.892,px0+cw*(o+.102),py0+ch*.976])];
+  const tensor=new Float32Array(7*3*40*80),cell=aiCanvas(80,40),ccx=cell.getContext('2d',{willReadFrequently:true});
+  boxes.forEach(([x0,y0,x1,y1],bi)=>{
+   ccx.drawImage(snap,x0,y0,x1-x0,y1-y0,0,0,80,40);
+   const p=ccx.getImageData(0,0,80,40).data,plane=40*80,base=bi*3*plane;
+   for(let i=0;i<plane;i++){tensor[base+i]=p[i*4]/255;tensor[base+plane+i]=p[i*4+1]/255;tensor[base+2*plane+i]=p[i*4+2]/255;}});
+  const nameCv2=aiPrepText(snap,nx0+Math.round(nw*.10),stripY0,nx0+Math.round(nw*.62),stripY1);
+  let nameCv3=null;
+  if(stripCv){const sw=stripCv.width;
+   nameCv3=aiPrepText(stripCv,Math.round(sw*.10),Math.round(sw*.010),Math.round(sw*.62),Math.round(sw*.118));}
+  return {nameCv,nameCv2,nameCv3,lvCv,grade,tensor};};
+ const aiSoftmax=(logits,off,len)=>{
+  let mx=-Infinity;for(let i=0;i<len;i++)mx=Math.max(mx,logits[off+i]);
+  let sum=0,best=0,bestE=-1;
+  for(let i=0;i<len;i++){const e=Math.exp(logits[off+i]-mx);sum+=e;if(e>bestE){bestE=e;best=i;}}
+  return {idx:best,conf:bestE/sum};};
+ const aiDecodeSG=logits=>{
+  const k=[],kc=[],g=[],gc=[];
+  for(let i=0;i<4;i++){const {idx,conf}=aiSoftmax(logits,i*21,10);
+   k.push(i===0?Math.min(5,idx+1):idx===9?10:idx+1);kc.push(conf);}
+  for(let i=0;i<3;i++){const {idx,conf}=aiSoftmax(logits,(4+i)*21+10,11);
+   g.push(idx);gc.push(conf);}
+  return {k,kc,g,gc};};
+ // fuzzy OCR name -> roster name; exact/variant-aware, ambiguous first names stay unmatched
+ const aiNorm=s=>{let t=String(s||'').toLowerCase().replace(/[^a-z0-9*() ]+/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);while(t.length>1&&t[0].length===1)t.shift();while(t.length>1&&t[t.length-1].length===1)t.pop();return t.join(' ');};
+ const aiLev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];
+   for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+   prev=cur;}
+  return prev[n];};
+ const aiMatchName=raw=>{
+  const t=aiNorm(raw);if(t.length<3)return null;
+  const scored=RALL.map(([n])=>{const m=aiNorm(n);
+   let sc=1-aiLev(t,m)/Math.max(t.length,m.length);
+   if(m===t)sc=1;
+   return [n,sc];}).sort((a,b)=>b[1]-a[1]);
+  if(!scored.length||scored[0][1]<.62)return null;
+  if(scored[1]&&scored[0][1]-scored[1][1]<.025&&scored[0][1]<.97)return null;
+  return {name:scored[0][0],score:scored[0][1]};};
+ const aiSnapshot=(src,W,H)=>{
+  const scale=Math.min(1,1280/W),cv=aiCanvas(W*scale,H*scale);
+  cv.getContext('2d').drawImage(src,0,0,W,H,0,0,cv.width,cv.height);
+  return {cv,scale};};
+ const aiScaleBox=(b,s)=>({cls:b.cls,conf:b.conf,x0:b.x0*s,y0:b.y0*s,x1:b.x1*s,y1:b.y1*s});
+ // nameplate-strip signature + sharpness for grouping consecutive frames of one student
+ const aiFrameSig=(src,W,H,nameplate,panel)=>{
+  const nw=nameplate.x1-nameplate.x0;
+  const sy0=nameplate.y0+Math.max(1,nw*.010),sy1=Math.min(nameplate.y1,nameplate.y0+Math.max(14,nw*.118));
+  const cv=aiTmp('sig',120,20),cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.drawImage(src,nameplate.x0+nw*.10,sy0,nw*.52,sy1-sy0,0,0,120,20);
+  const p=cx.getImageData(0,0,120,20).data,sig=new Float32Array(120*20);
+  for(let i=0;i<sig.length;i++)sig[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+  const cw=panel.x1-panel.x0,ch=panel.y1-panel.y0;
+  const sc=aiTmp('sharp',160,40),sx=sc.getContext('2d',{willReadFrequently:true});
+  sx.drawImage(src,panel.x0+cw*.03,panel.y0+ch*.46,cw*.75,ch*.10,0,0,160,40);
+  const sp=sx.getImageData(0,0,160,40).data;let sharp=0;
+  for(let y=0;y<40;y++)for(let x=1;x<160;x++){const o=(y*160+x)*4;
+   sharp+=Math.abs((.299*sp[o]+.587*sp[o+1]+.114*sp[o+2])-(.299*sp[o-4]+.587*sp[o-3]+.114*sp[o-2]));}
+  // ROI sanity: white panel, dark nameplate (kit _is_valid_basic_info_roi)
+  const mean=(x0,y0,x1,y1)=>{const c=aiTmp('mean',24,12),g=c.getContext('2d',{willReadFrequently:true});
+   g.drawImage(src,x0,y0,x1-x0,y1-y0,0,0,24,12);const d=g.getImageData(0,0,24,12).data;let s=0;
+   for(let i=0;i<d.length;i+=4)s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];return s/(d.length/4);};
+  const ok=mean(panel.x0,panel.y0,panel.x1,panel.y1)>=150&&mean(nameplate.x0,sy0,nameplate.x1,sy1)<=170;
+  return {sig,sharp,ok};};
+ async function aiScanRun(file){
+  if(AI_SCAN.busy||SCAN.busy)return;AI_SCAN.busy=true;AI_SCAN.stop=false;
+  const prog=document.getElementById('aiProg'),bar=document.getElementById('aiBar'),
+        msg=document.getElementById('aiMsg'),out=document.getElementById('aiOut');
+  prog.hidden=false;out.innerHTML='';
+  const say=(p,t)=>{bar.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%';msg.textContent=t;};
+  const isImage=/^image\//.test(file.type);
+  let url=null;
+  try{
+   const [sess,worker]=await Promise.all([aiSessions(say),workerGet()]);
+   url=URL.createObjectURL(file);
+   let src,W,H,dur=0,vid=null;
+   if(isImage){
+    src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;});
+    W=src.naturalWidth;H=src.naturalHeight;
+   }else{
+    vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.preload='auto';vid.src=url;
+    await new Promise((res,rej)=>{vid.onloadedmetadata=res;vid.onerror=rej;});
+    src=vid;W=vid.videoWidth;H=vid.videoHeight;dur=vid.duration;
+   }
+   if(!W||!H||(!isImage&&(!dur||dur>3600)))throw new Error('media');
+   const seek=t=>new Promise(res=>{const h=()=>{vid.removeEventListener('seeked',h);res();};
+    vid.addEventListener('seeked',h);setTimeout(()=>{vid.removeEventListener('seeked',h);res();},1500);vid.currentTime=Math.min(t,Math.max(0,dur-.05));});
+   // probe a few timestamps for the Basic Info panel + nameplate, keep the most confident pair
+   say(.08,'AI đang tìm bảng thông tin học sinh…');
+   const probes=isImage?[0]:[...new Set([.4,dur*.12,dur*.3,dur*.55,dur*.8].map(t=>Math.min(t,Math.max(0,dur-.1))))];
+   let best=null;
+   for(const t of probes){
+    if(AI_SCAN.stop)throw new Error('stop');
+    if(vid)await seek(t);
+    const det=await aiDetect(sess,src,W,H);
+    if(det.panel&&det.nameplate){
+     const sc=det.panel.conf+det.nameplate.conf;
+     if(!best||sc>best.sc)best={...det,sc};}
+   }
+   if(!best)throw new Error('not-basic-info');
+   const {panel,nameplate}=best;
+   // group consecutive frames of one student; keep the sharpest snapshot per group
+   let groups=[];
+   if(isImage){
+    const {cv,scale}=aiSnapshot(src,W,H);
+    groups.push({snap:cv,panel:aiScaleBox(panel,scale),nameplate:aiScaleBox(nameplate,scale)});
+   }else{
+    const eff=Math.min(dur,300),fps=eff<=60?4:eff<=120?3:eff<=200?2.2:1.8;
+    // play through at 1x and sample presented frames (seek sampling was slower and missed more)
+    let cur=null,lastT=-1;
+    const takeFrame=t=>{
+     if(t>eff||t-lastT<1/fps)return;lastT=t;
+     say(.1+.55*(t/eff),`Đang xem video… ${groups.length+(cur?1:0)} học sinh`);
+     const {sig,sharp,ok}=aiFrameSig(src,W,H,nameplate,panel);
+     if(!ok)return;
+     if(cur){
+      let mad=0;for(let j=0;j<sig.length;j++)mad+=Math.abs(sig[j]-cur.sig[j]);mad/=sig.length;
+      if(mad<3.5){cur.count++;
+       if(cur.count===2){const nw2=nameplate.x1-nameplate.x0,nh2=nameplate.y1-nameplate.y0;
+        cur.strip=aiCanvas(640,Math.max(40,640*nh2/nw2));
+        cur.strip.getContext('2d').drawImage(src,nameplate.x0,nameplate.y0,nw2,nh2,0,0,cur.strip.width,cur.strip.height);}
+       if(cur.count===3||(mad<2&&cur.count>3&&sharp>cur.sharp)){const s=aiSnapshot(src,W,H);
+        cur.snap=s.cv;cur.scale=s.scale;cur.sharp=sharp;}return;}
+      groups.push(cur);cur=null;
+     }
+     const s=aiSnapshot(src,W,H);
+     cur={sig,sharp,snap:s.cv,scale:s.scale,count:1};};
+    await seek(0);
+    await new Promise((res,rej)=>{
+     let done=false;const finish=err=>{if(done)return;done=true;vid.pause();
+      clearInterval(timer);err?rej(err):res();};
+     const timer=setInterval(()=>{if(AI_SCAN.stop)finish(new Error('stop'));
+      else if(vid.ended||vid.currentTime>=eff)finish();},250);
+     vid.onended=()=>finish();
+     const step=(now,meta)=>{if(done)return;
+      try{takeFrame(meta&&meta.mediaTime!=null?meta.mediaTime:vid.currentTime);}catch(e){finish(e);return;}
+      if(groups.length>=320){finish();return;}
+      if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(step);};
+     if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(step);
+     else vid.ontimeupdate=()=>{try{takeFrame(vid.currentTime);}catch(e){finish(e);}};
+     vid.playbackRate=1;
+     vid.play().catch(()=>finish(new Error('play')));
+    });
+    if(cur)groups.push(cur);
+    // drop 1-frame transition groups: nameplate and panel can belong to different students there
+    const stable=groups.filter(g=>g.count>=2);
+    if(stable.length)groups=stable;
+    groups.forEach(g=>{g.panel=aiScaleBox(panel,g.scale);g.nameplate=aiScaleBox(nameplate,g.scale);});
+   }
+   if(!groups.length)throw new Error('no-frames');
+   // read each group: CNN skill/gear + OCR name/level; merge duplicates by matched name
+   const found=new Map();let unknown=0;
+   const ocr=async(cv,wl,psm='7')=>{await worker.setParameters({tessedit_char_whitelist:wl,tessedit_pageseg_mode:psm});
+    const {data}=await worker.recognize(cv);return data.text.trim();};
+   for(let i=0;i<groups.length;i++){
+    if(AI_SCAN.stop)throw new Error('stop');
+    say(.68+.3*(i/groups.length),`AI đang đọc học sinh ${i+1}/${groups.length}…`);
+    const g=groups[i],feats=aiExtract(g.snap,g.panel,g.nameplate,g.strip);
+    g.snap.width=g.snap.height=1; // release the snapshot bitmap promptly
+    if(!feats){unknown++;continue;}
+    // one Tesseract worker: name and level OCR must run sequentially, never in parallel
+    const sgOut=await sess.sg.run({images:new ort.Tensor('float32',feats.tensor,[7,3,40,80])});
+    const nameWl='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()* ';
+    let rawName=await ocr(feats.nameCv,nameWl);
+    // short single-word names often return empty under PSM 7; PSM 8 (single word) rescues them
+    for(const [cv,psm] of [[feats.nameCv,'8'],[feats.nameCv2,'7'],[feats.nameCv2,'8'],[feats.nameCv3,'7'],[feats.nameCv3,'8']]){if(!cv)continue;
+     if(aiMatchName(rawName))break;
+     const alt=await ocr(cv,nameWl,psm);
+     if(aiMatchName(alt))rawName=alt;}
+    const rawLv=await ocr(feats.lvCv,'Lv.0123456789');
+    const logits=sgOut[Object.keys(sgOut)[0]].data,{k,kc,g:gear,gc}=aiDecodeSG(logits);
+    const match=aiMatchName(rawName);
+    if(!match){unknown++;continue;}
+    const lvNum=parseInt(String(rawLv).replace(/\D/g,''),10);
+    const ue=feats.grade.startsWith('UE')?Math.min(4,Math.floor(parseInt(feats.grade.slice(2),10)/10)-2):0;
+    const stars=ue?5:(feats.grade.endsWith('★')?parseInt(feats.grade,10):D[match.name].s);
+    const rec={o:1,l:lvNum>=1&&lvNum<=90?lvNum:D[match.name].l,s:stars,u:ue,k,g:gear,
+     kc,gc,nameScore:match.score,rawName,grade:feats.grade,
+     conf:Math.min(match.score,...kc,...gc)};
+    const old=found.get(match.name);
+    if(!old||rec.conf>old.conf)found.set(match.name,rec);
+   }
+   say(1,`Quét xong: nhận diện ${found.size} học sinh${unknown?`, bỏ qua ${unknown} khung không rõ tên`:''}. Rà soát rồi bấm Áp dụng.`);
+   if(!found.size){out.innerHTML='<p class="scn-note">AI chưa nhận diện được học sinh nào. Hãy dùng video/ảnh màn hình chi tiết học sinh (Basic Info), quay ngang và dừng khoảng 1 giây ở mỗi em.</p>';return;}
+   const num=(v,max,lab,low)=>`<label class="${low?'scn-low':''}">${lab}<input type="number" inputmode="numeric" min="0" max="${max}" value="${v}"${low?' aria-label="'+lab+' chưa chắc, kiểm tra lại"':''}></label>`;
+   out.innerHTML=`<div class="scn-rows">${[...found].map(([n,r])=>`<div class="scn-row" data-n="${n}">
+     <span class="rn">${avImg(n,'av-s')}<b>${n}</b>${r.conf<.72?'<span class="scn-warn">chưa chắc</span>':''}</span>
+     ${num(r.l,90,'Lv')}${num(r.s,5,'Sao')}${num(r.u,4,'UE')}
+     <span class="rsk"><span class="rgp rg-sk"><i class="rgl">Skill</i>${r.k.map((v,i)=>num(v,i?10:5,['EX','N','P','S'][i],r.kc[i]<.55)).join('')}</span>
+     <span class="rgp rg-gr"><i class="rgl">Gear</i>${r.g.map((v,i)=>num(v,10,'T'+(i+1),v>0&&r.gc[i]<.5)).join('')}</span></span>
+    </div>`).join('')}</div>
+    <p class="scn-note">Chỉ các em trong video/ảnh được cập nhật, phần còn lại của roster giữ nguyên. Ô viền vàng là AI chưa chắc — kiểm tra kỹ trước khi áp dụng.</p>
+    <button type="button" class="go" id="aiApply">Áp dụng vào roster</button>
+    <button type="button" id="aiExport">Xuất dữ liệu kiểm</button>`;
+   document.getElementById('aiExport').addEventListener('click',()=>{
+    const rows=[...out.querySelectorAll('.scn-row')].map(el=>{
+     const n=el.dataset.n,r=found.get(n);
+     const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
+     return {name:n,answer:{l:v[0],s:v[1],u:v[2],k:v.slice(3,7),g:v.slice(7,10)},
+      scanner:{engine:'ai-beta',l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,grade:r.grade,rawName:r.rawName,
+       nameScore:r.nameScore,skillConf:r.kc,gearConf:r.gc}};});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({media:{w:W,h:H,dur,image:isImage},rows},null,1)],{type:'application/json'}));
+    a.download='ai-scan-test-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+   document.getElementById('aiApply').addEventListener('click',()=>{
+    const M={};RALL.forEach(([n])=>{M[n]={...D[n],k:[...D[n].k],g:[...D[n].g]};});
+    out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
+     const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+     M[n]={o:1,l:cl(v[0],1,90),s:cl(v[1],1,5),u:cl(v[2],0,4),
+      k:[cl(v[3],1,5),cl(v[4],1,10),cl(v[5],1,10),cl(v[6],1,10)],
+      g:[cl(v[7],0,10),cl(v[8],0,10),cl(v[9],0,10)]};fix(M[n],'u');});
+    if(confirm(`Áp dụng dữ liệu quét AI cho ${found.size} học sinh vào roster trên máy này?`))commit(M);});
+  }catch(e){
+   const m=e&&e.message;
+   say(0,m==='stop'?'Đã dừng quét.':
+    m==='not-basic-info'?'AI không tìm thấy màn hình chi tiết học sinh (Basic Info) trong file này. Hãy quay ngang, mở chi tiết một học sinh rồi vuốt qua từng em.':
+    'Không quét được file này. Kiểm tra mạng để tải model lần đầu, hoặc thử video MP4/MOV quay ngang màn hình chi tiết học sinh.');
+  }finally{
+   AI_SCAN.busy=false;if(url)URL.revokeObjectURL(url);
+   const stop=document.getElementById('aiStop');if(stop)stop.hidden=true;}
  }
  // leaving with unsaved edits asks first
  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue='';}});

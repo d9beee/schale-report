@@ -104,6 +104,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Số liệu trang đầu + "điểm dừng" theo roster | `===== metrics + stop lanes` |
 | Banner: vẽ tuần, chọn tuần | `function renderBan` · `function curBan` |
 | Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
+| Quét học sinh bằng AI beta | `function aiScanRun` · `aiDetect` · `aiExtract` · model `models/ai-scanner/*.onnx` · credit j7x6 / AGPL-3.0 |
 | Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`) · khóa `ba_gacha` |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |

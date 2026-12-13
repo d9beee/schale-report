@@ -2548,6 +2548,21 @@ html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246
 .scn-cal.zoom .scn-box span{font-size:7px}
 
 .scn-cal{overflow:hidden}
+/* ai1 (13/12/2026): AI scanner beta additions to the scan1 popup (one clean block) */
+.scn-credit{font-size:var(--fs-xs);color:var(--muted-on-glass);line-height:1.55;margin:var(--s3) 0 0}
+.scn-credit a{color:var(--sky-ink);font-weight:700}
+.scn-stop{margin-top:var(--s2);min-height:44px;padding:0 var(--s4);color:var(--ink);background:var(--btn-bg);
+ border:1px solid var(--line);border-radius:6px;transform:skewX(var(--skw));font-weight:800;cursor:pointer}
+.scn-stop:active{transform:skewX(var(--skw)) scale(.96)}
+#aiApply{margin-top:var(--s3)}
+#aiExport{margin-top:var(--s3);margin-left:10px;color:var(--ink);background:var(--btn);
+ border:1px solid var(--line);border-radius:6px;transform:skewX(-12deg);
+ padding:10px 18px;font-weight:700;cursor:pointer}
+.scn-row label.scn-low input{border:2px solid #d97706;background:#fff7e6;color:#15304d}
+html[data-theme=dark] .scn-row label.scn-low input{background:#3a2c12;color:#ffe9bd}
+.scn-warn{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;
+ background:#fff1d6;color:#8a4b00;border:1px solid #d97706;font-size:var(--fs-xs);font-weight:800;vertical-align:middle}
+html[data-theme=dark] .scn-warn{background:#3a2c12;color:#ffd38a}
 /* new1 (11/12/2026): newbie roadmap screen + lobby corner cluster. DESIGN: fs scale only, skewed CTA,
    explicit colors on every new control, glass formula, interactive bits inside .cast get pointer-events. */
 #s-new .nw-steps{display:grid;gap:10px}
