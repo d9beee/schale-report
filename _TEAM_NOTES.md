@@ -1,3 +1,8 @@
+## 14/12/2026 · opt6: sửa gấp lỗi 7 popup học sinh vuốt khựng/nảy (cộng dồn opt5)
+- Nguyên nhân: header thu nhỏ theo cuộn ghi lại grid-template-rows/font-size/padding mỗi khung hình qua biến --sh, iOS layout lại toàn sheet giữa lúc vuốt. Popup FRR/Roster (#apop) chỉ overflow:auto nên mượt.
+- Sửa: dải chân dung điện thoại cố định 210px, gỡ listener scroll --sh, .gpane thêm touch-action:pan-y + -webkit-overflow-scrolling:touch. Giữ vuốt đóng, ×, Esc. Cache d=20261214-opt6, đuôi -opt6.
+- Chưa kiểm iPhone thật/WebKit; nếu còn khựng, nghi tiếp drop-shadow chân dung lớn và .gr rgba chồng nền.
+
 # Schale Report — ghi chú nhóm
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.

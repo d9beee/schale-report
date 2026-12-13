@@ -870,13 +870,12 @@ html[data-theme=dark] .lprep{background:rgba(255,255,255,.05)!important;border-c
 .lqk>.lprep{margin:0 var(--s2) var(--s2);border:0!important}
 html[data-theme=dark] .lqk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 html[data-theme=dark] .lqk>summary{color:var(--ink)}
-/* student profile on a phone: scrolling the text shrinks the portrait band and the name stays on top, like Apple Music */
+/* student profile on a phone (opt6): the portrait band stays a fixed height while the text scrolls.
+   The old scroll-driven shrink rewrote grid rows / font-size / padding every frame, so iOS relaid out
+   the whole sheet mid-swipe (stutter, bounce, ghosting); FRR/Roster popups scroll plainly and stay smooth. */
 @media (max-width:760px){
- .gm .gbox{grid-template-rows:calc(210px - 120px*var(--sh,0)) minmax(0,1fr)!important}
- .gbox .gpor{transform:translateY(calc(-36px*var(--sh,0)))}
- .gbox .gid{padding-top:calc(30px - 22px*var(--sh,0))}
- .gbox .gid h4{font-size:calc(19px - 2px*var(--sh,0))}
- .gbox .gid .gstar{opacity:calc(1 - var(--sh,0));max-height:calc(40px - 40px*var(--sh,0));overflow:hidden}
+ .gm .gbox{grid-template-rows:210px minmax(0,1fr)!important}
+ .gpane{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 }
 /* dark mode check, every surface that keeps a light fill in light mode gets light text on a dark fill:
    the flat lobby tile (Roster) had navy text on the dark paper = nearly invisible */

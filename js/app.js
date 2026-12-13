@@ -5499,11 +5499,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     e.preventDefault();move({clientY:y,pointerId:'tp'});},{passive:false});
    const end=e=>{if(t&&t.on)up({type:e.type==='touchcancel'?'pointercancel':'pointerup',pointerId:'tp'});t=null;};
    gp.addEventListener('touchend',end);gp.addEventListener('touchcancel',end);}
-  // collapsing header: how far the text pane has scrolled (0..1 over the first 140px) drives the portrait band height
-  // clamped at 0: iOS rubber-banding past the top gives a negative scrollTop, which used to swell the portrait band past 210px
-  if(gp){let q=0;const sh=()=>{q=0;box.style.setProperty('--sh',Math.max(0,Math.min(1,gp.scrollTop/140)).toFixed(3));};
-   gp.addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(sh);},{passive:true});
-   new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.style.transform='';requestAnimationFrame(sh);}})
+  // opt6: no scroll-driven header shrink (it relaid out the sheet every frame on iOS); just clear drag state on open
+  if(gp){new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.style.transform='';}})
     .observe(gm,{attributes:true,attributeFilter:['class']});}});
 })();
 
