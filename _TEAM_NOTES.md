@@ -2,6 +2,12 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 13/12/2026 · gacha5: khóa vuốt xuống đóng popup khi đang gacha (cộng dồn gacha4)
+- Sensei test iPhone: vuốt xem hồ sơ tay tự nhiên hơi đi xuống, cử chỉ vuốt-xuống-đóng quá nhạy nên đang gacha thì thoát luôn. Chốt: chỉ nhạy vuốt đóng khi **chưa quay** (idle) và **đã xem hết** (summary); từ lúc bấm Quay qua cắt phong bì, chồng hồ sơ, xem từng em thì khóa hẳn cả kéo thanh `.grab` lẫn kéo nội dung từ đỉnh (`apSwipeLock`, đặt trong `meta()` theo stage, `apClose()` gỡ khóa). Thoát giữa chừng bằng nút ×/Esc. Khóa cache `d=20261213-gacha5` (ui.css + app.js).
+
+## 13/12/2026 · gacha4: hàng nút quay vừa sheet iPhone thật (cộng dồn gacha3)
+- Sensei chụp iPhone thật (Safari, theme tối, trang live sau push `2bdb06d`): hàng Quay x1 / Quay x10 / Bỏ qua tràn hai mép sheet, icon x1 thò ra ngoài, chữ "1.200" bị cắt — Chromium 430 đo vừa nhưng Safari vẽ chữ/nút nghiêng rộng hơn. Sửa ≤900px: hàng nút thành grid `1fr 1.18fr auto`, đệm hai bên 10px cho độ nghiêng, icon 20px, padding nút 4px. **Bẫy: hàng nút nghiêng trên điện thoại phải chừa đệm cho skew và đo bằng grid, đừng tin flex vừa ở Chromium là vừa Safari.** Khóa cache `d=20261213-gacha4` (ui.css).
+
 ## 13/12/2026 · gacha3: avatar nút chọn pickup to bằng viên nút (cộng dồn gacha2)
 - Sensei chụp cận hàng "Đang tuyển dụng": avatar Kokoro/Kotone bé tí lệch trái trong viên nút cao 48px. Nguyên nhân dùng chung class `.av-s` của chip inline (22px, `margin-left:-6px`). Sửa scope riêng `#apop .gc-tgt .av-s`: 32px điện thoại, 38px máy tính, bỏ margin âm, tròn, nền `--sky-soft` + viền trắng mảnh để avatar tóc sáng không chìm vào viên trắng. Khóa cache `d=20261213-gacha3` (ui.css).
 

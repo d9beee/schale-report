@@ -1296,8 +1296,8 @@ const hasStu=n=>n in OWN&&rget(n).o!==0;
 const apop=document.createElement('div');apop.className='apop';apop.id='apop';apop.hidden=true;
 apop.innerHTML='<div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
 document.body.appendChild(apop);
-let apFrom=null;
-function apClose(){if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
+let apFrom=null,apSwipeLock=false; // gacha5: while a pull is being opened the swipe-down close is locked
+function apClose(){apSwipeLock=false;if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
 function apOpen(html,from){document.getElementById('apC').innerHTML=html;apFrom=from;apop.hidden=false;
  requestAnimationFrame(()=>{apop.classList.add('in');apop.querySelector('.apx').focus({preventScroll:true});});}
 // popup header: boss picture + name, or (no boss) the mode name only
@@ -1344,7 +1344,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
    a.onfinish=()=>{close();if(dimEl)dimEl.hidden=true;box.getAnimations().forEach(x=>x.cancel());box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.backgroundColor='';dimEl.style.transition='';}};};
   const drag=(y,id,moved)=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});return {y0:y,y,p:[[performance.now(),y]],id,moved};};
   const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};
-  const down=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;d=drag(e.clientY,e.pointerId,false);
+  const down=e=>{if(apSwipeLock&&box===apop.querySelector('.apb'))return;if(e.pointerType==='mouse'&&e.button!==0)return;d=drag(e.clientY,e.pointerId,false);
    if(dimEl)dimEl.style.transition='none';
    try{grab.setPointerCapture(e.pointerId);}catch(_){}};
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
@@ -1363,7 +1363,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
   grab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();follow?dismiss():close();}});
   // pulling the text DOWN while it is at its top drags the popup too (touch only, same as #gm)
   if(scroller){let t=null;
-   scroller.addEventListener('touchstart',e=>{t=e.touches.length===1&&scroller.scrollTop<=0?{y:e.touches[0].clientY,on:false}:null;},{passive:true});
+   scroller.addEventListener('touchstart',e=>{t=!apSwipeLock&&e.touches.length===1&&scroller.scrollTop<=0?{y:e.touches[0].clientY,on:false}:null;},{passive:true});
    scroller.addEventListener('touchmove',e=>{if(!t)return;const y=e.touches[0].clientY;
     if(!t.on){const dy=y-t.y;if(Math.abs(dy)<6)return;if(dy<0){t=null;return;}
      t.on=true;d=drag(y,'tp',true);if(dimEl)dimEl.style.transition='none';}
@@ -1620,6 +1620,7 @@ function gcPop(from){
   metaEl.innerHTML=`<span class="gc-wallet"><img src="Icons/badge/rp-pyroxene.png" alt="">${fn(st.wallet)}</span>`+
    `<span>${ch.pity?`Spark ${ch.n}/200 · lượt 200 nhận thẳng ${target.name}`:`Pity ${ch.n}/100 · lượt 100: 3★, 50/50 ${target.name}`}</span>`+
    `<span>Đã quay ${fn(st.total)} lượt · 3★: ${st.total3}${st.total?' ('+(100*st.total3/st.total).toFixed(1).replace('.',',')+'%)':''}</span>`;
+  apSwipeLock=!(stage==='idle'||stage==='summary'); // locked from pull until summary (Sensei, iPhone)
   pullBtns.forEach(b=>b.disabled=!(stage==='idle'||stage==='summary'));
   skipBtn.disabled=!(stage==='cut'||stage==='stack');
   skipBtn.textContent=stage==='cut'?'Mở nhanh':stage==='stack'?'Xem hết':'Bỏ qua';

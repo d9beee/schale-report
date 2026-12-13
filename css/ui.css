@@ -2782,8 +2782,11 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #apop:has(.gacharow){padding:10px}
  #apop:has(.gacharow) .apb{width:100%;max-height:96dvh;padding:14px 12px 12px}
  #apop .gc-cv{width:min(100%,40dvh)}
- #apop .gc-pull img{width:24px;height:24px}
- #apop .gc-pull,#apop .gc-skip{padding:6px 10px;font-size:var(--fs-sm)}
+ /* gacha4: Safari renders the skewed pull row wider than Chromium; grid + smaller icon keeps
+    Quay x1 / Quay x10 / Bỏ qua inside the sheet on a real iPhone */
+ #apop .gc-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) auto;gap:6px;padding:0 10px}
+ #apop .gc-pull,#apop .gc-skip{width:100%;padding:6px 4px;font-size:var(--fs-sm);gap:4px}
+ #apop .gc-pull img{width:20px;height:20px;flex:none}
 }
 @media (prefers-reduced-motion:reduce){
  #s-banner .gacha-ico{animation:none}
