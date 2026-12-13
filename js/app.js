@@ -3583,19 +3583,18 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  const aiPopup=(mode,btn)=>{
   const P=mode==='j7'?'j7':'ai',j7=mode==='j7';
   apOpen(`<div class="scnpop aiscnpop">
-   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi · ${j7?'Thử nghiệm j7x6':'Beta'}</small><h4 id="apT">${j7?'Quét học sinh bằng AI j7x6':'Quét học sinh bằng AI'}</h4></div></div>
-   <p class="scn-note">${j7?'Bản <b>thử nghiệm pipeline j7x6</b> để so sánh với Quét AI (beta): lấy frame theo từng mốc cố định, gộp nhóm và đọc tên theo lô như bản gốc của j7x6. ':''}Chọn <b>video quay màn hình chi tiết học sinh</b> (Basic Info) — lướt chậm, mỗi học sinh dừng khoảng 1 giây — hoặc một ảnh chụp màn hình đó. AI tự tìm bảng thông tin, đọc tên, level, sao/UE, kỹ năng và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Lần đầu trang tải thêm khoảng <b>11 MB model</b>. Đọc xong bạn rà soát, sửa ô chưa chắc rồi mới áp dụng.</p>
+   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi</small><h4 id="apT">Quét học sinh bằng AI j7x6</h4></div></div>
+   <p class="scn-note">Chọn <b>video quay màn hình chi tiết học sinh</b> (Basic Info) — lướt chậm, mỗi học sinh dừng khoảng 1 giây — hoặc một ảnh chụp màn hình đó. AI tự tìm bảng thông tin, đọc tên, level, sao/UE, kỹ năng và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Lần đầu trang tải thêm khoảng <b>11 MB model</b>. Đọc xong bạn rà soát, sửa ô chưa chắc rồi mới áp dụng.</p>
    <label class="scn-file"><input type="file" id="${P}File" accept="video/*,image/*" hidden><span>Chọn video hoặc ảnh…</span></label>
    <div class="scn-prog" id="${P}Prog" hidden><div class="scn-bar"><i id="${P}Bar"></i></div><p id="${P}Msg" role="status"></p>
    <button type="button" id="${P}Stop" class="scn-stop">Dừng quét</button></div>
+   <div class="scn-log" id="${P}Log" hidden role="log" aria-label="Nhật ký tiến trình quét"></div>
    <div id="${P}Out"></div>
-   <p class="scn-credit">Model và phương pháp quét AI: <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a> · AGPL-3.0 · ${j7?'Bản thử nghiệm để so sánh':'Bản beta'}, hãy kiểm tra lại các ô được đánh dấu chưa chắc.</p>
+   <p class="scn-credit">Model và phương pháp quét AI: <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a> · AGPL-3.0 · hãy kiểm tra lại các ô được đánh dấu chưa chắc.</p>
   </div>`,btn);
   document.getElementById(P+'File').addEventListener('change',e=>{const f=e.target.files[0];if(f)aiScanRun(f,mode);});
   document.getElementById(P+'Stop').addEventListener('click',()=>{AI_SCAN.stop=true;});
  };
- const aiBtn=document.getElementById('rscanai');
- if(aiBtn)aiBtn.addEventListener('click',()=>aiPopup('ai',aiBtn));
  const j7Btn=document.getElementById('rscanj7');
  if(j7Btn)j7Btn.addEventListener('click',()=>aiPopup('j7',j7Btn));
  const aiLoadOrt=()=>window.ort?Promise.resolve():new Promise((res,rej)=>{
@@ -3648,13 +3647,13 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   cx.drawImage(src,x0,y0,w,h,0,0,w,h);
   return {cv,cx,w,h,data:cx.getImageData(0,0,w,h).data};};
  // white-on-dark text crop -> black-on-white, 2x, padded (kit _prep_white_on_dark)
- const aiPrepText=(src,x0,y0,x1,y1)=>{
+ const aiPrepText=(src,x0,y0,x1,y1,scale=2,thresh=175)=>{
   const w=Math.max(4,Math.round(x1-x0)),h=Math.max(4,Math.round(y1-y0));
-  const cv=aiCanvas(w*2+24,h*2+24),cx=cv.getContext('2d',{willReadFrequently:true});
+  const cv=aiCanvas(w*scale+24,h*scale+24),cx=cv.getContext('2d',{willReadFrequently:true});
   cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
-  cx.imageSmoothingEnabled=true;cx.drawImage(src,x0,y0,w,h,12,12,w*2,h*2);
+  cx.imageSmoothingEnabled=true;cx.drawImage(src,x0,y0,w,h,12,12,w*scale,h*scale);
   const im=cx.getImageData(0,0,cv.width,cv.height),p=im.data;
-  for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=g>175?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
+  for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=g>thresh?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255;}
   cx.putImageData(im,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,4);cx.fillRect(0,cv.height-4,cv.width,4);cx.fillRect(0,0,4,cv.height);cx.fillRect(cv.width-4,0,4,cv.height);return cv;};
  const aiIsGold=(r,g,b)=>r>=215&&g>=175&&b<=130&&(r-b)>=85;
  // Basic Info features from one snapshot (kit _extract_detail_features + level strip under the name)
@@ -3720,7 +3719,8 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   let nameCv3=null;
   if(stripCv){const sw=stripCv.width;
    nameCv3=aiPrepText(stripCv,Math.round(sw*.10),Math.round(sw*.010),Math.round(sw*.62),Math.round(sw*.118));}
-  return {nameCv,nameCv2,nameCv3,lvCv,grade,tensor};};
+  const nameRaw=aiCropData(snap,heartX1+3,stripY0,Math.max(heartX1+10,goldX0-3),stripY1).cv;
+  return {nameCv,nameCv2,nameCv3,nameRaw,lvCv,grade,tensor};};
  const aiSoftmax=(logits,off,len)=>{
   let mx=-Infinity;for(let i=0;i<len;i++)mx=Math.max(mx,logits[off+i]);
   let sum=0,best=0,bestE=-1;
@@ -3781,7 +3781,14 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
   const prog=document.getElementById(P+'Prog'),bar=document.getElementById(P+'Bar'),
         msg=document.getElementById(P+'Msg'),out=document.getElementById(P+'Out');
   prog.hidden=false;out.innerHTML='';
-  const say=(p,t)=>{bar.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%';msg.textContent=t;};
+  const logEl=document.getElementById(P+'Log'),t0=Date.now();let lastLog=0,lastLogText='';
+  if(logEl){logEl.hidden=false;logEl.textContent='';}
+  const say=(p,t)=>{bar.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%';msg.textContent=t;
+   // progress log: timestamped lines, throttled so frame sampling does not flood it;
+   // kept after the scan so users can screenshot it when reporting problems
+   if(logEl&&t!==lastLogText&&(Date.now()-lastLog>4000||p>=1||p===0)){lastLog=Date.now();lastLogText=t;
+    const sec=Math.floor((Date.now()-t0)/1000),ts=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+    logEl.textContent+='['+ts+'] '+t+'\n';logEl.scrollTop=logEl.scrollHeight;}};
   const isImage=/^image\//.test(file.type);
   let url=null;
   try{
@@ -3797,14 +3804,16 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     src=vid;W=vid.videoWidth;H=vid.videoHeight;dur=vid.duration;
    }
    if(!W||!H||(!isImage&&(!dur||dur>3600)))throw new Error('media');
-   const seek=(t,waitFrame)=>new Promise(res=>{
-    // 'seeked' can fire before the frame is decoded (readyState 1); j7 step-seeking must wait
-    // for HAVE_CURRENT_DATA or it samples the previous frame
-    if(waitFrame){const iv=setInterval(()=>{if(!vid.seeking&&vid.readyState>=2&&Math.abs(vid.currentTime-t)<.06){clearInterval(iv);clearTimeout(to);res();}},15);
-     const to=setTimeout(()=>{clearInterval(iv);res();},2000);}
-    else{const h=()=>{vid.removeEventListener('seeked',h);res();};
-     vid.addEventListener('seeked',h);setTimeout(()=>{vid.removeEventListener('seeked',h);res();},1500);}
-    vid.currentTime=Math.min(t,Math.max(0,dur-.05));});
+   // event-driven seek (j7x6 v2): 'seeked' + readyState, canplay fallback, 600ms cap
+   const seek=t=>new Promise(res=>{
+    const clamped=Math.min(Math.max(0,t),Math.max(0,dur-.04));
+    if(Math.abs(vid.currentTime-clamped)<.015&&vid.readyState>=2){res();return;}
+    let done=false;
+    const finish=()=>{if(done)return;done=true;vid.removeEventListener('seeked',onSeeked);clearTimeout(timer);res();};
+    const onSeeked=()=>{if(vid.readyState>=2)finish();else vid.addEventListener('canplay',finish,{once:true});};
+    const timer=setTimeout(finish,600);
+    vid.addEventListener('seeked',onSeeked,{once:true});
+    vid.currentTime=clamped;});
    // probe a few timestamps for the Basic Info panel + nameplate, keep the most confident pair
    say(.08,'AI đang tìm bảng thông tin học sinh…');
    const probes=isImage?[0]:[...new Set([.4,dur*.12,dur*.3,dur*.55,dur*.8].map(t=>Math.min(t,Math.max(0,dur-.1))))];
@@ -3830,7 +3839,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     let cur=null,lastT=-1;
     const takeFrame=(t,force)=>{
      if(t>eff||(!force&&t-lastT<1/fps))return;lastT=t;
-     say(.1+.55*(t/eff),`Đang xem video… ${groups.length+(cur?1:0)} học sinh`);
+     say(.1+.55*(t/eff),`Đang lấy frame ${Math.round(t*fps)+1}/${Math.ceil(eff*fps)} · ${groups.length+(cur?1:0)} học sinh`);
      const {sig,sharp,ok}=aiFrameSig(src,W,H,nameplate,panel);
      if(!ok)return;
      if(cur){
@@ -3851,7 +3860,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      for(let t=0;t<eff;t+=1/fps){
       if(AI_SCAN.stop)throw new Error('stop');
       if(groups.length>=320)break;
-      await seek(t,true);takeFrame(t,true);
+      await seek(t);takeFrame(t,true);
      }
     }else{
     await seek(0);
@@ -3919,6 +3928,10 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      if(aiMatchName(rawName))break;
      const alt=await ocr(cv,nameWl,psm);
      if(aiMatchName(alt))rawName=alt;}
+    // multi-threshold retry (j7x6 v2): 3x upscale at 150/195 for compressed frames
+    for(const thresh of [150,195]){if(aiMatchName(rawName))break;
+     const alt=await ocr(aiPrepText(feats.nameRaw,0,0,feats.nameRaw.width,feats.nameRaw.height,3,thresh),nameWl,'7');
+     if(aiMatchName(alt))rawName=alt;}
     const rawLv=await ocr(feats.lvCv,'Lv.0123456789');
     const logits=sgOut[Object.keys(sgOut)[0]].data,{k,kc,g:gear,gc}=aiDecodeSG(logits);
     const match=aiMatchName(rawName);
@@ -3949,7 +3962,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      const n=el.dataset.n,r=found.get(n);
      const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
      return {name:n,answer:{l:v[0],s:v[1],u:v[2],k:v.slice(3,7),g:v.slice(7,10)},
-      scanner:{engine:j7?'ai-j7x6':'ai-beta',l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,grade:r.grade,rawName:r.rawName,
+      scanner:{engine:'ai-lai',l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,grade:r.grade,rawName:r.rawName,
        nameScore:r.nameScore,skillConf:r.kc,gearConf:r.gc}};});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify({media:{w:W,h:H,dur,image:isImage},rows},null,1)],{type:'application/json'}));

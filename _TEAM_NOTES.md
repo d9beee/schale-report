@@ -2,6 +2,11 @@
 
 Rút gọn lần 2 ngày 10/12/2026 (bản đầy đủ xem lịch sử git). Mới nhất ở trên. Mỗi mục: việc đã làm + **bẫy** cần nhớ, viết ngắn. Mỗi lần sửa phải ghi thêm một mục ngắn vào đây.
 
+## 13/12/2026 · ai5-lai: bản lai chính, một nút Quét ảnh/video (Sensei chốt)
+- Sensei chốt về **bản lai** sau A/B video 216 em máy thật: lai ai2 **213 em/hơn 2 phút** > sạch v2 nguồn 181/3 phút > sạch ai3 173/1p58 > beta ~100. Một nút duy nhất nhãn **Quét ảnh/video** (`#rscanj7`, không ghi AI/j7x6 trên nút, credit j7x6 giữ trong popup/Credits); gỡ nút Quét video cũ + Quét AI (beta). **Code scanner cũ còn chết trong app.js, dọn sau khi push.** Cache `d=20261213-ai5lai`, export `engine:'ai-lai'`.
+- Logic lai ai2 giữ nguyên (seek fps kit 5/3,2/2,4/1,8, MAD 7,0, frame nét nhất, không loại nhóm 1 frame, OCR lô PSM 6, cứu hộ multi-crop PSM 7/8 + strip, khớp tên 0,62 + chặn mơ hồ, đọc Lv) + ghép 2 thứ hay của v2 nguồn: **seek theo sự kiện** (seeked+readyState, canplay dự phòng, trần 600ms, chống kẹt iPhone VFR) và **OCR đa ngưỡng 150/195 phóng 3×** thử lại sau multi-crop khi tên chưa khớp. Không lấy fps 4 của v2 (chậm).
+- DESIGN mục 20 viết lại bản chính, CODEMAP cập nhật. Chờ Sensei test máy thật so mốc 213 rồi push; Safari iPhone seek vẫn rủi ro chính chưa kiểm.
+
 ## 13/12/2026 · ai2-j7x6: bản Quét AI j7x6 (thử) song song để đo A/B (nền dc83daa)
 - Sensei chốt build bản j7x6 **mới song song**, bản Quét AI (beta) ai1 giữ nguyên hành vi tối ưu sau; bản mới thắng rõ thì thay + credit j7x6, thua thì xóa bản thử. Nút **Quét AI j7x6 (thử)** (`#rscanj7`) cạnh Quét AI (beta); `aiPopup(mode)` + `aiScanRun(file,mode)` dùng chung model/bảng rà soát, prefix id `ai`/`j7`. Khóa cache `d=20261213-ai2j7` (app.js). Không file mới vào repo.
 - Khác ai1 đúng pipeline kit: seek từng mốc cố định chờ frame decode xong (`readyState>=2`, không chỉ `seeked` — `seeked` bắn khi frame chưa decode, lấy nhầm frame cũ), fps kit 5/3,2/2,4/1,8 theo độ dài, tối đa 300 giây; gộp nhóm MAD<7,0 luôn giữ snapshot nét nhất, strip nameplate frame thứ 2 như cũ; **không loại nhóm 1 frame**; OCR tên theo lô tối đa 20 crop/sheet đánh số, PSM 6, dòng không khớp dự phòng multi-crop PSM 7/8 như ai1; level OCR tuần tự như cũ. Export `engine:'ai-j7x6'`.

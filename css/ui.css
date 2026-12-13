@@ -2823,3 +2823,9 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #s-banner .gacha-ico{animation:none}
  #s-banner .gacha-tag,#s-banner .pyro-tag{animation:none}
 }
+
+/* ai5-lai: scan progress log */
+.scn-log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;
+ color:var(--ink);background:var(--btn-bg);border:1px solid var(--line);border-radius:6px;
+ padding:var(--s2) var(--s3);margin:var(--s3) 0 0;max-height:140px;overflow-y:auto;
+ white-space:pre-wrap;word-break:break-word}

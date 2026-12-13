@@ -272,13 +272,14 @@ Bộ công cụ nằm ở gốc repo (xem `README-TOOLING.md`, đã push 12/12/2
 - **Ví mô phỏng** 24.000 Pyroxene **reset mỗi ngày** (ngày VN), lưu khóa `ba_gacha` qua helper `LS` cùng pity/spark/thống kê/đã thấy; tuyệt đối không đụng `ba_pyr`. Không có ô demo ép kết quả trên trang thật. Âm thanh chưa làm (chờ Sensei xem bản này), chỉ rung nhẹ Android khi lật ra 3★.
 
 
-## 20. Quét học sinh bằng AI beta (thêm 13/12/2026, Sensei duyệt)
+## 20. Quét học sinh bằng AI j7x6 — bản lai chính (chốt 13/12/2026, Sensei duyệt)
 
-- **Lối vào:** nút **Quét AI (beta)** cạnh nút Quét video cũ trong Roster; scanner cũ giữ nguyên làm đường dự phòng, AI beta không tự thay mặc định.
+- **Lối vào:** một nút duy nhất **Quét ảnh/video** trong Roster (nhãn không ghi AI/j7x6; credit j7x6 trong popup + Credits). Nút Quét video cũ và Quét AI (beta) đã gỡ sau đo A/B; code scanner cũ còn chết trong `js/app.js`, dọn sau khi push bản này.
 - **Đầu vào:** video quay màn hình chi tiết học sinh (Basic Info) hoặc một ảnh chụp màn hình đó. Popup nói rõ lần đầu tải khoảng 11 MB model, video/ảnh xử lý ngay trên máy, không tải lên.
-- **Kết quả:** bảng rà soát sửa được như scanner cũ (Lv/sao/UE/Skill/Gear), ô AI chưa chắc viền vàng + nhãn chữ "chưa chắc" ở hàng yếu, chỉ bấm Áp dụng mới ghi roster. Không nhận diện được tên thì bỏ qua khung đó và báo số khung bỏ qua, không gộp thành học sinh vô danh.
-- **Credit/giấy phép:** popup và Credits ghi **j7x6** kèm link GitHub; model ở `models/ai-scanner/`, giấy phép `LICENSE-AGPL-3.0.txt`, thông báo `NOTICE-AI-SCANNER.md`. Không gỡ credit khi sửa scanner.
-- **Bản j7x6 song song (ai2-j7x6, 13/12/2026):** nút **Quét AI j7x6 (thử)** cạnh Quét AI (beta), chạy đúng pipeline kit gốc (seek từng mốc cố định, gộp nhóm MAD 7,0, OCR tên theo lô) để đo A/B trên cùng video; bản beta giữ nguyên hành vi. Bản nào thắng rõ thì giữ bản đó, bản thua gỡ đi — không để hai nút AI lâu dài.
+- **Pipeline lai:** lấy frame/gộp nhóm/OCR lô của j7x6 (seek từng mốc fps 5/3,2/2,4/1,8 theo độ dài, seek theo sự kiện chống kẹt iPhone VFR, MAD 7,0 giữ frame nét nhất, không loại nhóm 1 frame, OCR tên lô PSM 6) + cứu hộ của Schale (multi-crop PSM 7/8, strip nameplate, OCR đa ngưỡng 150/195 phóng 3×, khớp tên 0,62 + chặn mơ hồ, đọc Lv). Không dùng fps 4 của v2 sạch.
+- **Số đo A/B video 216 em máy Sensei:** lai **213 em/hơn 2 phút**, sạch v2 nguồn 181/3 phút, sạch ai3 173/1 phút 58, beta cũ ~100. Lai thắng phục vụ cộng đồng nên là bản chính.
+- **Kết quả:** bảng rà soát sửa được (Lv/sao/UE/Skill/Gear), ô chưa chắc viền vàng + nhãn chữ, chỉ Áp dụng mới ghi roster. Tên không nhận diện được thì bỏ qua và báo số khung bỏ qua.
+- **Credit/giấy phép:** popup và Credits ghi **j7x6** kèm link GitHub; model `models/ai-scanner/`, `LICENSE-AGPL-3.0.txt`, `NOTICE-AI-SCANNER.md`. Không gỡ credit khi sửa scanner.
 
 ---
 
