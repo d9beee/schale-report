@@ -3577,20 +3577,27 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
  // table pattern as scan1 before anything is applied. Models: models/ai-scanner/*.onnx (see
  // NOTICE-AI-SCANNER.md). The old scanner stays available next to this beta.
  const AI_SCAN={busy:false,stop:false,sessions:null};
- const aiBtn=document.getElementById('rscanai');
- if(aiBtn)aiBtn.addEventListener('click',()=>{
+ // ai2-j7x6: second experimental scanner running the kit pipeline faithfully (seek sampling,
+ // MAD 7.0 grouping, batch name OCR) next to the ai1 beta so the two can be measured A/B on the
+ // same video. Same models, same review table; the ai1 behaviour is untouched.
+ const aiPopup=(mode,btn)=>{
+  const P=mode==='j7'?'j7':'ai',j7=mode==='j7';
   apOpen(`<div class="scnpop aiscnpop">
-   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi · Beta</small><h4 id="apT">Quét học sinh bằng AI</h4></div></div>
-   <p class="scn-note">Chọn <b>video quay màn hình chi tiết học sinh</b> (Basic Info) — lướt chậm, mỗi học sinh dừng khoảng 1 giây — hoặc một ảnh chụp màn hình đó. AI tự tìm bảng thông tin, đọc tên, level, sao/UE, kỹ năng và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Lần đầu trang tải thêm khoảng <b>11 MB model</b>. Đọc xong bạn rà soát, sửa ô chưa chắc rồi mới áp dụng.</p>
-   <label class="scn-file"><input type="file" id="aiFile" accept="video/*,image/*" hidden><span>Chọn video hoặc ảnh…</span></label>
-   <div class="scn-prog" id="aiProg" hidden><div class="scn-bar"><i id="aiBar"></i></div><p id="aiMsg" role="status"></p>
-   <button type="button" id="aiStop" class="scn-stop">Dừng quét</button></div>
-   <div id="aiOut"></div>
-   <p class="scn-credit">Model và phương pháp quét AI: <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a> · AGPL-3.0 · Bản beta, hãy kiểm tra lại các ô được đánh dấu chưa chắc.</p>
-  </div>`,aiBtn);
-  document.getElementById('aiFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)aiScanRun(f);});
-  document.getElementById('aiStop').addEventListener('click',()=>{AI_SCAN.stop=true;});
- });
+   <div class="aph" style="--c:var(--sky)"><div><small>Roster của tôi · ${j7?'Thử nghiệm j7x6':'Beta'}</small><h4 id="apT">${j7?'Quét học sinh bằng AI j7x6':'Quét học sinh bằng AI'}</h4></div></div>
+   <p class="scn-note">${j7?'Bản <b>thử nghiệm pipeline j7x6</b> để so sánh với Quét AI (beta): lấy frame theo từng mốc cố định, gộp nhóm và đọc tên theo lô như bản gốc của j7x6. ':''}Chọn <b>video quay màn hình chi tiết học sinh</b> (Basic Info) — lướt chậm, mỗi học sinh dừng khoảng 1 giây — hoặc một ảnh chụp màn hình đó. AI tự tìm bảng thông tin, đọc tên, level, sao/UE, kỹ năng và bậc gear ngay trên máy của bạn — video không tải lên đâu cả. Lần đầu trang tải thêm khoảng <b>11 MB model</b>. Đọc xong bạn rà soát, sửa ô chưa chắc rồi mới áp dụng.</p>
+   <label class="scn-file"><input type="file" id="${P}File" accept="video/*,image/*" hidden><span>Chọn video hoặc ảnh…</span></label>
+   <div class="scn-prog" id="${P}Prog" hidden><div class="scn-bar"><i id="${P}Bar"></i></div><p id="${P}Msg" role="status"></p>
+   <button type="button" id="${P}Stop" class="scn-stop">Dừng quét</button></div>
+   <div id="${P}Out"></div>
+   <p class="scn-credit">Model và phương pháp quét AI: <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a> · AGPL-3.0 · ${j7?'Bản thử nghiệm để so sánh':'Bản beta'}, hãy kiểm tra lại các ô được đánh dấu chưa chắc.</p>
+  </div>`,btn);
+  document.getElementById(P+'File').addEventListener('change',e=>{const f=e.target.files[0];if(f)aiScanRun(f,mode);});
+  document.getElementById(P+'Stop').addEventListener('click',()=>{AI_SCAN.stop=true;});
+ };
+ const aiBtn=document.getElementById('rscanai');
+ if(aiBtn)aiBtn.addEventListener('click',()=>aiPopup('ai',aiBtn));
+ const j7Btn=document.getElementById('rscanj7');
+ if(j7Btn)j7Btn.addEventListener('click',()=>aiPopup('j7',j7Btn));
  const aiLoadOrt=()=>window.ort?Promise.resolve():new Promise((res,rej)=>{
   const s=document.createElement('script');
   s.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.min.js';
@@ -3768,10 +3775,11 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    for(let i=0;i<d.length;i+=4)s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];return s/(d.length/4);};
   const ok=mean(panel.x0,panel.y0,panel.x1,panel.y1)>=150&&mean(nameplate.x0,sy0,nameplate.x1,sy1)<=170;
   return {sig,sharp,ok};};
- async function aiScanRun(file){
+ async function aiScanRun(file,mode){
   if(AI_SCAN.busy||SCAN.busy)return;AI_SCAN.busy=true;AI_SCAN.stop=false;
-  const prog=document.getElementById('aiProg'),bar=document.getElementById('aiBar'),
-        msg=document.getElementById('aiMsg'),out=document.getElementById('aiOut');
+  const j7=mode==='j7',P=j7?'j7':'ai';
+  const prog=document.getElementById(P+'Prog'),bar=document.getElementById(P+'Bar'),
+        msg=document.getElementById(P+'Msg'),out=document.getElementById(P+'Out');
   prog.hidden=false;out.innerHTML='';
   const say=(p,t)=>{bar.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%';msg.textContent=t;};
   const isImage=/^image\//.test(file.type);
@@ -3789,8 +3797,14 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     src=vid;W=vid.videoWidth;H=vid.videoHeight;dur=vid.duration;
    }
    if(!W||!H||(!isImage&&(!dur||dur>3600)))throw new Error('media');
-   const seek=t=>new Promise(res=>{const h=()=>{vid.removeEventListener('seeked',h);res();};
-    vid.addEventListener('seeked',h);setTimeout(()=>{vid.removeEventListener('seeked',h);res();},1500);vid.currentTime=Math.min(t,Math.max(0,dur-.05));});
+   const seek=(t,waitFrame)=>new Promise(res=>{
+    // 'seeked' can fire before the frame is decoded (readyState 1); j7 step-seeking must wait
+    // for HAVE_CURRENT_DATA or it samples the previous frame
+    if(waitFrame){const iv=setInterval(()=>{if(!vid.seeking&&vid.readyState>=2&&Math.abs(vid.currentTime-t)<.06){clearInterval(iv);clearTimeout(to);res();}},15);
+     const to=setTimeout(()=>{clearInterval(iv);res();},2000);}
+    else{const h=()=>{vid.removeEventListener('seeked',h);res();};
+     vid.addEventListener('seeked',h);setTimeout(()=>{vid.removeEventListener('seeked',h);res();},1500);}
+    vid.currentTime=Math.min(t,Math.max(0,dur-.05));});
    // probe a few timestamps for the Basic Info panel + nameplate, keep the most confident pair
    say(.08,'AI đang tìm bảng thông tin học sinh…');
    const probes=isImage?[0]:[...new Set([.4,dur*.12,dur*.3,dur*.55,dur*.8].map(t=>Math.min(t,Math.max(0,dur-.1))))];
@@ -3811,26 +3825,35 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     const {cv,scale}=aiSnapshot(src,W,H);
     groups.push({snap:cv,panel:aiScaleBox(panel,scale),nameplate:aiScaleBox(nameplate,scale)});
    }else{
-    const eff=Math.min(dur,300),fps=eff<=60?4:eff<=120?3:eff<=200?2.2:1.8;
+    const eff=Math.min(dur,300),fps=j7?(eff<=60?5:eff<=120?3.2:eff<=200?2.4:1.8):(eff<=60?4:eff<=120?3:eff<=200?2.2:1.8);
     // play through at 1x and sample presented frames (seek sampling was slower and missed more)
     let cur=null,lastT=-1;
-    const takeFrame=t=>{
-     if(t>eff||t-lastT<1/fps)return;lastT=t;
+    const takeFrame=(t,force)=>{
+     if(t>eff||(!force&&t-lastT<1/fps))return;lastT=t;
      say(.1+.55*(t/eff),`Đang xem video… ${groups.length+(cur?1:0)} học sinh`);
      const {sig,sharp,ok}=aiFrameSig(src,W,H,nameplate,panel);
      if(!ok)return;
      if(cur){
       let mad=0;for(let j=0;j<sig.length;j++)mad+=Math.abs(sig[j]-cur.sig[j]);mad/=sig.length;
-      if(mad<3.5){cur.count++;
+      if(mad<(j7?7:3.5)){cur.count++;
        if(cur.count===2){const nw2=nameplate.x1-nameplate.x0,nh2=nameplate.y1-nameplate.y0;
         cur.strip=aiCanvas(640,Math.max(40,640*nh2/nw2));
         cur.strip.getContext('2d').drawImage(src,nameplate.x0,nameplate.y0,nw2,nh2,0,0,cur.strip.width,cur.strip.height);}
-       if(cur.count===3||(mad<2&&cur.count>3&&sharp>cur.sharp)){const s=aiSnapshot(src,W,H);
+       if(j7?sharp>cur.sharp:(cur.count===3||(mad<2&&cur.count>3&&sharp>cur.sharp))){const s=aiSnapshot(src,W,H);
         cur.snap=s.cv;cur.scale=s.scale;cur.sharp=sharp;}return;}
       groups.push(cur);cur=null;
      }
      const s=aiSnapshot(src,W,H);
      cur={sig,sharp,snap:s.cv,scale:s.scale,count:1};};
+    if(j7){
+     // kit pipeline: fixed-step seeking, never realtime playback, so a busy main thread
+     // cannot drop frames (seeked is awaited before the next step)
+     for(let t=0;t<eff;t+=1/fps){
+      if(AI_SCAN.stop)throw new Error('stop');
+      if(groups.length>=320)break;
+      await seek(t,true);takeFrame(t,true);
+     }
+    }else{
     await seek(0);
     await new Promise((res,rej)=>{
      let done=false;const finish=err=>{if(done)return;done=true;vid.pause();
@@ -3847,10 +3870,12 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      vid.playbackRate=1;
      vid.play().catch(()=>finish(new Error('play')));
     });
+    }
     if(cur)groups.push(cur);
     // drop 1-frame transition groups: nameplate and panel can belong to different students there
-    const stable=groups.filter(g=>g.count>=2);
-    if(stable.length)groups=stable;
+    // (j7 keeps them: a fast swipe can legitimately show a student for a single sampled frame)
+    if(!j7){const stable=groups.filter(g=>g.count>=2);
+    if(stable.length)groups=stable;}
     groups.forEach(g=>{g.panel=aiScaleBox(panel,g.scale);g.nameplate=aiScaleBox(nameplate,g.scale);});
    }
    if(!groups.length)throw new Error('no-frames');
@@ -3858,16 +3883,37 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
    const found=new Map();let unknown=0;
    const ocr=async(cv,wl,psm='7')=>{await worker.setParameters({tessedit_char_whitelist:wl,tessedit_pageseg_mode:psm});
     const {data}=await worker.recognize(cv);return data.text.trim();};
+   const nameWl='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()* ';
+   // j7 kit pipeline: batch name OCR — up to 20 name crops per numbered sheet, one PSM 6 pass,
+   // lines assigned back in order; unmatched lines fall back to the ai1 multi-crop OCR below
+   if(j7){
+    groups.forEach(g=>{g.feats=aiExtract(g.snap,g.panel,g.nameplate,g.strip);
+     g.snap.width=g.snap.height=1;});
+    for(let s=0;s<groups.length;s+=20){
+     if(AI_SCAN.stop)throw new Error('stop');
+     say(.66+.04*(s/groups.length),`AI đang đọc tên theo lô ${Math.min(s+20,groups.length)}/${groups.length}…`);
+     const batch=groups.slice(s,s+20).filter(g=>g.feats);
+     if(!batch.length)continue;
+     const W2=Math.max(...batch.map(g=>g.feats.nameCv.width))+80,
+           H2=batch.reduce((a,g)=>a+g.feats.nameCv.height+8,8);
+     const sheet=aiCanvas(W2,H2),sx=sheet.getContext('2d');
+     sx.fillStyle='#fff';sx.fillRect(0,0,W2,H2);sx.fillStyle='#000';
+     sx.font='bold 28px sans-serif';sx.textBaseline='middle';
+     let y=8;batch.forEach((g,i)=>{sx.fillText((i+1)+'.',4,y+g.feats.nameCv.height/2);
+      sx.drawImage(g.feats.nameCv,80,y);y+=g.feats.nameCv.height+8;});
+     const lines=(await ocr(sheet,nameWl+'0123456789.','6')).split('\n').map(l=>l.trim()).filter(Boolean);
+     batch.forEach((g,i)=>{g.batchName=(lines[i]||'').replace(/^\d+[.)]?\s*/,'');});
+    }
+   }
    for(let i=0;i<groups.length;i++){
     if(AI_SCAN.stop)throw new Error('stop');
     say(.68+.3*(i/groups.length),`AI đang đọc học sinh ${i+1}/${groups.length}…`);
-    const g=groups[i],feats=aiExtract(g.snap,g.panel,g.nameplate,g.strip);
-    g.snap.width=g.snap.height=1; // release the snapshot bitmap promptly
+    const g=groups[i],feats=g.feats||aiExtract(g.snap,g.panel,g.nameplate,g.strip);
+    if(g.snap.width>1)g.snap.width=g.snap.height=1; // release the snapshot bitmap promptly
     if(!feats){unknown++;continue;}
     // one Tesseract worker: name and level OCR must run sequentially, never in parallel
     const sgOut=await sess.sg.run({images:new ort.Tensor('float32',feats.tensor,[7,3,40,80])});
-    const nameWl='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()* ';
-    let rawName=await ocr(feats.nameCv,nameWl);
+    let rawName=(j7&&aiMatchName(g.batchName))?g.batchName:await ocr(feats.nameCv,nameWl);
     // short single-word names often return empty under PSM 7; PSM 8 (single word) rescues them
     for(const [cv,psm] of [[feats.nameCv,'8'],[feats.nameCv2,'7'],[feats.nameCv2,'8'],[feats.nameCv3,'7'],[feats.nameCv3,'8']]){if(!cv)continue;
      if(aiMatchName(rawName))break;
@@ -3896,19 +3942,19 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
      <span class="rgp rg-gr"><i class="rgl">Gear</i>${r.g.map((v,i)=>num(v,10,'T'+(i+1),v>0&&r.gc[i]<.5)).join('')}</span></span>
     </div>`).join('')}</div>
     <p class="scn-note">Chỉ các em trong video/ảnh được cập nhật, phần còn lại của roster giữ nguyên. Ô viền vàng là AI chưa chắc — kiểm tra kỹ trước khi áp dụng.</p>
-    <button type="button" class="go" id="aiApply">Áp dụng vào roster</button>
-    <button type="button" id="aiExport">Xuất dữ liệu kiểm</button>`;
-   document.getElementById('aiExport').addEventListener('click',()=>{
+    <button type="button" class="go" id="${P}Apply">Áp dụng vào roster</button>
+    <button type="button" id="${P}Export">Xuất dữ liệu kiểm</button>`;
+   document.getElementById(P+'Export').addEventListener('click',()=>{
     const rows=[...out.querySelectorAll('.scn-row')].map(el=>{
      const n=el.dataset.n,r=found.get(n);
      const v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
      return {name:n,answer:{l:v[0],s:v[1],u:v[2],k:v.slice(3,7),g:v.slice(7,10)},
-      scanner:{engine:'ai-beta',l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,grade:r.grade,rawName:r.rawName,
+      scanner:{engine:j7?'ai-j7x6':'ai-beta',l:r.l,s:r.s,u:r.u,k:r.k,g:r.g,grade:r.grade,rawName:r.rawName,
        nameScore:r.nameScore,skillConf:r.kc,gearConf:r.gc}};});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify({media:{w:W,h:H,dur,image:isImage},rows},null,1)],{type:'application/json'}));
     a.download='ai-scan-test-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
-   document.getElementById('aiApply').addEventListener('click',()=>{
+   document.getElementById(P+'Apply').addEventListener('click',()=>{
     const M={};RALL.forEach(([n])=>{M[n]={...D[n],k:[...D[n].k],g:[...D[n].g]};});
     out.querySelectorAll('.scn-row').forEach(el=>{const n=el.dataset.n,v=[...el.querySelectorAll('input')].map(i=>Math.round(+i.value)||0);
      const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -3923,7 +3969,7 @@ addEventListener('hashchange',()=>GM.classList.remove('on'));
     'Không quét được file này. Kiểm tra mạng để tải model lần đầu, hoặc thử video MP4/MOV quay ngang màn hình chi tiết học sinh.');
   }finally{
    AI_SCAN.busy=false;if(url)URL.revokeObjectURL(url);
-   const stop=document.getElementById('aiStop');if(stop)stop.hidden=true;}
+   const stop=document.getElementById(P+'Stop');if(stop)stop.hidden=true;}
  }
  // leaving with unsaved edits asks first
  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue='';}});

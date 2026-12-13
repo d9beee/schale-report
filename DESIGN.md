@@ -278,6 +278,7 @@ Bộ công cụ nằm ở gốc repo (xem `README-TOOLING.md`, đã push 12/12/2
 - **Đầu vào:** video quay màn hình chi tiết học sinh (Basic Info) hoặc một ảnh chụp màn hình đó. Popup nói rõ lần đầu tải khoảng 11 MB model, video/ảnh xử lý ngay trên máy, không tải lên.
 - **Kết quả:** bảng rà soát sửa được như scanner cũ (Lv/sao/UE/Skill/Gear), ô AI chưa chắc viền vàng + nhãn chữ "chưa chắc" ở hàng yếu, chỉ bấm Áp dụng mới ghi roster. Không nhận diện được tên thì bỏ qua khung đó và báo số khung bỏ qua, không gộp thành học sinh vô danh.
 - **Credit/giấy phép:** popup và Credits ghi **j7x6** kèm link GitHub; model ở `models/ai-scanner/`, giấy phép `LICENSE-AGPL-3.0.txt`, thông báo `NOTICE-AI-SCANNER.md`. Không gỡ credit khi sửa scanner.
+- **Bản j7x6 song song (ai2-j7x6, 13/12/2026):** nút **Quét AI j7x6 (thử)** cạnh Quét AI (beta), chạy đúng pipeline kit gốc (seek từng mốc cố định, gộp nhóm MAD 7,0, OCR tên theo lô) để đo A/B trên cùng video; bản beta giữ nguyên hành vi. Bản nào thắng rõ thì giữ bản đó, bản thua gỡ đi — không để hai nút AI lâu dài.
 
 ---
 
