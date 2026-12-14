@@ -1,3 +1,6 @@
+## 14/12/2026 · clog15: Changelog 1.5 (nền d03bab3 gacha13)
+- Thêm mục 1.5 lên đầu `CLOG` trong `js/app.js`: nhấn mạnh quét roster AI từ ảnh chụp/video quay màn hình (cảm ơn + ghi công j7x6, AGPL-3.0, số đo 213/216, rà/sửa tay trước khi Lưu, bảng log báo lỗi) và thử gacha mở phong bì (ví mô phỏng 24.000 reset mỗi ngày, pity 100 50/50, lượt 200 nhận thẳng, cắt miệng túi, nắm mép nghiêng hé 3★ mép hồng); phần nhỏ ghi ngắn: nhập Pyroxene đang có trong dự báo (pyro9), tối ưu/sửa lỗi giao diện (opt3–opt8), dữ liệu tự cập nhật + rà soát đánh giá theo phản hồi. Cuối mục cảm ơn cộng đồng, web vẫn đồng hành cùng AI, vẫn tìm người kiểm duyệt Raid / Cơ Chế Boss. Cache `d=20261214-clog15`, đuôi `-clog15`. Bài đăng Facebook 1.5 soạn riêng ngoài repo, Sensei tự đăng.
+
 ## 14/12/2026 · gacha13: cắt phần hồ sơ lồi dưới đáy túi (cộng dồn gacha12)
 - Sensei chụp thấy phần thừa dưới chồng hồ sơ lồi ra ngoài đáy túi khi trồi lên. Nguyên nhân: thân túi chỉ che tới đáy túi, phần chồng thấp hơn đáy túi vẫn vẽ. Sửa: lúc mở túi, clip chồng hồ sơ tại đáy túi. Cache `d=20261214-gacha13`.
 

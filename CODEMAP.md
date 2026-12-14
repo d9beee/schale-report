@@ -106,6 +106,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
 | Quét ảnh/video (AI lai j7x6, một nút) | `aiPopup('j7')` · `function aiScanRun(file,mode)` seek sự kiện/MAD 7,0/OCR lô + cứu hộ multi-crop/đa ngưỡng · `aiDetect` · `aiExtract` · model `models/ai-scanner/*.onnx` · credit j7x6 / AGPL-3.0 |
 | Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`) · khóa `ba_gacha` |
+| Changelog (loa sảnh + popup `#clog`) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |
 | Đổi sáng / tối | `===== theme toggle` |
