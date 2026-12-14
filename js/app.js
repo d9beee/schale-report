@@ -1808,24 +1808,58 @@ function gcPop(from){
   ctx.fillStyle='#e5484d';ctx.beginPath();ctx.arc(0,0,4,0,6.29);ctx.fill();
   ctx.restore();
  }
- function drawEnvelope(cx,cy,scale,alpha,count,showCut,flapLift){
-  flapLift=flapLift||0;
-  const w=270*scale,h=355*scale,x=cx-w/2,y=cy-h/2;
+ function drawEnvelope(cx,cy,scale,alpha,count,showCut,openP,layer){
+  /* gacha12: the pouch is drawn in layers so the profiles visibly come out of it.
+     layer 'back' = mouth interior, 'front' = pouch body below the cut line,
+     'strip' = the paper strip above the cut line, which peels while cutting and
+     flies off when open; no layer = whole pouch (idle/cut). */
+  openP=openP||0;
+  const w=270*scale,h=355*scale,x=cx-w/2,y=cy-h/2,cutH=h*0.185,cutY=y+cutH;
+  const img=()=>{if(envImg.complete&&envImg.naturalWidth)ctx.drawImage(envImg,x,y,w,h);
+   else{ctx.fillStyle='#19b8e6';ctx.fillRect(x,y,w,cutH);ctx.fillStyle='#fff';ctx.fillRect(x,cutY,w,h-cutH);}};
   ctx.save();ctx.globalAlpha=alpha;
-  ctx.shadowColor='rgba(10,40,80,.30)';ctx.shadowBlur=20;ctx.shadowOffsetY=10;
-  ctx.fillStyle='#fff';rr(x,y,w,h,6);ctx.fill();ctx.shadowColor='transparent';
-  ctx.save();rr(x,y,w,h,6);ctx.clip();
-  if(envImg.complete&&envImg.naturalWidth)ctx.drawImage(envImg,x,y,w,h);
-  else{ctx.fillStyle='#19b8e6';ctx.fillRect(x,y,w,h*0.18);}
-  if(flapLift>0){ /* the cut flap flies up as a cyan band */
-   ctx.save();ctx.translate(0,-flapLift*110*scale);ctx.rotate(-flapLift*0.18);
-   ctx.fillStyle='#19b8e6';ctx.beginPath();
-   ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-18*scale,y+62*scale);ctx.lineTo(x+18*scale,y+62*scale);
-   ctx.closePath();ctx.fill();ctx.restore();
+  if(!layer||layer==='back'){
+   ctx.shadowColor='rgba(10,40,80,.30)';ctx.shadowBlur=20;ctx.shadowOffsetY=10;
+   ctx.fillStyle='#fff';rr(x,y,w,h,6);ctx.fill();ctx.shadowColor='transparent';
+   if(layer==='back'){ /* dark mouth interior behind the rising stack */
+    ctx.save();rr(x,y,w,h,6);ctx.clip();
+    ctx.fillStyle='#274b73';ctx.fillRect(x+4*scale,y+4*scale,w-8*scale,cutH+26*scale);
+    ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();
+    ctx.ellipse(cx,cutY+8*scale,w*0.46,15*scale,0,0,6.29);ctx.fill();ctx.restore();
+   }
   }
-  ctx.restore();
-  ctx.strokeStyle='rgba(23,54,93,.25)';ctx.lineWidth=1.5;rr(x,y,w,h,6);ctx.stroke();
-  const cutY=y+h*0.185;
+  if(!layer||layer==='front'){
+   ctx.save();rr(x,cutY,w,h-cutH,6);ctx.clip();ctx.fillStyle='#fdfefe';ctx.fillRect(x,cutY,w,h-cutH);img();ctx.restore();
+   ctx.strokeStyle='rgba(23,54,93,.25)';ctx.lineWidth=1.5;rr(x,y,w,h,6);ctx.stroke();
+   ctx.fillStyle=NAVY;rr(cx-78*scale,y+h-30*scale,156*scale,22*scale,11*scale);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='800 '+Math.round(11.5*scale)+'px system-ui';
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText(count>1?count+' hồ sơ ứng tuyển':'1 hồ sơ ứng tuyển',cx,y+h-18*scale);
+  }
+  if(!layer||layer==='strip'){
+   /* profiles peeking inside the mouth as the cut opens */
+   if(showCut&&cut>0.15&&results.length){
+    const peek=(cut-0.15)*34*scale;
+    for(let i=Math.min(3,results.length)-1;i>=0;i--){
+     const r=results[i];ctx.fillStyle=r.rar===3?'#FEC1FF':RC[r.rar];
+     rr(cx-105*scale+i*7*scale,cutY-peek+i*4*scale,210*scale,peek+16*scale,5*scale);ctx.fill();
+     ctx.fillStyle='rgba(255,255,255,.85)';
+     rr(cx-105*scale+i*7*scale,cutY-peek+i*4*scale+5*scale,210*scale,4*scale,2*scale);ctx.fill();}
+   }
+   ctx.save();
+   if(openP>0){ /* cut strip flies off to the side and falls */
+    ctx.globalAlpha=alpha*Math.max(0,1-openP*0.9);
+    ctx.translate(cx+openP*150*scale,cy-openP*90*scale+openP*openP*150*scale);
+    ctx.rotate(openP*0.55);ctx.translate(-cx,-cy);
+   }else if(showCut&&cut>0){ /* strip peels up from the cut side while cutting */
+    const hx=cutDir>0?x+w:x;
+    ctx.translate(hx,cutY);ctx.rotate(cutDir*-cut*0.14);ctx.translate(-hx,-cutY-cut*9*scale);
+   }
+   ctx.save();rr(x,y,w,cutH,6);ctx.clip();img();ctx.restore();
+   ctx.strokeStyle='rgba(23,54,93,.25)';ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.moveTo(x,cutY);ctx.lineTo(x+w,cutY);ctx.stroke();
+   ctx.restore();
+  }
   if(showCut){
    const cxp=cutDir>0?x+cut*w:x+w-cut*w;
    ctx.save();ctx.setLineDash([7,6]);ctx.strokeStyle='#e5484d';ctx.lineWidth=2.5;
@@ -1833,13 +1867,8 @@ function gcPop(from){
    if(cutDir>0){ctx.moveTo(cxp,cutY);ctx.lineTo(x+w-8,cutY);}
    else{ctx.moveTo(x+8,cutY);ctx.lineTo(cxp,cutY);}
    ctx.stroke();ctx.restore();
-   if(cut>0){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(cutDir>0?x:cxp,cutY-3,cut*w,6);}
    drawScissors(cxp,cutY,cutDir,performance.now());
   }
-  ctx.fillStyle=NAVY;rr(cx-78*scale,y+h-30*scale,156*scale,22*scale,11*scale);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='800 '+Math.round(11.5*scale)+'px system-ui';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(count>1?count+' hồ sơ ứng tuyển':'1 hồ sơ ứng tuyển',cx,y+h-18*scale);
   ctx.restore();
  }
  function bg(t){
@@ -1996,9 +2025,17 @@ function gcPop(from){
    ctx.fillStyle=NAVY;ctx.font='800 16px system-ui';ctx.textAlign='center';
    ctx.fillText(cut===0?'Kéo ngang dưới nắp phong bì để cắt':'Đã cắt '+Math.round(cut*100)+'% — kéo tiếp nào',W/2,522);
   }else if(stage==='open'){
-   const p=calm?1:Math.max(0,Math.min(1,(t-stageT)/820)),e=1-Math.pow(1-p,3);
-   drawEnvelope(W/2,300+e*170,1-e*0.12,1-e,results.length,false,e);
-   drawStack(t,e);
+   /* gacha12: strip flies off, stack rises out of the pouch mouth, pouch body
+      stays in front of the stack's lower half then sinks and fades */
+   const p=calm?1:Math.max(0,Math.min(1,(t-stageT)/1150)),e=1-Math.pow(1-p,3);
+   const sink=Math.max(0,(p-0.55)/0.45),pouchY=300+sink*150,pouchA=1-sink;
+   drawEnvelope(W/2,pouchY,1,pouchA,results.length,false,p,'back');
+   /* gacha13: clip the stack at the pouch bottom so its lower edge never
+      pokes out under the pouch while rising */
+   ctx.save();ctx.beginPath();ctx.rect(0,0,W,pouchY+176);ctx.clip();
+   drawStack(t,e);ctx.restore();
+   drawEnvelope(W/2,pouchY,1,pouchA,results.length,false,p,'front');
+   drawEnvelope(W/2,300,1,1,results.length,false,p,'strip');
    bits=bits.filter(b=>b.y<580);
    bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=0.09;b.r+=0.08;
     ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle='#fff3cf';

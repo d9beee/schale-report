@@ -1,3 +1,10 @@
+## 14/12/2026 · gacha13: cắt phần hồ sơ lồi dưới đáy túi (cộng dồn gacha12)
+- Sensei chụp thấy phần thừa dưới chồng hồ sơ lồi ra ngoài đáy túi khi trồi lên. Nguyên nhân: thân túi chỉ che tới đáy túi, phần chồng thấp hơn đáy túi vẫn vẽ. Sửa: lúc mở túi, clip chồng hồ sơ tại đáy túi. Cache `d=20261214-gacha13`.
+
+## 14/12/2026 · gacha12: mảnh giấy tách + hồ sơ trồi từ trong túi (nền cf8ff7c opt8)
+- Sensei chê túi hồ sơ chưa thật: không thấy hồ sơ từ trong túi ra, không có mảnh giấy phía trên tách ra sau khi cắt. `drawEnvelope` vẽ theo lớp (back=miệng túi tối, front=thân túi dưới đường cắt, strip=mảnh trên): đang cắt mảnh trên peel theo tay + mép hồ sơ hé trong miệng túi; cắt hết mảnh bay sang phải rơi xuống, chồng hồ sơ trồi từ miệng túi, thân túi che nửa dưới chồng rồi chìm mờ. Open 820→1150ms. Cache `d=20261214-gacha12`, đuôi `-gacha12`.
+- Nghiệm thu Chromium PC 1440×900 + Android 412×915: kéo cắt thật 85% thấy mảnh peel, mở nhanh thấy mảnh bay + chồng trong túi, không lỗi console; ảnh đã mở xem. WebKit VM thiếu libgstreamer nên chưa chạy được lượt này, iPhone thật là kiểm chứng cuối.
+
 ## 14/12/2026 · opt8: cụm Góp ý về sát mép trái, truy vết lỗi sửa 3 lần (cộng dồn opt7)
 - **Nguyên nhân gốc:** cột nút `#mbx .mbx-b/.nw-ic` rộng 88px (new10, để nhãn không chồng), icon 40px căn giữa cột nên icon tự thụt 24px vào trong cụm. opt5 đặt margin-left:34px đo theo icon thành trái 70px (quá xa); opt7 đặt cụm right:12px nhưng icon vẫn cách mép phải 36px (12+24). Cả hai lần đều canh mép theo cụm, không trừ 24px thụt trong cột. Giả thuyết dính icon Changelog: sai một phần — cụm mở rộng 356px/đóng 136px/ẩn Người mới 246px nhưng icon Góp ý không đổi vị trí theo trạng thái; bề rộng cụm không gây lệch, cột 88px căn giữa mới gây.
 - **Sửa:** gỡ rule vị trí opt5/opt7b, một khối opt8: #mbx fixed top:70px left:12px, icon align-self:flex-start sát trái cột, nhãn translateX(-24px) về dưới icon. Icon trái 12px = khoảng dưới thanh bar 12px (top 70 - bar 58), cả máy tính/điện thoại. Cache d=20261214-opt8, đuôi -opt8.
