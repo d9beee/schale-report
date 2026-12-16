@@ -1,3 +1,14 @@
+## 17/12/2026 · ban4: viết lại toàn bộ đánh giá Banner Global cho rõ + Shimiko S/cân nhắc (nền c75ded8, gộp arrow4)
+- Sensei: một số đánh giá viết ngắn quá đọc chưa hiểu, Banner Global càng phải nói rõ. Rà 41 câu trong `BAN`: 29 câu dưới 100 ký tự (ngắn nhất Seia (Swimsuit) 23 ký tự). Viết lại 36 câu theo một khuôn: kit làm gì bằng lời thường (kèm cost/hệ số có nguồn) → đất dụng boss/nội dung kèm % đội top JP từ `data/usage.js` 15/12/2026 → vì sao verdict đó → UE cần mấy, limited/thường trực, ưu tiên trong cửa sổ. **Tier/verdict/limited giữ nguyên toàn bộ**; 5 câu đã dài sẵn (Kisaki, Shiroko (Swimsuit), Reijo, Urara, Shimiko) giữ nguyên. Sau sửa câu ngắn nhất 381 ký tự. Nguồn: WHY/Game8 trong repo, usage.js, tra thêm AppMedia/Kamigame/Wikiru cho kit thiếu; số không kiểm chứng được thì không ghi.
+- Điểm cần biết: Kamigame chấm Tsukuyo 9,0/10 (tank Kaiten/Hovercraft) trái tier A Game8 và % dùng raid gần 0 — câu mới nêu cả hai phía, verdict giữ bỏ qua. Ibuki (Swimsuit) câu cũ "Không cần UE" sửa mềm thành không bắt buộc UE cao, UE2 đẹp.
+- Gộp luôn shimiko2 (mục dưới) + arrow4 vì chưa gói nào push — chỉ chép ban4. Cache `d=20261217-ban4`, đuôi `-ban4` (ui.css giữ `d=20261216-arrow4`).
+
+## 17/12/2026 · shimiko2: Shimiko (Magical) chốt tier S, verdict cân nhắc (nền c75ded8, gộp arrow4)
+- Sensei bảo research ngay rạng sáng 17/12, chốt **S / cân nhắc**. Đối chiếu: Game8 JP tier S (đã có trong `data/tier.js` từ 10/12); Kamigame 8,5/10 hạng A tạm thời chờ màn trình diễn Kaiten; AppMedia B, khuyên quay 2/5, không nâng UE3–UE4 thì không cố quay, nhưng xếp em vào đội Kaiten giáp Light Torment phase 1 cùng Yakumo (sao 4 đủ phá phase); Wikiru DPS diện rộng hàng đầu Kaiten phase 1 cùng Yakumo, nâng cấp hoàn toàn của Aru. YuzuTrends **chưa có % sử dụng raid** (Kaiten JP mở 16/12) nên câu đánh giá không ghi số %.
+- Sửa một dòng `BAN` trong `js/app.js` (tier `chưa xếp` → `S`, verdict `new` → `maybe`, viết lại câu) + comment nguồn; cache `d=20261217-shimiko2`, đuôi `-shimiko2`. Lịch kiểm tra một lần sáng 17/12 không cần nữa sau khi gói này push.
+- Gói shimiko2 **gộp luôn arrow4** (nút mũi tên 20px cách icon Góp ý 4px, mục dưới) vì arrow4 chưa push — chỉ chép gói shimiko2, đừng chép riêng arrow4.
+- Nghiệm thu Playwright Android 412: Banner Global cửa sổ 23-03 hiện Shimiko (Magical) "Cân nhắc · Tier S" đúng câu mới, không lỗi console; arrow4 đã nghiệm thu riêng đủ PC/Android/WebKit.
+
 ## 16/12/2026 · arrow4: nút mũi tên mở rộng cách icon Góp ý 4px, vòng tròn nhỏ một nửa (nền c75ded8, thay arrow1–arrow3)
 - Sensei muốn nút mũi tên mở rộng nằm sát icon Góp ý (mũi tên đỏ chỉ vào khoảng trống giữa icon và nút, tâm nút ~x=76), rồi chốt cách **4px** và vòng tròn xám nhỏ một nửa; arrow1/arrow2 hiểu ngược hướng (dịch nút ra xa thêm) nên bỏ hẳn, chưa từng chép/push.
 - Nguyên nhân nút ở xa: cột nút Góp ý rộng 88px (new10, cho nhãn) nhưng icon 40px căn trái từ opt8, để trống 48px bên phải icon, đẩy mũi tên tới x=108 (icon→mũi tên nhìn thấy 56px).
