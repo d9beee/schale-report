@@ -1,3 +1,9 @@
+## 16/12/2026 · viet1: rà việt hóa thoại 7 người trực (nền c672374)
+- Sensei chốt hệ xưng hô phân tầng: Arona/Plana tự xưng tên–Sensei (Plana gọi Arona-senpai, không gọi chị; Arona gọi Plana-chan), Rin/Aoi em–thầy, Ayumu/Sora/Momoka em–Sensei. Luật ghi vào `HANDOFF.md`; câu nhắc việc sảnh tách giọng Arona/Plana, boot theo người trực (thủ công thắng theo giờ).
+- Sửa sai nghĩa phụ đề voice: Arona giữ ý "cùng cố lên", bỏ "đặc biệt"/khẩu hiệu sức khỏe; Plana "đang rảnh" thay "được tự do", "hỗn loạn/gặp trục trặc"; Momoka snack trứng cá minh thái + câu nhờ nhiệm vụ; Sora spark không mua sỉ, "thẻ người lớn" thay thẻ tín dụng; Ayumu phụ đề tích việc khớp voice Get/Daycomplete và Momoka-chan/em ấy thay Momoka-senpai/chị ấy. Rin Chánh văn phòng, Momoka/Ayumu bổ sung chức danh trưởng phòng.
+- Chưa kiểm chứng transcript JP: Plana Work In/Talk_1–3 + phần lớn cảnh đêm, Rin RaidLobby, mapping file vào màn Momoka — các câu đó chỉ sửa giọng/vai vế, không khẳng định sát nguyên văn; câu Plana "Plana cũng vậy. Cùng nhau." giữ nguyên chờ nghe voice gốc.
+- Cache `d=20261216-viet1`, đuôi `-viet1` cho `js/app.js` và `js/boot.js`.
+
 ## 14/12/2026 · clog15: Changelog 1.5 (nền d03bab3 gacha13)
 - Thêm mục 1.5 lên đầu `CLOG` trong `js/app.js`: nhấn mạnh quét roster AI từ ảnh chụp/video quay màn hình (cảm ơn + ghi công j7x6, AGPL-3.0, số đo 213/216, rà/sửa tay trước khi Lưu, bảng log báo lỗi) và thử gacha mở phong bì (ví mô phỏng 24.000 reset mỗi ngày, pity 100 50/50, lượt 200 nhận thẳng, cắt miệng túi, nắm mép nghiêng hé 3★ mép hồng); phần nhỏ ghi ngắn: nhập Pyroxene đang có trong dự báo (pyro9), tối ưu/sửa lỗi giao diện (opt3–opt8), dữ liệu tự cập nhật + rà soát đánh giá theo phản hồi. Cuối mục cảm ơn cộng đồng, web vẫn đồng hành cùng AI, vẫn tìm người kiểm duyệt Raid / Cơ Chế Boss. Cache `d=20261214-clog15`, đuôi `-clog15`. Bài đăng Facebook 1.5 soạn riêng ngoài repo, Sensei tự đăng.
 

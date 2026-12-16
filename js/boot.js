@@ -15,17 +15,20 @@
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const off=()=>{if(done)return;done=1;window.__lobbyMute=0;if(typeof window.__bgmHold==='function'&&!document.body.classList.contains('tos-lock'))window.__bgmHold(false);R.classList.remove('booting');if(phone){b.remove();return;}b.classList.add('off');setTimeout(()=>b.remove(),260);};
  setTimeout(off,30000);
- // boot1: stage progress bar + Arona's rotating line. The bar is tied to real milestones, not a fake %:
+ // boot1: stage progress bar + the on-shift student's rotating line (viet1: Arona day / Plana night, manual cast wins). The bar is tied to real milestones, not a fake %:
  // shell up -> app parsed -> the long Spine wait (slow crawl toward 85%, never 100 on its own) -> lobbyready = 100%.
  const fill=b.querySelector('.bp i'),msg=b.querySelector('#bootMsg');
+ let cast='Arona';try{const st=JSON.parse(localStorage.getItem('ba_settings')||'null'),h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false})%24;
+  cast=st&&st.mode==='manual'&&(st.cast==='Arona'||st.cast==='Plana')?st.cast:(h>=6&&h<18?'Arona':'Plana');}catch(e){}
+ const pl=cast==='Plana';
  const set=(pct,ms)=>{if(!fill)return;fill.style.transition=calm?'none':`width ${ms}ms cubic-bezier(.22,.61,.36,1)`;fill.style.width=pct+'%';};
  const say=t=>{if(msg)msg.textContent=t;};
  const later=(t,fn)=>setTimeout(()=>{if(!ready)fn();},t);
- set(12,450);
- const stage2=()=>{if(ready)return;set(42,500);say('Đang dọn phòng Schale cho Sensei…');
+ set(12,450);say(pl?'Sensei. Plana đang xác thực. Xin chờ một chút.':'Arona đang xác thực Sensei, chờ chút nha!');
+ const stage2=()=>{if(ready)return;set(42,500);say(pl?'Đang chuẩn bị phòng học.':'Đang chuẩn bị phòng học cho Sensei…');
   later(520,()=>set(85,8000));
-  later(3500,()=>say('Chỉ một chút nữa thôi'));
-  later(10000,()=>say('Mạng hơi chậm một chút, Sensei đợi Arona thêm tí nữa nha'));};
+  later(3500,()=>say(pl?'Sắp hoàn tất.':'Chỉ một chút nữa thôi ạ…'));
+  later(10000,()=>say(pl?'Kết nối chậm. Xin Sensei chờ Plana thêm một chút.':'Mạng hơi chậm một chút, Sensei đợi Arona thêm tí nữa nha'));};
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',stage2,{once:true});else stage2();
  // shown at least 0.6 s so the screen never just flashes
  const once=new Promise(r=>setTimeout(r,600));

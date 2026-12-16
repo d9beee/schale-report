@@ -4274,7 +4274,7 @@ const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mì
  banner:['Ibuki (Swimsuit)','Banner mới nè Sensei! Xem có nên quay không rồi hẵng tiêu pyroxene nha~'],
  pvp:['Shiroko (Swimsuit)','...Đánh hết 5 vé rồi hãy bấm nhận thưởng ngày.'],
  ue:['Seia','Eligma có hạn, Sensei. Chi theo đúng lịch raid sắp tới.'],
- tasks:['Iwabitsu Ayumu','S-Sensei… danh sách việc cần làm em xếp sẵn rồi ạ. Xong việc nào Sensei cứ bấm dấu tích nhé.'],
+ tasks:['Iwabitsu Ayumu','S-Sensei… danh sách việc cần làm em đã chuẩn bị sẵn rồi ạ. Xong việc nào, Sensei tích vào giúp em nhé ạ.'],
  students:['Hanako (Swimsuit)','Cả 216 học sinh đều ở đây. Bấm vào ai cũng xem được hồ sơ ạ.'],
  boss:['Hoshino (Armed)','Đọc kỹ mấy dòng "Bắt buộc" rồi hẵng vào trận nhé~']};
 document.querySelectorAll('.screen').forEach(s=>{const k=s.dataset.cast||'home',[n,t]=CAST[k]||[],c=s.querySelector('.cast');
@@ -4663,22 +4663,22 @@ const L2D={'Hina (Dress)':{z:{head:[.30,.02,.70,.12],cheek:[.32,.12,.68,.25]},
   '…Lần này em bỏ qua. Chỉ lần này thôi đấy.']}};
 // Plana (NPC, no Memorial Lobby in the game): lines written in her style
 L2D.Plana={z:{head:[.25,0,.75,.19],cheek:[.33,.19,.67,.29]},
- login:['Sensei. Đã xác nhận đăng nhập. Plana đang chờ chỉ thị.'],
- body:['…Sensei. Có việc gì cần Plana xử lý không?','Senpai Arona lại ngủ quên rồi. Hôm nay Plana trực thay.',
+ login:['Sensei. Đã xác nhận đăng nhập. Plana đang chờ lệnh.'],
+ body:['…Sensei. Có việc gì cần Plana xử lý không?','Arona-senpai đang ngủ. Ca này Plana phụ trách.',
   'Báo cáo: Shittim Chest hoạt động bình thường. Không phát hiện bất thường.',
-  'Plana không hiểu lắm, nhưng… ở cạnh Sensei thì không thấy khó chịu.','…Sensei đang nhìn Plana. Có vấn đề gì sao?'],
+  'Plana không hiểu lắm, nhưng… ở cạnh Sensei thì không thấy khó chịu.','…Sensei đang nhìn Plana. Có việc gì sao?'],
  pat:['……','…Cảm giác này không có trong dữ liệu. Nhưng… Plana không ghét.','Sensei. Xoa đầu không làm tăng hiệu suất xử lý. …Nhưng xin đừng dừng lại.'],
- poke:['…? Sensei vừa chọc má Plana.','Không hiểu mục đích của hành động này.','…Xin hãy giải thích, Sensei.'],
- pinch:['Sen…sei… xin hãy… buông ra.','…Má Plana không có chức năng co giãn.','Đã ghi nhận. Plana sẽ báo lại với Senpai Arona.']};
+ poke:['…? Sensei vừa chọc má Plana.','Không hiểu mục đích của hành động này.','…Xin Sensei giải thích.'],
+ pinch:['Sen…sei… xin hãy buông ra.','…Má Plana không có chức năng co giãn.','Đã ghi nhận. Plana sẽ báo cáo với Arona-senpai.']};
 // Arona (NPC, day shift): lines written in her style
 L2D.Arona={z:{head:[.3,.05,.7,.18],cheek:[.35,.18,.65,.28]},
- login:['Sensei đến rồi! Ca ngày hôm nay Arona trực, có gì cứ hỏi Arona nhé~'],
- body:['Sensei, hôm nay cũng cố lên nha! Arona sẽ hỗ trợ hết sức!','Ehehe… Arona vừa ăn bánh dâu xong, giờ tràn đầy năng lượng rồi ạ!',
-  'Plana đang ngủ bù vì trực đêm. Ban ngày cứ để Arona lo ạ!','Sensei nhận phần thưởng đăng nhập chưa? Arona nhắc trước nhé~',
-  'Mọi hệ thống của Shittim Chest đều ổn định ạ! …Chắc vậy.'],
- pat:['Ehehe~ Sensei xoa đầu Arona à? Thích quá đi…','Ưm… dễ chịu quá… Arona sắp ngủ mất…','Xoa thêm chút nữa nha Sensei~ Arona sẽ làm việc chăm hơn!'],
+ login:['Sensei đến rồi! Hôm nay Arona trực, có gì cứ hỏi Arona nhé~'],
+ body:['Sensei, hôm nay cũng cố lên nha! Arona sẽ hỗ trợ hết sức!','Ehehe… Arona vừa uống sữa dâu xong, giờ tràn đầy năng lượng rồi ạ!',
+  'Plana-chan đang nghỉ sau ca đêm. Ban ngày cứ để Arona lo ạ!','Sensei đã nhận phần thưởng đăng nhập chưa ạ? Arona nhắc Sensei đó nhé~',
+  'Shittim Chest vẫn hoạt động ổn định ạ! …Chắc vậy.'],
+ pat:['Ehehe~ Sensei xoa đầu Arona à? Thích quá đi…','Ưm… dễ chịu quá… Arona sắp ngủ mất…','Xoa thêm chút nữa nha Sensei~ Arona sẽ làm việc chăm chỉ hơn!'],
  poke:['Ơ?! Sensei vừa chọc má Arona hả?','Hứ, má Arona đâu phải bánh bao ạ!','Đ-đừng chọc nữa mà Sensei~'],
- pinch:['Á á! Sensei, không đau… nhưng mà ngại lắm ạ!','Má Arona dài ra mất thôi…!','Hứ! Arona giận Sensei năm phút đó!']};
+ pinch:['Á á! Sensei, đừng kéo nữa mà… ngại lắm ạ!','Má Arona dài ra mất thôi…!','Arona sẽ giận Sensei năm phút đó!']};
 // filled by the Spine loader below; static images leave them empty
 const HOOK={talk(){},poke(){},pinch(){},patStart(){},patEnd(){},rub(){},voice(){return false;},gaze(){},gazeEnd(){}};
 // Browsers keep a page silent until its first click / key press, so greetings at load come out mute.
@@ -4691,17 +4691,17 @@ const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
   <div class="dlg"><b>Shittim Chest</b><p></p><i>▼</i></div>`;
  const L=cast.querySelector('.l2d'),FX=cast.querySelector('.fx'),dlg=cast.querySelector('.dlg'),dp=dlg.querySelector('p'),img=()=>cast.querySelector('.spn')||cast.querySelector('.cpor'),Z=()=>{let z=null;try{z=P.live&&P.live();}catch(_){}return z||P.z;};
  // reminders taken from the report's live data, mixed into the normal lines
- function remind(){const now=new Date(),out=[],ta=pick('TA',now);
-  if(now>=ta.S&&now<=ta.E)out.push(`Total Assault ${ta.n} còn ${days(ta.E-now)} ngày. Sensei đánh chưa? Cơ chế boss em ghi sẵn trong mục Cơ chế boss rồi.`);
-  else if(now<ta.S)out.push(`Total Assault ${ta.n} mở sau ${days(ta.S-now)} ngày. Chuẩn bị đội hình từ bây giờ nhé, Sensei.`);
+ function remind(){const now=new Date(),out=[],ta=pick('TA',now),pl=who==='Plana',me=pl?'Plana':who==='Arona'?'Arona':'em';
+  if(now>=ta.S&&now<=ta.E)out.push(pl?`Total Assault ${ta.n} còn ${days(ta.E-now)} ngày. Sensei đã đánh chưa? Cơ chế boss Plana đã ghi sẵn trong mục Cơ chế boss.`:`Total Assault ${ta.n} còn ${days(ta.E-now)} ngày nữa ạ. Sensei đã đánh chưa? Cơ chế boss ${me} ghi sẵn trong mục Cơ chế boss rồi đó.`);
+  else if(now<ta.S)out.push(pl?`Total Assault ${ta.n} mở sau ${days(ta.S-now)} ngày. Xin Sensei chuẩn bị đội hình từ bây giờ.`:`Total Assault ${ta.n} mở sau ${days(ta.S-now)} ngày. Chuẩn bị đội hình từ bây giờ nhé, Sensei.`);
   // Joint Firing Drill: only while a season is open (before it opens, the "prep" task in Nhiệm vụ does the reminding)
   const jf=pick('JFD',now,JFD);
-  if(now>=jf.S&&now<=jf.E)out.push(`Joint Firing Drill ${jf.t} Exercise còn ${days(jf.E-now)} ngày, Sensei. Giáp ${AR[jf.a][1].replace('Giáp ','')} nên mang đạn ${AR[jf.a][3]}; đội gợi ý em xếp sẵn trong ô Joint Firing Drill rồi.`);
+  if(now>=jf.S&&now<=jf.E)out.push(pl?`Joint Firing Drill ${jf.t} Exercise còn ${days(jf.E-now)} ngày, Sensei. Giáp ${AR[jf.a][1].replace('Giáp ','')} nên mang đạn ${AR[jf.a][3]}; đội gợi ý Plana đã xếp sẵn trong ô Joint Firing Drill.`:`Joint Firing Drill ${jf.t} Exercise còn ${days(jf.E-now)} ngày, Sensei. Giáp ${AR[jf.a][1].replace('Giáp ','')} nên mang đạn ${AR[jf.a][3]}; đội gợi ý ${me} xếp sẵn trong ô Joint Firing Drill rồi ạ.`);
   const nb=BAN.flatMap(x=>x.E>=now?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x]):[])[0];
-  if(nb)out.push(`Banner có ${nb[0]} mở ngày ${dshort(nb[1].S)}. Sensei nhớ để dành pyroxene nhé.`);
+  if(nb)out.push(pl?`Banner có ${nb[0]} mở ngày ${dshort(nb[1].S)}. Xin Sensei để dành Pyroxene.`:`Banner có ${nb[0]} mở ngày ${dshort(nb[1].S)}. Sensei nhớ để dành Pyroxene nhé.`);
   const e=+(document.getElementById('eli')||{}).value||0;
-  if(e)out.push(`Sensei đang có ${e.toLocaleString('vi-VN')} Eligma. Thứ tự nâng UE em xếp sẵn trong Kế hoạch UE rồi.`);
-  out.push('Thưởng hạng Tactical Challenge phát lúc 12:00 trưa. Sensei đánh hết vé trước giờ đó nhé.');
+  if(e)out.push(pl?`Sensei đang có ${e.toLocaleString('vi-VN')} Eligma. Thứ tự nâng UE Plana đã xếp sẵn trong Kế hoạch UE.`:`Sensei đang có ${e.toLocaleString('vi-VN')} Eligma. Thứ tự nâng UE ${me} xếp sẵn trong Kế hoạch UE rồi ạ.`);
+  out.push(pl?'Thưởng hạng Tactical Challenge phát lúc 12:00. Xin Sensei dùng hết vé trước thời điểm đó.':'Thưởng hạng Tactical Challenge phát lúc 12:00 trưa. Sensei đánh hết vé trước giờ đó nhé.');
   return out;}
  const bag={},draw=k=>{if(!bag[k]||!bag[k].length)bag[k]=(k==='body'?[...P.body,...remind()]:P[k].slice()).sort(()=>Math.random()-.5);return bag[k].pop();};
  let tmr=0,full='';
@@ -4765,64 +4765,64 @@ const awGuard=(au,nx)=>{let t=setTimeout(()=>{off();nx();},6000);const off=()=>{
  const arm=()=>{const d=au.duration;if(isFinite(d)&&d>0){clearTimeout(t);t=setTimeout(()=>{off();nx();},d*1000+1500);}};
  const end=()=>{clearTimeout(t);off();},pau=()=>{if(!au.ended){clearTimeout(t);off();}};
  au.addEventListener('loadedmetadata',arm);au.addEventListener('ended',end);au.addEventListener('pause',pau);};
-const VO_A={start:[[['Arona/Arona_Default_TTS','Arona/Arona_Work_In_1'],['Sensei! Arona đợi Sensei mãi đó!','Sensei! Arona đợi Sensei mãi đó!'],['12','12']],
-  [['Arona/Arona_Work_In_2'],['Mình bắt tay vào làm việc thôi!'],['25']],[['Arona/Arona_Work_In_3'],['Sensei có muốn làm việc gì đặc biệt không ạ?'],['31']],
-  [['Arona/Arona_Work_In_4'],['Việc gì Arona cũng giúp Sensei được hết!'],['32']]],
- talk:[[['Arona/Arona_Work_Talk_1'],['Sensei quản lý các việc cần làm ở đây nha!'],['00']],
-  [['Arona/Arona_Default_TTS','Arona/Arona_Work_Talk_2'],['Sensei! Chọn một việc đi ạ. Arona sẽ hỗ trợ!','Sensei! Chọn một việc đi ạ. Arona sẽ hỗ trợ!'],['25','25']],
-  [['Arona/Arona_Work_Talk_3'],['Đây là toàn bộ việc của Sensei đó. Làm người lớn vất vả ghê ha?'],['13']],
-  [['Arona/Arona_Work_Talk_4'],['Việc nhiều thật, nhưng Arona biết Sensei làm được mà!'],['12']],
-  [['Arona/Arona_Work_Talk_5'],['Sensei cũng phải giữ gìn sức khỏe nữa. Sức khỏe là trên hết ạ!'],['18']],
-  [['Arona/Arona_Work_Talk_6'],['Ôi… nhiều việc quá đi…'],['29']],[['Arona/Arona_Work_Talk_7_1'],['Sensei làm được mà!'],['25']]]};
-const VO_P={start:[[['NP0035/NP0035_Work_In_1_1','NP0035/NP0035_Default_TTS','NP0035/NP0035_Work_In_1_2'],['Đang kết nối.','Sensei, Plana đã chờ Sensei.','Sensei, Plana đã chờ Sensei.'],['02','03','03']],
-  [['NP0035/NP0035_Work_In_2'],['Đã đến giờ làm việc.'],['03']],[['NP0035/NP0035_Work_In_3'],['Sensei muốn bắt đầu với nhiệm vụ nào?'],['00']],
-  [['NP0035/NP0035_Work_In_4'],['Đang chờ lệnh. Có rất nhiều nhiệm vụ cần được giải quyết.'],['02']]],
- talk:[[['NP0035/NP0035_Work_Talk_1'],['Sensei có thể thực hiện các nhiệm vụ tại đây.'],['03']],
-  [['NP0035/NP0035_Default_TTS','NP0035/NP0035_Work_Talk_2'],['Sensei. Xin hãy chọn nhiệm vụ mà Sensei muốn làm.','Sensei. Xin hãy chọn nhiệm vụ mà Sensei muốn làm.'],['03','03']],
-  [['NP0035/NP0035_Work_Talk_3'],['Có nhiều nhiệm vụ cần giải quyết. Vậy, mời Sensei.'],['03']],
-  [['NP0035/NP0035_Work_Talk_4'],['Khó hiểu. Đây là hành động vô nghĩa. Xin đừng chọc Plana. Làm vậy sẽ gây hư hại.'],['13']],
-  [['NP0035/NP0035_Work_Talk_5'],['Đã hiểu. Hiện tại Sensei không có việc gì đặc biệt, nên Sensei được tự do.'],['12']]]};
+const VO_A={start:[[['Arona/Arona_Default_TTS','Arona/Arona_Work_In_1'],['Sensei! Arona đã chờ Sensei mãi đấy ạ!','Sensei! Arona đã chờ Sensei mãi đấy ạ!'],['12','12']],
+  [['Arona/Arona_Work_In_2'],['Nào, đến giờ bắt đầu công việc rồi ạ!'],['25']],[['Arona/Arona_Work_In_3'],['Sensei sẽ bắt đầu từ công việc nào ạ?'],['31']],
+  [['Arona/Arona_Work_In_4'],['Arona sẽ giúp Sensei làm việc ạ!'],['32']]],
+ talk:[[['Arona/Arona_Work_Talk_1'],['Ở đây Sensei có thể bắt đầu đủ loại công việc ạ!'],['00']],
+  [['Arona/Arona_Default_TTS','Arona/Arona_Work_Talk_2'],['Sensei! Xin hãy chọn công việc Sensei muốn làm ạ. Arona sẽ ở bên hỗ trợ!','Sensei! Xin hãy chọn công việc Sensei muốn làm ạ. Arona sẽ ở bên hỗ trợ!'],['25','25']],
+  [['Arona/Arona_Work_Talk_3'],['Có bao nhiêu việc Sensei phải giải quyết… Làm người lớn vất vả thật đấy ạ.'],['13']],
+  [['Arona/Arona_Work_Talk_4'],['Việc cần giải quyết nhiều thật đấy! Cùng cố lên nhé, Sensei!'],['12']],
+  [['Arona/Arona_Work_Talk_5'],['Thỉnh thoảng Sensei cũng phải để ý đến sức khỏe nữa ạ. Arona lo cho sức khỏe của Sensei lắm!'],['18']],
+  [['Arona/Arona_Work_Talk_6'],['Uwaa… Lượng công việc khủng khiếp thật đấy ạ…'],['29']],[['Arona/Arona_Work_Talk_7_1'],['Nào, cùng cố lên nhé, Sensei!'],['25']]]};
+const VO_P={start:[[['NP0035/NP0035_Work_In_1_1','NP0035/NP0035_Default_TTS','NP0035/NP0035_Work_In_1_2'],['Đang kết nối.','Sensei. Plana đã chờ Sensei.','Sensei. Plana đã chờ Sensei.'],['02','03','03']],
+  [['NP0035/NP0035_Work_In_2'],['Đến giờ làm việc rồi, Sensei.'],['03']],[['NP0035/NP0035_Work_In_3'],['Sensei muốn bắt đầu từ việc nào?'],['00']],
+  [['NP0035/NP0035_Work_In_4'],['Đang chờ lệnh. Có nhiều việc cần xử lý.'],['02']]],
+ talk:[[['NP0035/NP0035_Work_Talk_1'],['Sensei có thể xử lý công việc tại đây.'],['03']],
+  [['NP0035/NP0035_Default_TTS','NP0035/NP0035_Work_Talk_2'],['Sensei. Xin hãy chọn việc Sensei muốn làm.','Sensei. Xin hãy chọn việc Sensei muốn làm.'],['03','03']],
+  [['NP0035/NP0035_Work_Talk_3'],['Có nhiều việc cần xử lý. Mời Sensei bắt đầu.'],['03']],
+  [['NP0035/NP0035_Work_Talk_4'],['Hỗn loạn. Hành động này không thể lý giải. Xin đừng chọc. Plana sẽ gặp trục trặc.'],['13']],
+  [['NP0035/NP0035_Work_Talk_5'],['Đã hiểu. Hiện tại Sensei không có việc gì đặc biệt cần làm nhỉ. Vậy là Sensei đang rảnh.'],['12']]]};
 // Lobby room scenes from the same wallpaper (arona_workpage_daytime / _nighttime): the game's Work screen. Before Sensei touches,
 // Arona (day) or Plana (night) is busy in the flooded classroom; a touch plays its _Touch reaction + an "exit" line, the room
 // empties and the standing rig steps in with its greeting. Lines = [files, subtitles, speakers a/p]; index = Idle_0N of the scene.
 const SCN_A=[
- {in:[[['Arona/Arona_Work_Sleep_In_1'],['Khò… Sữa dâu… hì hì.'],'a'],[['Arona/Arona_Work_Sleep_In_2'],['Ăn hết chỗ đó á? Không, Arona không ăn nổi đâu…'],'a']],
-  exit:[[['Arona/Arona_Work_Sleep_Exit_1'],['Ơ-ơ… hả?'],'a'],[['Arona/Arona_Work_Sleep_Exit_2'],['Á?!'],'a'],[['Arona/Arona_Work_Sleep_Exit_3'],['…Hả?'],'a']],
-  talk:[[['Arona/Arona_Work_Sleep_Talk_1'],['Sensei, Sensei đúng là…'],'a'],[['Arona/Arona_Work_Sleep_Talk_2'],['…Hì hì.'],'a'],[['Arona/Arona_Work_Sleep_Talk_3'],['Khò…'],'a'],
-   [['Arona/Arona_Work_Sleep_Talk_4'],['Arona á? Ngủ gật á? Không đời nào… Khò…'],'a'],[['Arona/Arona_Work_Sleep_Talk_5'],['Hì hì, ngon quá…'],'a'],[['Arona/Arona_Work_Sleep_Talk_6'],['Không được đâu Sensei… Sensei không được làm thế…'],'a']]},
- {in:[[['Arona/Arona_Work_Watch_In_1'],['Một ngày mới lại là một bầu trời trong.'],'a'],[['Arona/Arona_Work_Watch_In_2'],['Hừm… chắc sắp mưa rồi.'],'a']],
-  exit:[[['Arona/Arona_Work_Watch_Exit_1'],['A!'],'a'],[['Arona/Arona_Work_Watch_Exit_2'],['Hả?'],'a']],
-  talk:[[['Arona/Arona_Work_Watch_Talk_1'],['Không biết ngoài kia có gì nhỉ…'],'a'],[['Arona/Arona_Work_Watch_Talk_3'],['Hừm…'],'a']]},
+ {in:[[['Arona/Arona_Work_Sleep_In_1'],['Mnya… Sữa dâu… hì hì.'],'a'],[['Arona/Arona_Work_Sleep_In_2'],['Nhiều thế này Arona không ăn nổi đâu…'],'a']],
+  exit:[[['Arona/Arona_Work_Sleep_Exit_1'],['…Ưm?'],'a'],[['Arona/Arona_Work_Sleep_Exit_2'],['Á?!'],'a'],[['Arona/Arona_Work_Sleep_Exit_3'],['…Ưm?'],'a']],
+  talk:[[['Arona/Arona_Work_Sleep_Talk_1'],['Sensei, Sensei đúng là…'],'a'],[['Arona/Arona_Work_Sleep_Talk_2'],['…Hì hì hì hì.'],'a'],[['Arona/Arona_Work_Sleep_Talk_3'],['Mnya…'],'a'],
+   [['Arona/Arona_Work_Sleep_Talk_4'],['Arona không có ngủ gật đâu ạ… Mnya…'],'a'],[['Arona/Arona_Work_Sleep_Talk_5'],['Hì hì, nyaa…'],'a'],[['Arona/Arona_Work_Sleep_Talk_6'],['Sensei… Sensei phải đàng hoàng lên ạ…'],'a']]},
+ {in:[[['Arona/Arona_Work_Watch_In_1'],['Ừm, được rồi! Hôm nay trời cũng đẹp ghê.'],'a'],[['Arona/Arona_Work_Watch_In_2'],['Hừm… Không biết có mưa không nhỉ.'],'a']],
+  exit:[[['Arona/Arona_Work_Watch_Exit_1'],['A!'],'a'],[['Arona/Arona_Work_Watch_Exit_2'],['Ơ?'],'a']],
+  talk:[[['Arona/Arona_Work_Watch_Talk_1'],['Không biết phía bên kia bầu trời xa có gì nhỉ…'],'a'],[['Arona/Arona_Work_Watch_Talk_3'],['…'],'a']]},
  {in:[[['Arona/Arona_Work_Sit_In_1'],['Ưm hửm…♬'],'a']],
-  exit:[[['Arona/Arona_Work_Sit_Exit_1'],['Ơ?'],'a'],[['Arona/Arona_Work_Sit_Exit_2'],['Hả?'],'a'],[['Arona/Arona_Work_Sit_Exit_3'],['A!'],'a']],
-  talk:[[['Arona/Arona_Work_Sit_Talk_1'],['La, lala, lala! ♪'],'a'],[['Arona/Arona_Work_Sit_Talk_2'],['Hừm hừm hừm… ♩'],'a'],[['Arona/Arona_Work_Sit_Talk_3'],['Ôi, không biết hôm nay sẽ có chuyện gì đây! ♬'],'a']]},
+  exit:[[['Arona/Arona_Work_Sit_Exit_1'],['A!'],'a'],[['Arona/Arona_Work_Sit_Exit_2'],['A?'],'a'],[['Arona/Arona_Work_Sit_Exit_3'],['A!'],'a']],
+  talk:[[['Arona/Arona_Work_Sit_Talk_1'],['La, lala, lala! ♪'],'a'],[['Arona/Arona_Work_Sit_Talk_2'],['Hừm hừm hừm… ♩'],'a'],[['Arona/Arona_Work_Sit_Talk_3'],['Hôm nay lại có chuyện gì đang chờ Arona đây nhỉ~♪'],'a']]},
  // Idle_03 of the _2 room (game 07/2026): Arona waters the plant. Lines heard + written down by the owner (05/12)
- {in:[[['Arona/Arona_Work_Watering_In_1'],['Mau lớn nha~'],'a']],
+ {in:[[['Arona/Arona_Work_Watering_In_1'],['Rồi sẽ lớn lên thôi~'],'a']],
   exit:[[['Arona/Arona_Work_Watering_Exit_1'],['Ơ?'],'a']],
   talk:[[['Arona/Arona_Work_Watering_Talk_1'],['Nước đây nè!'],'a'],[['Arona/Arona_Work_Watering_Talk_2'],['Không biết sẽ nở hoa gì ta?'],'a']]}];
 // day scene 0 (Arona asleep at the desk) also has Plana beside her (the wallpaper's "Enable Plana": Idle_11 sits, Idle_12 peeks)
-const SCN_SPOIL=[[[['NP0035/NP0035_Work_AronaSleepSit_In_1_2'],['Sữa dâu…?'],'p'],[['NP0035/NP0035_Work_AronaSleepSit_In_2_2'],['Senpai, chị nên dậy đi thôi.'],'p']],
- [[['NP0035/NP0035_Work_AronaSleepPeek_In_1_2'],['Chị ấy đang ngủ à?'],'p'],[['NP0035/NP0035_Work_AronaSleepPeek_In_2_2'],['Đúng như Plana nghĩ, chị ấy đang ngủ…'],'p']]];
+const SCN_SPOIL=[[[['NP0035/NP0035_Work_AronaSleepSit_In_1_2'],['Sữa dâu…?'],'p'],[['NP0035/NP0035_Work_AronaSleepSit_In_2_2'],['Arona-senpai, sắp đến lúc phải dậy rồi ạ…'],'p']],
+ [[['NP0035/NP0035_Work_AronaSleepPeek_In_1_2'],['Quả nhiên là đang ngủ nhỉ…'],'p'],[['NP0035/NP0035_Work_AronaSleepPeek_In_2_2'],['Không biết có phải đang ngủ không nhỉ…'],'p']]];
 const SCN_P=[
  {in:[[['NP0035/NP0035_Work_Cabinet_In_1'],['Ra là thứ này…'],'p'],[['NP0035/NP0035_Work_Cabinet_In_2'],['…Ra là vậy.'],'p']],
   exit:[[['NP0035/NP0035_Work_Cabinet_Exit_1'],['…A.'],'p']],
-  talk:[[['NP0035/NP0035_Work_Cabinet_Talk_1'],['Hừm… Plana hiểu rồi.'],'p'],[['NP0035/NP0035_Work_Cabinet_Talk_2'],['Hừm… Ra là cấu trúc như thế.'],'p']]},
+  talk:[[['NP0035/NP0035_Work_Cabinet_Talk_1'],['Hừm… Đã hiểu.'],'p'],[['NP0035/NP0035_Work_Cabinet_Talk_2'],['Hừm… Ra là cấu trúc như vậy.'],'p']]},
  {in:[[['NP0035/NP0035_Work_Sit_In_1'],['Ưm…'],'p'],[['NP0035/NP0035_Work_Sit_In_2'],['Hừm…'],'p']],
   exit:[[['NP0035/NP0035_Work_Sit_Exit_1'],['A.'],'p']],talk:[[['NP0035/NP0035_Work_Sit_Talk_1'],['…'],'p']]},
  {in:[[['NP0035/NP0035_Work_Umbrella_In_1'],['Nếu trời mưa…'],'p']],
   exit:[[['NP0035/NP0035_Work_Umbrella_Exit_1'],['A.'],'p']],
   talk:[[['NP0035/NP0035_Work_Umbrella_Talk_1'],['Cái này có dùng được không?'],'p'],[['NP0035/NP0035_Work_Umbrella_Talk_2'],['Plana cũng vậy. Cùng nhau.'],'p']]},
- {in:[[['Arona/Arona_Work_PlanaWatchSky_In_1_1','NP0035/NP0035_Work_PlanaWatchSky_In_1_2','Arona/Arona_Work_PlanaWatchSky_In_1_3'],['Plana-chan thấy cái kia không?','Ý senpai là cái đó ạ?','Ừ, cái đó đó!'],'apa']],
+ {in:[[['Arona/Arona_Work_PlanaWatchSky_In_1_1','NP0035/NP0035_Work_PlanaWatchSky_In_1_2','Arona/Arona_Work_PlanaWatchSky_In_1_3'],['Plana-chan thấy cái kia không?',['Ý Arona-senpai là cái đó ạ?'],'Ừ, cái đó đó!'],'apa']],
   exit:[[['NP0035/NP0035_Work_PlanaWatchSky_Exit_1'],['…A.'],'p']],
   talk:[[['Arona/Arona_Work_PlanaWatchSky_Talk_1_1','NP0035/NP0035_Work_PlanaWatchSky_Talk_1_2'],['Thế còn đằng kia?','Ưm…'],'ap']]},
  // Idle_04 of the _2 room (game 07/2026): Arona and Plana watch the plant pot together
  {in:[[['Arona/Arona_Work_WatchPot_In_1'],['Ưmm…'],'a']],
   exit:[[['NP0035/NP0035_Work_WatchPot_Exit_1'],['A.'],'p']],
-  talk:[[['Arona/Arona_Work_WatchPot_Talk_1','NP0035/NP0035_Work_WatchPot_Talk_1'],['Bao giờ mầm mới nhú nhỉ?','Mình chờ thêm chút nữa đi.'],'ap']]},
+  talk:[[['Arona/Arona_Work_WatchPot_Talk_1','NP0035/NP0035_Work_WatchPot_Talk_1'],['Bao giờ mầm mới nhú nhỉ?',['Cùng chờ thêm một chút nữa.']],'ap']]},
  // night scene 1 with Arona peeking at Plana (Idle_11): same room, its own lines (index = SCN.Plana.n)
- {in:[[['Arona/Arona_Work_PlanaSitPeek_In_1_1','NP0035/NP0035_Work_PlanaSitPeek_In_1_2'],['Nhìn chằm chằm~','Hừm…'],'ap']],
+ {in:[[['Arona/Arona_Work_PlanaSitPeek_In_1_1','NP0035/NP0035_Work_PlanaSitPeek_In_1_2'],[['Nhìn chằm chằm nè~'],'Hừm…'],'ap']],
   exit:[[['NP0035/NP0035_Work_PlanaSitPeek_Exit_1'],['A.'],'p']],
-  talk:[[['NP0035/NP0035_Work_PlanaSitPeek_Talk_1'],['Plana cảm thấy có ánh mắt đang nhìn mình.'],'p'],[['NP0035/NP0035_Work_PlanaSitPeek_Talk_2'],['Plana gặp rắc rối rồi.'],'p']]}];
+  talk:[[['NP0035/NP0035_Work_PlanaSitPeek_Talk_1'],['Phát hiện ánh mắt đang nhìn Plana.'],'p'],[['NP0035/NP0035_Work_PlanaSitPeek_Talk_2'],['…Tình huống khó xử lý.'],'p']]}];
 // ONE scheduler for every Live2D camera (7 rigs + 2 room scenes). Before: each one had its own resize + hashchange listener,
 // ~20 handlers firing on every rotate / screen change, hidden rigs included. Now: any number of requests in a frame = one run,
 // and only rigs whose screen is showing are refit (a hidden one is refit the moment its screen opens).
@@ -5241,144 +5241,144 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  return {say,on,act,audio};
 }
 stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',
- // pronouns (owner 06/12): a student says "em" and calls Sensei "thầy"; "tôi" is kept only for characters hostile / cold to Sensei.
+ // pronouns (viet1, owner 16/12): tiered by role - Rin/Aoi say "em" and call Sensei "thầy"; Ayumu/Sora/Momoka say "em"/"Sensei"; Arona/Plana use their names.
  // Rin stays formal and strict through the wording (xin, báo cáo, biên bản), not through "tôi"
- login:'Thầy, em là Nanagami Rin, Trưởng ban Hành chính Hội Học sinh Liên bang. Em xin báo cáo lịch Total Assault và Grand Assault.',
+ login:'Thầy, em là Nanagami Rin, Chánh văn phòng Hội Học sinh Liên bang. Em xin báo cáo lịch Total Assault và Grand Assault.',
  // status lines come from the same schedule as the TA/GA cards
  status:()=>{const now=new Date(),out=[];
   MODES.forEach(([md,,lab])=>{const b=pick(md,now);if(!b)return;
    if(now<b.S)out.push(`${lab} ${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. Xin thầy chuẩn bị đội hình từ bây giờ.`);
-   else if(now<=b.E)out.push(`${lab} ${b.n} đang diễn ra, còn ${days(b.E-now)} ngày. Hội Học sinh Liên bang đề nghị thầy hoàn thành trước hạn.`);});
+   else if(now<=b.E)out.push(`${lab} ${b.n} đang diễn ra, còn ${days(b.E-now)} ngày. Xin thầy sắp xếp lượt đánh trước khi mùa kết thúc.`);});
   return out;},
- tips:['Cơ chế từng boss em đã tổng hợp ở mục Cơ chế boss. Xin thầy đọc kỹ các thẻ "Bắt buộc" trước khi xuất kích.',
-  'Thứ tự thẻ mở đầu nên thử ở chế độ luyện tập trước. Không tốn vé.',
-  'Đánh đúng hệ giáp thì sát thương gấp đôi. Đó là điều cơ bản, thưa thầy.'],
- touch:['…Thầy. Xin đừng chạm vào em khi em đang báo cáo.','Đây là hành vi không cần thiết. Em sẽ coi như chưa có chuyện gì.',
-  '…Thầy có việc gì cần em xử lý sao ạ?','Nếu thầy rảnh như vậy, em có thể gửi thêm hồ sơ.'],
- pat:['……Thầy. Em không phải học sinh cần được dỗ dành.','…Lần này em bỏ qua. Xin thầy quay lại với lịch raid.','Tóc em sẽ rối mất… Nhưng, em không phản đối.'],
- poke:[['Thầy. Chọc má Trưởng ban Hành chính không có trong quy trình nào cả.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin dừng lại. Em đang làm việc.','annoyed']],
+ tips:['Cơ chế từng boss em đã tổng hợp ở mục Cơ chế boss. Xin thầy đọc kỹ các mục "Bắt buộc" trước khi xuất kích.',
+  'Thầy nên thử thứ tự thẻ mở đầu ở chế độ luyện tập trước. Chế độ này không tốn vé.',
+  'Đạn khắc hệ giáp của boss sẽ gây sát thương gấp đôi. Đó là nguyên tắc cơ bản, thưa thầy.'],
+ touch:['…Thầy. Xin đừng chạm vào em khi em đang báo cáo.','Việc này không cần thiết. Em sẽ coi như chưa có chuyện gì xảy ra.',
+  '…Thầy có việc gì cần em xử lý sao ạ?','Nếu thầy còn thời gian rảnh, em có thể chuyển thêm hồ sơ sang Schale.'],
+ pat:['……Thầy. Em không cần được dỗ dành như trẻ con.','…Lần này em bỏ qua. Xin thầy quay lại với lịch raid.','Tóc em sẽ rối mất… Nhưng em không phản đối.'],
+ poke:[['Thầy. Chọc má Chánh văn phòng không nằm trong bất kỳ quy trình nào.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin thầy dừng lại. Em đang làm việc.','annoyed']],
  pinch:[['Th-thầy… xin buông ra. Như vậy rất mất thể diện.','shy'],['…Em sẽ ghi việc này vào biên bản.','annoyed'],['Má em không phải đồ chơi đâu, thầy.','annoyed']],
- vo:['Chúng ta bắt đầu thôi.','Những tình huống như thế này lúc nào cũng khó mà chấp nhận được.','Không còn nhiều cách nữa. Schale là lựa chọn duy nhất còn lại.',
-  'Em biết mình đã làm phiền thầy rất nhiều.','…Thầy đang làm việc chăm chỉ.','Quan sát cách thầy làm việc giúp em học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
+ vo:['Chúng ta bắt đầu thôi, thầy.','Những tình huống như thế này lúc nào cũng khó mà chấp nhận được.','Không còn lựa chọn nào khác. Chỉ có thể trông cậy vào Schale.',
+  'Em biết mình đã làm phiền thầy rất nhiều.','…Thầy làm việc chăm chỉ thật.','Quan sát cách thầy làm việc giúp em học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
  vm:['calm','annoyed','calm','shy','happy','happy'],
- in:['Em đã đợi thầy.','Thầy biết điều gì khiến em vui không? Là Schale lo liệu giúp các vấn đề của Kivotos.'],id:[2500,3500],
+ in:['Em đã đợi thầy.','Thầy có biết điều gì khiến em yên tâm không? Là việc Schale đứng ra giải quyết các vấn đề của Kivotos.'],id:[2500,3500],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Rin_RaidLobby_In_${n}.ogg`,talkFile:n=>`Rin_RaidLobby_Talk_${n}.ogg`});
 // Aoi (GSC Finance Office chief, runs Schale's financial statement in the game): reports from the live Eligma plan
 stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',lookA:false,
- // same pronoun rule as Rin: "em" + "thầy" (owner 06/12)
- login:'Thầy, em là Oki Aoi, Trưởng phòng Tài chính Hội Học sinh Liên bang. Hôm nay em phụ trách quyết toán Eligma của Schale.',
+ // same pronoun tier as Rin: "em" + "thầy" (viet1)
+ login:'Thầy, em là Oki Aoi, Trưởng phòng Tài chính Hội Học sinh Liên bang. Hôm nay em phụ trách đối chiếu kế hoạch Eligma của thầy.',
  status:()=>{const e=Math.max(0,+eliIn.value||0),p=planFor(e),ok=p.rows.filter(r=>r.st==='ok'),sh=p.rows.find(r=>r.st==='short');
-  const out=[`Số dư hiện tại: ${fmt(e)} Eligma. Theo kế hoạch, thầy nâng được ${ok.length} bước và còn dư ${fmt(p.left)}.`];
-  if(ok[0])out.push(`Khoản chi ưu tiên: ${ok[0].n} lên UE ${ok[0].t}★, tối đa ${fmt(ok[0].cost)} Eligma. Lý do: ${ok[0].why}.`);
-  if(sh)out.push(`${sh.n} lên UE ${sh.t}★ còn thiếu ${fmt(sh.short)} Eligma. Khoản này chưa được duyệt.`);
+  const out=[`Số dư hiện tại: ${fmt(e)} Eligma. Theo kế hoạch, thầy có thể thực hiện ${ok.length} bước nâng UE và còn dư ${fmt(p.left)} Eligma.`];
+  if(ok[0])out.push(`Khoản chi ưu tiên: ${ok[0].n} lên UE ${ok[0].t}★, chi phí tối đa ${fmt(ok[0].cost)} Eligma. Lý do: ${ok[0].why}.`);
+  if(sh)out.push(`${sh.n} lên UE ${sh.t}★ còn thiếu ${fmt(sh.short)} Eligma. Khoản này chưa thể duyệt.`);
   return out;},
- tips:['Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE. Đề xuất chi cho các em ấy sẽ bị bác.',
-  'Mỗi mốc UE nên gắn với một trận raid cụ thể. Chi trước lịch raid mới là chi đúng hạn.',
+ tips:['Buffer Special như Ibuki (Swimsuit), Ako, Himari thường không cần ưu tiên UE. Đề xuất chi cho họ sẽ bị em bác.',
+  'Mỗi mốc UE nên gắn với một mùa raid cụ thể. Chi trước mùa raid liên quan mới là chi đúng hạn.',
   'Thầy sửa số Eligma ở ô bên cạnh, em sẽ đối chiếu lại kế hoạch ngay.',
   'Eligma không tự sinh ra. Xin thầy đừng chi vượt dự toán.'],
  touch:['…Thầy. Em đang đối chiếu sổ sách.','Hành động này không có trong ngân sách đâu, thầy.',
   'Nếu thầy rảnh, em có thể gửi thêm bảng quyết toán.','…Xin thầy tập trung vào công việc.'],
- pat:['…Thầy. Em đâu phải trẻ con mà cần được xoa đầu.','Ư… tóc em rối mất. …Nhưng thôi, để vậy một chút cũng được.','…Khoản này em sẽ không ghi vào sổ.'],
- poke:[['Thầy. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin dừng lại. Em đang tính số dư.','annoyed']],
- pinch:[['Th-thầy… buông ra. Như vậy rất mất thể diện.','shy'],['…Em sẽ ghi việc này vào biên bản quyết toán.','annoyed'],['Má em không co giãn như ngân sách đâu, thầy.','annoyed']],
- vo:['Hửm? Có chuyện gì vậy? Nếu có vấn đề gì, thầy cứ nói với em. Em ở đây để hỗ trợ thầy.','Đừng xa cách như vậy chứ. …Em cũng biết tổn thương đấy.',
-  'Này… em ổn mà. Thầy nên kiểm tra chỗ kia thì hơn.','Ừm… em ổn.','Thầy tập trung giúp em được không? Không, không phải vào em… vào công việc ấy.'],vd:[1000,1000,1000,1000,1000],
+ pat:['…Thầy. Em không phải trẻ con cần được xoa đầu.','Ư… tóc em rối mất. …Nhưng thôi, để vậy một chút cũng được.','…Khoản này em sẽ không ghi vào sổ.'],
+ poke:[['Thầy. Chọc má Trưởng phòng Tài chính không phải khoản chi hợp lệ.','annoyed'],['…? Thầy vừa làm gì vậy?','surprised'],['Xin thầy dừng lại. Em đang tính số dư.','annoyed']],
+ pinch:[['Th-thầy… buông ra. Như vậy rất mất thể diện.','shy'],['…Em sẽ ghi việc này vào sổ quyết toán.','annoyed'],['Má em không co giãn như ngân sách đâu, thầy.','annoyed']],
+ vo:['Hửm? Có chuyện gì vậy? Nếu có vấn đề gì, thầy cứ nói với em. Em ở đây để hỗ trợ thầy.','Đừng lạnh nhạt với em như vậy chứ. …Em cũng biết tổn thương đấy.',
+  'Thầy à… em ổn. Thầy kiểm tra phía kia thì hơn.','Ừm… em ổn.','Thầy tập trung được không? Không, không phải vào em… vào công việc ấy.'],vd:[1000,1000,1000,1000,1000],
  vm:['surprised','shy','shy','shy','annoyed'],
- in:['Em đã đợi thầy. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Em rất mong được thấy thầy làm việc.'],id:[1500,1600],
+ in:['Em đã đợi thầy. Không còn thời gian để lãng phí đâu. Chúng ta bắt đầu ngay nhé?','Đây là nội dung công việc hôm nay. Em rất mong chờ phần thể hiện của thầy.'],id:[1500,1600],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0032_MiniEventLogin_${n}.ogg`,talkFile:n=>`NP0032_MiniEventLobby_${n}.ogg`});
 // Ayumu (GSC, the game's Tasks screen guide): timid, reads out what's left on the to-do list
 const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',lookA:false,
- login:'S-Sensei, em là Iwabitsu Ayumu, Hội Học sinh Liên bang. Hôm nay em phụ trách danh sách việc cần làm ở Schale ạ.',
+ login:'S-Sensei, em là Iwabitsu Ayumu, Trưởng phòng Điều phối Hội Học sinh Liên bang ạ. Danh sách việc cần làm của Sensei, em xin phụ trách ạ.',
  status:()=>{const m=tkGet(),left=taskList().filter(x=>!x.lock&&!m[x.id]);
-  return left.length?[`Còn ${left.length} việc chưa xong ạ. Việc tiếp theo là: ${left[0].t}.`,...left.slice(1,3).map(x=>`À… còn việc này nữa ạ: ${x.t}. ${x.s}`)]
-   :['Sensei xong hết việc rồi ạ! …Em cũng phải cố gắng được như Sensei mới được.'];},
- tips:['Việc hằng ngày tự làm mới lúc 0:00, Sensei không cần bỏ tích bằng tay đâu ạ.',
-  'Tích một bước UE là roster được cập nhật luôn… n-nên Sensei nhớ nâng trong game trước nhé.',
-  'Rin-senpai dặn là việc nào có hạn chót thì làm trước ạ.'],
- touch:['Ơ… S-Sensei cần gì ạ?','Em… em chỉ đang kiểm tra lại danh sách thôi ạ.','Xin lỗi, em hơi giật mình…','N-nếu Sensei rảnh thì… còn mấy việc chưa xong đó ạ.'],
- pat:['Ư… S-Sensei… em ngại lắm…','…Được Sensei khen thế này, em sẽ cố gắng hơn ạ.','Rin-senpai mà thấy thì… nhưng mà… thêm một chút nữa cũng được ạ.'],
- poke:[['Á! S-Sensei?','surprised'],['Má em… có dính gì sao ạ?','surprised'],['Đ-đừng trêu em mà…','shy']],
- pinch:[['S-Sensei… không đau đâu, nhưng mà ngại lắm ạ…','shy'],['Ư… em đâu phải bánh mochi…','annoyed'],['Em… em sẽ không mách Rin-senpai đâu ạ…','shy']],
- vo:['Em mong mình cũng tích lũy được kinh nghiệm như Sensei.','Haa… em thật sự làm được không đây?','C-còn thiếu thông tin gì không ạ?','Nhiều việc quá…',
-  'Haa… Rin-senpai giỏi mấy việc này thật. Chị ấy tuyệt quá.'],vd:[1000,1000,1000,1000,1000],
+  return left.length?[`Sensei còn ${left.length} việc chưa xong ạ. Việc tiếp theo là: ${left[0].t}.`,...left.slice(1,3).map(x=>`À… còn việc này nữa ạ: ${x.t}. ${x.s}`)]
+   :['Sensei xong hết việc rồi ạ! …Em cũng phải cố để làm việc giỏi như Sensei mới được ạ.'];},
+ tips:['Việc hằng ngày sẽ tự đặt lại lúc 0:00, Sensei không cần bỏ tích bằng tay đâu ạ.',
+  'Khi Sensei tích một bước UE, roster sẽ cập nhật ngay… nên Sensei nhớ nâng trong game trước nhé ạ.',
+  'Rin-senpai dặn việc nào có hạn chót thì làm trước ạ.'],
+ touch:['Ơ… S-Sensei cần gì ạ?','Em… em chỉ đang kiểm tra lại danh sách thôi ạ.','Xin lỗi ạ, em hơi giật mình…','N-nếu Sensei có thời gian thì… vẫn còn mấy việc chưa xong ạ.'],
+ pat:['Ư… S-Sensei… em ngại lắm…','…Được Sensei xoa đầu thế này, em sẽ cố gắng hơn ạ.','Rin-senpai mà thấy thì… nhưng mà… thêm một chút nữa cũng được ạ.'],
+ poke:[['Á! S-Sensei?','surprised'],['Má em… có dính gì sao ạ?','surprised'],['Đ-đừng trêu em mà, Sensei…','shy']],
+ pinch:[['S-Sensei… đừng kéo nữa mà… em ngại lắm ạ…','shy'],['Ư… em đâu phải bánh mochi…','annoyed'],['Em… em sẽ không báo Rin-senpai đâu ạ…','shy']],
+ vo:['Em cũng phải làm việc thành thạo như Sensei mới được ạ…','Haa… không biết em có làm tốt được không nữa…','Ơ… không biết có thông tin nào bị thiếu sót không ạ?','Nhiều việc quá ạ…',
+  'Phù… Rin-senpai xử lý cả những việc thế này cũng thoăn thoắt thật ạ. Chị ấy giỏi quá…'],vd:[1000,1000,1000,1000,1000],
  vm:['happy','shy','shy','annoyed','happy'],
- in:['Đây là những việc Sensei cần hoàn thành ạ.','Những việc này đang chờ Sensei đó… Chúc Sensei may mắn.'],id:[500,2800],
+ in:['Đây là những việc đang chờ xử lý ạ… Mong Sensei giúp em ạ.','Đây là những việc cần Sensei giải quyết giúp ạ.'],id:[500,2800],
  start:k=>`Start01_Idle_0${k+1}`,inFile:n=>`NP0013_Mission_Login_${n}.ogg`,talkFile:n=>`NP0013_Mission_${n}.ogg`});
 // ticking a task: Ayumu plays the game's reward reaction, Get_0N animation with its own voice NP0013_Mission_Get_N.ogg (same N so the
 // mouth matches). Last task done = Complete_0N + Mission_Daycomplete_N.ogg (that file is optional: if it isn't there, only the animation plays).
 // the 4 Get lines play in turn (1 → 2 → 3 → 4 → 1…), not at random, so every tick sounds different;
 // "Hoàn thành tất cả" (the game's Claim All) and the last task use Complete_0N + Mission_Daycomplete_N, also in turn
 let AYG=0,AYC=0;
+const AY_GET=['Giỏi quá… Sensei giải quyết cả việc này rồi ạ?','Đã xong rồi sao…?! Giỏi, giỏi quá…!','Giỏi, Sensei giỏi thật đấy ạ. Việc này mà xử lý dễ dàng thế này…','K-khoan đã ạ?! Đơn giản vậy sao?! Giỏi, giỏi quá ạ.'];
+const AY_DONE=['Hôm nay vậy là xong hết rồi ạ. Sensei vất vả rồi…!','Haa… các việc gấp đã tạm ổn rồi ạ. Vậy hẹn Sensei ngày mai…!'];
 window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().filter(y=>!y.lock&&!m[y.id]).length;
- const pick1=a=>a[Math.random()*a.length|0];
- if(kind!=='undo'){if(kind==='all'||!left){const n=AYC%2+1;AYC++;AY.act(`Complete_0${n}`);AY.audio(`NP0013_Mission_Daycomplete_${n}.ogg`);}
-  else{const n=AYG%4+1;AYG++;AY.act(`Get_0${n}`);AY.audio(`NP0013_Mission_Get_${n}.ogg`);}}
- AY.say(kind==='undo'?`Em bỏ dấu tích "${x.t}" rồi ạ.`
-  :!left?'X-xong hết rồi ạ! Sensei giỏi quá… em sẽ báo lại với Rin-senpai.'
-  :kind==='all'?`Em đánh dấu xong ${x.length} việc rồi ạ. Còn ${left} việc nữa thôi.`
-  :/^(bounty|comm)-/.test(x.id)?pick1([`Việc Momoka-senpai giao xong rồi ạ… chắc chị ấy lại đi ăn snack. Còn ${left} việc.`,`Em báo lại với Momoka-senpai rồi ạ. Còn ${left} việc nữa.`])
-  :pick1([`Đã xong: ${x.t}. Còn ${left} việc nữa ạ.`,`Em ghi lại rồi ạ! Còn ${left} việc.`,`Sensei nhanh quá… còn ${left} việc thôi ạ.`]));};
+ let line=kind==='undo'?`Dạ, em đã ghi nhận việc bỏ tích "${x.t}" rồi ạ.`:'';
+ if(kind!=='undo'){if(kind==='all'||!left){const n=AYC%2+1;AYC++;AY.act(`Complete_0${n}`);AY.audio(`NP0013_Mission_Daycomplete_${n}.ogg`);
+   line=AY_DONE[n-1]+(left?` Còn ${left} việc nữa ạ.`:'');}
+  else{const n=AYG%4+1;AYG++;AY.act(`Get_0${n}`);AY.audio(`NP0013_Mission_Get_${n}.ogg`);
+   line=AY_GET[n-1]+(/^(bounty|comm)-/.test(x.id)?` Việc Momoka-chan giao xong rồi ạ… còn ${left} việc nữa ạ.`:` Còn ${left} việc nữa ạ.`);}}
+ AY.say(line);};
 // Banner: Sora at the Angel 24 counter, sells the next banner from the live schedule
 stageTalk({sc:'.screen[data-cast="banner"]',cast:'banner',ch:'Sora',lookA:false,
- login:'H-hoan nghênh quý khách! …À, Sensei! Em là Sora, nhân viên Angel 24. Hôm nay em giới thiệu banner giúp Sensei ạ.',
+ login:'H-hoan nghênh quý khách! …À, Sensei! Em là Sora, nhân viên Angel 24. Hôm nay em sẽ giới thiệu banner cho Sensei ạ.',
  status:()=>{const now=new Date(),out=[],cb=BAN[curBan(now)],live=!!cb&&cb.S<=now&&now<=cb.E;
-  if(cb)out.push(live?`Banner đang tuyển dụng: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày để chiêu mộ các em ấy về Schale ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)}: ${cb.st.map(s=>s[0]).join(', ')}.`);
+  if(cb)out.push(live?`Banner đang tuyển dụng: ${cb.st.map(s=>s[0]).join(', ')}. Còn ${days(cb.E-now)} ngày để chiêu mộ các em ấy về Schale ạ.`:`Banner kế tiếp mở ngày ${dshort(cb.S)} ạ: ${cb.st.map(s=>s[0]).join(', ')}.`);
   const nb=BAN.flatMap(x=>x.E>=now?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x]):[])[0];
-  out.push(nb?`Món em khuyên mua: ${nb[0]}, mở ngày ${dshort(nb[1].S)}. Sensei để dành pyroxene từ giờ nhé ạ.`:'Hiện chưa có học sinh nào đáng quay, Sensei cứ để dành pyroxene ạ.');
-  out.push('Mốc chắc chắn có học sinh là 200 lượt, tức 24.000 pyroxene. Mua sỉ… à không, quay một lèo là lời nhất ạ!');
+  out.push(nb?`Học sinh em khuyên Sensei chiêu mộ: ${nb[0]}, mở ngày ${dshort(nb[1].S)}. Sensei để dành Pyroxene từ giờ nhé ạ.`:'Hiện chưa có học sinh nào em khuyên chiêu mộ, Sensei cứ để dành Pyroxene ạ.');
+  out.push('Mốc spark là 200 lượt, tức 24.000 Pyroxene, chắc chắn nhận học sinh đang tuyển dụng ạ.');
   return out;},
- tips:['Cửa hàng mở 24/7, nhưng banner thì có hạn đó Sensei.','Học sinh nào Sensei đã có sẵn, em không giới thiệu lại đâu ạ.',
+ tips:['Cửa hàng mở 24/7, nhưng banner thì có hạn đó Sensei ạ.','Học sinh Sensei đã có rồi thì em không khuyên chiêu mộ lại đâu ạ.',
   'Banner Global là dự đoán theo lịch JP, có thể bị gộp hoặc rút ngắn ạ.'],
- touch:['Ơ… Sensei cần mua gì ạ?','S-Sensei nhìn em chằm chằm vậy… em bồn chồn quá…','Hôm nay có khuyến mãi đó ạ!','…Em đang trực quầy mà Sensei.'],
- pat:['Á… S-Sensei… đầu em không phải hàng trưng bày đâu…','…Ehehe, được xoa đầu cũng thích ạ.','Trán! Sensei đừng đụng vào trán em nha!'],
- poke:[['Á! Sensei?','surprised'],['Má em không có mã vạch đâu ạ…','annoyed'],['Đ-đừng chọc nữa, khách nhìn kìa…','shy']],
- pinch:[['Ư… S-Sensei, em không phải bánh mochi trong tủ lạnh đâu…','shy'],['Buông ra đi mà… em còn phải tính tiền…','annoyed'],['Hu… má em dài ra mất…','shy']],
+ touch:['Ơ… Sensei cần mua gì ạ?','S-Sensei… em có làm sai gì không ạ?','Hôm nay Sensei muốn xem banner nào ạ?','…Em đang trực quầy mà Sensei.'],
+ pat:['Á… S-Sensei… xin đừng xoa đầu em ạ…','Ư… S-Sensei, em… em chóng mặt quá ạ…','T-trán! Xin Sensei đừng đụng vào trán em ạ!'],
+ poke:[['Á! Sensei?','surprised'],['Má em không có mã vạch đâu ạ…','annoyed'],['Đ-đừng chọc nữa ạ… em ngại lắm…','shy']],
+ pinch:[['Ư… S-Sensei, em không phải bánh mochi trong tủ lạnh đâu…','shy'],['X-xin buông ra ạ… em còn phải trực quầy…','annoyed'],['Hu… má em dài ra mất…','shy']],
  // the wallpaper's own subtitles, in order of the Talk_0N animation (its playlist runs 7-2-3-4-1-5-6)
- vo:['N-này! Coi chừng cái trán!','Chuẩn bị trước nhiệm vụ thì chẳng thiệt gì đâu ạ!','Thế nên… mua sỉ mới khôn đó! Mua ở đây là lời ngay!',
-  'S-Sensei nhìn em chằm chằm… làm em bồn chồn quá…','Thẻ tín dụng… em xem thử được không ạ?','N-nhưng mà… giá ở cửa hàng em CẠNH TRANH lắm đó.','Tụi em mở cửa 24/7. Ngày hay đêm Sensei cứ ghé nhé.'],
+ vo:['Á! X-xin đừng chạm vào trán em ạ!','Nhiệm vụ thì… em nghĩ chuẩn bị thật kỹ vẫn hơn ạ!','Thế nên… mua nhiều mới hời đó ạ! Mua ở cửa hàng em là lời ngay!',
+  'Ưm… Sensei cứ nhìn chằm chằm vậy thì em khó xử lắm…!','Thẻ người lớn… em xem thử được không ạ?','N-nhưng mà… giá ở cửa hàng em hợp lý lắm đó ạ.','24 giờ luôn ạ! Sensei ghé lúc nào cũng được, vì đây là cửa hàng tiện lợi mà!'],
  vd:[500,500,500,500,500,500,500],vm:['surprised','happy','happy','shy','happy','shy','happy'],
- in:['Chán quá… Ơ-Ơ! Sensei tới từ lúc nào vậy?','C-c-chào mừng quý khách! …Sensei!'],id:[500,1000],
+ in:['Chán quá… Ơ-ơ! Sensei tới từ lúc nào vậy ạ?','C-c-chào mừng quý khách! …Sensei!'],id:[500,1000],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Sora_Shop_In_${[2,1][n-1]}.ogg`,talkFile:n=>`Sora_Shop_Talk_${n}.ogg`});
 // PvP: Momoka (GSC, lazy, hands Sensei the daily Bounty / Commissions): nags about today's tickets from the to-do list
 stageTalk({sc:'.screen[data-cast="pvp"]',cast:'pvp',ch:'Momoka',
- login:'Ồ, Sensei tới rồi à. Em là Yuraki Momoka, phòng Giao thông Hội Học sinh Liên bang. Việc hằng ngày em giao sẵn rồi đó~',
+ login:'Ồ, Sensei tới rồi à. Em là Yuraki Momoka, Trưởng phòng Giao thông Hội Học sinh Liên bang. Việc hằng ngày em giao sẵn rồi đó~',
  status:()=>{const m=tkGet(),d=vnDay(),L=[['pvp','5 vé Tactical Challenge'],['bounty','vé Truy nã tội phạm'],['comm','vé Ủy thác đặc biệt']].filter(([k])=>!m[k+'-'+d]);
   const h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh',hour:'numeric',hour12:false});
   return L.length?[`Hôm nay Sensei còn: ${L.map(x=>x[1]).join(', ')}. Làm xong thì nhớ tích ở màn Nhiệm vụ nha.`,
-   ...(!m['pvp-'+d]&&h<12?[`Còn ${12-h} tiếng nữa là phát thưởng hạng PvP lúc 12:00. Đánh lẹ đi Sensei, em còn đi ăn trưa~`]:[])]
+   ...(!m['pvp-'+d]&&h<12?['Sắp phát thưởng hạng PvP lúc 12:00 rồi. Đánh lẹ đi Sensei, em còn đi ăn trưa~']:[])]
    :['Xong hết việc hôm nay rồi á? …Vậy em giao thêm việc nhé. Đùa thôi, em đi ăn snack đây~'];},
  tips:['Bảng meta bên cạnh là tổng kết mùa của JP. Global đang chạy đúng luật mùa đó đấy.','Đội phòng thủ cũng quan trọng nha. Đừng để người ta đánh lén lúc ngủ.',
-  'Có ai thấy gói snack trứng cá tuyết của em không…?'],
- touch:['Hửm? Có chuyện gì vậy?','Đang giờ nghỉ của em mà Sensei~','Muốn xin snack thì quên đi nhé.','Sensei với Rin đúng là bận rộn ghê.'],
- pat:['Ê ê! Đừng đụng sừng em! Nhạy cảm lắm đó!','…Hừm, xoa đầu thì được. Né cái sừng ra là được.','Sensei tưởng em là con nít hả?'],
+  'Có ai thấy gói snack vị trứng cá minh thái của em không…?'],
+ touch:['Hửm? Sensei cần gì à?','Đang giờ nghỉ của em mà Sensei~','Muốn xin snack thì quên đi nhé.','Sensei với Rin-senpai đúng là bận rộn ghê.'],
+ pat:['Ê ê! Đừng đụng sừng em! Nhạy cảm lắm đó!','…Hừm, xoa nhẹ thôi. Đụng vào sừng là em giận đó.','Sensei tưởng em là con nít hả?'],
  poke:[['Ơ? Chọc má em làm gì?','surprised'],['…Sensei rảnh quá ha.','annoyed'],['Chọc nữa là em mách Rin-senpai đó.','annoyed']],
- pinch:[['Ư-ư! Buông ra, em đang nhai snack mà!','annoyed'],['Má em đâu phải bánh gạo…','annoyed'],['Được rồi được rồi, em làm việc đây… buông ra đi~','shy']],
+ pinch:[['Ư-ư! Buông ra, em đang nhai snack mà!','annoyed'],['Má em đâu phải bánh gạo…','annoyed'],['Được rồi được rồi, em giao việc tiếp đây… buông ra đi~','shy']],
  // the wallpaper's own subtitles for Talk_01..07, translated
- vo:['Hửm? Có chuyện gì vậy?','Không có bánh trứng cá tuyết cho Sensei đâu! Đừng có năn nỉ!','Đừng đụng sừng em! Nhạy cảm lắm đó!','Sensei với Rin đúng là bận rộn ghê.',
-  'Sao? Sensei tưởng em chỉ là con nít… đúng không?','Cảm ơn đã xử lý mấy việc này nha. Đây, thêm việc cho Sensei nè.','Hahaha! Phải ngốc lắm mới vì học sinh mà làm tới mức đó.'],
+ vo:['Hửm? Có chuyện gì vậy?','Sensei nhìn vậy cũng vô ích thôi. Snack trứng cá minh thái này em không cho đâu.','Đừng đụng sừng em! Nhạy cảm lắm đó!','Rin-senpai với Sensei trông bận rộn ghê.',
+  'Gì? Vừa rồi Sensei nghĩ “đứa nhóc này” chứ gì?','Sensei hiểu nhanh nên đỡ cho em ghê. Nhiệm vụ lần này cũng nhờ Sensei nha.','Hahaha! Vì học sinh mà làm mọi thứ, Sensei cũng ngốc thật đó.'],
  vd:[500,500,500,500,500,500,500],vm:['surprised','annoyed','shy','calm','annoyed','happy','happy'],
- in:['Chào mừng, Sensei.','Haha. Em đợi Sensei nãy giờ đó.'],id:[5000,5800],
+ in:['Tới rồi à, Sensei.','Hì hì, em chờ Sensei đó nha.'],id:[5000,5800],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Momoka_WeekDungeon_In_${n}.ogg`,talkFile:n=>`Momoka_WeekDungeon_Talk_${n}.ogg`});
 // FRR: Plana (the mode's in-game guide) reads the current season from the FRR schedule. Same rig as the lobby night shift (NP0035_spr);
 // uses the downloaded MultiFloorRaid_* voice lines with numbered facial expressions (02, 03, 09) via introSeq / seq.
 stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
- login:'Xác thực hoàn tất. Chào mừng Sensei. Giới hạn đã được gỡ bỏ. Plana sẽ hướng dẫn Final Restriction Release.',
+ login:'Chào mừng Sensei đến Final Restriction Release. Plana sẽ hướng dẫn.',
  status:()=>{const now=new Date(),b=pick('FRR',now,FRR);if(!b)return ['Chưa có dữ liệu mùa Final Restriction Release. Plana sẽ cập nhật sau.'];
   const ar=AR[b.a],tip=ar?`Giáp ${ar[1].replace('Giáp ','')}, Sensei nên mang đạn ${ar[3]}.`:'';
-  return now<b.S?[`${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. ${tip}`,'Đây là lịch dự đoán theo JP. Ngày thật có thể lệch.']
+  return now<b.S?[`${b.n} sẽ mở sau ${days(b.S-now)} ngày, vào ngày ${dshort(b.S)}. ${tip}`,'Đây là lịch dự đoán theo JP. Ngày mở thật có thể lệch.']
    :[`${b.n} đang mở, còn ${days(b.E-now)} ngày. ${tip}`,'Đội có 10 người: 6 Striker và 4 Special. Xin Sensei kiểm tra đội hình.'];},
- tips:['Mỗi học sinh chỉ vào được một đội và một trận. Xin Sensei phân bổ cẩn thận.','Chế độ này không tốn AP. Sensei có thể đánh lại nhiều lần.',
-  'Từ khu 3, boss đổi hệ tấn công. Plana khuyên Sensei đọc kỹ luật ở bảng bên cạnh.',
-  'Có thể mượn một học sinh từ bạn bè. Thông tin này đã được xác nhận.'],
+ tips:['Mỗi học sinh chỉ được vào một đội và một trận. Xin Sensei phân bổ cẩn thận.','Chế độ này không tốn AP. Sensei có thể đánh lại nhiều lần.',
+  'Từ khu 3, boss đổi hệ tấn công. Xin Sensei đọc kỹ luật ở bảng bên cạnh.',
+  'Sensei có thể mượn một học sinh từ bạn bè. Thông tin này đã được xác nhận.'],
  touch:['…Sensei. Plana đang làm việc.','Đã ghi nhận. Sensei có cần gì không?','Khó hiểu. Hành động này không có trong hướng dẫn.','…Plana vẫn ở đây, Sensei.'],
  pat:['…Đã xác nhận. Cảm giác này… không tệ.','Plana không hiểu lý do. Nhưng Sensei có thể tiếp tục.','…Nhiệt độ đầu tăng nhẹ. Không có vấn đề gì.'],
- poke:[['Khó hiểu. Xin đừng chọc Plana.','annoyed'],['…? Phát hiện tác động không rõ nguồn gốc.','surprised'],['Làm vậy sẽ gây hư hại, Sensei.','annoyed']],
+ poke:[['Hỗn loạn. Xin đừng chọc Plana.','annoyed'],['…? Phát hiện tác động từ Sensei.','surprised'],['Làm vậy Plana sẽ gặp trục trặc, Sensei.','annoyed']],
  pinch:[['S-Sensei… Plana yêu cầu dừng lại.','shy'],['…Má Plana không phải đối tượng thử nghiệm.','annoyed'],['Lỗi… Plana không xử lý được tình huống này.','shy']],
  introSeq:[['NP0035/NP0035_MultiFloorRaid_Enter_1_1.ogg.mp3','Xác thực hoàn tất.','02'],
-  ['NP0035/NP0035_MultiFloorRaid_Enter_1_2.ogg.mp3','Chào mừng, Sensei.','03']],
- seq:[['NP0035/NP0035_MultiFloorRaid_Idle_2.ogg.mp3','Đang chờ lệnh. Xin Sensei ra chỉ thị.','02'],
-  ['NP0035/NP0035_MultiFloorRaid_Idle_3.ogg.mp3','Hiện tại Plana đang bất khả chiến bại, mạnh gấp đôi bình thường đấy ạ.','09'],
-  ['NP0035/NP0035_MultiFloorRaid_Idle_4.ogg.mp3','Plana sẽ hợp lực cùng Senpai Arona để hỗ trợ Sensei.','03']],
+  ['NP0035/NP0035_MultiFloorRaid_Enter_1_2.ogg.mp3','Chào mừng Sensei.','03']],
+ seq:[['NP0035/NP0035_MultiFloorRaid_Idle_2.ogg.mp3','Đang chờ lệnh. Xin Sensei ra lệnh.','02'],
+  ['NP0035/NP0035_MultiFloorRaid_Idle_3.ogg.mp3','Hiện tại Plana vô địch. Mạnh gấp đôi bình thường.','09'],
+  ['NP0035/NP0035_MultiFloorRaid_Idle_4.ogg.mp3','Plana sẽ cùng Arona-senpai hỗ trợ Sensei.','03']],
  vo:[],vd:[],vm:[],in:[],id:[],start:()=>'',inFile:()=>'',talkFile:()=>''});
 // "?" next to the screen title: short how-to for whichever screen is open (game: mechanic guide button)
 (function(){const btn=document.getElementById('tbHelp'),pop=document.getElementById('hpop'),T=document.getElementById('hpopT'),B=document.getElementById('hpopB');if(!btn||!pop)return;
