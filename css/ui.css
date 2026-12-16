@@ -2625,8 +2625,20 @@ html[data-theme=dark] .scn-warn{background:#3a2c12;color:#ffd38a}
 #mbx .nw-arrow{width:40px;height:40px}
 #mbx{gap:14px}
 /* new10: labels wider than the 52px column overlapped; widen columns, keep 40px icons */
-#mbx .mbx-b,#mbx .nw-ic{width:88px}
-#mbx{gap:8px}
+/* arrow4 (16/12/2026, Sensei): expand arrow sits 4px right of the mailbox icon, where Sensei
+   pointed, and the grey circle is half size (40px -> 20px). The mailbox column was 88px wide
+   for its label, leaving 48px of empty space that pushed the arrow to x=108; the column is now
+   exactly the 40px icon (label centres under it, wider than the column, overflowing evenly)
+   and the cluster gap is 4px, so the arrow lands at x=56, centre x=66, same centre height as
+   before (margin-top 14px). Visual circle 20px, touch target stays 44px via ::after
+   (DESIGN §6: target separate from display size). Changelog/Người mới columns stay 88px.
+   Replaces arrow1-arrow3, never pushed. */
+#mbx .mbx-b{width:40px}
+#mbx .nw-ic{width:88px}
+#mbx{gap:var(--s1)}
+#mbx .nw-arrow{position:relative;flex:none;width:20px;height:20px;margin-top:14px;padding:0;
+ display:grid;place-items:center;font-size:var(--fs-xs);line-height:1}
+#mbx .nw-arrow::after{content:"";position:absolute;inset:-12px;border-radius:50%}
 /* new11: Người mới background (stage tabs = shared tab track, BUTTONS & TABS block) */
 .screen[data-cast="new"]{background:#1e2b3e url(../BG/BG_CS_PR_06.webp) center/cover no-repeat fixed}
 /* fil10 (12/12/2026): student multi-select filters = SchaleDB round pills, one clean block.
@@ -2863,5 +2875,7 @@ body:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden;overscroll-behavio
    (top 70 - bar 58). */
 #mbx{position:fixed!important;top:70px!important;left:12px!important;right:auto!important;margin:0;z-index:90!important}
 #mbx .mbx-b img,#mbx .nw-ic img{align-self:flex-start}
-#mbx .nw-lab{transform:translateX(-24px)}
+/* arrow4: only the 88px Changelog/Người mới columns shift their label back under the icon;
+   the 40px mailbox column centres its label on its own */
+#mbx .nw-ic .nw-lab{transform:translateX(-24px)}
 body:not(:has(#home.on)) #mbx{display:none!important}
