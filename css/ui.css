@@ -2804,6 +2804,41 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 #apop .gc-pull:active,#apop .gc-skip:active{transform:skewX(var(--skw,-12deg)) scale(.96)}
 #apop .gc-pull:disabled,#apop .gc-skip:disabled{opacity:.5;cursor:default}
 #apop .gc-hint{min-height:20px;margin:0;font-size:var(--fs-sm);font-weight:700;color:var(--ink);text-align:center}
+/* gacha14: custom banner picker, one clean block; overlay inside the popup so the
+   popup ratio stays the gacha7 two-column / phone sheet ratio (DESIGN §19) */
+#apop .gacharow{position:relative}
+#apop .gc-custom{border-style:dashed}
+/* avatar carries data-stu (opens student popup); inside picker/custom pill it must not */
+#apop .gc-picker .av-s,#apop .gc-custom .av-s{pointer-events:none}
+#apop .gc-picker{position:absolute;inset:0;z-index:5;max-height:92dvh;display:flex;flex-direction:column;gap:var(--s2);
+ padding:var(--s3);border-radius:var(--r-md);color:var(--ink);
+ background:var(--lg-bg),var(--paper);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ box-shadow:inset 0 0 0 1px var(--line)}
+#apop .gc-picker[hidden]{display:none}
+#apop .gc-pick-head{display:flex;align-items:center;gap:var(--s2)}
+#apop .gc-pick-head b{font-size:var(--fs-lg);white-space:nowrap}
+#apop .gc-pick-head span{flex:1;font-size:var(--fs-sm);font-weight:700;color:var(--muted-on-glass)}
+#apop .gc-pick-x{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+ background:var(--btn-bg);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+#apop .gc-pick-q{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--r-pill);
+ background:var(--btn-bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700}
+#apop .gc-pick-grid{flex:1;min-height:0;overflow-y:auto;display:grid;gap:var(--s2);
+ grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;padding:2px}
+#apop .gc-pick{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:88px;
+ padding:8px 4px;border:1px solid var(--line);border-radius:var(--r-md);
+ background:var(--btn-bg);color:var(--ink);font:inherit;font-size:var(--fs-xs);font-weight:800;
+ text-align:center;cursor:pointer}
+#apop .gc-pick .av-s{width:48px;height:48px;margin:0;object-fit:cover;border-radius:50%;
+ background:var(--sky-soft);box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+#apop .gc-pick[aria-pressed="true"]{background:var(--btn-on);color:#fff;border-color:transparent}
+#apop .gc-pick-none{grid-column:1/-1;text-align:center;font-weight:700;color:var(--muted-on-glass)}
+#apop .gc-pick:focus-visible,#apop .gc-pick-x:focus-visible,#apop .gc-pick-q:focus-visible{
+ outline:2px solid var(--focus);outline-offset:2px}
+@media (min-width:901px){
+ #apop .gc-pick-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #apop .gc-pick{min-height:104px;font-size:var(--fs-sm)}
+ #apop .gc-pick .av-s{width:56px;height:56px}
+}
 @media (min-width:901px){
  /* gacha7: desktop popup grows SIDEWAYS, not taller (Sensei: widening by height forced
     mouse-wheel scrolling). Two columns: controls/meta/notes left, canvas right; the whole

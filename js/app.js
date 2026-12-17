@@ -1561,7 +1561,7 @@ function gcLoad(){
  const s=LS.get('ba_gacha',null)||{};
  const st={day:s.day||'',wallet:typeof s.wallet==='number'?s.wallet:24000,
   charge:s.charge&&typeof s.charge==='object'?s.charge:{},
-  total:s.total||0,total3:s.total3||0,seen:Array.isArray(s.seen)?s.seen:[],target:s.target||''};
+  total:s.total||0,total3:s.total3||0,seen:Array.isArray(s.seen)?s.seen:[],target:s.target||'',custom:s.custom||'',mode:s.mode==='custom'?'custom':'banner'};
  if(st.day!==gcDay()){st.day=gcDay();st.wallet=24000;}
  return st;
 }
@@ -1578,16 +1578,25 @@ function gcBanner(){
 function gcPop(from){
  const G=gcBanner();if(!G||!window.GACHA_POOL)return;
  const st=gcLoad();gcSave(st);
- let target=G.targets.find(t=>t.name===st.target)||G.targets[0];
+ let custom=st.custom?G.info(st.custom):null;
+ let target=(st.mode==='custom'&&custom&&custom.rar===3)?custom:(G.targets.find(t=>t.name===st.target)||G.targets[0]);
+ const isCustom=()=>st.mode==='custom'&&custom&&target.name===custom.name;
  const chOf=()=>st.charge[target.name]||{n:0,pity:false};
  const fn=n=>n.toLocaleString('vi-VN');
  apOpen(`<div class="gacharow">
   <div class="aph" style="--c:var(--sky)"><img class="apic" src="Icons/badge/rp-recruitment.png" alt=""><div>
-   <small>Gacha mô phỏng · ${G.live?'banner Global đang mở':'banner Global sắp mở'} ${dshort(G.b.S)} → ${dshort(G.b.E)}${G.fest?' · FEST':''}</small>
+   <small class="gc-sub">Gacha mô phỏng · ${G.live?'banner Global đang mở':'banner Global sắp mở'} ${dshort(G.b.S)} → ${dshort(G.b.E)}${G.fest?' · FEST':''}</small>
    <h4 id="apT">Thử mở phong bì tuyển dụng?</h4></div></div>
   <div class="gc-tgts" role="group" aria-label="Chọn học sinh đang tuyển dụng">
    <span class="gc-tgt-lab">Đang tuyển dụng:</span>
    ${G.targets.map(t=>`<button type="button" class="gc-tgt" data-gct="${t.name}" aria-pressed="${t.name===target.name}">${avImg(t.name,'av-s')}${t.name}</button>`).join('')}
+   <button type="button" class="gc-tgt gc-custom" aria-pressed="false" aria-haspopup="dialog"></button>
+  </div>
+  <div class="gc-picker" role="dialog" aria-label="Chọn học sinh cho banner tự chọn" hidden>
+   <div class="gc-pick-head"><b>Banner tự chọn</b><span>Tỉ lệ 3★ 3% như banner thường, em chọn là pickup 0,7%, pity 100/spark 200 như cũ.</span>
+    <button type="button" class="gc-pick-x" aria-label="Đóng chọn học sinh">×</button></div>
+   <input class="gc-pick-q" type="search" placeholder="Tìm tên học sinh 3★…" aria-label="Tìm tên học sinh">
+   <div class="gc-pick-grid"></div>
   </div>
   <div class="gc-meta" role="status"></div>
   <canvas class="gc-cv" width="430" height="560" tabindex="0" aria-label="Phong bì hồ sơ ứng tuyển: kéo ngang dưới nắp để cắt, giữ mép kéo nhẹ để nghiêng hé, vuốt mạnh để xem hồ sơ kế tiếp"></canvas>
@@ -1597,7 +1606,7 @@ function gcPop(from){
    <button type="button" class="gc-skip" disabled>Bỏ qua</button>
   </div>
   <p class="gc-hint" role="status"></p>
-  <p class="apnone">Mô phỏng giải trí, không liên quan tài khoản game. Tỉ lệ ${G.fest?'Fest: 3★ 6%':'1★ 78,5% · 2★ 18,5% · 3★ 3%'}, học sinh đang tuyển dụng 0,7%, suất thứ 10 của x10 bảo đảm từ 2★. Pity 100 bảo đảm 3★ với 50/50 ra em đang tuyển dụng, lượt 200 là spark: nhận thẳng em trong banner. Ví mô phỏng 24.000 Pyroxene, reset mỗi ngày; pool học sinh thường trực Global cập nhật ${window.GACHA_POOL.u.split('-').reverse().join('/')} (SchaleDB).</p>
+  <p class="apnone gc-note">Mô phỏng giải trí, không liên quan tài khoản game. Tỉ lệ ${G.fest?'Fest: 3★ 6%':'1★ 78,5% · 2★ 18,5% · 3★ 3%'}, học sinh đang tuyển dụng 0,7%, suất thứ 10 của x10 bảo đảm từ 2★. Pity 100 bảo đảm 3★ với 50/50 ra em đang tuyển dụng, lượt 200 là spark: nhận thẳng em trong banner. Ví mô phỏng 24.000 Pyroxene, reset mỗi ngày; pool học sinh thường trực Global cập nhật ${window.GACHA_POOL.u.split('-').reverse().join('/')} (SchaleDB).</p>
  </div>`,from);
  const root=document.querySelector('#apop .gacharow'),cv=root.querySelector('.gc-cv'),ctx=cv.getContext('2d');
  const metaEl=root.querySelector('.gc-meta'),hintEl=root.querySelector('.gc-hint'),skipBtn=root.querySelector('.gc-skip');
@@ -1625,8 +1634,19 @@ function gcPop(from){
   pullBtns.forEach(b=>b.disabled=!(stage==='idle'||stage==='summary'));
   skipBtn.disabled=!(stage==='cut'||stage==='stack');
   skipBtn.textContent=stage==='cut'?'Mở nhanh':stage==='stack'?'Xem hết':'Bỏ qua';
-  root.querySelectorAll('.gc-tgt').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.gct===target.name));
+  root.querySelectorAll('.gc-tgt[data-gct]').forEach(b=>{b.setAttribute('aria-pressed',String(!isCustom()&&b.dataset.gct===target.name));
    b.disabled=!(stage==='idle'||stage==='summary');});
+  const cb=root.querySelector('.gc-custom');
+  cb.innerHTML=(custom?avImg(custom.name,'av-s'):'')+'Banner tự chọn'+(custom?': '+custom.name:'');
+  cb.setAttribute('aria-pressed',String(isCustom()));
+  cb.disabled=!(stage==='idle'||stage==='summary');
+  root.querySelector('.gc-sub').textContent=isCustom()
+   ?'Gacha mô phỏng · banner tự chọn: '+target.name+' · 3★ 3%'
+   :'Gacha mô phỏng · '+(G.live?'banner Global đang mở':'banner Global sắp mở')+' '+dshort(G.b.S)+' → '+dshort(G.b.E)+(G.fest?' · FEST':'');
+  root.querySelector('.gc-note').textContent='Mô phỏng giải trí, không liên quan tài khoản game. Tỉ lệ '+
+   (isCustom()?'banner tự chọn: 1★ 78,5% · 2★ 18,5% · 3★ 3%':G.fest?'Fest: 3★ 6%':'1★ 78,5% · 2★ 18,5% · 3★ 3%')+
+   ', học sinh đang tuyển dụng 0,7%, suất thứ 10 của x10 bảo đảm từ 2★. Pity 100 bảo đảm 3★ với 50/50 ra em đang tuyển dụng, lượt 200 là spark: nhận thẳng em trong banner. Ví mô phỏng 24.000 Pyroxene, reset mỗi ngày; pool học sinh thường trực Global cập nhật '+
+   window.GACHA_POOL.u.split('-').reverse().join('/')+' (SchaleDB).';
  }
  const hint=t=>{hintEl.textContent=t;};
  const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1639,7 +1659,7 @@ function gcPop(from){
    else{stu=pick(poolBy(3).filter(x=>x.name!==target.name));ch.pity=true;
     lastNote='Pity 100: thua 50/50, ra '+stu.name+'. Lượt 200 spark nhận thẳng '+target.name+'.';}
   }else{
-   const r3=G.fest?6:3,r=Math.random()*100;
+   const r3=(!isCustom()&&G.fest)?6:3,r=Math.random()*100; /* gacha14: custom banner keeps the normal 3% */
    if(r<0.7)stu=target;
    else if(r<r3)stu=pick(poolBy(3).filter(x=>x.name!==target.name));
    else if(tenth||r<r3+18.5)stu=pick(poolBy(2));
@@ -1689,9 +1709,29 @@ function gcPop(from){
  skipBtn.addEventListener('click',()=>{if(stage==='cut'){cut=1;openBag();}else if(stage==='stack'){flying=null;toSummary();}});
  root.querySelectorAll('.gc-tgt').forEach(b=>b.addEventListener('click',()=>{
   if(stage!=='idle'&&stage!=='summary')return;
-  target=G.targets.find(t=>t.name===b.dataset.gct)||target;st.target=target.name;gcSave(st);meta();
+  target=G.targets.find(t=>t.name===b.dataset.gct)||target;st.target=target.name;st.mode='banner';gcSave(st);meta();
   hint('Đã chọn '+target.name+' là học sinh đang tuyển dụng. Pity/spark của em này được giữ riêng.');
  }));
+ /* gacha14: custom banner picker - every permanent 3-star in the pool */
+ const picker=root.querySelector('.gc-picker'),pickGrid=root.querySelector('.gc-pick-grid'),pickQ=root.querySelector('.gc-pick-q');
+ const pickList=window.GACHA_POOL.s.filter(r=>r[1]===3).map(r=>G.info(r[0])).sort((a,b)=>a.name.localeCompare(b.name));
+ function renderPick(){
+  const q=pickQ.value.trim().toLowerCase();
+  const list=pickList.filter(t=>!q||t.name.toLowerCase().includes(q));
+  pickGrid.innerHTML=list.length?list.map(t=>`<button type="button" class="gc-pick" data-gcp="${t.name}" aria-pressed="${custom&&t.name===custom.name}">${avImg(t.name,'av-s')}<span>${t.name}</span></button>`).join('')
+   :'<p class="gc-pick-none">Không tìm thấy học sinh nào khớp.</p>';
+  pickGrid.querySelectorAll('.gc-pick').forEach(b=>b.addEventListener('click',()=>{
+   custom=G.info(b.dataset.gcp);target=custom;st.custom=custom.name;st.mode='custom';gcSave(st);
+   picker.hidden=true;meta();
+   hint('Banner tự chọn: '+target.name+' là học sinh đang tuyển dụng. Tỉ lệ 3★ 3%, pity/spark giữ riêng cho em này.');
+  }));
+ }
+ root.querySelector('.gc-custom').addEventListener('click',()=>{
+  if(stage!=='idle'&&stage!=='summary')return;
+  picker.hidden=false;renderPick();pickQ.focus();
+ });
+ root.querySelector('.gc-pick-x').addEventListener('click',()=>{picker.hidden=true;});
+ pickQ.addEventListener('input',renderPick);
  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')advance(-1);if(e.key==='ArrowRight')advance(1);});
  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
  const cutMove=p=>{const prog=cutDir>0?(p.x-80)/270:(350-p.x)/270;
