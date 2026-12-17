@@ -2807,7 +2807,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 /* gacha14: custom banner picker, one clean block; overlay inside the popup so the
    popup ratio stays the gacha7 two-column / phone sheet ratio (DESIGN §19) */
 #apop .gacharow{position:relative}
-#apop .gc-custom{border-style:dashed}
+#apop .gc-custom{border-style:dashed;justify-content:center;padding:4px 14px} /* gacha15: label centred, no avatar slot */
 /* avatar carries data-stu (opens student popup); inside picker/custom pill it must not */
 #apop .gc-picker .av-s,#apop .gc-custom .av-s{pointer-events:none}
 #apop .gc-picker{position:absolute;inset:0;z-index:5;max-height:92dvh;display:flex;flex-direction:column;gap:var(--s2);

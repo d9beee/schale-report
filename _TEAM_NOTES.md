@@ -1,3 +1,8 @@
+## 17/12/2026 · gacha15: banner tự chọn gồm hết 3★ kể cả limited + căn giữa nhãn (nền 192a06f)
+- Sensei chốt thêm hết tất cả kể cả banner limited, đồng thời căn text nút "Banner tự chọn" ra giữa (trước đệm trái 6px/phải 14px của pill có avatar làm chữ lệch).
+- Sinh dữ liệu phụ `a` trong `data/gacha.js` từ SchaleDB 17/12/2026: 96 em 3★ Global ngoài pool thường trực (limited 43, Fest 16, archive 38, trừ trùng Hoshino (Armed) 2 dạng) → picker 211 em, avatar kiểm đủ 211/211 trong `Avatar_Collection/`. Lệch banner vẫn bốc pool thường trực `s` như cũ; tỉ lệ 3★ banner tự chọn vẫn 3%.
+- Nghiệm thu Playwright Chromium PC 1440×900 sáng/tối + Android 412×915 tối: picker 211 em, chọn Mika (Fest) làm pickup đúng, không lỗi console, ảnh đã mở xem. WebKit VM vẫn thiếu libgstreamer. Cache `d=20261217-gacha15` (cả data/gacha.js), đuôi `-gacha15`.
+
 ## 17/12/2026 · gacha14: banner tự chọn kế bên banner đang chạy (nền cbfadb3)
 - Sensei chốt: thêm banner tự chọn kế bên những banner đang chạy, bấm mở popup chọn học sinh muốn gacha, rate 3★ như banner khác, tỉ lệ popup hợp điện thoại + máy tính, đọc DESIGN trước.
 - Nút "Banner tự chọn" (dashed, cùng hàng pill Kokoro/Kotone) mở picker phủ trong popup gacha: 115 em 3★ thường trực trong `data/gacha.js`, tìm theo tên, lưới 6 cột PC (picker 1060×609 trong popup 1120×669) / 3 cột điện thoại (368×842, trần 92dvh, cuộn trong lưới). Chọn xong nút hiện avatar + tên em, header/note đổi "banner tự chọn · 3★ 3%", pity/spark riêng em đó, nhớ qua `ba_gacha.custom/mode`; bấm lại em banner thật thì về mode banner. Fest không áp cho banner tự chọn (3% cố định).

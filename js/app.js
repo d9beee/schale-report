@@ -1568,7 +1568,7 @@ function gcLoad(){
 const gcSave=st=>LS.set('ba_gacha',st);
 function gcBanner(){
  const now=new Date(),b=BAN[curBan(now)];if(!b)return null;
- const pool=new Map((window.GACHA_POOL?window.GACHA_POOL.s:[]).map(r=>[r[0],r]));
+ const pool=new Map((window.GACHA_POOL?window.GACHA_POOL.s.concat(window.GACHA_POOL.a||[]):[]).map(r=>[r[0],r])); /* gacha15: custom picker sees limited/Fest too */
  const info=n=>{const r=pool.get(n);if(r)return{name:r[0],rar:r[1],am:r[2],ar:r[3],slot:r[4],role:r[5]};
   const s=b.st.find(x=>x[0]===n);
   return s?{name:n,rar:3,am:s[1],ar:{light:'l',heavy:'h',special:'s',elastic:'e',composite:'c'}[s[2]]||'s',slot:s[3],role:s[4]}:null;};
@@ -1714,7 +1714,7 @@ function gcPop(from){
  }));
  /* gacha14: custom banner picker - every permanent 3-star in the pool */
  const picker=root.querySelector('.gc-picker'),pickGrid=root.querySelector('.gc-pick-grid'),pickQ=root.querySelector('.gc-pick-q');
- const pickList=window.GACHA_POOL.s.filter(r=>r[1]===3).map(r=>G.info(r[0])).sort((a,b)=>a.name.localeCompare(b.name));
+ const pickList=window.GACHA_POOL.s.concat(window.GACHA_POOL.a||[]).filter(r=>r[1]===3).map(r=>G.info(r[0])).sort((a,b)=>a.name.localeCompare(b.name));
  function renderPick(){
   const q=pickQ.value.trim().toLowerCase();
   const list=pickList.filter(t=>!q||t.name.toLowerCase().includes(q));
