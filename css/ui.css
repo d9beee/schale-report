@@ -96,7 +96,7 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
 html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff;--sky-ink:#b6a8ff;--ph:#8e94b8;--focus:#cfc8ff}
 html[data-theme=dark] body{background-image:linear-gradient(rgba(139,124,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,124,246,.06) 1px,transparent 1px)}
 html[data-theme=dark] .lede,html[data-theme=dark] .lede strong{color:var(--ink)}
-html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.armor,.lc,.bcard,.gbox,.tools input,.step .dot){background:var(--paper);color:var(--ink)}
+html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.armor,.lc,.bcard,.gbox,.step .dot){background:var(--paper);color:var(--ink)}
 html[data-theme=dark] :is(.lc .when,.bcard .bt,.gtop button){background:#22253f;color:var(--ink)}
 html[data-theme=dark] :is(.bs .why,.gnote,.mx li){color:#cfd3ef}
 html[data-theme=dark] :is(.bl,.gbox h5,.sc .bk,.chip .bk2){color:#b6a8ff}

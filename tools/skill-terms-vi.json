@@ -1,0 +1,1250 @@
+{
+ "b:CriticalDamage": {
+  "label": "Crit DMG",
+  "title": "Crit DMG — sát thương chí mạng",
+  "tip": "Phần sát thương cộng thêm khi một đòn đánh chí mạng. Crit DMG càng cao, những phát chí mạng càng đau.",
+  "icon": "buff/CRIT_DMG.png",
+  "iconState": "sure",
+  "cls": "stat"
+ },
+ "b:CriticalChance": {
+  "label": "tỉ lệ chí mạng",
+  "title": "Tỉ lệ chí mạng (Crit)",
+  "tip": "Tăng cơ hội một đòn đánh trở thành chí mạng.",
+  "icon": "buff/CRIT_R.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:DotHeal": {
+  "label": "hồi máu theo thời gian",
+  "title": "Hồi máu theo thời gian (HP Regen)",
+  "tip": "Liên tục hồi HP theo từng khoảng thời gian cố định trong lúc hiệu ứng còn tác dụng.",
+  "icon": "buff/DotHeal.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:HealEffectiveness": {
+  "label": "hiệu quả nhận hồi máu",
+  "title": "Hiệu quả nhận hồi máu (Recovery Boost)",
+  "tip": "Tăng lượng HP nhận được từ các kỹ năng hồi máu nhắm vào học sinh này.",
+  "icon": "buff/REC.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "b:OppressionResist": {
+  "label": "kháng khống chế",
+  "title": "Kháng khống chế (CC RES)",
+  "tip": "Giảm cơ hội bị dính hiệu ứng khống chế như choáng, hoảng sợ hay khiêu khích.",
+  "icon": "buff/CC_RES.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:MAXHP": {
+  "label": "HP tối đa",
+  "title": "HP tối đa",
+  "tip": "Lượng máu tối đa của học sinh. Tăng HP tối đa giúp trụ lâu hơn.",
+  "icon": "buff/HP.png",
+  "iconState": "sure",
+  "cls": "stat"
+ },
+ "b:ATK": {
+  "label": "ATK",
+  "title": "ATK — sức tấn công",
+  "tip": "Sức tấn công gốc của học sinh. Các hệ số % sát thương trong kỹ năng đều nhân vào chỉ số này.",
+  "icon": "buff/ATK.png",
+  "iconState": "sure",
+  "cls": "stat"
+ },
+ "d:HIT": {
+  "label": "chính xác (giảm)",
+  "title": "Giảm chính xác (Accuracy Down)",
+  "tip": "Mục tiêu dễ đánh trượt hơn khi tấn công.",
+  "icon": "debuff/ACC.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "b:CostRegen": {
+  "label": "hồi cost",
+  "title": "Hồi cost (Cost Recovery)",
+  "tip": "Tăng tốc độ hồi thanh cost dùng để kích hoạt kỹ năng EX.",
+  "icon": "buff/Cost_Regen.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:AttackSpeed": {
+  "label": "tốc độ đánh",
+  "title": "Tốc độ đánh (ATK SPD)",
+  "tip": "Tăng tốc độ đòn đánh thường và nạp đạn, đồng thời giảm độ trễ giữa các đòn.",
+  "icon": "buff/ATK_SPD.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:CriticalDamageRateResist": {
+  "label": "kháng sát thương chí mạng",
+  "title": "Kháng sát thương chí mạng (Crit DMG RES)",
+  "tip": "Giảm sát thương phải nhận từ những đòn chí mạng của địch.",
+  "icon": "buff/CRIT_DMG_RES.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:DEF": {
+  "label": "DEF",
+  "title": "DEF — sức phòng thủ",
+  "tip": "DEF càng cao, sát thương nhận vào càng giảm.",
+  "icon": "buff/DEF.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:Shield": {
+  "label": "khiên",
+  "title": "Khiên (Barrier)",
+  "tip": "Lớp máu ảo chặn sát thương thay cho máu thật. Khiên hết máu hoặc hết thời gian thì biến mất.",
+  "icon": "buff/Shield.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:HIT": {
+  "label": "chính xác",
+  "title": "Chính xác (Accuracy)",
+  "tip": "Giảm cơ hội đánh trượt; khi chính xác cao hơn né tránh của mục tiêu thì đòn đánh chắc chắn trúng.",
+  "icon": "buff/ACC.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:DEF": {
+  "label": "DEF (giảm)",
+  "title": "Giảm DEF",
+  "tip": "Kẻ địch bị giảm phòng thủ nên nhận nhiều sát thương hơn từ mọi nguồn.",
+  "icon": "debuff/DEF.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Fury": {
+  "label": "cuồng nộ",
+  "title": "Cuồng nộ (Enraged) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Neru: tăng sát thương kỹ năng EX của cô ấy gây ra.",
+  "icon": "special/Fury.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "b:Dodge": {
+  "label": "né tránh",
+  "title": "Né tránh (Evasion)",
+  "tip": "Tăng cơ hội né hoàn toàn một đòn đánh của địch.",
+  "icon": "buff/EVA.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:FormChange": {
+  "label": "đổi dạng",
+  "title": "Đổi dạng (Form Change) — trạng thái riêng",
+  "tip": "Học sinh đổi dạng hoặc thế đánh, mở đòn đánh thường tăng cường hoặc kỹ năng EX khác tuỳ từng em.",
+  "icon": "special/Form_Change.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:Range": {
+  "label": "tầm đánh thường",
+  "title": "Tầm đánh thường",
+  "tip": "Khoảng cách tối đa mà học sinh đứng bắn đòn thường. Tầm càng xa càng đứng sau an toàn hơn.",
+  "icon": "buff/RANGE.png",
+  "iconState": "sure",
+  "cls": "stat"
+ },
+ "d:AttackSpeed": {
+  "label": "tốc độ đánh (giảm)",
+  "title": "Giảm tốc độ đánh (ATK SPD Down)",
+  "tip": "Đòn đánh thường và nạp đạn chậm hơn, độ trễ giữa các đòn tăng lên.",
+  "icon": "debuff/ATK_SPD.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "b:MoveSpeed": {
+  "label": "tốc độ di chuyển",
+  "title": "Tốc độ di chuyển (MOV SPD)",
+  "tip": "Tăng tốc độ chạy di chuyển trên sân.",
+  "icon": "buff/SPD.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "b:AmmoCount": {
+  "label": "số đạn trong băng",
+  "title": "Số đạn trong băng (Mag Count)",
+  "tip": "Tăng số đạn tối đa của vũ khí dùng cho đòn đánh thường trước khi phải nạp lại.",
+  "icon": "buff/Ammo_Count.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:Dodge": {
+  "label": "né tránh (giảm)",
+  "title": "Giảm né tránh (Evasion Down)",
+  "tip": "Mục tiêu dễ bị đánh trúng hơn vì cơ hội né đòn giảm xuống.",
+  "icon": "debuff/EVA.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "d:Burn": {
+  "label": "thiêu đốt",
+  "title": "Thiêu đốt (Burn)",
+  "tip": "Liên tục nhận sát thương thiêu đốt theo từng khoảng thời gian; sát thương này không thể chí mạng.",
+  "icon": "debuff/Burn.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "c:Fear": {
+  "label": "hoảng sợ",
+  "title": "Hoảng sợ (Fear)",
+  "tip": "Không thể hành động, chậm rãi chạy ra xa kẻ gây hoảng sợ và bị ngắt kỹ năng đang dùng.",
+  "icon": "cc/Fear.png",
+  "iconState": "sure",
+  "cls": "cc"
+ },
+ "b:OppressionPower": {
+  "label": "sức khống chế",
+  "title": "Sức khống chế (CC Power)",
+  "tip": "Tăng cơ hội gắn thành công hiệu ứng khống chế lên địch.",
+  "icon": "buff/CC_PWR.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:Immortal": {
+  "label": "bất tử",
+  "title": "Bất tử (Invincible) — trạng thái riêng",
+  "tip": "Chịu được hầu hết đòn đánh mà không bị hạ trong thời gian hiệu ứng còn tác dụng.",
+  "icon": "special/Immortal.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "b:CostChange": {
+  "label": "cost EX",
+  "title": "Cost EX (giảm cost)",
+  "tip": "Giảm lượng cost cần dùng để kích hoạt kỹ năng EX.",
+  "icon": "buff/Cost_Decrease.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "c:Provoke": {
+  "label": "khiêu khích",
+  "title": "Khiêu khích (Taunt)",
+  "tip": "Bị ép tấn công kẻ đã khiêu khích mình và bị ngắt kỹ năng đang dùng.",
+  "icon": "cc/Provoke.png",
+  "iconState": "sure",
+  "cls": "cc"
+ },
+ "b:DamagedRatio": {
+  "label": "giảm sát thương nhận",
+  "title": "Giảm sát thương nhận",
+  "tip": "Giảm trực tiếp phần trăm sát thương phải nhận từ mọi đòn đánh.",
+  "icon": "buff/DMG_Reduced.png",
+  "iconState": "unsure",
+  "cls": "buff"
+ },
+ "b:BlockRate": {
+  "label": "tỉ lệ đỡ đòn",
+  "title": "Tỉ lệ đỡ đòn (Block Rate)",
+  "tip": "Khi nấp sau vật chắn, tăng cơ hội đỡ thành công và giảm mạnh sát thương nhận vào.",
+  "icon": "buff/Block_Rate.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "c:Stunned": {
+  "label": "choáng",
+  "title": "Choáng (Stun)",
+  "tip": "Không thể hành động và bị ngắt kỹ năng đang dùng.",
+  "icon": "cc/Stunned.png",
+  "iconState": "sure",
+  "cls": "cc"
+ },
+ "b:Stability": {
+  "label": "ổn định sát thương",
+  "title": "Ổn định sát thương (Stability)",
+  "tip": "Tăng mức sát thương tối thiểu của đòn đánh, giảm phần dao động ngẫu nhiên khiến đòn đánh yếu đi.",
+  "icon": "buff/Stable.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "s:Karin_Original_GearPublic": {
+  "label": "Mật danh: 02",
+  "title": "Mật danh: 02 (Codename: 02) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Karin: EX của Karin gây thêm sát thương lên kẻ địch cỡ lớn.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "d:CriticalChance": {
+  "label": "tỉ lệ chí mạng (giảm)",
+  "title": "Giảm tỉ lệ chí mạng (Crit Down)",
+  "tip": "Mục tiêu ít có cơ hội đánh chí mạng hơn khi tấn công.",
+  "icon": "debuff/CRIT_R.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "d:Poison": {
+  "label": "độc",
+  "title": "Độc (Poison)",
+  "tip": "Liên tục nhận sát thương độc theo từng khoảng thời gian; sát thương này không thể chí mạng.",
+  "icon": "debuff/Poison.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "d:MoveSpeed": {
+  "label": "tốc độ di chuyển (giảm)",
+  "title": "Giảm tốc độ di chuyển (MOV SPD Down)",
+  "tip": "Chạy di chuyển trên sân chậm hơn.",
+  "icon": "debuff/SPD.png",
+  "iconState": "likely",
+  "cls": "debuff"
+ },
+ "b:HealPower": {
+  "label": "sức hồi",
+  "title": "Sức hồi máu (Healing)",
+  "tip": "Chỉ số quyết định lượng máu hồi được và lượng sát thương khiên chặn được. Kỹ năng ghi “151% sức hồi” nghĩa là hồi lượng máu bằng 151% chỉ số này.",
+  "icon": "buff/HEAL.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "b:CriticalChanceResistPoint": {
+  "label": "kháng chí mạng",
+  "title": "Kháng chí mạng (Crit RES)",
+  "tip": "Giảm cơ hội bị địch đánh chí mạng khi bị tấn công.",
+  "icon": "buff/CRIT_RES.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:HealEffectiveness": {
+  "label": "hiệu quả nhận hồi máu (giảm)",
+  "title": "Giảm hiệu quả nhận hồi máu (Recovery Boost Down)",
+  "tip": "Lượng HP nhận được từ kỹ năng hồi máu nhắm vào mục tiêu bị giảm xuống.",
+  "icon": "debuff/REC.png",
+  "iconState": "likely",
+  "cls": "debuff"
+ },
+ "s:Ayane_Original_GearPublic": {
+  "label": "tiếp tế thả dù",
+  "title": "Tiếp tế thả dù (Supply Drop) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Ayane: hồi HP khi HP tụt xuống còn 45% hoặc thấp hơn.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "d:ATK": {
+  "label": "ATK (giảm)",
+  "title": "Giảm ATK",
+  "tip": "Kẻ địch bị giảm sức tấn công, gây ít sát thương hơn trong thời gian hiệu ứng còn tác dụng.",
+  "icon": "debuff/ATK.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Shimiko_Original_GearPublic='enhances'": {
+  "label": "cường hoá",
+  "title": "Khiên Tri Thức cường hoá — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Shimiko: vật chắn do EX của Shimiko dựng lên được cộng thêm HP.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "d:OppressionResist": {
+  "label": "kháng khống chế (giảm)",
+  "title": "Giảm kháng khống chế (CC RES Down)",
+  "tip": "Mục tiêu dễ bị dính hiệu ứng khống chế hơn.",
+  "icon": "debuff/CC_RES.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Mashiro_default_GearPublic='Enhances'": {
+  "label": "cường hoá",
+  "title": "Đòn Công Lý cường hoá — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Mashiro: tăng cơ hội EX của Mashiro gây thêm sát thương.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:EnergyBatteryHalf": {
+  "label": "nạp năng lượng cấp 1",
+  "title": "Nạp năng lượng: cấp 1 (Energy Charge: Level 1) — trạng thái riêng",
+  "tip": "Trạng thái tích năng lượng riêng của một số học sinh: tăng hiệu quả kỹ năng của các em đó.",
+  "icon": "special/Energy_1.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:EnergyBatteryFull": {
+  "label": "nạp năng lượng cấp 2",
+  "title": "Nạp năng lượng: cấp 2 (Energy Charge: Level 2) — trạng thái riêng",
+  "tip": "Trạng thái tích năng lượng riêng của một số học sinh ở mức đầy: tăng hiệu quả kỹ năng của các em đó.",
+  "icon": "special/Energy_2.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:EnergyBatteryEmpty": {
+  "label": "nạp năng lượng",
+  "title": "Nạp năng lượng (Energy Charge) — trạng thái riêng",
+  "tip": "Trạng thái tích năng lượng riêng của một số học sinh: tăng hiệu quả kỹ năng của các em đó.",
+  "icon": "special/Energy_0.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:EnergyBatteryEmpty='Energy Charge'": {
+  "label": "nạp năng lượng",
+  "title": "Nạp năng lượng (Energy Charge) — trạng thái riêng",
+  "tip": "Trạng thái tích năng lượng riêng của một số học sinh: tăng hiệu quả kỹ năng của các em đó.",
+  "icon": "special/Energy_0.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:EnhancePierceRate": {
+  "label": "hiệu quả Piercing",
+  "title": "Hiệu quả Piercing",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn Piercing đánh vào giáp Heavy.",
+  "icon": "buff/Enhance_Penetration.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "d:ConcentratedTarget": {
+  "label": "tập trung tấn công",
+  "title": "Tập trung tấn công (Focused Assault)",
+  "tip": "Mục tiêu trở thành đối tượng ưu tiên bị kẻ địch tấn công.",
+  "icon": "special/Marked.png",
+  "iconState": "unsure",
+  "cls": "debuff"
+ },
+ "d:CriticalDamageRateResist": {
+  "label": "kháng sát thương chí mạng (giảm)",
+  "title": "Giảm kháng sát thương chí mạng (Crit DMG RES Down)",
+  "tip": "Mục tiêu nhận nhiều sát thương hơn từ những đòn chí mạng.",
+  "icon": "debuff/CRIT_DMG_RES.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "d:Chill": {
+  "label": "lạnh giá",
+  "title": "Lạnh giá (Chill)",
+  "tip": "Liên tục nhận sát thương lạnh giá theo từng khoảng thời gian; sát thương này không thể chí mạng.",
+  "icon": "debuff/Chill.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "b:EnhanceMysticRate": {
+  "label": "hiệu quả Mystic",
+  "title": "Hiệu quả Mystic",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn Mystic đánh vào giáp Special.",
+  "icon": "buff/Enhance_Mystic.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:Range": {
+  "label": "tầm đánh thường (giảm)",
+  "title": "Giảm tầm đánh thường",
+  "tip": "Khoảng cách tối đa để bắn đòn thường bị rút ngắn lại.",
+  "icon": "debuff/RANGE.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Misdeed": {
+  "label": "việc ác",
+  "title": "Việc ác (Evil Deeds) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Aru (New Year): mỗi tầng tích giảm DEF của cô ấy và sinh cost khi cô ấy dùng EX.",
+  "icon": "special/Misdeed.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "s:Misdeed='Evil Deed'": {
+  "label": "việc ác",
+  "title": "Việc ác (Evil Deed) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Aru (New Year): mỗi tầng tích giảm DEF của cô ấy và sinh cost khi cô ấy dùng EX.",
+  "icon": "special/Misdeed.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "s:LittleDevil": {
+  "label": "bầy tiểu quỷ",
+  "title": "Bầy tiểu quỷ (Imps) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Mutsuki (New Year): mỗi tầng tích tăng Crit DMG, đủ 6 tầng thì tăng sát thương Basic của cô ấy.",
+  "icon": "special/Little_Devil.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "b:Penetration": {
+  "label": "xuyên giáp",
+  "title": "Xuyên giáp (Defense Piercing)",
+  "tip": "Tăng lượng DEF của địch bị đòn đánh bỏ qua.",
+  "icon": "buff/Penetration.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:LittleDevil='Imp'": {
+  "label": "tiểu quỷ",
+  "title": "Tiểu quỷ (Imp) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Mutsuki (New Year): mỗi tầng tích tăng Crit DMG, đủ 6 tầng thì tăng sát thương Basic của cô ấy.",
+  "icon": "special/Little_Devil.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "d:CriticalDamage": {
+  "label": "Crit DMG (giảm)",
+  "title": "Giảm Crit DMG",
+  "tip": "Sát thương cộng thêm khi mục tiêu đánh chí mạng bị giảm xuống.",
+  "icon": "debuff/CRIT_DMG.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Accumulation": {
+  "label": "tích luỹ sát thương",
+  "title": "Tích luỹ sát thương (Accumulation) — trạng thái riêng",
+  "tip": "Mọi sát thương gây lên mục tiêu trong lúc hiệu ứng còn tác dụng được tích lại và giáng thêm một đòn nữa khi hiệu ứng hết hạn.",
+  "icon": "special/Accumulation.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "d:DamageByHit_Damaged": {
+  "label": "phát hiện điểm yếu",
+  "title": "Phát hiện điểm yếu (Weakness Detection)",
+  "tip": "Mục tiêu nhận thêm sát thương mỗi khi bị tấn công.",
+  "icon": "debuff/Weakness.png",
+  "iconState": "likely",
+  "cls": "debuff"
+ },
+ "s:CH0156_GearPublic": {
+  "label": "đạn HE đã nạp",
+  "title": "Đạn HE đã nạp (HE Shell Loaded) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Iroha: Toramaru được nạp đạn HE, lần dùng kỹ năng Basic tiếp theo gây sát thương tăng thêm rồi tiêu hao hiệu ứng.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "b:HealByHit_Damaged": {
+  "label": "hồi máu khi bị đánh",
+  "title": "Hồi máu khi bị đánh (Heal When Hit)",
+  "tip": "Hồi HP mỗi lần bị đòn đánh của địch gây sát thương.",
+  "icon": "buff/HEAL_By_DMG.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "d:DamagedRatio": {
+  "label": "sát thương nhận vào (tăng)",
+  "title": "Tăng sát thương nhận vào",
+  "tip": "Mục tiêu nhận thêm một phần trăm sát thương từ mọi đòn đánh.",
+  "icon": "debuff/DMG_Increased.png",
+  "iconState": "likely",
+  "cls": "debuff"
+ },
+ "b:EnhanceExplosionRate": {
+  "label": "hiệu quả Explosive",
+  "title": "Hiệu quả Explosive",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn Explosive đánh vào giáp Light.",
+  "icon": "buff/Enhance_Explosion.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:Stamp='Stamp of Praise'": {
+  "label": "con dấu khen ngợi",
+  "title": "Con dấu khen ngợi (Stamp of Praise) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kokona: đủ 5 tầng thì giảm cost EX của đồng đội và hồi HP cho chính Kokona.",
+  "icon": "special/Stamp.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "s:Stamp": {
+  "label": "con dấu khen ngợi",
+  "title": "Con dấu khen ngợi (Stamps of Praise) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kokona: đủ 5 tầng thì giảm cost EX của đồng đội và hồi HP cho chính Kokona.",
+  "icon": "special/Stamp.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "b:ExtendDebuffDuration": {
+  "label": "kéo dài debuff",
+  "title": "Kéo dài debuff (Debuff Retention)",
+  "tip": "Debuff học sinh này gắn lên kẻ địch kéo dài lâu hơn.",
+  "icon": "buff/Debuff_Duration_Extension.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:Cheerleading": {
+  "label": "cổ vũ cuồng nhiệt",
+  "title": "Cổ vũ cuồng nhiệt (Passionate Cheering)",
+  "tip": "Liên tục nhận sát thương theo từng khoảng thời gian; sát thương này không thể chí mạng.",
+  "icon": "debuff/Cheerleading.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "b:ExtendBuffDuration": {
+  "label": "kéo dài buff",
+  "title": "Kéo dài buff (Buff Retention)",
+  "tip": "Buff do học sinh này tạo ra cho bản thân và đồng đội kéo dài lâu hơn. Điểm càng cao, buff càng bền.",
+  "icon": "buff/Buff_Duration_Extension.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:Holiday": {
+  "label": "phước lành đêm thánh",
+  "title": "Phước lành đêm thánh (Holy Night's Blessing) — trạng thái riêng",
+  "tip": "Tăng hiệu quả của một số kỹ năng EX nhất định khi áp dụng lên học sinh này.",
+  "icon": "special/Holiday.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "b:AidAttitude": {
+  "label": "tâm thế hỗ trợ",
+  "title": "Tâm thế hỗ trợ (Aiding Mindset)",
+  "tip": "Liên tục hồi HP theo từng khoảng thời gian; khi hiệu ứng hết hạn sẽ kích hoạt Basic của Mine.",
+  "icon": "buff/Aid.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "b:DamageRatio": {
+  "label": "sát thương gây ra",
+  "title": "Sát thương gây ra (Damage Dealt)",
+  "tip": "Tăng trực tiếp phần trăm mọi sát thương gây ra.",
+  "icon": "buff/DMG_Ratio.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:SilverBullet": {
+  "label": "đạn bạc",
+  "title": "Đạn bạc (Silver Bullet) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Sakurako: đòn đánh thường của cô ấy gây thêm một đòn sát thương phụ.",
+  "icon": "special/Silver_Bullet.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "s:CH0187Mod": {
+  "label": "chế độ Abi-Eshuh",
+  "title": "Chế độ Abi-Eshuh — trạng thái riêng",
+  "tip": "Trạng thái riêng của Toki: tăng ATK, chính xác và né tránh, đồng thời đổi EX, Basic và kiểu đòn thường; kết thúc sau 3 lần dùng EX.",
+  "icon": "special/Abi_Eshuh.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:ExSkillCardRedrawStackDummy": {
+  "label": "rút lại thẻ EX",
+  "title": "Rút lại thẻ EX (EX Redraw) — trạng thái riêng",
+  "tip": "Thẻ EX vừa dùng được rút lại ngay lập tức.",
+  "icon": "special/EX_Draw_Stock.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:Omamori": {
+  "label": "bùa hộ mệnh",
+  "title": "Bùa hộ mệnh (Amulet) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kayoko (New Year): tăng hiệu quả Mystic khi Sub của cô ấy kích hoạt.",
+  "icon": "special/Omamori.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "d:CriticalChanceResistPoint": {
+  "label": "kháng chí mạng (giảm)",
+  "title": "Giảm kháng chí mạng (Crit RES Down)",
+  "tip": "Chỉ số giúp địch đỡ bị chí mạng; khi bị giảm, địch dễ bị cả đội đánh chí mạng hơn.",
+  "icon": "debuff/CRIT_RES.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "s:Dado": {
+  "label": "thanh tịnh",
+  "title": "Thanh tịnh (Serenity) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kaho: đòn đánh của Kaho gây thêm một đòn sát thương phụ.",
+  "icon": "special/Serenity.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:OldBook": {
+  "label": "manh mối",
+  "title": "Manh mối (Clues) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ui (Swimsuit): đủ 3 tầng thì kích hoạt Basic của cô ấy.",
+  "icon": "special/Clue.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:OldBook='Clue'": {
+  "label": "manh mối",
+  "title": "Manh mối (Clue) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ui (Swimsuit): đủ 3 tầng thì kích hoạt Basic của cô ấy.",
+  "icon": "special/Clue.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0193_GearPublic='enhances'": {
+  "label": "cường hoá",
+  "title": "Lời Mời của Người Sành Ăn cường hoá — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Haruna (Track): EX của Haruna (Track) được cộng thêm hiệu ứng hồi máu theo thời gian.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "b:EnhanceSonicRate": {
+  "label": "hiệu quả Sonic",
+  "title": "Hiệu quả Sonic",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn Sonic đánh vào giáp Elastic.",
+  "icon": "buff/Enhance_Sonic.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:CH0089_ExtraPassive": {
+  "label": "mũi khoan",
+  "title": "Mũi khoan (Drill) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kasumi: đủ 3 tầng thì gây thêm sát thương lên mục tiêu của EX Kasumi.",
+  "icon": "special/Drill.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "d:ElectricShock": {
+  "label": "điện giật",
+  "title": "Điện giật (Shock)",
+  "tip": "Liên tục nhận sát thương điện giật theo từng khoảng thời gian; sát thương này không thể chí mạng.",
+  "icon": "debuff/Electric_Shock.png",
+  "iconState": "sure",
+  "cls": "debuff"
+ },
+ "c:Confusion": {
+  "label": "hỗn loạn",
+  "title": "Hỗn loạn (Confusion)",
+  "tip": "Quay sang tấn công đồng đội thay vì kẻ địch và bị ngắt kỹ năng đang dùng.",
+  "icon": "cc/Confusion.png",
+  "iconState": "sure",
+  "cls": "cc"
+ },
+ "s:Pray": {
+  "label": "lời khấn nguyện",
+  "title": "Lời khấn nguyện (Invocations) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Yukari: cứ 10 tầng tích, EX của Yukari gây thêm sát thương chí mạng chắc chắn lên mục tiêu.",
+  "icon": "special/Prayer.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:Pray='Invocation'": {
+  "label": "lời khấn nguyện",
+  "title": "Lời khấn nguyện (Invocation) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Yukari: cứ 10 tầng tích, EX của Yukari gây thêm sát thương chí mạng chắc chắn lên mục tiêu.",
+  "icon": "special/Prayer.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0224_Public": {
+  "label": "nhiệt huyết",
+  "title": "Nhiệt huyết (Passion) — trạng thái riêng",
+  "tip": "Trạng thái riêng: đòn đánh gây thêm một đòn sát thương phụ.",
+  "icon": "special/Zealous.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:CH0225_ExtraPassive": {
+  "label": "Phong Lâm Hoả Sơn",
+  "title": "Phong Lâm Hoả Sơn (Furin Kazan) — trạng thái riêng",
+  "tip": "Trạng thái riêng: đủ 3 tầng thì EX giảm cost kỹ năng của đồng đội.",
+  "icon": "special/Fuurinkazan.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0233_ExtraPassive": {
+  "label": "khoai lang",
+  "title": "Khoai lang (Sweet Potatoes) — trạng thái riêng",
+  "tip": "Trạng thái riêng: đòn đánh gây thêm một đòn sát thương phụ.",
+  "icon": "special/Roasted_Potato.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0231_ExtraPassive": {
+  "label": "bảo vệ thành công",
+  "title": "Bảo vệ thành công (Successful Protection) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ako (Dress): tăng ATK của Ako (Dress) và sát thương Basic của cô ấy.",
+  "icon": "special/Successful_Protection.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0239_ExtraPassive": {
+  "label": "thâm nhập",
+  "title": "Thâm nhập (Infiltration) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Kayoko (Dress): tăng Crit DMG của Kayoko (Dress) và đổi EX thành chắc chắn chí mạng.",
+  "icon": "special/Infiltration.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0220_Public": {
+  "label": "Sugar Rush",
+  "title": "Sugar Rush — trạng thái riêng",
+  "tip": "Trạng thái riêng của ban nhạc Sugar Rush: cường hoá nhiều mặt kỹ năng của các thành viên trong ban nhạc.",
+  "icon": "special/Sugar_Rush.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:FormChange='Normal Attacks'": {
+  "label": "đòn đánh thường",
+  "title": "Đòn đánh thường tăng cường — trạng thái riêng",
+  "tip": "Học sinh đổi dạng hoặc thế đánh và dùng đòn đánh thường đã được tăng cường.",
+  "icon": "special/Form_Change.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0258_Public": {
+  "label": "tấm giáp chống đạn",
+  "title": "Tấm giáp chống đạn (Bulletproof Plate) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Hoshino (Armed): tấm giáp lắp thêm giúp giảm sát thương nhận vào.",
+  "icon": "special/Bulletproof.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0263_ExtraPassive_02": {
+  "label": "hồi sức lần hai",
+  "title": "Hồi sức lần hai (Second Wind) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Shiroko Terror: không thể bị hạ trong lúc hiệu ứng còn tác dụng, nhưng sẽ bị hạ khi hiệu ứng hết hạn nếu HP chưa hồi đầy.",
+  "icon": "special/Delay_Retreat.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "d:ChillDamagedIncrease": {
+  "label": "sát thương lạnh giá nhận vào",
+  "title": "Sát thương lạnh giá nhận vào (Chill DMG Taken)",
+  "tip": "Mục tiêu nhận nhiều sát thương liên tục hơn từ debuff lạnh giá.",
+  "icon": "debuff/Chill_Damage_Up.png",
+  "iconState": "likely",
+  "cls": "debuff"
+ },
+ "s:CH0271_Ex='Flyer'": {
+  "label": "tờ rơi",
+  "title": "Tờ rơi (Flyer) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Tomoe (Qipao): tăng hiệu quả Basic của Tomoe (Qipao).",
+  "icon": "special/Flyer.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0271_Ex": {
+  "label": "tờ rơi",
+  "title": "Tờ rơi (Flyers) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Tomoe (Qipao): tăng hiệu quả Basic của Tomoe (Qipao).",
+  "icon": "special/Flyer.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:AmplifyDoTReducePeriod_Chill": {
+  "label": "giảm chu kỳ lạnh giá",
+  "title": "Giảm chu kỳ lạnh giá (Chill Interval Down) — trạng thái riêng",
+  "tip": "Debuff lạnh giá gắn trong lúc đang có hiệu ứng này sẽ gây sát thương liên tục với khoảng cách giữa các lần ngắn hơn.",
+  "icon": "special/Chill_Reduce_Period.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:AmplifyDoTAdditionalTick_Poison": {
+  "label": "độc gây thêm sát thương",
+  "title": "Độc gây thêm sát thương (Poison Add. DMG) — trạng thái riêng",
+  "tip": "Debuff độc gắn trong lúc đang có hiệu ứng này sẽ gây thêm sát thương theo từng khoảng thời gian.",
+  "icon": "special/Poison_Additional_DMG.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:EnhanceExDamageRate": {
+  "label": "sát thương EX",
+  "title": "Sát thương EX",
+  "tip": "Tăng sát thương mà kỹ năng EX gây ra. Chỉ áp dụng cho EX, không áp dụng cho đòn thường.",
+  "icon": "buff/Enhance_EX_DMG.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:CH0273_ExtraPassive": {
+  "label": "fan service",
+  "title": "Fan service (Fan Service) — trạng thái riêng",
+  "tip": "Trạng thái riêng: khi tích đủ 3 tầng thì giảm cost EX của đồng đội.",
+  "icon": "special/Fanservice.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0275_Public": {
+  "label": "gậy phát sáng",
+  "title": "Gậy phát sáng (Glow Sticks) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Mine (Pop Idol): cường hoá hiệu quả Basic của cô ấy.",
+  "icon": "special/Penlights.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0275_Public='Glow Stick'": {
+  "label": "gậy phát sáng",
+  "title": "Gậy phát sáng (Glow Stick) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Mine (Pop Idol): cường hoá hiệu quả Basic của cô ấy.",
+  "icon": "special/Penlights.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0280_Ex_01": {
+  "label": "đấu tay đôi",
+  "title": "Đấu tay đôi (Duelling) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Neru (Uniform): tăng sát thương Neru (Uniform) gây lên đối thủ đấu tay đôi của cô ấy.",
+  "icon": "special/Duel.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0280_Ex_02": {
+  "label": "tinh thần",
+  "title": "Tinh thần (Spirit) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Neru (Uniform): tăng sát thương EX của cô ấy gây ra.",
+  "icon": "special/Spirit.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:ChangeSkillCardToCopiedCard": {
+  "label": "chép thẻ EX",
+  "title": "Chép thẻ EX (EX Skill Copy) — trạng thái riêng",
+  "tip": "Thẻ EX của Rio biến thành bản chép EX của đồng đội được chọn, dùng được một lần, cost gốc giảm 1 (tối thiểu 0).",
+  "icon": "special/Skill_Card_Duplication.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0245_Public": {
+  "label": "Out",
+  "title": "Out — trạng thái riêng",
+  "tip": "Trạng thái riêng của Rei: tích đủ 3 tầng thì giảm cost EX của Rei.",
+  "icon": "special/Out.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0259_ExtraPassive_01": {
+  "label": "cảm giác chiến trường",
+  "title": "Cảm giác chiến trường (Battlefield Sensation) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Saori (Dress): tăng tốc độ đánh của Saori (Dress).",
+  "icon": "special/Battle_Sense.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:ExtraCostChange": {
+  "label": "cost EX bổ sung",
+  "title": "Cost EX bổ sung (Add. EX Skill Cost)",
+  "tip": "Giảm lượng cost bổ sung mà các EX có thể tiêu thêm để cường hoá kỹ năng phải dùng.",
+  "icon": "buff/Additional_Cost_Decrease.png",
+  "iconState": "likely",
+  "cls": "buff"
+ },
+ "s:CH0242_ExtraPassive_01": {
+  "label": "tín hiệu khởi hành",
+  "title": "Tín hiệu khởi hành (Departure Signal) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Hikari: tích đủ 3 tầng thì tăng hiệu quả Sonic cho toàn bộ đồng đội Striker.",
+  "icon": "special/Departure_Signal_Stage_1.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:CH0257_Public": {
+  "label": "hướng dẫn thành công",
+  "title": "Hướng dẫn thành công (Successful Guide) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Pina (Guide): tăng sát thương EX của Pina (Guide).",
+  "icon": "special/Tour_Complete.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:CH0221_ExtraPassive": {
+  "label": "tăng nhịp",
+  "title": "Tăng nhịp (Rhythm Up) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Natsu (Band): cải thiện hiệu ứng giảm ATK của Sub Natsu (Band).",
+  "icon": "special/Rhythm_Up.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0302_Public": {
+  "label": "áp lực nước",
+  "title": "Áp lực nước (Water Pressure) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Renge (Swimsuit): cộng thêm sát thương cho EX của Renge (Swimsuit).",
+  "icon": "special/Water_Pressure.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0291_ExtraPassive": {
+  "label": "miếng dưa hấu",
+  "title": "Miếng dưa hấu (Watermelon Slice) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Hasumi (Swimsuit): tăng Crit DMG của Hasumi (Swimsuit) và cộng thêm hiệu ứng tăng tỉ lệ chí mạng cho Basic của cô ấy.",
+  "icon": "special/Cut_Watermelon.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:CostOverload": {
+  "label": "cost quá tải",
+  "title": "Cost quá tải (Cost Overload)",
+  "tip": "Nếu đội đủ số học sinh tối đa và chưa ai rút lui, được tiêu vượt tối đa 5 cost hiện có khi dùng EX, đưa cost xuống âm (tối đa −5).",
+  "icon": "buff/Cost_Overload.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:CH0304_ExtraPassive": {
+  "label": "tích ma lực",
+  "title": "Tích ma lực (Magic Charge) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Eri: tăng hiệu quả EX của Eri.",
+  "icon": "special/Magic_Power.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:CH0304_GearPublic": {
+  "label": "sách ma thuật",
+  "title": "Sách ma thuật (Grimoire) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic+ của Eri: tăng thêm sát thương EX cường hoá của Eri.",
+  "icon": "special/Grimoire.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0317_ExtraPassive": {
+  "label": "chiến lược tác chiến",
+  "title": "Chiến lược tác chiến (Operation Strategy) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Miyo: cải thiện các buff tốc độ đánh do EX của Miyo tạo ra.",
+  "icon": "special/Operation_Plan.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0326_Public": {
+  "label": "ma lực ngọt ngào",
+  "title": "Ma lực ngọt ngào (Sugar Magical Power) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Reisa (Magical): đủ 5 tầng thì giảm cost EX của Reisa (Magical).",
+  "icon": "special/Sugar_Magical_Power.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:EnhanceBasicsDamageRate": {
+  "label": "thông thạo cơ bản",
+  "title": "Thông thạo cơ bản (Basics Proficiency)",
+  "tip": "Tăng sát thương của đòn đánh thường, kỹ năng Basic và Sub. Không tăng sát thương EX.",
+  "icon": "buff/Base_Proficiency.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:CH0309_Public": {
+  "label": "băng đạn",
+  "title": "Băng đạn (Cartridge Clips) — trạng thái riêng",
+  "tip": "Trạng thái riêng: tích đủ ba tầng thì cường hoá kỹ năng EX.",
+  "icon": "special/Cartridge_Clip.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0309_Ex": {
+  "label": "chắc chắn chí mạng",
+  "title": "Chắc chắn chí mạng (Always Critical) — trạng thái riêng",
+  "tip": "Đòn đánh thường chắc chắn gây sát thương chí mạng.",
+  "icon": "special/Guaranteed_Critical.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0229_Ex": {
+  "label": "lòng tốt của nhà phê bình",
+  "title": "Lòng tốt của nhà phê bình (Critic's Kindness) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Takane: đòn đánh thường của Takane gây thêm sát thương.",
+  "icon": "special/Gentle_Review.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "s:CH0228_Ex": {
+  "label": "bán hàng",
+  "title": "Bán hàng (Sales) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Yakumo: đủ 4 tầng thì kích hoạt Basic của Yakumo.",
+  "icon": "special/Sales.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "b:NinjaWalking": {
+  "label": "bước đi ninja",
+  "title": "Bước đi ninja (Ninja Walking)",
+  "tip": "Liên tục hồi HP theo từng khoảng thời gian.",
+  "icon": "buff/Ninja_Walking.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "d:ReduceWeakDamagedRate": {
+  "label": "sát thương điểm yếu nhận vào",
+  "title": "Sát thương điểm yếu nhận vào (Weakness DMG Taken)",
+  "tip": "Mục tiêu nhận nhiều sát thương hơn từ loại đạn mà nó yếu thế trước đó.",
+  "icon": "debuff/Weak_DMG_Reduced.png",
+  "iconState": "unsure",
+  "cls": "debuff"
+ },
+ "s:EnergyBatteryHalf='Energy Charge'": {
+  "label": "nạp năng lượng",
+  "title": "Nạp năng lượng: cấp 1 (Energy Charge: Level 1) — trạng thái riêng",
+  "tip": "Trạng thái tích năng lượng riêng của một số học sinh: tăng hiệu quả kỹ năng của các em đó.",
+  "icon": "special/Energy_1.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0337_Ex": {
+  "label": "đánh dấu",
+  "title": "Đánh dấu (Marked) — trạng thái riêng",
+  "tip": "Trạng thái riêng do EX của Eimi (Armed) gắn lên mục tiêu: Eimi (Armed) ưu tiên tấn công mục tiêu này.",
+  "icon": "special/Marked_Eimi_Armed.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0172_Ex": {
+  "label": "trinh sát",
+  "title": "Trinh sát (Reconnaissance) — trạng thái riêng",
+  "tip": "Trạng thái riêng do EX của Niko gắn lên đồng đội: cải thiện hiệu quả Sub của Niko tuỳ số tầng đồng đội đang giữ.",
+  "icon": "special/Spotting.png",
+  "iconState": "unsure",
+  "cls": "special"
+ },
+ "b:TacticalShield": {
+  "label": "khiên chiến thuật",
+  "title": "Khiên chiến thuật (Tactical Barrier)",
+  "tip": "Chặn một lượng sát thương nhất định; khi hết hạn, hồi HP bằng 50% lượng khiên còn lại. Nếu được gắn khiên khác trong lúc đang có hiệu ứng này thì thay vào đó hồi khiên chiến thuật bằng 100% sức hồi.",
+  "icon": "buff/Tactical_Shield.png",
+  "iconState": "sure",
+  "cls": "buff"
+ },
+ "s:FormChange='Tactical Defensive'": {
+  "label": "thế phòng thủ chiến thuật",
+  "title": "Thế phòng thủ chiến thuật (Tactical Defensive) — trạng thái riêng",
+  "tip": "Học sinh đổi sang thế phòng thủ chiến thuật, thay đổi dạng đánh và kỹ năng tuỳ từng em.",
+  "icon": "special/Form_Change.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0174_Ex": {
+  "label": "đánh dấu",
+  "title": "Đánh dấu (Marked) — trạng thái riêng",
+  "tip": "Trạng thái riêng do EX của Otogi gắn lên mục tiêu: Otogi ưu tiên tấn công mục tiêu này.",
+  "icon": "special/Marked_Otogi.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0076_Ex": {
+  "label": "móc khoá",
+  "title": "Móc khoá (Keychain) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Erika: đủ 3 tầng thì kích hoạt Basic của Erika.",
+  "icon": "special/Keychain.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0076_Ex='Keychains'": {
+  "label": "móc khoá",
+  "title": "Móc khoá (Keychains) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Erika: đủ 3 tầng thì kích hoạt Basic của Erika.",
+  "icon": "special/Keychain.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0247_ExtraPassive": {
+  "label": "không tha thứ",
+  "title": "Không tha thứ (Unforgiving) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Haruka (Dress): tăng Crit DMG của Haruka (Dress).",
+  "icon": "special/Unforgiving.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0355_01_03_ExtraPassive": {
+  "label": "nụ hoa",
+  "title": "Nụ hoa (Flower Bud) — trạng thái riêng",
+  "tip": "Trạng thái riêng do EX của Shun (Swimsuit) tạo ra, lớn dần mỗi 3 giây: tăng sát thương gây ra khi kích hoạt EX tuỳ giai đoạn lớn của nụ hoa.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0344_ExtraPassive": {
+  "label": "sức hút",
+  "title": "Sức hút (Charisma) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic của Makoto (Swimsuit): gắn giảm DEF lên mục tiêu giáp Special tiếp theo của EX.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0345_ExtraPassive_01": {
+  "label": "kem chống nắng",
+  "title": "Kem chống nắng (Sunscreen) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ EX và Basic của Satsuki (Swimsuit): đủ 3 tầng thì hồi máu cho toàn bộ đồng đội Striker và cấp Chống tia UV, tăng ATK.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0345_ExtraPassive_02": {
+  "label": "chống tia UV",
+  "title": "Chống tia UV (UV Protection) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Satsuki (Swimsuit): tăng ATK.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0346_Ex": {
+  "label": "vali",
+  "title": "Vali (Suitcase) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Iroha (Swimsuit): tích sát thương Partner của Iroha (Swimsuit) gây ra rồi nổ gây lượng sát thương đã tích khi hết thời gian.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0346_ExtraPassive": {
+  "label": "Partner",
+  "title": "Partner — trạng thái riêng",
+  "tip": "Trạng thái riêng của Iroha (Swimsuit): đồng đội này nhận chung hiệu quả Basic của Iroha (Swimsuit) và giúp tích sát thương lên địch bằng Vali.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0347_Ex_03='Friends'": {
+  "label": "bạn bè",
+  "title": "Bạn bè (Friends) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ibuki (Swimsuit): nhận được hiệu quả EX và Basic của Ibuki (Swimsuit), và tặng vỏ sò cho Ibuki (Swimsuit) khi tiêu cost kỹ năng.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0347_Ex_03": {
+  "label": "bạn bè",
+  "title": "Bạn bè (Friend) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ibuki (Swimsuit): nhận được hiệu quả EX và Basic của Ibuki (Swimsuit), và tặng vỏ sò cho Ibuki (Swimsuit) khi tiêu cost kỹ năng.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0347_Ex_02": {
+  "label": "vỏ sò",
+  "title": "Vỏ sò (Seashells) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ibuki (Swimsuit): đủ 12 tầng thì trở thành Hoa vỏ sò, cường hoá kỹ năng của Ibuki (Swimsuit).",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0347_Ex_01": {
+  "label": "hoa vỏ sò",
+  "title": "Hoa vỏ sò (Seashell Flower) — trạng thái riêng",
+  "tip": "Trạng thái riêng của Ibuki (Swimsuit): cường hoá kỹ năng của Ibuki (Swimsuit).",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:FormChange='Submerged'": {
+  "label": "trạng thái lặn",
+  "title": "Trạng thái lặn (Submerged) — trạng thái riêng",
+  "tip": "Kokoro lặn xuống nước: EX đổi thành “Back to Surface!” và mọi sát thương cô gây ra được tính là sát thương EX.",
+  "icon": "special/Form_Change.png",
+  "iconState": "likely",
+  "cls": "special"
+ },
+ "s:CH0368_Ex": {
+  "label": "Vé an toàn",
+  "title": "Vé an toàn (Safety Certificate) — trạng thái riêng",
+  "tip": "Kokoro trao cho đồng đội Dealer khi dùng EX lên họ. Người giữ vé được buff EX kéo dài gấp 3, nhưng chỉ một người giữ vé tại một thời điểm.",
+  "icon": "special/Safety_Certificate.png",
+  "iconState": "sure",
+  "cls": "special"
+ },
+ "s:CH0320_Public='Medals'": {
+  "label": "huy chương",
+  "title": "Huy chương (Medals) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic của Anna: tăng sát thương gây ra, đủ 4 tầng thì EX chắc chắn chí mạng.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0320_Public": {
+  "label": "huy chương",
+  "title": "Huy chương (Medal) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Basic của Anna: tăng sát thương gây ra, đủ 4 tầng thì EX chắc chắn chí mạng.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0321_Ex": {
+  "label": "pudding đặc biệt",
+  "title": "Pudding đặc biệt (Special Pudding) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ EX của Erina: tăng ATK.",
+  "icon": null,
+  "iconState": "missing",
+  "cls": "special"
+ },
+ "s:CH0379_ExtraPassive": {
+  "label": "nóng mạch điện",
+  "title": "Nóng mạch điện (Circuit Heat) — trạng thái riêng",
+  "tip": "Trạng thái riêng từ Sub của Hifumi (Racing): tăng sát thương EX của Hifumi (Racing) gây ra.",
+  "icon": "special/Unstable_Flame.png",
+  "iconState": "unsure",
+  "cls": "special"
+ }
+}

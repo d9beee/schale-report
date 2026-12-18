@@ -125,7 +125,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
   - đang chọn: `--btn-on` = xanh Arona `#0b6bcb` (tối: tím Plana `#6b5ce6`) — sắc đậm hơn `--sky`/`#8b7cf6` một nấc để chữ trắng đậm đạt 5,28:1/4,89:1 (Sensei chốt 12/12/2026, set4; trước là navy ở theme sáng)
 - **Bấm:** `scale(.96)`. Nút chưa dùng được (ví dụ "Lưu" chưa sửa gì): xám, không có hiệu ứng bấm.
 - **Bộ lọc học sinh dạng viên bo tròn kiểu SchaleDB (Sensei chốt 12/12/2026, fil1→fil7):** icon kèm chữ đậm 800, **đang chọn đảo nền trắng↔đen theo theme** (sáng: chưa chọn nền trắng kính, chọn nền đen chữ trắng; tối: ngược lại) — viên đảo màu là đủ biết đang chọn, **không thêm viền `--sky`, không viền vòng quanh icon**. Icon role 32px tự đảo màu theo nền viên (nền sáng icon tối, nền tối icon trắng). STRIKER đỏ / SPECIAL xanh chọn sắc độ theo nền viên để mọi tổ hợp đạt ≥4.5:1 (nền trắng: `#b3121f`/`#0b6bcb`; nền tối `#23262e`: `#ff8a94`/`#8ecbff`). **Quy tắc phân biệt (Sensei chốt 12/12/2026): chọn một = tab nghiêng trong rãnh liền mạch; chọn nhiều = viên thuốc bo tròn.**
-- **Màu chữ nút khai tường minh:** mọi nút mới tự khai `color` (thường `--ink` hoặc `--btn-ink`). `.live button` trong `base.css` chỉ đặt font, không đặt màu — nút không khai màu sẽ lấy màu mặc định của trình duyệt, có máy là trắng trên nền trắng, mất chữ (bẫy pvp1, 10/12/2026: chip Meta mất tên học sinh trên Chrome của Sensei, môi trường kiểm chứng lại hiện đen nên không bắt được).
+- **Màu chữ nút và ô nhập khai tường minh:** mọi nút và ô nhập mới tự khai `color` (thường `--ink` hoặc `--btn-ink`); ô nhập kèm `-webkit-text-fill-color` cùng màu, `caret-color:var(--sky-ink)`, placeholder `--ph` với `opacity:1`. `.live button` và rule ô tìm `.tools input` trong `base.css` từng chỉ đặt font/nền mà không đặt màu — phần tử không khai màu sẽ lấy màu mặc định của trình duyệt, có máy là trắng trên nền trắng, mất chữ (bẫy pvp1, 10/12/2026: chip Meta mất tên học sinh trên Chrome của Sensei; srch1, 18/12/2026: chữ đã nhập ở ô tìm Học sinh/Roster gần như trắng trên nền trắng, môi trường kiểm chứng lại hiện đen nên không bắt được).
 - **Bo góc nút trong `.live`:** `base.css` có `.live button{border-radius:999px}` độ ưu tiên cao hơn một class đơn — nút/tab mới đặt trong `.live` mà khai bo góc bằng class đơn sẽ bị đè thành viên thuốc. Khai kèm scope id của màn (ví dụ `#s-pvp .pvtab{border-radius:6px}`) hoặc đưa vào danh sách hệ nút sẵn có trong `ui.css`. Kiểm chứng bằng computed style đối chiếu mẫu thật (`.ttabs`), không chỉ nhìn code.
 
 ## 7. Icon
@@ -281,13 +281,21 @@ Bộ công cụ nằm ở gốc repo (xem `README-TOOLING.md`, đã push 12/12/2
 - **Kết quả:** bảng rà soát sửa được (Lv/sao/UE/Skill/Gear), ô chưa chắc viền vàng + nhãn chữ, chỉ Áp dụng mới ghi roster. Tên không nhận diện được thì bỏ qua và báo số khung bỏ qua.
 - **Credit/giấy phép:** popup và Credits ghi **j7x6** kèm link GitHub; model `models/ai-scanner/`, `LICENSE-AGPL-3.0.txt`, `NOTICE-AI-SCANNER.md`. Không gỡ credit khi sửa scanner.
 
+## 21. Tab Kỹ năng popup học sinh — nền dữ liệu (ski1, Sensei chốt 18/12/2026)
+
+- **Trật tự tab đã chốt:** Cơ bản → **Kỹ năng** → **Nâng cấp** → Meta & Raid (tab cũ "Kỹ năng & trang bị" đổi tên "Nâng cấp"). Tab Kỹ năng ghi thông tin đầy đủ cho người mới, giữ số liệu chính; tab Nâng cấp chỉ lo cấp nên nâng/thứ tự/trang bị/UE.
+- **Dữ liệu:** `data/skills.js` sinh tự động bằng `tools/gen_skills.py` từ SchaleDB, khóa theo tên học sinh (Hoshino (Armed) có thêm khóa dạng Tank/Dealer; em mới JP chưa lên trang mang cờ `jpOnly`). **Không sửa tay `data/skills.js`** — sửa `tools/skill-desc-vi.json` (mô tả tiếng Việt, chỗ trống `<?n>` khớp Parameters, thuật ngữ `[[loai:Ten|nhan]]`) và `tools/skill-terms-vi.json` (từ điển tooltip + ánh xạ icon `Icons/status/`) rồi chạy lại script. Mô tả chưa dịch mang cờ `vi:0` và giữ tiếng Anh gốc trong dữ liệu — **gắn UI không được đăng nguyên tiếng Anh đó**, phải dịch hoặc ghi rõ chưa dịch.
+- **Icon kỹ năng:** `Icons/skill/` 152 file WebP duy nhất, tải từ schaledb.com bằng `get_skill_icons.ps1` (phải có User-Agent trình duyệt, không thì 403; GitHub SchaleDB thiếu 50 icon mới). UI chỉ tải icon của em đang mở.
+- **Hiển thị khi gắn UI (gói sau):** thẻ Normal Attack gọn để đầu; thanh kéo cấp từng kỹ năng kèm nút −/+ và nhãn Lv, mặc định cấp tối đa, nút Tất cả Lv1/Tối đa; ES gạt ES/ES+ (UE2), Basic gạt bản thường/Basic+ khi có GearPublic; thuật ngữ gạch chân + tooltip rê chuột/chạm/focus, màu phân biệt buff/debuff/chỉ số (không đỏ hết, màu không là tín hiệu duy nhất — mục 2).
+- ski1 chỉ đặt nền dữ liệu/icon/từ điển, **chưa gắn giao diện**; trang chạy như cũ.
+
 ---
 
 ## Khi thêm thành phần mới: kiểm tra nhanh
 
 1. Dùng token có sẵn (màu, cỡ chữ, khoảng cách, bo góc), không đặt số lẻ.
 2. Đủ theme sáng **và** tối? Đủ ≤900px?
-3. Vàng chỉ ở `.go`? Nút nghiêng −12° bo 6px? Nút mới đã khai `color` tường minh và bo góc thắng được `.live button` chưa (kiểm computed style, mục 6)?
+3. Vàng chỉ ở `.go`? Nút nghiêng −12° bo 6px? Nút và ô nhập mới đã khai `color` tường minh (ô nhập kèm `-webkit-text-fill-color`, caret và placeholder) và bo góc thắng được `.live button` chưa (kiểm computed style, mục 6)?
 4. Khung cạnh nhau cao bằng nhau (`stretch`, không `align-items:start`)? Cột lệch nhau thì cân lại bố cục, không để khung lơ lửng kết thúc giữa chừng?
 5. Thông tin dài đã cất vào icon info, popup hoặc "Xem nhanh" chưa? Màn vẫn vừa 1 cửa sổ?
 6. Đã tăng khóa cache trong `index.html` (chèn `d=` riêng, không thay nguyên chuỗi `?v=`) và ghi vào `_TEAM_NOTES.md`?

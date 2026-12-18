@@ -245,7 +245,9 @@ html[data-theme=dark] .live .rwt,html[data-theme=dark] .pbar{background:#22253f;
 .chip.hit,.sc.hit{outline:2px solid var(--sky);background:var(--sky-soft)}
 
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.tools input{flex:1;min-width:220px;font:inherit;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;outline:none}
+/* explicit text colour: some browsers default form text to white, which vanishes on the light paper */
+.tools input{flex:1;min-width:220px;font:inherit;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--sky-ink);outline:none}
+.tools input::placeholder{color:var(--ph);-webkit-text-fill-color:var(--ph);opacity:1}
 .tools input:focus{border-color:var(--sky-ink);box-shadow:0 0 0 4px rgba(21,151,240,.12)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;font-size:var(--fs-xs);color:var(--muted);align-items:center}
 

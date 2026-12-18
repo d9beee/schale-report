@@ -5301,7 +5301,7 @@ stageTalk({sc:'#s-raid',cast:'raid',ch:'Rin',
  vo:['Chúng ta bắt đầu thôi, thầy.','Những tình huống như thế này lúc nào cũng khó mà chấp nhận được.','Không còn lựa chọn nào khác. Chỉ có thể trông cậy vào Schale.',
   'Em biết mình đã làm phiền thầy rất nhiều.','…Thầy làm việc chăm chỉ thật.','Quan sát cách thầy làm việc giúp em học được khá nhiều điều.'],vd:[1800,1000,1000,1000,1000,1000],
  vm:['calm','annoyed','calm','shy','happy','happy'],
- in:['Em đã đợi thầy.','Thầy có biết điều gì khiến em yên tâm không? Là việc Schale đứng ra giải quyết các vấn đề của Kivotos.'],id:[2500,3500],
+ in:['Em đã đợi thầy.','Em mong Schale sẽ đảm nhận xử lý hàng loạt sự việc đang diễn ra ở Kivotos, thưa thầy.'],id:[2500,3500],
  start:k=>`Start0${k+1}_Idle_01`,inFile:n=>`Rin_RaidLobby_In_${n}.ogg`,talkFile:n=>`Rin_RaidLobby_Talk_${n}.ogg`});
 // Aoi (GSC Finance Office chief, runs Schale's financial statement in the game): reports from the live Eligma plan
 stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',lookA:false,
@@ -5616,7 +5616,13 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.5',d:'14/12/2026',t:'Schale Report 1.5',l:[
+(function(){const CLOG=[{v:'1.6',d:'17/12/2026',t:'Schale Report 1.6',l:[
+ 'Mới: <b>banner tự chọn trong thử gacha</b>. Ngay cạnh các banner đang chạy có thêm nút \"Banner tự chọn\" — bấm vào để chọn bất kỳ học sinh 3★ nào đã ra mắt Global làm em mình muốn chiêu mộ, kể cả học sinh Limited, Fest và Archive, tổng cộng 211 em, có ô tìm theo tên. Tỉ lệ vẫn như banner thường: 3★ 3%, em được chọn 0,7%, pity 100 bảo đảm 3★ với 50% ra em đã chọn, lượt 200 nhận thẳng em đó; pity và spark tính riêng cho từng em và trang nhớ lựa chọn của Sensei. Vẫn là ví mô phỏng 24.000 Pyroxene reset mỗi ngày, không tốn Pyroxene thật — ai đang nhắm một em Limited chưa tới lịch quay lại thì vào thử vận may trước được rồi.',
+ 'Đánh giá ở mục <b>Banner Global</b> viết lại toàn bộ cho dễ hiểu: mỗi em nói rõ bộ kỹ năng làm được gì, dùng ở boss / nội dung nào kèm mức sử dụng raid bên Nhật, vì sao nên quay hay bỏ qua, cần đầu tư UE mấy và là Limited hay thường trực. Tier và verdict giữ nguyên, chỉ câu chữ rõ hơn. <b>Shimiko (Magical)</b> cũng đã chốt tier S, verdict cân nhắc sau khi đối chiếu các nguồn Nhật.',
+ 'Thoại của 7 người trực (Arona, Plana, Rin, Aoi, Ayumu, Sora, Momoka) được rà soát lại toàn bộ: sửa các câu dịch lệch nghĩa, xưng hô đúng vai vế từng người — Arona và Plana tự xưng tên gọi Sensei, Rin và Aoi xưng em gọi thầy, Ayumu, Sora và Momoka xưng em gọi Sensei.',
+ 'Giao diện: nút mũi tên mở rộng ở góc sảnh gọn lại, nằm sát icon Góp ý hơn; một số lỗi hiển thị nhỏ được sửa theo góp ý của Sensei. Dữ liệu banner, mức sử dụng raid và dự báo Pyroxene tiếp tục tự cập nhật hằng tuần.',
+ 'Cảm ơn Sensei đã dùng, góp ý và ủng hộ Schale Report suốt thời gian qua. Web vẫn đồng hành cùng AI và vẫn rất cần người kiểm duyệt nội dung Raid / Cơ Chế Boss — Sensei nào rành raid, muốn rà soát chung thì nhắn mình nhé.']},
+ {v:'1.5',d:'14/12/2026',t:'Schale Report 1.5',l:[
  'Mới: <b>quét roster bằng AI từ ảnh chụp / video quay màn hình</b>. Ở mục Roster của tôi, bấm "Quét ảnh/video" rồi đưa ảnh chụp hoặc video lướt qua từng học sinh ở màn Basic Info trong game — trang tự nhận diện tên, level, sao, kỹ năng, UE và bậc trang bị để điền roster, đỡ phải nhập tay từng em. Cảm ơn bạn <b>j7x6</b> đã chia sẻ model AI và cho phép Schale Report sử dụng (ghi công j7x6, giấy phép AGPL-3.0). Đo trên video test 216 học sinh, trang nhận được 213 em; vẫn có thể sót em hoặc đọc sai vài ô khi lướt quá nhanh, nên Sensei rà lại bảng kết quả, sửa tay các ô chưa chắc rồi mới bấm Lưu. Quét xong có bảng log tiến trình — gặp lỗi cứ chụp bảng đó gửi kèm góp ý.',
  'Mới: <b>thử gacha — mở phong bì tuyển dụng</b> ngay cạnh biểu tượng Pyroxene ở sảnh. Quay thử banner đang chạy với ví mô phỏng 24.000 Pyroxene reset mỗi ngày, 120 Pyroxene một lượt, quay x1 hoặc x10; pity 100 bảo đảm 3★ với 50% ra học sinh đang tuyển, lượt 200 nhận thẳng học sinh trong banner. Kéo cắt miệng túi, hồ sơ trồi ra từ trong túi; nắm mép trái hoặc phải của chồng hồ sơ kéo nhẹ để nghiêng hé xem có hồ sơ 3★ (mép hồng) bên trong không, vuốt ở giữa để xem từng em. Không tốn Pyroxene thật.',
  'Dự báo Pyroxene ở mục Banner: nhập số Pyroxene đang có để xem tổng số dư theo từng banner sắp tới và còn thiếu bao nhiêu để chạm mốc 24.000.',
