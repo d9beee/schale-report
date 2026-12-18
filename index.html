@@ -45,7 +45,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261218-srch1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1">
-<link rel="stylesheet" href="css/ui.css?d=20261218-srch1">
+<link rel="stylesheet" href="css/ui.css?d=20261218-ski4">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -591,7 +591,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="gm" id="gm"><div class="gbox" role="dialog" aria-modal="true" data-t="info">
   <div class="gl"><img loading="lazy" decoding="async" class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
     <div class="gid"><span class="pin">Hồ sơ học sinh</span><h4 id="gmt"></h4><div class="gstar" id="gstar"></div><div class="gwep" id="gwep"></div></div></div>
-  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Thông tin cơ bản</button><button type="button" data-t="grow">Kỹ năng &amp; trang bị</button><button type="button" data-t="meta" id="gtMeta">Meta &amp; Raid</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
+  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Cơ bản</button><button type="button" data-t="skill">Kỹ năng</button><button type="button" data-t="grow">Nâng cấp</button><button type="button" data-t="meta" id="gtMeta">Meta &amp; Raid</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
   <div class="gpane"><div id="gmb"></div>
   <p class="gsrc"><b>Cách đọc:</b> nâng theo số thứ tự 1 → 2 → 3…, mỗi dòng ghi cấp cần đạt. Skill: EX tối đa Lv5, BS/ES/SS tối đa Lv10. Mức <b>Lv7</b> là điểm dừng trước khi cần sách bậc cao; <b>Lv10</b> cần Secret Note. Từ UE 2★, ES nâng thành <b>ES+</b>. Trang bị tính theo bậc T1–T10.<br>
   Mức ưu tiên lấy từ <a href="https://game8.jp/blue-archive/669424" target="_blank" rel="noopener">Game8: スキルと装備強化優先度の早見表</a>; mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8. Tác dụng trang bị: <a href="https://bluearchive.wiki/wiki/Equipment" target="_blank" rel="noopener">Blue Archive Wiki</a>.</p>
@@ -716,7 +716,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261215-pyro1"></script>
 <script src="data/gacha.js?d=20261217-gacha15"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261218-clog16-viet2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2"></script>
+<script src="js/app.js?d=20261218-ski4&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c"></script>
 <script src="js/a11y.js?v=202611281405"></script>

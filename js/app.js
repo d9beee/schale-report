@@ -2667,7 +2667,8 @@ function stuOf(t){let el=t.closest('[data-stu]');if(el)return el.dataset.stu;
  el=t.closest('.chip,.nm,.calc-row');if(el){const m=el.textContent.match(STU1);return m&&m[0];}
  return null;}
 const setGT=t=>{document.querySelector('#gm .gbox').dataset.t=t;
- document.querySelectorAll('#gtabs button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelector('#gm .gpane').scrollTop=0;};
+ document.querySelectorAll('#gtabs button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelector('#gm .gpane').scrollTop=0;
+ skHideTip();if(t==='skill')renderSkillTab();};
 document.getElementById('gtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setGT(b.dataset.t);});
 // por2: the student sheet portrait uses the same per-form file as the cards (Hoshino (Armed) Tank / Dealer), falls back to the
 // shared file once, then hides itself
@@ -2678,7 +2679,8 @@ function openStu(n){const gp=document.getElementById('gpor');gp.style.display=''
  const sc=document.querySelector('.screen.on');GM.style.setProperty('--room',sc?getComputedStyle(sc).backgroundImage:'none');
  document.getElementById('gmt').textContent=n;const b=fBase(n);document.getElementById('gstar').innerHTML=starHTML(b);document.getElementById('gwep').innerHTML=wepHTML(n);
  const meta=metaInfo(n);document.getElementById('gtMeta').hidden=!meta;
- document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-grow">${growBody(b)}</div><div class="gp-meta">${meta}</div>`;
+ SK.name=n;SK.form=n.includes('· Tank')?'Tank':n.includes('· Dealer')||n==='Hoshino (Armed)'?'Dealer':'';SK.lv={};SK.plus=false;SK.gear=false;skHideTip();
+ document.getElementById('gmb').innerHTML=`<div class="gp-info">${stuInfo(n)}${uePick(b)}</div><div class="gp-skill"></div><div class="gp-grow">${growBody(b)}</div><div class="gp-meta">${meta}</div>`;
  setGT('info');GM.classList.add('on');}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('.bl')){GM.classList.remove('on');return;}
@@ -2695,6 +2697,163 @@ document.getElementById('gmb').addEventListener('click',e=>{const b=e.target.clo
 try{const y=sessionStorage.getItem('ba_y');if(y!==null){sessionStorage.removeItem('ba_y');addEventListener('load',()=>scrollTo(0,+y));}}catch(e){}
 // a link inside the student sheet (e.g. "sửa trong Roster") opens another screen: the sheet must not stay on top of it
 addEventListener('hashchange',()=>GM.classList.remove('on'));
+
+// ===== ski4: student sheet "Kỹ năng" tab (full skill cards from data/skills.js, lazy-loaded) =====
+const SK={name:'',form:'',lv:{},plus:false,gear:false,cards:[],loadP:null};
+const skEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const skKey=()=>SK.form?`Hoshino (Armed) · ${SK.form}`:SK.name;
+function skLoad(){if(window.SKILL_DATA)return Promise.resolve();
+ if(!SK.loadP)SK.loadP=new Promise((res,rej)=>{const s=document.createElement('script');
+  s.src='data/skills.js?d=20261218-ski4';s.onload=()=>window.SKILL_DATA?res():rej(new Error('empty'));
+  s.onerror=()=>{SK.loadP=null;s.remove();rej(new Error('load'));};document.head.appendChild(s);});
+ return SK.loadP;}
+// Parameters are not always plain numbers (DESIGN §21): seconds, multipliers, English fragments from SchaleDB.
+function skParam(v){let s=String(v);
+ s=s.replace(/<([a-z]):([^>]+)>/g,'[[$1:$2]]');
+ s=s.replace(/^\s*and increasing their \[\[b:ATK\]\] by ([\d.]+)% for (\d+)s$/i,', đồng thời tăng [[b:ATK|ATK]] thêm $1% trong $2 giây');
+ s=s.replace(/^\s*and increases \[\[b:AttackSpeed\]\] by ([\d.]+)% for (\d+)s$/i,', đồng thời tăng [[b:AttackSpeed|tốc độ đánh]] thêm $1% trong $2 giây');
+ s=s.replace(/^and \[\[d:AttackSpeed\]\] by ([\d.]+)%\s*$/i,'và [[d:AttackSpeed|tốc độ đánh]] đi $1% ');
+ s=s.replace(/^\s*and multiplies the area of effect radius of normal attacks by ([\d.]+)&times;$/i,', đồng thời nhân bán kính vùng đòn đánh thường lên $1 lần');
+ s=s.replace(/^\s*and removes 1 debuff( from them)?$/i,', đồng thời gỡ 1 hiệu ứng bất lợi');
+ s=s.replace(/^\s*and inflicts \[\[c:Stunned\]\] for ([\d.]+)s(\.)?$/i,', đồng thời gây [[c:Stunned|choáng]] trong $1 giây$2');
+ s=s.replace(/^\s*and inflicting \[\[c:Provoke\]\] for (\d+)s$/i,', đồng thời gây [[c:Provoke|khiêu khích]] trong $1 giây');
+ s=s.replace(/^plus ([\d.]+)% of Shimiko's Max HP\s*$/i,'cộng thêm $1% HP tối đa của Shimiko ');
+ s=s.replace(/^\s*and \[\[d:Dodge\]\]$/i,' và [[d:Dodge|né tránh]]');
+ s=s.replace(/^, \[\[d:Dodge\]\] and \[\[d:HIT\]\]$/i,', [[d:Dodge|né tránh]] và [[d:HIT|chính xác]]');
+ const words={one:'1',two:'2',once:'1 lần',twice:'2 lần','1 debuff':'1 hiệu ứng bất lợi','2 debuffs':'2 hiệu ứng bất lợi','3 debuffs':'3 hiệu ứng bất lợi','1 stack':'1 tầng','2 stacks':'2 tầng'};
+ if(words[s])return words[s];
+ s=s.replace(/^([\d.]+)s$/,'$1 giây').replace(/&times;/g,'×');
+ return s;}
+function skDesc(skill,lv){let d=skill.d||'';
+ d=d.replace(/<\?(\d+)>/g,(m,n)=>{const arr=(skill.p||[])[+n-1];return arr?'\u0001'+skParam(arr[Math.min(lv,arr.length)-1])+'\u0002':m;});
+ d=skEsc(d).replace(/&lt;(\/?[bi])&gt;/g,'<$1>').replace(/&lt;b class=&#39;(ba-col-[a-z]+)&#39;&gt;/g,'<b class="$1">')
+  .replace(/&lt;kb:1&gt;/g,'nhất định').replace(/&amp;times;/g,'×').replace(/\n/g,'<br>');
+ d=d.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,key,label)=>{const t=window.SKILL_DATA.terms[key];
+  const lab=label||(t&&t.label)||key.split(':').pop();
+  if(!t)return `<span class="sk-num">${lab}</span>`;
+  const img=t.icon?`<img src="Icons/status/${t.icon}" alt="" loading="lazy" onerror="this.remove()">`:'';
+  return `<button type="button" class="sk-term ${t.cls}${t.icon?'':' noicon'}" data-term="${skEsc(key)}" aria-label="${skEsc(t.title)}">${img}${lab}</button>`;});
+ d=d.replace(/\u0001([^\u0002]*)\u0002/g,(m,v)=>v.includes('<button')?v:`<span class="sk-num">${v}</span>`);
+ return d.replace(/(\d)\.(\d)/g,'$1,$2');}
+function skChips(skill,lv){const c=[];
+ if(skill.cost)c.push(`Cost ${skill.cost[Math.min(lv,skill.cost.length)-1]}`);
+ if(skill.range)c.push(`Tầm ${skill.range}`);
+ for(const r of skill.radius||[]){if(r.Type==='Circle')c.push(`Phạm vi tròn · bán kính ${r.Radius}`);
+  else if(r.Type==='Obb')c.push('Phạm vi đường thẳng');
+  else if(r.Type==='Bounce')c.push(`Đạn nảy · bán kính ${r.Radius}`);
+  else if(r.Type==='Donut')c.push('Phạm vi vành khuyên');
+  else if(r.Type==='Fan')c.push('Phạm vi hình quạt');}
+ return c.map(x=>`<span class="sk-chip">${x}</span>`).join('');}
+function skNormal(e){const n=e.normal;
+ if(!n)return{type:'Normal Attack',title:'Không có đòn đánh thường',plain:true,html:'Học sinh này <b>không có đòn đánh thường</b> — đứng hàng sau hỗ trợ đội bằng kỹ năng thay vì tự bắn. Đây không phải thiếu dữ liệu.',chips:''};
+ const hits=n.hits||[],per=hits.map(h=>+(h/100).toFixed(1)),tot=+(hits.reduce((a,b)=>a+b,0)/100).toFixed(1);
+ const fmt=v=>String(v).replace('.',',');
+ const auto=hits.length>1?`Bắn ${hits.length} viên, mỗi viên gây ${fmt(per[0])}% sát thương (tổng ${fmt(tot)}%) lên 1 địch.`
+  :`Gây ${fmt(tot)}% sát thương lên 1 địch.`;
+ const html=n.d?skDesc({d:n.d},1):`${auto} Băng đạn ${n.ammo} phát, hết đạn tự nạp lại rồi bắn tiếp. Đây là đòn tự động: không tốn cost và không có cấp để nâng.`;
+ return{type:'Normal Attack · tự động',title:'Đòn đánh thường',plain:true,html,
+  chips:[hits.length>1?`${hits.length} hit`:'1 hit',`Băng đạn ${n.ammo}`,n.range?`Tầm ${n.range}`:''].filter(Boolean).map(x=>`<span class="sk-chip">${x}</span>`).join('')};}
+function skCards(e){const cards=[{id:'normal',...skNormal(e)}];
+ const add=(id,type,skill,lvKey,extra)=>{if(skill)cards.push({id,type,skill,lvKey,max:skill.max,...extra});};
+ const addX=(parentId,parentType,skill,lvKey)=>{(skill&&skill.x||[]).forEach((x,i)=>{
+  // form-2 with the parent's level count follows the parent slider; the no-cost 10-value aura
+  // (summon aura / Iron Defense) gets its own Lv1–10 slider instead of inventing a parent level
+  const own=x.max!==(skill.max||0);
+  cards.push({id:parentId+'x'+i,type:parentType+' · dạng 2',skill:x,lvKey:own?parentId+'x'+i:lvKey,max:x.max,
+   note:own?'Hiệu ứng dạng 2 không tốn cost; kéo cấp để xem số theo từng cấp.':`Số liệu theo cấp ${parentType.includes('EX')?'EX':'Basic'} ở thẻ trên.`});});};
+ add('ex','Kỹ năng EX',e.ex,'ex');addX('ex','Kỹ năng EX',e.ex,'ex');
+ for(const sm of e.summons||[])for(const s of sm.skills)
+  cards.push({id:'sum'+sm.id+'-'+s.n,type:`Kỹ năng của ${sm.name}`,skill:s,lvKey:'ex',max:s.max,note:'Số liệu theo cấp EX của người triệu hồi ở thẻ trên.'});
+ add('basic','Kỹ năng Basic',SK.gear&&e.gear?e.gear:e.basic,'basic',
+  e.gear?{toggle:{kind:'gear',labels:['Basic thường','Basic+ · trang bị yêu thích'],on:SK.gear?1:0}}:null);
+ addX('basic','Kỹ năng Basic',SK.gear&&e.gear?e.gear:e.basic,'basic');
+ add('es','Kỹ năng Enhanced',SK.plus?e.esplus:e.es,'es',
+  {toggle:{kind:'plus',labels:['ES','ES+ · UE 2★'],on:SK.plus?1:0}});
+ add('sub','Kỹ năng Sub',e.sub,'sub');
+ return cards;}
+function skLevel(card){if(!card.max)return 1;return Math.min(card.max,SK.lv[card.lvKey]||card.max);}
+function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
+ const icon=s&&s.icon?`<span class="sk-ic"><img src="Icons/skill/${s.icon}" alt="" loading="lazy"></span>`
+  :`<span class="sk-ic plain"><img src="Icons/game/Type_Attack.png" alt="" loading="lazy"></span>`;
+ const tog=card.toggle?`<span class="sk-seg" role="group" aria-label="Chuyển biến thể kỹ năng">${card.toggle.labels.map((l,j)=>
+  `<button type="button" data-sk-tog="${card.toggle.kind}" data-v="${j}" aria-pressed="${card.toggle.on===j}">${l}</button>`).join('')}</span>`:'';
+ const lvl=card.max&&card.lvKey===card.id||card.max&&['ex','basic','es','sub'].includes(card.id)
+  ?`<div class="sk-lvl"><button type="button" class="sk-step" data-sk-step="-1" aria-label="Giảm cấp" ${lv<=1?'disabled':''}>−</button>
+     <input type="range" min="1" max="${card.max}" step="1" value="${lv}" data-sk-range aria-label="Cấp kỹ năng">
+     <button type="button" class="sk-step" data-sk-step="1" aria-label="Tăng cấp" ${lv>=card.max?'disabled':''}>+</button>
+     <span class="sk-lvlab">Lv ${lv} / ${card.max}</span></div>`:'';
+ return `<article class="sk-card" data-card="${i}"><div class="sk-head">${icon}
+  <div class="sk-ttl"><h5>${skEsc(card.title||s.n)}</h5><div class="sk-type">${card.type}${card.id==='es'?(SK.plus?' · ES+':' · ES'):''}</div></div>${tog}</div>
+  <div class="sk-chips">${card.chips!==undefined?card.chips:skChips(s,lv)}</div>
+  <p class="sk-desc">${card.html!==undefined?card.html:skDesc(s,lv)}</p>
+  ${card.note?`<p class="sk-note">${card.note}</p>`:''}${lvl}</article>`;}
+function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)return;
+ const e=window.SKILL_DATA.students[skKey()]||window.SKILL_DATA.students[SK.name];
+ if(!e){pane.innerHTML='<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
+ SK.cards=skCards(e);
+ const form=/^Hoshino \(Armed\)/.test(SK.name)?`<div class="sk-form"><span>Dạng chiến đấu:</span><span class="sk-seg" role="group" aria-label="Dạng Hoshino (Armed)">
+  ${['Tank','Dealer'].map(f=>`<button type="button" data-sk-form="${f}" aria-pressed="${SK.form===f}">${f}</button>`).join('')}</span></div>`:'';
+ pane.innerHTML=`${form}<div class="sk-bar"><span>Số liệu theo <b>cấp đang chọn</b> · mặc định cấp tối đa · chạm thuật ngữ gạch chân để xem giải thích</span>
+  <button type="button" class="sk-all" data-sk-all="1">Tất cả Lv1</button>
+  <button type="button" class="sk-all" data-sk-all="max">Tất cả tối đa</button></div>
+  <div class="sk-list">${SK.cards.map(skCardHTML).join('')}</div>
+  <p class="sk-src">Dữ liệu kỹ năng: SchaleDB (${window.SKILL_DATA.date.split('-').reverse().join('/')}), dịch tiếng Việt bởi Schale Report.</p>`;
+ pane.querySelectorAll('[data-sk-range]').forEach(r=>skTrack(r));}
+function skTrack(r){const pct=r.max<=1?100:(r.value-1)/(r.max-1)*100;
+ r.style.setProperty('--track',`linear-gradient(90deg,var(--btn-on) ${pct}%,var(--line) ${pct}%)`);}
+function skRepaintLv(lvKey){SK.cards.forEach((card,i)=>{if(card.lvKey!==lvKey)return;
+ const el=document.querySelector(`#gmb .sk-card[data-card="${i}"]`);if(!el)return;const lv=skLevel(card);
+ if(card.skill){el.querySelector('.sk-desc').innerHTML=skDesc(card.skill,lv);
+  el.querySelector('.sk-chips').innerHTML=skChips(card.skill,lv);}
+ const r=el.querySelector('[data-sk-range]');
+ if(r){r.value=lv;skTrack(r);el.querySelector('.sk-lvlab').textContent=`Lv ${lv} / ${card.max}`;
+  el.querySelectorAll('[data-sk-step]').forEach(b=>b.disabled=+b.dataset.skStep<0?lv<=1:lv>=card.max);}});}
+function renderSkillTab(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)return;
+ if(window.SKILL_DATA){skPaint();return;}
+ pane.innerHTML='<p class="sk-state" role="status">Đang tải dữ liệu kỹ năng…</p>';
+ const name=SK.name;
+ skLoad().then(()=>{if(SK.name===name&&document.querySelector('#gm .gbox').dataset.t==='skill')skPaint();})
+ .catch(()=>{if(SK.name===name)pane.innerHTML=`<p class="sk-state">Không tải được dữ liệu kỹ năng. Kiểm tra mạng rồi thử lại.</p>
+  <button type="button" class="sk-all" data-sk-retry>Thử lại</button>`;});}
+// term tooltip: hover on desktop, tap/focus on touch; one shared box, clamped to the viewport
+function skTip(){let t=document.getElementById('sktip');
+ if(!t){t=document.createElement('div');t.id='sktip';t.setAttribute('role','tooltip');document.body.appendChild(t);}return t;}
+function skShowTip(btn){const term=window.SKILL_DATA&&window.SKILL_DATA.terms[btn.dataset.term];if(!term)return;
+ const t=skTip();t.innerHTML=`<div class="sk-tip-h">${term.icon?`<img src="Icons/status/${term.icon}" alt="" onerror="this.remove()">`:''}<b>${skEsc(term.title)}</b></div><div>${skEsc(term.tip)}</div>`;
+ t.classList.add('show');const r=btn.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
+ t.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+ t.style.top=(r.top-h-8>8?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px';t.dataset.for=btn.dataset.term;t.dataset.at=Date.now();}
+function skHideTip(){const t=document.getElementById('sktip');if(t){t.classList.remove('show');delete t.dataset.for;}}
+document.getElementById('gmb').addEventListener('click',e=>{
+ const term=e.target.closest('.sk-term');
+ if(term){const t=skTip();const justShown=Date.now()-(+t.dataset.at||0)<600; // touch fires hover+focus+click together: don't let the click undo the show
+  t.classList.contains('show')&&t.dataset.for===term.dataset.term&&!justShown?skHideTip():skShowTip(term);return;}
+ const all=e.target.closest('[data-sk-all]');
+ if(all){for(const c of SK.cards)if(c.max)SK.lv[c.lvKey]=all.dataset.skAll==='max'?c.max:1;
+  [...new Set(SK.cards.map(c=>c.lvKey))].forEach(skRepaintLv);return;}
+ const step=e.target.closest('[data-sk-step]');
+ if(step){const card=SK.cards[+step.closest('.sk-card').dataset.card];
+  SK.lv[card.lvKey]=Math.max(1,Math.min(card.max,skLevel(card)+ +step.dataset.skStep));skRepaintLv(card.lvKey);return;}
+ const tog=e.target.closest('[data-sk-tog]');
+ if(tog){if(tog.dataset.skTog==='plus')SK.plus=tog.dataset.v==='1';else SK.gear=tog.dataset.v==='1';
+  const st=document.querySelector('#gm .gpane').scrollTop;skPaint();document.querySelector('#gm .gpane').scrollTop=st;return;}
+ const form=e.target.closest('[data-sk-form]');
+ if(form&&form.dataset.skForm!==SK.form){SK.form=form.dataset.skForm;SK.lv={};
+  const key=skKey(),gp=document.getElementById('gpor');gp.style.display='';gp.dataset.f=avFile(key);
+  gp.src=`Portrait_Full/${porFile(key)}.webp`;document.getElementById('gmt').textContent=key;
+  document.querySelector('#gm .gpane').scrollTop=0;skPaint();return;}
+ if(e.target.closest('[data-sk-retry]'))renderSkillTab();});
+document.getElementById('gmb').addEventListener('input',e=>{const r=e.target.closest('[data-sk-range]');if(!r)return;
+ const card=SK.cards[+r.closest('.sk-card').dataset.card];SK.lv[card.lvKey]=+r.value;skRepaintLv(card.lvKey);});
+const skHover=matchMedia('(hover:hover) and (pointer:fine)'); // touch taps also fire synthetic mouse events; hover only for a real mouse
+document.getElementById('gmb').addEventListener('mouseover',e=>{const t=e.target.closest('.sk-term');if(t&&skHover.matches)skShowTip(t);});
+document.getElementById('gmb').addEventListener('mouseout',e=>{if(skHover.matches&&e.target.closest('.sk-term'))skHideTip();});
+document.getElementById('gmb').addEventListener('focusin',e=>{const t=e.target.closest('.sk-term');if(t)skShowTip(t);});
+document.getElementById('gmb').addEventListener('focusout',e=>{if(e.target.closest('.sk-term'))skHideTip();});
+document.querySelector('#gm .gpane').addEventListener('scroll',()=>{const t=document.getElementById('sktip');
+ if(t&&t.classList.contains('show')&&Date.now()-(+t.dataset.at||0)>600)skHideTip();},{passive:true});
+addEventListener('resize',skHideTip);
+
 
 // ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of every student (RALL), then Save = reload =====
 // D = the working copy (one entry per student, every field filled); only Save / Import write it to the browser.

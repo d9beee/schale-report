@@ -1,64 +1,24 @@
-# ski3 — dịch nốt toàn bộ mô tả kỹ năng + kỹ năng dạng 2 (nền 71f2dcc ski2)
+# ski4 — gắn giao diện tab Kỹ năng vào popup học sinh (nền bdd4c46 ski3)
 
-Tab "Kỹ năng" popup học sinh, gói 3: dịch nốt 434 mô tả còn lại và bổ sung
-kỹ năng dạng 2. **Chưa gắn giao diện** — trang chạy như cũ, gói UI là ski4.
+## Chép vào repo (toàn bộ chép đè đúng đường dẫn, KHÔNG có file mới)
+- `index.html` → gốc repo (4 tab Cơ bản/Kỹ năng/Nâng cấp/Meta & Raid, cache `d=20261218-ski4`)
+- `js/app.js` → `js/` (khối ski4: nạp lười `data/skills.js`, thẻ kỹ năng, kéo cấp, tooltip)
+- `css/ui.css` → `css/` (một khối sạch cuối file)
+- `DESIGN.md`, `CODEMAP.md`, `_TEAM_NOTES.md` → gốc repo (nguyên file, chép đè)
 
-## Cách chép
+Thư mục `shots/` là ảnh nghiệm thu, **không chép vào repo**.
 
-Chép cả cây thư mục trong zip đè lên repo, giữ nguyên cấu trúc:
+## Có gì mới
+- Popup học sinh đủ 4 tab; tab cũ "Kỹ năng & trang bị" đổi tên "Nâng cấp" (nội dung giữ nguyên), điện thoại rãnh tab lưới 2×2.
+- Tab Kỹ năng đầy đủ cho người mới: thẻ Normal gọn để đầu (92 em không đòn thường ghi rõ), EX, Basic gạt Basic+ (trang bị yêu thích), Enhanced gạt ES/ES+ chung cấp, Sub, kỹ năng dạng 2 sau thẻ cha, thẻ vật triệu hồi theo cấp EX.
+- Thanh kéo cấp + −/+ + nhãn Lv, mặc định tối đa, Tất cả Lv1/Tối đa; Hoshino (Armed) gạt Tank/Dealer.
+- Thuật ngữ gạch chân + icon, màu buff/debuff/chỉ số/đặc biệt, tooltip rê chuột/chạm/focus.
+- Dạng 2 không cost dãy 10 giá trị (hào quang Miku/Izumi (New Year)/Azusa (Racing), Kurumi Iron Defense): thanh kéo riêng Lv1–10, không gán bừa cho cấp EX/Basic.
+- `data/skills.js` nạp lười khi mở tab lần đầu; icon chỉ tải của em đang mở.
 
-Chép đè (5 file):
-- `data/skills.js` → `data/`
-- `tools/gen_skills.py` → `tools/`
-- `tools/skill-desc-vi.json` → `tools/`
-- `DESIGN.md` → gốc repo
-- `_TEAM_NOTES.md` → gốc repo (nguyên file)
+## Nghiệm thu
+Playwright Chromium PC 1440×900 + Android 412×915, WebKit 430×932, sáng/tối: 167 kiểm tra đạt (Aru/Rio/Kokoro/Serina/Yuuka/Iroha/Hoshino/Toki/Miku, kéo cấp, gạt ES+/GearPublic/dạng, tooltip, đổi tab, đóng/mở), không tràn ngang, vùng bấm ≥44px, 0 lỗi JS. iPhone thật là kiểm chứng Safari cuối.
 
-File mới phải chép riêng (2 icon, vào thư mục đã có `Icons/skill/`):
-- `Icons/skill/COMMON_SKILLICON_SUMMON.webp`
-- `Icons/skill/SKILLICON_CH0334_EXSKILL.webp`
-
-Không đụng CSS/JS trang nên không tăng khóa cache; giữ `ba_terms_v1`.
-Chép xong nhớ `git add` cả 2 icon mới khi push.
-
-## Nội dung
-
-- Dịch nốt 434 mô tả còn cờ `vi:0` (EX/Basic/Sub của 123 em ngoài nhóm
-  ưu tiên + 49 GearPublic + 16 kỹ năng vật triệu hồi) và 26 kỹ năng dạng 2
-  mới: độ phủ tiếng Việt **1.079/1.513 (71%) → 1.539/1.539 (100%)**.
-- Rà EX đổi dạng: SchaleDB JSON có trường `ExtraSkills` chứa kỹ năng dạng 2
-  (ski2 khai tay Kokoro/Rana vì chưa thấy trường này; ski3 bỏ khai tay,
-  generator đọc thẳng). Tổng 28 kỹ năng dạng 2 của 18 em, gồm Toki
-  (tia Abi-Eshuh cost 5), Kisaki (Swimsuit) cost 0, Ibuki (Swimsuit),
-  Neru (School), Hina (Dress) 3 nốt, Mika (Swimsuit)/Rabu/Aris (Armed),
-  Basic dạng 2 của Toki/Shiroko*Terror/Utaha (Cheer Squad). Dữ liệu sinh
-  thành danh sách `x` trong kỹ năng cha; bản dịch ở khóa `exx/basicx/gearx`
-  trong `tools/skill-desc-vi.json`.
-- Vật triệu hồi nhiều kỹ năng (Sena 2 kỹ năng trùng tên, Reisa (Magical) 3)
-  nay dịch dạng danh sách theo thứ tự; khóa gốc Hoshino (Armed) chép bản
-  dịch Dealer (khóa gốc là bản ghi Dealer).
-- Generator tải SchaleDB kèm User-Agent trình duyệt (thiếu là 403).
-
-## Kiểm chứng
-
-- `python tools/gen_skills.py --check` đạt: 285 khóa, 1.539/1.539 mô tả
-  tiếng Việt, 154 icon đủ file, chỗ trống thông số khớp Parameters kể cả
-  kỹ năng dạng 2 và vật triệu hồi, mẫu Toramaru 377% / Kokoro / Rana /
-  Toki 1153% / Kisaki 2500 / Ibuki 60,7% / Neru 1469%.
-- `node --check data/skills.js` đạt.
-- Rà dịch bằng script: 457/457 mô tả mới khớp chỗ trống `<?n>` và thẻ
-  thuật ngữ với gốc, nhãn đúng từ điển, không sót tiếng Anh; đối chiếu
-  mẫu ngẫu nhiên với gốc đạt.
-
-## Còn lại cho ski4 (gắn UI)
-
-- Gắn tab Kỹ năng vào popup, đổi tên tab cũ thành "Nâng cấp", thanh kéo
-  cấp, tooltip thuật ngữ, nạp lười `data/skills.js`, nghiệm thu
-  PC/Android 412/WebKit 430 sáng/tối.
-- Kỹ năng dạng 2 không cost có dãy thông số 10 giá trị (hào quang khi
-  triệu hồi Hatsune Miku/Izumi (New Year)/Azusa (Racing), Kurumi
-  Iron Defense): UI quyết thanh kéo theo cấp nào.
-- Thẻ Normal Attack: 7 em có câu viết tay, 186 em sinh thẻ gọn từ dữ
-  liệu hit/băng đạn, 92 em Support không có đòn thường.
-- Bẫy định dạng thông số khi hiển thị đã ghi ở DESIGN mục 21
-  (`20s`, `1.5&times;`, mảnh câu tiếng Anh, thẻ `<kb:1>`).
+## Còn lại
+- Thuật ngữ thiếu icon (19) hiện không icon, chưa chắc icon (12) hiện icon ứng viên — chờ Sensei bổ sung/xác nhận (danh sách `iconState` trong `tools/skill-terms-vi.json`).
+- Gói phát hành: changelog + bài Facebook.

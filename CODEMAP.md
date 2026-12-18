@@ -61,6 +61,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Lưới sảnh máy tính (vị trí từng ô) | `12 equal columns, one gap` |
 | Thu gọn thành icon khi chật (desktop) | `===== AUTO-COMPACT (desktop, JS adds .cmp` |
 | Popup học sinh kính + tab | `===== STUDENT SHEET · glass` |
+| Tab Kỹ năng: thẻ, thanh kéo cấp, tooltip | `===== ski4: student sheet` (cuối `css/ui.css`) |
 | **Mọi nút & tab** (40px, 2 trạng thái, Xóa lọc đỏ) | `===== BUTTONS & TABS · one system` |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
@@ -99,6 +100,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Ưu tiên âm thanh giữa các màn | `===== sound priority` |
 | Vẽ Tier list (thẻ, chip, lưới) | `function gridCards` · `function cards(` |
 | Popup học sinh: mở, nội dung, tab | `function openStu` · `function stuInfo` · `function uePick` · `function growBody` |
+| Tab Kỹ năng popup (thẻ skill, kéo cấp, tooltip thuật ngữ) | `===== ski4: student sheet` · `function renderSkillTab` · dữ liệu lười `data/skills.js` (`window.SKILL_DATA`, sinh bằng `tools/gen_skills.py`) |
 | Lọc học sinh (vai trò, đạn, giáp…) | `// search + filters (role` |
 | **Màn Roster** (sửa, lưu, xuất/nhập file) | `===== ROSTER screen (#roster)` |
 | Số liệu trang đầu + "điểm dừng" theo roster | `===== metrics + stop lanes` |
