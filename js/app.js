@@ -2745,13 +2745,13 @@ function skChips(skill,lv){const c=[];
   else if(r.Type==='Fan')c.push('Phạm vi hình quạt');}
  return c.map(x=>`<span class="sk-chip">${x}</span>`).join('');}
 function skNormal(e){const n=e.normal;
- if(!n)return{type:'Normal Attack',title:'Không có đòn đánh thường',plain:true,html:'Học sinh này <b>không có đòn đánh thường</b> — đứng hàng sau hỗ trợ đội bằng kỹ năng thay vì tự bắn. Đây không phải thiếu dữ liệu.',chips:''};
+ if(!n)return{type:'Normal Attack',title:'Không có đòn đánh thường',plain:true,icon:'Icons/badge/rp-attack.png',html:'Học sinh này <b>không có đòn đánh thường</b> — đứng hàng sau hỗ trợ đội bằng kỹ năng thay vì tự bắn. Đây không phải thiếu dữ liệu.',chips:''};
  const hits=n.hits||[],per=hits.map(h=>+(h/100).toFixed(1)),tot=+(hits.reduce((a,b)=>a+b,0)/100).toFixed(1);
  const fmt=v=>String(v).replace('.',',');
  const auto=hits.length>1?`Bắn ${hits.length} viên, mỗi viên gây ${fmt(per[0])}% sát thương (tổng ${fmt(tot)}%) lên 1 địch.`
   :`Gây ${fmt(tot)}% sát thương lên 1 địch.`;
  const html=n.d?skDesc({d:n.d},1):`${auto} Băng đạn ${n.ammo} phát, hết đạn tự nạp lại rồi bắn tiếp. Đây là đòn tự động: không tốn cost và không có cấp để nâng.`;
- return{type:'Normal Attack · tự động',title:'Đòn đánh thường',plain:true,html,
+ return{type:'Normal Attack · tự động',title:'Đòn đánh thường',plain:true,icon:'Icons/badge/rp-attack.png',html,
   chips:[hits.length>1?`${hits.length} hit`:'1 hit',`Băng đạn ${n.ammo}`,n.range?`Tầm ${n.range}`:''].filter(Boolean).map(x=>`<span class="sk-chip">${x}</span>`).join('')};}
 function skCards(e){const cards=[{id:'normal',...skNormal(e)}];
  const add=(id,type,skill,lvKey,extra)=>{if(skill)cards.push({id,type,skill,lvKey,max:skill.max,...extra});};
@@ -2774,7 +2774,7 @@ function skCards(e){const cards=[{id:'normal',...skNormal(e)}];
 function skLevel(card){if(!card.max)return 1;return Math.min(card.max,SK.lv[card.lvKey]||card.max);}
 function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
  const icon=s&&s.icon?`<span class="sk-ic"><img src="Icons/skill/${s.icon}" alt="" loading="lazy"></span>`
-  :`<span class="sk-ic plain"><img src="Icons/game/Type_Attack.png" alt="" loading="lazy"></span>`;
+  :`<span class="sk-ic plain"><img src="${card.icon||'Icons/game/Type_Attack.png'}" alt="" loading="lazy"></span>`;
  const tog=card.toggle?`<span class="sk-seg" role="group" aria-label="Chuyển biến thể kỹ năng">${card.toggle.labels.map((l,j)=>
   `<button type="button" data-sk-tog="${card.toggle.kind}" data-v="${j}" aria-pressed="${card.toggle.on===j}">${l}</button>`).join('')}</span>`:'';
  const lvl=card.max&&card.lvKey===card.id||card.max&&['ex','basic','es','sub'].includes(card.id)
@@ -2790,7 +2790,7 @@ function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
 function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)return;
  const e=window.SKILL_DATA.students[skKey()]||window.SKILL_DATA.students[SK.name];
  if(!e){pane.innerHTML='<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
- SK.cards=skCards(e);
+ SK.cards=skCards(e);pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||''; // ski5: icon tile colour follows the student's ammo type
  const form=/^Hoshino \(Armed\)/.test(SK.name)?`<div class="sk-form"><span>Dạng chiến đấu:</span><span class="sk-seg" role="group" aria-label="Dạng Hoshino (Armed)">
   ${['Tank','Dealer'].map(f=>`<button type="button" data-sk-form="${f}" aria-pressed="${SK.form===f}">${f}</button>`).join('')}</span></div>`:'';
  pane.innerHTML=`${form}<div class="sk-bar"><span>Số liệu theo <b>cấp đang chọn</b> · mặc định cấp tối đa · chạm thuật ngữ gạch chân để xem giải thích</span>

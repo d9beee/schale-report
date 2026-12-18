@@ -2915,12 +2915,13 @@ body:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden;overscroll-behavio
 #mbx .nw-ic .nw-lab{transform:translateX(-24px)}
 body:not(:has(#home.on)) #mbx{display:none!important}
 
-/* ===== ski4: student sheet "Kỹ năng" tab (skill cards, level sliders, term tooltips) =====
+/* ===== ski4+ski5: student sheet "Kỹ năng" tab (skill cards, level sliders, term tooltips) =====
    One clean block; colours/fonts/radii from DESIGN tokens, term colours measured for both themes:
    buff #0f7d4b / debuff #b4192f / stat #b34d00 on paper (light), #4ade80 / #ff7a6e / #ffb25e (dark). */
 .gbox[data-t=skill] :is(.gp-info,.gp-grow,.gp-meta,.gsrc),
 .gbox:not([data-t=skill]) .gp-skill{display:none}
 .gtabs .seg button{flex:1 1 auto}
+.gbox[data-t=skill] .gpane{padding-inline:12px} /* ski5: cards stretch to the right column (was 20px side padding) */
 @media (max-width:900px){#gtabs .seg{display:grid;grid-template-columns:1fr 1fr}#gtabs .seg button{width:100%}}
 .sk-bar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3);
  font-size:var(--fs-sm);color:var(--muted)}
@@ -2936,10 +2937,13 @@ body:not(:has(#home.on)) #mbx{display:none!important}
  padding:var(--s4);box-shadow:0 2px 10px rgba(21,74,128,.06)}
 html[data-theme=dark] .sk-card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .sk-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.gp-skill[data-ammo=E]{--sk-ammo:var(--exp)} .gp-skill[data-ammo=P]{--sk-ammo:var(--pie)}
+.gp-skill[data-ammo=M]{--sk-ammo:var(--mys)} .gp-skill[data-ammo=S]{--sk-ammo:var(--son)}
+.gp-skill[data-ammo=C]{--sk-ammo:var(--cor)}
 .sk-ic{flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:var(--r-md);
- background:linear-gradient(145deg,#e8a33d,#c97a1e)}
+ background:linear-gradient(145deg,color-mix(in srgb,var(--sk-ammo,#c97a1e) 68%,#fff),var(--sk-ammo,#c97a1e))}
 .sk-ic img{width:78%;height:78%;object-fit:contain}
-.sk-ic.plain{background:var(--sky-soft);border:1px solid var(--line)}
+.sk-ic.plain img{width:88%;height:88%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .sk-ttl{min-width:0;margin-right:auto}
 .sk-ttl h5{text-transform:none;letter-spacing:0;font-size:var(--fs-lg);margin:0;font-weight:800;line-height:1.2;color:var(--ink)}
 #gmb .sk-ttl h5{color:var(--ink)}
