@@ -1,38 +1,64 @@
-# Gói ski2 — dịch mô tả đợt 1 + sửa generator triệu hồi/EX2 (18/12/2026)
+# ski3 — dịch nốt toàn bộ mô tả kỹ năng + kỹ năng dạng 2 (nền 71f2dcc ski2)
 
-Nền: `086d249` (ski1 đã push). Chưa gắn giao diện popup, trang chạy như cũ.
+Tab "Kỹ năng" popup học sinh, gói 3: dịch nốt 434 mô tả còn lại và bổ sung
+kỹ năng dạng 2. **Chưa gắn giao diện** — trang chạy như cũ, gói UI là ski4.
 
 ## Cách chép
 
-Chép đè đúng đường dẫn trong repo (không có file mới):
+Chép cả cây thư mục trong zip đè lên repo, giữ nguyên cấu trúc:
 
-| File trong gói | Chép vào |
-|---|---|
-| `data/skills.js` | `data/skills.js` |
-| `tools/gen_skills.py` | `tools/gen_skills.py` |
-| `tools/skill-desc-vi.json` | `tools/skill-desc-vi.json` |
-| `DESIGN.md` | `DESIGN.md` (gốc repo) |
-| `_TEAM_NOTES.md` | `_TEAM_NOTES.md` (gốc repo, nguyên file chép đè) |
+Chép đè (5 file):
+- `data/skills.js` → `data/`
+- `tools/gen_skills.py` → `tools/`
+- `tools/skill-desc-vi.json` → `tools/`
+- `DESIGN.md` → gốc repo
+- `_TEAM_NOTES.md` → gốc repo (nguyên file)
 
-Không đụng CSS/JS trang nên không tăng khóa cache; không sửa điều khoản nên giữ `ba_terms_v1`.
+File mới phải chép riêng (2 icon, vào thư mục đã có `Icons/skill/`):
+- `Icons/skill/COMMON_SKILLICON_SUMMON.webp`
+- `Icons/skill/SKILLICON_CH0334_EXSKILL.webp`
+
+Không đụng CSS/JS trang nên không tăng khóa cache; giữ `ba_terms_v1`.
+Chép xong nhớ `git add` cả 2 icon mới khi push.
 
 ## Nội dung
 
-- Dịch mô tả đợt 1: 477 mô tả EX/Basic/Sub/GearPublic của nhóm tier SS+/SS/S/A + banner Global sắp tới + meta raid top 50. Độ phủ tiếng Việt: 600/1.511 (39%) → **1.079/1.513 (71%)**. Còn 434 mô tả chưa dịch (cờ `vi:0`) để ski3: EX/Basic/Sub của 123 em ngoài nhóm ưu tiên, 49 GearPublic, 16 kỹ năng vật triệu hồi.
-- Kỹ năng vật triệu hồi theo **cấp EX** người triệu hồi: generator cắt Parameters còn 5 giá trị, `max:5`, cờ `lvlBy:"ex"` (Toramaru tối đa 377%, không phải 531%).
-- Thêm EX2 khai tay trong `MANUAL_EX2` (SchaleDB JSON chỉ có dạng 1): Kokoro “Back to Surface!” (cost 2, 36,4→69,2%/15 giây, nguồn Wikiru) và Rana “1-byte Burst” (cost 5, 161→453%, nguồn SchaleDB/Fandom), kèm bản dịch tiếng Việt.
-- DESIGN mục 21 cập nhật quy ước trên + bẫy định dạng thông số khi gắn UI.
+- Dịch nốt 434 mô tả còn cờ `vi:0` (EX/Basic/Sub của 123 em ngoài nhóm
+  ưu tiên + 49 GearPublic + 16 kỹ năng vật triệu hồi) và 26 kỹ năng dạng 2
+  mới: độ phủ tiếng Việt **1.079/1.513 (71%) → 1.539/1.539 (100%)**.
+- Rà EX đổi dạng: SchaleDB JSON có trường `ExtraSkills` chứa kỹ năng dạng 2
+  (ski2 khai tay Kokoro/Rana vì chưa thấy trường này; ski3 bỏ khai tay,
+  generator đọc thẳng). Tổng 28 kỹ năng dạng 2 của 18 em, gồm Toki
+  (tia Abi-Eshuh cost 5), Kisaki (Swimsuit) cost 0, Ibuki (Swimsuit),
+  Neru (School), Hina (Dress) 3 nốt, Mika (Swimsuit)/Rabu/Aris (Armed),
+  Basic dạng 2 của Toki/Shiroko*Terror/Utaha (Cheer Squad). Dữ liệu sinh
+  thành danh sách `x` trong kỹ năng cha; bản dịch ở khóa `exx/basicx/gearx`
+  trong `tools/skill-desc-vi.json`.
+- Vật triệu hồi nhiều kỹ năng (Sena 2 kỹ năng trùng tên, Reisa (Magical) 3)
+  nay dịch dạng danh sách theo thứ tự; khóa gốc Hoshino (Armed) chép bản
+  dịch Dealer (khóa gốc là bản ghi Dealer).
+- Generator tải SchaleDB kèm User-Agent trình duyệt (thiếu là 403).
 
 ## Kiểm chứng
 
-- `python tools/gen_skills.py --check` đạt (gồm kiểm Toramaru 279→377%, EX2 Kokoro/Rana, triệu hồi `max:5`/`lvlBy:"ex"`, 152 icon đủ file).
+- `python tools/gen_skills.py --check` đạt: 285 khóa, 1.539/1.539 mô tả
+  tiếng Việt, 154 icon đủ file, chỗ trống thông số khớp Parameters kể cả
+  kỹ năng dạng 2 và vật triệu hồi, mẫu Toramaru 377% / Kokoro / Rana /
+  Toki 1153% / Kisaki 2500 / Ibuki 60,7% / Neru 1469%.
 - `node --check data/skills.js` đạt.
-- Rà dịch bằng script: 477/477 mô tả khớp chỗ trống `<?n>` và thẻ thuật ngữ với gốc, nhãn đúng từ điển `skill-terms-vi.json`, không sót câu tiếng Anh trong phần đã dịch; đối chiếu mẫu ngẫu nhiên với mô tả gốc.
+- Rà dịch bằng script: 457/457 mô tả mới khớp chỗ trống `<?n>` và thẻ
+  thuật ngữ với gốc, nhãn đúng từ điển, không sót tiếng Anh; đối chiếu
+  mẫu ngẫu nhiên với gốc đạt.
 
-## Chỗ gốc mơ hồ, đã dịch sát gốc (rà lại ở ski3/gói gắn UI nếu cần)
+## Còn lại cho ski4 (gắn UI)
 
-- Tâm vòng tròn không nêu trong gốc ở nhiều kỹ năng (dịch trung tính “trong vòng tròn” hoặc “quanh điểm chỉ định” theo ngữ cảnh).
-- EX biến thể theo mục tiêu được chọn (Mika (Swimsuit), Aris (Armed), Rabu): gốc không liệt kê từng biến thể, không tự bổ sung.
-- Shimiko (Magical) Basic: gốc ghi giảm kháng sát thương chí mạng của đồng đội trong vòng tròn — nghe như đánh đổi, nên đối chiếu nguồn khác trước khi đăng.
-- Thông số dạng mảnh câu tiếng Anh (`one/two`, `1 debuff`, Eimi (Swimsuit)…) và thẻ `<kb:1>` khoảng cách đẩy/kéo (Mine/Aoba): khâu hiển thị phải định dạng/dịch, xem DESIGN mục 21.
-- EX đổi dạng của Toki, Kisaki (Swimsuit), Ibuki (Swimsuit)… chưa khai EX2, để gói sau rà.
+- Gắn tab Kỹ năng vào popup, đổi tên tab cũ thành "Nâng cấp", thanh kéo
+  cấp, tooltip thuật ngữ, nạp lười `data/skills.js`, nghiệm thu
+  PC/Android 412/WebKit 430 sáng/tối.
+- Kỹ năng dạng 2 không cost có dãy thông số 10 giá trị (hào quang khi
+  triệu hồi Hatsune Miku/Izumi (New Year)/Azusa (Racing), Kurumi
+  Iron Defense): UI quyết thanh kéo theo cấp nào.
+- Thẻ Normal Attack: 7 em có câu viết tay, 186 em sinh thẻ gọn từ dữ
+  liệu hit/băng đạn, 92 em Support không có đòn thường.
+- Bẫy định dạng thông số khi hiển thị đã ghi ở DESIGN mục 21
+  (`20s`, `1.5&times;`, mảnh câu tiếng Anh, thẻ `<kb:1>`).

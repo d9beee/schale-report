@@ -13,32 +13,22 @@ FILES = ["students.min.json", "summons.min.json", "localization.min.json"]
 SKILL_KEYS = [("Ex", "ex"), ("Public", "basic"), ("GearPublic", "gear"),
               ("Passive", "es"), ("WeaponPassive", "esplus"),
               ("ExtraPassive", "sub")]
-# Second EX form some students switch to; SchaleDB JSON only carries the
-# first form, so these are verified by hand (ski2, 18/12/2026):
-# Kokoro "Back to Surface!" per Wikiru (cost 2, same 36.4->69.2% series as
-# EX1, 15s, removes the EX1 buff, leaves the submerged state).
-# Rana "1-byte Burst" per SchaleDB student page + Fandom (cost 5, 8 bouncing
-# hits, repeat hits on the same enemy deal 90% less, Puppy's stats).
-MANUAL_EX2 = {
-    "Kokoro": {"Name": "Back to Surface!", "Cost": [2, 2, 2, 2, 2],
-               "Parameters": [["36.4%", "41.9%", "52.8%", "58.3%", "69.2%"]],
-               "Desc": "Increases one ally except self's "
-                       "<b:EnhanceBasicsDamageRate> by <?1> for 15s. "
-                       "Removes the effect of \"Dive, Start!\" if present. "
-                       "Kokoro leaves the submerged state."},
-    "Rana": {"Name": "1-byte Burst", "Cost": [5, 5, 5, 5, 5], "Range": 1500,
-             "Parameters": [["161%", "210%", "307%", "356%", "453%"]],
-             "Desc": "Deals <?1> damage 8 times, bouncing between up to 8 "
-                     "enemies. Repeat hits on the same enemy deal 90% less "
-                     "damage. (Calculated using Puppy's stats.)"},
-}
+# Second skill forms (EX/Basic a student switches to mid-battle) live in
+# each skill's ExtraSkills list in SchaleDB JSON (ski3, 18/12/2026; ski2
+# hand-declared Kokoro/Rana before this field was noticed). They are
+# emitted as the parent skill's "x" list; translations sit in
+# skill-desc-vi.json under "<key>x" (exx/basicx/gearx), same order.
 
 
 def load_json(name, cache):
     if cache:
         with open(os.path.join(cache, name), encoding="utf-8") as f:
             return json.load(f)
-    with urllib.request.urlopen(BASE + name, timeout=60) as r:
+    # schaledb.com returns 403 without a browser User-Agent.
+    req = urllib.request.Request(BASE + name, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                      "AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -65,7 +55,7 @@ def conv_desc(desc):
     return re.sub(r"<([bdcs]):([^>]+)>", r"[[\1:\2]]", desc or "")
 
 
-def skill_obj(sk, vi_desc, param_limit=None):
+def skill_obj(sk, vi_desc, param_limit=None, extra_vi=None):
     params = sk.get("Parameters", [])
     if param_limit:
         params = [row[:param_limit] for row in params]
@@ -82,6 +72,15 @@ def skill_obj(sk, vi_desc, param_limit=None):
     if sk.get("Icon"):
         o["icon"] = sk["Icon"] + ".webp"
     o["max"] = len(o["p"][0]) if o["p"] else len(o.get("cost", []))
+    extra = sk.get("ExtraSkills") or []
+    if extra:
+        # Second forms the skill switches to (Toki Abi-Eshuh lasers,
+        # Kisaki/Ibuki/Neru EX2, Hina (Dress) notes...). Some carry a
+        # 10-value parameter row and no cost (aura while summoned);
+        # "max" then follows the row length, UI decides the slider.
+        o["x"] = [skill_obj(xs, (extra_vi or [None] * len(extra))[i]
+                            if i < len(extra_vi or []) else None)
+                  for i, xs in enumerate(extra)]
     return o
 
 
@@ -129,16 +128,14 @@ def main():
             if not sk:
                 continue
             vi = seed_s.get(key2) or templates.get(sk.get("Desc", ""))
-            entry[key2] = skill_obj(sk, vi)
+            entry[key2] = skill_obj(sk, vi, extra_vi=seed_s.get(key2 + "x"))
             stats["vi" if vi else "en"] += 1
             if entry[key2].get("icon"):
                 stats["icons"].add(entry[key2]["icon"])
-        if key in MANUAL_EX2:
-            vi = seed_s.get("ex2")
-            entry["ex2"] = skill_obj(MANUAL_EX2[key], vi)
-            if entry.get("ex", {}).get("icon"):
-                entry["ex2"]["icon"] = entry["ex"]["icon"]
-            stats["vi" if vi else "en"] += 1
+            for xs in entry[key2].get("x", []):
+                stats["vi" if xs["vi"] else "en"] += 1
+                if xs.get("icon"):
+                    stats["icons"].add(xs["icon"])
         if rec.get("Summons"):
             entry["summons"] = []
             for sref in rec["Summons"]:
@@ -148,10 +145,19 @@ def main():
                     errors.append(f"{key}: summon {sid} missing in summons data")
                     continue
                 skills = []
+                # Seed: summon name -> list of translations in skill
+                # order (a summon can have several skills, even sharing
+                # one name like Sena's ambulance); a plain string is the
+                # legacy single-skill form (Toramaru).
+                seed_sum = (seed_s.get("summon") or {}).get(sm["Name"])
                 for sk in sm["Skills"]:
                     if sk.get("Type") == "Normal":
                         continue
-                    vi = (seed_s.get("summon") or {}).get(sm["Name"])
+                    if isinstance(seed_sum, list):
+                        vi = (seed_sum[len(skills)]
+                              if len(skills) < len(seed_sum) else None)
+                    else:
+                        vi = seed_sum
                     # Summon skills scale with the summoner's EX level
                     # (Lv1-5), not Basic: only the first 5 values apply
                     # (Wikiru Iroha; Toramaru max 377%, not 531%).
@@ -215,22 +221,26 @@ def main():
             p = os.path.join(icon_dir, icon)
             if not (os.path.exists(p) and os.path.getsize(p) > 500):
                 errors.append(f"icon missing/small: {icon}")
+        def check_skill(label, sk):
+            need = max([int(x) for x in re.findall(r"<\?(\d+)>", sk["d"])]
+                       or [0])
+            if need > len(sk["p"]):
+                errors.append(f"{label}: placeholder <?{need}> but "
+                              f"{len(sk['p'])} parameter rows")
+            for row in sk["p"]:
+                if len(row) != sk["max"]:
+                    errors.append(f"{label}: parameter row length "
+                                  f"{len(row)} != max {sk['max']}")
+            for i, xs in enumerate(sk.get("x", [])):
+                check_skill(f"{label}.x{i}", xs)
+
         for key, e in out.items():
-            for k in ("ex", "ex2", "basic", "gear", "es", "esplus", "sub"):
+            for k in ("ex", "basic", "gear", "es", "esplus", "sub"):
                 if k not in e:
-                    if k not in ("gear", "ex2"):
+                    if k != "gear":
                         errors.append(f"{key}: missing {k}")
                     continue
-                sk = e[k]
-                need = max([int(x) for x in re.findall(r"<\?(\d+)>", sk["d"])]
-                           or [0])
-                if need > len(sk["p"]):
-                    errors.append(f"{key}.{k}: placeholder <?{need}> but "
-                                  f"{len(sk['p'])} parameter rows")
-                for row in sk["p"]:
-                    if len(row) != sk["max"]:
-                        errors.append(f"{key}.{k}: parameter row length "
-                                      f"{len(row)} != max {sk['max']}")
+                check_skill(f"{key}.{k}", e[k])
             for sm in e.get("summons", []):
                 for sk in sm["skills"]:
                     if sk["max"] != 5 or sk.get("lvlBy") != "ex":
@@ -241,6 +251,7 @@ def main():
                         if len(row) != 5:
                             errors.append(f"{key} summon {sm['name']}: "
                                           f"parameter row length {len(row)}")
+                    check_skill(f"{key} summon {sm['name']}", sk)
         aru = out["Aru (Dress)"]["ex"]["p"][0][-1]
         if aru != "83.4%":
             errors.append(f"Aru (Dress) EX max {aru} != 83.4%")
@@ -249,14 +260,24 @@ def main():
         tora = out["Iroha"]["summons"][0]["skills"][0]["p"][0]
         if tora != ["279%", "293%", "307%", "363%", "377%"]:
             errors.append(f"Toramaru params {tora} != 279..377%")
-        kok = out["Kokoro"].get("ex2", {})
+        kok = out["Kokoro"]["ex"].get("x", [{}])[0]
         if kok.get("cost") != [2, 2, 2, 2, 2] or \
                 kok.get("p") != [["36.4%", "41.9%", "52.8%", "58.3%", "69.2%"]]:
-            errors.append(f"Kokoro ex2 {kok.get('cost')} {kok.get('p')}")
-        rana = out["Rana"].get("ex2", {})
+            errors.append(f"Kokoro ex.x {kok.get('cost')} {kok.get('p')}")
+        rana = out["Rana"]["ex"].get("x", [{}])[0]
         if rana.get("cost") != [5, 5, 5, 5, 5] or \
                 rana.get("p") != [["161%", "210%", "307%", "356%", "453%"]]:
-            errors.append(f"Rana ex2 {rana.get('cost')} {rana.get('p')}")
+            errors.append(f"Rana ex.x {rana.get('cost')} {rana.get('p')}")
+        toki = out["Toki"]["ex"].get("x", [{}])[0]
+        if toki.get("cost") != [5, 5, 5, 5, 5] or \
+                toki.get("p", [[]])[1][-1] != "1153%":
+            errors.append(f"Toki ex.x {toki.get('cost')} {toki.get('p')}")
+        for name, want in (("Kisaki (Swimsuit)", "2500"),
+                           ("Ibuki (Swimsuit)", "60.7%"),
+                           ("Neru (School)", "1469%")):
+            xs = out[name]["ex"].get("x", [{}])[0]
+            if xs.get("p", [[]])[0][-1] != want:
+                errors.append(f"{name} ex.x max {xs.get('p')} != {want}")
         for e in errors:
             print("ERROR:", e)
         print("check:", "FAIL" if errors else "OK")
