@@ -1167,6 +1167,10 @@ html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-sha
 .gid h4::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:5px;border-radius:6px;background:linear-gradient(180deg,#00aeef,var(--sky));transform:skewX(-12deg)}
 /* tabs: the shared tab track (BUTTONS & TABS block below); close = small round glass button */
 .gtabs{border-bottom:0!important;padding:12px 14px 8px!important;align-items:center!important;gap:8px!important}
+/* ski6: the sheet grab bar (24px, absolute at the popup top) needs its own strip above the tab
+   track on the two-column layout — with only 12px top padding the pill sat on the track edge.
+   Phone keeps 12px: the portrait band already separates the bar from the tabs. */
+@media (min-width:761px){.gtabs{padding-top:32px!important}}
 .gtabs .seg{display:inline-flex;min-width:0}
 .gtabs .seg button{clip-path:none!important;transition:background .2s,box-shadow .2s}
 .gtabs #gmx{position:relative;z-index:1;margin:0 0 0 auto!important;width:32px!important;height:32px!important;border-radius:50%!important;clip-path:none!important;
@@ -2920,7 +2924,10 @@ body:not(:has(#home.on)) #mbx{display:none!important}
    buff #0f7d4b / debuff #b4192f / stat #b34d00 on paper (light), #4ade80 / #ff7a6e / #ffb25e (dark). */
 .gbox[data-t=skill] :is(.gp-info,.gp-grow,.gp-meta,.gsrc),
 .gbox:not([data-t=skill]) .gp-skill{display:none}
-.gtabs .seg button{flex:1 1 auto}
+/* ski6: tabs share the whole track evenly up to the × button. ID selector on purpose: the shared
+   track rule's :is() carries an ID (#s-new .nw-tabs), so its flex:none beat every .gtabs rule and
+   the four tabs clustered left with ~150px of empty track on the right. */
+#gtabs .seg button{flex:1 1 0;min-width:0}
 .gbox[data-t=skill] .gpane{padding-inline:12px} /* ski5: cards stretch to the right column (was 20px side padding) */
 @media (max-width:900px){#gtabs .seg{display:grid;grid-template-columns:1fr 1fr}#gtabs .seg button{width:100%}}
 .sk-bar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3);
