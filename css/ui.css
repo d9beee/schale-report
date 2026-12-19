@@ -3012,3 +3012,48 @@ html[data-theme=dark] .sk-term.stat{color:#ffb25e}
  .sk-lvl{gap:var(--s2)}
  .sk-lvlab{min-width:76px;padding:9px 6px}
 }
+
+/* ===== mot1: desktop motion (19/12/2026, Sensei approved the 240ms mockup) =====
+   Sliding thumb in the slanted tab trough, pane content in by direction, unified
+   hover/press/sheen, smooth expand. Phone (<=900px) keeps the plain selected
+   background; reduced motion removes travel. DESIGN section 10. */
+:root{--dur-tab:.24s;--dur-pane:.26s;--dur-hover:.15s;--ease-glide:cubic-bezier(.22,1,.36,1)}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}}
+.mot-track{position:relative!important}
+.mot-slab{position:absolute;left:0;top:var(--trk-pad,3px);height:var(--trk-tab,34px);width:0;border-radius:6px;background:var(--btn-on,#0b6bcb);box-shadow:0 2px 6px rgba(15,40,70,.22);pointer-events:none;z-index:0;will-change:transform,width}
+@media (min-width:901px){
+ .mot-track>button{position:relative;z-index:1;transition:color .17s ease .05s,background var(--dur-hover) ease!important}
+ :is(.mot-track,#uboss,#uarm,#bw,#bf,#rfil,#s-new .nw-tabs)>button.on{background:transparent!important;box-shadow:none!important}
+ .mot-track>button:active{transform:scale(.97)!important}
+}
+@media (max-width:900px){.mot-slab{display:none}}
+@media (hover:hover) and (pointer:fine){
+ .mot-track>button:not(.on):hover{background:rgba(255,255,255,.45)!important}
+ html[data-theme=dark] .mot-track>button:not(.on):hover{background:rgba(255,255,255,.14)!important}
+ :is(.scard,#teams.bx .bxc,.chip,.lpill){transition:transform var(--dur-hover) var(--ease-glide),box-shadow var(--dur-hover) ease,border-color var(--dur-hover) ease!important}
+ .scard:hover{transform:translateY(-3px)}
+ .scard .ph img{transition:transform .32s var(--ease-glide)}
+ .scard:hover .ph>img{transform:scale(1.045)}
+ /* sheen rides ::before so the frost scrim on .scard::after stays untouched */
+ :is(.scard,#teams.bx .bxc)::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 62%);transform:translateX(-130%)}
+ :is(.scard,#teams.bx .bxc):hover::before{opacity:1;transform:translateX(130%);transition:transform .52s ease,opacity .15s ease}
+ #teams.bx .bxc:hover{transform:translateY(-2px)}
+ #teams.bx .bxc:hover .bxi{transform:scale(1.06) rotate(-2deg)}
+ #teams.bx .bxi{transition:transform var(--dur-hover) var(--ease-glide)}
+ .chip:hover{transform:translateY(-1px) scale(1.03)}
+ .chip:active{transform:scale(.96)}
+ .avo .chip :is(img,.noav){transition:transform var(--dur-hover) var(--ease-glide),box-shadow var(--dur-hover) ease}
+ .avo .chip:hover :is(img,.noav){transform:translateY(-2px) scale(1.07)}
+ :is(.sfil .fb,.filters button,.uepick button,.uchips button){transition:transform var(--dur-hover) var(--ease-glide),background var(--dur-hover) ease,color var(--dur-hover) ease!important}
+ :is(.sfil .fb,.filters button,.uepick button,.uchips button):hover{transform:translateY(-1px)}
+ :is(.sfil .fb,.filters button,.uepick button,.uchips button):active{transform:scale(.95)}
+}
+@keyframes motPop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.mot-pop{animation:motPop .22s var(--ease-glide)}
+details:is(.lqk,.qh)::details-content{height:0;overflow:hidden;transition:height .28s var(--ease-glide),content-visibility .28s allow-discrete}
+details:is(.lqk,.qh)[open]::details-content{height:auto}
+details.lqk>summary{transition:color var(--dur-hover) ease}
+@media (prefers-reduced-motion:reduce){
+ .mot-slab,:is(.scard,#teams.bx .bxc)::before{display:none!important}
+ .mot-track>button.on{background:var(--btn-on,#0b6bcb)!important}
+}

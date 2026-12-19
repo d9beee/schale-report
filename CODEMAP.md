@@ -63,6 +63,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Popup học sinh kính + tab | `===== STUDENT SHEET · glass` |
 | Tab Kỹ năng: thẻ, thanh kéo cấp, tooltip | `===== ski4: student sheet` (cuối `css/ui.css`) |
 | **Mọi nút & tab** (40px, 2 trạng thái, Xóa lọc đỏ) | `===== BUTTONS & TABS · one system` |
+| Motion máy tính (mảng trượt tab, hover/sheen) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`) |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |

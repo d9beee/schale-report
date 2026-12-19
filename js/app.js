@@ -6440,3 +6440,131 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    window.__clogAnchor=e.currentTarget;
    const spk=document.querySelector('#lobbyCast .rpn');if(spk)spk.click();});}
 }
+
+/* ===== mot1: desktop motion (19/12/2026) =====
+   Sliding thumb in every single-select tab trough, pane content in by direction,
+   pill pop, PvP expand height. 240ms tempo approved by Sensei from the mockup.
+   Traps learned there: troughs re-rendered with innerHTML (#uboss/#uarm/#bw/
+   .nw-tabs) delete the thumb, so it is re-inserted keeping the old position;
+   entrance stagger must skip decorative absolute layers (.bpg portrait at fixed
+   opacity .18) and never animate a whole panel block (reads as a flash). */
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TRACKS='.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil';
+  function btns(track){return Array.prototype.filter.call(track.children,function(el){return el.tagName==='BUTTON'})}
+  function place(track,animate,from){
+    var slab=track.querySelector(':scope>.mot-slab');
+    if(!slab){slab=document.createElement('span');slab.className='mot-slab';slab.setAttribute('aria-hidden','true');track.insertBefore(slab,track.firstChild)}
+    var cur=track.querySelector(':scope>button.on');
+    if(!cur||innerWidth<=900){slab.style.opacity='0';return}
+    slab.style.opacity='1';
+    var x=cur.offsetLeft,w=cur.offsetWidth;
+    if(animate&&from&&!reduced&&(from.x!==x||from.w!==w)){
+      var midX,midW;
+      if(x>from.x){midX=from.x;midW=(x+w)-from.x}else{midX=x;midW=(from.x+from.w)-x}
+      slab.getAnimations().forEach(function(a){a.cancel()});
+      slab.animate([
+        {transform:'translateX('+from.x+'px)',width:from.w+'px'},
+        {transform:'translateX('+midX+'px)',width:midW+'px',offset:.45},
+        {transform:'translateX('+x+'px)',width:w+'px'}
+      ],{duration:240,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+    }else{
+      slab.getAnimations().forEach(function(a){a.cancel()});
+      slab.style.transform='translateX('+x+'px)';slab.style.width=w+'px';
+    }
+  }
+  function setup(track){
+    if(track.dataset.mot)return;track.dataset.mot='1';track.classList.add('mot-track');
+    var slab=document.createElement('span');slab.className='mot-slab';slab.setAttribute('aria-hidden','true');
+    track.insertBefore(slab,track.firstChild);
+    place(track,false);
+    track.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b||b.parentElement!==track)return;
+      var prev=track.querySelector(':scope>button.on');
+      var from=prev?{x:prev.offsetLeft,w:prev.offsetWidth}:null;
+      var list=btns(track),dir=prev?(list.indexOf(b)>=list.indexOf(prev)?1:-1):1;
+      track._motFrom=from;
+      requestAnimationFrame(function(){place(track,true,from);track._motFrom=null;paneMotion(track,dir)});
+    },true);
+    new MutationObserver(function(){
+      var missing=!track.querySelector(':scope>.mot-slab');
+      if(missing){
+        var s2=document.createElement('span');s2.className='mot-slab';s2.setAttribute('aria-hidden','true');
+        track.insertBefore(s2,track.firstChild);
+      }
+      var sl=track.querySelector(':scope>.mot-slab');
+      if(track._motFrom&&sl){sl.style.opacity='1';sl.style.transform='translateX('+track._motFrom.x+'px)';sl.style.width=track._motFrom.w+'px'}
+      else if(missing)place(track,false);
+    }).observe(track,{childList:true});
+  }
+  function scan(){
+    document.querySelectorAll(TRACKS).forEach(setup);
+    document.querySelectorAll('.mot-track').forEach(function(t){
+      var sl=t.querySelector(':scope>.mot-slab');
+      if(sl&&!sl.offsetWidth&&t.getClientRects().length)place(t,false);
+    });
+  }
+  scan();
+  var scanQueued=false;
+  new MutationObserver(function(){
+    if(scanQueued)return;scanQueued=true;
+    requestAnimationFrame(function(){scanQueued=false;scan()});
+  }).observe(document.body,{childList:true,subtree:true});
+  addEventListener('resize',function(){document.querySelectorAll('.mot-track').forEach(function(t){place(t,false)})});
+  setTimeout(scan,600);setTimeout(scan,1800);
+  function stagger(els,dir,step,cap){
+    if(reduced)return;
+    Array.prototype.slice.call(els,0,cap).forEach(function(el,i){
+      if(!el||el.offsetParent===null&&el.getClientRects().length===0)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='absolute'||cs.position==='fixed'||cs.pointerEvents==='none')return;
+      el.animate([
+        {opacity:.92,transform:'translateX('+(dir*8)+'px)'},
+        {opacity:1,transform:'translateX(0)'}
+      ],{duration:260,delay:Math.min(i*step,210),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    });
+  }
+  function paneMotion(track,dir){
+    if(reduced)return;
+    setTimeout(function(){
+      if(track.classList.contains('pvtabs')){
+        var p=document.querySelector('.pvpane.on');if(p)stagger(p.children,dir,34,8);
+      }else if(track.closest('#gtabs')){
+        var g=document.querySelector('#gm .gpane');if(g)stagger(g.children,dir,30,8);
+      }else if(track.id==='ttabs'||track.id==='stumode'||track.closest('#s-stu')){
+        stagger(document.querySelectorAll('#s-stu .scard'),dir,16,18);
+      }else if(track.id==='bw'){
+        var bc=document.getElementById('bcard');if(bc)stagger(bc.children,dir,34,8);
+      }else if(track.id==='bf'||track.closest('#s-boss')||track.closest('#teams')){
+        stagger(document.querySelectorAll('#teams .bxc'),dir,26,12);
+      }else{
+        var sec=track.closest('.screen');
+        if(sec)stagger(sec.querySelectorAll('.tk,.lc,.card,.armor,.metric,.calc-row,.ls'),dir,26,10);
+      }
+    },30);
+  }
+  document.addEventListener('click',function(e){
+    if(reduced)return;
+    var b=e.target.closest('.sfil .fb,.filters button,.uepick button,.uchips button');
+    if(!b)return;
+    requestAnimationFrame(function(){
+      b.classList.remove('mot-pop');void b.offsetWidth;b.classList.add('mot-pop');
+      setTimeout(function(){b.classList.remove('mot-pop')},240);
+    });
+  },true);
+  document.addEventListener('click',function(e){
+    if(reduced)return;
+    var b=e.target.closest('.pvmore,.pvexp');if(!b)return;
+    var target=b.classList.contains('pvmore')?b.parentElement.querySelector('.pvwhy'):b.nextElementSibling;
+    if(!target)return;
+    var h0=target.getBoundingClientRect().height;
+    requestAnimationFrame(function(){
+      var h1=target.getBoundingClientRect().height;
+      if(Math.abs(h1-h0)<2)return;
+      target.style.overflow='hidden';
+      var a=target.animate([{height:h0+'px',opacity:.55},{height:h1+'px',opacity:1}],
+        {duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
+      a.onfinish=function(){target.style.overflow=''};
+    });
+  },true);
+})();
