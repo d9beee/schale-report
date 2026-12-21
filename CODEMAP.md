@@ -68,6 +68,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Popup lọc Học sinh (nút Lọc, chip, lưới viên) | `===== fil14:` (cuối `css/ui.css`) |
 | Cửa sổ Cài đặt sidebar/danh sách + Bản quyền & nguồn | `===== SETTINGS window (set5)` trong `css/ui.css` |
 | Rank vừa một hàng + chọn boss sheet (điện thoại) | `===== mob2:` (cuối `css/ui.css`) |
+| Kỷ luật CTA/trạng thái (focus nút Thông tin JFD + popup roster, vùng bấm 44px điện thoại) + mẫu tab Nhiệm vụ `#tkTabs` khối liền mạch hai đầu thẳng đứng, vách trong nghiêng, navy/vàng, chấm đỏ việc còn lại | `===== uxg1:` (cuối `css/ui.css`); chấm/aria-label render trong `renderTasks` (`js/app.js`) |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |

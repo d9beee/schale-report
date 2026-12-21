@@ -1503,7 +1503,7 @@ const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
 let BSEL=null;
 function curBan(now){const i=BAN.findIndex(b=>b.S<=now&&now<=b.E);return i>=0?i:Math.max(0,BAN.findIndex(b=>b.S>now));}
 function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[am],A=AR[ar];
- const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd}">${VD[vd]}</span>`;
+ const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd==='go'?'pull':vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
   <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot">${slot} · ${ROLE[role]||role}</span><span class="tierb">Tier ${tier}</span></div>
   <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div><button type="button" class="bmore" aria-expanded="false" hidden>Xem thêm</button></div>`;}
@@ -2523,7 +2523,7 @@ const BANOF={};BAN.forEach(b=>b.st.forEach(s=>(BANOF[s[0]]=BANOF[s[0]]||[]).push
 // f = the card name (a form card keeps its own role in STAT), n = the student behind it (tier, UE, banner, bio)
 function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
  const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0],st=STAT[f],T=row&&row[3]?TYPE[row[3]]:st?TYPE[st.a]:bs?TYPE[bs[1]]:null;
- const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?bs[7]:'skip'}">Bạn chưa có</span>`;
+ const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?(bs[7]==='go'?'pull':bs[7]):'skip'}">Bạn chưa có</span>`;
  // fact row in ONE fixed order: Type · Role · ATK · DEF · Position, each in its own labelled cell (STAT first, banner data as fallback)
  const slot=st?(st.k?'Striker':'Special'):(row&&row[2])||(bs&&bs[3])||'';
  const rl=st?[RLV[st.r],st.r2&&RLV[st.r2]].filter(Boolean):bs&&ROLE[bs[4]]?[ROLE[bs[4]]]:[];
@@ -4413,8 +4413,9 @@ function renderTasks(){const list=document.getElementById('tkList');if(!list)ret
   <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
   :'<p class="lnote">Mục này không còn việc nào.</p>';
  // done / total on every tab (label kept in data-l the first time)
- document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c);b.dataset.l??=b.textContent;
-  b.innerHTML=`${b.dataset.l} <small class="tkn">${a.filter(done).length}/${a.length}</small>`;});
+ document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent;
+  b.innerHTML=`<span class="tklab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>${left?'<i class="tkdot" aria-hidden="true"></i>':''}`;
+  b.setAttribute('aria-label',`${b.dataset.l}: ${dn}/${a.length} việc đã xong${left?`, còn ${left} việc`:''}`);});
  document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
  document.getElementById('rTask').textContent=`${n}/${L.length}`;
  {const d=document.getElementById('dTask');if(d){d.textContent=n<L.length?L.length-n:'';d.title=`Còn ${L.length-n} việc`;}}
@@ -4693,11 +4694,10 @@ function fillShell(){const now=new Date();
   pic(b,porImg(top[0],''));b.querySelector('.ttag').textContent=bl?`Còn ${days(cb.E-now)} ngày`:`Mở sau ${days(cb.S-now)} ngày`;
   b.querySelector('small').textContent=cb.st.map(s=>s[0]).join(' · ');if(bl)dot(b);}
  else{b.querySelector('.ttag').textContent='';b.querySelector('small').textContent='Chưa có lịch banner mới';}
- // Dock badges (phone): days left of the open raid / banner, roster size
+ // Dock badges (phone): days left of the open raid / banner only — a badge means real work (uxg1), no static roster count
  const dl=RAIDS.filter(x=>x[1]).map(x=>days(x[0].E-now)),sb=(id,v,t)=>{const e=T(id);if(e){e.textContent=v;e.title=t||'';}};
  sb('dTA',dl.length?Math.min(...dl):'',dl.length?`Raid đang mở, còn ${Math.min(...dl)} ngày`:'');
  sb('dBan',bl?days(cb.E-now):'',bl?`Banner đang mở, còn ${days(cb.E-now)} ngày`:'');
- sb('dStu',Object.keys(OWN).length,'Học sinh trong roster');
  const p=T('tPvp');pic(p,porImg('Shiroko*Terror',''));p.querySelector('.ttag').textContent=`Season ${PVS.n}`;
  pic(T('tStu'),`<img class="" src="Portrait_Full/${avFile(lbStu)}.webp" alt="" loading="lazy" onerror="lbStuErr(this)">`);
  const u=T('tUe'),f=planFor(Math.max(0,+eliIn.value||0)).rows.find(x=>x.st==='ok');pic(u,porImg('Seia',''));
@@ -4870,7 +4870,7 @@ function jfdMap(b,on){const m=document.getElementById('jfdMap');if(!m)return;
  m.innerHTML=`<div class="jmap-in"><img class="jmbg" src="BG/BG_Joint_Firing_Drill.webp" alt="">
   <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag${on?' on':''}">${on?'Đang mở':'Mùa tới'}</span>
    <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${b.t} Drill</b>
-   <button type="button" class="go jinfo">Thông tin</button></div></div>${cs('jl2')}${cs('jl3')}</div>`;
+   <button type="button" class="rf jinfo">Thông tin</button></div></div>${cs('jl2')}${cs('jl3')}</div>`;
  m.querySelector('.jinfo').addEventListener('click',e=>apOpen(jfdPop(b,on),e.currentTarget));}
 // the screen: rebuilt when the season or its state changes, the line under the title ticks every second while it is open
 const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};const cd=document.getElementById('jfdCd');let key='';

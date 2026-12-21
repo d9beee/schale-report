@@ -1086,8 +1086,8 @@ html[data-theme=dark] #s-jfd .jcard{--g:rgba(28,30,56,.8);border-color:rgba(200,
  font-size:calc(var(--fz) * 1.2);font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(20,40,70,.25)}
 #s-jfd .jtag::after{content:"";position:absolute;left:calc(var(--fz) * 1.2);top:100%;border:calc(var(--fz) * .55) solid transparent;border-top-color:var(--bb);border-bottom:0}
 #s-jfd .jtag.on{--bb:#ff7fa6;color:var(--ink)}
-/* "Thông tin" = the site's lemon-yellow main action (.go, BUTTONS & TABS block); only its width / gap are set here */
-#s-jfd .jinfo{align-self:center!important;width:86%!important;margin:calc(var(--fz) * .3) auto 0!important;min-height:calc(var(--fz) * 3.4)!important;padding:0 6px!important}
+/* "Thông tin" = secondary glass button (.rf system, uxg1: info is not the main action); width / gap / 44px touch floor here */
+#s-jfd .jinfo{align-self:center!important;width:86%!important;margin:calc(var(--fz) * .3) auto 0!important;min-height:max(44px,calc(var(--fz) * 3.4))!important;padding:0 6px!important}
 /* "Coming soon ???" = the locked lobby glass (grey, white text) */
 #s-jfd .jcard.cs{--g:rgba(120,132,150,.62);color:#fff;border-color:rgba(255,255,255,.45);padding-top:calc(var(--fz) * 1.6);padding-bottom:calc(var(--fz) * 1.9)}
 html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
@@ -1197,9 +1197,9 @@ html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.
 /* the display above would beat the browser's own [hidden] rule: "Xóa lọc" stays hidden until a filter is on */
 .sfil .fclr[hidden]{display:none!important}
 /* resting state */
-:is(.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){
+:is(.rf,.bnav button:not(.go),.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){
  background:var(--btn-bg)!important;color:var(--btn-ink)!important;border:1px solid var(--btn-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important}
-html[data-theme=dark] :is(.rf,.bnav button,.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
+html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
 /* "Xóa lọc" = a reset: the red of the game's cancel buttons, same in both themes */
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
 /* tab track (ux1, DESIGN §6): EVERY choose-one row lives in this one block — Tier, sheet tabs, mode switch,
@@ -3255,3 +3255,76 @@ body:has(#ubpop:not([hidden])){overscroll-behavior:none}
   box-shadow:0 2px 6px rgba(15,40,70,.22)}
  #ubossBtn:active{transform:skewX(var(--skw)) scale(.96)}
 }
+
+/* ===== uxg1: CTA hierarchy focus (21/12/2026) =====
+   JFD info + roster-choice buttons get the DESIGN section 6 keyboard focus ring. */
+#s-jfd .jinfo:focus-visible,.rwel button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:900px){.rwel button,#tkAll{min-height:44px!important}}
+
+/* uxg1 sample (Sensei 21/12/2026): task tabs follow the game mission bar —
+   ONE continuous bar: the two outer ends are vertical, only the dividers
+   between segments slant -12deg, segments tile edge to edge with no gap.
+   Chosen = navy + yellow text, red dot on the top edge while work remains.
+   Sample only: every other trough keeps the --btn-on system until Sensei
+   approves widening this. Geometry without clip-path (DESIGN section 4):
+   skewed segments tile exactly (neighbour edges coincide), the end
+   segments bleed 6px past the bar box via negative margins and the bar's
+   overflow + radius clips them to vertical ends. ALL FOUR corners round
+   14px at the segment edge (Sensei 21/12 14:54: top AND bottom). No top
+   padding: with segments offset 7px below the bar top, the arc only cut
+   ~4px across the segment corner and still read square even at 19px frame
+   radius; segments now fill the bar box so the full 14px arc shows, and
+   the red dot sits just inside the top edge instead of straddling it. overflow:clip (not just
+   hidden) on desktop: a hidden box still scrolls on focus, and clicking the
+   last segment scrolled the bar 11px, un-clipping its slanted edge.
+   Selectors carry #s-task so they beat the track block's :is() (which holds
+   #s-new .nw-tabs) and the mot1 transparent-chosen rules; the mot1 slab is
+   off here and the segment background cross-fades instead. */
+#s-task #tkTabs{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;transform:none!important;background:transparent!important;
+ padding:0!important;gap:0!important;border-radius:14px!important;flex-wrap:nowrap!important;overflow:hidden!important;overflow:clip!important;
+ filter:drop-shadow(0 2px 6px rgba(30,52,86,.18))}
+#s-task #tkTabs .mot-slab{display:none!important}
+#s-task #tkTabs button{position:relative;flex:1 1 0;min-width:0;height:46px;min-height:46px!important;
+ padding:0 10px!important;border:0!important;border-radius:0!important;
+ background:#fff!important;color:var(--ink)!important;box-shadow:none!important;
+ transform:skewX(var(--skw))!important;transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
+#s-task #tkTabs button+button{border-left:1px solid rgba(30,52,86,.16)!important}
+#s-task #tkTabs button:first-of-type{margin-left:-6px;padding-left:16px!important}
+#s-task #tkTabs button:last-of-type{margin-right:-6px;padding-right:16px!important}
+#s-task #tkTabs button[data-c=daily]{flex-grow:1.15}
+#s-task #tkTabs button[data-c=raid]{flex-grow:.8}
+#s-task #tkTabs button[data-c=ue]{flex-grow:1.3}
+#s-task #tkTabs button[data-c=jfd]{flex-grow:1.65}
+#s-task #tkTabs button .tklab{display:inline-flex;align-items:center;gap:6px;transform:skewX(12deg);white-space:nowrap}
+#s-task #tkTabs button .tkdot{position:absolute;top:3px;right:14px;width:10px;height:10px;border-radius:50%;
+ background:#ff3b30;transform:skewX(12deg);pointer-events:none}
+#s-task #tkTabs button:last-of-type .tkdot{right:22px} /* clear of the rounded corner arc */
+#s-task #tkTabs button.on{background:var(--navy)!important;color:#ffd84a!important}
+#s-task #tkTabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;z-index:2}
+#s-task #tkTabs button:focus-visible .tklab{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+html[data-theme=dark] #s-task #tkTabs{filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+html[data-theme=dark] #s-task #tkTabs button{background:#23263f!important;color:var(--ink)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
+html[data-theme=dark] #s-task #tkTabs button+button{border-left-color:rgba(255,255,255,.16)!important}
+html[data-theme=dark] #s-task #tkTabs button.on{background:var(--navy)!important;color:#ffd84a!important;
+ box-shadow:inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
+@media (hover:hover) and (pointer:fine){
+ #s-task #tkTabs button:not(.on):hover{background:#eef4fb!important}
+ html[data-theme=dark] #s-task #tkTabs button:not(.on):hover{background:#2b2e4d!important}
+}
+@media (max-width:900px){
+ #s-task #tkTabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;
+  padding:0!important;margin-inline:0!important;border-radius:14px!important}
+ #s-task #tkTabs::-webkit-scrollbar{display:none}
+ #s-task #tkTabs button{flex:none!important;height:48px;min-height:48px!important;padding:0 20px!important}
+ #s-task #tkTabs button:first-of-type{padding-left:26px!important}
+ /* scrollable overflow always ends at the last segment's border box, so a
+    negative margin cannot push it past the scrollport; a hard same-colour
+    shadow (not counted in scrollable overflow) bleeds past the right edge
+    and the scrollport clips it vertical, matching the left end */
+ #s-task #tkTabs button:last-of-type{margin-right:-6px;padding-right:26px!important;box-shadow:14px 0 0 #fff!important}
+ #s-task #tkTabs button:last-of-type.on{box-shadow:14px 0 0 var(--navy)!important}
+ html[data-theme=dark] #s-task #tkTabs button:last-of-type{box-shadow:14px 0 0 #23263f,inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
+ html[data-theme=dark] #s-task #tkTabs button:last-of-type.on{box-shadow:14px 0 0 var(--navy),inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
+}
+@media (prefers-reduced-motion:reduce){#s-task #tkTabs button{transition:none!important}}
