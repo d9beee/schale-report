@@ -1152,7 +1152,7 @@ function bxSkill(k,i,from){const b=BOSSES3.find(x=>keyOf(x)===k),s=b&&b.sk[i];if
   <div class="bxph2"><span class="bxpic"><img class="bxpi" src="${bxIc(k,i)}" alt="" onerror="bxIcErr(this,'${k}')"></span>
    <div class="bxptt"><h4 id="apT"><b>${nm2[0]}</b> - ${bxKind(k,i)}</h4><small>${b.n}${nm2.length>1?' · '+nm2.slice(1).join(' · '):''} · <b class="bxlab ${c}">${MX[c]}</b></small></div></div>
   <div class="bxpm"${ZM?' data-zm="1"':''}>${m?bxMed(Array.isArray(m)?m[0]:m,ZM):`${bossImg(k,'Portrait','bxpmp')}<span class="bxpmn">Chưa có video minh họa</span>`}</div>${Array.isArray(m)&&m.length>1?`<div class="bxthumbs">${m.map((p,j)=>`<button type="button" data-bxm="${p}" class="${j===0?'on':''}" aria-label="Ảnh minh họa ${j+1}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
-  <div class="bxpt">${lite?`<div class="filters bxseg" role="group" aria-label="Mức chi tiết"><button type="button" data-bxv="full" class="${vm==='full'?'on':''}">Chi tiết</button><button type="button" data-bxv="lite" class="${vm==='lite'?'on':''}">Đơn giản</button></div>`:''}<div class="bxpd"${lite?` data-v="full"${vm!=='full'?' hidden':''}`:''}>${e}</div>${lite?`<div class="bxpd" data-v="lite"${vm!=='lite'?' hidden':''}>${e2}</div>`:''}
+  <div class="bxpt">${lite?`<div class="filters bxseg" role="group" aria-label="Mức chi tiết"><button type="button" data-bxv="full" class="${vm==='full'?'on':''}"><span class="tlab">Chi tiết</span></button><button type="button" data-bxv="lite" class="${vm==='lite'?'on':''}"><span class="tlab">Đơn giản</span></button></div>`:''}<div class="bxpd"${lite?` data-v="full"${vm!=='full'?' hidden':''}`:''}>${e}</div>${lite?`<div class="bxpd" data-v="lite"${vm!=='lite'?' hidden':''}>${e2}</div>`:''}
    ${f?`<div class="bxpf"${lite&&f2?` data-v="full"${vm!=='full'?' hidden':''}`:''}><b>Cách xử lý</b><div class="nostu">${f}</div>${noteKeys(f)}</div>`:''}${lite&&f2?`<div class="bxpf" data-v="lite"${vm!=='lite'?' hidden':''}><b>Cách xử lý</b><div class="nostu">${f2}</div>${noteKeys(f2)}</div>`:''}
    ${o.length>1?`<div class="filters bxpn" data-bk="${k}" data-i="${i}"><button type="button" data-bxs="-1" aria-label="Thẻ trước">‹</button><span>${j+1} / ${o.length}</span><button type="button" data-bxs="1" aria-label="Thẻ sau">›</button></div>`:''}</div></div>`,from);
  if(ZM){const im=document.querySelector('#apop .bxpm img.bxzm');if(im)bxZoomInit(im);}
@@ -2540,7 +2540,7 @@ function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>
 function uePick(n){const u=OWN[n],r=rget(n);
  return n in OWN?`<p class="gnote">Lv ${r.l} · ${r.s}★ · Kỹ năng EX ${r.k[0]} / ${r.k[1]} / ${r.k[2]} / ${r.k[3]} · <a href="#roster">sửa trong Roster</a></p>
   <h5>Mốc UE của bạn${n in UEX?' · đã sửa trên máy này':''}</h5><div class="uepick" data-n="${n}">${[0,1,2,3,4].map(v=>
-  `<button type="button" data-ue="${v}" class="${v===u?'on':''}">${v?`UE ${v}★`:'Chưa UE'}</button>`).join('')}</div>`:'';}
+  `<button type="button" data-ue="${v}" class="${v===u?'on':''}"><span class="tlab">${v?`UE ${v}★`:'Chưa UE'}</span></button>`).join('')}</div>`:'';}
 const starHTML=n=>{if(!(n in OWN))return '<span class="vd skip">Bạn chưa có</span>';const u=OWN[n],r=TIERROW[n];
  return `<span class="st5" title="Mốc UE">${'★'.repeat(u)}${'☆'.repeat(4-u)}</span>${r?`<span class="slot ${r[2]==='Special'?'sp':'st'}">${r[2].toUpperCase()}</span>`:''}`;};
 function growBody(n){const g=GROW[n],u=OWN[n];
@@ -2793,7 +2793,7 @@ function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
  const icon=s&&s.icon?`<span class="sk-ic"><img src="Icons/skill/${s.icon}" alt="" loading="lazy"></span>`
   :`<span class="sk-ic plain"><img src="${card.icon||'Icons/game/Type_Attack.png'}" alt="" loading="lazy"></span>`;
  const tog=card.toggle?`<span class="sk-seg" role="group" aria-label="Chuyển biến thể kỹ năng">${card.toggle.labels.map((l,j)=>
-  `<button type="button" data-sk-tog="${card.toggle.kind}" data-v="${j}" aria-pressed="${card.toggle.on===j}">${l}</button>`).join('')}</span>`:'';
+  `<button type="button" data-sk-tog="${card.toggle.kind}" data-v="${j}" aria-pressed="${card.toggle.on===j}"><span class="tlab">${l}</span></button>`).join('')}</span>`:'';
  const lvl=card.max&&card.lvKey===card.id||card.max&&['ex','basic','es','sub'].includes(card.id)
   ?`<div class="sk-lvl"><button type="button" class="sk-step" data-sk-step="-1" aria-label="Giảm cấp" ${lv<=1?'disabled':''}>−</button>
      <input type="range" min="1" max="${card.max}" step="1" value="${lv}" data-sk-range aria-label="Cấp kỹ năng">
@@ -2809,7 +2809,7 @@ function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)
  if(!e){pane.innerHTML='<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
  SK.cards=skCards(e);pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||''; // ski5: icon tile colour follows the student's ammo type
  const form=/^Hoshino \(Armed\)/.test(SK.name)?`<div class="sk-form"><span>Dạng chiến đấu:</span><span class="sk-seg" role="group" aria-label="Dạng Hoshino (Armed)">
-  ${['Tank','Dealer'].map(f=>`<button type="button" data-sk-form="${f}" aria-pressed="${SK.form===f}">${f}</button>`).join('')}</span></div>`:'';
+  ${['Tank','Dealer'].map(f=>`<button type="button" data-sk-form="${f}" aria-pressed="${SK.form===f}"><span class="tlab">${f}</span></button>`).join('')}</span></div>`:'';
  pane.innerHTML=`${form}<div class="sk-bar"><span>Số liệu theo <b>cấp đang chọn</b> · mặc định cấp tối đa · chạm thuật ngữ gạch chân để xem giải thích</span>
   <button type="button" class="sk-all" data-sk-all="1">Tất cả Lv1</button>
   <button type="button" class="sk-all" data-sk-all="max">Tất cả tối đa</button></div>
@@ -6291,8 +6291,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  sec.innerHTML=`<div class="card inv">
   <div class="inv-hd"><div><div class="inv-k">Schale · Phòng Tài chính</div><h2>Kế hoạch Đầu tư</h2></div>
    <label class="inv-eli">Eligma<input type="number" min="0" step="1" inputmode="numeric" aria-label="Eligma đang có"></label></div>
-  <div class="inv-bar"><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span>${l}</span></button>`).join('')}</div>
-   <div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}>${l}</button>`).join('')}</div></div>
+  <div class="inv-bar"><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span class="tlab">${l}</span></button>`).join('')}</div>
+   <div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}><span class="tlab">${l}</span></button>`).join('')}</div></div>
   <p class="inv-note"></p><div class="inv-list"></div><p class="inv-done"></p></div>
  <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Eligma</summary></details>`;
  host.parentNode.insertBefore(sec,host);
@@ -6509,77 +6509,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 }
 
 /* ===== mot1: desktop motion (19/12/2026) =====
-   Sliding thumb in every single-select tab trough, pane content in by direction,
-   pill pop, PvP expand height. 240ms tempo approved by Sensei from the mockup.
-   Traps learned there: troughs re-rendered with innerHTML (#uboss/#uarm/#bw/
-   .nw-tabs) delete the thumb, so it is re-inserted keeping the old position;
-   entrance stagger must skip decorative absolute layers (.bpg portrait at fixed
-   opacity .18) and never animate a whole panel block (reads as a flash). */
+   Pane content in by direction, pill pop, PvP expand height. 240ms tempo
+   approved by Sensei from the mockup. Tab2 retired the sliding thumb: every
+   single-select bar (group A tab1 + group B tab2) cross-fades its segment
+   background in CSS; only the pane stagger stays here. Entrance stagger must
+   skip decorative absolute layers (.bpg portrait at fixed opacity .18) and
+   never animate a whole panel block (reads as a flash). */
 (function(){
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TRACKS='.settabs,.inv-tabs'; /* tab1: group A game bars cross-fade, no slab; slab stays on group B troughs until tab2 */
-  var PANES='.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil';
+  var PANES='.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.inv-tabs';
   function btns(track){return Array.prototype.filter.call(track.children,function(el){return el.tagName==='BUTTON'})}
-  function place(track,animate,from){
-    var slab=track.querySelector(':scope>.mot-slab');
-    if(!slab){slab=document.createElement('span');slab.className='mot-slab';slab.setAttribute('aria-hidden','true');track.insertBefore(slab,track.firstChild)}
-    var cur=track.querySelector(':scope>button.on');
-    if(!cur||innerWidth<=900){slab.style.opacity='0';return}
-    slab.style.opacity='1';
-    var x=cur.offsetLeft,w=cur.offsetWidth;
-    if(animate&&from&&!reduced&&(from.x!==x||from.w!==w)){
-      var midX,midW;
-      if(x>from.x){midX=from.x;midW=(x+w)-from.x}else{midX=x;midW=(from.x+from.w)-x}
-      slab.getAnimations().forEach(function(a){a.cancel()});
-      slab.animate([
-        {transform:'translateX('+from.x+'px)',width:from.w+'px'},
-        {transform:'translateX('+midX+'px)',width:midW+'px',offset:.45},
-        {transform:'translateX('+x+'px)',width:w+'px'}
-      ],{duration:240,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-    }else{
-      slab.getAnimations().forEach(function(a){a.cancel()});
-      slab.style.transform='translateX('+x+'px)';slab.style.width=w+'px';
-    }
-  }
-  function setup(track){
-    if(track.dataset.mot)return;track.dataset.mot='1';track.classList.add('mot-track');
-    var slab=document.createElement('span');slab.className='mot-slab';slab.setAttribute('aria-hidden','true');
-    track.insertBefore(slab,track.firstChild);
-    place(track,false);
-    track.addEventListener('click',function(e){
-      var b=e.target.closest('button');if(!b||b.parentElement!==track)return;
-      var prev=track.querySelector(':scope>button.on');
-      var from=prev?{x:prev.offsetLeft,w:prev.offsetWidth}:null;
-      var list=btns(track),dir=prev?(list.indexOf(b)>=list.indexOf(prev)?1:-1):1;
-      track._motFrom=from;
-      requestAnimationFrame(function(){place(track,true,from);track._motFrom=null;paneMotion(track,dir)});
-    },true);
-    new MutationObserver(function(){
-      var missing=!track.querySelector(':scope>.mot-slab');
-      if(missing){
-        var s2=document.createElement('span');s2.className='mot-slab';s2.setAttribute('aria-hidden','true');
-        track.insertBefore(s2,track.firstChild);
-      }
-      var sl=track.querySelector(':scope>.mot-slab');
-      if(track._motFrom&&sl){sl.style.opacity='1';sl.style.transform='translateX('+track._motFrom.x+'px)';sl.style.width=track._motFrom.w+'px'}
-      else if(missing)place(track,false);
-    }).observe(track,{childList:true});
-  }
-  function scan(){
-    document.querySelectorAll(TRACKS).forEach(setup);
-    document.querySelectorAll('.mot-track').forEach(function(t){
-      var sl=t.querySelector(':scope>.mot-slab');
-      if(sl&&!sl.offsetWidth&&t.getClientRects().length)place(t,false);
-    });
-  }
-  scan();
-  var scanQueued=false;
-  new MutationObserver(function(){
-    if(scanQueued)return;scanQueued=true;
-    requestAnimationFrame(function(){scanQueued=false;scan()});
-  }).observe(document.body,{childList:true,subtree:true});
-  addEventListener('resize',function(){document.querySelectorAll('.mot-track').forEach(function(t){place(t,false)})});
-  /* tab1: group A bars have no slab, but pane content still enters by direction */
   document.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     var track=b.parentElement;
@@ -6588,7 +6527,6 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     var list=btns(track),dir=prev?(list.indexOf(b)>=list.indexOf(prev)?1:-1):1;
     requestAnimationFrame(function(){paneMotion(track,dir)});
   },true);
-  setTimeout(scan,600);setTimeout(scan,1800);
   function stagger(els,dir,step,cap){
     if(reduced)return;
     Array.prototype.slice.call(els,0,cap).forEach(function(el,i){
@@ -6612,6 +6550,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
         stagger(document.querySelectorAll('#s-stu .scard'),dir,16,18);
       }else if(track.id==='bw'){
         var bc=document.getElementById('bcard');if(bc)stagger(bc.children,dir,34,8);
+      }else if(track.classList.contains('inv-tabs')){
+        stagger(document.querySelectorAll('#invest .inv-r'),dir,16,10);
       }else if(track.id==='bf'||track.closest('#s-boss')||track.closest('#teams')){
         stagger(document.querySelectorAll('#teams .bxc'),dir,26,12);
       }else{
@@ -6622,7 +6562,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   }
   document.addEventListener('click',function(e){
     if(reduced)return;
-    var b=e.target.closest('.sfil .fb,.filters button,.uepick button,.uchips button');
+    var b=e.target.closest('.sfil .fb'); /* multi-select pills only: segment bars cross-fade, no pop */
     if(!b)return;
     requestAnimationFrame(function(){
       b.classList.remove('mot-pop');void b.offsetWidth;b.classList.add('mot-pop');

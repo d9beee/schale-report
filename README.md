@@ -1,5 +1,5 @@
-# tab1 — nhân rộng mẫu tab Nhiệm vụ (nhóm A) + điện thoại hiện hết mục tab
-Nền: main uxg1 0251d13 (21/12/2026). Cache d=20261221-tab1.
+# Schale Report — gói tab2 (21/12/2026)
+Nền: main tab1 2c6ec9f. Cache d=20261221-tab2.
 
 ## File chép đè (đúng đường dẫn trong repo)
 - index.html -> index.html
@@ -10,11 +10,13 @@ Nền: main uxg1 0251d13 (21/12/2026). Cache d=20261221-tab1.
 - _TEAM_NOTES.md -> _TEAM_NOTES.md (nguyên file, chép đè)
 
 ## File mới
-Không có file mới trong repo. css/base.css không sửa (chỉ bump cache d= trong index.html).
-Thư mục shots/ là ảnh nghiệm thu, không chép vào repo.
+Không có file mới trong repo. css/base.css không sửa nội dung (chỉ cache d= trong index.html bump).
 
 ## Nội dung
-Thanh tab chính nhóm A thành khối liền mạch kiểu game: hai đầu thẳng đứng, vách ngăn trong nghiêng -12 độ, đoạn lấp đầy 46px PC/48px điện thoại, bo 14px bốn góc, chọn navy/chữ vàng, cross-fade thay slab mot1. Điện thoại hiện hết mục, không vuốt ngang: Nhiệm vụ lưới 3x2 đủ 6 tab, tuần Banner lưới 5 cột đủ 10 tuần, popup học sinh 2x2, rank 6 bậc một hàng. Nhóm B giữ rãnh cũ chờ tab2.
+Nhóm B gọn 40/44 bo10: Kế hoạch Đầu tư tab + chip, settabs Cài đặt, mốc UE, biến thể skill, Chi tiết/Đơn giản popup boss.
+Màu-chỉ navy/vàng: sheet chọn boss, nút Đổi boss, sidebar/danh sách Cài đặt, gacha target, changelog.
+Gỡ slab mot1 toàn bộ, cross-fade. Điện thoại hiện hết mục, không vuốt ngang.
 
-## Kiểm sau khi chép
-Mở localhost: Học sinh (rank/chế độ/boss/giáp), Banner tuần, PvP, Boss, Người mới, Roster, Nhiệm vụ, popup học sinh; điện thoại kiểm Nhiệm vụ đủ 6 tab và Banner đủ mọi tuần không vuốt ngang. iPhone Safari thật là kiểm cuối. npm run check chưa chạy được trên máy kiểm nghiệm (thiếu node_modules/stylelint).
+## shots/
+Ảnh nghiệm thu Playwright đã mở xem (PC 1440 sáng/tối, Android 412 sáng/tối + root20, WebKit 430 tối, reduced-motion/focus).
+npm run check chưa chạy được (thiếu node_modules/stylelint). iPhone Safari thật kiểm cuối.
