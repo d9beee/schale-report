@@ -22,12 +22,13 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | PvP | `id="s-pvp"` | |
 | Kế hoạch UE | `id="s-ue"` | |
 | Nhiệm vụ | `id="s-task"` | |
-| Học sinh (Tier list) + Nguồn + footer | `id="s-stu"` | nút Lọc `id="fopen"` + chip `id="fchips"`, tab `id="ttabs"`, nguồn `id="sources"`; popup lọc `id="fpop"` (5 nhóm `id="sfil"` trong đó, cuối `<body>` cạnh `#setPop`) |
+| Học sinh (Tier list) + footer | `id="s-stu"` | nút Lọc `id="fopen"` + chip `id="fchips"`, tab `id="ttabs"`, footer (hàng avatar SS+ do JS gắn); popup lọc `id="fpop"` (5 nhóm `id="sfil"` trong đó, cuối `<body>` cạnh `#setPop`). Credits & Nguồn ở Cài đặt (set5) |
 | Roster của tôi | `id="s-roster"` | |
 | Cơ chế boss · Thẻ EX | `id="s-boss"` | Thẻ EX = `id="order"` |
 | Joint Firing Drill | `id="s-jfd"` | |
 | Popup học sinh (sheet) | `id="gm"` | tab `id="gtabs"` |
 | Popup "?" | `id="hpop"` | nội dung ở JS `const HELP={` |
+| Cài đặt (sidebar / danh sách mục) | `id="setPop"` | mục `data-setview` (general · legal — **legal luôn cuối**), pane `#setPaneList`/`#setPaneGeneral`/`#credits` (nguồn `id="sources"`), logic `showSetView` + khối settings trong `js/app.js`, CSS khối `SETTINGS window (set5)` |
 
 ## 2. Giao diện (CSS) · tìm tiêu đề khối
 
@@ -65,6 +66,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | **Mọi nút & tab** (40px, 2 trạng thái, Xóa lọc đỏ) | `===== BUTTONS & TABS · one system` |
 | Motion máy tính (mảng trượt tab, hover/sheen) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`) |
 | Popup lọc Học sinh (nút Lọc, chip, lưới viên) | `===== fil14:` (cuối `css/ui.css`) |
+| Cửa sổ Cài đặt sidebar/danh sách + Bản quyền & nguồn | `===== SETTINGS window (set5)` trong `css/ui.css` |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |
@@ -113,7 +115,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Changelog (loa sảnh + popup `#clog`) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |
-| Đổi sáng / tối | `===== theme toggle` |
+| Đổi sáng / tối + khung mục Cài đặt | `===== theme toggle` · `===== settings (set1)` · `showSetView` (set5) |
 | Biến tên học sinh trong chữ thành link | `===== make student names in plain text clickable` |
 | Chuyển màn (hash), zoom mở/đóng màn | `===== game shell` · `function route()` · `function zoomScr` |
 | Số liệu trên sảnh + thanh trên | `function fillShell` |

@@ -2678,30 +2678,96 @@ html[data-theme=dark] #sfil .fb.on[data-g="k"][data-v="0"]{color:#0b6bcb!importa
 #tier .tools{align-items:center!important;gap:14px}
 #tier .useg{margin:0 10px}
 
-/* ===== SETTINGS popup (set1) ===== */
-/* gear glyph is white: invert to black on the light circle, keep white on the dark circle (set2) */
+/* ===== SETTINGS window (set5, 21/12/2026): category frame that can grow.
+   Desktop: 760px window, 232px sidebar left, right pane scrolls on its own.
+   Phone (<=900px): no sidebar (it would eat the width) — category list first,
+   tap into a detail, back button returns. Bản quyền & nguồn is ALWAYS the last
+   category; new feature categories are inserted above it (owner rule).
+   Gear glyph is white: invert to black on light, keep white on dark (set2).
+   rp-info glyph is white too: navy disc on light so it never sinks (DESIGN §7). */
 #setBtn img{width:24px;height:24px;object-fit:contain;filter:brightness(0)}
 html[data-theme=dark] #setBtn img{filter:none}
 .bgm-off img{width:26px;height:26px;object-fit:contain;display:block}
-#setPop .apb{width:min(460px,100%)}
-#setPop .aph{--c:var(--sky)}
-#setPop .setapic{display:grid;place-items:center;background:#eef2f7}
-#setPop .setapic img{width:34px;height:34px;object-fit:contain;filter:brightness(0)}
-html[data-theme=dark] #setPop .setapic{background:#22253f}
-html[data-theme=dark] #setPop .setapic img{filter:none}
-#setPop .setk{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted));margin:16px 0 8px}
+#setPop .apb.setwin{width:min(760px,100%);height:min(88vh,620px);max-height:min(88vh,620px);
+ display:flex;padding:0;overflow:hidden;color:var(--ink)}
+/* long legal text needs a denser fill than the shared glass (WebKit without blur showed the screen through) */
+#setPop .apb.setwin{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(248,251,255,.9))}
+html[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,rgba(34,37,72,.96),rgba(18,20,40,.94))}
+#setPop .setside{display:flex;flex-direction:column;flex:none;width:232px;padding:18px 12px 14px;
+ background:rgba(110,125,150,.12);border-right:1px solid rgba(110,125,150,.28)}
+html[data-theme=dark] #setPop .setside{background:rgba(255,255,255,.05);border-right-color:rgba(255,255,255,.12)}
+#setPop .setside h3{margin:0 8px 14px;font-size:var(--fs-lg);color:var(--ink)}
+#setPop .setnav{display:flex;flex-direction:column;gap:4px}
+#setPop .setitem,#setPop .setrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+ border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+#setPop .setitem{min-height:52px;padding:8px 10px;border-radius:var(--r-md);
+ font-size:var(--fs-md);font-weight:700;line-height:1.3}
+#setPop .setitem:hover{background:rgba(11,107,203,.1)}
+html[data-theme=dark] #setPop .setitem:hover{background:rgba(139,124,246,.16)}
+#setPop .setnav .setitem.on,#setPop .setnav .setitem.on:hover{background:var(--btn-on);color:#fff}
+#setPop .setic{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center}
+#setPop .setic img{width:22px;height:22px;object-fit:contain}
+#setPop .setic.gear{background:#eef2f7}
+#setPop .setic.gear img{filter:brightness(0)}
+html[data-theme=dark] #setPop .setic.gear{background:rgba(255,255,255,.14)}
+html[data-theme=dark] #setPop .setic.gear img{filter:none}
+#setPop .setitem.on .setic.gear{background:rgba(255,255,255,.22)}
+#setPop .setitem.on .setic.gear img{filter:none}
+#setPop .setic.info{background:rgba(22,35,58,.85);border:1px solid rgba(22,35,58,.35)}
+html[data-theme=dark] #setPop .setic.info{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
+#setPop .setfoot{margin-top:auto;padding:12px 8px 0;font-size:var(--fs-xs);line-height:1.55;
+ color:var(--muted-on-glass,var(--muted))}
+#setPop .setmain{flex:1;min-width:0;display:flex;flex-direction:column}
+#setPop .setmhd{flex:none;display:flex;align-items:center;gap:10px;padding:14px 52px 10px 18px;
+ border-bottom:1px solid rgba(110,125,150,.28)}
+#setPop .setmhd small{display:block;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;
+ text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+#setPop .setmhd h4{margin:2px 0 0;font-size:var(--fs-lg);color:var(--ink)}
+#setBack{display:none;width:38px;height:38px;flex:none;border:0;border-radius:50%;cursor:pointer;
+ background:rgba(110,125,150,.16);color:var(--ink);font-size:1.25rem;line-height:1}
+#setPop .setbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px 20px}
+#setPop .setpane{display:none}
+#setPop[data-view="general"] #setPaneGeneral{display:block}
+#setPop[data-view="legal"] #credits{display:block}
+#setPop[data-view="list"] #setPaneGeneral{display:block} /* desktop never shows the list */
+#setPop .setrow{min-height:64px;padding:10px 6px;border-bottom:1px solid rgba(110,125,150,.24);border-radius:0}
+#setPop .setrowtx{min-width:0}
+#setPop .setrowtx b{display:block;font-size:var(--fs-md)}
+#setPop .setrowtx small{display:block;margin-top:1px;font-size:var(--fs-sm);
+ color:var(--muted-on-glass,var(--muted))}
+#setPop .setchev{margin-left:auto;flex:none;font-size:1.375rem;color:var(--muted-on-glass,var(--muted))}
+#setPop .setk{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--muted-on-glass,var(--muted));margin:16px 0 8px}
 #setPop .settabs{margin:0 10px}
 #setPop .setnote{font-size:var(--fs-sm);line-height:1.5;color:var(--muted-on-glass,var(--muted));margin:10px 2px 0}
-#setPop .setnow{margin-top:18px;padding:12px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);font-size:var(--fs-sm);line-height:1.55;color:var(--ink)}
+#setPop .setnow{margin-top:18px;padding:12px 14px;border-radius:var(--r-md);
+ background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
+ font-size:var(--fs-sm);line-height:1.55;color:var(--ink)}
 html[data-theme=dark] #setPop .setnow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 #setPop .setnow b{color:#0b6bcb}
 html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
+#setPop .setlegal{font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}
+#setPop .setlegal h5{margin:18px 0 6px;font-size:var(--fs-md);color:var(--sky-ink)}
+#setPop .setlegal h5:first-child{margin-top:4px}
+#setPop .setlegal p{margin:6px 0}
+#setPop .setlegal ul,#setPop .setlegal ol{margin:6px 0;padding-left:20px}
+#setPop .setlegal li{margin:5px 0}
+#setPop .setlegal a{color:var(--sky-ink);font-weight:700}
+#setPop :is(.setitem,.setrow,#setBack):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:900px){
  #setPop{align-items:flex-end;padding:0}
- #setPop .apb{width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ #setPop .apb.setwin{width:100%;height:auto;max-height:94dvh;border-radius:22px 22px 0 0;
+  padding-bottom:env(safe-area-inset-bottom)}
+ #setPop[data-view="legal"] .apb.setwin{height:94dvh}
+ #setPop .setside{display:none}
+ #setPop .setmhd{padding-left:14px}
+ #setPop:not([data-view="list"]) #setBack{display:block}
+ #setPop[data-view="list"] #setPaneList{display:block}
+ #setPop[data-view="list"] #setPaneGeneral{display:none}
+ #setPop .setbody{padding:8px 14px calc(18px + env(safe-area-inset-bottom))}
+ #setPop .setrow{min-height:68px}
  .topbar .tb-home{display:none} /* Dock already has Sảnh; room for the gear */
 }
-
 
 /* new15 (12/12/2026): roadmap steps 1-2 = short summary + student avatar strip + dropdown button
    (same bar-and-chevron language as details.lqk). Panel groups students by situation, avatar + reason.

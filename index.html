@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Schale Report: Tier list và lộ trình UE Blue Archive</title>
 <!-- Schale Report · code & Vietnamese text © 2026 d9beee · github.com/d9beee/schale-report · All rights reserved; do not copy or republish them without permission.
-     Game images, icons and game data belong to their owners (NEXON Games / Yostar · Blue Archive) and the sources in the credits (end of the Học sinh screen). -->
+     Game images, icons and game data belong to their owners (NEXON Games / Yostar · Blue Archive) and the sources in the credits (Settings > Bản quyền & nguồn). -->
 <meta name="author" content="d9beee">
 <!-- og1 (08/12/2026): link preview for Messenger / Facebook / Discord / Zalo. Crawlers do not run JS, so the site lock never hides
      these. URLs must be absolute (new home: schalerp.pages.dev). Picture = the site logo (the white-tile home-screen icon, opaque,
@@ -45,7 +45,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261221-fil14&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14">
-<link rel="stylesheet" href="css/ui.css?d=20261221-fil14">
+<link rel="stylesheet" href="css/ui.css?d=20261221-set5">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -130,7 +130,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <div class="metric"><b id="m3">2.595</b><span>Eligma còn lại</span><small id="m3s">đủ cho 3 bước ở mục ②, dư khoảng 195</small></div>
         <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
       </div>
-      <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ ở cuối màn Học sinh.</p>
+      <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ trong Cài đặt → Bản quyền & nguồn.</p>
     </section>
     <!-- newcomer hint: replaces the owner's notice above when the visitor chose an empty roster (html.rempty, js RBASE) -->
     <section class="notice rhint">
@@ -386,53 +386,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div id="uview" hidden></div>
   </section>
 
-  <!-- sources of the whole report + footer (moved here from the removed JP · KR · Global screen; the footer also gets the SS+ avatar row from JS) -->
-  <section class="block sources" id="sources">
-    <!-- credits: who owns what the page shows; the d9beee copyright covers only the code and the Vietnamese text -->
-    <div class="card" id="credits">
-      <h3>Credits &amp; bản quyền</h3>
-      <ul>
-        <li><b>Blue Archive</b>: logo, hình học sinh, ảnh nền, icon, Spine, nhạc và dữ liệu game © NEXON Games / Yostar. Trang dùng cho mục đích fan, phi thương mại, không liên kết với NEXON hay Yostar.</li>
-        <li><a href="https://schaledb.com" target="_blank" rel="noopener">SchaleDB</a>: danh sách học sinh JP, avatar, ảnh toàn thân, hệ đạn, giáp, vai trò, vị trí, dữ liệu và icon kỹ năng học sinh.</li>
-        <li><a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>: lịch banner và lịch TA / GA bên Global (dự đoán).</li>
-        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a> (株式会社ゲームエイト): xếp hạng tier và bài boss. Trang chỉ ghi lại tier, đánh giá đầy đủ xem trên Game8.</li>
-        <li><a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>: icon game (vai trò, vị trí, huy hiệu, Joint Firing Drill), luật chơi, skill boss.</li>
-        <li>Một số icon giao diện: bộ icon do cộng đồng người chơi chia sẻ.</li>
-        <li>Quét học sinh bằng AI (beta): model và phương pháp quét của <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a>, dùng với sự cho phép cho Schale Report, theo giấy phép <a href="LICENSE-AGPL-3.0.txt" target="_blank" rel="noopener">AGPL-3.0</a> (xem <a href="NOTICE-AI-SCANNER.md" target="_blank" rel="noopener">thông báo AI scanner</a>).</li>
-        <li>Nhân vật động (Spine), phòng sảnh và thoại: tách từ file game bản Global bằng công cụ cộng đồng <a href="https://github.com/Deathemonic/BA-AD" target="_blank" rel="noopener">BA-AD</a>, <a href="https://github.com/Deathemonic/BA-AX" target="_blank" rel="noopener">BA-AX</a> và <a href="https://github.com/aelurum/AssetStudio" target="_blank" rel="noopener">AssetStudio</a>. Chạy bằng Spine Runtimes của Esoteric Software.</li>
-      </ul>
-      <p class="lnote">Code và chữ tiếng Việt của Schale Report © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a>. Hình ảnh và dữ liệu ở trên thuộc chủ sở hữu của chúng. Bạn là chủ sở hữu và muốn gỡ hoặc sửa ghi công, mở issue trên GitHub.</p>
-    </div>
-    <div class="card">
-      <h3>Nguồn</h3>
-      <ol>
-        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 30/11/2026)</a></li>
-        <li><a href="https://www.bluestacks.com/ko/blog/game-guides/blue-archive/ba-tier-list-ko.html" target="_blank" rel="noopener">BlueStacks KR: 블루 아카이브 티어 리스트 (11/2026)</a></li>
-        <li><a href="https://www.gacha.gg/blue-archive/tier-list" target="_blank" rel="noopener">gacha.gg: Blue Archive tier list (12/11/2026)</a></li>
-        <li><a href="https://www.gamsgo.com/ja/blog/blue-archive-character-tier-list" target="_blank" rel="noopener">GamsGo JP: ブルアカ最強キャラTier表 2026</a></li>
-        <li><a href="https://mollulog.net/raids" target="_blank" rel="noopener">mollulog: Total / Grand Assault</a></li>
-        <li><a href="https://bluearchive.wiki/wiki/Unique_weapons" target="_blank" rel="noopener">Blue Archive Wiki: Unique weapons</a></li>
-        <li><a href="https://bluearchive.wiki/wiki/Shop" target="_blank" rel="noopener">Blue Archive Wiki: Shop (Eligma)</a></li>
-        <li><a href="https://kamigame.jp/bluearchive/page/142954441589444800.html" target="_blank" rel="noopener">Kamigame: 総力戦のボス一覧 (cập nhật 10/11/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/774215" target="_blank" rel="noopener">Game8: Goz Torment (né đoàn tàu bằng Yuuka (Track))</a></li>
-        <li><a href="https://game8.jp/blue-archive/812580" target="_blank" rel="noopener">Game8: Perorodzilla trong nhà (9/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/675587" target="_blank" rel="noopener">Game8: Shiro &amp; Kuro trong nhà</a></li>
-        <li><a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">Blue Archive Wiki: skill chi tiết của 15 boss Total Assault</a></li>
-        <li><a href="https://game8.jp/blue-archive/733809" target="_blank" rel="noopener">Game8: Yesod</a></li>
-        <li><a href="https://game8.jp/blue-archive/675588" target="_blank" rel="noopener">Game8: Hieronymus đô thị (8/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/670832" target="_blank" rel="noopener">Game8: Kurokage, Grand Assault (5/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/829987" target="_blank" rel="noopener">Game8: Geburah, Grand Assault (10/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/685890" target="_blank" rel="noopener">Game8: Gregorius Torment (7/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/786114" target="_blank" rel="noopener">Game8: Drum Crab (9/2026)</a></li>
-        <li><a href="https://bluearchive.wiki/wiki/Combat_basics" target="_blank" rel="noopener">Blue Archive Wiki: bảng khắc hệ (có Corrosive / Composite)</a></li>
-        <li><a href="https://kamigame.jp/bluearchive/page/142824712756579518.html" target="_blank" rel="noopener">Kamigame: thêm Corrosive và Composite (1/2026)</a></li>
-        <li><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12327576267" target="_blank" rel="noopener">Yahoo! 知恵袋: chưa có học sinh / boss Corrosive (4/2026)</a></li>
-        <li><a href="https://game8.jp/blue-archive/699441" target="_blank" rel="noopener">Game8: Kei (Mystic, giáp Composite)</a></li>
-      </ol>
-    </div>
-  </section>
+  <!-- footer closes the Học sinh screen; credits + sources moved to Settings > Bản quyền & nguồn (set5) -->
 
-  <footer><div class="flogo"><img loading="lazy" decoding="async" src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img loading="lazy" decoding="async" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ ở mục Credits phía trên.</small></footer>
+  <footer><div class="flogo"><img loading="lazy" decoding="async" src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img loading="lazy" decoding="async" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Soạn cho roster 216 học sinh của bạn<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ trong Cài đặt → Bản quyền & nguồn.</small></footer>
   </div>
 </div>
 
@@ -546,7 +502,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   </div>
 </div>
 
-<!-- the "JP · KR · Global" screen was removed (copy in _old/servers_screen.html); its sources list + footer now close the Học sinh screen -->
+<!-- the "JP · KR · Global" screen was removed (copy in _old/servers_screen.html); its footer closes the Học sinh screen; sources + credits live in Settings (set5) -->
 
 <!-- Joint Firing Drill guide: opened from the lobby card, no student on duty (full-width panel), 4 tabs. The first one ("Mùa này")
      shows the running season's rules + the suggested team at once; it, the types and rewards tabs and the season line are filled
@@ -674,31 +630,95 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
  </div>
 </div>
 <!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
-<!-- Settings (set1): auto = by Vietnam time, nothing else shown; manual reveals theme + lobby cast,
-     chosen independently. The top-bar theme button only flips light/dark, never the cast. -->
-<div class="apop" id="setPop" hidden role="dialog" aria-modal="true" aria-label="Cài đặt">
- <div class="apb">
+<!-- Settings (set5): sidebar on desktop, category list on phone. New feature categories go ABOVE
+     Bản quyền & nguồn, which always stays the LAST item (owner rule, 21/12/2026).
+     Auto = by Vietnam time, nothing else shown; manual reveals theme + lobby cast, chosen independently.
+     The top-bar theme button only flips light/dark, never the cast. -->
+<div class="apop" id="setPop" data-view="general" hidden role="dialog" aria-modal="true" aria-label="Cài đặt">
+ <div class="apb setwin">
   <button class="apx" id="setX" type="button" aria-label="Đóng">×</button>
-  <div class="aph"><span class="apic setapic"><img src="Icons/badge/rp-setting.png" alt=""></span>
-   <div><small>Cài đặt</small><h4>Giao diện &amp; người trực</h4></div></div>
-  <p class="setnote">Nút mặt trăng/mặt trời trên thanh bar đổi nhanh sáng/tối và tự chuyển sang <b>Thủ công</b>. Muốn về tự động thì chọn <b>Theo giờ</b> ở đây.</p>
-  <div class="setk">Giao diện</div>
-  <div class="settabs" id="setMode">
-   <button type="button" data-v="auto">Theo giờ</button><button type="button" data-v="manual">Thủ công</button>
-  </div>
-  <div id="setManualWrap" hidden>
-   <div class="setk">Chế độ thủ công</div>
-   <div class="settabs" id="setTheme">
-    <button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button>
+  <aside class="setside">
+   <h3>Cài đặt</h3>
+   <nav class="setnav" aria-label="Mục cài đặt">
+    <button class="setitem" type="button" data-setview="general" aria-current="true"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span>Giao diện &amp; người trực</span></button>
+    <button class="setitem" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span>Bản quyền &amp; nguồn</span></button>
+   </nav>
+   <div class="setfoot">Schale Report · © 2026 d9beee<br>Dự án fan Blue Archive</div>
+  </aside>
+  <div class="setmain">
+   <div class="setmhd">
+    <button id="setBack" type="button" aria-label="Quay lại danh sách mục Cài đặt">‹</button>
+    <div><small id="setCrumb">Cài đặt</small><h4 id="setTitle">Giao diện &amp; người trực</h4></div>
    </div>
-   <div class="setk">Người trực sảnh</div>
-   <div class="settabs" id="setCast">
-    <button type="button" data-v="Arona">Arona</button><button type="button" data-v="Plana">Plana</button>
+   <div class="setbody" id="setBody">
+    <section class="setpane" id="setPaneList" aria-label="Danh sách mục cài đặt">
+     <button class="setrow" type="button" data-setview="general"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span class="setrowtx"><b>Giao diện &amp; người trực</b><small id="setListSub">Theo giờ</small></span><span class="setchev" aria-hidden="true">›</span></button>
+     <button class="setrow" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span class="setrowtx"><b>Bản quyền &amp; nguồn</b><small>Credits, giấy phép và nguồn dữ liệu</small></span><span class="setchev" aria-hidden="true">›</span></button>
+    </section>
+    <section class="setpane" id="setPaneGeneral" aria-label="Giao diện và người trực">
+      <p class="setnote">Nút mặt trăng/mặt trời trên thanh bar đổi nhanh sáng/tối và tự chuyển sang <b>Thủ công</b>. Muốn về tự động thì chọn <b>Theo giờ</b> ở đây.</p>
+      <div class="setk">Giao diện</div>
+      <div class="settabs" id="setMode">
+      <button type="button" data-v="auto">Theo giờ</button><button type="button" data-v="manual">Thủ công</button>
+      </div>
+      <div id="setManualWrap" hidden>
+      <div class="setk">Chế độ thủ công</div>
+      <div class="settabs" id="setTheme">
+      <button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button>
+      </div>
+      <div class="setk">Người trực sảnh</div>
+      <div class="settabs" id="setCast">
+      <button type="button" data-v="Arona">Arona</button><button type="button" data-v="Plana">Plana</button>
+      </div>
+      <p class="setnote">Sáng/tối và người trực chọn riêng: đổi theme không đổi người trực, đổi người trực không đổi theme.</p>
+      </div>
+      <p class="setnote" id="setAutoNote">06:00–18:00 giao diện sáng, Arona trực; ngoài khung giao diện tối, Plana trực (giờ Việt Nam). Không có tùy chọn thêm.</p>
+      <div class="setnow" id="setNow"></div>
+    </section>
+      <section class="setpane setlegal sources" id="credits" aria-label="Bản quyền và nguồn">
+        <!-- credits: who owns what the page shows; the d9beee copyright covers only the code and the Vietnamese text.
+             Moved here from the end of the Học sinh screen (set5); content and links unchanged. -->
+        <h5>Bản quyền</h5>
+        <p><b>Blue Archive</b>: logo, hình học sinh, ảnh nền, icon, Spine, nhạc và dữ liệu game © NEXON Games / Yostar. Trang dùng cho mục đích fan, phi thương mại, không liên kết với NEXON hay Yostar.</p>
+        <p class="lnote">Code và chữ tiếng Việt của Schale Report © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a>. Hình ảnh và dữ liệu ở trên thuộc chủ sở hữu của chúng. Bạn là chủ sở hữu và muốn gỡ hoặc sửa ghi công, mở issue trên GitHub.</p>
+        <h5>Credits</h5>
+        <ul>
+        <li><a href="https://schaledb.com" target="_blank" rel="noopener">SchaleDB</a>: danh sách học sinh JP, avatar, ảnh toàn thân, hệ đạn, giáp, vai trò, vị trí, dữ liệu và icon kỹ năng học sinh.</li>
+        <li><a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>: lịch banner và lịch TA / GA bên Global (dự đoán).</li>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a> (株式会社ゲームエイト): xếp hạng tier và bài boss. Trang chỉ ghi lại tier, đánh giá đầy đủ xem trên Game8.</li>
+        <li><a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>: icon game (vai trò, vị trí, huy hiệu, Joint Firing Drill), luật chơi, skill boss.</li>
+        <li>Một số icon giao diện: bộ icon do cộng đồng người chơi chia sẻ.</li>
+        <li>Quét học sinh bằng AI (beta): model và phương pháp quét của <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a>, dùng với sự cho phép cho Schale Report, theo giấy phép <a href="LICENSE-AGPL-3.0.txt" target="_blank" rel="noopener">AGPL-3.0</a> (xem <a href="NOTICE-AI-SCANNER.md" target="_blank" rel="noopener">thông báo AI scanner</a>).</li>
+        <li>Nhân vật động (Spine), phòng sảnh và thoại: tách từ file game bản Global bằng công cụ cộng đồng <a href="https://github.com/Deathemonic/BA-AD" target="_blank" rel="noopener">BA-AD</a>, <a href="https://github.com/Deathemonic/BA-AX" target="_blank" rel="noopener">BA-AX</a> và <a href="https://github.com/aelurum/AssetStudio" target="_blank" rel="noopener">AssetStudio</a>. Chạy bằng Spine Runtimes của Esoteric Software.</li>
+        </ul>
+        <h5 id="sources">Nguồn tham khảo</h5>
+        <ol>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 30/11/2026)</a></li>
+        <li><a href="https://www.bluestacks.com/ko/blog/game-guides/blue-archive/ba-tier-list-ko.html" target="_blank" rel="noopener">BlueStacks KR: 블루 아카이브 티어 리스트 (11/2026)</a></li>
+        <li><a href="https://www.gacha.gg/blue-archive/tier-list" target="_blank" rel="noopener">gacha.gg: Blue Archive tier list (12/11/2026)</a></li>
+        <li><a href="https://www.gamsgo.com/ja/blog/blue-archive-character-tier-list" target="_blank" rel="noopener">GamsGo JP: ブルアカ最強キャラTier表 2026</a></li>
+        <li><a href="https://mollulog.net/raids" target="_blank" rel="noopener">mollulog: Total / Grand Assault</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Unique_weapons" target="_blank" rel="noopener">Blue Archive Wiki: Unique weapons</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Shop" target="_blank" rel="noopener">Blue Archive Wiki: Shop (Eligma)</a></li>
+        <li><a href="https://kamigame.jp/bluearchive/page/142954441589444800.html" target="_blank" rel="noopener">Kamigame: 総力戦のボス一覧 (cập nhật 10/11/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/774215" target="_blank" rel="noopener">Game8: Goz Torment (né đoàn tàu bằng Yuuka (Track))</a></li>
+        <li><a href="https://game8.jp/blue-archive/812580" target="_blank" rel="noopener">Game8: Perorodzilla trong nhà (9/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/675587" target="_blank" rel="noopener">Game8: Shiro &amp; Kuro trong nhà</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">Blue Archive Wiki: skill chi tiết của 15 boss Total Assault</a></li>
+        <li><a href="https://game8.jp/blue-archive/733809" target="_blank" rel="noopener">Game8: Yesod</a></li>
+        <li><a href="https://game8.jp/blue-archive/675588" target="_blank" rel="noopener">Game8: Hieronymus đô thị (8/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/670832" target="_blank" rel="noopener">Game8: Kurokage, Grand Assault (5/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/829987" target="_blank" rel="noopener">Game8: Geburah, Grand Assault (10/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/685890" target="_blank" rel="noopener">Game8: Gregorius Torment (7/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/786114" target="_blank" rel="noopener">Game8: Drum Crab (9/2026)</a></li>
+        <li><a href="https://bluearchive.wiki/wiki/Combat_basics" target="_blank" rel="noopener">Blue Archive Wiki: bảng khắc hệ (có Corrosive / Composite)</a></li>
+        <li><a href="https://kamigame.jp/bluearchive/page/142824712756579518.html" target="_blank" rel="noopener">Kamigame: thêm Corrosive và Composite (1/2026)</a></li>
+        <li><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12327576267" target="_blank" rel="noopener">Yahoo! 知恵袋: chưa có học sinh / boss Corrosive (4/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/699441" target="_blank" rel="noopener">Game8: Kei (Mystic, giáp Composite)</a></li>
+        </ol>
+      </section>
    </div>
-   <p class="setnote">Sáng/tối và người trực chọn riêng: đổi theme không đổi người trực, đổi người trực không đổi theme.</p>
   </div>
-  <p class="setnote" id="setAutoNote">06:00–18:00 giao diện sáng, Arona trực; ngoài khung giao diện tối, Plana trực (giờ Việt Nam). Không có tùy chọn thêm.</p>
-  <div class="setnow" id="setNow"></div>
  </div>
 </div>
 <div class="clog" id="clog" role="dialog" aria-modal="true" aria-labelledby="clogT">
@@ -723,7 +743,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261215-pyro1"></script>
 <script src="data/gacha.js?d=20261217-gacha15"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261221-fil14&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14"></script>
+<script src="js/app.js?d=20261221-set5&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?v=202611281405"></script>

@@ -4454,6 +4454,8 @@ function applySet(save=true){
  const mw=document.getElementById('setManualWrap'),an=document.getElementById('setAutoNote'),now=document.getElementById('setNow');
  if(mw)mw.hidden=SET.mode!=='manual';
  if(an)an.hidden=SET.mode!=='auto';
+ const lsub=document.getElementById('setListSub');
+ if(lsub)lsub.textContent=SET.mode==='auto'?'Theo giờ':`Thủ công · ${SET.theme==='dark'?'Tối':'Sáng'} · ${SET.cast}`;
  if(now)now.innerHTML=`Hiện tại: giao diện <b>${curTheme()==='dark'?'Tối':'Sáng'}</b> · ${SET.mode==='auto'?'Theo giờ':'Thủ công'} · <b>${curCast()}</b> đang trực sảnh.`;
 }
 thm.addEventListener('click',()=>{
@@ -4465,9 +4467,27 @@ document.querySelectorAll('#setMode button').forEach(b=>b.addEventListener('clic
  SET.mode=b.dataset.v;applySet();}));
 document.querySelectorAll('#setTheme button').forEach(b=>b.addEventListener('click',()=>{SET.theme=b.dataset.v;applySet();}));
 document.querySelectorAll('#setCast button').forEach(b=>b.addEventListener('click',()=>{SET.cast=b.dataset.v;applySet();}));
-const setPop=document.getElementById('setPop');
-const openSet=o=>{setPop.hidden=!o;setPop.classList.toggle('in',o);};
-document.getElementById('setBtn').addEventListener('click',()=>openSet(setPop.hidden));
+const setPop=document.getElementById('setPop'),setBtn=document.getElementById('setBtn');
+// set5: category frame. Desktop shows the sidebar; phone shows the category list first.
+// Bản quyền & nguồn always stays the LAST category: new feature categories go above it.
+const SET_TITLES={list:'Cài đặt',general:'Giao diện & người trực',legal:'Bản quyền & nguồn'};
+function showSetView(v){
+ setPop.dataset.view=v;
+ document.getElementById('setTitle').textContent=SET_TITLES[v];
+ document.getElementById('setCrumb').textContent=v==='list'?'Schale Report':'Cài đặt';
+ setPop.querySelectorAll('.setitem').forEach(b=>{
+  const on=b.dataset.setview===v;b.classList.toggle('on',on);
+  if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+ const body=document.getElementById('setBody');if(body)body.scrollTop=0;
+ // mot1 thumb tracks measure 0 while their pane is hidden; re-place once visible
+ requestAnimationFrame(()=>dispatchEvent(new Event('resize')));
+}
+setPop.querySelectorAll('[data-setview]').forEach(b=>b.addEventListener('click',()=>showSetView(b.dataset.setview)));
+document.getElementById('setBack').addEventListener('click',()=>showSetView('list'));
+const openSet=o=>{
+ if(o){showSetView(matchMedia('(max-width:900px)').matches?'list':'general');setPop.hidden=false;setPop.classList.add('in');}
+ else if(!setPop.hidden){setPop.hidden=true;setPop.classList.remove('in');setBtn.focus({preventScroll:true});}};
+setBtn.addEventListener('click',()=>openSet(setPop.hidden));
 document.getElementById('setX').addEventListener('click',()=>openSet(false));
 setPop.addEventListener('click',e=>{if(e.target===setPop)openSet(false);});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!setPop.hidden)openSet(false);});
@@ -5618,7 +5638,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
-  's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],
+  's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Nguồn và ghi công đầy đủ của cả report nằm trong Cài đặt → Bản quyền & nguồn.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],
