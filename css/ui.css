@@ -64,8 +64,10 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 .lbg{position:relative;flex:none;height:150px;margin:calc(-1*var(--lpy)) calc(-1*var(--lpx)) 0;overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0;pointer-events:none}
 /* the band is a flex child of the card: without this it shrinks to the content box and leaves a light strip on the right */
 .lc>.lbg{align-self:stretch;width:auto;min-width:calc(100% + 2*var(--lpx));max-width:none}
-.lbg img{min-width:100%}
-.lbg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
+.lbg{background:radial-gradient(120% 150% at 50% 18%,#ffffff,var(--sky-soft) 78%)}
+html[data-theme=dark] .lbg{background:radial-gradient(120% 150% at 50% 18%,#3d4270,#23263f 78%)}
+.lbg img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block}
+.lbg img.tall{object-fit:cover;object-position:center 10%}
 .lbg:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,var(--paper),transparent)}
 @media (max-width:900px){.lbg{height:120px}}
 /* ===== STUDENT PORTRAITS (Portrait_Full) ===== */
@@ -1633,8 +1635,16 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 [data-theme="dark"] #teams.bx :is(.bxh,.bxm,.bxt){background:rgba(24,26,46,.8)}
 /* boss block */
 #teams.bx .bxh{grid-area:h;display:flex;flex-direction:column;gap:var(--s2);box-shadow:inset 0 3px 0 var(--c)}
-#teams.bx .bxhero{position:relative;height:120px;border-radius:calc(var(--r-md) - 4px);overflow:hidden;background:var(--sky-soft)}
-#teams.bx .bxpor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+/* drum1 sửa kèm 3 (21/12/2026, Sensei hỏi hình mẫu con cua): Boss_Portrait are transparent 923×284 banners
+   (3.25:1) but the hero box is ~2.7:1, so cover cropped both claws and the top, and the dark crab sank into
+   the dark sky-soft. Show the whole banner: contain, top-aligned so the name row sits in the gradient band
+   under it, on a radial backdrop one step lighter than the panel in both themes. Set's portrait is the only
+   vertical one (566×1045): contain would shrink it to a 65px sliver, so .tall covers from the top instead. */
+#teams.bx .bxhero{position:relative;height:120px;border-radius:calc(var(--r-md) - 4px);overflow:hidden;
+ background:radial-gradient(120% 150% at 50% 18%,#ffffff,var(--sky-soft) 78%)}
+html[data-theme=dark] #teams.bx .bxhero{background:radial-gradient(120% 150% at 50% 18%,#3d4270,#23263f 78%)}
+#teams.bx .bxpor{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
+#teams.bx .bxpor.tall{object-fit:cover;object-position:center 10%}
 #teams.bx .bxht{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);
  padding:var(--s4) var(--s3) var(--s2);background:linear-gradient(transparent,rgba(10,20,40,.75));color:#fff}
 #teams.bx .bxht h3{margin:0;display:flex;align-items:center;gap:var(--s2);min-width:0;font-size:var(--fs-lg);font-weight:800;font-style:italic;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
@@ -1654,7 +1664,7 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
    dark panel, hover only cast a shadow under the mot1 sheen. Resting 1px kind-tinted border + dark card one step
    lighter than paper; hover/focus border goes full kind colour with a 1px ring. overflow:hidden clips the sheen
    to the card radius. */
-#teams.bx .bxc{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:flex;align-items:center;gap:var(--s2);min-height:60px;padding:var(--s2) calc(var(--s2) + 10px) var(--s2) var(--s2);
+#teams.bx .bxc{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:flex;align-items:center;gap:var(--s2);min-height:54px;padding:4px calc(var(--s2) + 10px) 4px var(--s2);
  border:1px solid color-mix(in srgb,var(--k) 38%,var(--line));border-radius:var(--r-md);background:var(--paper);cursor:pointer;
  box-shadow:0 1px 3px rgba(30,43,62,.1);transition:transform .15s,box-shadow .15s,border-color .15s}
 html[data-theme=dark] #teams.bx .bxc{background:#22253f}
@@ -1777,7 +1787,7 @@ html[data-theme=dark] #teams.bx .bxdot{box-shadow:0 0 0 2px #22253f}
 .bxpop .bxlab.must{color:#d12c56}.bxpop .bxlab.warn{color:#c96d0c}.bxpop .bxlab.tip{color:var(--sky-ink)}
 .bxpop .bxpm{position:relative;margin:var(--s3);border-radius:var(--r-md);border:2px solid var(--k);overflow:hidden;aspect-ratio:16/9;max-height:52vh;background:#0e1525;display:grid;place-items:center}
 .bxpop .bxpm .bxv{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;border-radius:0;object-fit:contain}
-.bxpop .bxpmp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.42;filter:saturate(.75)}
+.bxpop .bxpmp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:.55;filter:saturate(.8)}
 .bxpop .bxpmn{position:relative;padding:4px 12px;border-radius:var(--r-pill);background:rgba(15,23,42,.68);backdrop-filter:blur(8px);font-size:var(--fs-xs);font-weight:800;color:#fff}
 .bxpop .bxpt{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line)}
 .bxpop .bxpd{margin:0;font-size:var(--fs-md);line-height:1.6;color:var(--ink)}
@@ -2321,23 +2331,36 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 .gtabs #gmx{flex:none!important}
 @media (max-width:760px){.gbox .gpor{right:-16%}}
 
-/* ===== pero4: boss stats table at the top of the boss page (Perorodzilla first) ===== */
-.bxstb{max-width:430px}
-.bxstb td{font-variant-numeric:tabular-nums;font-weight:700}
+/* ===== drum1 sửa kèm 2 (21/12/2026, Sensei so Drum Crab với Perorodzilla): ONE fixed boss-page frame for
+   every boss — stats column locked at 360px, mechanic cards always a 2-column grid in the rest, lore strip
+   pinned to the bottom of the right column. Before this the stats table width decided the card columns
+   (Drum two-phase 520px squeezed cards to 1 column and the right column scrolled; no-stats bosses got
+   4 columns). Two-phase stats compress into the same 3 columns: HP/ATK cells stack P1 over P2. */
+#teams.bx .bpage.cur{grid-template-columns:320px minmax(0,1fr)}
+#teams.bx .bxm{overflow:hidden}
+#teams.bx .bxgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+#teams.bx .bxc{min-height:54px}
+.bxtop{display:grid;grid-template-columns:360px minmax(0,1fr);gap:var(--s3);align-items:start}
+.bxstb{width:360px;max-width:100%}
+.bxstb table{width:100%}
+.bxstb td{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .bxstb tbody td:first-child{font-weight:800}
-.bxstf{margin:6px 0 0;font-size:var(--fs-xs);font-weight:700;color:var(--muted-on-glass)}
-
-/* ===== pero7: stats table and skill cards share the top row of the boss page ===== */
-.bxtop{display:flex;gap:var(--s3);align-items:flex-start}
-.bxtop .bxstb{flex:none}
-.bxtop .bxcards{flex:1;min-width:0}
-@media (max-width:820px){.bxtop{flex-direction:column}.bxtop .bxcards{width:100%}}
-
-/* ===== shiro3: Shiro & Kuro merged stats table — one table, two phase column groups ===== */
-.bxstb:has(.bxstm){max-width:520px}
-.bxstm thead tr:first-child th{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em}
-.bxstm .bxstg{border-left:1px solid var(--line)}
-@media (max-width:820px){.bxstm :is(th,td){padding:6px 3px;font-size:var(--fs-xs)}}
+.bxstcap{margin:0 0 2px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-on-glass)}
+.bxstm td{padding:5px 6px}
+.bxphp{display:flex;align-items:baseline;justify-content:center;gap:5px;line-height:1.25}
+.bxphp i{font-style:normal;font-size:.68em;font-weight:800;color:var(--muted-on-glass)}
+.bxstf{margin:6px 0 0;font-size:var(--fs-xs);font-weight:700;line-height:1.45;color:var(--muted-on-glass)}
+#teams.bx .bxlore{position:relative;margin-top:auto;padding:8px var(--s3);line-height:1.45}
+#teams.bx .bxlore p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 2px}
+@media (min-width:901px){#teams.bx .bxsrc{position:absolute;top:8px;right:var(--s3)}}
+@media (max-width:900px){
+ #teams.bx .bpage.cur{grid-template-columns:minmax(0,1fr)}
+ #teams.bx .bxm{overflow:visible}
+ .bxtop{grid-template-columns:minmax(0,1fr)}
+ .bxstb{width:100%}
+ #teams.bx .bxlore{margin-top:var(--s3)}
+ #teams.bx .bxlore p{-webkit-line-clamp:3}
+}
 
 /* ===== pero9: multiple illustrations per boss skill card (thumbnail strip) ===== */
 .bxpop .bxthumbs{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 var(--s3)}
