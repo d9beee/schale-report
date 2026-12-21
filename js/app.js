@@ -2650,7 +2650,6 @@ function grow2(n,u){const [s,e,ue,x,id]=G2[n];
  return `<p class="gwhy">${why}</p>${s?`<h5>Skill · nâng theo số thứ tự</h5>${skRows(s,u,n)}`:''}<h5>Trang bị (Equipment)</h5>${eq}
   <p class="gnote">Game8 khuyên UE: <b>${ue}</b>; bạn đang ${u>0?`UE ${u}★`:'chưa mở UE'}.</p>
   <p class="gnote">Chưa có trong bảng tổng hợp: dữ liệu lấy từ <a href="https://game8.jp/blue-archive/${id}" target="_blank" rel="noopener">trang riêng trên Game8</a> (cập nhật 10–11/2026).</p>`;}
-(document.getElementById('q').closest('.tools')||document.getElementById('q')).insertAdjacentHTML('afterend','<p class="ghint">🛠 Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup. Thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.</p>');
 document.querySelectorAll('#tier .scard').forEach(el=>{const n=fBase(NAMEOF[el.dataset.n]);
  if(GROW[n]||G2[n])el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gico" title="Có thứ tự nâng skill & trang bị">🛠</span>');});
 document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -4238,23 +4237,53 @@ addEventListener('resize',skHideTip);
  if(document.documentElement.classList.contains('booting')){addEventListener('lobbyready',later,{once:true});setTimeout(ask,31000);}else later();
 })();
 
-// search + filters (role, ammo, armor, slot, position): OR inside one row, AND between rows; empty tiers fold away
+// search + filters (role, ammo, armor, slot, position): OR inside one group, AND between groups; empty tiers fold away.
+// fil14: the groups live in the #fpop popup; the screen keeps search + the "Lọc" button (badge), active-filter
+// chips under the search box, and the popup footer count. Filtering applies live on every pill tap.
 const FSEL={r:new Set(),a:new Set(),m:new Set(),k:new Set(),p:new Set()};
 document.querySelectorAll('#tier .tier-badge small').forEach(s=>s.dataset.t=s.textContent);
-function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase(),on=Object.values(FSEL).some(s=>s.size);let tot=0;
- (document.getElementById('tier').classList.contains('umode')?document.querySelectorAll('#uview .utier'):document.querySelectorAll('#tier .tier')).forEach(t=>{let n=0;const cs=t.querySelectorAll('[data-n]');
+const FLAB={};document.querySelectorAll('#sfil .fb').forEach(b=>FLAB[b.dataset.g+b.dataset.v]=b.textContent.trim());
+function fSync(tot,all){const n=Object.values(FSEL).reduce((a,s)=>a+s.size,0);
+ const badge=document.getElementById('fbadge');badge.hidden=!n;badge.textContent=n;
+ document.getElementById('fopen').setAttribute('aria-label',n?`Lọc học sinh, đang bật ${n} bộ lọc`:'Lọc học sinh');
+ const chips=document.getElementById('fchips');chips.hidden=!n;
+ chips.innerHTML=n?Object.entries(FSEL).flatMap(([g,set])=>[...set].map(v=>
+  `<button type="button" class="fchip" data-g="${g}" data-v="${v}" aria-label="Gỡ lọc ${FLAB[g+v]}">${FLAB[g+v]}<span aria-hidden="true">×</span></button>`)).join('')
+  +'<button type="button" class="fchip clr" id="fchipClr">Xóa lọc</button>':'';
+ document.getElementById('fcnt').textContent=`Đang hiện ${tot} / ${all} em`;
+ const clr=document.getElementById('fclr');clr.disabled=!n;clr.textContent=`Xóa ${n} bộ lọc`;
+ document.getElementById('fdone').textContent=`Xem ${tot} em`;}
+function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase(),on=Object.values(FSEL).some(s=>s.size);let tot=0,all=0;
+ (document.getElementById('tier').classList.contains('umode')?document.querySelectorAll('#uview .utier'):document.querySelectorAll('#tier .tier')).forEach(t=>{let n=0;const cs=t.querySelectorAll('[data-n]');all+=cs.length;
   cs.forEach(el=>{const d=el.dataset,mq=!q||d.n.includes(q),
    mf=!on||((!FSEL.r.size||[...FSEL.r].some(v=>(d.r||'').includes(v)))&&['a','m','k','p'].every(g=>!FSEL[g].size||FSEL[g].has(d[g])));
    el.classList.toggle('hide',!(mq&&mf));el.classList.toggle('hit',!!q&&mq&&mf);if(mq&&mf)n++;});
   tot+=n;t.classList.toggle('fempty',(on||!!q)&&!n);
   const s=t.querySelector('.tier-badge small');if(s)s.textContent=on||q?`${n}/${cs.length} em`:s.dataset.t;});
- document.getElementById('fcnt').textContent=on||q?`Hiện ${tot} học sinh`:'';
- document.getElementById('fclr').hidden=!on;}
+ fSync(tot,all);}
+function fToggle(g,v){const set=FSEL[g];set.has(v)?set.delete(v):set.add(v);
+ const b=document.querySelector(`#sfil .fb[data-g="${g}"][data-v="${v}"]`);
+ if(b){b.classList.toggle('on',set.has(v));b.setAttribute('aria-pressed',set.has(v));}
+ applyFilter();}
+function fClear(){Object.values(FSEL).forEach(s=>s.clear());
+ document.querySelectorAll('#sfil .fb.on').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+ applyFilter();}
 document.getElementById('q').addEventListener('input',applyFilter);
-document.getElementById('sfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='fclr'){Object.values(FSEL).forEach(s=>s.clear());document.querySelectorAll('#sfil .fb.on').forEach(x=>x.classList.remove('on'));}
- else{const s=FSEL[b.dataset.g],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.classList.toggle('on',s.has(v));}
- applyFilter();});
+document.getElementById('sfil').addEventListener('click',e=>{const b=e.target.closest('.fb');if(b)fToggle(b.dataset.g,b.dataset.v);});
+document.getElementById('fchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='fchipClr')fClear();else fToggle(b.dataset.g,b.dataset.v);});
+document.getElementById('fclr').addEventListener('click',fClear);
+{const pop=document.getElementById('fpop'),btn=document.getElementById('fopen');
+ let fT=0;
+ const open=o=>{btn.setAttribute('aria-expanded',o);clearTimeout(fT);
+  if(o){pop.hidden=false;applyFilter();requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('in')));}
+  else{pop.classList.remove('in');btn.focus();
+   fT=setTimeout(()=>{pop.hidden=true},matchMedia('(prefers-reduced-motion: reduce)').matches?0:240);}};
+ btn.addEventListener('click',()=>open(!pop.classList.contains('in')));
+ document.getElementById('fpopX').addEventListener('click',()=>open(false));
+ document.getElementById('fdone').addEventListener('click',()=>open(false));
+ pop.addEventListener('click',e=>{if(e.target===pop)open(false);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)open(false);});}
 
 // distribution chart
 const count=(arr,u)=>arr.filter(x=>x[1]===u).length;
@@ -4591,7 +4620,7 @@ function route(){const h=decHash(location.hash.slice(1))||'home';let el=document
 // a frame's source note details.qh): that one closes first. One selector check, not a getComputedStyle scan of the whole page
 addEventListener('keydown',e=>{if(e.key!=='Escape'||!curScr||curScr.id==='home')return;
  const qh=curScr.querySelector('details.qh[open]');if(qh){qh.open=false;qh.querySelector('summary').focus({preventScroll:true});return;}
- const pop=document.querySelector('#gm.on,#hpop.on,#apop:not([hidden])');
+ const pop=document.querySelector('#gm.on,#hpop.on,#apop:not([hidden]),#fpop:not([hidden]),#setPop:not([hidden])');
  if(!pop)location.hash='#home';},true);
 addEventListener('hashchange',route);
 document.getElementById('tbBack').addEventListener('click',()=>{location.hash='#home';});
@@ -5589,7 +5618,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
-  's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm thẻ để mở hồ sơ: thông tin cơ bản và thứ tự nâng kỹ năng, trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],
+  's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Cuối màn là danh sách nguồn đầy đủ của cả report.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],

@@ -19,9 +19,7 @@
     return [...l.children].some(over)||l.offsetHeight>room+1;},
    prep:t=>{if(!t.querySelector('.tic')&&t.dataset.ic)t.insertAdjacentHTML('beforeend',`<span class="tic" aria-hidden="true">${t.dataset.ic}</span>`);},
    tip:t=>{const l=t.querySelector('.tlab');if(l)t.title=[...l.children].map(txt).filter(Boolean).join(' · ');}},
-  // student filters: a row of chips that is cut or wraps onto a 2nd line -> ammo / armor chips show their icon only
-  {sel:'.sfil .fr',test:r=>shown(r)&&(over(r)||wraps(r)),
-   tip:r=>r.querySelectorAll('.fb').forEach(b=>{if(!b.title)b.title=txt(b);})}];
+  ];
  let q=0;
  // hidden rows (lobby closed, other screen open) are skipped: the TA countdown ticks every second and used to re-measure every
  // card behind another screen. When a row shows again its size changes from 0, so the ResizeObserver re-checks it then.
@@ -34,7 +32,7 @@
  if('ResizeObserver' in window){const ro=new ResizeObserver(ask);els().forEach(el=>ro.observe(el));}
  // text changes only (childList / characterData), not attributes: the class + title written here can't retrigger it
  const mo=new MutationObserver(ask);
- document.querySelectorAll('.topbar .tb-res,#home .tiles,.sfil').forEach(el=>mo.observe(el,{childList:true,characterData:true,subtree:true}));
+ document.querySelectorAll('.topbar .tb-res,#home .tiles').forEach(el=>mo.observe(el,{childList:true,characterData:true,subtree:true}));
  mq.addEventListener?mq.addEventListener('change',ask):mq.addListener(ask);
  addEventListener('hashchange',()=>setTimeout(ask,60));
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);

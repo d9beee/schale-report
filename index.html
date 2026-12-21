@@ -44,8 +44,8 @@ html{--bc:#6CC4FF}html[data-theme="dark"]{--bc:#1E222D}
 html.booting,html.booting body,html.booting #boot{background:var(--bc)!important}
 </style>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?d=20261218-srch1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1">
-<link rel="stylesheet" href="css/ui.css?d=20261219-mot1">
+<link rel="stylesheet" href="css/base.css?d=20261221-fil14&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14">
+<link rel="stylesheet" href="css/ui.css?d=20261221-fil14">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -365,18 +365,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="uchips" id="uarm" hidden></div>
       <p class="note unote" id="unote" hidden></p>
       <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all">Tất cả</button><button type="button" data-t="0">SS+</button><button type="button" data-t="1">SS</button><button type="button" data-t="2">S</button><button type="button" data-t="3">A</button><button type="button" data-t="4">B–C</button></div>
-      <input id="q" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit, Kayoko)">
-      <div class="legend">
-        <span class="tag t-exp">Explosive</span><span class="tag t-pie">Piercing</span><span class="tag t-mys">Mystic</span><span class="tag t-son">Sonic</span><span class="tag t-cor">Corrosive</span>        <span>· icon góc thẻ = hệ đạn · <b style="color:#e8a800">★</b> = số mốc UE</span>
-      </div>
-      <div class="sfil" id="sfil">
-        <div class="fr"><b>Vai trò</b><button type="button" class="fb" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Tanker.png" alt=""><span>Tank</span></button><button type="button" class="fb" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""><span>Dealer</span></button><button type="button" class="fb" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Healer.png" alt=""><span>Healer</span></button><button type="button" class="fb" data-g="r" data-v="S" title="Support" aria-label="Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Supporter.png" alt=""><span>Support</span></button><button type="button" class="fb" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Vehicle.png" alt=""><span>T.S.</span></button></div>
-        <div class="fr"><b>Hệ đạn</b><button type="button" class="fb" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div>
-        <div class="fr"><b>Giáp</b><button type="button" class="fb" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div>
-        <div class="fr"><b>Loại</b><button type="button" class="fb" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" data-g="k" data-v="0">SPECIAL</button></div>
-        <div class="fr"><b>Vị trí</b><button type="button" class="fb" data-g="p" data-v="F" title="Front" aria-label="Front"><span>FRONT</span></button><button type="button" class="fb" data-g="p" data-v="M" title="Middle" aria-label="Middle"><span>MIDDLE</span></button><button type="button" class="fb" data-g="p" data-v="B" title="Back" aria-label="Back"><span>BACK</span></button>
-          <span class="fcnt" id="fcnt"></span><button type="button" class="fclr" id="fclr" hidden>✕ Xóa lọc</button></div>
-      </div>
+      <div class="qrow"><input id="q" type="search" placeholder="Tìm học sinh… (Hina)"><button type="button" id="fopen" aria-haspopup="dialog" aria-expanded="false" aria-controls="fpop"><img src="Icons/badge/rp-list.png" alt="">Lọc<span class="fbadge" id="fbadge" hidden></span></button></div>
+      <div id="fchips" hidden></div>
     </div>
 
     <div class="tier"><div class="tier-badge tb-ssp">SS+<small>15 em</small></div>
@@ -453,7 +443,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="block" id="roster">
     <div class="sec-head"><div><h2>Roster của tôi</h2><p>Sửa học sinh đang có, số sao, mốc UE, level và cấp kỹ năng. Bấm Lưu là cả report tính lại theo roster này. Dữ liệu chỉ nằm trên trình duyệt này: muốn sang máy khác thì Xuất file rồi Nhập file ở máy kia.</p></div></div>
     <div class="tools">
-      <input id="rq" type="search" placeholder="Tìm học sinh… (ví dụ: Hina, Swimsuit)">
+      <input id="rq" type="search" placeholder="Tìm học sinh… (Hina, Swimsuit)">
       <div class="filters" id="rfil"><button type="button" class="on" data-f="all">Tất cả</button><button type="button" data-f="no">Chưa có</button><button type="button" data-f="noue">Chưa UE</button><button type="button" data-f="ed">Đã sửa</button></div>
     </div>
     <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscanj7">Quét ảnh/video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
@@ -666,6 +656,23 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   </div>
 </div>
 
+<!-- Student filter popup (fil14): the 5 multi-select groups live here, not on the screen;
+     logic in js/app.js "// search + filters" (FSEL). No search/sort/rarity here by design. -->
+<div class="apop" id="fpop" hidden role="dialog" aria-modal="true" aria-label="Lọc học sinh">
+ <div class="apb fpb">
+  <button class="apx" id="fpopX" type="button" aria-label="Đóng">×</button>
+  <div class="aph"><span class="apic fpopic"><img src="Icons/badge/rp-list.png" alt=""></span>
+   <div><small>Học sinh</small><h4>Lọc học sinh</h4></div></div>
+      <div class="sfil" id="sfil">
+        <div class="fr"><b>Vai trò</b><div class="fgrid"><button type="button" class="fb" aria-pressed="false" data-g="r" data-v="T" title="Tank" aria-label="Tank"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Tanker.png" alt=""><span>Tank</span></button><button type="button" class="fb" aria-pressed="false" data-g="r" data-v="A" title="Dealer" aria-label="Dealer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_DamageDealer.png" alt=""><span>Dealer</span></button><button type="button" class="fb" aria-pressed="false" data-g="r" data-v="H" title="Healer" aria-label="Healer"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Healer.png" alt=""><span>Healer</span></button><button type="button" class="fb" aria-pressed="false" data-g="r" data-v="S" title="Support" aria-label="Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Supporter.png" alt=""><span>Support</span></button><button type="button" class="fb" aria-pressed="false" data-g="r" data-v="X" title="Tactical Support (T.S.)" aria-label="Tactical Support"><img loading="lazy" decoding="async" class="rlic" src="Icons/game/Role_Vehicle.png" alt=""><span>T.S.</span></button></div></div>
+        <div class="fr"><b>Hệ đạn</b><div class="fgrid"><button type="button" class="fb" aria-pressed="false" data-g="a" data-v="E"><span class="tag t-exp">Explosive</span></button><button type="button" class="fb" aria-pressed="false" data-g="a" data-v="P"><span class="tag t-pie">Piercing</span></button><button type="button" class="fb" aria-pressed="false" data-g="a" data-v="M"><span class="tag t-mys">Mystic</span></button><button type="button" class="fb" aria-pressed="false" data-g="a" data-v="S"><span class="tag t-son">Sonic</span></button><button type="button" class="fb" aria-pressed="false" data-g="a" data-v="C"><span class="tag t-cor">Corrosive</span></button></div></div>
+        <div class="fr"><b>Giáp</b><div class="fgrid"><button type="button" class="fb" aria-pressed="false" data-g="m" data-v="l"><span class="ar ar-light">Light</span></button><button type="button" class="fb" aria-pressed="false" data-g="m" data-v="h"><span class="ar ar-heavy">Heavy</span></button><button type="button" class="fb" aria-pressed="false" data-g="m" data-v="s"><span class="ar ar-special">Special</span></button><button type="button" class="fb" aria-pressed="false" data-g="m" data-v="e"><span class="ar ar-elastic">Elastic</span></button><button type="button" class="fb" aria-pressed="false" data-g="m" data-v="c"><span class="ar ar-comp">Composite</span></button></div></div>
+        <div class="fr"><b>Loại</b><div class="fgrid g2"><button type="button" class="fb" aria-pressed="false" data-g="k" data-v="1">STRIKER</button><button type="button" class="fb" aria-pressed="false" data-g="k" data-v="0">SPECIAL</button></div></div>
+        <div class="fr"><b>Vị trí</b><div class="fgrid"><button type="button" class="fb" aria-pressed="false" data-g="p" data-v="F" title="Front" aria-label="Front"><span>FRONT</span></button><button type="button" class="fb" aria-pressed="false" data-g="p" data-v="M" title="Middle" aria-label="Middle"><span>MIDDLE</span></button><button type="button" class="fb" aria-pressed="false" data-g="p" data-v="B" title="Back" aria-label="Back"><span>BACK</span></button></div></div>
+      </div>
+  <div class="ffoot"><span id="fcnt"></span><button type="button" class="fclr" id="fclr" disabled>Xóa 0 bộ lọc</button><button type="button" class="go" id="fdone">Xem học sinh</button></div>
+ </div>
+</div>
 <!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
 <!-- Settings (set1): auto = by Vietnam time, nothing else shown; manual reveals theme + lobby cast,
      chosen independently. The top-bar theme button only flips light/dark, never the cast. -->
@@ -716,9 +723,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261215-pyro1"></script>
 <script src="data/gacha.js?d=20261217-gacha15"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261219-mot1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1"></script>
+<script src="js/app.js?d=20261221-fil14&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
-<script src="js/compact.js?v=20261201-frr2-aud3c"></script>
+<script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?v=202611281405"></script>
 <script src="js/bossfit.js?v=20261202-frr1-aud3c-pA2"></script>
 </body>

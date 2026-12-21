@@ -22,7 +22,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | PvP | `id="s-pvp"` | |
 | Kế hoạch UE | `id="s-ue"` | |
 | Nhiệm vụ | `id="s-task"` | |
-| Học sinh (Tier list) + Nguồn + footer | `id="s-stu"` | bộ lọc `id="sfil"`, tab `id="ttabs"`, nguồn `id="sources"` |
+| Học sinh (Tier list) + Nguồn + footer | `id="s-stu"` | nút Lọc `id="fopen"` + chip `id="fchips"`, tab `id="ttabs"`, nguồn `id="sources"`; popup lọc `id="fpop"` (5 nhóm `id="sfil"` trong đó, cuối `<body>` cạnh `#setPop`) |
 | Roster của tôi | `id="s-roster"` | |
 | Cơ chế boss · Thẻ EX | `id="s-boss"` | Thẻ EX = `id="order"` |
 | Joint Firing Drill | `id="s-jfd"` | |
@@ -64,6 +64,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Tab Kỹ năng: thẻ, thanh kéo cấp, tooltip | `===== ski4: student sheet` (cuối `css/ui.css`) |
 | **Mọi nút & tab** (40px, 2 trạng thái, Xóa lọc đỏ) | `===== BUTTONS & TABS · one system` |
 | Motion máy tính (mảng trượt tab, hover/sheen) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`) |
+| Popup lọc Học sinh (nút Lọc, chip, lưới viên) | `===== fil14:` (cuối `css/ui.css`) |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |
