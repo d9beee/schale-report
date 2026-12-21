@@ -5137,8 +5137,10 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   G.prototype.texImage2D=function(...a){const c=this.canvas,on=c&&c.closest&&c.closest('.spn[data-premul]');
    if(on)this.pixelStorei(this.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);try{return T.apply(this,a);}finally{if(on)this.pixelStorei(this.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);}};});
  // is the .png already premultiplied? (no "pma:" line in these atlases, so look at the semi-transparent pixels: colour never above alpha = premultiplied)
+ const pmaCache={};
  const pmaFile=(C,atlas)=>{if(/pma:\s*true/i.test(atlas))return Promise.resolve(true);const png=(atlas.match(/^\s*(\S+\.png)\s*$/m)||[])[1];if(!png)return Promise.resolve(false);
-  return new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
+  const key=C.dir+png;if(pmaCache[key])return pmaCache[key];
+  return pmaCache[key]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
     const d=g.getImageData(0,0,c.width,c.height).data;let n=0,over=0;
     for(let i=0;i<d.length;i+=16){const a=d[i+3];if(a>24&&a<200){n++;if(Math.max(d[i],d[i+1],d[i+2])>a+10)over++;}}
     res(n>200&&over/n<.05);}catch(_){res(false);}};im.onerror=()=>res(false);im.src=C.dir+png;});};
@@ -5166,6 +5168,64 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  // one voice at a time in the lobby; leaving the lobby screen stops it
  let AU=null,VT=0;const home=()=>{const h=document.getElementById('home');return !!h&&h.classList.contains('on');};
  addEventListener('hashchange',()=>{if(!home()){VT++;mStop(AU);}});
+ // perf1 (21/12/2026, Sensei: Quantum2 lobby lag + heat at 120 Hz; revised 17:30 the same day so a strong
+ // phone is not punished for a weak one): one frame governor for every Spine player.
+ // The player owns a requestAnimationFrame loop and pause() still re-renders the whole canvas every frame, so the
+ // governor wraps drawFrame itself: a player that cannot be seen (other screen, tab hidden, detached, display:none,
+ // or the standing rig waiting at opacity 0 behind the room scene) stops its loop for real and is woken when it can
+ // be seen again (no texture reload; the clock is reset so the animation resumes where it froze, no jump).
+ // On phones (<=900px) the two lobby canvases (room + student) are adaptive: they start capped at 60 fps and the
+ // room canvas's real render rate is measured in 2 s windows after a 2.5 s settle (past the tap-to-enter gate and
+ // the entrance animation; leaving the lobby or hiding the tab resets the windows, hidden time never counts).
+ // Two windows in a row under 45 fps mean the phone cannot hold near the 60 cap, so the cap drops to 30 fps for
+ // the rest of the visit (never raised again in-session, no 60/30 oscillation) and the weak verdict is remembered
+ // for 7 days (LS ba_spine30) so the next visit starts straight at 30 instead of re-measuring. Monitoring keeps
+ // running while in the lobby, so a borderline phone that thermal-throttles after a few minutes still drops.
+ // Dropping to 30 does not itself enable lite: only if the room still renders under 24 fps for two windows at the
+ // 30 cap does html.lite (no blur) turn on, same session flag as js/boot.js. A healthy phone holds 60 and is never
+ // flagged; a weak phone sitting exactly at the 30 cap is above 24, so the cap itself never triggers lite.
+ // The player's own delta is the real elapsed time since the last rendered frame, so animation and voice tracks
+ // stay at true speed at either cap and across the switch. Desktop is never capped. Talk-screen rigs stop when
+ // hidden but are not capped. ?lite=0 is the testing escape hatch: no lite, cap forced to 60, weak memory cleared.
+ const SPN=[],phoneMQ=matchMedia('(max-width:900px)');
+ const liteOff=new URLSearchParams(location.search).get('lite')==='0';
+ let capFps=60;
+ if(liteOff)LS.del('ba_spine30');
+ else{const weakAt=+LS.get('ba_spine30',0)||0;
+  if(weakAt&&Date.now()-weakAt<7*864e5)capFps=30;else if(weakAt)LS.del('ba_spine30');}
+ document.documentElement.dataset.spineFps=capFps; // diagnostics: current lobby Spine cap on phones
+ const perfWin={first:0,t0:0,n:0,bad:0};
+ const perfReset=()=>{perfWin.first=0;perfWin.t0=0;perfWin.n=0;perfWin.bad=0;};
+ const perfTick=()=>{if(!phoneMQ.matches||liteOff)return;
+  if(document.getElementById('boot')){perfReset();return;} // tap-to-enter gate: not evidence yet
+  const now=performance.now();
+  if(!perfWin.first){perfWin.first=now;return;}
+  if(now-perfWin.first<2500)return;
+  if(!perfWin.t0){perfWin.t0=now;perfWin.n=0;}
+  perfWin.n++;
+  if(now-perfWin.t0>=2000){const fps=perfWin.n*1000/(now-perfWin.t0);perfWin.t0=now;perfWin.n=0;
+   if(fps>=(capFps>30?45:24)){perfWin.bad=0;return;}
+   if(++perfWin.bad<2)return;
+   perfWin.bad=0;
+   if(capFps>30){capFps=30;document.documentElement.dataset.spineFps=30;LS.set('ba_spine30',Date.now());}
+   else if(!document.documentElement.classList.contains('lite')){document.documentElement.classList.add('lite');
+     try{sessionStorage.setItem('ba_lite','1');}catch(_){}}}};
+ const spnVis=r=>{if(document.hidden||!r.el.isConnected||r.el.style.display==='none'||r.el.style.opacity==='0')return false;
+  const sc=r.el.closest('.screen');return !sc||sc.classList.contains('on');};
+ function spnWake(){SPN.forEach(r=>{if(r.dead&&spnVis(r)){r.dead=false;r.last=0;r.p.stopRequestAnimationFrame=false;
+   if(r.p.time)r.p.time.lastTime=Date.now()/1000;r.p.drawFrame();}});}
+ function spnWatch(p,el,lobby){if(p.__perf)return;p.__perf=1;
+  const r={p,el,lobby,scene:!!el.closest('#lobbyScene'),last:0,dead:false},orig=p.drawFrame.bind(p);SPN.push(r);
+  p.drawFrame=(t=true)=>{
+   if(!p.skeleton||p.error||p.disposed){orig(t);return;} // still loading: drawFrame drives the asset load
+   if(!spnVis(r)){if(t){r.dead=true;p.stopRequestAnimationFrame=true;
+     if(r.scene)perfReset();}return;}
+   if(t&&lobby&&phoneMQ.matches){const now=performance.now();
+    if(r.last&&now-r.last<1000/capFps-1){requestAnimationFrame(()=>p.drawFrame());return;}
+    r.last=now;}
+   r.dead=false;p.stopRequestAnimationFrame=false;if(r.scene&&t)perfTick();orig(t);};}
+ addEventListener('hashchange',spnWake);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spnWake();});
  function load(name){if(cache[name])return cache[name];const C=CH[name];let V='';
   return cache[name]=ver(C).then(v=>{V=v;return lib(v);}).then(()=>fetch(C.dir+C.file+'.atlas').then(r=>{if(!r.ok)throw 0;return r.text();}))
   .then(atlas=>pmaFile(C,atlas).then(pm=>[atlas,pm])).then(([atlas,pm])=>new Promise((ok,no)=>{
@@ -5294,7 +5354,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
        if(has('PatEnd_01_M')){play(2,'PatEnd_01_M',false);play(3,'PatEnd_01_A',false);st.addEmptyAnimation(2,.1,0);st.addEmptyAnimation(3,.1,0);}
        st.setEmptyAnimation(4,.3);st.setEmptyAnimation(1,.3);
        if(tp){const t=setInterval(()=>{tp.y+=(oy-tp.y)*.2;tp.x+=(ox-tp.x)*.2;if(Math.abs(tp.y-oy)<.5){tp.y=oy;tp.x=ox;clearInterval(t);}},16);}}};
-     el.style.visibility='';
+     el.style.visibility='';spnWatch(p,el,!C.host);
      ok(made[name]={el,p,H});},
     error(p,why){el.remove();console.warn('Spine '+name+':',why);no(V||'?');}});
   })).catch(v=>{throw {name,V:v==='mix'?'mix':V};});}
@@ -5315,7 +5375,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
     showControls:false,interactive:false,alpha:true,backgroundColor:'#00000000',premultipliedAlpha:true,defaultMix:.5,viewport:vp(),animation:'Idle_background_00',
     success(p){const fit=()=>{const R=host.getBoundingClientRect();if(!R.width)return;const v=vp();
        try{p.config.viewport=Object.assign(p.config.viewport||{},v);if(p.currentViewport){p.previousViewport=null;p.currentViewport=Object.assign({},v);}}catch(_){}};
-     L2DQ.add(host,fit);el.style.visibility='';
+     L2DQ.add(host,fit);el.style.visibility='';spnWatch(p,el,true);
      ok(scnOn[name]={p,el,st:p.animationState,A:p.skeleton.data.animations.map(a=>a.name)});},
     error(p,why){el.remove();no(why);}});}));}
  // intro like the wallpaper: random scene (day 0-3, night 0-4), its "in" line, idle lines every 15 s; the standing rig waits hidden
@@ -5329,10 +5389,10 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
     let d=0;const nx=()=>{if(!d){d=1;step();}};if(!home()){setTimeout(nx,1500);return;}
     try{au&&au.pause();au=new Audio(awUrl(fs[k]));au.volume=.6;awGuard(au,nx);au.onended=nx;au.onerror=()=>setTimeout(nx,1500);au.play().catch(()=>setTimeout(nx,2200));}catch(_){setTimeout(nx,2200);}};
    step();};
-  tok.stop=()=>{gen++;clearInterval(loop);au&&au.pause();o.el.style.opacity='';};
-  const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';tag(name==='Plana'?'p':'a');o.H.voice('start');};
+  tok.stop=()=>{gen++;clearInterval(loop);au&&au.pause();o.el.style.opacity='';spnWake();};
+  const reveal=()=>{if(SW===tok)SW=null;o.el.style.opacity='';spnWake();tag(name==='Plana'?'p':'a');o.H.voice('start');};
   scLoad(name).then(sc=>{if(SW!==tok)return;
-   for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}
+   for(const n in scnOn){const on=n===name;scnOn[n].el.style.display=on?'':'none';const q=scnOn[n].p;on?(q.play&&q.play()):(q.pause&&q.pause());}spnWake();
    ready();
    // the student's camera now follows this scene's real camera (refit once it has drawn a frame)
    SCNP=sc;setTimeout(()=>dispatchEvent(new Event('resize')),120);
@@ -5356,7 +5416,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
+   lobbySwap(name,o.el);spnWake();if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
    })
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
@@ -5828,7 +5888,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  matchMedia('(max-width:900px)').addEventListener('change',set);set();})();
 // ===== preload every screen's room picture (sp42d): opening a screen the first time showed the plain navy fill (#1e2b3e)
-// until its big PNG / JPG came in. Once the page has loaded (+1.5s, so the lobby goes first), each picture the screens' CSS
+// until its big PNG / JPG came in. Once the page has loaded and the browser is idle (perf1, so the lobby goes first), each picture the screens' CSS
 // names for the current theme is fetched and decoded one by one in the background; a theme change fetches the other set.
 (function(){const done=new Set(),keep=[];let busy=false;
  const urls=()=>[...document.querySelectorAll('.screen')].flatMap(s=>[...getComputedStyle(s).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(m=>m[1]))
@@ -5836,9 +5896,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const run=()=>{if(busy)return;const q=[...new Set(urls())];if(!q.length)return;busy=true;
   const next=()=>{const u=q.shift();if(!u){busy=false;return;}done.add(u);const im=new Image();keep.push(im);im.src=u;
    (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(next);};next();};
- const go=()=>setTimeout(run,1500);
+ // perf1: idle time only, so the room pictures never compete with the lobby Spine textures / BGM on first entry
+ const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:10000}):setTimeout(fn,6000);
+ const go=()=>idle(run);
  if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
- new MutationObserver(()=>setTimeout(run,300)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+ new MutationObserver(()=>idle(run)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
