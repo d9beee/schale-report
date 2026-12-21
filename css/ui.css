@@ -1202,40 +1202,24 @@ html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.
 html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
 /* "Xóa lọc" = a reset: the red of the game's cancel buttons, same in both themes */
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
-/* tab track (ux1, DESIGN §6): EVERY choose-one row lives in this one block — Tier, sheet tabs, mode switch,
-   PvP, newbie stages, banner weeks, investment tabs, usage boss/armor, boss type (#bf), roster filter (#rfil).
-   The whole track leans -12° like a button; tabs inside take its slant (no own skew) and are bare text until
-   chosen. Geometry: --trk-h 40 = --trk-tab 34 + --trk-pad 3 top/bottom, radius --trk-r, tab radius 6px.
-   Side margins below leave room for the slanted edges. Do not copy this block per screen. */
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;box-sizing:border-box;
+/* tab trough (group B, tab2 later): the small segmented rows inside cards/popups/settings
+   (.settabs, .inv-tabs) keep the old glass trough + --btn-on + mot1 slab until tab2.
+   Group A screen tab bars moved to the game bar system at the end of this file (tab1). */
+:is(.settabs,.inv-tabs){display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;box-sizing:border-box;
  padding:var(--trk-pad) 6px!important;border:0!important;border-radius:var(--trk-r)!important;
  background:rgba(110,125,150,.16)!important;transform:skewX(var(--skw))}
-html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil){background:rgba(255,255,255,.08)!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button{transform:none!important;height:var(--trk-tab);min-height:var(--trk-tab)!important;
+html[data-theme=dark] :is(.settabs,.inv-tabs){background:rgba(255,255,255,.08)!important}
+:is(.settabs,.inv-tabs) button{transform:none!important;height:var(--trk-tab);min-height:var(--trk-tab)!important;
  padding:0 14px!important;background:transparent!important;color:var(--btn-ink)!important;border:0!important;
  box-shadow:none!important;border-radius:6px!important;font:inherit;font-size:0.84375rem!important;font-weight:800!important;
  font-style:normal!important;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
  cursor:pointer;white-space:nowrap;flex:none}
-/* rows whose tabs share the full width evenly */
-:is(.pvtabs,.settabs,#s-new .nw-tabs,#rfil) button{flex:1;padding:0 4px!important}
-/* long rows scroll sideways in one line instead of wrapping (Tier, banner weeks, usage pickers) */
-:is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg){overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-:is(#ttabs,#bw,#uboss,#uarm,.gtabs .seg)::-webkit-scrollbar{display:none}
-.gtabs .seg{flex:1 1 auto;min-width:0}
-#ttabs{flex:1 1 280px;min-width:0}
-#ttabs button{min-width:58px}
-/* per-row placement only (look comes from the track above) */
-.ttabs,#bw,.inv-tabs,#uboss,#uarm{margin-inline:10px}
-.pvtabs{margin:12px 10px 0}
-#s-new .nw-tabs{margin:20px 10px 32px}
-#bf{margin:0 6px}
-#rfil{margin:0 10px;flex:1 1 360px}
-/* chosen state, the same everywhere */
+.settabs button{flex:1;padding:0 4px!important}
+.inv-tabs{margin-inline:10px}
+/* chosen state: group B troughs + standalone filter/UE pills (group A bars have their own block) */
 :is(.filters button,.uepick button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))).on,
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil) button.on{
+:is(.settabs,.inv-tabs) button.on{
  background:var(--btn-on)!important;color:#fff!important;border-color:var(--btn-on)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
-/* very narrow phones: the two sheet tabs + close must fit one line */
-@media (max-width:420px){.gm .gtabs .seg button{padding:0 8px!important}}
 /* a main button that can't be used yet (Roster "Lưu" before any edit): greyed, no press effect */
 .go:disabled{filter:grayscale(1);opacity:.5;cursor:default}
 /* ===== ROSTER screen: one glass row per student (name · owned · stars · UE · level · 4 skills); phone = 2 lines ===== */
@@ -1423,7 +1407,6 @@ html[data-theme=dark] :is(.live .lnote,.sec-head p,.qhp) a{color:#c9c1ff!importa
 html[data-theme=dark] .vd.skip{background:rgba(255,255,255,.16);color:#e3e6fa}
 /* a banner window that is over: full-strength text with a ✓ ("đã qua"), so it doesn't look like a disabled button */
 .bw button.past{color:var(--muted-on-glass)!important}
-.bw button.past::before{content:"✓";margin-right:4px;font-weight:800}
 /* ===== LEGENDS & PLACEHOLDERS (01/12) ===== */
 /* missing avatar: a soft round of the same size (span from avErr), so a chip without a picture lines up with the others */
 .noav{display:inline-block;background:linear-gradient(135deg,#cfe0f2,#eef4fb)}
@@ -2345,7 +2328,6 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
    no longer fit one line, so the third tab was clipped off the sheet's right edge. On <=900px the
    track wraps and the tabs share each row evenly (2 + 1); the desktop single row is unchanged.
    (The <=420px shrink rule above was written for two tabs and stays as a first squeeze.) */
-@media (max-width:900px){.gtabs .seg{flex-wrap:wrap}.gtabs .seg button{flex:1 1 auto}}
 
 /* gtab3: WebKit shrinks #gmx (flex-shrink defaults to 1 and the tab row is over-full on
    phones), squeezing the 32px circle to ~26px wide = a vertical ellipse at radius 50%.
@@ -2959,11 +2941,9 @@ html[data-theme=dark] .scn-log{background:rgba(255,255,255,.05);border-color:rgb
    phone lobby scene fades at the edge like #roomBg on other screens (same mask) */
 @media (max-width:900px){#lobbyScene{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}}
 
-/* opt7 (14/12/2026, Sensei): tab rows show everything, no sideways swipe; boss icons wrap;
-   background locked while a popup is open; gacha controls stay in view on phones. */
-:is(#uboss,#uarm,#tkTabs,.gtabs .seg){flex-wrap:wrap!important;overflow:visible!important;height:auto}
-:is(#uboss,#uarm,#tkTabs) button{flex:1 1 auto;padding:0 10px!important}
-.gtabs .seg button{flex:1 1 30%;padding:0 6px!important}
+/* opt7 (14/12/2026, Sensei): show everything, no sideways swipe; boss icons wrap;
+   background locked while a popup is open; gacha controls stay in view on phones.
+   (Tab rows: the tab1 game-bar block at the end of this file owns show-all now.) */
 @media (max-width:900px){
  #teams.bx .bxbar .bsel{flex-wrap:wrap!important;overflow:visible!important}
  #apop .gc-cv{width:min(100%,34dvh)}
@@ -2995,9 +2975,7 @@ body:not(:has(#home.on)) #mbx{display:none!important}
 /* ski6: tabs share the whole track evenly up to the × button. ID selector on purpose: the shared
    track rule's :is() carries an ID (#s-new .nw-tabs), so its flex:none beat every .gtabs rule and
    the four tabs clustered left with ~150px of empty track on the right. */
-#gtabs .seg button{flex:1 1 0;min-width:0}
 .gbox[data-t=skill] .gpane{padding-inline:12px} /* ski5: cards stretch to the right column (was 20px side padding) */
-@media (max-width:900px){#gtabs .seg{display:grid;grid-template-columns:1fr 1fr}#gtabs .seg button{width:100%}}
 .sk-bar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3);
  font-size:var(--fs-sm);color:var(--muted)}
 .sk-bar>span{margin-right:auto}
@@ -3091,7 +3069,7 @@ html[data-theme=dark] .sk-term.stat{color:#ffb25e}
 .mot-slab{position:absolute;left:0;top:var(--trk-pad,3px);height:var(--trk-tab,34px);width:0;border-radius:6px;background:var(--btn-on,#0b6bcb);box-shadow:0 2px 6px rgba(15,40,70,.22);pointer-events:none;z-index:0;will-change:transform,width}
 @media (min-width:901px){
  .mot-track>button{position:relative;z-index:1;transition:color .17s ease .05s,background var(--dur-hover) ease!important}
- :is(.mot-track,#uboss,#uarm,#bw,#bf,#rfil,#s-new .nw-tabs)>button.on{background:transparent!important;box-shadow:none!important}
+ .mot-track>button.on{background:transparent!important;box-shadow:none!important}
  .mot-track>button:active{transform:scale(.97)!important}
 }
 @media (max-width:900px){.mot-slab{display:none}}
@@ -3123,7 +3101,7 @@ details:is(.lqk,.qh)[open]::details-content{height:auto}
 details.lqk>summary{transition:color var(--dur-hover) ease}
 @media (prefers-reduced-motion:reduce){
  .mot-slab,:is(.scard,#teams.bx .bxc)::before{display:none!important}
- :is(.mot-track,#uboss,#uarm,#bw,#bf,#rfil,#s-new .nw-tabs)>button.on{background:var(--btn-on,#0b6bcb)!important}
+ .mot-track>button.on{background:var(--btn-on,#0b6bcb)!important}
 }
 
 /* ===== fil14 (21/12/2026): student filters gathered into the #fpop popup (Sensei chốt, SchaleDB Filters as reference).
@@ -3261,70 +3239,134 @@ body:has(#ubpop:not([hidden])){overscroll-behavior:none}
 #s-jfd .jinfo:focus-visible,.rwel button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (max-width:900px){.rwel button,#tkAll{min-height:44px!important}}
 
-/* uxg1 sample (Sensei 21/12/2026): task tabs follow the game mission bar —
-   ONE continuous bar: the two outer ends are vertical, only the dividers
-   between segments slant -12deg, segments tile edge to edge with no gap.
-   Chosen = navy + yellow text, red dot on the top edge while work remains.
-   Sample only: every other trough keeps the --btn-on system until Sensei
-   approves widening this. Geometry without clip-path (DESIGN section 4):
-   skewed segments tile exactly (neighbour edges coincide), the end
-   segments bleed 6px past the bar box via negative margins and the bar's
-   overflow + radius clips them to vertical ends. ALL FOUR corners round
-   14px at the segment edge (Sensei 21/12 14:54: top AND bottom). No top
-   padding: with segments offset 7px below the bar top, the arc only cut
-   ~4px across the segment corner and still read square even at 19px frame
-   radius; segments now fill the bar box so the full 14px arc shows, and
-   the red dot sits just inside the top edge instead of straddling it. overflow:clip (not just
-   hidden) on desktop: a hidden box still scrolls on focus, and clicking the
-   last segment scrolled the bar 11px, un-clipping its slanted edge.
-   Selectors carry #s-task so they beat the track block's :is() (which holds
-   #s-new .nw-tabs) and the mot1 transparent-chosen rules; the mot1 slab is
-   off here and the segment background cross-fades instead. */
-#s-task #tkTabs{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;transform:none!important;background:transparent!important;
- padding:0!important;gap:0!important;border-radius:14px!important;flex-wrap:nowrap!important;overflow:hidden!important;overflow:clip!important;
+/* ===== tab1 (21/12/2026): game tab bar system, group A screen tab rows.
+   Sensei approved the Nhiệm vụ sample (uxg1) and widened it: ONE continuous
+   bar, outer ends vertical, only the dividers slant -12deg, segments tile
+   edge to edge filling the bar height (46px desktop / 48px phone), all four
+   corners round 14px at the segment edge, chosen = navy + yellow text,
+   resting = white/ink (dark #23263f, chosen keeps navy/yellow + gold rim),
+   labels upright via counter-skew span.tlab, background cross-fades (the
+   mot1 sliding slab is gone for these rows; pane stagger stays in app.js).
+   Phone law (Sensei 21/12 15:14): show EVERY item, no sideways swipe hiding
+   items — long rows wrap into a segment grid (Nhiệm vụ 3x2, banner weeks
+   5 per row, student sheet 2x2 compact 44px). Group B segmented rows
+   (.settabs/.inv-tabs/...) keep the old trough until tab2; multi-select
+   filter pills are untouched. Geometry without clip-path (DESIGN section 4):
+   skewed segments tile exactly, row-end segments bleed 6px past the bar box
+   via negative margins and the bar overflow+radius clips them vertical. */
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
+ display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
+ padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;
+ transform:none!important;overflow:hidden!important;overflow:clip!important;
  filter:drop-shadow(0 2px 6px rgba(30,52,86,.18))}
-#s-task #tkTabs .mot-slab{display:none!important}
-#s-task #tkTabs button{position:relative;flex:1 1 0;min-width:0;height:46px;min-height:46px!important;
- padding:0 10px!important;border:0!important;border-radius:0!important;
- background:#fff!important;color:var(--ink)!important;box-shadow:none!important;
- transform:skewX(var(--skw))!important;transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
-#s-task #tkTabs button+button{border-left:1px solid rgba(30,52,86,.16)!important}
-#s-task #tkTabs button:first-of-type{margin-left:-6px;padding-left:16px!important}
-#s-task #tkTabs button:last-of-type{margin-right:-6px;padding-right:16px!important}
-#s-task #tkTabs button[data-c=daily]{flex-grow:1.15}
-#s-task #tkTabs button[data-c=raid]{flex-grow:.8}
-#s-task #tkTabs button[data-c=ue]{flex-grow:1.3}
-#s-task #tkTabs button[data-c=jfd]{flex-grow:1.65}
-#s-task #tkTabs button .tklab{display:inline-flex;align-items:center;gap:6px;transform:skewX(12deg);white-space:nowrap}
-#s-task #tkTabs button .tkdot{position:absolute;top:3px;right:14px;width:10px;height:10px;border-radius:50%;
- background:#ff3b30;transform:skewX(12deg);pointer-events:none}
-#s-task #tkTabs button:last-of-type .tkdot{right:22px} /* clear of the rounded corner arc */
-#s-task #tkTabs button.on{background:var(--navy)!important;color:#ffd84a!important}
-#s-task #tkTabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;z-index:2}
-#s-task #tkTabs button:focus-visible .tklab{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-html[data-theme=dark] #s-task #tkTabs{filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
-html[data-theme=dark] #s-task #tkTabs button{background:#23263f!important;color:var(--ink)!important;
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)[hidden]{display:none!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
+ position:relative;flex:1 1 0;min-width:0;height:46px;min-height:46px!important;padding:0 10px!important;
+ border:0!important;border-radius:0!important;background:#fff!important;color:var(--ink)!important;
+ box-shadow:none!important;transform:skewX(var(--skw))!important;cursor:pointer;
+ font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
+ display:inline-flex;align-items:center;justify-content:center;
+ transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:1px solid rgba(30,52,86,.16)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{margin-left:-6px;padding-left:16px!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{margin-right:-6px;padding-right:16px!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button .tlab{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
+ transform:skewX(12deg);text-align:center}
+#uboss>button .tlab{white-space:normal}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
+ background:var(--navy)!important;color:#ffd84a!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:focus-visible{
+ outline:2px solid var(--focus);outline-offset:-3px;z-index:2}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:focus-visible .tlab{
+ text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:active{
+ transform:skewX(var(--skw)) scale(.97)!important}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
+ filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,#bw,#uboss,#uarm,#bf,#rfil)>button,
+html[data-theme=dark] :is(.pvtabs,#s-new .nw-tabs)>button{
+ background:#23263f!important;color:var(--ink)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
-html[data-theme=dark] #s-task #tkTabs button+button{border-left-color:rgba(255,255,255,.16)!important}
-html[data-theme=dark] #s-task #tkTabs button.on{background:var(--navy)!important;color:#ffd84a!important;
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{
+ border-left-color:rgba(255,255,255,.16)!important}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
+ background:var(--navy)!important;color:#ffd84a!important;
  box-shadow:inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
 @media (hover:hover) and (pointer:fine){
- #s-task #tkTabs button:not(.on):hover{background:#eef4fb!important}
- html[data-theme=dark] #s-task #tkTabs button:not(.on):hover{background:#2b2e4d!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:not(.on):hover{background:#eef4fb!important}
+ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:not(.on):hover{background:#2b2e4d!important}
 }
+/* per-row placement (look comes from the bar above) */
+#tkTabs{flex:1 1 100%}
+#tkTabs>button[data-c=daily]{flex-grow:1.15}
+#tkTabs>button[data-c=raid]{flex-grow:.8}
+#tkTabs>button[data-c=ue]{flex-grow:1.3}
+#tkTabs>button[data-c=jfd]{flex-grow:1.65}
+#tkTabs>button .tkdot{position:absolute;top:3px;right:14px;width:10px;height:10px;border-radius:50%;
+ background:#ff3b30;transform:skewX(12deg);pointer-events:none}
+#tkTabs>button:last-of-type .tkdot{right:22px} /* clear of the rounded corner arc */
+#stumode{flex:none;min-width:max-content}
+#tier #stumode>button{flex:none;padding:0 18px!important}
+#stumode>button:first-of-type{padding-left:24px!important}
+#stumode>button:last-of-type{padding-right:24px!important}
+#ttabs{flex:1 1 280px}
+#ttabs>button[data-t=all]{flex-grow:1.35}
+#ttabs>button[data-t="4"]{flex-grow:1.1}
+#uboss{flex:1 1 100%} /* 10 bosses fit one desktop row, labels may wrap inside a segment */
+#uarm{flex:1 1 100%}
+#bw{margin:0 0 var(--s3)}
+.pvtabs{margin:12px 0 0}
+#s-new .nw-tabs{margin:20px 0 32px}
+#bf{flex:none;min-width:max-content}
+#s-boss #bf>button{flex:none;padding:0 16px!important}
+#bf>button:first-of-type{padding-left:22px!important}
+#bf>button:last-of-type{padding-right:22px!important}
+#rfil{flex:1 1 360px}
+.gtabs .seg{flex:1 1 auto}
 @media (max-width:900px){
- #s-task #tkTabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;
-  padding:0!important;margin-inline:0!important;border-radius:14px!important}
- #s-task #tkTabs::-webkit-scrollbar{display:none}
- #s-task #tkTabs button{flex:none!important;height:48px;min-height:48px!important;padding:0 20px!important}
- #s-task #tkTabs button:first-of-type{padding-left:26px!important}
- /* scrollable overflow always ends at the last segment's border box, so a
-    negative margin cannot push it past the scrollport; a hard same-colour
-    shadow (not counted in scrollable overflow) bleeds past the right edge
-    and the scrollport clips it vertical, matching the left end */
- #s-task #tkTabs button:last-of-type{margin-right:-6px;padding-right:26px!important;box-shadow:14px 0 0 #fff!important}
- #s-task #tkTabs button:last-of-type.on{box-shadow:14px 0 0 var(--navy)!important}
- html[data-theme=dark] #s-task #tkTabs button:last-of-type{box-shadow:14px 0 0 #23263f,inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
- html[data-theme=dark] #s-task #tkTabs button:last-of-type.on{box-shadow:14px 0 0 var(--navy),inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
+  height:48px;min-height:48px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{padding-left:12px!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{padding-right:12px!important}
+ /* Nhiệm vụ: all six tabs visible, 3x2 segment grid, no sideways swipe */
+ #s-task #tkTabs{display:grid;grid-template-columns:1fr 1.12fr 1.18fr}
+ #tkTabs>button .tlab,#s-new .nw-tabs>button .tlab,#uarm>button .tlab{white-space:normal}
+ #tkTabs>button,#bw>button,#gtabs .seg>button{margin-left:-6px}
+ #tkTabs>button{width:auto;padding:0 4px!important}
+ #tkTabs>button:nth-child(3n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
+ #tkTabs>button:nth-child(3n){margin-right:-6px;padding-right:12px!important}
+ #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
+ #tkTabs>button .tkdot{right:8px}
+ #tkTabs>button:nth-child(3n) .tkdot{right:16px}
+ /* banner weeks: every week visible, 5 per row */
+ #s-banner #bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #bw>button{width:auto;padding:0 2px!important}
+ #bw>button:nth-child(5n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
+ #bw>button:nth-child(5n){margin-right:-6px;padding-right:12px!important}
+ #bw>button:nth-child(n+6){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] #bw>button:nth-child(n+6){border-top-color:rgba(255,255,255,.16)!important}
+ /* student sheet tabs: compact 2x2 grid, same geometry/colours */
+ #gtabs .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gtabs .seg>button{width:auto;height:44px;min-height:44px!important;padding:0 4px!important}
+ .gtabs .seg>button:nth-child(2n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
+ .gtabs .seg>button:nth-child(2n){margin-right:-6px;padding-right:12px!important}
+ .gtabs .seg>button:nth-child(n+3){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] .gtabs .seg>button:nth-child(n+3){border-top-color:rgba(255,255,255,.16)!important}
+ #tier #stumode{flex:1 1 100%;min-width:0;margin:0}
+ #tier #stumode>button{flex:1 1 0;padding:0 6px!important}
+ #stumode>button:first-of-type{padding-left:12px!important}
+ #stumode>button:last-of-type{padding-right:12px!important}
+ #tier #ttabs>button{padding:0 2px!important}
+ #tier #ttabs>button:first-of-type{padding-left:12px!important}
+ #tier #ttabs>button:last-of-type{padding-right:12px!important}
+ #bf{flex:1 1 100%}
+ #bf>button{flex:1 1 0;padding:0 6px!important}
+ #bf>button:first-of-type{padding-left:12px!important}
+ #bf>button:last-of-type{padding-right:12px!important}
+ #rfil{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){#s-task #tkTabs button{transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{transition:none!important}
+}

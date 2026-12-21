@@ -47,8 +47,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
-<link rel="stylesheet" href="css/base.css?d=20261221-uxg1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1">
-<link rel="stylesheet" href="css/ui.css?d=20261221-uxg1">
+<link rel="stylesheet" href="css/base.css?d=20261221-tab1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1">
+<link rel="stylesheet" href="css/ui.css?d=20261221-tab1">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -230,9 +230,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
     <div id="pgrid"></div>
     <div class="pvtabs" role="tablist" aria-label="Mục PvP">
-      <button class="pvtab" type="button" role="tab" data-pvtab="meta"><span>Meta</span></button>
-      <button class="pvtab" type="button" role="tab" data-pvtab="team"><span>Đội gợi ý</span></button>
-      <button class="pvtab" type="button" role="tab" data-pvtab="law"><span>Luật &amp; mùa tới</span></button>
+      <button class="pvtab" type="button" role="tab" data-pvtab="meta"><span class="tlab">Meta</span></button>
+      <button class="pvtab" type="button" role="tab" data-pvtab="team"><span class="tlab">Đội gợi ý</span></button>
+      <button class="pvtab" type="button" role="tab" data-pvtab="law"><span class="tlab">Luật &amp; mùa tới</span></button>
     </div>
     <div id="pmeta"></div>
   </section>
@@ -339,7 +339,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <section class="block tasks" id="tasks">
     <div class="tk-top">
-      <div class="ttabs" id="tkTabs"><button type="button" class="on" data-c="all">Tất cả</button><button type="button" data-c="daily">Hằng ngày</button><button type="button" data-c="raid">Raid</button><button type="button" data-c="banner">Banner</button><button type="button" data-c="ue">Kế hoạch UE</button><button type="button" data-c="jfd">Joint Firing Drill</button></div>
+      <div class="ttabs" id="tkTabs"><button type="button" class="on" data-c="all"><span class="tlab">Tất cả</span></button><button type="button" data-c="daily"><span class="tlab">Hằng ngày</span></button><button type="button" data-c="raid"><span class="tlab">Raid</span></button><button type="button" data-c="banner"><span class="tlab">Banner</span></button><button type="button" data-c="ue"><span class="tlab">Kế hoạch UE</span></button><button type="button" data-c="jfd"><span class="tlab">Joint Firing Drill</span></button></div>
       <div class="tk-prog"><b id="tkCnt">0/0</b><small>việc đã xong</small><div class="pbar"><i id="tkBar"></i></div></div>
     </div>
     <div class="tk-list" id="tkList"></div>
@@ -363,13 +363,13 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
 
     <div class="tools">
-      <div class="useg" id="stumode" role="group" aria-label="Chế độ xem học sinh"><button type="button" data-m="p" class="on">Sức mạnh</button><button type="button" data-m="u">Mức sử dụng raid</button></div>
+      <div class="useg" id="stumode" role="group" aria-label="Chế độ xem học sinh"><button type="button" data-m="p" class="on"><span class="tlab">Sức mạnh</span></button><button type="button" data-m="u"><span class="tlab">Mức sử dụng raid</span></button></div>
       <div class="uchips" id="uboss" hidden></div>
       <!-- mob2: phone boss picker is one row + bottom sheet (#ubpop); desktop keeps the wrapped trough above -->
       <div class="ubossrow" id="ubossRow" hidden><span class="ubosslab"><small>Boss đang xem</small><b id="ubossCur">Tất cả các boss</b></span><button type="button" id="ubossBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ubpop">Đổi boss ›</button></div>
       <div class="uchips" id="uarm" hidden></div>
       <p class="note unote" id="unote" hidden></p>
-      <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all">Tất cả</button><button type="button" data-t="0">SS+</button><button type="button" data-t="1">SS</button><button type="button" data-t="2">S</button><button type="button" data-t="3">A</button><button type="button" data-t="4">B–C</button></div>
+      <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all"><span class="tlab">Tất cả</span></button><button type="button" data-t="0"><span class="tlab">SS+</span></button><button type="button" data-t="1"><span class="tlab">SS</span></button><button type="button" data-t="2"><span class="tlab">S</span></button><button type="button" data-t="3"><span class="tlab">A</span></button><button type="button" data-t="4"><span class="tlab">B–C</span></button></div>
       <div class="qrow"><input id="q" type="search" placeholder="Tìm học sinh… (Hina)"><button type="button" id="fopen" aria-haspopup="dialog" aria-expanded="false" aria-controls="fpop"><img src="Icons/badge/rp-list.png" alt="">Lọc<span class="fbadge" id="fbadge" hidden></span></button></div>
       <div id="fchips" hidden></div>
     </div>
@@ -405,7 +405,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="sec-head"><div><h2>Roster của tôi</h2><p>Sửa học sinh đang có, số sao, mốc UE, level và cấp kỹ năng. Bấm Lưu là cả report tính lại theo roster này. Dữ liệu chỉ nằm trên trình duyệt này: muốn sang máy khác thì Xuất file rồi Nhập file ở máy kia.</p></div></div>
     <div class="tools">
       <input id="rq" type="search" placeholder="Tìm học sinh… (Hina, Swimsuit)">
-      <div class="filters" id="rfil"><button type="button" class="on" data-f="all">Tất cả</button><button type="button" data-f="no">Chưa có</button><button type="button" data-f="noue">Chưa UE</button><button type="button" data-f="ed">Đã sửa</button></div>
+      <div class="filters" id="rfil"><button type="button" class="on" data-f="all"><span class="tlab">Tất cả</span></button><button type="button" data-f="no"><span class="tlab">Chưa có</span></button><button type="button" data-f="noue"><span class="tlab">Chưa UE</span></button><button type="button" data-f="ed"><span class="tlab">Đã sửa</span></button></div>
     </div>
     <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscanj7">Quét ảnh/video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
@@ -424,7 +424,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
          popups; #bosses = one page per boss, built by js/app.js (boss · mechanic icon cards · suggested team). The old reference
          cards (damage chart, armor list, opening cards) stay below inside #bInfo (hidden) and open as popups from the bar. -->
     <div class="bxbar">
-      <div class="filters bxtab" id="bf" aria-label="Loại boss"><button type="button" class="on" data-a="all">Tất cả</button><button type="button" data-a="ta">TA · GA</button><button type="button" data-a="frr">FRR</button></div>
+      <div class="filters bxtab" id="bf" aria-label="Loại boss"><button type="button" class="on" data-a="all"><span class="tlab">Tất cả</span></button><button type="button" data-a="ta"><span class="tlab">TA · GA</span></button><button type="button" data-a="frr"><span class="tlab">FRR</span></button></div>
       <button type="button" class="bxar" id="bprev" aria-label="Boss trước">‹</button>
       <div class="bsel" id="bsel"></div>
       <button type="button" class="bxar" id="bnext" aria-label="Boss sau">›</button>
@@ -520,7 +520,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <!-- hidden for now (owner 04/12: "tạm thời bỏ", rethinking it); js still fills it, remove "hidden" to bring it back -->
   <section class="block" id="jfd" hidden>
     <div class="sec-head"><div class="sec-num">J</div><div><h2>Joint Firing Drill · cho người mới</h2><p id="jfdCd"></p></div></div>
-    <div class="ttabs" id="jfdTabs" role="tablist"><button type="button" role="tab" data-p="s" class="on">Mùa này</button><button type="button" role="tab" data-p="a">Cách chơi</button><button type="button" role="tab" data-p="b">Kiểu đề</button><button type="button" role="tab" data-p="d">Thưởng</button></div>
+    <div class="ttabs" id="jfdTabs" role="tablist"><button type="button" role="tab" data-p="s" class="on"><span class="tlab">Mùa này</span></button><button type="button" role="tab" data-p="a"><span class="tlab">Cách chơi</span></button><button type="button" role="tab" data-p="b"><span class="tlab">Kiểu đề</span></button><button type="button" role="tab" data-p="d"><span class="tlab">Thưởng</span></button></div>
     <div class="jp" data-p="s"><div id="jfdNow"></div><div id="jfdTeam"></div></div>
     <div class="jp" data-p="a" hidden><div class="jgrid">
       <div class="jk"><h4>🔓 Mở khóa</h4><p>Xong <b>Mission 5 Act 3</b> (Chương 5, màn 3) là vào được. Mỗi đợt mở <b>1 tuần</b>, giữa các đợt có vài tuần nghỉ.</p></div>
@@ -542,7 +542,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div class="gm" id="gm"><div class="gbox" role="dialog" aria-modal="true" data-t="info">
   <div class="gl"><img loading="lazy" decoding="async" class="gpor" id="gpor" alt="" onerror="this.style.display='none'">
     <div class="gid"><span class="pin">Hồ sơ học sinh</span><h4 id="gmt"></h4><div class="gstar" id="gstar"></div><div class="gwep" id="gwep"></div></div></div>
-  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on">Cơ bản</button><button type="button" data-t="skill">Kỹ năng</button><button type="button" data-t="grow">Nâng cấp</button><button type="button" data-t="meta" id="gtMeta">Meta &amp; Raid</button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
+  <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on"><span class="tlab">Cơ bản</span></button><button type="button" data-t="skill"><span class="tlab">Kỹ năng</span></button><button type="button" data-t="grow"><span class="tlab">Nâng cấp</span></button><button type="button" data-t="meta" id="gtMeta"><span class="tlab">Meta &amp; Raid</span></button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
   <div class="gpane"><div id="gmb"></div>
   <p class="gsrc"><b>Cách đọc:</b> nâng theo số thứ tự 1 → 2 → 3…, mỗi dòng ghi cấp cần đạt. Skill: EX tối đa Lv5, BS/ES/SS tối đa Lv10. Mức <b>Lv7</b> là điểm dừng trước khi cần sách bậc cao; <b>Lv10</b> cần Secret Note. Từ UE 2★, ES nâng thành <b>ES+</b>. Trang bị tính theo bậc T1–T10.<br>
   Mức ưu tiên lấy từ <a href="https://game8.jp/blue-archive/669424" target="_blank" rel="noopener">Game8: スキルと装備強化優先度の早見表</a>; mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8. Tác dụng trang bị: <a href="https://bluearchive.wiki/wiki/Equipment" target="_blank" rel="noopener">Blue Archive Wiki</a>.</p>
@@ -758,7 +758,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261215-pyro1"></script>
 <script src="data/gacha.js?d=20261217-gacha15"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261221-uxg1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1"></script>
+<script src="js/app.js?d=20261221-tab1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?v=202611281405"></script>

@@ -549,7 +549,7 @@ function uRender(){const uv=document.getElementById('uview');
  if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
  const ub=document.getElementById('uboss'),ua=document.getElementById('uarm');
  const bosses=Object.keys(UBS).sort((a,b)=>UBS[b].d<UBS[a].d?-1:1);
- ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
+ ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}"><span class="tlab">${k==='all'?'Tất cả các boss':k}</span></button>`).join('');
  /* mob2: phone row label + boss sheet grid mirror the same choice */
  document.getElementById('ubossCur').textContent=UM.boss==='all'?'Tất cả các boss':UM.boss;
  document.getElementById('ubgrid').innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" aria-pressed="${UM.boss===k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
@@ -560,7 +560,7 @@ function uRender(){const uv=document.getElementById('uview');
    by[i].push({f,sc});});
   groups=UBANDS.map((b,i)=>({label:b[1],cls:b[2],desc:b[3],items:by[i].sort((a,c)=>c.sc-a.sc)})).filter(g=>g.items.length);
  }else{const B=UBS[UM.boss],arms=Object.keys(B.arms).filter(a=>a!=='all');
-  if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}">${UARM_L[a]}</button>`).join('');}
+  if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}"><span class="tlab">${UARM_L[a]}</span></button>`).join('');}
   else{ua.hidden=true;UM.arm='all';}
   const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0;
   list.forEach(([n,o,bo])=>{const fs=UBASE[n];if(!fs)return;const tot=o+bo,gi=UBOSSG.findIndex(b=>tot>=b[0]);
@@ -1514,7 +1514,7 @@ function renderBan(){const now=new Date();banPrune(now);
  if(!BAN.length){document.getElementById('bw').innerHTML='';document.getElementById('bcard').innerHTML='<div class="bh"><b>Chưa có lịch banner mới</b></div>';
   document.getElementById('bpick').innerHTML='Chưa có học sinh nào đáng quay trong lịch.';return;}
  const cur=curBan(now);if(BSEL===null||BSEL>=BAN.length)BSEL=cur;
- document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}">${i===cur?'● ':''}${dshort(b.S)}</button>`).join('');
+ document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}"><span class="tlab">${b.E<now?'✓ ':''}${i===cur?'● ':''}${dshort(b.S)}</span></button>`).join('');
  const b=BAN[BSEL],live=b.S<=now&&now<=b.E,soon=now<b.S,t=soon?b.S:b.E;
  // background: best not-yet-owned pick of this window, else its first student
  const top=b.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||b.st.find(s=>!(s[0] in OWN)&&s[7]!=='skip')||b.st[0];
@@ -4414,7 +4414,7 @@ function renderTasks(){const list=document.getElementById('tkList');if(!list)ret
   :'<p class="lnote">Mục này không còn việc nào.</p>';
  // done / total on every tab (label kept in data-l the first time)
  document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent;
-  b.innerHTML=`<span class="tklab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>${left?'<i class="tkdot" aria-hidden="true"></i>':''}`;
+  b.innerHTML=`<span class="tlab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>${left?'<i class="tkdot" aria-hidden="true"></i>':''}`;
   b.setAttribute('aria-label',`${b.dataset.l}: ${dn}/${a.length} việc đã xong${left?`, còn ${left} việc`:''}`);});
  document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
  document.getElementById('rTask').textContent=`${n}/${L.length}`;
@@ -6470,7 +6470,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const tabs=document.getElementById('nwTabs'),box=document.getElementById('nwSteps'),prog=document.getElementById('nwProg');
  if(tabs&&box){let stage=LS.get('ba_new_stage',0);if(!(stage>=0&&stage<NW.length))stage=0;
   const done=LS.get('ba_new_done',{});
-  const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}">${d.n}</button>`).join('');
+  const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}"><span class="tlab">${d.n}</span></button>`).join('');
    const d=NW[stage];let dn=0;
    box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,ok=!!done[k];if(ok)dn++;
     return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
@@ -6517,7 +6517,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    opacity .18) and never animate a whole panel block (reads as a flash). */
 (function(){
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TRACKS='.ttabs,.gtabs .seg,.useg,.pvtabs,.settabs,#s-new .nw-tabs,#bw,.inv-tabs,#uboss,#uarm,#bf,#rfil';
+  var TRACKS='.settabs,.inv-tabs'; /* tab1: group A game bars cross-fade, no slab; slab stays on group B troughs until tab2 */
+  var PANES='.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil';
   function btns(track){return Array.prototype.filter.call(track.children,function(el){return el.tagName==='BUTTON'})}
   function place(track,animate,from){
     var slab=track.querySelector(':scope>.mot-slab');
@@ -6578,6 +6579,15 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     requestAnimationFrame(function(){scanQueued=false;scan()});
   }).observe(document.body,{childList:true,subtree:true});
   addEventListener('resize',function(){document.querySelectorAll('.mot-track').forEach(function(t){place(t,false)})});
+  /* tab1: group A bars have no slab, but pane content still enters by direction */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var track=b.parentElement;
+    if(!track||!track.matches(PANES))return;
+    var prev=track.querySelector(':scope>button.on');
+    var list=btns(track),dir=prev?(list.indexOf(b)>=list.indexOf(prev)?1:-1):1;
+    requestAnimationFrame(function(){paneMotion(track,dir)});
+  },true);
   setTimeout(scan,600);setTimeout(scan,1800);
   function stagger(els,dir,step,cap){
     if(reduced)return;

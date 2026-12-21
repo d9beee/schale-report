@@ -63,12 +63,13 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Thu gọn thành icon khi chật (desktop) | `===== AUTO-COMPACT (desktop, JS adds .cmp` |
 | Popup học sinh kính + tab | `===== STUDENT SHEET · glass` |
 | Tab Kỹ năng: thẻ, thanh kéo cấp, tooltip | `===== ski4: student sheet` (cuối `css/ui.css`) |
-| **Mọi nút & tab** (40px, 2 trạng thái, Xóa lọc đỏ) | `===== BUTTONS & TABS · one system` |
-| Motion máy tính (mảng trượt tab, hover/sheen) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`) |
+| **Mọi nút & tab** (nút 40px; rãnh nhóm B `.settabs/.inv-tabs` 40px chờ tab2; thanh tab nhóm A ở khối tab1 cuối file) | `===== BUTTONS & TABS · one system` |
+| Motion máy tính (mảng trượt chỉ rãnh nhóm B, hover/sheen, stagger pane nhóm A) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`, `TRACKS`/`PANES`) |
 | Popup lọc Học sinh (nút Lọc, chip, lưới viên) | `===== fil14:` (cuối `css/ui.css`) |
 | Cửa sổ Cài đặt sidebar/danh sách + Bản quyền & nguồn | `===== SETTINGS window (set5)` trong `css/ui.css` |
 | Rank vừa một hàng + chọn boss sheet (điện thoại) | `===== mob2:` (cuối `css/ui.css`) |
-| Kỷ luật CTA/trạng thái (focus nút Thông tin JFD + popup roster, vùng bấm 44px điện thoại) + mẫu tab Nhiệm vụ `#tkTabs` khối liền mạch hai đầu thẳng đứng, vách trong nghiêng, navy/vàng, chấm đỏ việc còn lại | `===== uxg1:` (cuối `css/ui.css`); chấm/aria-label render trong `renderTasks` (`js/app.js`) |
+| Kỷ luật CTA/trạng thái (focus nút Thông tin JFD + popup roster, vùng bấm 44px điện thoại) | `===== uxg1:` (cuối `css/ui.css`) |
+| Thanh tab game nhóm A (liền mạch hai đầu thẳng đứng, vách trong nghiêng, navy/vàng, bo 14 bốn góc, điện thoại hiện hết mục lưới đoạn; nhãn bọc `span.tlab`) | `===== tab1` (cuối `css/ui.css`); chấm đỏ/aria-label Nhiệm vụ trong `renderTasks`, template boss/giáp/tuần/Người mới trong `js/app.js` |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |
