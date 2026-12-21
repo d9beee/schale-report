@@ -1650,11 +1650,17 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx :is(.bxc).tip{--k:var(--sky)}
 
 #teams.bx .bxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s2)}
-#teams.bx .bxc{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:var(--s2);min-height:60px;padding:var(--s2) var(--s2) var(--s2) calc(var(--s2) + 4px);
- border-radius:var(--r-md);background:var(--paper);cursor:pointer;box-shadow:inset 4px 0 0 var(--k),0 1px 3px rgba(30,43,62,.1);transition:transform .15s,box-shadow .15s}
-#teams.bx .bxc:hover{transform:translateY(-2px);box-shadow:inset 4px 0 0 var(--k),0 6px 16px rgba(30,43,62,.16)}
+/* drum1 sửa kèm (21/12/2026, Sensei quay video Binah tối): card had no border and --paper #181a2e sank into the
+   dark panel, hover only cast a shadow under the mot1 sheen. Resting 1px kind-tinted border + dark card one step
+   lighter than paper; hover/focus border goes full kind colour with a 1px ring. overflow:hidden clips the sheen
+   to the card radius. */
+#teams.bx .bxc{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:flex;align-items:center;gap:var(--s2);min-height:60px;padding:var(--s2) calc(var(--s2) + 10px) var(--s2) var(--s2);
+ border:1px solid color-mix(in srgb,var(--k) 38%,var(--line));border-radius:var(--r-md);background:var(--paper);cursor:pointer;
+ box-shadow:0 1px 3px rgba(30,43,62,.1);transition:transform .15s,box-shadow .15s,border-color .15s}
+html[data-theme=dark] #teams.bx .bxc{background:#22253f}
+#teams.bx .bxc:hover{transform:translateY(-2px);border-color:var(--k);box-shadow:0 0 0 1px var(--k),0 6px 16px rgba(30,43,62,.16)}
 #teams.bx .bxc:active{transform:scale(.96)}
-#teams.bx .bxc:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+#teams.bx .bxc:focus-visible{border-color:var(--k);box-shadow:0 0 0 1px var(--k);outline:2px solid var(--k);outline-offset:2px}
 #teams.bx .bxi{flex:none;width:44px;height:44px;border-radius:var(--icr,27%);object-fit:contain;background:var(--navy)}
 #teams.bx .bxn{font-size:min(var(--fs-sm),16px);font-weight:700;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
 #teams.bx .bxpl{position:absolute;top:4px;right:6px;font-style:normal;font-size:var(--fs-xs);color:var(--k)}
@@ -1756,9 +1762,8 @@ body.hud-off #home .cast.lobby .dlg,body.hud-off .rpn{display:none!important}
 #teams.bx .bxlg span{display:inline-flex;align-items:center;gap:5px}
 #teams.bx .bxlg i,#teams.bx .bxdot{width:10px;height:10px;border-radius:50%;background:var(--k);flex:none}
 #teams.bx .bxlg .must{--k:#e2456b}#teams.bx .bxlg .warn{--k:#ee8a1f}#teams.bx .bxlg .tip{--k:var(--sky)}
-#teams.bx .bxc{box-shadow:0 1px 3px rgba(30,43,62,.1);padding:var(--s2) calc(var(--s2) + 10px) var(--s2) var(--s2)}
-#teams.bx .bxc:hover{box-shadow:0 6px 16px rgba(30,43,62,.16)}
 #teams.bx .bxdot{position:absolute;right:7px;bottom:7px;box-shadow:0 0 0 2px var(--paper)}
+html[data-theme=dark] #teams.bx .bxdot{box-shadow:0 0 0 2px #22253f}
 #teams.bx .bxpl{top:5px;right:7px}
 /* popup — DESIGN.md: Apple Liquid Glass + light/dark theme */
 .bxpop{display:flex;flex-direction:column;background:transparent;color:var(--ink);border-radius:inherit}
@@ -3461,3 +3466,10 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
  #teams.bx .bsel-cap .ar::before{width:18px;height:18px}
  #teams.bx .bsel-cap .bxmeta{padding:0;background:none}
 }
+
+/* ===== drum1: team-by-difficulty popup (boss page left column fits one team) ===== */
+.apop .bxteams{margin-top:var(--s2);display:grid;gap:var(--s3)}
+.apop .bxteams h5{margin:0 0 6px;font-size:var(--fs-sm);color:var(--ink)}
+.apop .bxteams p{margin:6px 0 0;font-size:var(--fs-sm);line-height:1.55;color:var(--muted)}
+.bpage[data-key="Drum"] .bxbtn{flex-wrap:nowrap}
+.bpage[data-key="Drum"] .bxbtn button{flex:1 1 0;min-width:0;padding-inline:6px;font-size:var(--fs-xs);white-space:nowrap}

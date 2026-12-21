@@ -88,7 +88,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Tiểu sử học sinh | `const BIO={}` |
 | Hệ đạn (Explosive…Corrosive) | `const TYPE=` |
 | Học sinh đang có | `const OWN={}` |
-| Boss: cơ chế, đội, thẻ mở đầu | `const BOSSES3=` · `const BOSS_KEYS=` |
+| Boss: cơ chế, đội, thẻ mở đầu | `const BOSSES3=` · `const BOSS_KEYS=` · `teams`/`bxTeams` đội theo độ khó · `stbm`/`stbh` bảng Stats hai phase |
 | Giáp boss | `const AR={` |
 | Lịch banner + đánh giá quay | `.map(b=>({...b,S:new Date(b.s)` (dữ liệu ngay trên) · `const VD=` |
 | Lịch Joint Firing Drill | `===== Joint Firing Drill schedule` |
