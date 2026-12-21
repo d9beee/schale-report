@@ -59,13 +59,14 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 
 | Màu | Token | Đạn | Giáp |
 |---|---|---|---|
-| đỏ `#a3242a` | `--exp` | Explosive | Light |
-| cam nâu `#b0733a` | `--pie` | Piercing | Heavy |
-| xanh dương `#3a6ea5` | `--mys` | Mystic | Special |
-| tím `#8c3aa3` | `--son` | Sonic | Elastic |
-| xanh ngọc `#2e7f78` | `--cor` | Corrosive | Composite |
+| đỏ `#a3242a` | `--exp` | đạn đỏ | giáp đỏ |
+| vàng (token cam nâu `#b0733a`) | `--pie` | đạn vàng | giáp vàng |
+| xanh dương `#3a6ea5` | `--mys` | đạn xanh | giáp xanh |
+| tím `#8c3aa3` | `--son` | đạn tím | giáp tím |
+| xanh ngọc `#2e7f78` | `--cor` | đạn xanh ngọc | giáp xanh ngọc |
 
   `--ic-*` (nền tròn icon) trỏ về các token trên: muốn đổi màu hệ thì chỉ sửa `--exp…--cor` trong `css/base.css`.
+  **Ngôn ngữ đạn/giáp theo màu (Sensei chốt 21/12/2026, kiểm duyệt drum1):** mọi chữ hiển thị loại đạn/loại giáp viết **đạn + màu, giáp + màu** (đạn đỏ khắc giáp đỏ, đạn vàng, đạn xanh, đạn tím, đạn xanh ngọc) — không viết Explosive/Piercing/Mystic/Sonic/Corrosive hay giáp Light/Heavy/Special/Elastic/Composite cho người đọc. Nhãn chip/viên lọc hiện đủ "đạn + màu" / "giáp + màu" kèm đĩa kiếm/khiên, không để nhãn màu trơ trọi. Khóa dữ liệu nội bộ (`E/P/M/S/C`, `light/heavy/…`) giữ nguyên. Ngoại lệ giữ nguyên: tên chiêu riêng (Heavy Sandstorm, Ominous Light…), thuật ngữ riêng như Penetration / Piercing Effectiveness, và vai trò **Special** (slot Striker/Special) không phải giáp xanh.
 
 - **Cơ chế boss:** Bắt buộc (đỏ hồng) · Cẩn thận (cam) · Mẹo (xanh), luôn kèm chú thích chữ — không để người dùng đoán nghĩa chỉ từ màu chấm (cam `#ee8a1f` chỉ 2,53:1, đỏ hồng `#e2456b` chỉ 3,96:1 trên trắng).
 - **Popup khắc hệ:** Khắc / Chịu tốt = xanh lá `#16a362` (làm chữ thì dùng `--ok-ink` `#0f7d4b`) · Mạnh = xanh lá nhạt · Thường = xám · Tránh = đỏ `#b4192f` (6,73:1 trên trắng, đạt). Khắc / Tránh ghi bằng chữ kèm mũi tên (▲ khắc, ▼ tránh), không chỉ xanh / đỏ.
@@ -73,7 +74,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 ### Quy tắc tương phản (đo thật 12/12/2026)
 
 - **Chữ thường ≥4,5:1; chữ lớn (≥17px đậm hoặc ≥22px) và thành phần giao diện / icon ≥3:1.** Số tương phản ghi trong mục này đã tính bằng công thức WCAG; màu mới phải đo trước khi ghi vào đây.
-- **Màu không bao giờ là tín hiệu duy nhất.** Đạn / giáp: hình (kiếm / khiên) cho LOẠI nhưng **HỆ chỉ có màu**, nên trong popup, bảng và `aria-label` phải ghi tên hệ bằng chữ; chỗ rộng thêm mã 1 chữ cái (E / P / M / S / C).
+- **Màu không bao giờ là tín hiệu duy nhất.** Đạn / giáp: hình (kiếm / khiên) cho LOẠI, chữ "đạn/giáp + màu" cho HỆ (luật ngôn ngữ ở bảng đạn/giáp mục 2) — popup, bảng và `aria-label` ghi đủ đạn/giáp + màu bằng chữ, không chỉ đĩa màu.
 - **Chữ trên kính:** `--muted-on-glass` `#3a4b61` chỉ đạt 4,5:1 khi nền sau kính đủ sáng (8,9:1 trên trắng, nhưng kính trắng 48% trên vùng ảnh phòng rất tối chỉ còn ~2,1:1). Mỗi ảnh phòng mới phải kiểm bằng mắt / đo ở vùng tối nhất sau khung kính chứa chữ. axe-core không đo được chữ trên nền ảnh, mục này kiểm tay.
 - **Theme + người trực (set1, Sensei chốt 12/12/2026):** hai chế độ trong popup **Cài đặt** (nút bánh răng `rp-setting.png` trên thanh bar; glyph trắng đảo đen trên vòng trắng ở theme sáng, giữ trắng trên vòng tối ở theme tối — cùng hệ vòng `.tb-ic`, không đĩa navy riêng). **Theo giờ:** ẩn hết tùy chọn dưới, 06:00–18:00 sáng + Arona trực, ngoài khung tối + Plana trực (giờ VN), tự đổi khi qua mốc lúc trang đang mở. **Thủ công:** mới hiện hai rãnh riêng Sáng/Tối và Arona/Plana, chọn độc lập. **Nút chuyển theme trên thanh bar chỉ đổi sáng/tối, không liên quan Arona/Plana** — bấm khi đang Theo giờ thì tự chuyển Thủ công, giữ nguyên người đang trực. Lựa chọn lưu khóa `ba_settings` qua helper `LS`; script inline trong `<head>` đọc chế độ thủ công trước khi vẽ (kèm `theme-color` + `color-scheme` + `--bc`, **không scope `--bc` theo `.booting`**, bẫy ux2) để không nháy màu. Ca Spine chỉ nhận người trực từ Cài đặt (`window.castShow`), không tự đổi theme nữa. Điện thoại ẩn nút nhà trên thanh bar (Dock đã có Sảnh) để lấy chỗ cho bánh răng. Tab đang chọn trong Cài đặt theo hệ thanh tab navy/chữ vàng như mọi hàng chọn-một (mục 6, tab2).
 - **Khung mục Cài đặt (set5, Sensei chốt 21/12/2026):** Cài đặt là khung chứa nhiều mục để sau này thêm tính năng không phải thiết kế lại. Máy tính: cửa sổ ~760px, **sidebar trái 232px** chọn mục (tiêu đề Cài đặt, chân sidebar © d9beee), nội dung phải cuộn riêng, sidebar đứng yên; mục đang chọn nền `--navy` chữ vàng `#ffd84a` (tab2). Điện thoại ≤900px: **không sidebar** (ăn mất chiều ngang) — mở ra danh sách mục (icon + tên + phụ đề + ›), bấm vào chi tiết, nút ‹ quay lại danh sách; danh sách sheet cao theo nội dung, chi tiết dài (Bản quyền) sheet gần đầy màn thân cuộn riêng tiêu đề cố định. **Luật thứ tự: mục tính năng mới chèn phía trên, "Bản quyền & nguồn" LUÔN là mục cuối cùng** của sidebar và danh sách — không xếp credit lên trên mục tính năng. Mục Bản quyền & nguồn chứa toàn bộ Credits & bản quyền + Nguồn tham khảo (dời nguyên nội dung/link từ cuối màn Học sinh ở set5, chia 3 phần Bản quyền / Credits / Nguồn tham khảo); credit tại chỗ (j7x6 trong popup quét, ghi nguồn icon info, dòng © sảnh/footer) giữ nguyên tại chỗ. Icon mục dùng icon thật sẵn có (`rp-setting.png`, `rp-info.png` trên đĩa navy theme sáng theo mục 7), không icon/emoji mặc định, không hiện mục giả chưa có.

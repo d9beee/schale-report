@@ -120,7 +120,7 @@
    "sub": "Tăng [[b:AttackSpeed|tốc độ đánh]] của mọi đồng đội thêm <?1>."
   },
   "Airi (Band)": {
-   "ex": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?1> và nhận [[s:CH0220_Public|Sugar Rush]] trong 30 giây.",
+   "ex": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?1> và nhận [[s:CH0220_Public|Sugar Rush]] trong 30 giây.",
    "basic": "Cứ mỗi <b>12</b> đòn đánh thường, gây <?1> sát thương lên 1 địch.",
    "sub": "Khi đang chịu hiệu ứng [[s:CH0220_Public|Sugar Rush]], mọi sát thương gây ra có 10% tỉ lệ làm giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của mục tiêu đi <?1> trong 16 giây. Thời gian hồi giữa hai lần kích hoạt là 5 giây."
   },
@@ -132,10 +132,10 @@
   "Akane (Bunny)": {
    "ex": "Đặt một quả mìn tự phát nổ khi có địch trong phạm vi, gây <?1> sát thương. Quả mìn tồn tại trong 90 giây.",
    "basic": "Mỗi 30 giây, gây <?1> sát thương lên địch trong khu vực hình tròn.",
-   "sub": "Tăng [[b:ATK|ATK]] thêm <?1> cho mọi đồng đội dùng đòn đánh loại <b class='ba-col-mystic'>Mystic</b>."
+   "sub": "Tăng [[b:ATK|ATK]] thêm <?1> cho mọi đồng đội dùng đòn đánh loại <b class='ba-col-mystic'>đạn xanh</b>."
   },
   "Akane (School)": {
-   "ex": "Tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của 1 địch giáp Light thêm <?1> trong 27 giây.\nTăng [[b:EnhanceBasicsDamageRate|thông thạo cơ bản]] của bản thân thêm <?2> trong 10 giây.",
+   "ex": "Tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của 1 địch giáp đỏ thêm <?1> trong 27 giây.\nTăng [[b:EnhanceBasicsDamageRate|thông thạo cơ bản]] của bản thân thêm <?2> trong 10 giây.",
    "basic": "Khi kích hoạt kỹ năng EX, gây <?1> sát thương lên 1 địch. (Thời gian hồi giữa các lần kích hoạt là 8 giây, ưu tiên địch bị kỹ năng EX nhắm tới)",
    "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của toàn bộ đồng đội thêm <?1>."
   },
@@ -147,11 +147,11 @@
   "Akari (New Year)": {
    "ex": "Triển khai Akari trên Xe Quảng Bá Bữa Trưa Học Đường trong 30 giây, cấp cho xe thêm HP bằng <?1> [[b:MAXHP|HP tối đa]] của Akari. Xe Quảng Bá Bữa Trưa Học Đường không thực hiện đòn đánh thường. Chỉ một xe hỗ trợ chiến thuật được triển khai tại một thời điểm.",
    "basic": "Mỗi 40 giây, tạo một vòng tròn quanh đồng đội có HP thấp nhất; đồng đội đứng trong vòng được tăng [[b:DEF|DEF]] thêm <?1> trong 30 giây, miễn là vẫn ở trong phạm vi.",
-   "sub": "Tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] của mọi đồng đội thêm <?1>.",
+   "sub": "Tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] của mọi đồng đội thêm <?1>.",
    "summon": {
     "School Lunch Promotion Vehicle": [
      "Mỗi 13 giây, Akari trên School Lunch Promotion Vehicle gây <?1> sát thương lên địch trong khu vực hình tròn.",
-     "Tăng [[b:AttackSpeed|tốc độ đánh]] thêm <?1> và [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?2> cho mọi đồng đội trừ bản thân trong khu vực hình tròn quanh School Lunch Promotion Vehicle, chừng nào họ còn ở trong phạm vi."
+     "Tăng [[b:AttackSpeed|tốc độ đánh]] thêm <?1> và [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?2> cho mọi đồng đội trừ bản thân trong khu vực hình tròn quanh School Lunch Promotion Vehicle, chừng nào họ còn ở trong phạm vi."
     ]
    }
   },
@@ -168,7 +168,7 @@
   "Anna": {
    "ex": "Gây <?1> sát thương lên 1 địch.\nGây sát thương chí mạng chắc chắn nếu Anna có 4 [[s:CH0320_Public='Medals'|huy chương]].",
    "basic": "Mỗi khi đồng đội hạ 8 địch, nhận 1 [[s:CH0320_Public|huy chương]] (tối đa 4 lần mỗi trận).\nAnna có thể nhận tối đa 4 [[s:CH0320_Public='Medals'|huy chương]] và mỗi huy chương tăng [[b:DamageRatio|sát thương gây ra]] thêm <?1>.",
-   "sub": "Mỗi 50 giây, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của bản thân thêm <?1>. (Cộng dồn tối đa 3 lần.)"
+   "sub": "Mỗi 50 giây, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của bản thân thêm <?1>. (Cộng dồn tối đa 3 lần.)"
   },
   "Aoba": {
    "ex": "Di chuyển tới vị trí được chọn, gây <?1> sát thương lên bất kỳ kẻ địch nào Aoba va chạm phải và đẩy lùi chúng một khoảng <kb:1>.\nSau khi di chuyển xong, tăng [[b:ATK|ATK]] thêm <?2> và [[b:AttackSpeed|tốc độ đánh]] thêm <?3> trong 22 giây.",
@@ -192,8 +192,8 @@
   },
   "Aris (Maid)": {
    "ex": "Gây <?1> sát thương lên một địch.",
-   "basic": "Mỗi 15 đòn đánh thường, tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?1> và [[b:ATK|ATK]] thêm <?2> trong <?3>.",
-   "gear": "Mỗi 15 đòn đánh thường, tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?1>, [[b:ATK|ATK]] thêm <?2> và [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?3> trong <?4>.",
+   "basic": "Mỗi 15 đòn đánh thường, tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?1> và [[b:ATK|ATK]] thêm <?2> trong <?3>.",
+   "gear": "Mỗi 15 đòn đánh thường, tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?1>, [[b:ATK|ATK]] thêm <?2> và [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?3> trong <?4>.",
    "sub": "Đòn đánh thường của Aris đổi sang đánh một địch và gây <?1> sát thương cộng thêm."
   },
   "Aru": {
@@ -266,11 +266,11 @@
   "Azusa (Racing)": {
    "ex": "Triệu hồi Azusa (Racing) tới vị trí chỉ định để hỗ trợ đồng đội trong 45 giây.\nTăng [[b:CostRegen|hồi cost]] của bản thân thêm <?1> trong 25 giây.\nHồi HP cho đồng đội trong vòng tròn bằng <?2> sức hồi.",
    "exx": [
-    "Khi được triệu hồi và cứ mỗi 12 giây sau đó, Azusa (Racing) tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của đồng đội trong khu vực hình tròn quanh cô thêm <?1> trong 11 giây.",
+    "Khi được triệu hồi và cứ mỗi 12 giây sau đó, Azusa (Racing) tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của đồng đội trong khu vực hình tròn quanh cô thêm <?1> trong 11 giây.",
     "Khi được triệu hồi, Azusa (Racing) tăng [[b:ATK|ATK]] của đồng đội trong khu vực hình tròn quanh cô thêm <?1> trong 44 giây."
    ],
    "basic": "Cứ 30 giây, tăng [[b:CriticalChance|tỉ lệ chí mạng]] của đồng đội Striker vai Dealer thêm <?1> trong 25 giây.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của mọi đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của mọi đồng đội thêm <?1>."
   },
   "Azusa (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên 1 kẻ địch và gây [[d:Chill|lạnh giá]], liên tục gây <?2> sát thương mỗi 4 giây trong 20 giây.",
@@ -295,16 +295,16 @@
   },
   "Chiaki": {
    "ex": "Gây <?1> sát thương lên một địch. (Sát thương này không thể chí mạng.)",
-   "basic": "Cứ 30 giây, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] của bản thân thêm <?1> trong <?2>.",
+   "basic": "Cứ 30 giây, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] của bản thân thêm <?1> trong <?2>.",
    "sub": "Khi kích hoạt kỹ năng EX, tăng [[b:EnhanceExDamageRate|sát thương EX]] của bản thân thêm <?1> trong 7 giây."
   },
   "Chiaki (Swimsuit)": {
    "ex": "Bắn 2 quả tên lửa vào kẻ địch gần nhất, lần lượt gây <?1> và <?2> sát thương. (Đòn tấn công này bỏ qua [[b:Shield|khiên]] của kẻ địch.)",
    "basic": "Mỗi 35 giây, giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của một kẻ địch đi <?1> trong 27 giây.",
-   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của mọi đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của mọi đồng đội thêm <?1>."
   },
   "Chihiro": {
-   "ex": "Gây <?1> sát thương lên 1 kẻ địch. Nếu mục tiêu có loại giáp <b class='ba-col-pierce'>Heavy</b>, gây [[c:Stunned|choáng]] trong <?2>.",
+   "ex": "Gây <?1> sát thương lên 1 kẻ địch. Nếu mục tiêu có loại <b class='ba-col-pierce'>giáp vàng</b>, gây [[c:Stunned|choáng]] trong <?2>.",
    "basic": "Mỗi 30 giây, giảm [[d:ATK|ATK (giảm)]] của kẻ địch có ATK cao nhất đi <?1> trong 23 giây.",
    "sub": "Tăng [[b:OppressionPower|sức khống chế]] của toàn bộ đồng đội thêm <?1>."
   },
@@ -340,7 +340,7 @@
   "Eimi (Armed)": {
    "ex": "Lập tức nạp đạn và bước vào Chế độ Ngắm bắn Chính xác, tăng sát thương [[s:FormChange|đổi dạng]] lên <?1> và gắn [[s:CH0337_Ex|đánh dấu]] lên 1 kẻ địch. (Chế độ Ngắm bắn Chính xác kết thúc sau 30 giây hoặc sau khi kích hoạt kỹ năng Basic.)\nEimi (Armed) ưu tiên tấn công các kẻ địch có [[s:CH0337_Ex|đánh dấu]].",
    "basic": "Sau 4 đòn đánh thường khi đang ở Chế độ Ngắm bắn Chính xác, tiêu hao toàn bộ đạn còn lại để gây <?1> sát thương chí mạng chắc chắn lên 1 kẻ địch.",
-   "sub": "Khi đang ở Chế độ Ngắm bắn Chính xác, tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?1> và [[b:Range|tầm đánh thường]] thêm 45.3% nhưng đòn đánh thường không còn chịu ảnh hưởng của ATK SPD (cố định ở 100%). Tuy nhiên, sát thương gây ra bởi đòn đánh thường cường hóa và kỹ năng Basic tăng tối đa 2.4&times; tỉ lệ thuận với các buff [[b:AttackSpeed|tốc độ đánh]]. (Hệ số nhân tối đa được áp dụng khi mức tăng [[b:AttackSpeed|tốc độ đánh]] đạt 150%.)"
+   "sub": "Khi đang ở Chế độ Ngắm bắn Chính xác, tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?1> và [[b:Range|tầm đánh thường]] thêm 45.3% nhưng đòn đánh thường không còn chịu ảnh hưởng của ATK SPD (cố định ở 100%). Tuy nhiên, sát thương gây ra bởi đòn đánh thường cường hóa và kỹ năng Basic tăng tối đa 2.4&times; tỉ lệ thuận với các buff [[b:AttackSpeed|tốc độ đánh]]. (Hệ số nhân tối đa được áp dụng khi mức tăng [[b:AttackSpeed|tốc độ đánh]] đạt 150%.)"
   },
   "Eimi (Swimsuit)": {
    "ex": "Dịch chuyển tối đa 6 đồng đội trong vòng tròn tại điểm chỉ định tới vị trí đã chọn, đồng thời cấp cho họ một [[b:Shield|khiên]] có HP bằng <?1> sức hồi, tồn tại tối đa 30 giây<?2>.",
@@ -351,7 +351,7 @@
    "ex": "Gây <?1> sát thương lên một kẻ địch.\nTăng sát thương gây ra thêm 0,5 lần khi đang có 2 tầng [[s:CH0304_ExtraPassive|tích ma lực]] (đặt lại số tầng [[s:CH0304_ExtraPassive|tích ma lực]]).",
    "basic": "Mỗi 35 giây, giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của một kẻ địch đi <?1> trong 28 giây và gây <?2> sát thương lên kẻ địch đó.",
    "gear": "Mỗi 35 giây, giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của một kẻ địch đi <?1> và gắn [[s:CH0304_GearPublic|sách ma thuật]] lên kẻ địch đó trong 28 giây, rồi gây <?2> sát thương lên kẻ địch đó.\nKhi kỹ năng EX được dùng lên một kẻ địch đang có [[s:CH0304_GearPublic|sách ma thuật]] trong lúc EX đang được cường hoá bởi [[s:CH0304_ExtraPassive|tích ma lực]], tăng sát thương gây ra thêm 1,0 lần nữa và gỡ [[s:CH0304_GearPublic|sách ma thuật]].",
-   "sub": "Tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1>.\nKhi một kẻ địch bị hạ bởi kỹ năng EX trong lúc EX chưa được cường hoá, nhận một tầng [[s:CH0304_ExtraPassive|tích ma lực]] (tối đa 2 tầng)."
+   "sub": "Tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1>.\nKhi một kẻ địch bị hạ bởi kỹ năng EX trong lúc EX chưa được cường hoá, nhận một tầng [[s:CH0304_ExtraPassive|tích ma lực]] (tối đa 2 tầng)."
   },
   "Erika": {
    "ex": "Gỡ bỏ <?1> khỏi một đồng đội và hồi HP cho đồng đội đó bằng <?2> sức hồi.\nErika nhận 1 tầng [[s:CH0076_Ex|móc khoá]] cho mỗi debuff đã gỡ bỏ (tối đa 3 tầng).",
@@ -371,7 +371,7 @@
   "Fubuki (Swimsuit)": {
    "ex": "Gây sát thương lên địch trong 3 khu vực vòng tròn:\nKhu vực nhỏ: <?1> sát thương\nKhu vực vừa: <?2> sát thương\nKhu vực lớn: <?3> sát thương\nĐòn tấn công này bỏ qua hiệu ứng [[b:Shield|khiên]] của địch.",
    "basic": "Cứ mỗi 45 giây, gây <?1> sát thương lên 1 địch và <?2> sát thương lên địch trong vòng tròn quanh mục tiêu.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của toàn bộ đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của toàn bộ đồng đội thêm <?1>."
   },
   "Fuuka": {
    "ex": "Di chuyển tối đa 4 đồng đội trong một vùng tròn tới vị trí đã chọn và hồi HP cho họ bằng <?1> sức hồi.",
@@ -499,7 +499,7 @@
   },
   "Hifumi (Racing)": {
    "ex": "Gây <?1> sát thương lên một địch.\nTiêu hao tối đa 4 tầng [[s:CH0379_ExtraPassive|nóng mạch điện]] để cường hoá kỹ năng này:\nVới 3 tầng đầu tiên bị tiêu hao, mỗi tầng gây thêm sát thương bằng 0,5 lần sát thương gốc (chia đều cho 3 đòn).\nNếu tiêu hao 4 tầng, tăng sát thương toàn bộ kỹ năng gây ra thêm 0,2 lần.",
-   "basic": "Mỗi 32 giây, gây <?1> sát thương lên một địch.\nNếu loại giáp của mục tiêu là giáp Light, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 30 giây.",
+   "basic": "Mỗi 32 giây, gây <?1> sát thương lên một địch.\nNếu loại giáp của mục tiêu là giáp đỏ, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 30 giây.",
    "sub": "Mỗi khi một đồng đội Striker vai Dealer (không tính bản thân) dùng kỹ năng EX, tăng [[b:CriticalDamage|Crit DMG]] của đồng đội đó thêm <?1> trong 7 giây.\nNhận 1 tầng [[s:CH0379_ExtraPassive|nóng mạch điện]] (tối đa 4 tầng)."
   },
   "Hifumi (Swimsuit)": {
@@ -514,8 +514,8 @@
    }
   },
   "Hikari": {
-   "ex": "Tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] của một đồng đội (không tính bản thân) thêm <?1> trong 32 giây.\nNếu đồng đội được chọn có kỹ năng EX có thể tiêu thêm cost để cường hoá, giảm [[b:ExtraCostChange|cost EX bổ sung]] của đồng đội đó đi <?2> (áp dụng cho 1 lần dùng kỹ năng EX).",
-   "basic": "Khi tích đủ 3 tầng [[s:CH0242_ExtraPassive_01|tín hiệu khởi hành]], tiêu hao toàn bộ số tầng đó để tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] của toàn bộ đồng đội Striker thêm <?1> trong <?2>. (Hồi chiêu 20 giây giữa các lần kích hoạt)",
+   "ex": "Tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] của một đồng đội (không tính bản thân) thêm <?1> trong 32 giây.\nNếu đồng đội được chọn có kỹ năng EX có thể tiêu thêm cost để cường hoá, giảm [[b:ExtraCostChange|cost EX bổ sung]] của đồng đội đó đi <?2> (áp dụng cho 1 lần dùng kỹ năng EX).",
+   "basic": "Khi tích đủ 3 tầng [[s:CH0242_ExtraPassive_01|tín hiệu khởi hành]], tiêu hao toàn bộ số tầng đó để tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] của toàn bộ đồng đội Striker thêm <?1> trong <?2>. (Hồi chiêu 20 giây giữa các lần kích hoạt)",
    "sub": "Cứ mỗi <?1> lần một đồng đội (không tính bản thân) dùng kỹ năng EX, tăng [[b:AttackSpeed|tốc độ đánh]] của bản thân thêm <?2> trong 20 giây và nhận 1 tầng [[s:CH0242_ExtraPassive_01|tín hiệu khởi hành]] (tối đa 3 tầng)."
   },
   "Himari": {
@@ -529,8 +529,8 @@
    "sub": "Tăng [[b:CostRegen|hồi cost]] của toàn bộ đồng đội thêm <?1>.",
    "summon": {
     "Tactical Wheelchair": [
-     "Khi Tactical Wheelchair xuất hiện, kích hoạt kỹ năng \"Don't You See You're in My Way?\", gây <?1> sát thương lên địch có HP tối đa cao nhất. (Sát thương được tính dựa trên chỉ số của Tactical Wheelchair.)\nNếu mục tiêu là <b class='ba-col-pierce'>Heavy Armor</b>, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 28 giây.",
-     "Khi Tactical Wheelchair xuất hiện và mỗi 7 giây sau đó, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của một đồng đội thêm <?1> trong 12 giây.\n(Ưu tiên đồng đội đã được chọn khi kích hoạt kỹ năng EX)"
+     "Khi Tactical Wheelchair xuất hiện, kích hoạt kỹ năng \"Don't You See You're in My Way?\", gây <?1> sát thương lên địch có HP tối đa cao nhất. (Sát thương được tính dựa trên chỉ số của Tactical Wheelchair.)\nNếu mục tiêu là <b class='ba-col-pierce'>giáp vàng</b>, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 28 giây.",
+     "Khi Tactical Wheelchair xuất hiện và mỗi 7 giây sau đó, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của một đồng đội thêm <?1> trong 12 giây.\n(Ưu tiên đồng đội đã được chọn khi kích hoạt kỹ năng EX)"
     ]
    }
   },
@@ -547,8 +547,8 @@
     "Gây <?1> sát thương lên địch trên một đường thẳng. Sát thương lên các địch phía sau giảm 45% cho mỗi địch đã trúng (tối thiểu còn 10% sát thương gốc).\nĐòn đánh này bỏ qua Stability và luôn gây sát thương tối đa.\nTăng thời gian còn lại của thế bắn tập trung lên 10 giây.",
     "Gây <?1> sát thương lên địch trên một đường thẳng. Sát thương lên các địch phía sau giảm 45% cho mỗi địch đã trúng (tối thiểu còn 10% sát thương gốc).\nĐòn đánh này bỏ qua Stability và luôn gây sát thương tối đa.\nKết thúc thế bắn tập trung sau khi kích hoạt."
    ],
-   "basic": "Ngay khi trận đấu bắt đầu, tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của bản thân thêm <?1> và [[b:HIT|chính xác]] thêm <?2>. (Chỉ kích hoạt một lần mỗi trận)",
-   "sub": "Khi đang ở tư thế bắn tập trung, tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?1> và miễn nhiễm với [[c:Provoke|khiêu khích]]."
+   "basic": "Ngay khi trận đấu bắt đầu, tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của bản thân thêm <?1> và [[b:HIT|chính xác]] thêm <?2>. (Chỉ kích hoạt một lần mỗi trận)",
+   "sub": "Khi đang ở tư thế bắn tập trung, tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?1> và miễn nhiễm với [[c:Provoke|khiêu khích]]."
   },
   "Hina (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên tối đa 5 địch trong vùng hình quạt.",
@@ -608,7 +608,7 @@
    "sub": "Mọi sát thương Hoshino gây ra có 20% cơ hội giảm [[d:DEF|DEF]] của mục tiêu đi <?1> trong 20 giây, hồi kích hoạt 5 giây."
   },
   "Hoshino (Swimsuit)": {
-   "ex": "Tăng [[b:ATK|ATK]] thêm <?1> và [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?2> cho mọi đồng đội trong vòng tròn quanh Hoshino, chừng nào họ còn ở trong phạm vi. Hiệu ứng kéo dài 50 giây; rời khỏi vòng tròn thì không còn nhận được buff này.",
+   "ex": "Tăng [[b:ATK|ATK]] thêm <?1> và [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?2> cho mọi đồng đội trong vòng tròn quanh Hoshino, chừng nào họ còn ở trong phạm vi. Hiệu ứng kéo dài 50 giây; rời khỏi vòng tròn thì không còn nhận được buff này.",
    "basic": "Mỗi 40 giây, gây <?1> sát thương lên 1 địch và hồi HP cho bản thân bằng <?2> sức hồi.",
    "sub": "Tăng [[b:CostRegen|hồi cost]] thêm <?1> trong suốt thời gian kỹ năng EX của Hoshino còn tác dụng."
   },
@@ -630,7 +630,7 @@
   },
   "Ichika": {
    "ex": "Gây <?1> sát thương lên địch trong khu vực hình quạt.",
-   "basic": "Mỗi 30 giây, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1> trong <?2>.",
+   "basic": "Mỗi 30 giây, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1> trong <?2>.",
    "sub": "Gây <?1> sát thương cộng thêm lên địch không núp sau vật che chắn."
   },
   "Ichika (Swimsuit)": {
@@ -730,9 +730,9 @@
    "sub": "Gây <?1> sát thương bổ sung khi đang có hiệu ứng [[s:Dado|thanh tịnh]]."
   },
   "Kanna": {
-   "ex": "Gây <?1> sát thương lên một kẻ địch và gắn [[s:Accumulation|tích luỹ sát thương]] lên kẻ địch đó trong 15 giây. Trong thời gian hiệu ứng còn tác dụng, <?2> lượng sát thương kẻ địch đó nhận từ đồng đội sẽ được tích lại, rồi khi hiệu ứng hết hạn sẽ giáng xuống một lần nữa dưới dạng sát thương Piercing, tối đa bằng <?3> ATK của Kanna. (Sát thương cộng thêm này không thể chí mạng.)",
+   "ex": "Gây <?1> sát thương lên một kẻ địch và gắn [[s:Accumulation|tích luỹ sát thương]] lên kẻ địch đó trong 15 giây. Trong thời gian hiệu ứng còn tác dụng, <?2> lượng sát thương kẻ địch đó nhận từ đồng đội sẽ được tích lại, rồi khi hiệu ứng hết hạn sẽ giáng xuống một lần nữa dưới dạng sát thương đạn vàng, tối đa bằng <?3> ATK của Kanna. (Sát thương cộng thêm này không thể chí mạng.)",
    "basic": "Cứ 30 giây, gây <?1> sát thương lên một kẻ địch và giảm [[d:DEF|DEF (giảm)]] của kẻ địch đó đi <?2> trong 20 giây.",
-   "sub": "Tăng [[b:ATK|ATK]] của toàn bộ đồng đội sử dụng đòn tấn công loại Piercing thêm <?1>."
+   "sub": "Tăng [[b:ATK|ATK]] của toàn bộ đồng đội sử dụng đòn tấn công loại đạn vàng thêm <?1>."
   },
   "Kanna (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên một kẻ địch và giảm [[d:DEF|DEF (giảm)]] của kẻ địch đó đi <?2> trong 20 giây.",
@@ -742,7 +742,7 @@
   "Kanoe": {
    "ex": "Tự cấp [[b:DotHeal|hồi máu theo thời gian]], liên tục hồi HP bằng <?1> sức hồi mỗi 4 giây trong 20 giây.\nĐồng thời loại bỏ 1 debuff.",
    "basic": "Cứ 30 giây, giảm [[d:CriticalChanceResistPoint|kháng chí mạng (giảm)]] của địch trong vòng tròn đi <?1> trong 20 giây, và gây <?2> sát thương lên chúng.",
-   "sub": "Tăng [[b:CostRegen|hồi cost]] thêm <?1>.\nHiệu ứng tăng thêm <?2> cho mỗi Striker giáp Heavy khác trong cùng đội (tối đa 3 người, không tính bản thân)."
+   "sub": "Tăng [[b:CostRegen|hồi cost]] thêm <?1>.\nHiệu ứng tăng thêm <?2> cho mỗi Striker giáp vàng khác trong cùng đội (tối đa 3 người, không tính bản thân)."
   },
   "Karin": {
    "ex": "Gây <?1> sát thương lên một kẻ địch. Nếu kẻ địch có kích thước cực lớn, gây thêm <?2> sát thương.",
@@ -753,7 +753,7 @@
   "Karin (Bunny)": {
    "ex": "Gây <?1> sát thương lên địch trong vùng hình quạt. Đòn này bỏ qua <?2> DEF của địch.",
    "basic": "Mỗi 25 giây, gây <?1> sát thương lên địch trong vùng tròn. Đòn này bỏ qua <?2> DEF của địch.",
-   "gear": "Mỗi 25 giây, tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?1> trong 18 giây và gây <?2> sát thương lên địch trong vùng tròn. Đòn này bỏ qua <?3> DEF của địch.",
+   "gear": "Mỗi 25 giây, tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?1> trong 18 giây và gây <?2> sát thương lên địch trong vùng tròn. Đòn này bỏ qua <?3> DEF của địch.",
    "sub": "Sau khi Karin dùng EX, tăng [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?1> trong 40 giây."
   },
   "Karin (School)": {
@@ -767,9 +767,9 @@
    "sub": "Mỗi lần dùng kỹ năng EX, Kasumi nhận 1 tầng [[s:CH0089_ExtraPassive|mũi khoan]]. Khi đủ 3 tầng, gây thêm <?1> sát thương lên mục tiêu của kỹ năng EX của Kasumi.\nSau khi kích hoạt, toàn bộ tầng [[s:CH0089_ExtraPassive|mũi khoan]] bị xóa."
   },
   "Kasumi (Swimsuit)": {
-   "ex": "Gây <?1> sát thương lên một địch.\nNếu mục tiêu là giáp Heavy, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 28 giây trước khi đòn đánh trúng.\nSau đó, gây <?3> sát thương lên địch trong vòng tròn quanh mục tiêu.",
-   "basic": "Mỗi 35 giây, gây <?1> sát thương lên một địch.\nNếu mục tiêu là giáp Heavy, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 27 giây.",
-   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của mọi đồng đội thêm <?1>."
+   "ex": "Gây <?1> sát thương lên một địch.\nNếu mục tiêu là giáp vàng, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 28 giây trước khi đòn đánh trúng.\nSau đó, gây <?3> sát thương lên địch trong vòng tròn quanh mục tiêu.",
+   "basic": "Mỗi 35 giây, gây <?1> sát thương lên một địch.\nNếu mục tiêu là giáp vàng, tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?2> trong 27 giây.",
+   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của mọi đồng đội thêm <?1>."
   },
   "Kayoko": {
    "ex": "Gây <?1> sát thương cho địch trong vòng tròn quanh Kayoko và gây [[c:Fear|hoảng sợ]] cho chúng trong <?2>.",
@@ -782,9 +782,9 @@
    "sub": "Bắt đầu trận với trạng thái [[s:CH0239_ExtraPassive|thâm nhập]]. Nếu bị tấn công, trạng thái này bị gỡ. Sau khi mất trạng thái [[s:CH0239_ExtraPassive|thâm nhập]], nếu không bị tấn công trong 10 giây thì sẽ nhận lại trạng thái đó.\nNgoài ra, tăng [[b:CriticalDamage|Crit DMG]] thêm <?1> khi đang ở trạng thái [[s:CH0239_ExtraPassive|thâm nhập]]."
   },
   "Kayoko (New Year)": {
-   "ex": "Tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] của một đồng đội (không tính bản thân) thêm <?1> trong 40 giây và trao cho đồng đội đó trạng thái [[s:Omamori|bùa hộ mệnh]].",
+   "ex": "Tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] của một đồng đội (không tính bản thân) thêm <?1> trong 40 giây và trao cho đồng đội đó trạng thái [[s:Omamori|bùa hộ mệnh]].",
    "basic": "Cứ mỗi 40 giây, tăng [[b:CriticalChance|tỉ lệ chí mạng]] của một đồng đội (không tính bản thân) thêm <?1> trong 25 giây.",
-   "sub": "Cứ mỗi 200 đòn chí mạng mà đồng đội gây ra, tăng [[b:ATK|ATK]] của bản thân thêm <?1> và tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] của toàn bộ đồng đội đang có trạng thái [[s:Omamori|bùa hộ mệnh]] thêm <?2> trong 50 giây.\n(Trạng thái [[s:Omamori|bùa hộ mệnh]] bị gỡ khỏi toàn bộ đồng đội sau khi kích hoạt)"
+   "sub": "Cứ mỗi 200 đòn chí mạng mà đồng đội gây ra, tăng [[b:ATK|ATK]] của bản thân thêm <?1> và tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] của toàn bộ đồng đội đang có trạng thái [[s:Omamori|bùa hộ mệnh]] thêm <?2> trong 50 giây.\n(Trạng thái [[s:Omamori|bùa hộ mệnh]] bị gỡ khỏi toàn bộ đồng đội sau khi kích hoạt)"
   },
   "Kazusa": {
    "ex": "Lập tức nạp đạn lại và gây <?1> sát thương lên một kẻ địch.",
@@ -794,12 +794,12 @@
   "Kazusa (Band)": {
    "ex": "Tăng [[b:AttackSpeed|tốc độ đánh]] của tất cả đồng đội trong vùng tròn quanh Kazusa thêm <?1> trong 40 giây.\nNhận <?2> [[s:CH0220_Public|Sugar Rush]] trong 40 giây. (tối đa 2 tầng cộng dồn)",
    "basic": "Mỗi 35 giây, tăng [[b:ATK|ATK]] thêm <?1> trong 26 giây.",
-   "gear": "Mỗi 35 giây, tăng [[b:ATK|ATK]] thêm <?1> trong 26 giây.\nTăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của tất cả Striker đồng đội thêm <?2> trong 26 giây. Với đồng đội đang có tầng [[s:CH0220_Public|Sugar Rush]], thay vào đó tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của họ thêm <?3>.",
+   "gear": "Mỗi 35 giây, tăng [[b:ATK|ATK]] thêm <?1> trong 26 giây.\nTăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của tất cả Striker đồng đội thêm <?2> trong 26 giây. Với đồng đội đang có tầng [[s:CH0220_Public|Sugar Rush]], thay vào đó tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của họ thêm <?3>.",
    "sub": "Khi tấn công, gây <?1> sát thương bổ sung cho mỗi tầng [[s:CH0220_Public|Sugar Rush]] đang có (tối đa 2 tầng)."
   },
   "Kei": {
    "normal": "Đòn đánh thường tự động của Kei: gây 100% sát thương lên 1 địch, băng đạn 5 phát rồi nạp lại.",
-   "ex": "Đặt một máy tăng tín hiệu (Signal Augmenter) xuống sân trong 25 giây. Đồng đội đứng trong vòng tròn quanh máy được tăng [[b:ATK|ATK]] thêm <?1> và [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?2> chừng nào còn ở trong vòng. Hãy đặt máy ngay giữa đội hình để nhiều người hưởng buff nhất.",
+   "ex": "Đặt một máy tăng tín hiệu (Signal Augmenter) xuống sân trong 25 giây. Đồng đội đứng trong vòng tròn quanh máy được tăng [[b:ATK|ATK]] thêm <?1> và [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?2> chừng nào còn ở trong vòng. Hãy đặt máy ngay giữa đội hình để nhiều người hưởng buff nhất.",
    "basic": "Khi máy tăng tín hiệu hết thời gian, nó phóng đòn gây <?1> sát thương lên 1 địch, cộng thêm <?2> lượng sát thương máy đã tích lũy được (xem Sub). Phần sát thương tích lũy không thể chí mạng và không bị ảnh hưởng bởi thuộc tính của Kei.",
    "es": "Tăng [[b:CriticalDamage|Crit DMG]] của bản thân thêm <?1>.",
    "esplus": "Tăng [[b:MAXHP|HP tối đa]] thêm <?1> và [[b:CriticalDamage|Crit DMG]] thêm <?2>.",
@@ -807,7 +807,7 @@
   },
   "Kikyou": {
    "ex": "Giảm [[d:DEF|DEF (giảm)]] của địch trong vùng hình chữ thập đi <?1> trong 30 giây và gây <?2> sát thương lên chúng.",
-   "basic": "Mỗi 35 giây, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] của tất cả đồng đội trừ bản thân trong vùng tròn, mức tăng tùy số đồng đội được hưởng, trong 25 giây.\n<b>1 đồng đội:</b> <?1>.\n<b>2 đồng đội:</b> <?2>.\n<b>3 đồng đội trở lên:</b> <?3>.",
+   "basic": "Mỗi 35 giây, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] của tất cả đồng đội trừ bản thân trong vùng tròn, mức tăng tùy số đồng đội được hưởng, trong 25 giây.\n<b>1 đồng đội:</b> <?1>.\n<b>2 đồng đội:</b> <?2>.\n<b>3 đồng đội trở lên:</b> <?3>.",
    "sub": "Mỗi 30 giây, tăng [[b:ATK|ATK]] thêm <?1> trong 20 giây và nhận 1 tầng [[s:CH0225_ExtraPassive|Phong Lâm Hoả Sơn]] (tối đa 3 tầng).\nKhi đã có 3 tầng [[s:CH0225_ExtraPassive|Phong Lâm Hoả Sơn]], kích hoạt EX sẽ tiêu hao thêm toàn bộ tầng [[s:CH0225_ExtraPassive|Phong Lâm Hoả Sơn]] và giảm [[b:CostChange|cost EX]] của tất cả đồng đội trừ bản thân đi <b>1</b> (áp dụng cho <b>1</b> lần dùng EX)."
   },
   "Kikyou (Swimsuit)": {
@@ -907,10 +907,10 @@
    "sub": "Mỗi khi buff từ Basic của Kotori được áp lên một đồng đội, tăng [[b:ATK|ATK]] của bản thân thêm <?1> trong 30 giây. (Hiệu ứng cộng dồn tối đa 5 lần)"
   },
   "Koyuki": {
-   "ex": "Ném ngẫu nhiên 1 trong 3 loại bom, gây lượng sát thương khác nhau lên kẻ địch trong khu vực hình tròn tuỳ loại bom được chọn.\n<b>Bullet Bomb</b>: <?1> sát thương.\n<b>Electric Field Bomb</b>: <?2> sát thương.\n<b>Explosive Bomb</b>: <?3> sát thương.",
+   "ex": "Ném ngẫu nhiên 1 trong 3 loại bom, gây lượng sát thương khác nhau lên kẻ địch trong khu vực hình tròn tuỳ loại bom được chọn.\n<b>Bullet Bomb</b>: <?1> sát thương.\n<b>Electric Field Bomb</b>: <?2> sát thương.\n<b>đạn đỏ Bomb</b>: <?3> sát thương.",
    "basic": "Mỗi 30 giây, gây <?1> sát thương lên 1 kẻ địch, đòn đánh nảy sang và gây lượng sát thương tương tự lên tối đa 2 kẻ địch ở gần. Koyuki nạp đạn ngay sau khi kích hoạt.",
    "gear": "Mỗi 30 giây, gây <?1> sát thương lên 1 kẻ địch, đòn đánh nảy sang và gây lượng sát thương tương tự lên tối đa 2 kẻ địch ở gần. Koyuki nạp đạn ngay sau khi kích hoạt.\nMỗi khi tổng cộng 6 kẻ địch bị hạ bởi kỹ năng này, giảm [[b:CostChange|cost EX]] của bản thân đi <b>3</b> (cho <b>1</b> lần dùng kỹ năng EX).",
-   "sub": "Khi Koyuki kích hoạt kỹ năng EX, tăng [[b:ATK|ATK]] của bản thân một lượng khác nhau tuỳ loại bom được chọn.\n<b>Bullet Bomb</b>: <?1> trong 40 giây.\n<b>Electric Field Bomb</b>: <?2> trong 40 giây.\n<b>Explosive Bomb</b>: <?3> trong 40 giây."
+   "sub": "Khi Koyuki kích hoạt kỹ năng EX, tăng [[b:ATK|ATK]] của bản thân một lượng khác nhau tuỳ loại bom được chọn.\n<b>Bullet Bomb</b>: <?1> trong 40 giây.\n<b>Electric Field Bomb</b>: <?2> trong 40 giây.\n<b>đạn đỏ Bomb</b>: <?3> trong 40 giây."
   },
   "Koyuki (Pajamas)": {
    "ex": "Xoá 1 hiệu ứng bất lợi khỏi 1 đồng đội và tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội Striker thêm <?1> trong 30 giây.\nNếu xoá thành công hiệu ứng bất lợi khỏi mục tiêu, mức tăng [[b:CriticalDamage|Crit DMG]] được cải thiện gấp <b>3&times;</b>.",
@@ -932,21 +932,21 @@
   },
   "Maki (Camp)": {
    "ex": "Gây <?1> sát thương lên 1 kẻ địch.\n(Đòn tấn công này bỏ qua [[b:Shield|khiên]])",
-   "basic": "Mỗi 45 giây, tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?1> trong 25 giây.",
+   "basic": "Mỗi 45 giây, tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?1> trong 25 giây.",
    "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội thêm <?1>."
   },
   "Makoto": {
    "ex": "Gây sát thương lên kẻ địch trong khu vực hình tròn. Lượng sát thương gây ra tuỳ thuộc vào số kẻ địch trong khu vực:\n<b>4 kẻ địch trở xuống</b>: <?1> sát thương\n<b>5~9 kẻ địch</b>: <?2> sát thương\n<b>10 kẻ địch trở lên</b>: <?3> sát thương.",
    "basic": "Mỗi 55 giây, giảm [[d:DEF|DEF (giảm)]] của kẻ địch trong khu vực hình tròn đi <?1> trong 35 giây.",
-   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của mọi đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của mọi đồng đội thêm <?1>."
   },
   "Makoto (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên một địch.\nGây sát thương lên địch trong vòng tròn tùy theo số địch trong vùng:\n2 địch trở xuống: gây <?2> sát thương.\nTừ 3 địch trở lên: gây <?3> sát thương.",
    "basic": "Khi bắt đầu trận và mỗi 30 giây sau đó, tăng [[b:ATK|ATK]] thêm <?1> trong 25 giây và nhận [[s:CH0344_ExtraPassive|sức hút]].",
-   "sub": "Tăng [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?1>.\nKhi dùng kỹ năng EX lên mục tiêu giáp Special trong lúc đang giữ [[s:CH0344_ExtraPassive|sức hút]], tiêu hao [[s:CH0344_ExtraPassive|sức hút]] để gắn [[d:DEF|DEF (giảm)]] mức <?2> lên mục tiêu trong 21 giây trước khi kỹ năng gây sát thương."
+   "sub": "Tăng [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?1>.\nKhi dùng kỹ năng EX lên mục tiêu giáp xanh trong lúc đang giữ [[s:CH0344_ExtraPassive|sức hút]], tiêu hao [[s:CH0344_ExtraPassive|sức hút]] để gắn [[d:DEF|DEF (giảm)]] mức <?2> lên mục tiêu trong 21 giây trước khi kỹ năng gây sát thương."
   },
   "Manami": {
-   "ex": "Tiêu hao toàn bộ số đạn còn lại, gây <?1> sát thương cho một địch và gắn trạng thái [[s:Accumulation|tích luỹ sát thương]] lên địch đó trong 10 giây. Trong thời gian hiệu ứng còn tác dụng, mọi sát thương đồng đội gây lên mục tiêu sẽ được tích lại và giáng thêm một lần nữa dưới dạng sát thương Sonic khi hiệu ứng hết hạn, tối đa bằng <?2> ATK của Manami. (Sát thương cộng thêm này không thể chí mạng.)\nTăng [[b:DEF|DEF]] của bản thân thêm <?3> trong 18 giây.",
+   "ex": "Tiêu hao toàn bộ số đạn còn lại, gây <?1> sát thương cho một địch và gắn trạng thái [[s:Accumulation|tích luỹ sát thương]] lên địch đó trong 10 giây. Trong thời gian hiệu ứng còn tác dụng, mọi sát thương đồng đội gây lên mục tiêu sẽ được tích lại và giáng thêm một lần nữa dưới dạng sát thương đạn tím khi hiệu ứng hết hạn, tối đa bằng <?2> ATK của Manami. (Sát thương cộng thêm này không thể chí mạng.)\nTăng [[b:DEF|DEF]] của bản thân thêm <?3> trong 18 giây.",
    "basic": "Mỗi khi số đạn về 0, nạp đạn ngay lập tức và hồi HP cho bản thân bằng <?1> sức hồi.",
    "sub": "Tăng [[b:MAXHP|HP tối đa]] của bản thân thêm <?1>.\nKhi HP còn từ 50% trở lên, tăng [[b:ATK|ATK]] của bản thân thêm <?2>."
   },
@@ -1031,8 +1031,8 @@
     "Ngay lập tức kết thúc [[s:FormChange='Rapid-fire Stance'|tư thế bắn nhanh]].\n(Kỹ năng EX sẽ bị xáo xuống cuối chồng bài và mức tăng cost của nó được đặt lại.)",
     "Gây <?1> sát thương lên 1 kẻ địch.\nKhi đang ở [[s:FormChange='Rapid-fire Stance'|tư thế bắn nhanh]], ngay lập tức rút lại kỹ năng EX nhưng tăng cost của nó tùy theo số lần đã sử dụng:\n<b>Lần dùng thứ 1–2:</b> 4 COST\n<b>Lần dùng thứ 3–4:</b> 6 COST\n<b>Từ lần dùng thứ 5 trở đi:</b> 10 COST"
    ],
-   "basic": "Cứ mỗi 40 giây, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1> trong 33 giây.",
-   "sub": "Mọi đòn đánh đều chắc chắn gây sát thương chí mạng.\nTăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1>."
+   "basic": "Cứ mỗi 40 giây, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1> trong 33 giây.",
+   "sub": "Mọi đòn đánh đều chắc chắn gây sát thương chí mạng.\nTăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1>."
   },
   "Mimori": {
    "ex": "Di chuyển tối đa 5 đồng đội trong một vùng hình tròn tới vị trí đã chọn và tăng [[b:AttackSpeed|tốc độ đánh]] của họ thêm <?1> trong 40 giây.",
@@ -1063,7 +1063,7 @@
   "Minori": {
    "ex": "Gây <?1> sát thương lên các kẻ địch trong một vùng hình tròn. Tiêu thụ thêm tối đa <b>3</b> đơn vị cost kỹ năng, tăng sát thương gây ra thêm 35% cho mỗi đơn vị cost tiêu thụ thêm. (Các hiệu ứng tăng/giảm cost EX sẽ được tính dựa trên cost gốc)",
    "basic": "Mỗi 25 giây, gây <?1> sát thương lên các kẻ địch trong một vùng hình tròn.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của toàn bộ đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của toàn bộ đồng đội thêm <?1>."
   },
   "Misaka Mikoto": {
    "ex": "Gây <?1> sát thương lên các kẻ địch theo một đường thẳng.",
@@ -1079,7 +1079,7 @@
   "Misaki (Swimsuit)": {
    "ex": "Gây sát thương lên từng địch trong vùng tròn, tuỳ theo số debuff đang gắn trên địch đó.\n0–1 debuff: <?1> sát thương.\n2–3 debuff: <?2> sát thương.\nTừ 4 debuff trở lên: <?3> sát thương.",
    "basic": "Mỗi 35 giây, gây <?1> sát thương lên địch trong vùng tròn.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của toàn bộ đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của toàn bộ đồng đội thêm <?1>."
   },
   "Miyako": {
    "ex": "Gây <?1> sát thương lên 1 địch và khiến địch bị [[c:Stunned|choáng]] trong <?2>.",
@@ -1128,7 +1128,7 @@
   "Momoi": {
    "ex": "Gây <?1> sát thương lên địch trong khu vực hình quạt. Nếu Midori ở cùng đội, còn gắn [[d:Burn|thiêu đốt]], liên tục gây <?2> sát thương mỗi 4 giây trong 20 giây.",
    "basic": "Cứ mỗi 30 giây, tăng [[b:HIT|chính xác]] thêm <?1> trong 20 giây.",
-   "gear": "Cứ mỗi 30 giây, tăng [[b:HIT|chính xác]] thêm <?1> trong 20 giây.\nNếu Midori ở cùng đội, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của Midori thêm <?2> và [[b:ATK|ATK]] thêm <?3> trong 25 giây.",
+   "gear": "Cứ mỗi 30 giây, tăng [[b:HIT|chính xác]] thêm <?1> trong 20 giây.\nNếu Midori ở cùng đội, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của Midori thêm <?2> và [[b:ATK|ATK]] thêm <?3> trong 25 giây.",
    "sub": "Tăng [[b:ATK|ATK]] thêm <?1>. Nếu Midori ở cùng đội, thay vào đó tăng thêm <?2>."
   },
   "Momoi (Maid)": {
@@ -1152,9 +1152,9 @@
    "sub": "Mỗi <b>3</b> lần kỹ năng EX của Mutsuki đánh trúng kẻ địch, cô ấy nhận 1 [[s:LittleDevil='Imp'|tiểu quỷ]] tồn tại trong 56 giây. Tăng Crit DMG thêm <?1> cho mỗi [[s:LittleDevil='Imp'|tiểu quỷ]] đang có, và cô ấy có thể giữ tối đa 6."
   },
   "Nagisa": {
-   "ex": "Gây <?1> sát thương lên kẻ địch trong vòng tròn quanh điểm chỉ định. Ngoài ra, trước khi đòn tấn công trúng đích, giảm [[d:DEF|DEF (giảm)]] của kẻ địch giáp Light đi <?2> trong 15 giây.",
+   "ex": "Gây <?1> sát thương lên kẻ địch trong vòng tròn quanh điểm chỉ định. Ngoài ra, trước khi đòn tấn công trúng đích, giảm [[d:DEF|DEF (giảm)]] của kẻ địch giáp đỏ đi <?2> trong 15 giây.",
    "basic": "Mỗi 50 giây, hồi HP cho đồng đội có HP thấp nhất bằng <?1> sức hồi. Nếu mục tiêu thuộc Trinity General School, thay vào đó hồi HP cho mục tiêu bằng <?2> sức hồi.",
-   "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội dùng đòn tấn công loại Explosive thêm <?1>."
+   "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội dùng đòn tấn công loại đạn đỏ thêm <?1>."
   },
   "Nagisa (Swimsuit)": {
    "ex": "Cấp [[b:CostOverload|cost quá tải]] cho 1 đồng đội trong 26 giây và tăng [[b:CriticalDamage|Crit DMG]] của đồng đội đó thêm <?1> trong 26 giây.",
@@ -1163,13 +1163,13 @@
   },
   "Nagusa": {
    "ex": "Gây <?1> sát thương lên 1 kẻ địch. HP hiện tại của mục tiêu càng cao, sát thương càng được nhân lên, tối đa <b>3&times;</b>.",
-   "basic": "Mỗi 12 đòn đánh thường, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1> trong 21 giây.",
+   "basic": "Mỗi 12 đòn đánh thường, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1> trong 21 giây.",
    "sub": "Tăng [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?1> khi đang dùng kỹ năng EX."
   },
   "Nagusa (Swimsuit)": {
-   "ex": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của bản thân và các học sinh Special thêm <?1> trong 20 giây.",
+   "ex": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của bản thân và các học sinh Special thêm <?1> trong 20 giây.",
    "basic": "Mỗi 25 giây, giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của kẻ địch có HP tối đa cao nhất đi <?1> trong 18 giây, đồng thời gây <?2> sát thương lên kẻ địch đó.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của bản thân và các học sinh Special thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của bản thân và các học sinh Special thêm <?1>."
   },
   "Natsu": {
    "ex": "Hồi HP cho bản thân bằng <?1> sức hồi và xoá 1 hiệu ứng bất lợi (debuff).",
@@ -1197,7 +1197,7 @@
    "exx": [
     "Nhận 1 cộng dồn [[s:CH0280_Ex_02|tinh thần]] (tối đa 5 cộng dồn) và gây <?1> sát thương lên 1 địch.\nKhi kỹ năng EX trở lại thành \"You Want to Fight?\", xoá toàn bộ cộng dồn [[s:CH0280_Ex_02|tinh thần]]."
    ],
-   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] thêm <?1> trong 25 giây.",
+   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] thêm <?1> trong 25 giây.",
    "sub": "Tăng [[b:DamageRatio|sát thương gây ra]] thêm <?1>.\nTăng sát thương kỹ năng EX “This'll Hurt, Y'know” gây ra thêm 0,35 lần cho mỗi tầng [[s:CH0280_Ex_02|tinh thần]] đang giữ."
   },
   "Niko": {
@@ -1221,7 +1221,7 @@
     "Gây <?1> sát thương lên 1 địch và áp [[d:DamageByHit_Damaged|phát hiện điểm yếu]] lên địch đó trong 20 giây.\nMỗi khi một đồng đội tấn công địch đang chịu hiệu ứng bất lợi này, gây thêm sát thương bằng <?2> ATK của Noa (Pajamas). (Sát thương cộng thêm này không thể chí mạng và kích hoạt tối đa <b>240</b> lần)"
    ],
    "basic": "Sau khi kích hoạt kỹ năng EX \"Noise Curfew\" hai lần, tăng [[b:CostRegen|hồi cost]] thêm <?1> trong 30 giây và đổi <b>một</b> lần dùng kỹ năng EX tiếp theo thành \"Shh, Lights Out\".",
-   "sub": "Mỗi 10 đòn đánh thường, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] thêm <?1> trong 10 giây."
+   "sub": "Mỗi 10 đòn đánh thường, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] thêm <?1> trong 10 giây."
   },
   "Nodoka": {
    "ex": "Tăng [[b:HIT|chính xác]] của đồng đội trong vùng tròn thêm <?1> trong 30 giây.",
@@ -1251,7 +1251,7 @@
   },
   "Nozomi": {
    "ex": "Gây <?1> sát thương lên địch được chọn làm mục tiêu và <?2> sát thương lên các địch khác trong phạm vi đường thẳng. Tiêu hao thêm tối đa 2 cost kỹ năng bổ sung, mỗi cost bổ sung tiêu hao tăng sát thương gây ra thêm 25%. (Hiệu ứng tăng/giảm cost EX được tính dựa trên cost gốc)",
-   "basic": "Cứ mỗi 12 đòn đánh thường, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1> trong 26 giây.",
+   "basic": "Cứ mỗi 12 đòn đánh thường, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1> trong 26 giây.",
    "sub": "Mọi đòn đánh đều chắc chắn gây sát thương chí mạng.\nTăng [[b:AttackSpeed|tốc độ đánh]] thêm <?1> và [[b:CriticalDamage|Crit DMG]] thêm <?2>."
   },
   "Otogi": {
@@ -1267,7 +1267,7 @@
   "Pina (Guide)": {
    "ex": "Gây <?1> sát thương lên 1 địch.\nKhi có [[s:CH0257_Public|hướng dẫn thành công]], sát thương tăng thêm <b>0.15&times;</b>.\nHP hiện tại của mục tiêu càng thấp, sát thương càng được nhân lên, tối đa <b>1.5&times;</b>.",
    "basic": "Mỗi khi đồng đội khác (không tính bản thân) dùng kỹ năng EX tổng cộng 7 lần, nhận [[s:CH0257_Public|hướng dẫn thành công]] trong 40 giây.\nTăng [[b:HealEffectiveness|hiệu quả nhận hồi máu]] của đồng đội có HP thấp nhất thêm <?1> trong 40 giây.",
-   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] của toàn bộ đồng đội thêm <?1>."
+   "sub": "Tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] của toàn bộ đồng đội thêm <?1>."
   },
   "Rabu": {
    "ex": "Kích hoạt một kỹ năng EX khác nhau tuỳ theo đối tượng được chọn làm mục tiêu.",
@@ -1289,7 +1289,7 @@
   "Rei": {
    "ex": "Gây <?1> sát thương lên địch trong vùng tròn.",
    "basic": "Mỗi khi hạ được 4 địch, tăng [[b:AttackSpeed|tốc độ đánh]] thêm <?1> trong 20 giây và nhận 1 cộng dồn [[s:CH0245_Public|Out]]. (Thời gian hồi giữa các lần kích hoạt là 10 giây)",
-   "sub": "Tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1>.\nSau khi nhận đủ 3 cộng dồn [[s:CH0245_Public|Out]], giảm [[b:CostChange|cost EX]] của bản thân đi <?2> (áp dụng cho <b>1</b> lần dùng kỹ năng EX) và xoá toàn bộ cộng dồn [[s:CH0245_Public|Out]]."
+   "sub": "Tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1>.\nSau khi nhận đủ 3 cộng dồn [[s:CH0245_Public|Out]], giảm [[b:CostChange|cost EX]] của bản thân đi <?2> (áp dụng cho <b>1</b> lần dùng kỹ năng EX) và xoá toàn bộ cộng dồn [[s:CH0245_Public|Out]]."
   },
   "Reijo": {
    "ex": "Gây <?1> sát thương lên 1 địch và gắn cả [[s:AmplifyDoTReducePeriod_Chill|giảm chu kỳ lạnh giá]] lẫn [[s:AmplifyDoTAdditionalTick_Poison|độc gây thêm sát thương]] trong 15 giây.\nTrong lúc đang chịu các trạng thái này, mọi debuff [[d:Chill|lạnh giá]] hoặc [[d:Poison|độc]] gắn lên mục tiêu sẽ được cường hoá như sau:\n[[d:Chill|lạnh giá]]: rút ngắn khoảng cách giữa các lần gây sát thương liên tục đi <?2>.\n[[d:Poison|độc]]: trong thời gian debuff còn tác dụng, gây thêm sát thương bằng <?3> lượng sát thương liên tục mỗi 2 giây (tối đa <?4> lần).",
@@ -1327,7 +1327,7 @@
   "Renge (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên một kẻ địch.\nTiêu hao 1 cộng dồn [[s:CH0302_Public|áp lực nước]] nếu có, gây thêm <?2> sát thương.",
    "basic": "Khi bắt đầu trận và mỗi 40 giây sau đó, tăng [[b:EnhanceExDamageRate|sát thương EX]] thêm <?1> và [[b:CriticalDamage|Crit DMG]] thêm <?2> trong 33 giây.\nNhận 2 cộng dồn [[s:CH0302_Public|áp lực nước]] (tối đa 3 cộng dồn).",
-   "sub": "Khi kích hoạt kỹ năng EX, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] thêm <?1> trong 16 giây."
+   "sub": "Khi kích hoạt kỹ năng EX, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] thêm <?1> trong 16 giây."
   },
   "Rio": {
    "normal": "Rio là học sinh Support đứng ở hàng sau nên không có đòn đánh thường. Cô chỉ hỗ trợ đội bằng các kỹ năng bên dưới — đây không phải thiếu dữ liệu.",
@@ -1340,7 +1340,7 @@
   "Rio (Armed)": {
    "ex": "Gây <?1> sát thương lên một địch.",
    "basic": "Cứ 35 giây, tăng [[b:CriticalDamage|Crit DMG]] của bản thân thêm <?1> trong 30 giây.",
-   "sub": "Khi tấn công địch giáp Light, có 20% cơ hội tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?1> trong 13 giây. (Thời gian chờ 5 giây giữa các lần kích hoạt.)"
+   "sub": "Khi tấn công địch giáp đỏ, có 20% cơ hội tăng [[d:ReduceWeakDamagedRate|sát thương điểm yếu nhận vào]] của mục tiêu thêm <?1> trong 13 giây. (Thời gian chờ 5 giây giữa các lần kích hoạt.)"
   },
   "Ritsu": {
    "ex": "Tăng [[b:AttackSpeed|tốc độ đánh]] của 1 đồng đội thêm <?1> trong 24 giây.",
@@ -1366,7 +1366,7 @@
   "Sakurako": {
    "ex": "Gây <?1> sát thương lên một địch và gắn [[d:ConcentratedTarget|tập trung tấn công]] lên mục tiêu trong 30 giây. Đồng thời cường hoá [[s:SilverBullet|đạn bạc]] để gây <?2> sát thương cộng thêm trong 30 giây. (Sát thương này có thể kích hoạt sát thương cộng thêm từ kỹ năng Sub)",
    "basic": "Mỗi 40 giây, tăng [[b:AttackSpeed|tốc độ đánh]] thêm <?1> trong 30 giây.",
-   "sub": "Gây <?1> sát thương cộng thêm lên địch giáp Special."
+   "sub": "Gây <?1> sát thương cộng thêm lên địch giáp xanh."
   },
   "Sakurako (Pop Idol)": {
    "ex": "Tăng [[b:CriticalChance|tỉ lệ chí mạng]] thêm <?1> và [[b:CriticalDamage|Crit DMG]] thêm <?2> cho bản thân và các học sinh Special trong 17 giây.",
@@ -1417,7 +1417,7 @@
   },
   "Seia": {
    "ex": "Giảm [[b:CostChange|cost EX]] của 1 đồng đội (không tính bản thân) đi 50% cho <?1> lần dùng kỹ năng EX tiếp theo của đồng đội đó (lượng giảm được làm tròn xuống).\nTăng [[b:CostRegen|hồi cost]] thêm <?2> trong 15 giây.",
-   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của cả bản thân và 1 đồng đội khác thêm <?1> trong 25 giây.",
+   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của cả bản thân và 1 đồng đội khác thêm <?1> trong 25 giây.",
    "sub": "Mỗi lần thứ ba kích hoạt kỹ năng EX, cấp [[b:Shield|khiên]] có HP bằng <?1> sức hồi cho bản thân và mục tiêu của kỹ năng EX trong 25 giây."
   },
   "Seia (Swimsuit)": {
@@ -1466,7 +1466,7 @@
    "sub": "Tăng [[b:OppressionResist|kháng khống chế]] của toàn bộ đồng đội thêm <?1>, giúp đội ít bị choáng và khống chế hơn."
   },
   "Serina (Christmas)": {
-   "ex": "Tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội (không tính bản thân) trong vòng tròn quanh Serina thêm <?1> trong 50 giây. Đồng thời cấp cho họ một [[s:Holiday|phước lành đêm thánh]] (tối đa 15 tầng, kéo dài tới cuối trận đấu) và tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của họ thêm <?2> cho mỗi [[s:Holiday|phước lành đêm thánh]] họ đang giữ, trong 50 giây.",
+   "ex": "Tăng [[b:CriticalDamage|Crit DMG]] của mọi đồng đội (không tính bản thân) trong vòng tròn quanh Serina thêm <?1> trong 50 giây. Đồng thời cấp cho họ một [[s:Holiday|phước lành đêm thánh]] (tối đa 15 tầng, kéo dài tới cuối trận đấu) và tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của họ thêm <?2> cho mỗi [[s:Holiday|phước lành đêm thánh]] họ đang giữ, trong 50 giây.",
    "basic": "Mỗi 21 đòn đánh thường, ném một món quà ngẫu nhiên cho mỗi đồng đội (không tính bản thân) trong tầm, tăng [[b:CriticalDamage|Crit DMG]] của họ một lượng tuỳ vào món quà được chọn.\nHộp xanh lá: <?1> trong 30 giây.\nHộp đỏ: <?2> trong 30 giây.\nGấu bông: <?3> trong 30 giây.",
    "sub": "Mỗi khi Serina nạp đạn, tăng [[b:Dodge|né tránh]] thêm <?1> trong 15 giây."
   },
@@ -1513,7 +1513,7 @@
    "basicx": [
     "Sau khi kích hoạt kỹ năng EX, gây <?1> sát thương lên 1 địch.\nKỹ năng Basic đổi thành \"Modded Grenade Lob\" khi drone từ kỹ năng EX của Shiroko*Terror hết thời gian tồn tại."
    ],
-   "sub": "Tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?1>.\nKhi HP của Shiroko*Terror tụt xuống dưới 1%, kích hoạt [[s:CH0263_ExtraPassive_02|hồi sức lần hai]] trong 15 giây, giúp cô không bị rút khỏi trận đấu trong thời gian hiệu ứng còn tác dụng. Nếu HP của Shiroko*Terror chưa được hồi đầy trước khi hiệu ứng hết hạn, cô sẽ rút khỏi trận đấu.\nKỹ năng này có thời gian hồi 90 giây giữa các lần kích hoạt."
+   "sub": "Tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?1>.\nKhi HP của Shiroko*Terror tụt xuống dưới 1%, kích hoạt [[s:CH0263_ExtraPassive_02|hồi sức lần hai]] trong 15 giây, giúp cô không bị rút khỏi trận đấu trong thời gian hiệu ứng còn tác dụng. Nếu HP của Shiroko*Terror chưa được hồi đầy trước khi hiệu ứng hết hạn, cô sẽ rút khỏi trận đấu.\nKỹ năng này có thời gian hồi 90 giây giữa các lần kích hoạt."
   },
   "Shizuko": {
    "ex": "Triển khai vật che chắn có HP bằng một lượng cố định cộng <?1> HP tối đa của Shizuko và tăng [[b:HIT|chính xác]] của đồng đội trong khu vực hình tròn quanh vật che chắn thêm <?2> trong 30 giây.",
@@ -1553,7 +1553,7 @@
   "Shunling (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên một kẻ địch.\nMỗi lần kích hoạt kỹ năng này, sát thương do \"Please Hug Me!\" gây ra giảm <?2> trong phần còn lại của trận đấu (cộng dồn tối đa 3 lần).",
    "basic": "Khi bắt đầu trận đấu, sinh <?1> cost kỹ năng cho mỗi học sinh đồng đội được triển khai (tối đa tính 6 học sinh).\nTuy nhiên, nếu trong đội còn một học sinh khác cũng sinh cost kỹ năng khi bắt đầu trận đấu, kỹ năng này sẽ không sinh cost nào.",
-   "sub": "Trong lúc kích hoạt kỹ năng EX, tăng [[b:EnhanceSonicRate|hiệu quả Sonic]] của bản thân thêm <?1>."
+   "sub": "Trong lúc kích hoạt kỹ năng EX, tăng [[b:EnhanceSonicRate|hiệu quả đạn tím]] của bản thân thêm <?1>."
   },
   "Subaru": {
    "ex": "Nạp đạn ngay lập tức và chuyển chế độ bắn sang tự động toàn phần trong 10 giây, rút ngắn đáng kể khoảng cách giữa các đòn đánh, cường hóa [[s:FormChange|đổi dạng]] để gây <?1> sát thương 4 lần và tăng [[b:ATK|ATK]] thêm <?2>.\nNếu Subaru có 3 cộng dồn [[s:CH0309_Public|băng đạn]], tiêu hao toàn bộ cộng dồn để cải tiến thêm đòn đánh thường thành [[s:CH0309_Ex|chắc chắn chí mạng]].",
@@ -1569,7 +1569,7 @@
   "Sumire (Part-Timer)": {
    "ex": "Gây <?1> sát thương lên 1 địch và gây hiệu ứng [[d:DamageByHit_Damaged|phát hiện điểm yếu]] lên địch đó trong 20 giây.\nMỗi khi một đồng đội tấn công địch đang chịu hiệu ứng bất lợi này, gây thêm sát thương bằng <?2> ATK của Sumire (Part-Timer). (Sát thương thêm này không thể chí mạng và có thể kích hoạt tối đa <b>240</b> lần)",
    "basic": "Mỗi khi đồng đội gây đủ 100 đòn chí mạng, tăng [[b:CriticalDamage|Crit DMG]] của 4 đồng đội thêm <?1> trong 21 giây. (Thời gian hồi giữa các lần kích hoạt là 25 giây)",
-   "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của toàn bộ đồng đội sử dụng đòn tấn công loại <b class='ba-col-pierce'>Piercing</b> thêm <?1>."
+   "sub": "Tăng [[b:CriticalDamage|Crit DMG]] của toàn bộ đồng đội sử dụng đòn tấn công loại <b class='ba-col-pierce'>đạn vàng</b> thêm <?1>."
   },
   "Suzumi": {
    "ex": "Gây <?1> sát thương lên địch trong khu vực hình tròn<?2>.",
@@ -1598,19 +1598,19 @@
    ],
    "gear": "Khi [[s:CH0187Mod|chế độ Abi-Eshuh]] kết thúc hoặc mỗi 35 giây, gây <?1> sát thương lên 1 địch.\nCấp [[s:ExSkillCardRedrawStackDummy|rút lại thẻ EX]], rút lại thẻ kỹ năng EX ngay sau lần sử dụng tiếp theo.",
    "gearx": [
-    "Khi kích hoạt [[s:CH0187Mod|chế độ Abi-Eshuh]] và mỗi 35 giây sau đó, gây <?1> sát thương lên 1 địch. Đòn này bỏ qua <?2> DEF của địch.\nĐồng thời tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?3> trong 30 giây."
+    "Khi kích hoạt [[s:CH0187Mod|chế độ Abi-Eshuh]] và mỗi 35 giây sau đó, gây <?1> sát thương lên 1 địch. Đòn này bỏ qua <?2> DEF của địch.\nĐồng thời tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?3> trong 30 giây."
    ],
    "sub": "Khi đang ở [[s:CH0187Mod|chế độ Abi-Eshuh]], kỹ năng EX của Toki gây thêm <?1>/<?2>/<?3> sát thương ở lần dùng thứ <b>1</b>/<b>2</b>/<b>3</b> (số lần đếm sẽ đặt lại khi chế độ Abi-Eshuh kết thúc). Sát thương cộng thêm này bỏ qua <?4> DEF của kẻ địch."
   },
   "Toki (Armed)": {
    "ex": "Nếu mục tiêu được chọn là địch, gây <?1> sát thương và gắn [[c:Stunned|choáng]] trong <?2>.\nNếu mục tiêu là đồng đội, hồi HP cho đồng đội đó bằng <?3> sức hồi và xoá 1 debuff khỏi họ.\nThời lượng [[c:Stunned|choáng]] tăng thêm <?4> và số debuff được xoá tăng thêm 1 theo mỗi cấp [[s:EnergyBatteryHalf='Energy Charge'|nạp năng lượng]].\nSau khi dùng, đặt lại trạng thái [[s:EnergyBatteryEmpty|nạp năng lượng]].",
    "basic": "Mỗi 40 giây, tăng [[b:ATK|ATK]] của bản thân thêm <?1> trong 30 giây và tăng cấp [[s:EnergyBatteryEmpty='Energy Charge'|nạp năng lượng]] thêm 1 (cấp tối đa là 2).",
-   "sub": "Gây thêm <?1> sát thương lên địch giáp Heavy."
+   "sub": "Gây thêm <?1> sát thương lên địch giáp vàng."
   },
   "Toki (Bunny)": {
    "ex": "Gây <?1> sát thương lên một kẻ địch.",
    "basic": "Mỗi 40 giây, gây <?1> sát thương lên một kẻ địch và giảm [[d:CriticalDamageRateResist|kháng sát thương chí mạng (giảm)]] của kẻ địch đó đi <?2> trong 30 giây.",
-   "sub": "Mỗi khi Toki dùng kỹ năng EX, tăng [[b:EnhanceExplosionRate|hiệu quả Explosive]] thêm <?1> trong 20 giây."
+   "sub": "Mỗi khi Toki dùng kỹ năng EX, tăng [[b:EnhanceExplosionRate|hiệu quả đạn đỏ]] thêm <?1> trong 20 giây."
   },
   "Tomoe": {
    "ex": "Tăng [[b:CriticalChance|tỉ lệ chí mạng]] và [[b:CriticalDamage|Crit DMG]] thêm <?1>, [[b:MoveSpeed|tốc độ di chuyển]] thêm 30,8% nhưng giảm [[d:Range|tầm đánh thường (giảm)]] đi 38,5% cho toàn bộ đồng đội trong vòng tròn quanh Tomoe trong 30 giây.",
@@ -1620,7 +1620,7 @@
   "Tomoe (Qipao)": {
    "ex": "Di chuyển tối đa 5 đồng đội hoặc địch trong vòng tròn tới vị trí được chọn, cấp hiệu ứng tuỳ mục tiêu:\nĐồng đội: Cấp [[b:Shield|khiên]] có HP bằng <?1> sức hồi, tồn tại tối đa 25 giây, và 1 [[s:CH0271_Ex='Flyer'|tờ rơi]] trong 35 giây.\nĐịch: Giảm [[d:DEF|DEF (giảm)]] đi <?2> trong 25 giây.",
    "basic": "Mỗi 30 giây, tăng [[b:ATK|ATK]] của đồng đội có ATK cao nhất trong 20 giây, lượng tăng tuỳ tổng số [[s:CH0271_Ex|tờ rơi]] mà toàn bộ đồng đội đang giữ:\n0 tờ rơi: <?1>.\n1 tờ rơi: <?2>.\n2 tờ rơi: <?3>.\n3 tờ rơi: <?4>.\n4 tờ rơi trở lên: <?5>.",
-   "sub": "Tăng [[b:ATK|ATK]] của toàn bộ đồng đội dùng đòn tấn công loại Mystic thêm <?1>."
+   "sub": "Tăng [[b:ATK|ATK]] của toàn bộ đồng đội dùng đòn tấn công loại đạn xanh thêm <?1>."
   },
   "Tsubaki": {
    "ex": "Tăng [[b:DEF|DEF]] thêm <?1> trong 30 giây và gắn [[c:Provoke|khiêu khích]] lên địch trong vòng tròn quanh Tsubaki trong <?2>.",
@@ -1664,14 +1664,14 @@
    "sub": "Tăng [[b:AttackSpeed|tốc độ đánh]] của bản thân thêm <?1> trong 20 giây sau khi Ui dùng kỹ năng EX."
   },
   "Ui (Swimsuit)": {
-   "ex": "Đưa tối đa 4 đồng đội trong vòng tròn quanh điểm chỉ định tới vị trí hiện tại của Ui và tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của họ thêm <?1> trong 45 giây.",
-   "basic": "Khi Ui có 3 tầng [[s:OldBook|manh mối]], tăng [[b:EnhancePierceRate|hiệu quả Piercing]] của toàn bộ đồng đội Striker thêm <?1> trong 30 giây.\nToàn bộ tầng [[s:OldBook|manh mối]] bị xoá sau khi kích hoạt.",
+   "ex": "Đưa tối đa 4 đồng đội trong vòng tròn quanh điểm chỉ định tới vị trí hiện tại của Ui và tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của họ thêm <?1> trong 45 giây.",
+   "basic": "Khi Ui có 3 tầng [[s:OldBook|manh mối]], tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] của toàn bộ đồng đội Striker thêm <?1> trong 30 giây.\nToàn bộ tầng [[s:OldBook|manh mối]] bị xoá sau khi kích hoạt.",
    "sub": "Cứ mỗi 2 lần một đồng đội khác ngoài Ui dùng kỹ năng EX, tăng [[b:ATK|ATK]] thêm <?1> trong 30 giây và nhận 1 tầng [[s:OldBook='Clue'|manh mối]]."
   },
   "Umika": {
    "ex": "Triệu hồi một bệ phóng pháo hoa có <?1> [[b:MAXHP|HP tối đa]] của Umika trong 50 giây. Tối đa có thể triệu hồi cùng lúc 5 bệ phóng pháo hoa.",
    "basic": "Mỗi 10 đòn đánh thường, tăng [[b:ATK|ATK]] thêm <?1> trong 30 giây. Đồng thời tăng [[b:ATK|ATK]] của toàn bộ bệ phóng pháo hoa đã triệu hồi thêm <?2> trong 7 giây và ra lệnh cho chúng khai hỏa.",
-   "gear": "Mỗi 10 đòn đánh thường, tăng [[b:ATK|ATK]] thêm <?1> trong 30 giây. Đồng thời tăng [[b:ATK|ATK]] thêm <?2> và [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?3> cho toàn bộ bệ phóng pháo hoa đã triệu hồi trong 7 giây, đồng thời ra lệnh cho chúng khai hỏa.\nMỗi lần kích hoạt thứ ba của kỹ năng này sẽ ra thêm một lệnh khai hỏa cho toàn bộ bệ phóng pháo hoa.",
+   "gear": "Mỗi 10 đòn đánh thường, tăng [[b:ATK|ATK]] thêm <?1> trong 30 giây. Đồng thời tăng [[b:ATK|ATK]] thêm <?2> và [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?3> cho toàn bộ bệ phóng pháo hoa đã triệu hồi trong 7 giây, đồng thời ra lệnh cho chúng khai hỏa.\nMỗi lần kích hoạt thứ ba của kỹ năng này sẽ ra thêm một lệnh khai hỏa cho toàn bộ bệ phóng pháo hoa.",
    "sub": "Mỗi 55 đòn đánh thường, tăng [[b:ATK|ATK]] thêm <?1> trong 40 giây và giảm [[b:CostChange|cost EX]] của bản thân đi <b>3</b> (cho <b>1</b> lần dùng kỹ năng EX).",
    "summon": {
     "Firework Launcher": [
@@ -1699,7 +1699,7 @@
    "sub": "Gây thêm <?1> sát thương lên kẻ địch đang chịu hiệu ứng bất lợi."
   },
   "Wakamo": {
-   "ex": "Gây <?1> sát thương lên một địch và gắn [[s:Accumulation|tích luỹ sát thương]] trong 10 giây. Trong thời gian hiệu ứng còn tác dụng, mọi sát thương mục tiêu nhận từ đồng đội sẽ được tích lại và giáng lại thành sát thương Mystic khi hiệu ứng hết hạn, tối đa bằng <?2> ATK của Wakamo. (Sát thương cộng thêm này không thể chí mạng.)",
+   "ex": "Gây <?1> sát thương lên một địch và gắn [[s:Accumulation|tích luỹ sát thương]] trong 10 giây. Trong thời gian hiệu ứng còn tác dụng, mọi sát thương mục tiêu nhận từ đồng đội sẽ được tích lại và giáng lại thành sát thương đạn xanh khi hiệu ứng hết hạn, tối đa bằng <?2> ATK của Wakamo. (Sát thương cộng thêm này không thể chí mạng.)",
    "basic": "Mỗi 25 giây, gây <?1> sát thương lên một địch.",
    "gear": "Mỗi 25 giây, gây <?1> sát thương lên một địch.",
    "sub": "Gây <?1> sát thương cộng thêm lên địch BOSS."
@@ -1733,7 +1733,7 @@
   },
   "Yukari (Swimsuit)": {
    "ex": "Gây <?1> sát thương lên các địch trong vòng tròn quanh điểm chỉ định.",
-   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả Piercing]] thêm <?1> trong 30 giây.",
+   "basic": "Mỗi 35 giây, tăng [[b:EnhancePierceRate|hiệu quả đạn vàng]] thêm <?1> trong 30 giây.",
    "sub": "Tăng [[b:ATK|ATK]] thêm <?1>.\nCứ sau mỗi 2 lần dùng kỹ năng EX, tăng [[b:CostRegen|hồi cost]] thêm <?2> trong 10 giây."
   },
   "Yuuka": {
@@ -1746,14 +1746,14 @@
    "sub": "Mỗi khi Yuuka nấp sau vật chắn, cô tự hồi máu bằng <?1> [[b:HealPower|sức hồi]]. Sau khi kích hoạt phải chờ 10 giây mới hồi lại được."
   },
   "Yuuka (Pajamas)": {
-   "ex": "Gây <?1> sát thương lên 1 địch và giảm [[d:DEF|DEF (giảm)]] của địch đó đi <?2> trong 25 giây.\nNếu loại giáp của mục tiêu là giáp Light, thay vào đó giảm [[d:DEF|DEF (giảm)]] của mục tiêu đi <?3> trong 25 giây.",
+   "ex": "Gây <?1> sát thương lên 1 địch và giảm [[d:DEF|DEF (giảm)]] của địch đó đi <?2> trong 25 giây.\nNếu loại giáp của mục tiêu là giáp đỏ, thay vào đó giảm [[d:DEF|DEF (giảm)]] của mục tiêu đi <?3> trong 25 giây.",
    "basic": "Cứ mỗi 30 giây, hồi HP cho bản thân bằng <?1> sức hồi.",
    "sub": "Mỗi lần HP được hồi, tăng [[b:DEF|DEF]] thêm <?1> trong 30 giây (cộng dồn tối đa 7 lần)."
   },
   "Yuuka (Track)": {
    "ex": "Di chuyển tới vị trí đã chọn và nhận [[b:Shield|khiên]] có HP bằng <?1> sức hồi, tồn tại tối đa 25 giây. Đồng thời đặt một lá cờ tại vị trí này; lá cờ đưa tối đa 3 đồng đội tới vị trí đó và cấp cho họ [[b:Shield|khiên]] có HP bằng <?2> sức hồi, tồn tại tối đa 25 giây.",
    "basic": "Cứ mỗi 30 giây, nếu Yuuka chưa được [[b:Shield|khiên]] bảo vệ, nhận [[b:Shield|khiên]] có HP bằng <?1> sức hồi, tồn tại tối đa 23 giây. Nếu Yuuka đã được [[b:Shield|khiên]] bảo vệ, thay vào đó tăng [[b:HealPower|sức hồi]] thêm <?2> trong 90 giây (hiệu ứng cộng dồn tối đa 3 lần).",
-   "sub": "Mỗi khi Yuuka dừng di chuyển, tăng [[b:EnhanceMysticRate|hiệu quả Mystic]] thêm <?1> trong 20 giây."
+   "sub": "Mỗi khi Yuuka dừng di chuyển, tăng [[b:EnhanceMysticRate|hiệu quả đạn xanh]] thêm <?1> trong 20 giây."
   },
   "Yuzu": {
    "ex": "Gây <?1> sát thương lên địch trong vòng tròn lấy 1 địch làm tâm.",

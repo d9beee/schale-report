@@ -392,9 +392,9 @@
   "cls": "special"
  },
  "b:EnhancePierceRate": {
-  "label": "hiệu quả Piercing",
-  "title": "Hiệu quả Piercing",
-  "tip": "Tăng phần sát thương cộng thêm khi đạn Piercing đánh vào giáp Heavy.",
+  "label": "hiệu quả đạn vàng",
+  "title": "Hiệu quả đạn vàng",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn vàng đánh vào giáp vàng.",
   "icon": "buff/Enhance_Penetration.png",
   "iconState": "likely",
   "cls": "buff"
@@ -424,9 +424,9 @@
   "cls": "debuff"
  },
  "b:EnhanceMysticRate": {
-  "label": "hiệu quả Mystic",
-  "title": "Hiệu quả Mystic",
-  "tip": "Tăng phần sát thương cộng thêm khi đạn Mystic đánh vào giáp Special.",
+  "label": "hiệu quả đạn xanh",
+  "title": "Hiệu quả đạn xanh",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn xanh đánh vào giáp xanh.",
   "icon": "buff/Enhance_Mystic.png",
   "iconState": "sure",
   "cls": "buff"
@@ -465,7 +465,7 @@
  },
  "b:Penetration": {
   "label": "xuyên giáp",
-  "title": "Xuyên giáp (Defense Piercing)",
+  "title": "Xuyên giáp (Defense đạn vàng)",
   "tip": "Tăng lượng DEF của địch bị đòn đánh bỏ qua.",
   "icon": "buff/Penetration.png",
   "iconState": "sure",
@@ -528,9 +528,9 @@
   "cls": "debuff"
  },
  "b:EnhanceExplosionRate": {
-  "label": "hiệu quả Explosive",
-  "title": "Hiệu quả Explosive",
-  "tip": "Tăng phần sát thương cộng thêm khi đạn Explosive đánh vào giáp Light.",
+  "label": "hiệu quả đạn đỏ",
+  "title": "Hiệu quả đạn đỏ",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn đỏ đánh vào giáp đỏ.",
   "icon": "buff/Enhance_Explosion.png",
   "iconState": "sure",
   "cls": "buff"
@@ -626,7 +626,7 @@
  "s:Omamori": {
   "label": "bùa hộ mệnh",
   "title": "Bùa hộ mệnh (Amulet) — trạng thái riêng",
-  "tip": "Trạng thái riêng của Kayoko (New Year): tăng hiệu quả Mystic khi Sub của cô ấy kích hoạt.",
+  "tip": "Trạng thái riêng của Kayoko (New Year): tăng hiệu quả đạn xanh khi Sub của cô ấy kích hoạt.",
   "icon": "special/Omamori.png",
   "iconState": "sure",
   "cls": "special"
@@ -672,9 +672,9 @@
   "cls": "special"
  },
  "b:EnhanceSonicRate": {
-  "label": "hiệu quả Sonic",
-  "title": "Hiệu quả Sonic",
-  "tip": "Tăng phần sát thương cộng thêm khi đạn Sonic đánh vào giáp Elastic.",
+  "label": "hiệu quả đạn tím",
+  "title": "Hiệu quả đạn tím",
+  "tip": "Tăng phần sát thương cộng thêm khi đạn tím đánh vào giáp tím.",
   "icon": "buff/Enhance_Sonic.png",
   "iconState": "sure",
   "cls": "buff"
@@ -914,7 +914,7 @@
  "s:CH0242_ExtraPassive_01": {
   "label": "tín hiệu khởi hành",
   "title": "Tín hiệu khởi hành (Departure Signal) — trạng thái riêng",
-  "tip": "Trạng thái riêng của Hikari: tích đủ 3 tầng thì tăng hiệu quả Sonic cho toàn bộ đồng đội Striker.",
+  "tip": "Trạng thái riêng của Hikari: tích đủ 3 tầng thì tăng hiệu quả đạn tím cho toàn bộ đồng đội Striker.",
   "icon": "special/Departure_Signal_Stage_1.png",
   "iconState": "unsure",
   "cls": "special"
@@ -1130,7 +1130,7 @@
  "s:CH0344_ExtraPassive": {
   "label": "sức hút",
   "title": "Sức hút (Charisma) — trạng thái riêng",
-  "tip": "Trạng thái riêng từ Basic của Makoto (Swimsuit): gắn giảm DEF lên mục tiêu giáp Special tiếp theo của EX.",
+  "tip": "Trạng thái riêng từ Basic của Makoto (Swimsuit): gắn giảm DEF lên mục tiêu giáp xanh tiếp theo của EX.",
   "icon": null,
   "iconState": "missing",
   "cls": "special"

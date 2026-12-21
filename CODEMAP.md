@@ -87,10 +87,10 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Vai trò / đạn / giáp / Striker-Special | `const STAT={}` |
 | Vị trí Front/Middle/Back | `battle position (Blue Archive Wiki` |
 | Tiểu sử học sinh | `const BIO={}` |
-| Hệ đạn (Explosive…Corrosive) | `const TYPE=` |
+| Hệ đạn theo màu (đạn đỏ/vàng/xanh/tím/xanh ngọc; khóa E/P/M/S/C giữ nguyên) | `const TYPE=` · `const AM=` |
 | Học sinh đang có | `const OWN={}` |
 | Boss: cơ chế, đội, thẻ mở đầu | `const BOSSES3=` · `const BOSS_KEYS=` · `teams`/`bxTeams` đội theo độ khó · `stbm`/`stbh` bảng Stats hai phase |
-| Giáp boss | `const AR={` |
+| Giáp boss theo màu (giáp đỏ/vàng/xanh/tím/xanh ngọc) | `const AR={` · `ARMC` giáp học sinh · `UARM_L` tab giáp usage |
 | Lịch banner + đánh giá quay | `.map(b=>({...b,S:new Date(b.s)` (dữ liệu ngay trên) · `const VD=` |
 | Lịch Joint Firing Drill | `===== Joint Firing Drill schedule` |
 | Địa hình JFD từng học sinh | `const JTR={}` |
