@@ -1684,10 +1684,18 @@ function gcPop(from){
  let stage='idle',results=[],idx=0,cut=0,cutDir=1,stageT=0,flipStart=0,revealUntil=0,lastBatch3=0,lastNote='';
  let tilt=0,tiltTarget=0,cardX=0,cardXTarget=0,flying=null,drag=null,sparks=[],bits=[];
  const imgs={};
- const img=src=>{if(!imgs[src]){const im=new Image();im.src=src;imgs[src]=im;}return imgs[src];};
+ /* drum1 fix (Sensei, 21/12/2026): a failed avatar load used to stay a blank blue
+    placeholder for the whole popup session (complete=true, naturalWidth=0, never
+    retried) - retry twice with a cache-busting query before giving up */
+ const img=src=>{if(!imgs[src]){const im=new Image();let tries=0;
+  im.onerror=()=>{if(tries++<2)setTimeout(()=>{im.src=src+'?r='+tries;},400*tries);};
+  im.src=src;imgs[src]=im;}return imgs[src];};
  const envImg=img('Icons/gacha/schale-envelope-back-clean.png');
  const fileImg=r=>img('Icons/gacha/gacha_r'+r+'.png');
  const newImg=img('Icons/gacha/new.png');
+ const starImg=img('Icons/badge/rp-star.png');
+ const atkImg=img('Icons/game/Type_Attack.png');
+ const defImg=img('Icons/game/Type_Defense.png');
  const avOf=n=>img('Avatar_Collection/'+avFile(n)+'.webp');
  G.targets.forEach(t=>avOf(t.name));[1,2,3].forEach(fileImg);
  function meta(){
@@ -1840,7 +1848,23 @@ function gcPop(from){
   for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*0.45:r;
    const x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
   ctx.closePath();ctx.fill();ctx.restore();}
- const stars=(cx,cy,n,r)=>{for(let i=0;i<n;i++)star(cx+(i-(n-1)/2)*(r*2.3),cy,r,'#f7b731');};
+ /* drum1 fix (Sensei, 21/12/2026): grade stars are the game's yellow rp-star icon,
+    not a drawn polygon; the polygon stays only as a not-yet-loaded fallback */
+ const stars=(cx,cy,n,r)=>{for(let i=0;i<n;i++){const x=cx+(i-(n-1)/2)*(r*2.3);
+  if(starImg.complete&&starImg.naturalWidth){const w=r*2.15,h=w*starImg.naturalHeight/starImg.naturalWidth;
+   ctx.drawImage(starImg,x-w/2,cy-h/2,w,h);}
+  else star(x,cy,r,'#f7b731');}};
+ /* ammo / armor as the shared game discs (DESIGN section 7): sword = ammo, shield =
+    armor, disc colour = system; replaces the ammo/armor text on gacha cards */
+ function typeDisc(cx,cy,d,kind,color){
+  ctx.save();
+  ctx.shadowColor='rgba(15,40,70,.25)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(cx,cy,d/2,0,6.29);ctx.fill();
+  ctx.shadowColor='transparent';
+  const im=kind==='atk'?atkImg:defImg;
+  if(im.complete&&im.naturalWidth){const s=d*0.62;ctx.drawImage(im,cx-s/2,cy-s/2,s,s);}
+  ctx.restore();
+ }
  function drawAvatar(name,x,y,w,h,r){
   ctx.save();rr(x,y,w,h,r);ctx.clip();
   const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#cfeeff');g.addColorStop(1,'#8fd0f5');
@@ -1852,12 +1876,6 @@ function gcPop(from){
  }
  function rainbow(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);
   ['#ff8fab','#ffc93c','#7ee787','#56ccf2','#a855f7'].forEach((c,i)=>g.addColorStop(i/4,c));return g;}
- function pill(cx,cy,text,color){
-  ctx.save();ctx.font='800 12px \"Nunito Sans\",sans-serif';const w=ctx.measureText(text).width+22;
-  ctx.fillStyle=color;rr(cx-w/2,cy-11,w,22,11);ctx.fill();
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,cx,cy+0.5);ctx.restore();
-  return w;
- }
  function drawProfile(r,cx,cy,w,h,rot,alpha){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*Math.PI/180);ctx.globalAlpha=alpha==null?1:alpha;
   ctx.shadowColor='rgba(10,40,80,.35)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;
@@ -1868,16 +1886,16 @@ function gcPop(from){
   rr(-w/2,-h/2,w,36,14);ctx.fill();ctx.fillRect(-w/2,-h/2+22,w,14);
   ctx.fillStyle='#fff';ctx.font='800 13px \"Nunito Sans\",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
   ctx.fillText('HỒ SƠ ỨNG TUYỂN',-w/2+14,-h/2+18);
-  ctx.textAlign='right';ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
+  ctx.textAlign='right';
+  if(starImg.complete&&starImg.naturalWidth){ctx.fillText(String(r.rar),w/2-34,-h/2+18);
+   ctx.drawImage(starImg,w/2-31,-h/2+9,18,18*starImg.naturalHeight/starImg.naturalWidth);}
+  else ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
   drawAvatar(r.name,-w/2+16,-h/2+48,w-32,h*0.4,10);
   ctx.fillStyle=NAVY;ctx.font='800 26px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
   ctx.fillText(r.name,0,h/2-96);
   stars(0,h/2-68,r.rar,10);
-  const amT=TYPE[r.am]?TYPE[r.am][1]:'Đạn '+r.am,arT='Giáp '+ARM[r.ar][0];
-  ctx.font='800 12px \"Nunito Sans\",sans-serif';
-  const w1=ctx.measureText(amT).width+22,w2=ctx.measureText(arT).width+22,gap=8,tot=w1+w2+gap;
-  pill(-tot/2+w1/2,h/2-38,amT,AMH[r.am]||NAVY);
-  pill(tot/2-w2/2,h/2-38,arT,ARM[r.ar][1]);
+  typeDisc(-20,h/2-38,32,'atk',AMH[r.am]||NAVY);
+  typeDisc(20,h/2-38,32,'def',ARM[r.ar][1]);
   ctx.fillStyle='#5a7292';ctx.font='700 12.5px \"Nunito Sans\",sans-serif';
   ctx.fillText(r.slot+' · '+r.role,0,h/2-12);
   if(r.name===target.name){
@@ -2104,9 +2122,8 @@ function gcPop(from){
    ctx.fillStyle=NAVY;ctx.font='800 11px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
    ctx.fillText(r.name,x+cw/2,y+74,cw-6);
    stars(x+cw/2,y+90,r.rar,6);
-   ctx.font='800 9.5px \"Nunito Sans\",sans-serif';
-   ctx.fillStyle=AMH[r.am]||NAVY;ctx.fillText(TYPE[r.am]?TYPE[r.am][1]:'Đạn '+r.am,x+cw/2,y+106);
-   ctx.fillStyle=ARM[r.ar][1];ctx.fillText('Giáp '+ARM[r.ar][0],x+cw/2,y+119);
+   typeDisc(x+cw/2-14,y+111,21,'atk',AMH[r.am]||NAVY);
+   typeDisc(x+cw/2+14,y+111,21,'def',ARM[r.ar][1]);
    if(r.isNew&&newImg.complete&&newImg.naturalWidth)ctx.drawImage(newImg,x+3,y+3,36,16);
    ctx.restore();
   });

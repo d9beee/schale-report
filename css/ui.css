@@ -3318,7 +3318,11 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #s-boss #bf>button{flex:none;padding:0 16px!important}
 #bf>button:first-of-type{padding-left:22px!important}
 #bf>button:last-of-type{padding-right:22px!important}
-#rfil{flex:1 1 360px}
+#rfil{flex:1 1 360px;margin:0} /* .filters base margin-bottom:14px made the bar's margin box 60px tall; centred in .tools it sat 7px above the search box (Sensei 22/12) */
+/* search box sharing a toolbar row with a group-A bar: same 46px height, edges flush */
+#roster .tools{align-items:stretch}
+#roster .tools input,#tier .qrow input{height:46px;padding-top:0;padding-bottom:0}
+#fopen{min-height:46px}
 .gtabs .seg{flex:1 1 auto}
 @media (max-width:900px){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
@@ -3365,6 +3369,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #bf>button:first-of-type{padding-left:12px!important}
  #bf>button:last-of-type{padding-right:12px!important}
  #rfil{flex:1 1 100%}
+ #roster .tools input,#tier .qrow input{height:48px}
+ #fopen{min-height:48px}
 }
 @media (prefers-reduced-motion:reduce){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{transition:none!important}
