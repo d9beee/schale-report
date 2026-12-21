@@ -144,6 +144,10 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | `ba_gacha` | Ví mô phỏng 24.000 reset mỗi ngày, Pity/spark từng pickup, thống kê, đã thấy | popup Gacha (`gcPop`) |
 | (nhiệm vụ đã tích) | xem `tkGet` | Nhiệm vụ |
 
-## 6. Thư mục ảnh
+## 6. Font
+
+`fonts/` Nunito Sans variable tự host (font1): `nunito-sans-latin.woff2`, `nunito-sans-vietnamese.woff2` + bản `-italic`, giấy phép `OFL.txt`. Khai `@font-face` + token `--font` ở đầu `css/base.css`; preload subset vietnamese trong `index.html`. Chữ canvas gacha (`ctx.font` trong `js/app.js`) và Chart.js (`Chart.defaults.font`) cũng trỏ Nunito Sans.
+
+## 7. Thư mục ảnh
 
 `Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* (all files, incl. rp-st-*, rp-home, rp-star*, rp-tr-*, rp-recruitment, rp-x1, rp-x10) (icon thay emoji) · `gacha/` mặt hồ sơ theo sao + phong bì Schale · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.

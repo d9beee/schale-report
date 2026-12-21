@@ -1805,7 +1805,7 @@ function gcPop(from){
  function rainbow(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);
   ['#ff8fab','#ffc93c','#7ee787','#56ccf2','#a855f7'].forEach((c,i)=>g.addColorStop(i/4,c));return g;}
  function pill(cx,cy,text,color){
-  ctx.save();ctx.font='800 12px system-ui';const w=ctx.measureText(text).width+22;
+  ctx.save();ctx.font='800 12px \"Nunito Sans\",sans-serif';const w=ctx.measureText(text).width+22;
   ctx.fillStyle=color;rr(cx-w/2,cy-11,w,22,11);ctx.fill();
   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,cx,cy+0.5);ctx.restore();
   return w;
@@ -1818,24 +1818,24 @@ function gcPop(from){
   ctx.lineWidth=r.rar===3?4:1.5;rr(-w/2+2,-h/2+2,w-4,h-4,12);ctx.stroke();
   ctx.fillStyle=r.rar===3?rainbow(-w/2,w/2):RC[r.rar];
   rr(-w/2,-h/2,w,36,14);ctx.fill();ctx.fillRect(-w/2,-h/2+22,w,14);
-  ctx.fillStyle='#fff';ctx.font='800 13px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillStyle='#fff';ctx.font='800 13px \"Nunito Sans\",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
   ctx.fillText('HỒ SƠ ỨNG TUYỂN',-w/2+14,-h/2+18);
   ctx.textAlign='right';ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
   drawAvatar(r.name,-w/2+16,-h/2+48,w-32,h*0.4,10);
-  ctx.fillStyle=NAVY;ctx.font='800 26px system-ui';ctx.textAlign='center';
+  ctx.fillStyle=NAVY;ctx.font='800 26px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
   ctx.fillText(r.name,0,h/2-96);
   stars(0,h/2-68,r.rar,10);
   const amT='Đạn '+(TYPE[r.am]?TYPE[r.am][1]:r.am),arT='Giáp '+ARM[r.ar][0];
-  ctx.font='800 12px system-ui';
+  ctx.font='800 12px \"Nunito Sans\",sans-serif';
   const w1=ctx.measureText(amT).width+22,w2=ctx.measureText(arT).width+22,gap=8,tot=w1+w2+gap;
   pill(-tot/2+w1/2,h/2-38,amT,AMH[r.am]||NAVY);
   pill(tot/2-w2/2,h/2-38,arT,ARM[r.ar][1]);
-  ctx.fillStyle='#5a7292';ctx.font='700 12.5px system-ui';
+  ctx.fillStyle='#5a7292';ctx.font='700 12.5px \"Nunito Sans\",sans-serif';
   ctx.fillText(r.slot+' · '+r.role,0,h/2-12);
   if(r.name===target.name){
    ctx.save();ctx.translate(w/2-46,-h/2+62);ctx.rotate(0.22);
    ctx.fillStyle='#e8930c';rr(-42,-13,84,26,13);ctx.fill();
-   ctx.fillStyle='#fff';ctx.font='800 11px system-ui';ctx.textAlign='center';ctx.fillText('ĐANG TUYỂN',0,1);ctx.restore();
+   ctx.fillStyle='#fff';ctx.font='800 11px \"Nunito Sans\",sans-serif';ctx.textAlign='center';ctx.fillText('ĐANG TUYỂN',0,1);ctx.restore();
   }
   if(r.isNew&&newImg.complete&&newImg.naturalWidth){
    ctx.save();ctx.translate(-w/2+42,-h/2+62);ctx.rotate(-0.22);
@@ -1890,7 +1890,7 @@ function gcPop(from){
    ctx.save();rr(x,cutY,w,h-cutH,6);ctx.clip();ctx.fillStyle='#fdfefe';ctx.fillRect(x,cutY,w,h-cutH);img();ctx.restore();
    ctx.strokeStyle='rgba(23,54,93,.25)';ctx.lineWidth=1.5;rr(x,y,w,h,6);ctx.stroke();
    ctx.fillStyle=NAVY;rr(cx-78*scale,y+h-30*scale,156*scale,22*scale,11*scale);ctx.fill();
-   ctx.fillStyle='#fff';ctx.font='800 '+Math.round(11.5*scale)+'px system-ui';
+   ctx.fillStyle='#fff';ctx.font='800 '+Math.round(11.5*scale)+'px \"Nunito Sans\",sans-serif';
    ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.fillText(count>1?count+' hồ sơ ứng tuyển':'1 hồ sơ ứng tuyển',cx,y+h-18*scale);
   }
@@ -1953,7 +1953,7 @@ function gcPop(from){
     ctx.save();ctx.translate(x,y);ctx.rotate(t/1600+i);
     ctx.fillStyle=three?'rgba(94,234,212,.75)':'rgba(255,255,255,.7)';
     ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s,s);ctx.lineTo(-s,s);ctx.closePath();ctx.fill();ctx.restore();}
-   ctx.fillStyle=three?'#7c3a6e':NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillStyle=three?'#7c3a6e':NAVY;ctx.font='800 15px \"Nunito Sans\",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.fillText('ĐĂNG TIN TUYỂN DỤNG · NHẬN HỒ SƠ',W/2,34);
    return;
   }
@@ -1962,7 +1962,7 @@ function gcPop(from){
   ctx.fillStyle='rgba(255,255,255,.75)';
   [[70,74,52],[128,64,38],[338,58,46],[392,72,34],[52,492,44],[382,508,54]].forEach((c,i)=>{
    ctx.beginPath();ctx.ellipse(c[0]+Math.sin(t/2600+i)*7,c[1],c[2],c[2]*.34,0,0,6.29);ctx.fill();});
-  ctx.fillStyle=NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=NAVY;ctx.font='800 15px \"Nunito Sans\",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText('ĐĂNG TIN TUYỂN DỤNG · NHẬN HỒ SƠ',W/2,34);
  }
  function drawStack(t,rise){
@@ -2033,15 +2033,15 @@ function gcPop(from){
      ctx.fillRect(fx-cw/2,cy-ch/2,cw,ch);ctx.restore();}
    }
   }
-  ctx.fillStyle=NAVY;ctx.font='800 15px system-ui';ctx.textAlign='center';
+  ctx.fillStyle=NAVY;ctx.font='800 15px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
   ctx.fillText('Hồ sơ '+Math.min(idx+1,results.length)+'/'+results.length,W/2,66);
-  if(Math.abs(tilt)>3){ctx.font='700 13px system-ui';ctx.fillStyle='#33597f';
+  if(Math.abs(tilt)>3){ctx.font='700 13px \"Nunito Sans\",sans-serif';ctx.fillStyle='#33597f';
    ctx.fillText('Đang nghiêng '+Math.round(Math.abs(tilt)*2.2)+'° — buông tay để trả về',W/2,522);}
  }
  function drawSummary(){
-  ctx.fillStyle=NAVY;ctx.font='800 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=NAVY;ctx.font='800 24px \"Nunito Sans\",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText('Kết quả tuyển dụng',W/2,86);
-  ctx.font='700 14px system-ui';ctx.fillStyle='#33597f';
+  ctx.font='700 14px \"Nunito Sans\",sans-serif';ctx.fillStyle='#33597f';
   ctx.fillText(results.length+' hồ sơ · '+lastBatch3+' hồ sơ 3★',W/2,116);
   if(results.length===1){drawProfile(results[0],W/2,322,232,330,0,1);return;}
   const cols=5,cw=74,ch=126,gap=7,x0=(W-(cols*cw+(cols-1)*gap))/2,y0=138;
@@ -2053,10 +2053,10 @@ function gcPop(from){
    ctx.strokeStyle=r.rar===3?rainbow(x,x+cw):RC[r.rar];ctx.lineWidth=r.rar===3?3.5:1.6;
    rr(x,y,cw,ch,10);ctx.stroke();
    drawAvatar(r.name,x+6,y+6,cw-12,54,7);
-   ctx.fillStyle=NAVY;ctx.font='800 11px system-ui';ctx.textAlign='center';
+   ctx.fillStyle=NAVY;ctx.font='800 11px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
    ctx.fillText(r.name,x+cw/2,y+74,cw-6);
    stars(x+cw/2,y+90,r.rar,6);
-   ctx.font='800 9.5px system-ui';
+   ctx.font='800 9.5px \"Nunito Sans\",sans-serif';
    ctx.fillStyle=AMH[r.am]||NAVY;ctx.fillText('Đạn '+(TYPE[r.am]?TYPE[r.am][1]:r.am),x+cw/2,y+106);
    ctx.fillStyle=ARM[r.ar][1];ctx.fillText('Giáp '+ARM[r.ar][0],x+cw/2,y+119);
    if(r.isNew&&newImg.complete&&newImg.naturalWidth)ctx.drawImage(newImg,x+3,y+3,36,16);
@@ -2076,11 +2076,11 @@ function gcPop(from){
   bg(t);
   if(stage==='idle'){
    drawEnvelope(W/2,300+(calm?0:Math.sin(t/700)*6),1,1,10,false,0);
-   ctx.fillStyle=NAVY;ctx.font='800 16px system-ui';ctx.textAlign='center';
+   ctx.fillStyle=NAVY;ctx.font='800 16px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
    ctx.fillText('Chọn x1 hoặc x10 để nhận phong bì hồ sơ',W/2,522);
   }else if(stage==='cut'){
    drawEnvelope(W/2,300,1,1,results.length,true,0);
-   ctx.fillStyle=NAVY;ctx.font='800 16px system-ui';ctx.textAlign='center';
+   ctx.fillStyle=NAVY;ctx.font='800 16px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
    ctx.fillText(cut===0?'Kéo ngang dưới nắp phong bì để cắt':'Đã cắt '+Math.round(cut*100)+'% — kéo tiếp nào',W/2,522);
   }else if(stage==='open'){
    /* gacha12: strip flies off, stack rises out of the pouch mouth, pouch body
@@ -4311,7 +4311,7 @@ const ds=[[3,'UE 3★','#f5b52e'],[2,'UE 2★','#1597f0'],[1,'UE 1★','#21b37f'
 // It watches <html data-theme>, so the theme button needs no extra code.
 // Chart.js (~200 KB, the only chart on the site) is loaded ONLY when this chart comes near the screen: before, a blocking <script>
 // in <head> held back the first paint of every page. Dia's CDN first, jsDelivr when opened elsewhere (GitHub Pages).
-function drawDist(){const chTx=()=>dark()?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();
+function drawDist(){const chTx=()=>dark()?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();Chart.defaults.font.family="'Nunito Sans',sans-serif";
 const chart=new Chart(document.getElementById('dist'),{type:'bar',
  data:{labels:groups.map((g,i)=>['SS+','SS','S','A','B–C'][i]+` (${g.length})`),datasets:ds},
  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:{duration:750,easing:'easeOutQuart',delay:c=>c.datasetIndex*90,x:{from:0}}, /* opt7: bars grow left to right */
