@@ -3330,7 +3330,10 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #tier #ttabs>button:first-of-type{padding-left:12px!important}
  #tier #ttabs>button:last-of-type{padding-right:12px!important}
  #bf{flex:1 1 100%}
- #bf>button{flex:1 1 0;padding:0 6px!important}
+ /* selector must match the desktop #s-boss scope above: with plain #bf>button
+    the desktop flex:none won, segments kept content width inside the stretched
+    bar and the last segment's slanted edge showed unclipped (Sensei 21/12) */
+ #s-boss #bf>button{flex:1 1 0;padding:0 6px!important}
  #bf>button:first-of-type{padding-left:12px!important}
  #bf>button:last-of-type{padding-right:12px!important}
  #rfil{flex:1 1 100%}
@@ -3430,4 +3433,31 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 }
 @media (prefers-reduced-motion:reduce){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{transition:none!important}
+}
+
+/* ===== uxg2: boss strip caption + usage sheet armor + lobby bubble discipline (21/12/2026).
+   The 18-icon strip #bsel keeps its size; one caption line under it names the chosen /
+   hovered / focused boss with armor chip, terrain, battle time and kind, so the row
+   reads without tapping each icon (phone: icons still wrap and show all, caption wraps).
+   Usage sheet buttons carry the real armor disc (.ar) next to the name. Lobby tiles:
+   bubbles only for real work/deadlines — static counts fold into the tile line. */
+#teams.bx .bsel-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:36px;
+ padding:4px 12px;border-radius:var(--r-md);background:var(--btn-bg);color:var(--ink);font-size:var(--fs-sm)}
+#teams.bx .bsel-cap b{font-size:var(--fs-md);font-weight:800}
+#teams.bx .bsel-cap .ar::before{width:20px;height:20px}
+.ubgrid button{display:flex;align-items:center;justify-content:center;gap:8px}
+.ubgrid button .ubar::before{width:20px;height:20px}
+@media (min-width:901px){
+ /* caption line + gap come out of the page height so desktop boss stays one screen */
+ #teams.bx .bpage.cur{max-height:calc(100dvh - var(--tb,64px) - 258px)}
+}
+@media (prefers-reduced-motion:reduce){
+ #teams.bx .bsel button{transition:none}
+}
+@media (max-width:900px){
+ /* one caption line on phone (~36px); long names / root font 20 wrap instead of cutting */
+ #teams.bx .bsel-cap{gap:4px 5px;padding:4px 6px;font-size:var(--fs-xs)}
+ #teams.bx .bsel-cap b{font-size:var(--fs-sm)}
+ #teams.bx .bsel-cap .ar::before{width:18px;height:18px}
+ #teams.bx .bsel-cap .bxmeta{padding:0;background:none}
 }

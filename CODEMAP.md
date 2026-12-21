@@ -69,6 +69,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Cửa sổ Cài đặt sidebar/danh sách + Bản quyền & nguồn | `===== SETTINGS window (set5)` trong `css/ui.css` |
 | Rank vừa một hàng + chọn boss sheet (điện thoại) | `===== mob2:` (cuối `css/ui.css`) |
 | Kỷ luật CTA/trạng thái (focus nút Thông tin JFD + popup roster, vùng bấm 44px điện thoại) | `===== uxg1:` (cuối `css/ui.css`) |
+| Dòng chú thích dải icon boss + đĩa giáp sheet usage + bong bóng sảnh chỉ việc thật | `===== uxg2:` (cuối `css/ui.css`); `bxCap`/`bxLab`/`bxMode` + render `#ubgrid` + tile `tPvp`/`tStu` trong `js/app.js`, `#bselCap` trong `index.html` |
 | Thanh tab game nhóm A (liền mạch hai đầu thẳng đứng, vách trong nghiêng, chọn sáng navy/vàng tối trắng/navy, bo 14 bốn góc, điện thoại hiện hết mục lưới đoạn; nhãn bọc `span.tlab`) | `===== tab1` (cuối `css/ui.css`); chấm đỏ/aria-label Nhiệm vụ trong `renderTasks`, template boss/giáp/tuần/Người mới trong `js/app.js` |
 | Thanh tab gọn nhóm B (`.settabs/.inv-tabs/.inv-chips/.uepick/.sk-seg/.bxseg` 40/44 bo10 navy/vàng) + màu-chỉ chọn navy/vàng | `===== tab2` (cuối `css/ui.css`); nhãn `span.tlab` trong `index.html` (settabs) + template Kế hoạch/UE/skill/boss trong `js/app.js` |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |

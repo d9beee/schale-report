@@ -552,7 +552,10 @@ function uRender(){const uv=document.getElementById('uview');
  ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}"><span class="tlab">${k==='all'?'Tất cả các boss':k}</span></button>`).join('');
  /* mob2: phone row label + boss sheet grid mirror the same choice */
  document.getElementById('ubossCur').textContent=UM.boss==='all'?'Tất cả các boss':UM.boss;
- document.getElementById('ubgrid').innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" aria-pressed="${UM.boss===k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
+ document.getElementById('ubgrid').innerHTML=['all',...bosses].map(k=>{const B=k==='all'?null:BOSSES3.find(x=>keyOf(x)===k||x.n===k||x.n===({Gebura:'Geburah',Drumbarka:'Drum Crab'})[k]);
+  const arm=B?B.a.map(a=>`<span class="ar ${AR[a][0]} ubar" aria-hidden="true"></span>`).join(''):'';
+  const lab=k==='all'?'Tất cả các boss':k+(B?', '+B.a.map(a=>AR[a][1]).join(' + '):'');
+  return `<button type="button" data-b="${k}" aria-pressed="${UM.boss===k}" aria-label="${lab}" class="${UM.boss===k?'on':''}">${arm}<span>${k==='all'?'Tất cả các boss':k}</span></button>`;}).join('');
  let groups=[];
  if(UM.boss==='all'){ua.hidden=true;
   const by=UBANDS.map(()=>[]);
@@ -1193,17 +1196,29 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bxzr]');if(!t)return;const pm=t.closest('.bxpm');const im=pm&&pm.querySelector('img.bxzm');if(im&&im._bxzReset)im._bxzReset();});
 
 // ---- one boss per page: tabs + icon strip + prev / next
+const bxMode=b=>b.v?'FRR':'TA · GA';
+const bxLab=b=>`${b.n}, ${b.a.map(a=>AR[a][1]).join(' + ')}, ${b.t}, ${b.time}, ${bxMode(b)}`;
+/* uxg2: one caption line under the icon strip so the row reads without tapping each icon;
+   hover/focus previews that boss, leaving returns to the chosen one */
+function bxCap(k){const b=BOSSES3.find(x=>keyOf(x)===k),el=document.getElementById('bselCap');if(!b||!el)return;
+ el.innerHTML=`<b>${b.n}</b>`+b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1].replace('Giáp ','')}</span>`).join('')
+  +`<span class="bxmeta">${b.t}</span><span class="bxmeta">${b.time} · ${bxMode(b)}</span>`;}
 function renderSel(){const s=document.getElementById('bsel');s.innerHTML=visible().map(b=>{const k=keyOf(b);
-  return `<button type="button" data-k="${k}" style="--c:${AR[b.a[0]][4]}" class="${k===CUR?'on':''}" title="${bxQ(b.n)}" aria-label="${bxQ(b.n)}"${k===CUR?' aria-current="true"':''}>${bossImg(k,'Icon','bsi')}</button>`;}).join('');
+  return `<button type="button" data-k="${k}" style="--c:${AR[b.a[0]][4]}" class="${k===CUR?'on':''}" title="${bxQ(b.n)}" aria-label="${bxQ(bxLab(b))}"${k===CUR?' aria-current="true"':''}>${bossImg(k,'Icon','bsi')}</button>`;}).join('');
  // keep the chosen icon in view by scrolling the strip only (scrollIntoView would also scroll the page)
  const on=s.querySelector('.on');if(on)s.scrollLeft=on.offsetLeft-(s.clientWidth-on.offsetWidth)/2;}
 function showBoss(k,flash){if(!BOSSES3.some(b=>keyOf(b)===k))return;CUR=k;
  if(!visible().some(b=>keyOf(b)===k)){BF='all';document.querySelectorAll('#bf button').forEach(x=>x.classList.toggle('on',x.dataset.a==='all'));}
  document.querySelectorAll('#bosses .bpage').forEach(p=>p.classList.toggle('cur',p.dataset.key===k));
- renderSel();const v=visible(),i=v.findIndex(b=>keyOf(b)===k);
+ renderSel();bxCap(k);const v=visible(),i=v.findIndex(b=>keyOf(b)===k);
  document.getElementById('bcnt').textContent=`${i+1} / ${v.length}`;
  if(flash){const p=document.querySelector(`#bosses .bpage[data-key="${k}"]`);if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),2600);}}}
 document.getElementById('bsel').addEventListener('click',e=>{const t=e.target.closest('button');if(t)showBoss(t.dataset.k);});
+{const bs=document.getElementById('bsel');
+ const prev=e=>{const t=e.target.closest('button');if(t)bxCap(t.dataset.k);};
+ bs.addEventListener('mouseover',prev);bs.addEventListener('focusin',prev);
+ bs.addEventListener('mouseleave',()=>bxCap(CUR));
+ bs.addEventListener('focusout',e=>{if(!bs.contains(e.relatedTarget))bxCap(CUR);});}
 const step=d=>{const v=visible(),i=v.findIndex(b=>keyOf(b)===CUR);showBoss(keyOf(v[(i+d+v.length)%v.length]));};
 document.getElementById('bprev').addEventListener('click',()=>step(-1));
 document.getElementById('bnext').addEventListener('click',()=>step(1));
@@ -4698,7 +4713,7 @@ function fillShell(){const now=new Date();
  const dl=RAIDS.filter(x=>x[1]).map(x=>days(x[0].E-now)),sb=(id,v,t)=>{const e=T(id);if(e){e.textContent=v;e.title=t||'';}};
  sb('dTA',dl.length?Math.min(...dl):'',dl.length?`Raid đang mở, còn ${Math.min(...dl)} ngày`:'');
  sb('dBan',bl?days(cb.E-now):'',bl?`Banner đang mở, còn ${days(cb.E-now)} ngày`:'');
- const p=T('tPvp');pic(p,porImg('Shiroko*Terror',''));p.querySelector('.ttag').textContent=`Season ${PVS.n}`;
+ const p=T('tPvp');pic(p,porImg('Shiroko*Terror',''));p.querySelector('small').textContent=`Season ${PVS.n} · đồng hồ, meta, đội`;
  pic(T('tStu'),`<img class="" src="Portrait_Full/${avFile(lbStu)}.webp" alt="" loading="lazy" onerror="lbStuErr(this)">`);
  const u=T('tUe'),f=planFor(Math.max(0,+eliIn.value||0)).rows.find(x=>x.st==='ok');pic(u,porImg('Seia',''));
  u.querySelector('.ttag').textContent=f?`Tiếp: ${f.n} UE ${f.t}★`:'';
@@ -5736,7 +5751,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // lobby HUD hide: collapse the tiles to look at the Live2D student full width; any other screen brings the HUD back
 // (Học sinh tile live line: roster size + how many SS+/SS still have no UE, from the same data as the tier list)
 (function(){const t=document.getElementById('tStu');if(!t)return;const n=[SSP,SS,S,A,BC].reduce((a,g)=>a+g.length,0),no=[...SSP,...SS].filter(x=>!x[1]).length;
- t.querySelector('.ttag').textContent=`${n} học sinh`;t.querySelector('small').textContent=`17/17 SS+ · ${no} SS+/SS chưa mở UE`;})();
+ t.querySelector('small').textContent=`${n} em · ${no} SS+/SS chưa mở UE`;})();
 (function(){const b=document.getElementById('hudTg');if(!b)return;
  const set=off=>{document.body.classList.toggle('hud-off',off);b.textContent=off?'‹':'›';
   b.setAttribute('aria-label',off?'Hiện lại các ô chức năng':'Ẩn các ô chức năng để ngắm học sinh');dispatchEvent(new Event('resize'));};
