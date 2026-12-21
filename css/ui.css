@@ -3204,3 +3204,54 @@ html[data-theme=dark] #fpop .ffoot .fclr{box-shadow:none}
 @media (prefers-reduced-motion:reduce){
  #fpop .apb{transition:none}
 }
+
+/* ===== mob2 (21/12/2026): phone rank row fits, boss picker becomes one row + sheet.
+   Sensei: the rank trough still needed a sideways swipe, and the usage boss trough wrapped
+   into one big slanted block with ragged rows. Desktop keeps both troughs untouched.
+   Phone (<=900px): the six ranks share the full row (Tất cả / B–C a little wider);
+   the boss trough is replaced by a "Boss đang xem" row whose Đổi boss button opens the
+   #ubpop bottom sheet (2-column equal grid, chosen = --btn-on like every chosen tab). */
+.ubossrow{display:none}
+#ubpop .apb{background:rgba(248,251,255,.94)} /* near-opaque like #fpop: WebKit blur is weaker */
+html[data-theme=dark] #ubpop .apb{background:rgba(22,24,46,.96)}
+#ubpop .aph{--c:var(--sky)}
+#ubpop .ubpopic{display:grid;place-items:center;background:rgba(30,52,86,.08)}
+html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
+#ubpop .ubpopic img{width:38px;height:38px;object-fit:contain}
+.ubgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ubgrid button{min-height:48px;height:100%;padding:8px 6px;border-radius:var(--r-pill);
+ font:inherit;font-size:var(--fs-md);font-weight:800;line-height:1.15;color:var(--btn-ink);
+ background:var(--btn-bg);border:1px solid var(--btn-bd);cursor:pointer}
+.ubgrid button.on{background:var(--btn-on);border-color:var(--btn-on);color:#fff;box-shadow:0 2px 6px rgba(15,40,70,.22)}
+.ubgrid button:active{transform:scale(.96)}
+#ubossBtn:focus-visible,#ubpop button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html:has(#ubpop:not([hidden])),body:has(#ubpop:not([hidden])){overflow:hidden}
+body:has(#ubpop:not([hidden])){overscroll-behavior:none}
+@media (max-width:900px){
+ /* rank: all six on one row, no sideways swipe. Selectors carry #tier because the track
+    block's :is() holds #s-new .nw-tabs, making its flex:none/padding (1,1,1); data-t
+    because mot1 inserts .mot-slab as the track's first child, so :first-child misses. */
+ #ttabs{flex:1 1 100%;overflow:visible}
+ #tier #ttabs button{flex:1 1 0;min-width:0;padding:0 2px!important}
+ #tier #ttabs button[data-t="all"]{flex-grow:1.35}
+ #tier #ttabs button[data-t="4"]{flex-grow:1.1}
+ /* boss: wrapped trough out, one labelled row in */
+ #uboss{display:none!important}
+ /* right padding 20px, not 6: the -12deg button's top corner juts ~5px past its layout
+    box, so 20px leaves ~15px visible to the row edge, matching the 16px text inset left
+    (Sensei caught the button hugging the edge, 21/12). */
+ .ubossrow{display:flex;align-items:center;gap:10px;flex:1 1 100%;margin-inline:10px;
+  padding:6px 20px 6px 16px;border-radius:var(--r-md);background:rgba(110,125,150,.16)}
+ html[data-theme=dark] .ubossrow{background:rgba(255,255,255,.08)}
+ .ubossrow[hidden]{display:none!important}
+ .ubosslab{flex:1 1 auto;min-width:0}
+ .ubosslab small{display:block;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+ .ubosslab b{display:block;font-size:var(--fs-lg);font-weight:800;font-style:italic;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #ubossBtn{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:6px;
+  transform:skewX(var(--skw));background:var(--btn-on);color:#fff;
+  font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer;
+  box-shadow:0 2px 6px rgba(15,40,70,.22)}
+ #ubossBtn:active{transform:skewX(var(--skw)) scale(.96)}
+}

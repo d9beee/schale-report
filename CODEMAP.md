@@ -22,7 +22,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | PvP | `id="s-pvp"` | |
 | Kế hoạch UE | `id="s-ue"` | |
 | Nhiệm vụ | `id="s-task"` | |
-| Học sinh (Tier list) + footer | `id="s-stu"` | nút Lọc `id="fopen"` + chip `id="fchips"`, tab `id="ttabs"`, footer (hàng avatar SS+ do JS gắn); popup lọc `id="fpop"` (5 nhóm `id="sfil"` trong đó, cuối `<body>` cạnh `#setPop`). Credits & Nguồn ở Cài đặt (set5) |
+| Học sinh (Tier list) + footer | `id="s-stu"` | nút Lọc `id="fopen"` + chip `id="fchips"`, tab rank `id="ttabs"` (điện thoại 6 bậc vừa một hàng, mob2), hàng chọn boss điện thoại `id="ubossRow"` + sheet `id="ubpop"` (lưới `id="ubgrid"`, cuối `<body>` cạnh `#fpop`; máy tính giữ rãnh `id="uboss"`), footer (hàng avatar SS+ do JS gắn); popup lọc `id="fpop"` (5 nhóm `id="sfil"` trong đó, cuối `<body>` cạnh `#setPop`). Credits & Nguồn ở Cài đặt (set5) |
 | Roster của tôi | `id="s-roster"` | |
 | Cơ chế boss · Thẻ EX | `id="s-boss"` | Thẻ EX = `id="order"` |
 | Joint Firing Drill | `id="s-jfd"` | |
@@ -67,6 +67,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Motion máy tính (mảng trượt tab, hover/sheen) | `===== mot1: desktop motion` (cuối `css/ui.css` + cuối `js/app.js`) |
 | Popup lọc Học sinh (nút Lọc, chip, lưới viên) | `===== fil14:` (cuối `css/ui.css`) |
 | Cửa sổ Cài đặt sidebar/danh sách + Bản quyền & nguồn | `===== SETTINGS window (set5)` trong `css/ui.css` |
+| Rank vừa một hàng + chọn boss sheet (điện thoại) | `===== mob2:` (cuối `css/ui.css`) |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
 | Sảnh điện thoại (dải ngang + ô nhỏ) | `===== LOBBY · PHONE BENTO` |

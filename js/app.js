@@ -550,6 +550,9 @@ function uRender(){const uv=document.getElementById('uview');
  const ub=document.getElementById('uboss'),ua=document.getElementById('uarm');
  const bosses=Object.keys(UBS).sort((a,b)=>UBS[b].d<UBS[a].d?-1:1);
  ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
+ /* mob2: phone row label + boss sheet grid mirror the same choice */
+ document.getElementById('ubossCur').textContent=UM.boss==='all'?'Tất cả các boss':UM.boss;
+ document.getElementById('ubgrid').innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" aria-pressed="${UM.boss===k}" class="${UM.boss===k?'on':''}">${k==='all'?'Tất cả các boss':k}</button>`).join('');
  let groups=[];
  if(UM.boss==='all'){ua.hidden=true;
   const by=UBANDS.map(()=>[]);
@@ -586,6 +589,7 @@ function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  document.querySelectorAll('#stumode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
  document.getElementById('uview').hidden=!u;
  document.getElementById('uboss').hidden=!u;
+ document.getElementById('ubossRow').hidden=!u;
  document.getElementById('unote').hidden=!u;
  if(!u)document.getElementById('uarm').hidden=true;
  document.getElementById('tierH').textContent=u?'Roster của bạn theo mức sử dụng raid':'Tier list roster của bạn';
@@ -593,7 +597,21 @@ function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  if(u)uRender();
  applyFilter();}
 document.getElementById('stumode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStuMode(b.dataset.m);});
-document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.boss=b.dataset.b;UM.arm='all';uRender();applyFilter();});
+const uPickBoss=k=>{UM.boss=k;UM.arm='all';uRender();applyFilter();};
+document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.closest('button');if(b)uPickBoss(b.dataset.b);});
+/* mob2: phone boss sheet, same open/close pattern as the fil14 filter popup */
+{const pop=document.getElementById('ubpop'),btn=document.getElementById('ubossBtn');let ubT=0;
+ const openUb=o=>{btn.setAttribute('aria-expanded',o);clearTimeout(ubT);
+  if(o){pop.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{pop.classList.add('in');
+   document.getElementById('ubpopX').focus({preventScroll:true});}));}
+  else{pop.classList.remove('in');btn.focus({preventScroll:true});
+   ubT=setTimeout(()=>{pop.hidden=true},matchMedia('(prefers-reduced-motion: reduce)').matches?0:240);}};
+ btn.addEventListener('click',()=>openUb(!pop.classList.contains('in')));
+ document.getElementById('ubpopX').addEventListener('click',()=>openUb(false));
+ pop.addEventListener('click',e=>{if(e.target===pop)openUb(false);});
+ document.getElementById('ubgrid').addEventListener('click',e=>{const b=e.target.closest('button');
+  if(b){uPickBoss(b.dataset.b);openUb(false);}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)openUb(false);});}
 document.getElementById('uarm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.arm=b.dataset.a;uRender();applyFilter();});
 /* use5: restore the saved mode only after the whole script has been evaluated — setStuMode calls
    applyFilter, which reads FSEL (const, declared much later in this file); calling it here during
@@ -4640,7 +4658,7 @@ function route(){const h=decHash(location.hash.slice(1))||'home';let el=document
 // a frame's source note details.qh): that one closes first. One selector check, not a getComputedStyle scan of the whole page
 addEventListener('keydown',e=>{if(e.key!=='Escape'||!curScr||curScr.id==='home')return;
  const qh=curScr.querySelector('details.qh[open]');if(qh){qh.open=false;qh.querySelector('summary').focus({preventScroll:true});return;}
- const pop=document.querySelector('#gm.on,#hpop.on,#apop:not([hidden]),#fpop:not([hidden]),#setPop:not([hidden])');
+ const pop=document.querySelector('#gm.on,#hpop.on,#apop:not([hidden]),#fpop:not([hidden]),#setPop:not([hidden]),#ubpop:not([hidden])');
  if(!pop)location.hash='#home';},true);
 addEventListener('hashchange',route);
 document.getElementById('tbBack').addEventListener('click',()=>{location.hash='#home';});
