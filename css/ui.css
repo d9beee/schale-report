@@ -91,7 +91,7 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
 .fcast img{width:34px;height:34px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--paper);box-shadow:0 2px 6px rgba(21,80,140,.15)}
 
 /* ===== PLANA DARK THEME ===== */
-html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff;--sky-ink:#b6a8ff;--ph:#8e94b8;--focus:#cfc8ff}
+html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--tab-on-bg:#f4f6ff;--tab-on-ink:#1e2b3e;--tab-on-accent:#1e2b3e;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff;--sky-ink:#b6a8ff;--ph:#8e94b8;--focus:#cfc8ff}
 html[data-theme=dark] body{background-image:linear-gradient(rgba(139,124,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,124,246,.06) 1px,transparent 1px)}
 html[data-theme=dark] .lede,html[data-theme=dark] .lede strong{color:var(--ink)}
 html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.armor,.lc,.bcard,.gbox,.step .dot){background:var(--paper);color:var(--ink)}
@@ -218,7 +218,7 @@ html[data-theme=dark] .scard .us .no{color:#fff}
 .gbox .gr{display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#f3f7fc,#fff 30%)}
 .gtabs{display:flex;align-items:flex-end;gap:4px;padding:12px 12px 0;border-bottom:3px solid var(--navy)}
 .gtabs button{font:inherit;font-size:0.84375rem;font-weight:800;font-style:italic;border:0;padding:8px 18px;background:#dfe8f2;color:var(--navy);cursor:pointer}
-.gtabs button.on{background:var(--navy);color:#fff}
+.gtabs button.on{background:var(--tab-on-bg);color:var(--tab-on-ink)}
 .gtabs #gmx{margin:0 0 6px auto;align-self:center;border-radius:50%;width:36px;height:36px;padding:0;font-style:normal}
 .gpane{overflow:auto;padding:14px 20px 18px;flex:1;min-height:0}
 .gbox[data-t=info] .gp-grow,.gbox[data-t=info] .gsrc,.gbox[data-t=grow] .gp-info{display:none}
@@ -292,7 +292,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 @media (max-width:900px){.cast .dlg{left:12px;right:30%;bottom:10px;padding:16px 12px 10px}.dlg p{font-size:var(--fs-sm);min-height:0}}
 /* ===== BA DESIGN LANGUAGE (60-30-10, skewed tabs, ? help, lobby HUD hide) ===== */
 /* 30% navy structure, 10% accents: cyan = secondary actions, lemon yellow only for the main CTA (.go: "go there / enter") */
-:root{--navy:#1e2b3e;--ylw:#fde100;--ylw2:#d4bc00;--cy:#00aeef;--skw:-12deg}
+:root{--navy:#1e2b3e;--ylw:#fde100;--ylw2:#d4bc00;--cy:#00aeef;--skw:-12deg;--tab-on-bg:var(--navy);--tab-on-ink:#ffd84a;--tab-on-accent:#ffd84a} /* tab3: chosen tab light navy/yellow, dark white/navy (Sensei 21/12: navy chosen sank into dark panel) */
 .go{background:var(--ylw)!important;color:var(--navy)!important;border:0!important;font-weight:800!important;box-shadow:inset 0 -3px 0 var(--ylw2)!important}
 .tile .ttag,.gid .pin{background:var(--cy);color:#fff}
 .bpick{background:var(--sky-soft)}
@@ -1202,7 +1202,7 @@ html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:no
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
 /* chosen state: standalone filter pills (tab bars group A/B have their own blocks at end of file) */
 :is(.filters button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))).on{
- background:var(--navy)!important;color:#ffd84a!important;border-color:var(--navy)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;border-color:var(--tab-on-bg)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
 /* a main button that can't be used yet (Roster "Lưu" before any edit): greyed, no press effect */
 .go:disabled{filter:grayscale(1);opacity:.5;cursor:default}
 /* ===== ROSTER screen: one glass row per student (name · owned · stars · UE · level · 4 skills); phone = 2 lines ===== */
@@ -1582,8 +1582,8 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  border-left:4px solid transparent;padding:var(--s3) var(--s4);cursor:pointer}
 .clog-ls button b{display:block;font-size:var(--fs-lg);font-weight:800}
 .clog-ls button small{font-size:var(--fs-sm);color:var(--muted)}
-.clog-ls button.on{background:var(--navy);color:#ffd84a;border-left-color:#ffd84a}
-.clog-ls button.on small{color:rgba(255,216,74,.75)}
+.clog-ls button.on{background:var(--tab-on-bg);color:var(--tab-on-ink);border-left-color:var(--tab-on-accent)}
+.clog-ls button.on small{color:inherit;opacity:.75}
 .clog-tx{overflow:auto;padding:var(--s4) var(--s5);overscroll-behavior:contain}
 .clog-tx h3{margin:0 0 var(--s3);font-size:var(--fs-xl);font-style:italic;color:var(--ink)}
 .clog-tx ul{margin:0;padding-left:20px}
@@ -1594,7 +1594,7 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  .clog-bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .clog-ls{display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
  .clog-ls button{flex:none;width:auto;min-height:44px;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) var(--s4)}
- .clog-ls button.on{border-bottom-color:#ffd84a}
+ .clog-ls button.on{border-bottom-color:var(--tab-on-accent)}
  .clog-tx{padding:var(--s4)}
 }
 @media (prefers-reduced-motion: reduce){.rpn.new img{animation:none}}
@@ -2666,7 +2666,9 @@ html[data-theme=dark] #setPop .setside{background:rgba(255,255,255,.05);border-r
  font-size:var(--fs-md);font-weight:700;line-height:1.3}
 #setPop .setitem:hover{background:rgba(30,43,62,.08)}
 html[data-theme=dark] #setPop .setitem:hover{background:rgba(255,255,255,.08)}
-#setPop .setnav .setitem.on,#setPop .setnav .setitem.on:hover{background:var(--navy);color:#ffd84a}
+#setPop .setnav .setitem.on,#setPop .setnav .setitem.on:hover{background:var(--tab-on-bg);color:var(--tab-on-ink)}
+html[data-theme=dark] #setPop .setitem.on .setic.gear{background:#eef2f7}
+html[data-theme=dark] #setPop .setitem.on .setic.gear img{filter:brightness(0)}
 #setPop .setic{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center}
 #setPop .setic img{width:22px;height:22px;object-fit:contain}
 #setPop .setic.gear{background:#eef2f7}
@@ -2808,7 +2810,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 #apop .gc-tgt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 6px;
  border:1px solid var(--line);border-radius:var(--r-pill);background:var(--btn-bg);color:var(--ink);
  font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
-#apop .gc-tgt[aria-pressed="true"]{background:var(--navy);color:#ffd84a;border-color:transparent}
+#apop .gc-tgt[aria-pressed="true"]{background:var(--tab-on-bg);color:var(--tab-on-ink);border-color:transparent}
 /* gacha3: target avatar fills the pill (av-s is 22px with a -6px margin for inline chips) */
 #apop .gc-tgt .av-s{width:32px;height:32px;margin:0;flex:none;object-fit:cover;
  border-radius:50%;background:var(--sky-soft);box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
@@ -3166,7 +3168,7 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 .ubgrid button{min-height:48px;height:100%;padding:8px 6px;border-radius:var(--r-pill);
  font:inherit;font-size:var(--fs-md);font-weight:800;line-height:1.15;color:var(--btn-ink);
  background:var(--btn-bg);border:1px solid var(--btn-bd);cursor:pointer}
-.ubgrid button.on{background:var(--navy);border-color:var(--navy);color:#ffd84a;box-shadow:0 2px 6px rgba(15,40,70,.22)}
+.ubgrid button.on{background:var(--tab-on-bg);border-color:var(--tab-on-bg);color:var(--tab-on-ink);box-shadow:0 2px 6px rgba(15,40,70,.22)}
 .ubgrid button:active{transform:scale(.96)}
 #ubossBtn:focus-visible,#ubpop button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 html:has(#ubpop:not([hidden])),body:has(#ubpop:not([hidden])){overflow:hidden}
@@ -3194,7 +3196,7 @@ body:has(#ubpop:not([hidden])){overscroll-behavior:none}
  .ubosslab b{display:block;font-size:var(--fs-lg);font-weight:800;font-style:italic;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #ubossBtn{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:6px;
-  transform:skewX(var(--skw));background:var(--navy);color:#ffd84a;
+  transform:skewX(var(--skw));background:var(--tab-on-bg);color:var(--tab-on-ink);
   font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer;
   box-shadow:0 2px 6px rgba(15,40,70,.22)}
  #ubossBtn:active{transform:skewX(var(--skw)) scale(.96)}
@@ -3209,8 +3211,8 @@ body:has(#ubpop:not([hidden])){overscroll-behavior:none}
    Sensei approved the Nhiệm vụ sample (uxg1) and widened it: ONE continuous
    bar, outer ends vertical, only the dividers slant -12deg, segments tile
    edge to edge filling the bar height (46px desktop / 48px phone), all four
-   corners round 14px at the segment edge, chosen = navy + yellow text,
-   resting = white/ink (dark #23263f, chosen keeps navy/yellow + gold rim),
+   corners round 14px at the segment edge, chosen = navy + yellow text (dark: white #f4f6ff + navy text, tab3 —
+   navy chosen sank into the dark panel), resting = white/ink (dark #23263f),
    labels upright via counter-skew span.tlab, background cross-fades (the
    mot1 sliding slab is gone for these rows; pane stagger stays in app.js).
    Phone law (Sensei 21/12 15:14): show EVERY item, no sideways swipe hiding
@@ -3241,7 +3243,7 @@ body:has(#ubpop:not([hidden])){overscroll-behavior:none}
  transform:skewX(12deg);text-align:center}
 #uboss>button .tlab{white-space:normal}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
- background:var(--navy)!important;color:#ffd84a!important}
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:focus-visible{
  outline:2px solid var(--focus);outline-offset:-3px;z-index:2}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:focus-visible .tlab{
@@ -3257,8 +3259,8 @@ html[data-theme=dark] :is(.pvtabs,#s-new .nw-tabs)>button{
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{
  border-left-color:rgba(255,255,255,.16)!important}
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
- background:var(--navy)!important;color:#ffd84a!important;
- box-shadow:inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;
+ box-shadow:inset 0 1px 0 rgba(30,43,62,.22),inset 0 -1px 0 rgba(30,43,62,.16)!important}
 @media (hover:hover) and (pointer:fine){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:not(.on):hover{background:#eef4fb!important}
  html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:not(.on):hover{background:#2b2e4d!important}
@@ -3341,8 +3343,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
    Same game-bar geometry as tab1 group A, one size down: continuous bar, outer
    ends vertical, only inner dividers slant -12deg, segments tile edge to edge
    filling the bar (40px desktop / 44px phone), all four corners round 10px at
-   the segment edge, chosen = navy + yellow text, resting = white/ink (dark
-   #23263f, chosen keeps navy/yellow + gold rim), labels upright via span.tlab,
+   the segment edge, chosen = navy + yellow text (dark: white + navy, tab3),
+   resting = white/ink (dark #23263f), labels upright via span.tlab,
    background cross-fades (mot1 slab retired everywhere). Phone law: every item
    visible, no sideways swipe. Colour-only rows (boss sheet grid, Đổi boss,
    settings sidebar, gacha target, changelog list) keep their shape and only
@@ -3366,7 +3368,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:skewX(12deg);text-align:center}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:is(.on,[aria-pressed="true"]){
- background:var(--navy)!important;color:#ffd84a!important}
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:focus-visible{
  outline:2px solid var(--focus);outline-offset:-3px;z-index:2}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:focus-visible .tlab{
@@ -3381,8 +3383,8 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{
  border-left-color:rgba(255,255,255,.16)!important}
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:is(.on,[aria-pressed="true"]){
- background:var(--navy)!important;color:#ffd84a!important;
- box-shadow:inset 0 1px 0 rgba(255,216,74,.55),inset 0 -1px 0 rgba(255,216,74,.35)!important}
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;
+ box-shadow:inset 0 1px 0 rgba(30,43,62,.22),inset 0 -1px 0 rgba(30,43,62,.16)!important}
 @media (hover:hover) and (pointer:fine){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:not(.on):not([aria-pressed="true"]):hover{background:#eef4fb!important}
  html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:not(.on):not([aria-pressed="true"]):hover{background:#2b2e4d!important}
