@@ -110,6 +110,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Ưu tiên âm thanh giữa các màn | `===== sound priority` |
 | Vẽ Tier list (thẻ, chip, lưới) | `function gridCards` · `function cards(` |
 | Popup học sinh: mở, nội dung, tab | `function openStu` · `function stuInfo` · `function uePick` · `function growBody` |
+| Header popup hướng A + điểm neo mặt 21 ngoại lệ | khối `===== hdr1:` cuối `css/ui.css` · `PORANCH` trong `js/app.js` · sinh neo bằng `scripts/match_avatar.py` (avatar→portrait SIFT, cascade `scripts/lbpcascade_animeface.xml`) |
 | Tab Kỹ năng popup (thẻ skill, kéo cấp, tooltip thuật ngữ) | `===== ski4: student sheet` · `function renderSkillTab` · dữ liệu lười `data/skills.js` (`window.SKILL_DATA`, sinh bằng `tools/gen_skills.py`) |
 | Lọc học sinh (vai trò, đạn, giáp…) | `// search + filters (role` |
 | **Màn Roster** (sửa, lưu, xuất/nhập file) | `===== ROSTER screen (#roster)` |

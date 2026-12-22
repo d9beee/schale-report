@@ -2771,7 +2771,14 @@ const setGT=t=>{document.querySelector('#gm .gbox').dataset.t=t;
 document.getElementById('gtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setGT(b.dataset.t);});
 // por2: the student sheet portrait uses the same per-form file as the cards (Hoshino (Armed) Tank / Dealer), falls back to the
 // shared file once, then hides itself
+// hdr1 (23/12/2026): header direction A anchors. Default portrait (height 165%, right -3%, top -8%) puts the face
+// in the right safe zone for 262/283 students; these 21 exceptions were measured by matching each student's
+// avatar (Avatar_Collection, cut from the same portrait art) into Portrait_Full with SIFT (scripts/match_avatar.py).
+// Values: [right%, top%] phone 430x250, then [right%, top%] PC 940x300. New student: run the script, add a row
+// here only if it classifies as exception.
+const PORANCH={"Aris (Armed)":[-39.6,-4.1,-10.5,-4.1],"Kei":[-45.3,-2.2,-13.6,-2.2],"Iori":[-21.6,-10.0,-0.6,-10.0],"Chinatsu (Hot Spring)":[-29.0,-6.3,-4.7,-6.3],"Ayane (Swimsuit)":[-30.2,2.4,-5.3,2.4],"Karin (School)":[-25.5,4.1,-2.7,4.1],"Hasumi (Track)":[-29.9,1.2,-5.1,1.2],"Mutsuki":[-21.9,-17.3,-0.7,-17.3],"Hina":[-52.4,-11.3,-17.5,-11.3],"Hasumi":[-23.7,1.3,-1.8,1.3],"Mashiro":[3.2,-34.9,13.0,-34.9],"Nonomi (Swimsuit)":[-30.9,1.2,-5.7,1.2],"Mimori (Swimsuit)":[-35.9,-24.6,-8.4,-24.6],"Yukari":[-30.7,-1.9,-5.6,-1.9],"Saori (Dress)":[-24.0,3.6,-1.9,3.6],"Shiroko (Cycling)":[-20.7,-1.5,-0.1,-1.5],"Yukari (Swimsuit)":[-22.2,-2.3,-0.9,-2.3],"Tsurugi (Swimsuit)":[-20.7,-10.4,-0.1,-10.4],"Azusa (Swimsuit)":[-15.5,-31.1,2.8,-31.1],"Izuna (Swimsuit)":[-24.8,-1.7,-2.3,-1.7],"Hanae (Christmas)":[-20.4,0.2,0.1,0.2]};
 function openStu(n){const gp=document.getElementById('gpor');gp.style.display='';gp.dataset.f=PORF[n]?avFile(n):'';
+ const pa=PORANCH[fBase(n)];gp.style.setProperty('--pr',pa?pa[0]+'%':'-3%');gp.style.setProperty('--pt',pa?pa[1]+'%':'-8%');gp.style.setProperty('--prpc',pa?pa[2]+'%':'-2%');gp.style.setProperty('--ptpc',pa?pa[3]+'%':'-8%');
  gp.onerror=()=>{const f=gp.dataset.f;if(f){gp.dataset.f='';gp.src=`Portrait_Full/${f}.webp`;}else gp.style.display='none';};
  gp.src=`Portrait_Full/${porFile(n)}.webp`;
  // the portrait stands in the room of the screen the sheet was opened from (its background picture)
