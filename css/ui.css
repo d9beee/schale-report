@@ -3461,10 +3461,13 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 .uepick{margin:8px 0 2px}
 .uepick>button{padding:0 4px!important}
 .uepick>button .tlab{white-space:normal}
-.sk-seg{display:inline-flex}
-.sk-seg>button{flex:none;padding:0 16px!important}
-.sk-seg>button:first-of-type{padding-left:21px!important}
-.sk-seg>button:last-of-type{padding-right:21px!important}
+/* #gmb on purpose: the shared bar rule's :is() carries an ID (#apop .bxseg), so its flex:1 1 0
+   beat .sk-seg>button and squeezed both labels to equal halves — "Basic+ · trang bị yêu thích"
+   overflowed its half and sat off-centre (Sensei 23/12/2026). Segments size to their label. */
+#gmb .sk-seg{display:inline-flex;flex:0 1 auto;max-width:100%}
+#gmb .sk-seg>button{flex:1 1 auto;padding:0 16px!important}
+#gmb .sk-seg>button:first-of-type{padding-left:21px!important}
+#gmb .sk-seg>button:last-of-type{padding-right:21px!important}
 @media (max-width:900px){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
   height:44px;min-height:44px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
@@ -3483,10 +3486,10 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
  #invest .inv-chips>button:last-of-type{margin-right:-5px;padding-right:11px!important}
  #invest .inv-chips>button .tlab{white-space:normal}
  .uepick>button{padding:0 2px!important}
- .sk-seg>button{flex:0 1 auto;padding:0 10px!important}
- .sk-seg>button:first-of-type{padding-left:15px!important}
- .sk-seg>button:last-of-type{padding-right:15px!important}
- .sk-seg>button .tlab{white-space:normal}
+ #gmb .sk-seg>button{flex:1 1 auto;padding:0 10px!important}
+ #gmb .sk-seg>button:first-of-type{padding-left:15px!important}
+ #gmb .sk-seg>button:last-of-type{padding-right:15px!important}
+ #gmb .sk-seg>button .tlab{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{transition:none!important}

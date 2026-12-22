@@ -1,6 +1,7 @@
 ## 23/12/2026 · jfd2: nút Thông tin thẻ Hộ tống xanh dương nhạt như game (nền c187599 jfd1)
 - Sensei so ảnh game/web và chỉ rõ nút bấm sai: nút Thông tin của thẻ Diễn tập tiếp theo trong game là xanh dương nhạt chữ đen, web jfd1 lại dùng kính xám tối chữ trắng ở theme tối. Sửa riêng `.jnext-info` trong khối JFD MAP: gradient xanh dương nhạt, chữ navy, viền sáng, bóng đáy xanh; giữ nguyên hình nghiêng, vùng bấm và hành vi mở popup. Không đổi thẻ/nhãn/meta.
 - Sensei hỏi tiếp một số em trong đội JFD không có hướng dẫn build như Asuna. Rà đủ 18 em chính + 8 em thay thế được nêu tên: thiếu Asuna, Izuna, Haruna, Chise, Shun (Swimsuit); bổ sung cả 5 vào G2 (skill/gear/UE), đối chiếu Game8, riêng Asuna/Izuna thêm Kamigame/AppMedia vì trang Game8 cũ không ghi thứ tự skill.
+- Sensei chụp tab Kỹ năng Asuna thấy chữ nút gạt lệch: nhãn dài "Basic+ · trang bị yêu thích" tràn nửa đoạn. Nguyên nhân rule thanh tab2 `:is()` chứa ID `#apop .bxseg` nên `flex:1 1 0` thắng `.sk-seg>button`, hai đoạn bị ép bằng nhau. Sửa selector thành `#gmb .sk-seg>button{flex:1 1 auto}` cả máy tính/điện thoại, đoạn co theo nhãn; cache css `d=20261223-seg1`, Sensei bảo sửa xong tự push.
 - Sửa `index.html` (cache css/js `d=20261223-jfd2`), `css/ui.css`, `js/app.js`, `DESIGN.md` §8, team notes. Không file mới, giữ `ba_terms_v1`.
 
 ## 23/12/2026 · jfd1: nền + ba thẻ JFD theo game, meta Shooting 16 (nền 161bef6 pyro)
