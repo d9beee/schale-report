@@ -1,3 +1,9 @@
+## frame1 — đều 4 frame Học sinh cốt lõi JFD (23/12/2026)
+
+- Sensei chụp phần Học sinh cốt lõi và thay thế trong popup JFD: 4 frame cao thấp không đều vì `.jcore` dùng `align-items:start`, mỗi frame co theo số chip.
+- Sửa máy tính thành lưới 2 cột `grid-auto-rows:1fr` + `align-items:stretch`, cả 4 frame cùng chiều cao; điện thoại 1 cột giữ `grid-auto-rows:auto` để không kéo dài frame ít chip.
+- Sửa `index.html` (cache css `d=20261223-frame1`), `css/ui.css`, team notes. Không sửa JS/nội dung, giữ `ba_terms_v1`.
+
 ## 23/12/2026 · jfd2: nút Thông tin thẻ Hộ tống xanh dương nhạt như game (nền c187599 jfd1)
 - Sensei so ảnh game/web và chỉ rõ nút bấm sai: nút Thông tin của thẻ Diễn tập tiếp theo trong game là xanh dương nhạt chữ đen, web jfd1 lại dùng kính xám tối chữ trắng ở theme tối. Sửa riêng `.jnext-info` trong khối JFD MAP: gradient xanh dương nhạt, chữ navy, viền sáng, bóng đáy xanh; giữ nguyên hình nghiêng, vùng bấm và hành vi mở popup. Không đổi thẻ/nhãn/meta.
 - Sensei hỏi tiếp một số em trong đội JFD không có hướng dẫn build như Asuna. Rà đủ 18 em chính + 8 em thay thế được nêu tên: thiếu Asuna, Izuna, Haruna, Chise, Shun (Swimsuit); bổ sung cả 5 vào G2 (skill/gear/UE), đối chiếu Game8, riêng Asuna/Izuna thêm Kamigame/AppMedia vì trang Game8 cũ không ghi thứ tự skill.
