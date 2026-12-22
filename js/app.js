@@ -2457,6 +2457,13 @@ Object.assign(G2,{
  'Eri':[[3,2,1,3],['hat','hairpin','watch'],'không gấp (làm DPS chính thì cần, nhưng ưu tiên Mika (Swimsuit) trước)','Game8: Total Assault C, Grand Assault A.',710949],
  'Niya':[[3,1,2,3],['hat','hairpin','watch'],'không gấp','Game8: DPS đạn tím slot Special kiêm giảm DEF và tăng hồi cost; SS ở Kurokage (Total Assault), Tiphareth (FRR), Joint Firing Drill phòng thủ.',688344],
  'Nagusa':[[3,3,1,2],['hat','hairpin','watch'],'không gấp; nâng khi dùng làm DPS chính','Game8: EX mạnh hơn khi địch còn nhiều máu (tới x3); SS ở Tiphareth giáp tím (FRR), S ở Yesod.',688341],
+ // JFD Shooting 16 audit (23/12/2026): the three sample teams and their named substitutes must all have build guidance.
+ // Asuna/Izuna skill order cross-checked Kamigame + AppMedia (Game8 old pages list gear only); Haruna/Chise/Shun (Swimsuit) from Game8 pages.
+ 'Asuna':[[3,2,2,3],['gloves','hairpin','watch'],'không gấp; dùng làm DPS chính thì hướng UE 2★ (mảnh farm Hard 4-1, 7-1, 16-1)','EX và SS cùng tăng tốc đánh là lõi sát thương đòn thường; nâng hai skill này trước, BS/ES sau. Trang bị ưu tiên Watch rồi Gloves để bù Crit Rate.',643529],
+ 'Izuna':[[3,3,2,2],['gloves','hairpin','watch'],'khi cần; dùng thường xuyên thì UE 2★ (mảnh farm Hard 19-3)','EX tăng tốc đánh, BS là nguồn sát thương chính sau mỗi 6 đòn thường; nâng EX/BS trước, ES/SS sau.',643542],
+ 'Haruna':[[3,2,1,2],['hat','hairpin','watch'],'không gấp (mảnh farm Hard)','Game8: nâng EX trước tiên vì EX Lv5 giảm cost từ 4 xuống 3; sau đó SS.',643643],
+ 'Chise':[[3,2,2,1],['gloves','hairpin','watch'],'không gấp','Game8: EX là nguồn sát thương chính nên nâng trước; dùng thường xuyên thì lấy trang bị yêu thích T2 để mạnh BS.',643611],
+ 'Shun (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khi cần (DPS chính mới cần nâng sao)','Game8: EX và SS ưu tiên cho sát thương; dạng Shuerin dùng lấy cost đầu trận thì BS cũng quan trọng.',793467],
  //G2B-END
 });
 const EQ={hat:['Hat','ATK + Crit DMG (tăng damage nhiều nhất)'],gloves:['Gloves','ATK + Crit Rate + Accuracy'],shoes:['Shoes','ATK + HP'],
