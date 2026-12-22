@@ -48,7 +48,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261221-perf1&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1">
-<link rel="stylesheet" href="css/ui.css?d=20261223-alt3">
+<link rel="stylesheet" href="css/ui.css?d=20261223-maint2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -133,7 +133,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <div class="metric"><b id="m3">2.595</b><span>Eligma còn lại</span><small id="m3s">đủ cho 3 bước ở mục ②, dư khoảng 195</small></div>
         <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
       </div>
-      <p class="meta-line">Tier theo Game8 JP (30/11/2026); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ trong Cài đặt → Bản quyền & nguồn.</p>
+      <p class="meta-line">Tier theo Game8 JP (<span data-tier-date>30/11/2026</span>); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ trong Cài đặt → Bản quyền & nguồn.</p>
     </section>
     <!-- newcomer hint: replaces the owner's notice above when the visitor chose an empty roster (html.rempty, js RBASE) -->
     <section class="notice rhint">
@@ -709,7 +709,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         </ul>
         <h5 id="sources">Nguồn tham khảo</h5>
         <ol>
-        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật 30/11/2026)</a></li>
+        <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP: 最強キャラランキング (cập nhật <span data-tier-date>30/11/2026</span>)</a></li>
         <li><a href="https://www.bluestacks.com/ko/blog/game-guides/blue-archive/ba-tier-list-ko.html" target="_blank" rel="noopener">BlueStacks KR: 블루 아카이브 티어 리스트 (11/2026)</a></li>
         <li><a href="https://www.gacha.gg/blue-archive/tier-list" target="_blank" rel="noopener">gacha.gg: Blue Archive tier list (12/11/2026)</a></li>
         <li><a href="https://www.gamsgo.com/ja/blog/blue-archive-character-tier-list" target="_blank" rel="noopener">GamsGo JP: ブルアカ最強キャラTier表 2026</a></li>
@@ -754,12 +754,12 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
 <script src="data/tier.js"></script>
-<script src="data/weapons.js?v=20261208-weap1"></script>
+<script src="data/weapons.js?d=20261223-maint2&v=20261208-weap1-maint2"></script>
 <script src="data/usage.js?d=20261223-maint1&v=20261215-use1"></script>
 <script src="data/pyro.js?v=20261222-pyro1"></script>
 <script src="data/gacha.js?d=20261223-maint1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261223-maint1&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1"></script>
+<script src="js/app.js?d=20261223-maint2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?v=202611281405"></script>

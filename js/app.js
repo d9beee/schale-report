@@ -110,7 +110,7 @@ const A=[['Yuuka',3],['Momoi',3],['Utaha',3],['Koharu (Swimsuit)',2],['Serina',2
 // ranks them, and "not owned" by default (rOwn0) so the owner's 216-student report stays the same
 const RNEW=new Set(('Azusa (Swimsuit)|Hina (Swimsuit)|Iori (Swimsuit)|Neru (Bunny)|Karin (Bunny)|Aru (New Year)|Mutsuki (New Year)|Marina|Izuna (Swimsuit)|Chise (Swimsuit)|Mari (Track)|Toki|Misaka Mikoto|Shokuhou Misaki|Kikyou|Ako (Dress)|Kayoko (Dress)|Kazusa (Band)|Yoshimi (Band)|Kirara|Marina (Qipao)|Noa (Pajamas)|Rei'
  +'|Hasumi (Swimsuit)|Eri|Fuyu|Subaru|Eimi (Armed)|Rena|Nagusa (Swimsuit)|Shun (Swimsuit)|Shunling (Swimsuit)|Kisaki (Swimsuit)|Kokoro|Kotone|Anna|Tsumugi|Hifumi (Racing)|Manami|Hibiki (Cheer Squad)|Mashiro (Swimsuit)|Hatsune Miku|Hanae (Christmas)|Nagisa|Minori|Hinata (Swimsuit)'
- +'|Makoto|Fubuki (Swimsuit)|Satsuki|Maki (Camp)|Izumi (New Year)|Sumire (Part-Timer)|Pina (Guide)|Niya|Kikyou (Swimsuit)|Ritsu|Yakumo|Yuzu (Armed)|Koyuki (Pajamas)|Mutsuki (Dress)|Kasumi (Swimsuit)|Erina|Azusa (Racing)|Urara|Saten Ruiko|Rana').split('|'));
+ +'|Makoto|Fubuki (Swimsuit)|Satsuki|Maki (Camp)|Izumi (New Year)|Sumire (Part-Timer)|Pina (Guide)|Niya|Kikyou (Swimsuit)|Ritsu|Yakumo|Yuzu (Armed)|Koyuki (Pajamas)|Mutsuki (Dress)|Kasumi (Swimsuit)|Erina|Azusa (Racing)|Urara|Saten Ruiko|Rana|Shimiko (Magical)').split('|'));
 const BC=[['Hasumi (Track)',3],['Hifumi',2],['Mutsuki',2],['Midori',2],['Haruka',2],['Junko',2],['Mari',2],['Tsurugi',1],
  ...'Airi|Yoshimi|Momiji|Pina|Chinatsu|Chise|Hasumi|Akari|Fuuka|Ayane|Hanae|Shizuko|Suzumi|Sumire|Serika|Asuna (Bunny)|Kotori|Shimiko|Haruna|Hoshino'.split('|').map(n=>[n,1]),
  ...z('Izuna|Shun (Small)|Kirino|Nonomi|Mimori|Airi (Band)|Shiroko|Asuna|Sena|Juri|Hare|Mashiro|Renge|Kanna|Mina|Rumi|Ichika|Megu|Kotori (Cheer Squad)|Haruna (Track)|Wakamo (Swimsuit)|Akane (Bunny)|Izumi|Junko (New Year)|Kaho|Hifumi (Swimsuit)|Nodoka|Shigure|Serika (New Year)|Hiyori|Saori|Umika|Saya|Karin|Misaki|Moe|Serika (Swimsuit)|Yukari|Tsubaki (Guide)|Shiroko (Cycling)|Aris|Chihiro|Moe (Swimsuit)|Nagusa|Koyuki|Utaha (Cheer Squad)|Izumi (Swimsuit)|Tsurugi (Swimsuit)|Fubuki|Michiru|Renge (Swimsuit)|Cherino (Hot Spring)|Saya (Casual)'),...[...RNEW].map(n=>[n,0])];
@@ -267,7 +267,7 @@ const STAT={};('Hina (Dress):AEe1|Hanako (Swimsuit):ASh1|Neru (School):APe1|Hosh
  +'|Azusa (Swimsuit):AMl1|Hina (Swimsuit):AEh1|Iori (Swimsuit):AEs1|Neru (Bunny):TEh1|Karin (Bunny):AMh1|Aru (New Year):APs1|Mutsuki (New Year):AMh1|Marina:TPl1|Izuna (Swimsuit):AMs1|Chise (Swimsuit):SMl1|Mari (Track):HMs1|Toki:AEe1|Misaka Mikoto:APh1|Shokuhou Misaki:SEh1|Kikyou:SSh1|Ako (Dress):SEs1|Kayoko (Dress):APl1'
  +'|Kazusa (Band):AEs1|Yoshimi (Band):AEs1|Kirara:ASl1|Marina (Qipao):APh1|Noa (Pajamas):APl1|Rei:ASl1|Hasumi (Swimsuit):APl1|Eri:ASs1|Fuyu:SSs1|Subaru:AMs1|Eimi (Armed):AEl1|Rena:SEl1|Nagusa (Swimsuit):SEh1|Shun (Swimsuit):ASl1|Shunling (Swimsuit):ASl1|Kisaki (Swimsuit):SSe1|Kokoro:SMs1|Kotone:TEs1|Anna:APl1|Tsumugi:TPs1'
  +'|Hifumi (Racing):AEs1|Manami:TSs1|Hibiki (Cheer Squad):AEl1|Mashiro (Swimsuit):AMl0|Hatsune Miku:SEl0|Hanae (Christmas):HMs0|Nagisa:AEh0|Minori:AEs0|Hinata (Swimsuit):AEl0|Makoto:APs0|Fubuki (Swimsuit):AEh0|Satsuki:AEh0|Maki (Camp):AEh0|Izumi (New Year):SEl0|Sumire (Part-Timer):SPl0|Pina (Guide):AEh0'
- +'|Niya:ASh0|Kikyou (Swimsuit):SSh0|Ritsu:SMs0|Yakumo:SEl0|Yuzu (Armed):SMs0|Koyuki (Pajamas):SMl0|Mutsuki (Dress):AMh0|Kasumi (Swimsuit):SPs0|Erina:SSl0|Azusa (Racing):SEs0|Urara:SPs0|Saten Ruiko:APs0|Rana:XEs0')
+ +'|Niya:ASh0|Kikyou (Swimsuit):SSh0|Ritsu:SMs0|Yakumo:SEl0|Yuzu (Armed):SMs0|Koyuki (Pajamas):SMl0|Mutsuki (Dress):AMh0|Kasumi (Swimsuit):SPs0|Erina:SSl0|Azusa (Racing):SEs0|Urara:SPs0|Saten Ruiko:APs0|Rana:XEs0|Shimiko (Magical):AEl1')
  .split('|').forEach(p=>{const i=p.lastIndexOf(':'),c=p.slice(i+1);STAT[p.slice(0,i)]={r:c[0],a:c[1],m:c[2],k:c[3]==='1'};});
 STAT['Hoshino (Armed)'].r2='A'; // switches between Tank and Attacker form
 // function tags of every student (SchaleDB skill text, get_skills.ps1 -> _src/skills_tags.txt, 05/12/2026; owner approved the set):
@@ -295,7 +295,7 @@ const STAG={};('Airi (Band):1.r|Akane:d.|Akane (Bunny):1.a|Akane (School):1.c|Ak
   +'|Nozomi|Rio (Armed)|Cherino|Kanna (Swimsuit)|Sakurako (Pop Idol)|Sena (Casual)|Takane|Momoi|Ibuki|Toki (Armed)|Akane|Noa|Hinata|Asuna (School)|Chinatsu (Hot Spring)|Serina (Christmas)'
   +'|Hifumi|Kayoko|Junko|Azusa|Chise|Akari|Suzumi|Serika|Asuna (Bunny)|Kirino|Mimori|Shiroko|Asuna|Saori (Swimsuit)|Chiaki|Reijo|Meru|Mina|Ichika|Junko (New Year)|Kaho|Toki (Bunny)'
   +'|Kotama (Camp)|Sakurako|Shigure|Saori|Umika|Yuzu|Momoi (Maid)|Saori (Dress)|Shiroko (Cycling)|Moe (Swimsuit)|Kasumi'
-  +'|Azusa (Swimsuit)|Chise (Swimsuit)|Mari (Track)|Toki|Misaka Mikoto|Shokuhou Misaki|Ako (Dress)|Kayoko (Dress)|Yoshimi (Band)|Kirara|Noa (Pajamas)|Fuyu|Subaru|Rena|Kokoro|Anna|Hifumi (Racing)',
+  +'|Azusa (Swimsuit)|Chise (Swimsuit)|Mari (Track)|Toki|Shimiko (Magical)|Misaka Mikoto|Shokuhou Misaki|Ako (Dress)|Kayoko (Dress)|Yoshimi (Band)|Kirara|Noa (Pajamas)|Fuyu|Subaru|Rena|Kokoro|Anna|Hifumi (Racing)',
  B:'Cherino (Hot Spring)|Hina (Dress)|Kei|Kisaki|Rio|Nagisa (Swimsuit)|Himari (Armed)|Shiroko (Swimsuit)|Michiru (Dress)|Ibuki (Swimsuit)|Wakamo|Fuuka (New Year)|Aru (Dress)|Himari|Ako|Reisa (Magical)'
   +'|Koharu|Iori|Aru|Maki|Shun|Makoto (Swimsuit)|Midori (Maid)|Ui|Aris (Maid)|Haruka (New Year)|Misaki (Swimsuit)|Utaha|Koharu (Swimsuit)|Serina|Hanako|Mari|Hibiki|Iroha|Haruna (New Year)'
   +'|Kotama|Shigure (Hot Spring)|Kaede|Saki|Miyo|Kazusa|Ui (Swimsuit)|Saki (Swimsuit)|Eimi (Swimsuit)|Nodoka (Hot Spring)|Shizuko (Swimsuit)|Atsuko (Swimsuit)|Ayane (Swimsuit)|Akari (New Year)'
@@ -574,7 +574,14 @@ function uRender(){const uv=document.getElementById('uview');
  uv.innerHTML=groups.map(g=>uGroup(g.label,g.cls,g.desc,g.items,g.cnt)).join('');
  uv.querySelectorAll('.utier').forEach((t,i)=>{if(groups[i].items.length)ugCards(t.querySelector('.ucards'),groups[i].items);
   const sm=t.querySelector('.tier-badge small');if(sm)sm.dataset.t=sm.textContent;});
- document.getElementById('unote').textContent=`Chỉ tính raid TA/GA · số liệu top rank JP (Plana Stats qua YuzuTrends, cập nhật ${window.USAGE.u}) · không phải xếp hạng sức mạnh. % = tỉ lệ người chơi trong mẫu dùng học sinh (tự có + đi mượn; tính gộp nhiều đội nên có thể hơn 100%).`;}
+ document.getElementById('unote').innerHTML=`Chỉ tính raid TA/GA · số liệu top rank JP (${freshLine(window.USAGE.u,'Plana Stats qua YuzuTrends')}) · không phải xếp hạng sức mạnh. % = tỉ lệ người chơi trong mẫu dùng học sinh (tự có + đi mượn; tính gộp nhiều đội nên có thể hơn 100%).`;}
+// ===== maint2 (23/12/2026): data freshness (DESIGN §15) — one place formats the
+// update date of tier/usage/live and adds the stale chip past 14 days.
+const dmy=d=>{const m=String(d||'').match(/(\d{4})[-.](\d{2})[-.](\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:'';};
+const staleChip=d=>{const m=String(d||'').match(/(\d{4})[-.](\d{2})[-.](\d{2})/);if(!m)return '';
+ return (Date.now()-Date.UTC(+m[1],+m[2]-1,+m[3]))>14*864e5?' <span class="st off stale-chip">Dữ liệu có thể cũ</span>':'';};
+const freshLine=(d,src)=>dmy(d)?`Cập nhật ${dmy(d)} · ${src}${staleChip(d)}`:'';
+const tierDate=()=>dmy(window.TIER&&window.TIER.u);
 function uInfo(n){if(!UST)return '';const e=UST[n];if(!e||!e[2].length||e[2][0][1]+e[2][0][2]<=0)return '';
  const rows=e[2].slice(0,6).map(r=>`<div class="urow"><span>${r[0]}</span><b>${fmtP(r[1]+r[2])}</b><small>tự có ${fmtP(r[1])} · mượn ${fmtP(r[2])}</small></div>`).join('');
  return `<div class="why uinfo"><b>Mức sử dụng raid gần đây · top rank JP</b><div class="uagg">Được dùng tương đương ≈ ${(''+e[0]).replace('.',',')} kỳ raid trong ~6 tháng (hạng ${e[1]} toàn bộ học sinh).</div>${rows}<div class="unote2">Chỉ tính TA/GA · Plana Stats qua YuzuTrends · cập nhật ${window.USAGE.u}</div></div>`;}
@@ -582,11 +589,13 @@ function metaInfo(f){const n=fBase(f),g=TIERG.find(([a])=>a.some(x=>x[0]===n)),r
  const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0];
  // tier "why" as a bullet list under a heading; students outside the tiers fall back to the banner reason
  const why=(row&&row[4])||WHY[n];
- const d=why?`<b>Vì sao mạnh · Game8 JP 30/11/2026</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
+ const d=why?`<b>Vì sao mạnh · Game8 JP ${tierDate()}</b>${why.split(' · ').map(x=>`<br>• ${x}`).join('')}`:bs?bs[8]:'';
  const u=uInfo(n),bk=bkLine(n);
  if(!d&&!u&&!bk)return '';
  return `<div class="bs ginfo">${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${u}${bk}</div>`;}
-const TIER_SUB0=document.getElementById('tierSub').textContent;
+const TIER_SUB0=document.getElementById('tierSub').innerHTML;
+{const td=tierDate();if(td){document.querySelectorAll('[data-tier-date]').forEach(e=>e.textContent=td);
+ const ts=document.getElementById('tierSub');ts.innerHTML=ts.innerHTML.replace('30/11/2026',td)+staleChip(window.TIER.u);ts.dataset.sub0=ts.innerHTML;}}
 function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  document.getElementById('tier').classList.toggle('umode',u);
  document.querySelectorAll('#stumode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
@@ -596,7 +605,7 @@ function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  document.getElementById('unote').hidden=!u;
  if(!u)document.getElementById('uarm').hidden=true;
  document.getElementById('tierH').textContent=u?'Roster của bạn theo mức sử dụng raid':'Tier list roster của bạn';
- document.getElementById('tierSub').textContent=u?'Xếp theo mức sử dụng thật ở raid TA/GA của top rank JP trong ~6 tháng gần nhất. Chọn một boss để xem học sinh trụ cột của boss đó. Bấm vào một học sinh để xem số chi tiết.':TIER_SUB0;
+ document.getElementById('tierSub').innerHTML=u?'Xếp theo mức sử dụng thật ở raid TA/GA của top rank JP trong ~6 tháng gần nhất. Chọn một boss để xem học sinh trụ cột của boss đó. Bấm vào một học sinh để xem số chi tiết.':document.getElementById('tierSub').dataset.sub0||TIER_SUB0;
  if(u)uRender();
  applyFilter();}
 document.getElementById('stumode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStuMode(b.dataset.m);});
@@ -1473,7 +1482,7 @@ function renderLive(){const now=new Date();
    return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
    <span class="lrw"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b><span class="la">${pills(x.a,x.k,1)}</span></span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></a>`;}).join('')+'</div>';
- document.getElementById('lupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+ document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");}
 renderLive();
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-raid.on'))return;const now=Date.now();let flip=false;
@@ -1562,6 +1571,7 @@ function renderBan(){const now=new Date();banPrune(now);
  if(!BAN.length){document.getElementById('bw').innerHTML='';document.getElementById('bcard').innerHTML='<div class="bh"><b>Chưa có lịch banner mới</b></div>';
   document.getElementById('bpick').innerHTML='Chưa có học sinh nào đáng quay trong lịch.';return;}
  const cur=curBan(now);if(BSEL===null||BSEL>=BAN.length)BSEL=cur;
+ document.getElementById('bupd').innerHTML=freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");
  document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}"><span class="tlab">${b.E<now?'✓ ':''}${i===cur?'● ':''}${dshort(b.S)}</span></button>`).join('');
  const b=BAN[BSEL],live=b.S<=now&&now<=b.E,soon=now<b.S,t=soon?b.S:b.E;
  // background: best not-yet-owned pick of this window, else its first student
@@ -1633,7 +1643,7 @@ function gcLoad(){
 }
 const gcSave=st=>LS.set('ba_gacha',st);
 function gcBanner(){
- const now=new Date(),b=BAN[curBan(now)];if(!b)return null;
+ banPrune(new Date());const now=new Date(),b=BAN[curBan(now)];if(!b)return null;
  const pool=new Map((window.GACHA_POOL?window.GACHA_POOL.s.concat(window.GACHA_POOL.a||[]):[]).map(r=>[r[0],r])); /* gacha15: custom picker sees limited/Fest too */
  const info=n=>{const r=pool.get(n);if(r)return{name:r[0],rar:r[1],am:r[2],ar:r[3],slot:r[4],role:r[5]};
   const s=b.st.find(x=>x[0]===n);
@@ -4908,13 +4918,13 @@ function jfdTeam(b,am){const gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'',sc=n=>JGR
 // fills the tabs that depend on the season (on = a season is running, else b = the next one). "Mùa này" = the season card
 // (armor, terrain, ammo to bring, phase rules, time limits) with the suggested team right under it
 function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
- $('jfdType').innerHTML=JTYPE.map(([k,v,d])=>`<div class="jk${k===b.t?' now':''}"><h4>${k} Exercise · ${v}${k===b.t?` <span class="st ${on?'on':'soon'}">${on?'Đang mở':'Đợt sau'}</span>`:''}</h4><p>${d}</p></div>`).join('')
+ const ended=new Date()>b.E;$('jfdType').innerHTML=JTYPE.map(([k,v,d])=>`<div class="jk${k===b.t?' now':''}"><h4>${k} Exercise · ${v}${k===b.t?` <span class="st ${on?'on':ended?'off':'soon'}">${on?'Đang mở':ended?'Đã kết thúc':'Đợt sau'}</span>`:''}</h4><p>${d}</p></div>`).join('')
   +'<div class="jk"><h4>📜 Luật chung</h4><ul><li>Mỗi đợt cố định <b>1 địa hình</b> và <b>1 loại giáp địch</b>.</li><li>Phase càng cao càng có thêm luật đặc biệt (tối đa 2 luật), có thể buff hoặc phạt đội bạn.</li></ul></div>';
- $('jfdNow').innerHTML=`<div class="jk now"><h4 class="lch">${JGE[b.g]} ${on?'Đang mở':'Đợt sau'}: ${b.t} Exercise${b.n?' '+b.n:''} · ${JFDG[b.g]}<span class="lpills">${pills([b.a],'')}</span></h4>
+ $('jfdNow').innerHTML=`<div class="jk now"><h4 class="lch">${JGE[b.g]} ${on?'Đang mở':ended?'Đã kết thúc':'Đợt sau'}: ${b.t} Exercise${b.n?' '+b.n:''} · ${JFDG[b.g]}<span class="lpills">${pills([b.a],'')}</span></h4>
    <p>Mang <span class="tag ${AM[am][0]}">${AM[am][1]}</span> (200% lên giáp ${AR[b.a][1].replace('Giáp ','')}) và học sinh bậc <b>S / A</b> ở địa hình ${JFDG[b.g].toLowerCase()}. Cần <b>3 đội riêng</b> cho 3 màn, nên chia đều người mạnh ra 3 đội.</p>
    ${b.r?`<ul>${b.r.map(x=>`<li>${x}</li>`).join('')}</ul>${b.tm?`<p>Giới hạn giờ: phase 1–4 lần lượt <b>${b.tm.join(' · ')}</b>.</p>`:''}`:'<p>Chưa có luật chi tiết của đợt này trên wiki.</p>'}
    ${b.sch?`<p>Ô hồng <i class="jsb">+100%</i> trong đội gợi ý = học sinh ${b.sch.join(' / ')}, được buff đạn xanh ở phase 3–4.</p>`:''}</div>`;
- $('jfdTeam').innerHTML=on?jfdTeam(b,am):`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VNs(b.S)}${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
+ $('jfdTeam').innerHTML=on?jfdTeam(b,am):ended?`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đợt gần nhất đã kết thúc và chưa có lịch đợt mới trên trang.</p></div>`:`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VNs(b.S)}${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
  let sum=0;$('jfdRw').innerHTML=`<div class="jgrid"><div class="jk"><h4>🪙 Nhận gì</h4><p>Xong một lượt là nhận <b>Firepower Exercise Coin</b> theo tổng điểm: xong lượt là có ít nhất 40 coin, tối đa <b>140 coin</b> ở 241.500 điểm.</p></div>
   <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
@@ -4962,7 +4972,7 @@ function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JAR
   </div>`:'';
  return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${JFVN[b.t]||b.t+' Drill'}${b.n?' '+b.n:''}</h4></div></div>
   ${whenHTML(b,new Date(),'')}
-  <h5 class="aph5">Luật đặc biệt</h5><ul class="jrl">${ru.map(row).join('')}</ul>
+  <h5 class="aph5">Luật đặc biệt</h5>${b.r?`<ul class="jrl">${ru.map(row).join('')}</ul>`:'<p class="lnote">Luật chi tiết của đợt này chưa được công bố; giáp và địa hình ở trên là dự đoán theo JP.</p>'}
   ${b.p?'<p class="lnote">Lịch, giáp và địa hình là dự đoán theo JP; luật chi tiết chưa được xác nhận trong game.</p>':''}
   ${metaHTML}
   <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
@@ -4973,7 +4983,7 @@ function jfdMap(b,on,next){const m=document.getElementById('jfdMap');if(!m)retur
    <button type="button" class="rf jinfo jnext-info">Thông tin</button></div></div>`
   :`<div class="jloc jl3"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
  m.innerHTML=`<div class="jmap-in"><img class="jmbg" src="BG/BG_Joint_Firing_Drill.webp" alt="">
-  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag">${on?'Mở diễn tập':'Mùa tới'}</span>
+  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag">${on?'Mở diễn tập':new Date()>b.E?'Đã kết thúc · chưa có lịch mới':'Mùa tới'}</span>
    <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${JFVN[b.t]||b.t+' Drill'}</b>
    <button type="button" class="${on?'go jenter':'rf jinfo'}">${on?'Vào':'Thông tin'}</button></div></div>${cs}${nextCard}</div>`;
  const enter=m.querySelector('.jenter,.jl1 .jinfo');
@@ -6412,6 +6422,13 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  'Moe (Swimsuit)':'EX 6 cost dồn damage 1 mục tiêu tới 1.892% ATK, damage phụ lên địch quanh đó, Sub Skill cộng damage đánh địch cỡ lớn · Cost rất nặng nên nhịp EX chậm, DPS đạn tím khác rẻ cost và ổn định hơn · Raid JP gần như không ai dùng (cao nhất 0,01%) · Hàng thường trực, ngoài top tier A',
  'Kanna':'EX 3 cost đánh dấu 1 địch 15 giây, tích lại một phần damage đồng đội gây lên địch đó rồi nổ thêm · Sub Skill cộng ATK cho đồng đội đạn vàng · Slot Special thường dành buffer mạnh hơn nên đất dụng hẹp, raid JP cao nhất Geburah giáp vàng 0,3% · Hàng thường trực, không có trong bảng tier Game8'
  };
+ if(typeof WHY==='object')for(const k in W)if(!WHY[k])WHY[k]=W[k];}
+// ===== maint2 (23/12/2026): Shimiko (Magical) joins the roster as RNEW (JP 09/12/2026,
+// Global window 23/03/2027 in BAN; STAT/position/weapon from SchaleDB Id 10155 checked
+// 23/12/2026: Dealer, Explosion, LightArmor, Main, Middle, AR weapon_icon_26004).
+// WHY from the BAN review already on the site (Game8 S, Kamigame 8.5/10, Wikiru Kaiten
+// phase 1); usage share not in yet, so no % is claimed.
+{const W={'Shimiko (Magical)':'DPS đạn đỏ diện rộng, EX 4 cost gây 1.127% damage vòng tròn chỉ định mặt đất, thêm sát thương lên địch cỡ trung · Normal Skill giảm kháng Crit DMG của đồng đội quanh mình để tự tăng ATK, nên đứng gần đội thì cả hai cùng lời · Đất dụng chính là Kaiten phase 1 khi có người gom địch, Joint Firing Drill cũng dùng được; Game8 JP xếp S, Kamigame 8,5/10, em thường trực nên không cần vội quay ngay đợt đầu'};
  if(typeof WHY==='object')for(const k in W)if(!WHY[k])WHY[k]=W[k];}
 // ===== sti1 (owner 07/12/2026): stars drawn with the game's icons. Icons/badge/rp-star.png = student grade (1-5, yellow),
 // rp-star-ue.png = UE stars (blue). Like the in-game student list, a Học sinh card shows the UE stars when UE is open, otherwise

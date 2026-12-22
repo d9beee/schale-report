@@ -3532,3 +3532,6 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 .apop .bxteams p{margin:6px 0 0;font-size:var(--fs-sm);line-height:1.55;color:var(--muted)}
 .bpage[data-key="Drum"] .bxbtn{flex-wrap:nowrap}
 .bpage[data-key="Drum"] .bxbtn button{flex:1 1 0;min-width:0;padding-inline:6px;font-size:var(--fs-xs);white-space:nowrap}
+
+/* ===== maint2: stale-data chip (DESIGN §15), reuses the .st.off palette ===== */
+.stale-chip{margin-left:6px;white-space:nowrap}

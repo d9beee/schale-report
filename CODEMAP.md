@@ -117,6 +117,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Banner: vẽ tuần, chọn tuần | `function renderBan` · `function curBan` |
 | Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
 | Quét ảnh/video (AI lai j7x6, một nút) | `aiPopup('j7')` · `function aiScanRun(file,mode)` seek sự kiện/MAD 7,0/OCR lô + cứu hộ multi-crop/đa ngưỡng · `aiDetect` · `aiExtract` · model `models/ai-scanner/*.onnx` · credit j7x6 / AGPL-3.0 |
+| Độ mới dữ liệu (dòng Cập nhật · nguồn + chip cũ >14 ngày, ngày tier từ `TIER.u`) | `freshLine` · `staleChip` · `tierDate` trong `js/app.js`; chip `.stale-chip` cuối `css/ui.css` |
 | Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`, sinh bằng `scripts/gen_gacha.py`, override `MANUAL_ADD` khi SchaleDB chậm cờ Global) · khóa `ba_gacha` |
 | Changelog (loa sảnh + popup `#clog`) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
