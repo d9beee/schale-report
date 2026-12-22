@@ -1,3 +1,9 @@
+## alt3 — bỏ dấu gạch, chip chưa có màu xám JFD (23/12/2026)
+
+- Sensei hỏi Izuna nằm cạnh Sakurako là cùng vai trò hay thay thế; chip chỉ tự xuống dòng nên dễ hiểu nhầm thành một cặp.
+- Sensei thấy dấu gạch giữa chip xấu nên bỏ hẳn; tiêu đề ghi rõ mỗi frame là các lựa chọn thay thế cùng vai trò; bỏ luôn dấu gạch trong hai tên frame DPS đòn thường và Hồi hoặc giảm cost. Chip vẫn đọc roster thật (UE/Chưa UE/Chưa có); em chưa có trong roster hiển thị xám toàn chip.
+- Sửa `index.html` (cache css/js `d=20261223-alt3`), `css/ui.css`, `js/app.js`, team notes. Giữ `ba_terms_v1`.
+
 ## frame1 — đều 4 frame Học sinh cốt lõi JFD (23/12/2026)
 
 - Sensei chụp phần Học sinh cốt lõi và thay thế trong popup JFD: 4 frame cao thấp không đều vì `.jcore` dùng `align-items:start`, mỗi frame co theo số chip.

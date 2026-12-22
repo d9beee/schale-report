@@ -4931,10 +4931,10 @@ const JFMETA={teams:[
  [['Shiroko*Terror','Asuna','Shun','Akane'],['Ako','Himari'],'Mở Shiroko*Terror → Ako → Himari → Akane → Asuna; sau đó lặp buff và Akane, Shun dùng khi cost sắp tràn. Thay Asuna bằng Sakurako, Aris (Armed), Haruna, Chise hoặc Shun (Swimsuit).'],
  [['Hoshino (Armed)','Kayoko (New Year)','Aru (Dress)','Koharu (Swimsuit)'],['Rio','Shiroko (Swimsuit)'],'Mở Kayoko (New Year) → Rio → Shiroko (Swimsuit) → Aru (Dress) → Hoshino (Armed). Thay Koharu (Swimsuit) bằng Aris (Armed), Haruna, Wakamo, Kokoro hoặc Seia (Swimsuit).'],
  [['Hasumi (Track)','Izuna','Kei','Chinatsu (Hot Spring)'],['Ibuki (Swimsuit)','Kisaki'],'Mở Ibuki (Swimsuit) → Kei → Izuna → Chinatsu (Hot Spring) → Kisaki. Giữ hai Dealer trong vùng buff của Kei; mỗi Box Cat ưu tiên Izuna kéo HP xuống dưới 60% trước khi dồn EX của Hasumi (Track).']],
- core:[['DPS đòn thường / Normal Skill',['Shiroko*Terror','Sakurako','Izuna','Izuna (Swimsuit)']],
+ core:[['DPS đòn thường và Normal Skill',['Shiroko*Terror','Sakurako','Izuna','Izuna (Swimsuit)']],
   ['DPS dồn EX',['Hoshino (Armed)','Aris (Armed)','Mika (Swimsuit)','Hasumi (Track)','Wakamo','Haruna']],
   ['Buff',['Kayoko (New Year)','Hare (Camp)','Aru (Dress)','Seia (Swimsuit)','Kokoro','Nagisa (Swimsuit)','Ibuki (Swimsuit)','Rio','Kisaki']],
-  ['Hồi / giảm cost',['Shiroko (Swimsuit)','Michiru (Dress)','Kisaki','Himari','Shun','Shun (Swimsuit)','Seia']]]};
+  ['Hồi hoặc giảm cost',['Shiroko (Swimsuit)','Michiru (Dress)','Kisaki','Himari','Shun','Shun (Swimsuit)','Seia']]]};
 const JG_='TimeAttackGeas_Icon_';
 const JRI={cost:[JG_+'Ally_Buff_RegenCost','Tăng hồi cost cả đội'],exdown:[JG_+'Enemy_Buff_ReduceExDamagedRate','Địch nhận ít damage EX hơn']};
 const JARI={special:JG_+'ArmorType_Unarmed',light:JG_+'ArmorType_LightArmor',heavy:JG_+'ArmorType_HeavyArmor',elastic:JG_+'ArmorType_ElasticArmor'};
@@ -4951,12 +4951,12 @@ function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JAR
    <h5 class="aph5">Meta mùa này</h5>
    <div class="jprin">
     <p><b>Mỗi đội ít nhất 2 Damage Dealer</b> để kích hoạt tăng hồi cost ở phase 3–4; Dealer ở hàng Special như Shiroko (Swimsuit) cũng tính.</p>
-    <p><b>Phase 4:</b> Box Cat còn từ 60% HP thì damage EX bị giảm mạnh. Mang một DPS đòn thường / Normal Skill để kéo HP xuống dưới 60%, rồi mới dồn EX.</p>
+    <p><b>Phase 4:</b> Box Cat còn từ 60% HP thì damage EX bị giảm mạnh. Mang một DPS đòn thường và Normal Skill để kéo HP xuống dưới 60%, rồi mới dồn EX.</p>
     <p>Box Cat không tấn công nên <b>không cần tank hay healer</b>. Ưu tiên <span class="tag ${AM[am][0]}">${AM[am][1]}</span>, buff cho hai Dealer và một nguồn hồi hoặc giảm cost.</p>
     <p>Mục tiêu đủ <b>140 coin</b> là <b>241.500 điểm</b>. Ba đội dưới đây không trùng học sinh; chip ghi rõ em nào roster của Sensei chưa có.</p>
    </div>
    <h5 class="aph5">Ba đội mẫu không trùng</h5><div class="jteams">${JFMETA.teams.map(team).join('')}</div>
-   <h5 class="aph5">Học sinh cốt lõi và thay thế</h5>
+   <h5 class="aph5">Học sinh cốt lõi và thay thế <small>(mỗi frame là các lựa chọn thay thế cùng vai trò)</small></h5>
    <div class="jcore">${JFMETA.core.map(([h,x])=>`<section><h6>${h}</h6><div class="chips">${x.map(pnm).join('')}</div></section>`).join('')}</div>
    <p class="lnote">Cập nhật 23/12/2026 · đối chiếu Kamigame và AppMedia JP tháng 09/2026 (cùng địa hình, giáp và luật) với đội Global đã đánh thật ngày 22/12/2026. Đội JP có Suzumi (Magical) không đưa lên vì em chưa ra mắt Global ở thời điểm này.</p>
   </div>`:'';
