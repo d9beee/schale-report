@@ -1,3 +1,11 @@
+## hdr2 — sửa seam dọc + hàng vũ khí + halo header popup (23/12/2026, nền 42ec173 hdr1)
+
+- Sensei chụp iPhone thật Nagisa (Swimsuit) tối: đường seam dọc cứng ~56% header cắt qua người, hàng vũ khí lệch (súng lớn + icon súng nhỏ trùng cạnh tên, chip HG rơi xuống lệch cột), halo chạm mép trên.
+- **Gốc seam không phải gradient/mép art:** nền gradient đáy cũ `html[data-theme=dark] .gid{…!important}` specificity cao hơn `background:none!important` khối hdr nên vẫn vẽ, mép phải `.gid` rộng 56% thành seam (ẩn portrait vẫn còn seam, đo cột sáng nhảy tại x=241=56%). Sửa trong khối hdr: `html[data-theme] .gbox .gid{background:none!important}`, gradient phủ tối nhiều điểm dừng cong mượt tới 96%, mask fade mép trái chân dung 22%.
+- Hàng vũ khí một cụm: bỏ icon `gwep-ic` trùng trong `wepHTML`, hình `object-fit:contain` 88×40 máy tính / 72×34 điện thoại (hết crop phóng), tên + chip loại thẳng hàng, điện thoại hàng nới `calc(100% + 40px)` cho tên vừa một hàng, tên dài chip xuống hàng thẳng mép cột tên.
+- Halo: Nagisa (Swimsuit) thêm `PORANCH` top −3% (mặc định −8% cắt halo), Kei top −2,2%→0,5%, Mashiro −34,9%→−30,5%.
+- Sửa `index.html` (cache `d=20261223-hdr2`, đuôi `v=` nối `-hdr2`), `css/ui.css`, `js/app.js`, `DESIGN.md` §22, `CODEMAP.md`, team notes. Giữ `ba_terms_v1`.
+
 ## hdr1 — header popup học sinh hướng A + chip đạn/giáp (23/12/2026, nền d1fe0b7 maint2b)
 
 - Sensei chụp iPhone popup Kasumi (Swimsuit) tối: icon đạn/giáp to, mặt giữa header bị tên + vũ khí đè, nửa dưới gradient nuốt đen thừa khoảng tối — lỗi cũ quay lại (dặn 09/12/2026 đừng để chữ/vũ khí đè mặt). Sensei duyệt mockup 3 hướng rồi chốt **hướng A**, bảo xong push giúp.
