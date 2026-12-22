@@ -58,7 +58,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Nút sáng/tối (mặt trăng/mặt trời) | `#thm{` |
 | Popup học sinh dạng sheet (kéo, 2 nấc) | `===== student profile BOTTOM SHEET` |
 | Ô sảnh nghiêng, kính mờ, bong bóng trạng thái | `===== LOBBY TILES: Skewed Card` |
-| Ô Joint Firing Drill + màn JFD | `===== Joint Firing Drill guide (#s-jfd)` |
+| Ô Joint Firing Drill + màn JFD | `===== Joint Firing Drill guide (#s-jfd)` · bản đồ/ba thẻ/meta `===== JFD MAP` trong `css/ui.css`, `jfdMap`/`jfdPop`/`JFMETA` trong `js/app.js` |
 | Lưới sảnh máy tính (vị trí từng ô) | `12 equal columns, one gap` |
 | Thu gọn thành icon khi chật (desktop) | `===== AUTO-COMPACT (desktop, JS adds .cmp` |
 | Popup học sinh kính + tab | `===== STUDENT SHEET · glass` |

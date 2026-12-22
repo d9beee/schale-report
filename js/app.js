@@ -1684,10 +1684,18 @@ function gcPop(from){
  let stage='idle',results=[],idx=0,cut=0,cutDir=1,stageT=0,flipStart=0,revealUntil=0,lastBatch3=0,lastNote='';
  let tilt=0,tiltTarget=0,cardX=0,cardXTarget=0,flying=null,drag=null,sparks=[],bits=[];
  const imgs={};
- const img=src=>{if(!imgs[src]){const im=new Image();im.src=src;imgs[src]=im;}return imgs[src];};
+ /* drum1 fix (Sensei, 21/12/2026): a failed avatar load used to stay a blank blue
+    placeholder for the whole popup session (complete=true, naturalWidth=0, never
+    retried) - retry twice with a cache-busting query before giving up */
+ const img=src=>{if(!imgs[src]){const im=new Image();let tries=0;
+  im.onerror=()=>{if(tries++<2)setTimeout(()=>{im.src=src+'?r='+tries;},400*tries);};
+  im.src=src;imgs[src]=im;}return imgs[src];};
  const envImg=img('Icons/gacha/schale-envelope-back-clean.png');
  const fileImg=r=>img('Icons/gacha/gacha_r'+r+'.png');
  const newImg=img('Icons/gacha/new.png');
+ const starImg=img('Icons/badge/rp-star.png');
+ const atkImg=img('Icons/game/Type_Attack.png');
+ const defImg=img('Icons/game/Type_Defense.png');
  const avOf=n=>img('Avatar_Collection/'+avFile(n)+'.webp');
  G.targets.forEach(t=>avOf(t.name));[1,2,3].forEach(fileImg);
  function meta(){
@@ -1840,7 +1848,23 @@ function gcPop(from){
   for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*0.45:r;
    const x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
   ctx.closePath();ctx.fill();ctx.restore();}
- const stars=(cx,cy,n,r)=>{for(let i=0;i<n;i++)star(cx+(i-(n-1)/2)*(r*2.3),cy,r,'#f7b731');};
+ /* drum1 fix (Sensei, 21/12/2026): grade stars are the game's yellow rp-star icon,
+    not a drawn polygon; the polygon stays only as a not-yet-loaded fallback */
+ const stars=(cx,cy,n,r)=>{for(let i=0;i<n;i++){const x=cx+(i-(n-1)/2)*(r*2.3);
+  if(starImg.complete&&starImg.naturalWidth){const w=r*2.15,h=w*starImg.naturalHeight/starImg.naturalWidth;
+   ctx.drawImage(starImg,x-w/2,cy-h/2,w,h);}
+  else star(x,cy,r,'#f7b731');}};
+ /* ammo / armor as the shared game discs (DESIGN section 7): sword = ammo, shield =
+    armor, disc colour = system; replaces the ammo/armor text on gacha cards */
+ function typeDisc(cx,cy,d,kind,color){
+  ctx.save();
+  ctx.shadowColor='rgba(15,40,70,.25)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(cx,cy,d/2,0,6.29);ctx.fill();
+  ctx.shadowColor='transparent';
+  const im=kind==='atk'?atkImg:defImg;
+  if(im.complete&&im.naturalWidth){const s=d*0.62;ctx.drawImage(im,cx-s/2,cy-s/2,s,s);}
+  ctx.restore();
+ }
  function drawAvatar(name,x,y,w,h,r){
   ctx.save();rr(x,y,w,h,r);ctx.clip();
   const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#cfeeff');g.addColorStop(1,'#8fd0f5');
@@ -1852,12 +1876,6 @@ function gcPop(from){
  }
  function rainbow(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);
   ['#ff8fab','#ffc93c','#7ee787','#56ccf2','#a855f7'].forEach((c,i)=>g.addColorStop(i/4,c));return g;}
- function pill(cx,cy,text,color){
-  ctx.save();ctx.font='800 12px \"Nunito Sans\",sans-serif';const w=ctx.measureText(text).width+22;
-  ctx.fillStyle=color;rr(cx-w/2,cy-11,w,22,11);ctx.fill();
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,cx,cy+0.5);ctx.restore();
-  return w;
- }
  function drawProfile(r,cx,cy,w,h,rot,alpha){
   ctx.save();ctx.translate(cx,cy);ctx.rotate(rot*Math.PI/180);ctx.globalAlpha=alpha==null?1:alpha;
   ctx.shadowColor='rgba(10,40,80,.35)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;
@@ -1868,16 +1886,16 @@ function gcPop(from){
   rr(-w/2,-h/2,w,36,14);ctx.fill();ctx.fillRect(-w/2,-h/2+22,w,14);
   ctx.fillStyle='#fff';ctx.font='800 13px \"Nunito Sans\",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
   ctx.fillText('HỒ SƠ ỨNG TUYỂN',-w/2+14,-h/2+18);
-  ctx.textAlign='right';ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
+  ctx.textAlign='right';
+  if(starImg.complete&&starImg.naturalWidth){ctx.fillText(String(r.rar),w/2-34,-h/2+18);
+   ctx.drawImage(starImg,w/2-31,-h/2+9,18,18*starImg.naturalHeight/starImg.naturalWidth);}
+  else ctx.fillText(r.rar+'★',w/2-14,-h/2+18);
   drawAvatar(r.name,-w/2+16,-h/2+48,w-32,h*0.4,10);
   ctx.fillStyle=NAVY;ctx.font='800 26px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
   ctx.fillText(r.name,0,h/2-96);
   stars(0,h/2-68,r.rar,10);
-  const amT=TYPE[r.am]?TYPE[r.am][1]:'Đạn '+r.am,arT='Giáp '+ARM[r.ar][0];
-  ctx.font='800 12px \"Nunito Sans\",sans-serif';
-  const w1=ctx.measureText(amT).width+22,w2=ctx.measureText(arT).width+22,gap=8,tot=w1+w2+gap;
-  pill(-tot/2+w1/2,h/2-38,amT,AMH[r.am]||NAVY);
-  pill(tot/2-w2/2,h/2-38,arT,ARM[r.ar][1]);
+  typeDisc(-20,h/2-38,32,'atk',AMH[r.am]||NAVY);
+  typeDisc(20,h/2-38,32,'def',ARM[r.ar][1]);
   ctx.fillStyle='#5a7292';ctx.font='700 12.5px \"Nunito Sans\",sans-serif';
   ctx.fillText(r.slot+' · '+r.role,0,h/2-12);
   if(r.name===target.name){
@@ -2104,9 +2122,8 @@ function gcPop(from){
    ctx.fillStyle=NAVY;ctx.font='800 11px \"Nunito Sans\",sans-serif';ctx.textAlign='center';
    ctx.fillText(r.name,x+cw/2,y+74,cw-6);
    stars(x+cw/2,y+90,r.rar,6);
-   ctx.font='800 9.5px \"Nunito Sans\",sans-serif';
-   ctx.fillStyle=AMH[r.am]||NAVY;ctx.fillText(TYPE[r.am]?TYPE[r.am][1]:'Đạn '+r.am,x+cw/2,y+106);
-   ctx.fillStyle=ARM[r.ar][1];ctx.fillText('Giáp '+ARM[r.ar][0],x+cw/2,y+119);
+   typeDisc(x+cw/2-14,y+111,21,'atk',AMH[r.am]||NAVY);
+   typeDisc(x+cw/2+14,y+111,21,'def',ARM[r.ar][1]);
    if(r.isNew&&newImg.complete&&newImg.naturalWidth)ctx.drawImage(newImg,x+3,y+3,36,16);
    ctx.restore();
   });
@@ -4895,10 +4912,22 @@ function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
   <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
    ${JRW.map(([s,c])=>`<tr><td>${fmt(s)}</td><td>+${c}</td><td><b>${sum+=c}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
-// ===== JFD map (#jfdMap, 03/12, owner: "y chang" the game's exercise select): the city map with one card per location.
-// Stadium = this / next season (tag, enemy, name, "Thông tin" opens the season popup like the game's Info), the other two
-// are "Coming soon ???" like in game. Icons: Icons/jfd/wiki/ = the wiki's own file names (get_jfd_assets.ps1); a missing file just hides.
+// ===== JFD map (#jfdMap, 03/12 + jfd1 23/12, owner: background and three cards like the game's exercise select):
+// stadium = the open season ("Vào" opens its meta), hall = "Coming soon ???", sports field = the known next season
+// ("Thông tin" previews it). Icons: Icons/jfd/wiki/ = the wiki's own file names; a missing file just hides.
 const JFE={Shooting:'EnemyInfo_Boxcat_Terror',Escort:'EnemyInfo_Avantgardekun_Millenium_AR',Defense:'EnemyInfo_Sweeper_Decagram_Taser_White',Assault:'EnemyInfo_Totem03_TimeAttack'};
+const JFVN={Shooting:'Diễn tập Bắn súng',Defense:'Diễn tập Phòng thủ',Assault:'Diễn tập Đột phá',Escort:'Diễn tập Hộ tống'};
+// jfd1 meta is tied to Shooting 16 (Outdoor, blue armor) only: a later Shooting season must not inherit these teams.
+// Sources read 23/12/2026: Kamigame + AppMedia JP 09/2026 (same rules), cross-checked with a Global 253,598 run on
+// 22/12/2026. Suzumi (Magical) is deliberately absent: JP teams use her, but she is not on Global in 12/2026.
+const JFMETA={teams:[
+ [['Shiroko*Terror','Asuna','Shun','Akane'],['Ako','Himari'],'Mở Shiroko*Terror → Ako → Himari → Akane → Asuna; sau đó lặp buff và Akane, Shun dùng khi cost sắp tràn. Thay Asuna bằng Sakurako, Aris (Armed), Haruna, Chise hoặc Shun (Swimsuit).'],
+ [['Hoshino (Armed)','Kayoko (New Year)','Aru (Dress)','Koharu (Swimsuit)'],['Rio','Shiroko (Swimsuit)'],'Mở Kayoko (New Year) → Rio → Shiroko (Swimsuit) → Aru (Dress) → Hoshino (Armed). Thay Koharu (Swimsuit) bằng Aris (Armed), Haruna, Wakamo, Kokoro hoặc Seia (Swimsuit).'],
+ [['Hasumi (Track)','Izuna','Kei','Chinatsu (Hot Spring)'],['Ibuki (Swimsuit)','Kisaki'],'Mở Ibuki (Swimsuit) → Kei → Izuna → Chinatsu (Hot Spring) → Kisaki. Giữ hai Dealer trong vùng buff của Kei; mỗi Box Cat ưu tiên Izuna kéo HP xuống dưới 60% trước khi dồn EX của Hasumi (Track).']],
+ core:[['DPS đòn thường / Normal Skill',['Shiroko*Terror','Sakurako','Izuna','Izuna (Swimsuit)']],
+  ['DPS dồn EX',['Hoshino (Armed)','Aris (Armed)','Mika (Swimsuit)','Hasumi (Track)','Wakamo','Haruna']],
+  ['Buff',['Kayoko (New Year)','Hare (Camp)','Aru (Dress)','Seia (Swimsuit)','Kokoro','Nagisa (Swimsuit)','Ibuki (Swimsuit)','Rio','Kisaki']],
+  ['Hồi / giảm cost',['Shiroko (Swimsuit)','Michiru (Dress)','Kisaki','Himari','Shun','Shun (Swimsuit)','Seia']]]};
 const JG_='TimeAttackGeas_Icon_';
 const JRI={cost:[JG_+'Ally_Buff_RegenCost','Tăng hồi cost cả đội'],exdown:[JG_+'Enemy_Buff_ReduceExDamagedRate','Địch nhận ít damage EX hơn']};
 const JARI={special:JG_+'ArmorType_Unarmed',light:JG_+'ArmorType_LightArmor',heavy:JG_+'ArmorType_HeavyArmor',elastic:JG_+'ArmorType_ElasticArmor'};
@@ -4907,27 +4936,52 @@ const jIc=(f,t,c='')=>`<img${c?` class="${c}"`:''} src="Icons/jfd/wiki/${f}.png"
 const JLK='<svg class="jlk" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3"/><rect x="5" y="10" width="14" height="11" rx="2.5"/></svg>';
 // season popup in the site's own matchup-popup language (owner 03/12: the game screenshot was only a reference for the content):
 // apHead-style header tinted by the enemy armor, the shared date band (whenHTML), then rule / reward rows with the game's icons
-function jfdPop(b,on){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JARI[b.a],'Địch mặc '+AR[b.a][1].toLowerCase()],...(b.ri||[]).map(k=>JRI[k])];
- const row=([f,t])=>`<li>${jIc(f,'')}<span>${t}</span></li>`;
- return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${b.t} Exercise${b.n?' '+b.n:''}</h4></div></div>
+function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JARI[b.a],'Địch mặc '+AR[b.a][1].toLowerCase()],...(b.ri||[]).map(k=>JRI[k])];
+ const row=([f,t])=>`<li>${jIc(f,'')}<span>${t}</span></li>`,am=jAmmo(b.a);
+ const team=([st,sp,note],i)=>`<section class="jteam"><h6>Đội ${i+1}</h6><div class="jteam-row"><span>Striker</span><div class="chips">${st.map(pnm).join('')}</div></div>
+   <div class="jteam-row"><span>Special</span><div class="chips">${sp.map(pnm).join('')}</div></div><p>${note}</p></section>`;
+ const metaHTML=meta?`<div class="jmeta">
+   <h5 class="aph5">Meta mùa này</h5>
+   <div class="jprin">
+    <p><b>Mỗi đội ít nhất 2 Damage Dealer</b> để kích hoạt tăng hồi cost ở phase 3–4; Dealer ở hàng Special như Shiroko (Swimsuit) cũng tính.</p>
+    <p><b>Phase 4:</b> Box Cat còn từ 60% HP thì damage EX bị giảm mạnh. Mang một DPS đòn thường / Normal Skill để kéo HP xuống dưới 60%, rồi mới dồn EX.</p>
+    <p>Box Cat không tấn công nên <b>không cần tank hay healer</b>. Ưu tiên <span class="tag ${AM[am][0]}">${AM[am][1]}</span>, buff cho hai Dealer và một nguồn hồi hoặc giảm cost.</p>
+    <p>Mục tiêu đủ <b>140 coin</b> là <b>241.500 điểm</b>. Ba đội dưới đây không trùng học sinh; chip ghi rõ em nào roster của Sensei chưa có.</p>
+   </div>
+   <h5 class="aph5">Ba đội mẫu không trùng</h5><div class="jteams">${JFMETA.teams.map(team).join('')}</div>
+   <h5 class="aph5">Học sinh cốt lõi và thay thế</h5>
+   <div class="jcore">${JFMETA.core.map(([h,x])=>`<section><h6>${h}</h6><div class="chips">${x.map(pnm).join('')}</div></section>`).join('')}</div>
+   <p class="lnote">Cập nhật 23/12/2026 · đối chiếu Kamigame và AppMedia JP tháng 09/2026 (cùng địa hình, giáp và luật) với đội Global đã đánh thật ngày 22/12/2026. Đội JP có Suzumi (Magical) không đưa lên vì em chưa ra mắt Global ở thời điểm này.</p>
+  </div>`:'';
+ return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${JFVN[b.t]||b.t+' Drill'}${b.n?' '+b.n:''}</h4></div></div>
   ${whenHTML(b,new Date(),'')}
   <h5 class="aph5">Luật đặc biệt</h5><ul class="jrl">${ru.map(row).join('')}</ul>
+  ${b.p?'<p class="lnote">Lịch, giáp và địa hình là dự đoán theo JP; luật chi tiết chưa được xác nhận trong game.</p>':''}
+  ${metaHTML}
   <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
-function jfdMap(b,on){const m=document.getElementById('jfdMap');if(!m)return;
- const cs=c=>`<div class="jloc ${c}"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
+function jfdMap(b,on,next){const m=document.getElementById('jfdMap');if(!m)return;
+ const cs=`<div class="jloc jl2"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
+ const nextCard=next?`<div class="jloc jl3"><div class="jcard lk next"><span class="jtag">Diễn tập tiếp theo</span>
+   <span class="jic">${jIc(JFE[next.t]||JFE.Shooting,'')}${JLK}</span><b>${JFVN[next.t]||next.t+' Drill'}</b>
+   <button type="button" class="rf jinfo jnext-info">Thông tin</button></div></div>`
+  :`<div class="jloc jl3"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
  m.innerHTML=`<div class="jmap-in"><img class="jmbg" src="BG/BG_Joint_Firing_Drill.webp" alt="">
-  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag${on?' on':''}">${on?'Đang mở':'Mùa tới'}</span>
-   <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${b.t} Drill</b>
-   <button type="button" class="rf jinfo">Thông tin</button></div></div>${cs('jl2')}${cs('jl3')}</div>`;
- m.querySelector('.jinfo').addEventListener('click',e=>apOpen(jfdPop(b,on),e.currentTarget));}
+  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag">${on?'Mở diễn tập':'Mùa tới'}</span>
+   <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${JFVN[b.t]||b.t+' Drill'}</b>
+   <button type="button" class="${on?'go jenter':'rf jinfo'}">${on?'Vào':'Thông tin'}</button></div></div>${cs}${nextCard}</div>`;
+ const enter=m.querySelector('.jenter,.jl1 .jinfo');
+ if(enter)enter.addEventListener('click',e=>apOpen(jfdPop(b,on,on&&b.t==='Shooting'&&b.a==='special'&&b.g==='outdoor'&&b.n===16),e.currentTarget));
+ const info=m.querySelector('.jnext-info');
+ if(info&&next)info.addEventListener('click',e=>apOpen(jfdPop(next,false),e.currentTarget));}
 // the screen: rebuilt when the season or its state changes, the line under the title ticks every second while it is open
 const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};const cd=document.getElementById('jfdCd');let key='';
  const tabs=document.getElementById('jfdTabs'),P=[...s.querySelectorAll('.jp')];
  tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t);});
   P.forEach(p=>p.hidden=p.dataset.p!==t.dataset.p);});
- return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E,k=b.s+on;
-  if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);jfdMap(b,on);}
+ return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E;
+  const next=JFD.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.S>b.S).sort((p,q)=>p.S-q.S)[0],k=b.s+on+(next?next.s:'');
+  if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);jfdMap(b,on,next);}
   const v=on?`${b.t} Exercise đang mở · ${VNs(b.S)} → ${VNs(b.E)} · còn ${left(b.E-now)}`:now<b.S?`Đợt sau: ${b.t} Exercise · ${VNs(b.S)} → ${VNs(b.E)} · mở sau ${days(b.S-now)} ngày`:'Chưa có lịch đợt mới';
   if(cd.textContent!==v)cd.textContent=v;};})();
 jfdScr();
@@ -5768,7 +5822,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],
-  's-jfd':['Joint Firing Drill','Tab "Mùa này" mở sẵn: giáp, địa hình, luật từng phase của đợt đang mở và đội gợi ý ngay bên dưới. Các tab sau: Cách chơi, Kiểu đề, Thưởng.|Dòng dưới tiêu đề đếm giờ đợt đang mở (hoặc ngày mở đợt sau) theo giờ Việt Nam.|Đội gợi ý lọc từ roster của bạn: đúng hệ đạn khắc giáp địch và bậc địa hình S / A, 6 người mỗi nhóm, chỉ hiện khi có đợt đang mở.']};
+  's-jfd':['Joint Firing Drill','Thẻ trái là đợt đang mở: bấm Vào để xem luật, meta, ba đội mẫu và học sinh thay thế.|Thẻ phải là đợt tiếp theo đã biết tên; bấm Thông tin để xem trước lịch, địa hình và giáp địch.|Thẻ giữa Coming soon là nội dung chưa công bố. Giờ trên trang đã đổi sang giờ Việt Nam.']};
  const cur=()=>{const s=document.querySelector('.screen.on');return s?s.id:'home';};
  // {thm} = the theme button's own moon / sun drawings (an emoji 🌙 / ☀ would be turned into the JFD terrain icons by icons.js)
  const IC='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-.2em;fill:currentColor">',

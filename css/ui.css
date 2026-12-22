@@ -1035,12 +1035,12 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
 :is(#s-jfd,#s-frr) .jgr.gS{background:#e8930c}:is(#s-jfd,#s-frr) .jgr.gA{background:#21b37f}
 #s-jfd .jsb{background:#ff7fa6}
 #s-jfd .jrw td,#s-jfd .jrw th{text-align:center;padding:6px 8px;font-variant-numeric:tabular-nums}
-/* ===== JFD MAP (03-04/12, content from the game's exercise select, look = this site's): the city map (square picture) fills the
-   whole screen like a cover background; one frosted-glass card per location, its tail on the building. The map square is
-   W = max(width, height) of the frame and is slid so the point (--fx, --fy) sits in the middle, never showing its own edge.
-   All card sizes follow W (--fz = W/100), so the cards stay on their buildings at every window size. js: jfdMap / jfdPop */
+/* ===== JFD MAP (03-04/12 + jfd1 23/12, background and three cards from the game's exercise select): the square city map
+   fills the screen. On desktop it is zoomed to 126% of the frame width so the stadium is cropped at the left and the
+   sports field sits right of centre, closer to the in-game camera; phone keeps the taller cover crop. Card sizes follow
+   the frame width, not the zoomed map, so the three cards stay readable. js: jfdMap / jfdPop */
 #s-jfd .jmap{position:relative;overflow:hidden;container-type:size;height:calc(var(--rbh,100lvh) - var(--tb,56px));min-height:320px;margin:0;
- border-radius:0;background:#9fd3f5;--fx:.43;--fy:.52}
+ border-radius:0;background:#9fd3f5;--fx:.46;--fy:.57}
 /* the map is the whole screen, fitted to it EXACTLY like the lobby scene (#lobbyScene): --rbh = the phone screen in pixels (js
    "phone room backdrop", re-read only on rotation), so Safari's bars growing / shrinking never resize it, and the map also fills
    the strip under the floating bottom bar. Nothing may sit below it (bug 04/12, iPhone: dragging scrolled the page, the top bar
@@ -1058,14 +1058,14 @@ html:has(#s-jfd.screen.on){overscroll-behavior:none}
 #s-jfd>.cast{display:none!important}
 #s-jfd>.pane{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#s-jfd .jmap-in{--W:max(100cqw,100cqh);--fz:calc(var(--W) / 100);--cw:calc(var(--W) * .125);
+#s-jfd .jmap-in{--W:max(126cqw,100cqh);--fz:calc(100cqw / 100);--cw:13.5cqw;
  --ml:clamp(calc(100cqw - var(--W)),calc(50cqw - var(--fx) * var(--W)),0px);position:absolute;width:var(--W);height:var(--W);
  left:var(--ml);top:clamp(calc(100cqh - var(--W)),calc(50cqh - var(--fy) * var(--W)),0px)}
 #s-jfd .jmbg{display:block;width:100%;height:100%;object-fit:cover}
 /* x is clamped to the visible strip (--ml = map offset): on tall phones the map shows <55% of its width and the side cards were cut (bug 04/12) */
 #s-jfd .jloc{position:absolute;top:calc(var(--y) * 100%);width:var(--cw);transform:translate(-50%,calc(-100% - var(--fz) * 1.4));
  left:clamp(calc(var(--cw) / 2 + 8px - var(--ml)),calc(var(--x) * 100%),calc(100cqw - var(--ml) - var(--cw) / 2 - 8px))}
-#s-jfd .jl1{--x:.19;--y:.47}#s-jfd .jl2{--x:.46;--y:.58}#s-jfd .jl3{--x:.66;--y:.53}
+#s-jfd .jl1{--x:.18;--y:.56}#s-jfd .jl2{--x:.46;--y:.63}#s-jfd .jl3{--x:.665;--y:.58}
 /* the card = lobby-tile glass: frosted white (night blue in dark mode), light rim, soft shadow; the tail takes the same tint */
 #s-jfd .jcard{--g:rgba(255,255,255,.74);position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--fz) * .5);
  padding:calc(var(--fz) * 1.3) calc(var(--fz) * .8) calc(var(--fz) * 1.1);border-radius:calc(var(--fz) * 1.2);text-align:center;color:var(--navy);
@@ -1073,7 +1073,7 @@ html:has(#s-jfd.screen.on){overscroll-behavior:none}
  border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(20,45,80,.25)}
 html[data-theme=dark] #s-jfd .jcard{--g:rgba(28,30,56,.8);border-color:rgba(200,200,255,.28);color:#fff}
 #s-jfd .jcard::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:calc(var(--fz) * 1.3) solid transparent;border-bottom:0;border-top-color:var(--g)}
-#s-jfd .jcard b{font-size:calc(var(--fz) * 1.55);font-weight:800;line-height:1.15;color:inherit}
+#s-jfd .jcard b{font-size:calc(var(--fz) * 1.38);font-weight:800;line-height:1.15;color:inherit;text-wrap:balance}
 #s-jfd .jic{position:relative;width:72%;aspect-ratio:1;display:grid;place-items:center}
 #s-jfd .jic img{width:100%;height:100%;object-fit:contain}
 #s-jfd .jcard.lk .jic img{filter:grayscale(.4) brightness(.6)}
@@ -1085,9 +1085,11 @@ html[data-theme=dark] #s-jfd .jcard{--g:rgba(28,30,56,.8);border-color:rgba(200,
  padding:calc(var(--fz) * .3) calc(var(--fz) * 1.1);border-radius:var(--r-pill);background:var(--bb);color:#1e2b3e;
  font-size:calc(var(--fz) * 1.2);font-weight:800;line-height:1.2;box-shadow:0 3px 10px rgba(20,40,70,.25)}
 #s-jfd .jtag::after{content:"";position:absolute;left:calc(var(--fz) * 1.2);top:100%;border:calc(var(--fz) * .55) solid transparent;border-top-color:var(--bb);border-bottom:0}
-#s-jfd .jtag.on{--bb:#ff7fa6;color:var(--ink)}
-/* "Thông tin" = secondary glass button (.rf system, uxg1: info is not the main action); width / gap / 44px touch floor here */
-#s-jfd .jinfo{align-self:center!important;width:86%!important;margin:calc(var(--fz) * .3) auto 0!important;min-height:max(44px,calc(var(--fz) * 3.4))!important;padding:0 6px!important}
+/* "Vào" is the one primary action (.go); "Thông tin" stays secondary glass (.rf, uxg1). Both keep the 44px touch floor. */
+#s-jfd :is(.jenter,.jinfo){align-self:center!important;width:86%!important;margin:calc(var(--fz) * .3) auto 0!important;min-height:max(44px,calc(var(--fz) * 3.4))!important;padding:0 6px!important}
+#s-jfd .jcard.next{--g:rgba(105,119,140,.68);color:#fff;border-color:rgba(255,255,255,.5)}
+html[data-theme=dark] #s-jfd .jcard.next{--g:rgba(40,44,62,.78)}
+#s-jfd .jcard.next .jinfo{color:var(--navy)}
 /* "Coming soon ???" = the locked lobby glass (grey, white text) */
 #s-jfd .jcard.cs{--g:rgba(120,132,150,.62);color:#fff;border-color:rgba(255,255,255,.45);padding-top:calc(var(--fz) * 1.6);padding-bottom:calc(var(--fz) * 1.9)}
 html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
@@ -1096,19 +1098,20 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
 #s-jfd .jcard.cs b{font-weight:600}
 @media (max-width:900px){
  /* phone (portrait): the square is as tall as the frame, so only its middle ~55% shows: points pulled in, cards a bit bigger */
- #s-jfd .jmap{--fx:.42}
- #s-jfd .jmap-in{--fz:calc(var(--W) / 78);--cw:calc(var(--W) * .11)}
- #s-jfd .jl1{--x:.2}#s-jfd .jl3{--x:.64}
+ #s-jfd .jmap{--fx:.42;--fy:.52}
+ #s-jfd .jmap-in{--W:max(100cqw,100cqh);--fz:calc(var(--W) / 78);--cw:calc(var(--W) * .11)}
+ #s-jfd .jl1{--x:.2;--y:.47}#s-jfd .jl3{--x:.64;--y:.53}
+ #s-jfd .jl3 .jtag{left:auto;right:calc(var(--fz) * .45);font-size:calc(var(--fz) * 1.02)}
  /* card is only ~7 fz wide inside here: "COMING" at 2.2 fz spilled out (bug 04/12) */
  #s-jfd .jcard.cs i{font-size:calc(var(--fz) * 1.45)}
  /* cards were ~11% of the map = ~80px on an iPhone: "Shooti / ng Drill" split mid-word and "Thông tin" ran out of the card
     (bug 04/12). Width now follows the SCREEN width: 26% each, so the 3 cards side by side keep a gap of ~20px between them
     (middle card nudged left to make that room) and never touch the screen edge (the 8px clamp in .jloc) */
  #s-jfd .jmap-in{--cw:min(26cqw,calc(var(--W) * .2))}
- #s-jfd .jl2{--x:.44}
+ #s-jfd .jl2{--x:.44;--y:.58}
  /* words wrap between words only (the phone anti-cut rule lets text break anywhere, that is what split "Shooting") */
- #s-jfd .jcard :is(b,i,.jinfo){overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
- #s-jfd .jinfo{width:auto!important;min-width:86%;max-width:100%;white-space:nowrap;font-size:var(--fs-sm)!important}
+ #s-jfd .jcard :is(b,i,.jenter,.jinfo){overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+ #s-jfd :is(.jenter,.jinfo){width:auto!important;min-width:86%;max-width:100%;white-space:nowrap;font-size:var(--fs-sm)!important}
 }
 /* season popup (js jfdPop) inside the shared matchup popup #apop: its header / date band / section titles come from that popup;
    only the rule rows are new = game icon + plain text, the same glass row as the matchup bars */
@@ -1116,6 +1119,25 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
 #apop .jrl li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:var(--r-md);background:rgba(255,255,255,.6);border:1px solid rgba(30,52,86,.1);font-size:var(--fs-sm);line-height:1.35}
 #apop .jrl img{width:36px;height:36px;object-fit:contain;flex:none}
 html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+/* jfd1 meta popup: wider on desktop, one scrolling sheet on phone; team cards keep Striker and Special rows separate */
+#apop:has(.jmeta) .apb{width:min(920px,100%);max-height:min(92vh,900px);max-height:min(92dvh,900px)}
+#apop .jmeta{display:grid;gap:10px;margin-top:4px}
+#apop .jmeta .aph5{margin-top:6px}
+#apop .jprin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#apop .jprin p{margin:0;padding:10px 12px;border:1px solid rgba(30,52,86,.1);border-radius:var(--r-md);background:rgba(255,255,255,.55);font-size:var(--fs-sm);line-height:1.5}
+#apop .jteams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+#apop .jteam{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid rgba(30,52,86,.12);border-radius:var(--r-md);background:rgba(255,255,255,.62)}
+#apop .jteam h6,#apop .jcore h6{margin:0;font-size:var(--fs-md);color:var(--ink)}
+#apop .jteam-row{display:grid;gap:5px}
+#apop .jteam-row>span{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
+#apop .jteam p{margin:auto 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--ink)}
+#apop .jcore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#apop .jcore section{display:grid;align-content:start;gap:6px;padding:10px 12px;border:1px solid rgba(30,52,86,.1);border-radius:var(--r-md);background:rgba(255,255,255,.45)}
+html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+@media (max-width:900px){
+ #apop:has(.jmeta) .apb{width:100%;max-height:94vh;max-height:94dvh}
+ #apop .jprin,#apop .jteams,#apop .jcore{grid-template-columns:minmax(0,1fr)}
+}
 @media (min-width:901px){
  /* 12 equal columns, one gap, rows 1 : 1 : .55 → every card edge sits on a shared column line
     row 1: TA·GA (6, ≈ 2:1 for the wide boss banners) | Banner (3) | Học sinh (3)
@@ -3318,7 +3340,11 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #s-boss #bf>button{flex:none;padding:0 16px!important}
 #bf>button:first-of-type{padding-left:22px!important}
 #bf>button:last-of-type{padding-right:22px!important}
-#rfil{flex:1 1 360px}
+#rfil{flex:1 1 360px;margin:0} /* .filters base margin-bottom:14px made the bar's margin box 60px tall; centred in .tools it sat 7px above the search box (Sensei 22/12) */
+/* search box sharing a toolbar row with a group-A bar: same 46px height, edges flush */
+#roster .tools{align-items:stretch}
+#roster .tools input,#tier .qrow input{height:46px;padding-top:0;padding-bottom:0}
+#fopen{min-height:46px}
 .gtabs .seg{flex:1 1 auto}
 @media (max-width:900px){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
@@ -3365,6 +3391,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #bf>button:first-of-type{padding-left:12px!important}
  #bf>button:last-of-type{padding-right:12px!important}
  #rfil{flex:1 1 100%}
+ #roster .tools input,#tier .qrow input{height:48px}
+ #fopen{min-height:48px}
 }
 @media (prefers-reduced-motion:reduce){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{transition:none!important}
