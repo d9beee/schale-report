@@ -90,7 +90,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Hệ đạn theo màu (đạn đỏ/vàng/xanh/tím/xanh ngọc; khóa E/P/M/S/C giữ nguyên) | `const TYPE=` · `const AM=` |
 | Học sinh đang có | `const OWN={}` |
 | Boss: cơ chế, đội, thẻ mở đầu | `const BOSSES3=` · `const BOSS_KEYS=` · `teams`/`bxTeams` đội theo độ khó · `stbm`/`stbh` bảng Stats hai phase |
-| Giáp boss theo màu (giáp đỏ/vàng/xanh/tím/xanh ngọc) | `const AR={` · `ARMC` giáp học sinh · `UARM_L` tab giáp usage |
+| Giáp boss theo màu (giáp đỏ/vàng/xanh/tím/xanh ngọc) | `const AR={` · `ARMC` giáp học sinh · `UARM_L` tab giáp usage · nhãn usage sinh ở `scripts/extract_usage.py` (`ARMOR`/`BOSSDISP`: giáp theo màu + Geburah/Drum Crab, maint1) |
 | Lịch banner + đánh giá quay | `.map(b=>({...b,S:new Date(b.s)` (dữ liệu ngay trên) · `const VD=` |
 | Lịch Joint Firing Drill | `===== Joint Firing Drill schedule` |
 | Địa hình JFD từng học sinh | `const JTR={}` |
@@ -117,7 +117,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Banner: vẽ tuần, chọn tuần | `function renderBan` · `function curBan` |
 | Popup Pyroxene: dự báo + ô nhập số dư cộng dồn từng banner | `function pyroPop` · `pyro-bal` · khóa `ba_pyr` |
 | Quét ảnh/video (AI lai j7x6, một nút) | `aiPopup('j7')` · `function aiScanRun(file,mode)` seek sự kiện/MAD 7,0/OCR lô + cứu hộ multi-crop/đa ngưỡng · `aiDetect` · `aiExtract` · model `models/ai-scanner/*.onnx` · credit j7x6 / AGPL-3.0 |
-| Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`) · khóa `ba_gacha` |
+| Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`, sinh bằng `scripts/gen_gacha.py`, override `MANUAL_ADD` khi SchaleDB chậm cờ Global) · khóa `ba_gacha` |
 | Changelog (loa sảnh + popup `#clog`) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |

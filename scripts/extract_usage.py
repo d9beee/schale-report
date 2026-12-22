@@ -43,10 +43,15 @@ print(f'index: {len(ids)} students', file=sys.stderr)
 
 ROW = re.compile(r'^JP\s+([RE])(\d+)\s+(.+?):\s+own\s+([\d.]+)%,\s+borrowed\s+([\d.]+)%', re.M)
 NAME = re.compile(r'^#\s+(.+?)\s+\(\d+\)', re.M)
-ARMOR = {'Unarmed': ('base', 'Gốc'), 'LightArmor': ('light', 'Light'),
-         'HeavyArmor': ('heavy', 'Heavy'), 'ElasticArmor': ('elastic', 'Elastic')}
+# armor labels are display text: site language is armor by colour (DESIGN §2,
+# Sensei 21/12/2026) — Light=giáp đỏ, Heavy=giáp vàng, Special=giáp xanh,
+# Elastic=giáp tím, Composite=giáp xanh ngọc. Keys stay internal.
+ARMOR = {'Unarmed': ('base', 'giáp gốc'), 'LightArmor': ('light', 'giáp đỏ'),
+         'HeavyArmor': ('heavy', 'giáp vàng'), 'SpecialArmor': ('special', 'giáp xanh'),
+         'ElasticArmor': ('elastic', 'giáp tím'), 'CompositeArmor': ('composite', 'giáp xanh ngọc')}
 # feed boss spellings -> the names this site (and the game) uses
-BOSSDISP = {'Perorozilla': 'Perorodzilla', 'Shiro&Kuro': 'Shiro & Kuro', 'HOD': 'Hod'}
+BOSSDISP = {'Perorozilla': 'Perorodzilla', 'Shiro&Kuro': 'Shiro & Kuro', 'HOD': 'Hod',
+            'Gebura': 'Geburah', 'Drumbarka': 'Drum Crab'}
 
 def parse_desc(desc):
     """'Goz Unarmed (Indoor) 2026-11-18' -> (boss, armKey, armLabel, date)"""
