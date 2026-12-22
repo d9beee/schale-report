@@ -37,17 +37,34 @@ def main():
     while isinstance(ws.cell(r, 2).value, datetime.datetime):
         rows.append(r)
         r += 1
+    # Sheet year typo guard (22/12/2026): rows after 2027-03-30 say 2026-04-06
+    # onwards. When a week starts exactly one year before the previous week
+    # ends (same month/day), the intended year is the previous week's year.
+    # Normalize BEFORE filtering, else the typo rows get filtered out and the
+    # tail weeks overlap the head weeks.
+    dates, prev_end = {}, None
+    for x in rows:
+        s, e = ws.cell(x, 2).value, ws.cell(x, 3).value
+        if prev_end and s.date() < prev_end:
+            try:
+                s2 = s.replace(year=s.year + 1); e2 = e.replace(year=e.year + 1)
+            except ValueError:
+                s2 = e2 = None
+            if s2 and s2.date() == prev_end:
+                s, e = s2, e2
+        dates[x] = (s, e); prev_end = e.date()
     if a.start:
         start = datetime.date.fromisoformat(a.start)
-        rows = [x for x in rows if ws.cell(x, 2).value.date() >= start]
+        rows = [x for x in rows if dates[x][0].date() >= start]
     else:
         today = datetime.date.today()
-        rows = [x for x in rows if ws.cell(x, 3).value.date() > today]  # current week first
+        rows = [x for x in rows if dates[x][1].date() > today]  # current week first
+    fixed = [(x, dates[x][0], dates[x][1]) for x in rows[:40]]
     weeks = [{
-        's': iso(ws.cell(x, 2).value), 'e': iso(ws.cell(x, 3).value),
+        's': iso(s), 'e': iso(e),
         'b': ws.cell(x, 13).value or None, 'r': ws.cell(x, 16).value or None,
         'inc': num(ws.cell(x, 28).value), 'cum': num(ws.cell(x, 23).value),
-    } for x in rows[:40]]
+    } for x, s, e in fixed]
 
     # --- events: 'Event', rows 5+ while col B non-empty; col D skipped (#REF! in source) ---
     ev = wb['Event']
