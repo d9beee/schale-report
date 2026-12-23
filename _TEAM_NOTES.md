@@ -1,3 +1,9 @@
+## tabfix1 — vách xiên lưới tab điện thoại lệch bậc giữa hai hàng (23/12/2026, nền d7a0deb bot live trên white1 6147807)
+
+- Sensei quay video iPhone: tab Kỹ năng popup học sinh, khối chọn tối sai hình so frame gốc — điểm nhọn dưới-trái thò khỏi đường chia hàng dưới. Gốc: lưới nhiều hàng mỗi hàng skew quanh tâm hàng riêng, tại ranh giới hàng vách xiên lệch bậc tan12°×cao = 10,2px (cả ba rãnh cao 48). Quét Playwright toàn trang: chỉ 3 rãnh lưới điện thoại này bị; mọi rãnh một hàng (máy tính mọi thanh, PvP, JFD, Roster, loại boss, Học sinh, usage, Người mới, nhóm B Cài đặt/Kế hoạch/UE/skill/bxseg) không bị.
+- Sửa một khối tabfix1 cuối `css/ui.css` (≤900px): dịch hàng 1 +nửa lệch, hàng 2 −nửa lệch (tuần Banner hàng 3 − tiếp 10,2px), nhãn `tlab` dịch bù giữ căn giữa, bleed mép ngoài 12px (popup/Nhiệm vụ) / 22px (Banner) và chỉ đoạn đầu/cuối hàng bleed — bỏ `margin-left:-6px` mọi đoạn lưới vốn chồng vách 6px. `:active` giữ cùng translate. DESIGN §6 ghi luật vách thẳng liên tục qua mọi hàng.
+- Sửa `css/ui.css`, `index.html` (cache ui `d=20261223-tabfix1`), `DESIGN.md` §6, team notes. Giữ `ba_terms_v1`. Chưa push, chờ Sensei kiểm iPhone thật.
+
 ## white1 — nền trắng popup học sinh theme sáng điện thoại (23/12/2026, nền 7e95d6d perf2)
 
 - Sensei chụp iPhone Nagisa (Swimsuit) sáng: sheet trắng tinh, rãnh 4 tab mất nền, tab chưa chọn trắng trên trắng. Truy gốc: không phải perf2/hdr — ảnh sáng hdr1/hdr2/perf2 đều trắng sẵn; rule cũ chống lag điện thoại đặt sheet `background:var(--paper)` (#fff sáng) + `.gr` trắng 82%, trong khi tab chưa chọn hệ tab1 cũng trắng, rãnh trong suốt.

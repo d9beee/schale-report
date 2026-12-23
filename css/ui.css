@@ -3582,3 +3582,53 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
  .sfacts{grid-template-columns:.8fr .95fr 1.4fr 1.4fr .8fr;gap:4px}
  .sf .sv{font-size:0.65625rem}
 }
+
+/* ===== tabfix1 (23/12/2026): phone segment GRIDS (student sheet 2x2, Nhiệm vụ
+   3x2, banner weeks 5/row) — the divider jogged at the row boundary.
+   Each row's buttons skew around their own row centre, so at the shared
+   edge the top row's divider point sits tan12*h/2 left of the column line
+   while the bottom row's sits the same amount right: a ~9.4px (h44) /
+   ~10.2px (h48) step, and the chosen block's point poked past the frame
+   divider (Sensei iPhone video 23/12, tab Kỹ năng). Fix: translate each
+   row by half the skew offset (row 1 +, row 2 -, banner row 3 further -)
+   so every divider is ONE straight slanted line across all rows; labels
+   translate back so they stay centred. Outer bleed grows (12/22px) so the
+   translated row ends still overflow the bar and clip vertical with the
+   14px corners; only row-end segments bleed now (the old margin-left:-6px
+   on EVERY grid button overlapped each divider by 6px). Single-row bars
+   (desktop, PvP, JFD, Roster, boss type, group B) never jogged: untouched. */
+@media (max-width:900px){
+ /* student sheet 2x2, h48: half-offset 5.1px */
+ #gtabs .seg>button{margin-left:0;margin-right:0}
+ #gtabs .seg>button:nth-child(2n+1){margin-left:-12px;padding-left:18px!important}
+ #gtabs .seg>button:nth-child(2n){margin-right:-12px;padding-right:18px!important}
+ #gtabs .seg>button:nth-child(-n+2){transform:translateX(5.1px) skewX(var(--skw))!important}
+ #gtabs .seg>button:nth-child(n+3){transform:translateX(-5.1px) skewX(var(--skw))!important}
+ #gtabs .seg>button:nth-child(-n+2):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
+ #gtabs .seg>button:nth-child(n+3):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
+ #gtabs .seg>button:nth-child(-n+2) .tlab{transform:translateX(-5.1px) skewX(12deg)}
+ #gtabs .seg>button:nth-child(n+3) .tlab{transform:translateX(5.1px) skewX(12deg)}
+ /* Nhiệm vụ 3x2, h48: half-offset 5.1px */
+ #s-task #tkTabs>button{margin-left:0;margin-right:0}
+ #s-task #tkTabs>button:nth-child(3n+1){margin-left:-12px;padding-left:18px!important}
+ #s-task #tkTabs>button:nth-child(3n){margin-right:-12px;padding-right:18px!important}
+ #s-task #tkTabs>button:nth-child(-n+3){transform:translateX(5.1px) skewX(var(--skw))!important}
+ #s-task #tkTabs>button:nth-child(n+4){transform:translateX(-5.1px) skewX(var(--skw))!important}
+ #s-task #tkTabs>button:nth-child(-n+3):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
+ #s-task #tkTabs>button:nth-child(n+4):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
+ #s-task #tkTabs>button:nth-child(-n+3) .tlab{transform:translateX(-5.1px) skewX(12deg)}
+ #s-task #tkTabs>button:nth-child(n+4) .tlab{transform:translateX(5.1px) skewX(12deg)}
+ /* banner weeks 5/row, h48: rows step -10.2px so a third row stays straight */
+ #s-banner #bw>button{margin-left:0;margin-right:0}
+ #s-banner #bw>button:nth-child(5n+1){margin-left:-22px;padding-left:28px!important}
+ #s-banner #bw>button:nth-child(5n){margin-right:-22px;padding-right:28px!important}
+ #s-banner #bw>button:nth-child(-n+5){transform:translateX(5.1px) skewX(var(--skw))!important}
+ #s-banner #bw>button:nth-child(n+6):nth-child(-n+10){transform:translateX(-5.1px) skewX(var(--skw))!important}
+ #s-banner #bw>button:nth-child(n+11){transform:translateX(-15.3px) skewX(var(--skw))!important}
+ #s-banner #bw>button:nth-child(-n+5):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
+ #s-banner #bw>button:nth-child(n+6):nth-child(-n+10):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
+ #s-banner #bw>button:nth-child(n+11):active{transform:translateX(-15.3px) skewX(var(--skw)) scale(.97)!important}
+ #s-banner #bw>button:nth-child(-n+5) .tlab{transform:translateX(-5.1px) skewX(12deg)}
+ #s-banner #bw>button:nth-child(n+6):nth-child(-n+10) .tlab{transform:translateX(5.1px) skewX(12deg)}
+ #s-banner #bw>button:nth-child(n+11) .tlab{transform:translateX(15.3px) skewX(12deg)}
+}
