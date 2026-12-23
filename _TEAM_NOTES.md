@@ -1,3 +1,21 @@
+## 23/12/2026 · seo1 (Muse): tên hiển thị mới + nền khai báo tìm kiếm
+
+- Sensei chốt tên hiển thị "Schale Report — Cẩm nang Blue Archive tiếng Việt",
+  thay đuôi cũ "Tier list và lộ trình UE Blue Archive" ở `<title>` và
+  `og:title` trong `index.html`. `description`/`og:description` viết lại theo
+  phạm vi trang hiện nay: học sinh & tier list, banner Global, đội hình boss
+  Total Assault / Grand Assault, PvP và kế hoạch Pyroxene theo roster.
+- Thêm canonical `https://schalerp.pages.dev/` trong `index.html`, file mới
+  `robots.txt` (cho phép crawl toàn trang, trỏ sitemap) và `sitemap.xml`
+  (chỉ trang chủ, `lastmod` 2026-12-23; trang một màn, không khai URL mục con).
+- Nền: main `66cfbed` (im1). Không sửa CSS/JS nên không tăng khóa cache.
+  Không kèm DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc). Gói chưa push khi đóng.
+- Còn chờ Sensei: tạo Google Search Console dạng URL-prefix cho
+  `https://schalerp.pages.dev/` (không dùng Domain, không giữ DNS pages.dev),
+  gửi mã xác minh HTML để gắn ở gói sau, nộp `sitemap.xml` + xin index trang
+  chủ; Bing Webmaster import từ Search Console. Tên mới chỉ hiện trên kết
+  quả tìm kiếm sau khi Google/Bing crawl lại.
+
 ## 23/12/2026 · clog17 (Muse): Changelog 1.7 + bài Facebook
 
 - Thêm mục 1.7 (23/12/2026) lên đầu `CLOG` trong `js/app.js`, gom thay đổi từ
