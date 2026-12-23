@@ -2,3 +2,14 @@ node_modules/
 test-results/
 playwright-report/
 .DS_Store
+.agent/skills/schale-report/SKILL.md
+.agents/skills/schale-report/SKILL.md
+.claude/skills/schale-report/SKILL.md
+.codex/skills/schale-report/SKILL.md
+.gemini/skills/schale-report/SKILL.md
+.github/copilot-instructions.md
+.github/skills/schale-report/SKILL.md
+.opencode/skills/schale-report/SKILL.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
