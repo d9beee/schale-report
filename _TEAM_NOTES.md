@@ -1,3 +1,15 @@
+## 23/12/2026 · seo2 (Muse): mã xác minh Google Search Console
+
+- Gắn thẻ `google-site-verification` của Sensei vào `<head>` `index.html`
+  cho property URL-prefix `https://schalerp.pages.dev/`. **Không xóa thẻ
+  này** ở các vòng sửa sau: Google kiểm tra lại định kỳ, mất thẻ là mất
+  xác minh. Property dạng Domain (xác minh DNS) không dùng được vì DNS
+  `pages.dev` do Cloudflare giữ.
+- Nền: main `4e67f40` (seo1). Không sửa CSS/JS nên không tăng khóa cache.
+  Không kèm DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc).
+- Sau push: Sensei bấm Xác minh trong Search Console, nộp `sitemap.xml`,
+  xin index trang chủ; Bing Webmaster import từ Search Console.
+
 ## 23/12/2026 · seo1 (Muse): tên hiển thị mới + nền khai báo tìm kiếm
 
 - Sensei chốt tên hiển thị "Schale Report — Cẩm nang Blue Archive tiếng Việt",
