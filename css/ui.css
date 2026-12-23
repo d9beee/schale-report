@@ -3353,7 +3353,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #tkTabs{flex:1 1 100%}
 /* uifix1: red dot anchored identically in every tab (top:6 right:8, inside
    the cell so the bar clip never cuts it) - no special last-tab offset */
-html[data-theme=dark] #stumode{flex:0 0 430px;min-width:0} /* fixed bar width: equal segments must not squeeze the long label */
+#stumode{flex:0 0 430px;min-width:0} /* fixed bar width: equal segments must not squeeze the long label */
 #tier #stumode>button{flex:1 1 0}
 #ttabs{flex:1 1 280px}
 #uboss{flex:1 1 100%} /* 10 bosses fit one desktop row, labels may wrap inside a segment */
