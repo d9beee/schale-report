@@ -3287,22 +3287,22 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
  padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;
- transform:none!important;overflow:hidden!important;overflow:clip!important;
+ transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 14px);
  filter:drop-shadow(0 2px 6px rgba(30,52,86,.18))}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)[hidden]{display:none!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
  position:relative;flex:1 1 0;min-width:0;height:46px;min-height:46px!important;padding:0 10px!important;
  border:0!important;border-radius:0!important;background:#fff!important;color:var(--ink)!important;
- box-shadow:none!important;transform:skewX(var(--skw))!important;cursor:pointer;
+ box-shadow:none!important;transform:none!important;cursor:pointer;
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:1px solid rgba(30,52,86,.16)!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{margin-left:-6px;padding-left:16px!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{margin-right:-6px;padding-right:16px!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{margin-left:0;padding-left:10px!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{margin-right:0;padding-right:10px!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
- transform:skewX(12deg);text-align:center}
+ transform:none;text-align:center}
 #uboss>button .tlab{white-space:normal}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
  background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
@@ -3311,7 +3311,7 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:focus-visible .tlab{
  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:active{
- transform:skewX(var(--skw)) scale(.97)!important}
+ transform:scale(.97)!important}
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
  filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,#bw,#uboss,#uarm,#bf,#rfil)>button,
@@ -3334,12 +3334,12 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #tkTabs>button[data-c=ue]{flex-grow:1.3}
 #tkTabs>button[data-c=jfd]{flex-grow:1.65}
 #tkTabs>button .tkdot{position:absolute;top:3px;right:14px;width:10px;height:10px;border-radius:50%;
- background:#ff3b30;transform:skewX(12deg);pointer-events:none}
+ background:#ff3b30;pointer-events:none}
 #tkTabs>button:last-of-type .tkdot{right:22px} /* clear of the rounded corner arc */
 #stumode{flex:none;min-width:max-content}
 #tier #stumode>button{flex:none;padding:0 18px!important}
-#stumode>button:first-of-type{padding-left:24px!important}
-#stumode>button:last-of-type{padding-right:24px!important}
+#stumode>button:first-of-type{padding-left:10px!important}
+#stumode>button:last-of-type{padding-right:10px!important}
 #ttabs{flex:1 1 280px}
 #ttabs>button[data-t=all]{flex-grow:1.35}
 #ttabs>button[data-t="4"]{flex-grow:1.1}
@@ -3350,8 +3350,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #s-new .nw-tabs{margin:20px 0 32px}
 #bf{flex:none;min-width:max-content}
 #s-boss #bf>button{flex:none;padding:0 16px!important}
-#bf>button:first-of-type{padding-left:22px!important}
-#bf>button:last-of-type{padding-right:22px!important}
+#bf>button:first-of-type{padding-left:10px!important}
+#bf>button:last-of-type{padding-right:10px!important}
 #rfil{flex:1 1 360px;margin:0} /* .filters base margin-bottom:14px made the bar's margin box 60px tall; centred in .tools it sat 7px above the search box (Sensei 22/12) */
 /* search box sharing a toolbar row with a group-A bar: same 46px height, edges flush */
 #roster .tools{align-items:stretch}
@@ -3361,15 +3361,15 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 @media (max-width:900px){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
   height:48px;min-height:48px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
- :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{padding-left:12px!important}
- :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{padding-right:12px!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{padding-left:10px!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{padding-right:10px!important}
  /* Nhiệm vụ: all six tabs visible, 3x2 segment grid, no sideways swipe */
  #s-task #tkTabs{display:grid;grid-template-columns:1fr 1.12fr 1.18fr}
  #tkTabs>button .tlab,#s-new .nw-tabs>button .tlab,#uarm>button .tlab{white-space:normal}
- #tkTabs>button,#bw>button,#gtabs .seg>button{margin-left:-6px}
+ #tkTabs>button,#bw>button,#gtabs .seg>button{margin-left:0}
  #tkTabs>button{width:auto;padding:0 4px!important}
- #tkTabs>button:nth-child(3n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
- #tkTabs>button:nth-child(3n){margin-right:-6px;padding-right:12px!important}
+ #tkTabs>button:nth-child(3n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
+ #tkTabs>button:nth-child(3n){margin-right:0;padding-right:6px!important}
  #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
  #tkTabs>button .tkdot{right:8px}
@@ -3377,31 +3377,31 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  /* banner weeks: every week visible, 5 per row */
  #s-banner #bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
  #bw>button{width:auto;padding:0 2px!important}
- #bw>button:nth-child(5n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
- #bw>button:nth-child(5n){margin-right:-6px;padding-right:12px!important}
+ #bw>button:nth-child(5n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
+ #bw>button:nth-child(5n){margin-right:0;padding-right:6px!important}
  #bw>button:nth-child(n+6){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #bw>button:nth-child(n+6){border-top-color:rgba(255,255,255,.16)!important}
  /* student sheet tabs: compact 2x2 grid, same geometry/colours */
  #gtabs .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .gtabs .seg>button{width:auto;height:44px;min-height:44px!important;padding:0 4px!important}
- .gtabs .seg>button:nth-child(2n+1){margin-left:-6px;padding-left:12px!important;border-left:0!important}
- .gtabs .seg>button:nth-child(2n){margin-right:-6px;padding-right:12px!important}
+ .gtabs .seg>button:nth-child(2n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
+ .gtabs .seg>button:nth-child(2n){margin-right:0;padding-right:6px!important}
  .gtabs .seg>button:nth-child(n+3){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] .gtabs .seg>button:nth-child(n+3){border-top-color:rgba(255,255,255,.16)!important}
  #tier #stumode{flex:1 1 100%;min-width:0;margin:0}
  #tier #stumode>button{flex:1 1 0;padding:0 6px!important}
- #stumode>button:first-of-type{padding-left:12px!important}
- #stumode>button:last-of-type{padding-right:12px!important}
+ #stumode>button:first-of-type{padding-left:10px!important}
+ #stumode>button:last-of-type{padding-right:10px!important}
  #tier #ttabs>button{padding:0 2px!important}
- #tier #ttabs>button:first-of-type{padding-left:12px!important}
- #tier #ttabs>button:last-of-type{padding-right:12px!important}
+ #tier #ttabs>button:first-of-type{padding-left:10px!important}
+ #tier #ttabs>button:last-of-type{padding-right:10px!important}
  #bf{flex:1 1 100%}
  /* selector must match the desktop #s-boss scope above: with plain #bf>button
     the desktop flex:none won, segments kept content width inside the stretched
     bar and the last segment's slanted edge showed unclipped (Sensei 21/12) */
  #s-boss #bf>button{flex:1 1 0;padding:0 6px!important}
- #bf>button:first-of-type{padding-left:12px!important}
- #bf>button:last-of-type{padding-right:12px!important}
+ #bf>button:first-of-type{padding-left:10px!important}
+ #bf>button:last-of-type{padding-right:10px!important}
  #rfil{flex:1 1 100%}
  #roster .tools input,#tier .qrow input{height:48px}
  #fopen{min-height:48px}
@@ -3423,21 +3423,21 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
  padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;
- transform:none!important;overflow:hidden!important;overflow:clip!important;
+ transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 10px);
  filter:drop-shadow(0 2px 5px rgba(30,52,86,.16))}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
  position:relative;flex:1 1 0;min-width:0;height:40px;min-height:40px!important;padding:0 10px!important;
  border:0!important;border-radius:0!important;background:#fff!important;color:var(--ink)!important;
- box-shadow:none!important;transform:skewX(var(--skw))!important;cursor:pointer;
+ box-shadow:none!important;transform:none!important;cursor:pointer;
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:1px solid rgba(30,52,86,.16)!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{margin-left:-5px;padding-left:15px!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{margin-right:-5px;padding-right:15px!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{margin-left:0;padding-left:10px!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{margin-right:0;padding-right:10px!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
- transform:skewX(12deg);text-align:center}
+ transform:none;text-align:center}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:is(.on,[aria-pressed="true"]){
  background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:focus-visible{
@@ -3445,7 +3445,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:focus-visible .tlab{
  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:active{
- transform:skewX(var(--skw)) scale(.97)!important}
+ transform:scale(.97)!important}
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg){
  filter:drop-shadow(0 2px 7px rgba(0,0,0,.45))}
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
@@ -3464,11 +3464,11 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 #setPop .settabs{margin:0}
 .inv-tabs,.inv-chips{flex:none}
 #invest .inv-tabs>button{flex:none;padding:0 18px!important}
-#invest .inv-tabs>button:first-of-type{padding-left:23px!important}
-#invest .inv-tabs>button:last-of-type{padding-right:23px!important}
+#invest .inv-tabs>button:first-of-type{padding-left:10px!important}
+#invest .inv-tabs>button:last-of-type{padding-right:10px!important}
 #invest .inv-chips>button{flex:none;padding:0 14px!important}
-#invest .inv-chips>button:first-of-type{padding-left:19px!important}
-#invest .inv-chips>button:last-of-type{padding-right:19px!important}
+#invest .inv-chips>button:first-of-type{padding-left:10px!important}
+#invest .inv-chips>button:last-of-type{padding-right:10px!important}
 .uepick{margin:8px 0 2px}
 .uepick>button{padding:0 4px!important}
 .uepick>button .tlab{white-space:normal}
@@ -3477,29 +3477,29 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
    overflowed its half and sat off-centre (Sensei 23/12/2026). Segments size to their label. */
 #gmb .sk-seg{display:inline-flex;flex:0 1 auto;max-width:100%}
 #gmb .sk-seg>button{flex:1 1 auto;padding:0 16px!important}
-#gmb .sk-seg>button:first-of-type{padding-left:21px!important}
-#gmb .sk-seg>button:last-of-type{padding-right:21px!important}
+#gmb .sk-seg>button:first-of-type{padding-left:10px!important}
+#gmb .sk-seg>button:last-of-type{padding-right:10px!important}
 @media (max-width:900px){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
   height:44px;min-height:44px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
- :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{padding-left:11px!important}
- :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{padding-right:11px!important}
+ :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{padding-left:10px!important}
+ :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{padding-right:10px!important}
  /* Kế hoạch Đầu tư: tabs and all five filter chips visible, stacked full width */
  #invest .inv-bar{flex-direction:column;align-items:stretch}
  #invest .inv-tabs,#invest .inv-chips{width:100%}
  #invest .inv-tabs>button{flex:1 1 0;padding:0 4px!important}
- #invest .inv-tabs>button:first-of-type{padding-left:11px!important}
- #invest .inv-tabs>button:last-of-type{padding-right:11px!important}
+ #invest .inv-tabs>button:first-of-type{padding-left:10px!important}
+ #invest .inv-tabs>button:last-of-type{padding-right:10px!important}
  #invest .inv-tabs>button .tlab{white-space:normal}
  #invest .inv-chips{display:grid;grid-template-columns:1.55fr .68fr .68fr .68fr 1.05fr}
- #invest .inv-chips>button{width:auto;margin-left:-5px;padding:0 2px!important}
- #invest .inv-chips>button:first-of-type{padding-left:11px!important;border-left:0!important}
- #invest .inv-chips>button:last-of-type{margin-right:-5px;padding-right:11px!important}
+ #invest .inv-chips>button{width:auto;margin-left:0;padding:0 2px!important}
+ #invest .inv-chips>button:first-of-type{padding-left:10px!important;border-left:0!important}
+ #invest .inv-chips>button:last-of-type{margin-right:0;padding-right:10px!important}
  #invest .inv-chips>button .tlab{white-space:normal}
  .uepick>button{padding:0 2px!important}
  #gmb .sk-seg>button{flex:1 1 auto;padding:0 10px!important}
- #gmb .sk-seg>button:first-of-type{padding-left:15px!important}
- #gmb .sk-seg>button:last-of-type{padding-right:15px!important}
+ #gmb .sk-seg>button:first-of-type{padding-left:10px!important}
+ #gmb .sk-seg>button:last-of-type{padding-right:10px!important}
  #gmb .sk-seg>button .tlab{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
@@ -3583,52 +3583,16 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
  .sf .sv{font-size:0.65625rem}
 }
 
-/* ===== tabfix1 (23/12/2026): phone segment GRIDS (student sheet 2x2, Nhiệm vụ
-   3x2, banner weeks 5/row) — the divider jogged at the row boundary.
-   Each row's buttons skew around their own row centre, so at the shared
-   edge the top row's divider point sits tan12*h/2 left of the column line
-   while the bottom row's sits the same amount right: a ~9.4px (h44) /
-   ~10.2px (h48) step, and the chosen block's point poked past the frame
-   divider (Sensei iPhone video 23/12, tab Kỹ năng). Fix: translate each
-   row by half the skew offset (row 1 +, row 2 -, banner row 3 further -)
-   so every divider is ONE straight slanted line across all rows; labels
-   translate back so they stay centred. Outer bleed grows (12/22px) so the
-   translated row ends still overflow the bar and clip vertical with the
-   14px corners; only row-end segments bleed now (the old margin-left:-6px
-   on EVERY grid button overlapped each divider by 6px). Single-row bars
-   (desktop, PvP, JFD, Roster, boss type, group B) never jogged: untouched. */
-@media (max-width:900px){
- /* student sheet 2x2, h48: half-offset 5.1px */
- #gtabs .seg>button{margin-left:0;margin-right:0}
- #gtabs .seg>button:nth-child(2n+1){margin-left:-12px;padding-left:18px!important}
- #gtabs .seg>button:nth-child(2n){margin-right:-12px;padding-right:18px!important}
- #gtabs .seg>button:nth-child(-n+2){transform:translateX(5.1px) skewX(var(--skw))!important}
- #gtabs .seg>button:nth-child(n+3){transform:translateX(-5.1px) skewX(var(--skw))!important}
- #gtabs .seg>button:nth-child(-n+2):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
- #gtabs .seg>button:nth-child(n+3):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
- #gtabs .seg>button:nth-child(-n+2) .tlab{transform:translateX(-5.1px) skewX(12deg)}
- #gtabs .seg>button:nth-child(n+3) .tlab{transform:translateX(5.1px) skewX(12deg)}
- /* Nhiệm vụ 3x2, h48: half-offset 5.1px */
- #s-task #tkTabs>button{margin-left:0;margin-right:0}
- #s-task #tkTabs>button:nth-child(3n+1){margin-left:-12px;padding-left:18px!important}
- #s-task #tkTabs>button:nth-child(3n){margin-right:-12px;padding-right:18px!important}
- #s-task #tkTabs>button:nth-child(-n+3){transform:translateX(5.1px) skewX(var(--skw))!important}
- #s-task #tkTabs>button:nth-child(n+4){transform:translateX(-5.1px) skewX(var(--skw))!important}
- #s-task #tkTabs>button:nth-child(-n+3):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
- #s-task #tkTabs>button:nth-child(n+4):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
- #s-task #tkTabs>button:nth-child(-n+3) .tlab{transform:translateX(-5.1px) skewX(12deg)}
- #s-task #tkTabs>button:nth-child(n+4) .tlab{transform:translateX(5.1px) skewX(12deg)}
- /* banner weeks 5/row, h48: rows step -10.2px so a third row stays straight */
- #s-banner #bw>button{margin-left:0;margin-right:0}
- #s-banner #bw>button:nth-child(5n+1){margin-left:-22px;padding-left:28px!important}
- #s-banner #bw>button:nth-child(5n){margin-right:-22px;padding-right:28px!important}
- #s-banner #bw>button:nth-child(-n+5){transform:translateX(5.1px) skewX(var(--skw))!important}
- #s-banner #bw>button:nth-child(n+6):nth-child(-n+10){transform:translateX(-5.1px) skewX(var(--skw))!important}
- #s-banner #bw>button:nth-child(n+11){transform:translateX(-15.3px) skewX(var(--skw))!important}
- #s-banner #bw>button:nth-child(-n+5):active{transform:translateX(5.1px) skewX(var(--skw)) scale(.97)!important}
- #s-banner #bw>button:nth-child(n+6):nth-child(-n+10):active{transform:translateX(-5.1px) skewX(var(--skw)) scale(.97)!important}
- #s-banner #bw>button:nth-child(n+11):active{transform:translateX(-15.3px) skewX(var(--skw)) scale(.97)!important}
- #s-banner #bw>button:nth-child(-n+5) .tlab{transform:translateX(-5.1px) skewX(12deg)}
- #s-banner #bw>button:nth-child(n+6):nth-child(-n+10) .tlab{transform:translateX(5.1px) skewX(12deg)}
- #s-banner #bw>button:nth-child(n+11) .tlab{transform:translateX(15.3px) skewX(12deg)}
-}
+/* ===== tabfix2 (23/12/2026): straight tab cells, no skewed selected block.
+   Sensei: the frame had already become straight-sided + rounded, but the
+   chosen/motion block still rendered as the old slanted card (parallelogram
+   divider, square corner poking past the rounded frame on iPhone Safari,
+   which does not clip transformed children by overflow+radius reliably).
+   Fix in the canonical tab1/tab2 blocks above, not another override layer:
+   segments and labels carry no skew, dividers are vertical, no bleed
+   margins, and the bar hard-clips with clip-path inset round 14px (group A)
+   / 10px (group B) so the chosen cell is a straight rectangle whose outer
+   corners follow the frame radius in every engine. The tabfix1 row-translate
+   block is deleted: with straight cells there is no divider jog to correct.
+   Buttons that are not tab segments (.go/.rf/scanner/gacha/filter footer)
+   keep the -12deg button language of DESIGN section 6. */
