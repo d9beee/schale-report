@@ -1369,11 +1369,22 @@ function whenHTML(b,now,none){const st=stOf(b,now),T=st[0]==='soon'?b.S:b.E;
 const ARS=['light','heavy','special','elastic','composite'];
 const hasStu=n=>n in OWN&&rget(n).o!==0;
 const apop=document.createElement('div');apop.className='apop';apop.id='apop';apop.hidden=true;
-apop.innerHTML='<div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
+apop.innerHTML='<i class="apscrim" aria-hidden="true"></i><div class="apb" role="dialog" aria-modal="true" aria-labelledby="apT"><div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div><button type="button" class="apx" aria-label="Đóng">×</button><div id="apC"></div></div>';
 document.body.appendChild(apop);
+// perf2: popup-open state as a class (was html/body:has(...), which restyled the whole 29k-node DOM
+// on every class/style write). One observer on the four popup roots only.
+const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElementById('clog'),ub=document.getElementById('ubpop');
+ const open=(gm&&gm.classList.contains('on'))||(cl&&cl.classList.contains('on'))||!apop.hidden||(ub&&!ub.hidden);
+ document.documentElement.classList.toggle('pop-open',!!open);document.body.classList.toggle('pop-open',!!open);};
+{const mo=new MutationObserver(syncPop);
+ [document.getElementById('gm'),document.getElementById('clog'),document.getElementById('ubpop'),apop].forEach(el=>{
+  if(el)mo.observe(el,{attributes:true,attributeFilter:['class','hidden']});});syncPop();}
 let apFrom=null,apSwipeLock=false; // gacha5: while a pull is being opened the swipe-down close is locked
 function apClose(){apSwipeLock=false;if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
-function apOpen(html,from){document.getElementById('apC').innerHTML=html;apFrom=from;apop.hidden=false;
+function apOpen(html,from){const c=document.getElementById('apC');c.innerHTML=html;apFrom=from;
+ // perf2: content-kind marker class on #apop (was #apop:has(.jmeta/.bxmtx/...))
+ ['jmeta','bxmtx','bxpop','pyrow','scnpop','gacharow'].forEach(m=>apop.classList.toggle('mk-'+m,!!c.querySelector('.'+m)));
+ apop.hidden=false;
  requestAnimationFrame(()=>{apop.classList.add('in');apop.querySelector('.apx').focus({preventScroll:true});});}
 // popup header: boss picture + name, or (no boss) the mode name only
 const apName=k=>{const B=[...SCHED,...FRR].find(x=>x.k===k);return B?B.n:k;};
@@ -1408,15 +1419,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
  // follow=false: the bar only measures the swipe, then close() plays its own animation.
  function sheet(box,grab,close,follow,dimEl,base,scroller){
   if(!box||!grab)return;
-  let d=null;
+  let d=null,raf=0,pendY=0;
   const at=()=>{try{return new DOMMatrixReadOnly(getComputedStyle(box).transform).m42||0;}catch(_){return 0;}};
-  const dim=k=>{if(dimEl)dimEl.style.backgroundColor=`rgba(10,18,35,${(base*Math.max(0,Math.min(1,k))).toFixed(3)})`;};
-  const back=()=>{box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.backgroundColor='';dimEl.style.transition='';}};
+  const dim=k=>{if(dimEl)dimEl.style.opacity=Math.max(0,Math.min(1,k)).toFixed(3);};
+  const back=()=>{cancelAnimationFrame(raf);raf=0;box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.opacity='';dimEl.style.transition='';}};
   const dismiss=()=>{const from=at(),ms=calm()?1:from>40?240:300,o={duration:ms,easing:EASE,fill:'forwards'};
    const a=box.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${innerHeight}px)`}],o);
    // hide FIRST, clean up after (same order as the #gm sheet): clearing the transform while the
    // popup is still visible paints it back at the open spot for a frame, then close() fades it out
-   a.onfinish=()=>{close();if(dimEl)dimEl.hidden=true;box.getAnimations().forEach(x=>x.cancel());box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.backgroundColor='';dimEl.style.transition='';}};};
+   a.onfinish=()=>{close();box.getAnimations().forEach(x=>x.cancel());box.style.transition='';box.style.transform='';if(dimEl){dimEl.style.opacity='';dimEl.style.transition='';}};};
   const drag=(y,id,moved)=>{box.getAnimations().forEach(a=>{try{a.finish();}catch(_){}});return {y0:y,y,p:[[performance.now(),y]],id,moved};};
   const speed=s=>{const a=s.p[0],b=s.p[s.p.length-1];return b[0]-a[0]>8?(b[1]-a[1])/(b[0]-a[0]):0;};
   const down=e=>{if(apSwipeLock&&box===apop.querySelector('.apb'))return;if(e.pointerType==='mouse'&&e.button!==0)return;d=drag(e.clientY,e.pointerId,false);
@@ -1425,10 +1436,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
    const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
    if(!follow)return;
-   box.style.transition='none';
-   const y=dy<0?dy*.2:dy;
-   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y)/innerHeight);};
-  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;if(!s.moved)return;
+   // perf2: coalesce drag paint into one rAF; transform + scrim opacity only
+   pendY=dy<0?dy*.2:dy;
+   if(!raf)raf=requestAnimationFrame(()=>{raf=0;box.style.transition='none';
+    box.style.transform=`translateY(${pendY.toFixed(1)}px)`;dim(1-Math.max(0,pendY)/innerHeight);});};
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;cancelAnimationFrame(raf);raf=0;if(!s.moved)return;
    if(e.type==='pointercancel')return back();
    const dy=s.y-s.y0,v=speed(s);
    if(dy>60||(v>.5&&dy>12))return follow?dismiss():close();
@@ -1447,7 +1459,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
    scroller.addEventListener('touchend',end);scroller.addEventListener('touchcancel',end);}
  }
  // #apop: bar + content pull-down, backdrop dims while dragging
- sheet(apop.querySelector('.apb'),apop.querySelector('.grab'),apClose,true,apop,.38,document.getElementById('apC'));
+ sheet(apop.querySelector('.apb'),apop.querySelector('.grab'),apClose,true,apop.querySelector('.apscrim'),.38,document.getElementById('apC'));
  // #clog: the same bar over its title bar; a swipe clicks its own × (its close animation stays its own)
  const cb=document.querySelector('#clog .clog-box');
  if(cb&&!cb.querySelector(':scope>.grab')){
@@ -1470,10 +1482,10 @@ function renderLive(){const now=new Date();
    :`<div class="k">Chìa khóa trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
    ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul>`:''}</div>`;};
  document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
-  return `<div class="lc"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
+  return `<div class="lc has-avo"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
    <h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills(b.a,b.k)}</span></h3>
    ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}
-   <details class="lqk"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
+   <details class="lqk has-avo"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: every TA / GA still to come, tap one to open its boss page
  const dd=dshort;
@@ -4735,6 +4747,10 @@ function route(){const h=decHash(location.hash.slice(1))||'home';let el=document
  const from=anim&&sc.id!=='home'?zOrigin(sc):null,prevTop=prev?prev.getBoundingClientRect().top:0,prevY=scrollY;
  if(moved&&prev.id==='home')ZM.homeY=scrollY;
  SCR.forEach(s=>{s.classList.toggle('on',s===sc);if(moved)s.classList.toggle('nz',anim&&s===sc);});curScr=sc;
+ // perf2: screen state as body classes (was body:has(#home.on/#s-jfd.screen.on))
+ document.body.classList.toggle('scr-home',sc.id==='home');
+ document.body.classList.toggle('scr-jfd',sc.id==='s-jfd');
+ document.documentElement.classList.toggle('scr-jfd',sc.id==='s-jfd');
  window.__scr=sc.id;if(moved)mDuck(sc.id);window.__bgmSync&&window.__bgmSync(sc.id);if(moved&&window.l2dRefit)l2dRefit();
  zUI(sc);
  const first=sc.querySelector('.pane>*'),deep=el&&el!==sc&&el!==first,wantY=sc.id==='home'&&moved?ZM.homeY:0;
@@ -5542,7 +5558,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);spnWake();if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');
+   lobbySwap(name,o.el);spnWake();if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');document.getElementById('home').classList.toggle('night',name!=='Arona');
    })
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
@@ -5925,14 +5941,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 (function(){
  const EASE='cubic-bezier(.32,.72,0,1)';
  document.querySelectorAll('.gm .gbox').forEach(box=>{const gm=box.closest('.gm');if(box.classList.contains('sheet'))return;
-  box.classList.add('sheet');
+  box.classList.add('sheet');gm.classList.add('sheetwrap');
+  if(!gm.querySelector('.gmscrim'))gm.insertAdjacentHTML('afterbegin','<i class="gmscrim" aria-hidden="true"></i>');
+  const scrim=gm.querySelector('.gmscrim');
   if(!box.querySelector('.grab'))box.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div>');
   const closeBtn=()=>gm.querySelector('#gmx')||gm.querySelector('.gtop button');
-  const dim=k=>gm.style.backgroundColor=`rgba(15,40,70,${(.45*Math.max(0,Math.min(1,k))).toFixed(3)})`;
+  const dim=k=>{scrim.style.opacity=Math.max(0,Math.min(1,k)).toFixed(3);};
   // where the sheet is drawn right now (inline drag or a running animation)
   const at=()=>{try{return new DOMMatrixReadOnly(getComputedStyle(box).transform).m42||0;}catch(_){return 0;}};
   // spring back to the open spot
-  const back=()=>{box.style.transition='';void box.offsetHeight;box.style.transform='';gm.style.backgroundColor='';};
+  const back=()=>{cancelAnimationFrame(raf);raf=0;box.style.transition='';void box.offsetHeight;box.style.transform='';scrim.style.opacity='';};
   // DISMISS animation, shared by every way of closing (drag down, ✕, tap on the backdrop, Esc): the sheet slides down off the
   // screen from wherever it is while the backdrop (#gm scrim) fades to clear, then the page's own close handler runs (via the ✕ button,
   // flagged __pass so it isn't intercepted again)
@@ -5941,9 +5959,9 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    if(d){try{d.el.releasePointerCapture(d.id);}catch(_){}d=null;}
    const from=at(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?1:from>40?240:300,o={duration:ms,easing:EASE,fill:'forwards'};
    const a=box.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${innerHeight}px)`}],o);
-   gm.animate([{backgroundColor:gm.style.backgroundColor||getComputedStyle(gm).backgroundColor},{backgroundColor:'rgba(15,40,70,0)'}],o);
+   scrim.animate([{opacity:scrim.style.opacity||1},{opacity:0}],o);
    a.onfinish=()=>{const b=closeBtn();gm.__pass=1;try{b?b.click():gm.classList.remove('on');}finally{gm.__pass=0;gm.__anim=0;}
-    box.getAnimations().concat(gm.getAnimations()).forEach(x=>x.cancel());box.style.cssText='';gm.style.backgroundColor='';};};
+    box.getAnimations().concat(scrim.getAnimations()).forEach(x=>x.cancel());box.style.cssText='';scrim.style.opacity='';};};
   // the same animated close for code outside this block (the page's own Esc handler uses it)
   gm._animClose=()=>close();
   // ✕ and a tap on the backdrop itself: play the dismiss first (capture phase, so the instant close doesn't run yet)
@@ -5952,7 +5970,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   // Esc while the sheet is open
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||gm.__pass||!gm.classList.contains('on'))return;
    e.preventDefault();e.stopImmediatePropagation();close();},true);
-  let d=null;
+  let d=null,raf=0,pendY=0;
   // drag state; p = recent [time, y] samples: the release speed is measured over the last 100ms, not the last two events
   // (iOS often reports a 1-2px upward nudge as the finger lifts, which read as a flick back up). The open animation is
   // finished first so a drag never fights it.
@@ -5963,11 +5981,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    try{d.el.setPointerCapture(e.pointerId);}catch(_){}};
   const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(Math.abs(dy)>4)d.moved=true;if(!d.moved)return;
    const now=performance.now();d.y=e.clientY;d.p.push([now,d.y]);while(d.p.length>2&&now-d.p[0][0]>100)d.p.shift();
-   box.style.transition='none';
+   // perf2: coalesce drag paint into one rAF; transform + scrim opacity only.
    // the sheet follows the finger down; upward it only gives a little (rubber band)
-   const y=dy<0?dy*.2:dy;
-   box.style.transform=`translateY(${y.toFixed(1)}px)`;dim(1-Math.max(0,y)/innerHeight);};
-  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;if(!s.moved)return;
+   pendY=dy<0?dy*.2:dy;
+   if(!raf)raf=requestAnimationFrame(()=>{raf=0;box.style.transition='none';
+    box.style.transform=`translateY(${pendY.toFixed(1)}px)`;dim(1-Math.max(0,pendY)/innerHeight);});};
+  const up=e=>{if(!d||e.pointerId!==d.id)return;const s=d;d=null;cancelAnimationFrame(raf);raf=0;if(!s.moved)return;
    if(e.type==='pointercancel')return back();
    const dy=s.y-s.y0,v=speed(s);
    // a real swipe down closes (60px, or a quick flick); anything smaller springs back
@@ -5989,7 +6008,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    const end=e=>{if(t&&t.on)up({type:e.type==='touchcancel'?'pointercancel':'pointerup',pointerId:'tp'});t=null;};
    gp.addEventListener('touchend',end);gp.addEventListener('touchcancel',end);}
   // opt6: no scroll-driven header shrink (it relaid out the sheet every frame on iOS); just clear drag state on open
-  if(gp){new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.style.transform='';}})
+  if(gp){new MutationObserver(()=>{if(gm.classList.contains('on')){gm.__anim=0;box.style.transform='';scrim.style.opacity='';}})
     .observe(gm,{attributes:true,attributeFilter:['class']});}});
 })();
 
@@ -6684,7 +6703,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}"><span class="tlab">${d.n}</span></button>`).join('');
    const d=NW[stage];let dn=0;
    box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,ok=!!done[k];if(ok)dn++;
-    return `<div class="nw-step${ok?' done':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
+    return `<div class="nw-step${ok?' done':''}${s[4]?' has-drop':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
    prog.textContent=dn===d.steps.length?'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.':`Đã xong ${dn}/${d.steps.length} bước ở giai đoạn này.`;
    tabs.querySelectorAll('.nw-tab').forEach(b=>b.onclick=()=>{stage=+b.dataset.i;LS.set('ba_new_stage',stage);render();});
    box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();if(window.__nwSync)window.__nwSync();});

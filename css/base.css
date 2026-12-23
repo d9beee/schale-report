@@ -203,7 +203,9 @@ html[data-theme=dark] .live .rwt,html[data-theme=dark] .pbar{background:#22253f;
 /* GROWTH POPUP: skill & equipment priority */
 
 .gico{font-size:var(--fs-xs);opacity:.75}
-.gm{position:fixed;inset:0;z-index:60;background:rgba(15,40,70,.45);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.gm{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px}
+/* perf2: scrim is its own layer; drag-close fades its opacity, never backgroundColor */
+.gmscrim{position:absolute;inset:0;background:rgba(15,40,70,.45);pointer-events:none}
 .gm.on{display:flex}
 @media (min-width:700px){.gm{align-items:center}}
 .gbox{background:#fff;border-radius:var(--r-lg);width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:16px 20px;box-shadow:0 20px 50px rgba(15,40,70,.3)}
@@ -310,8 +312,8 @@ a{color:var(--sky-strong)}
 html[data-theme=dark] :focus-visible{outline-color:#ffd84a}
 /* a picture inside a clipped card can't show a ring (the card cuts it off): the ring goes around the whole card instead */
 img[role=button]:focus-visible{outline:none}
-:is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:focus-visible){outline:3px solid #0a3f7a;outline-offset:3px}
-html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile):has(img[role=button]:focus-visible){outline-color:#ffd84a}
+:is(.scard,.sc,.chip,.lc,.bs,.tile).foc{outline:3px solid #0a3f7a;outline-offset:3px}
+html[data-theme=dark] :is(.scard,.sc,.chip,.lc,.bs,.tile).foc{outline-color:#ffd84a}
 /* ===== PHONE: 44px touch targets for the top-bar buttons (Apple's minimum) and a 12px floor for reading text.
    Small decorative badges (UE, tier, tags, status pills) keep their size on purpose. */
 @media (max-width:900px){
@@ -354,12 +356,12 @@ html[data-theme=dark] .rlic{filter:none}
 .psic{height:18px;width:auto;border-radius:6px;object-fit:cover;object-view-box:inset(4%);vertical-align:-4px;flex:none;box-shadow:0 1px 2px rgba(15,40,70,.2)}
 /* filter buttons of the role / position / ammo / armor rows: no button frame either, only the icon (+ name for ammo / armor);
    the picked one gets a ring around its icon */
-.fb:has(.rlic,.psic,.tag,.ar){background:none!important;border:0!important;box-shadow:none!important;padding:2px!important;line-height:0;border-radius:var(--icr)!important}
-.fb:has(.psic){border-radius:7px!important}
-.fb:has(.tag,.ar){line-height:1.2;padding:2px 6px 2px 2px!important;opacity:.7}
+.fb.has-ic{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important;line-height:0;border-radius:var(--icr)!important}
+.fb.has-psic{border-radius:7px!important}
+.fb.has-tag{line-height:1.2;padding:2px 6px 2px 2px!important;opacity:.7}
 .fb .rlic{width:40px;height:40px;display:block;opacity:.7;padding:4px;border-radius:50%}
 .fb .psic{height:28px;border-radius:6px;display:block;opacity:.7}
-.fb:is(:hover,.on) :is(.rlic,.psic),.fb:has(.tag,.ar):is(:hover,.on){opacity:1}
+.fb:is(:hover,.on) :is(.rlic,.psic),.fb.has-tag:is(:hover,.on){opacity:1}
 .fb.on :is(.rlic,.psic),.fb.on :is(.tag,.ar)::before{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--sky-strong)}
 /* student grid card: the ammo corner = the same sword-on-disc */
 .scard .ph .am.ai{width:26px!important;height:26px!important;border:0!important;border-radius:50%!important;

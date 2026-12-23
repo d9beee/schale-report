@@ -18,4 +18,11 @@
  const cur=()=>{const h=location.hash.split('/')[0]||'#home';
   document.querySelectorAll('#dock a[href^="#"]').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));};
  addEventListener('hashchange',cur);cur();
+ // 4) perf2: card focus ring without :has() — img[role=button] focus-visible marks its card .foc
+ let focEl=null;
+ document.addEventListener('focusin',e=>{const t=e.target;
+  if(focEl){focEl.classList.remove('foc');focEl=null;}
+  if(t.matches&&t.matches('img[role=button]')){let fv=true;try{fv=t.matches(':focus-visible');}catch(_){}
+   if(fv){focEl=t.closest('.scard,.sc,.chip,.lc,.bs,.tile');if(focEl)focEl.classList.add('foc');}}});
+ document.addEventListener('focusout',()=>{if(focEl){focEl.classList.remove('foc');focEl=null;}});
 })();

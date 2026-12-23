@@ -300,7 +300,7 @@ html[data-theme=dark] .dlg p{color:var(--ink)}
 .bpick{background:var(--sky-soft)}
 html[data-theme=dark] .bpick{background:#22253f}
 /* parallelogram tabs and buttons: skewed ~12° with a 6px radius; text upright-ish via the skew itself, so drop the extra italic */
-:is(.go,.rf,.bnav button,.bw button,.filters button,.ttabs button,.useg button,.gtabs button:not(#gmx),.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
+:is(.go,.rf,.bnav button,.bw button,.filters button,.ttabs button,.useg button,.gtabs button:not(#gmx),.sfil .fb:not(.has-ic),.sfil .fclr,.ttag,.ntag,.gid .pin,.uchips button){
   transform:skewX(var(--skw));border-radius:6px!important;font-style:normal}
 .tile .ttag{transform:skewX(var(--skw))}
 .rf:active,.go:active,.bnav button:active{transform:skewX(var(--skw)) scale(.96)}
@@ -328,7 +328,7 @@ html[data-theme=dark] .qhp{background:var(--paper);color:var(--ink);box-shadow:0
 html[data-theme=dark] .hpop{background:var(--paper)}html[data-theme=dark] .hpop ul{color:var(--ink)}
 /* lobby: collapse every tile to look at the Live2D student, like the game's "<" arrow */
 .hud-tg{position:fixed;right:0;top:50%;z-index:45;transform:translateY(-50%);width:30px;height:64px;border:0;border-radius:var(--r-md) 0 0 var(--r-md);background:var(--navy);color:#fff;font-size:var(--fs-xl);font-weight:800;cursor:pointer;display:none;place-items:center;padding:0;box-shadow:-2px 2px 10px rgba(30,43,62,.25)}
-body:has(#home.on) .hud-tg{display:grid}
+body.scr-home .hud-tg{display:grid}
 body.hud-off #home.screen.on{grid-template-columns:minmax(0,1fr)}
 body.hud-off #home .pane{display:none}
 body.hud-off #home .cast.lobby{height:calc(100vh - var(--tb));height:calc(100dvh - var(--tb))}
@@ -382,7 +382,7 @@ html[data-theme=dark] #s-task .tasks{background:rgba(30,32,58,.82)}
 #home.screen{background:
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(255,255,255,.55),transparent 70%),
   linear-gradient(180deg,#5fb8f2 0%,#9fd6f7 38%,#e4f5fd 56%,#bfe6f8 57%,#8fd0f0 75%,#6ec0ea 100%) fixed}
-#home.screen:not(:has(.cast.day)){background:
+#home.screen.night{background:
   radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 26%,#cfe6ff,transparent),
   radial-gradient(1px 1px at 63% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 30%,#fff,transparent),radial-gradient(1px 1px at 90% 6%,#cfe6ff,transparent),
   radial-gradient(ellipse 70% 30% at 50% 100%,rgba(120,150,255,.25),transparent 70%),
@@ -512,7 +512,7 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .avo .plus{align-self:center;font-weight:800;opacity:.6}
 @media (hover:none){.avo .chip::after{display:none}}
 /* cards that hold an .avo list: clip only the boss picture band, not the whole card, so the bubble isn't cut */
-.lc:has(.avo),.lqk:has(.avo){overflow:visible}
+.lc.has-avo,.lqk.has-avo{overflow:visible}
 /* phone: the FRR team box is one column (6 Striker, then 4 Special) so nothing pushes the card wider than the screen */
 @media (max-width:900px){
  #s-frr .fteam .jgrid{grid-template-columns:minmax(0,1fr)!important}
@@ -648,7 +648,7 @@ html[data-theme=dark] .gm .grab i{background:rgba(231,233,251,.5);box-shadow:non
 @media (max-width:760px){.gm .gbox .gl{touch-action:none}}
 /* while a sheet is open every swipe stays inside it: the student list behind never scrolls */
 .gm,.gm .gpane{overscroll-behavior:contain}
-html:has(.gm.on){overflow:hidden}
+html.pop-open{overflow:hidden}
 .dock{display:none}
 #roomBg{display:none}
 /* ===== PHONE LAYOUT (≤900px), one block: student band, room pictures, Dock =====
@@ -761,7 +761,7 @@ html[data-theme=dark] .topbar{background:var(--lg-bg)!important;box-shadow:inset
    and the page bg behind it is flat — the shared glass still read as solid white there and washed out
    the rp-info icon. While the lobby is the active screen (light theme), the bar takes a sky-tinted,
    more translucent fill so it reads as glass on its own. Other screens keep the shared --lg-bg (bar2). */
-html[data-theme=light] body:has(#home.on) .topbar{background:linear-gradient(135deg,rgba(191,219,248,.62),rgba(158,196,240,.48) 55%,rgba(178,210,246,.56))!important}
+html[data-theme=light] body.scr-home .topbar{background:linear-gradient(135deg,rgba(191,219,248,.62),rgba(158,196,240,.48) 55%,rgba(178,210,246,.56))!important}
 @media (max-width:900px){
  /* lighter blur on phones: hardly visible difference, much less GPU work while scrolling */
  :root{--lg-blur:blur(14px) saturate(1.8) brightness(1.04)}
@@ -920,7 +920,7 @@ html[data-theme=dark] .flogo img+img{filter:none}
 /* ===== student profile BOTTOM SHEET (JS adds .sheet to the profile box): docked to the bottom edge on every window size,
    rounded top corners only, rises with the Apple curve, always full height (one stop; drag down closes). Drags and the
    spring back are a transform (GPU only, no relayout) */
-.gm:has(.gbox.sheet){align-items:end!important;justify-content:center!important;justify-items:center!important;padding:0!important}
+.gm.sheetwrap{align-items:end!important;justify-content:center!important;justify-items:center!important;padding:0!important}
 .gm .gbox.sheet{--sheet:calc(100dvh - 10px);position:relative;height:var(--sheet)!important;max-height:calc(100dvh - 10px)!important;
  width:min(1000px,100%)!important;margin:0 auto!important;border-radius:var(--r-lg) 24px 0 0!important;
  box-shadow:0 -12px 40px rgba(15,40,70,.28)!important;transition:transform .45s cubic-bezier(.32,.72,0,1);will-change:transform}
@@ -1046,9 +1046,9 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);bo
    the strip under the floating bottom bar. Nothing may sit below it (bug 04/12, iPhone: dragging scrolled the page, the top bar
    slid away, bare page showed under the map): while it is open the page area is cut to the map's height, body does not scroll
    (not html: overflow:hidden there keeps iOS on the small viewport), no rubber-band; js/boot.js also cancels the drag itself. */
-body:has(#s-jfd.screen.on){overflow:hidden}
-body:has(#s-jfd.screen.on) #app{max-height:calc(var(--rbh,100lvh) - var(--tb,56px));overflow:hidden}
-html:has(#s-jfd.screen.on){overscroll-behavior:none}
+body.scr-jfd{overflow:hidden}
+body.scr-jfd #app{max-height:calc(var(--rbh,100lvh) - var(--tb,56px));overflow:hidden}
+html.scr-jfd{overscroll-behavior:none}
 /* a popup that scrolls inside (season info, student sheet, help) never hands the scroll on to the page behind it */
 #apop .apb,#gm .gpane,#hpop{overscroll-behavior:contain}
 /* the map IS the screen (owner 04/12): no room picture behind, no side cast, no panel padding / width cap / glass around it */
@@ -1121,7 +1121,7 @@ html[data-theme=dark] #s-jfd .jcard.cs{--g:rgba(40,44,62,.72)}
 #apop .jrl img{width:36px;height:36px;object-fit:contain;flex:none}
 html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 /* jfd1 meta popup: wider on desktop, one scrolling sheet on phone; team cards keep Striker and Special rows separate */
-#apop:has(.jmeta) .apb{width:min(920px,100%);max-height:min(92vh,900px);max-height:min(92dvh,900px)}
+#apop.mk-jmeta .apb{width:min(920px,100%);max-height:min(92vh,900px);max-height:min(92dvh,900px)}
 #apop .jmeta{display:grid;gap:10px;margin-top:4px}
 #apop .jmeta .aph5{margin-top:6px}
 #apop .jprin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1139,7 +1139,7 @@ html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-colo
 #apop .jmeta .chip.no{filter:grayscale(1);opacity:.62}
 html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 @media (max-width:900px){
- #apop:has(.jmeta) .apb{width:100%;max-height:94vh;max-height:94dvh}
+ #apop.mk-jmeta .apb{width:100%;max-height:94vh;max-height:94dvh}
  #apop .jprin,#apop .jteams,#apop .jcore{grid-template-columns:minmax(0,1fr)}
  #apop .jcore{grid-auto-rows:auto}
 }
@@ -1174,7 +1174,7 @@ html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(
  background:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,45,80,.25)}
 #home .tile.cmp .tic img.bai{width:28px!important;height:28px!important;margin:0!important;vertical-align:middle}
 html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.45)}
-.sfil .fr.cmp .fb:has(.tag,.ar){padding:4px!important;min-width:40px;justify-content:center}
+.sfil .fr.cmp .fb.has-tag{padding:4px!important;min-width:40px;justify-content:center}
 .sfil .fr.cmp .fb :is(.tag,.ar){font-size:0!important;gap:0!important}
 .sfil .fr.cmp .fb :is(.tag,.ar)::before{margin:0!important}
 /* ===== STUDENT SHEET · glass (UI unification): the profile sheet takes the panels' glass, the portrait stands in the room of the
@@ -1218,19 +1218,19 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
 :root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:#0b6bcb} /* accent token: checkbox/slider/hover only, tabs choose navy/yellow (tab1/tab2) */
 html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#6b5ce6} /* Plana purple accent, same scope as light */
 /* size + text */
-:is(.go,.rf,.bnav button,.filters button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar)),.sfil .fclr,.uchips button){
+:is(.go,.rf,.bnav button,.filters button,.sfil .fb:not(.has-ic),.sfil .fclr,.uchips button){
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
 /* the display above would beat the browser's own [hidden] rule: "Xóa lọc" stays hidden until a filter is on */
 .sfil .fclr[hidden]{display:none!important}
 /* resting state */
-:is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){
+:is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:not(.has-ic)){
  background:var(--btn-bg)!important;color:var(--btn-ink)!important;border:1px solid var(--btn-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important}
-html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))){box-shadow:none!important}
+html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:not(.has-ic)){box-shadow:none!important}
 /* "Xóa lọc" = a reset: the red of the game's cancel buttons, same in both themes */
 .sfil .fclr{background:#ff5a79!important;color:#fff!important;border:0!important;box-shadow:inset 0 -3px 0 #d93d5c!important}
 /* chosen state: standalone filter pills (tab bars group A/B have their own blocks at end of file) */
-:is(.filters button,.sfil .fb:not(:has(.rlic,.psic,.tag,.ar))).on{
+:is(.filters button,.sfil .fb:not(.has-ic)).on{
  background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;border-color:var(--tab-on-bg)!important;box-shadow:0 2px 6px rgba(15,40,70,.22)!important}
 /* a main button that can't be used yet (Roster "Lưu" before any edit): greyed, no press effect */
 .go:disabled{filter:grayscale(1);opacity:.5;cursor:default}
@@ -1487,6 +1487,10 @@ html[data-theme=dark] .lpill:hover{background:rgba(255,255,255,.18)}
  background:rgba(10,18,35,0);transition:background .18s ease}
 .apop[hidden]{display:none}
 .apop.in{background:rgba(10,18,35,.38)}
+/* perf2: #apop scrim layer (opacity only); other .apop popups keep the backdrop above */
+#apop{background:none;transition:none}
+.apscrim{position:absolute;inset:0;background:rgba(10,18,35,.38);opacity:0;transition:opacity .18s ease;pointer-events:none}
+#apop.in .apscrim{opacity:1}
 .apb{position:relative;width:min(400px,100%);max-height:min(86vh,640px);overflow:auto;overscroll-behavior:contain;padding:18px 18px 16px;border-radius:var(--r-lg);
  background:var(--lg-bg,rgba(255,255,255,.86));-webkit-backdrop-filter:var(--lg-blur,blur(24px) saturate(1.6));backdrop-filter:var(--lg-blur,blur(24px) saturate(1.6));
  box-shadow:var(--lg-rim,inset 0 1px 0 rgba(255,255,255,.7)),0 24px 60px rgba(10,18,35,.35);
@@ -1571,7 +1575,7 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  /* EVERY element, like the ?t=2 test (pf2 only covered .screen and stayed laggy). iOS already ignores fixed, so iPhone looks the same */
  *,*::before,*::after{background-attachment:scroll!important}
  #home.screen{background-size:100% var(--rbh,100lvh)!important;background-repeat:no-repeat!important;background-color:#6ec0ea}
- #home.screen:not(:has(.cast.day)){background-color:#0b1030}
+ #home.screen.night{background-color:#0b1030}
 }
 /* ===== CHANGELOG (v1.0, 05/12, DESIGN.md "Loa thông báo · Changelog"): speaker in the lobby corner + MomoTalk-style popup.
    Unread: the speaker wobbles and a red dot blinks at its top-left; read (popup closed once): both stop. Header colour = --sky
@@ -1745,8 +1749,8 @@ html[data-theme=dark] #teams.bx .bxc{background:#22253f}
    discs/text, and every pair is a 3-column grid (ammo | arrow | armor) so discs and arrows line up in columns.
    Phones keep the bottom sheet exactly as before — every rule here sits inside min-width:901px. */
 @media (min-width:901px){
- #apop:has(.bxmtx) .apb{width:min(940px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
- #apop:has(.bxmtx) .aph h4{font-size:var(--fs-xl)}
+ #apop.mk-bxmtx .apb{width:min(940px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
+ #apop.mk-bxmtx .aph h4{font-size:var(--fs-xl)}
  #apop .bxmtx .pairs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
  #apop .bxmtx .pair{padding:14px 12px}
  #apop .bxmtx .pair .big{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;justify-items:start}
@@ -1840,15 +1844,15 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
  #teams.bx .bxbar .bsel button{width:40px;height:40px;flex:0 0 40px}
  #teams.bx .bxbar .bsel button .bsi{width:34px;height:34px}
 }
-/* bx5 (06/12, owner: "popup nằm lệch sang trái"): the bx4 rule ".apop:has(.bxpop){width:...}" sized the full-screen overlay
+/* bx5 (06/12, owner: "popup nằm lệch sang trái"): the bx4 rule "#apop.mk-bxpop{width:...}" sized the full-screen overlay
    (#apop = fixed, inset 0, flex centre) instead of the card, so the overlay shrank to 920px on the left and lost its dim.
    The overlay gets its own values back (base popup block: padding 16px, phone 0) and the size goes to the card .apb. */
-.apop:has(.bxpop){width:auto;max-width:none;padding:16px;overflow:visible}
-.apop:has(.bxpop) .apb{width:min(920px,100%);max-width:100%;max-height:min(92vh,900px);padding:0;overflow:hidden auto}
-.apop:has(.bxpop) .apx{z-index:3}
+#apop.mk-bxpop{width:auto;max-width:none;padding:16px;overflow:visible}
+#apop.mk-bxpop .apb{width:min(920px,100%);max-width:100%;max-height:min(92vh,900px);padding:0;overflow:hidden auto}
+#apop.mk-bxpop .apx{z-index:3}
 @media (max-width:900px){
- .apop:has(.bxpop){padding:0}
- .apop:has(.bxpop) .apb{width:100%;max-height:90vh}
+ #apop.mk-bxpop{padding:0}
+ #apop.mk-bxpop .apb{width:100%;max-height:90vh}
 }
 /* bx6 (06/12, owner): boss profile (lore) under the mechanic grid, fills the empty space of .bxm */
 #teams.bx .bxlore{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-md);
@@ -1999,7 +2003,7 @@ body.tos-lock{overflow:hidden}
 .tos.hide{opacity:0;pointer-events:none;transition:opacity .22s ease}
 .tos-body:focus-visible{outline-offset:-2px;outline:2px solid var(--focus)}
 /* dedup1 (07/12/2026): a stale copy of the CƠ CHẾ BOSS blocks used to sit here and override the boss popup; removed.
-   audit1: the duplicated <=900px .apop:has(.bxpop) block that followed was identical to the bx5 one above; removed too. */
+   audit1: the duplicated <=900px #apop.mk-bxpop block that followed was identical to the bx5 one above; removed too. */
 /* bxc1 (07/12/2026, owner: boss icon files are square 1:1 now, the icon must sit dead centre, never shifted or cropped).
    Last block of the file on purpose, so it beats every older strip rule (bx2 absolute + inset, old chip margins, cover crop).
    Strip button = grid that centres one cell; the icon is a plain square in that cell: no position / margin / transform left. */
@@ -2156,17 +2160,17 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 /* ===== pyro4: Pyroxene popup scales with the screen (wide on PC, full sheet on phones) ===== */
 #apop .pyro-ev-ic{width:22px;height:22px;object-fit:contain}
 @media (min-width:901px){
- #apop:has(.pyrow) .apb{width:min(880px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
- #apop:has(.pyrow) .aph h4{font-size:var(--fs-xl)}
+ #apop.mk-pyrow .apb{width:min(880px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
+ #apop.mk-pyrow .aph h4{font-size:var(--fs-xl)}
  #apop .pyrow .lsg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media (min-width:1400px){
- #apop:has(.pyrow) .apb{width:min(1060px,100%)}
+ #apop.mk-pyrow .apb{width:min(1060px,100%)}
  #apop .pyrow .lsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (max-width:900px){
- #apop:has(.pyrow){padding:10px}
- #apop:has(.pyrow) .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
+ #apop.mk-pyrow{padding:10px}
+ #apop.mk-pyrow .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
  #apop .pyrow .lsg{grid-template-columns:minmax(0,1fr)!important}
 }
 
@@ -2519,7 +2523,7 @@ html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246
 }
 
 /* ===== scan1 (10/12/2026): roster video scanner popup (#apop marker pattern, DESIGN §8) ===== */
-#apop:has(.scnpop) .apb{width:min(880px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
+#apop.mk-scnpop .apb{width:min(880px,100%);max-height:min(92vh,900px);padding:22px 26px 20px}
 .scn-note{font-size:var(--fs-sm);color:var(--muted-on-glass);line-height:1.55;margin:var(--s2) 0 var(--s3)}
 .scn-file{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);cursor:pointer;
  background:var(--ylw);color:var(--navy);font-size:var(--fs-md);font-weight:800;
@@ -2547,7 +2551,7 @@ html[data-theme=dark] .scn-row{background:rgba(255,255,255,.05);border-color:rgb
  border:1px solid var(--line);border-radius:6px;transform:skewX(-12deg);
  padding:10px 18px;font-weight:700;cursor:pointer}
 @media (max-width:900px){
- #apop:has(.scnpop) .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
+ #apop.mk-scnpop .apb{width:100%;max-height:94vh;max-height:94dvh;padding:16px 14px 14px}
  .scn-row input{min-height:44px}
 }
 .scn-row .rsk{display:inline-flex;flex-wrap:wrap;gap:var(--s2)}
@@ -2825,17 +2829,17 @@ html[data-theme=dark] #s-new .nw-gnote{border-top-color:rgba(255,255,255,.18)}
 @media(max-width:900px){#s-new .nw-minia{width:40px;height:40px}}
 /* new15 fix from rendered check: a skewed card shifts sideways by height x tan(6deg), so the tall
    expandable steps 1-2 must not skew or their text column slants off the card on phones. */
-#s-new .nw-step:has(.nw-drop){transform:none}
-#s-new .nw-step:has(.nw-drop)>*{transform:none}
+#s-new .nw-step.has-drop{transform:none}
+#s-new .nw-step.has-drop>*{transform:none}
 /* new15 rendered-check fixes: long strip names must not break mid-word; group label stays readable
    in dark theme (the --sky-ink token is not declared in code yet, so the light fallback leaked);
    on phones the checkbox moves to the card corner so the detail text gets the full card width. */
 html[data-theme=dark] #s-new .nw-glab{color:#b6a8ff}
 html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline-color:#cfc8ff}
 @media(max-width:900px){
- #s-new .nw-step:has(.nw-drop){position:relative;padding:14px 12px;gap:8px}
- #s-new .nw-step:has(.nw-drop) .nw-chk{position:absolute;top:8px;right:8px}
- #s-new .nw-step:has(.nw-drop) h3{padding-right:48px}
+ #s-new .nw-step.has-drop{position:relative;padding:14px 12px;gap:8px}
+ #s-new .nw-step.has-drop .nw-chk{position:absolute;top:8px;right:8px}
+ #s-new .nw-step.has-drop h3{padding-right:48px}
 }
 
 /* ===== gacha1: recruitment simulator icon + popup (DESIGN §6/§7/§8) =====
@@ -2858,7 +2862,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #s-banner #banners .live-top{margin-right:0!important}
 }
 /* popup: own size via the .gacharow marker, .apb itself untouched (DESIGN §8) */
-#apop:has(.gacharow) .apb{width:min(560px,100%);max-height:min(94vh,900px);max-height:min(94dvh,900px)}
+#apop.mk-gacharow .apb{width:min(560px,100%);max-height:min(94vh,900px);max-height:min(94dvh,900px)}
 #apop .gacharow{display:flex;flex-direction:column;gap:var(--s2);color:var(--ink);overflow-x:hidden}
 #apop .gc-tgts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 #apop .gc-tgt-lab{font-size:var(--fs-sm);font-weight:800;color:var(--ink)}
@@ -2934,7 +2938,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  /* gacha7: desktop popup grows SIDEWAYS, not taller (Sensei: widening by height forced
     mouse-wheel scrolling). Two columns: controls/meta/notes left, canvas right; the whole
     popup fits one screen with no scroll at 1440x900 and up. */
- #apop:has(.gacharow) .apb{width:min(1120px,97vw);max-height:94dvh;padding:22px 30px 20px}
+ #apop.mk-gacharow .apb{width:min(1120px,97vw);max-height:94dvh;padding:22px 30px 20px}
  #apop .gacharow{display:grid;grid-template-columns:minmax(330px,1fr) auto;
   grid-template-areas:"head cv" "tgts cv" "meta cv" "controls cv" "hint cv" "note cv";
   grid-template-rows:auto auto auto auto auto 1fr;
@@ -2952,8 +2956,8 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #apop .gc-pull,#apop .gc-skip{min-height:54px}
 }
 @media (max-width:900px){
- #apop:has(.gacharow){padding:10px}
- #apop:has(.gacharow) .apb{width:100%;max-height:96dvh;padding:14px 12px 12px}
+ #apop.mk-gacharow{padding:10px}
+ #apop.mk-gacharow .apb{width:100%;max-height:96dvh;padding:14px 12px 12px}
  #apop .gc-cv{width:min(100%,40dvh)}
  /* gacha4: Safari renders the skewed pull row wider than Chromium; grid + smaller icon keeps
     Quay x1 / Quay x10 / Bỏ qua inside the sheet on a real iPhone */
@@ -2988,8 +2992,7 @@ html[data-theme=dark] .scn-log{background:rgba(255,255,255,.05);border-color:rgb
  #apop .gc-meta{font-size:var(--fs-xs)}
 }
 .lqk>.lnote{padding:var(--s3);margin:0}
-html:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden}
-body:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden;overscroll-behavior:none}
+body.pop-open{overflow:hidden;overscroll-behavior:none}
 /* opt8 (14/12/2026, Sensei): feedback cluster back at the LEFT edge, phone + desktop.
    Root cause of 3 failed fixes: the button column was 88px wide with a 40px icon centred
    in it, so the icon sat 24px inside the cluster — positioning the cluster 12px from an
@@ -3002,7 +3005,7 @@ body:has(#apop:not([hidden]),#gm.on,#clog.on){overflow:hidden;overscroll-behavio
 /* arrow4: only the 88px Changelog/Người mới columns shift their label back under the icon;
    the 40px mailbox column centres its label on its own */
 #mbx .nw-ic .nw-lab{transform:translateX(-24px)}
-body:not(:has(#home.on)) #mbx{display:none!important}
+body:not(.scr-home) #mbx{display:none!important}
 
 /* ===== ski4+ski5: student sheet "Kỹ năng" tab (skill cards, level sliders, term tooltips) =====
    One clean block; colours/fonts/radii from DESIGN tokens, term colours measured for both themes:
@@ -3226,8 +3229,7 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 .ubgrid button.on{background:var(--tab-on-bg);border-color:var(--tab-on-bg);color:var(--tab-on-ink);box-shadow:0 2px 6px rgba(15,40,70,.22)}
 .ubgrid button:active{transform:scale(.96)}
 #ubossBtn:focus-visible,#ubpop button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-html:has(#ubpop:not([hidden])),body:has(#ubpop:not([hidden])){overflow:hidden}
-body:has(#ubpop:not([hidden])){overscroll-behavior:none}
+/* perf2: #ubpop joins html/body.pop-open (js syncPop) */
 @media (max-width:900px){
  /* rank: all six on one row, no sideways swipe. Selectors carry #tier because the track
     block's :is() holds #s-new .nw-tabs, making its flex:none/padding (1,1,1); data-t

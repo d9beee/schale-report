@@ -131,6 +131,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Học sinh chạm được ở sảnh (xoa đầu, chọc má) | `===== lobby student you can touch` |
 | Nhân vật Spine (Arona/Plana ngày đêm, nạp file) | `===== Spine (real in-game rig)` |
 | Hiệu năng Spine sảnh (trần tự thích ứng 60→30fps điện thoại, nhớ máy yếu 7 ngày `ba_spine30`, dừng khi ẩn) + lite mode đo ở sảnh | `spnWatch` trong `js/app.js` · `LITE MODE` trong `js/boot.js` |
+| Hiệu năng popup: cấm `:has()` (perf2), class trạng thái `pop-open`/`scr-home`/`scr-jfd`/`mk-*`, scrim opacity + rAF khi kéo đóng | `syncPop`/`apOpen`/`route` trong `js/app.js` · `.gmscrim` trong `css/base.css` · `.apscrim` trong `css/ui.css` · DESIGN mục 22 |
 | Popup "?" | `"?" next to the screen title` |
 | Nút ẩn ô sảnh để ngắm học sinh | `lobby HUD hide` |
 | Căn mép nghiêng các ô sảnh | `every card leans around its own middle` |
