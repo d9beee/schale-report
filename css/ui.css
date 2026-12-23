@@ -247,7 +247,7 @@ html[data-theme=dark] .gid{background:linear-gradient(0deg,rgba(24,26,46,.97) 58
 html[data-theme=dark] .gbox .gl{background:linear-gradient(165deg,#2a2552,#4b3c9a 60%,#16142b)}
 html[data-theme=dark] .bpick{background:#2e2a17;color:var(--ink)}
 /* soft rounded corners like the game (no cut corners anywhere): big frames / sheets = --r-lg, cards = --r-md, labels = pill */
-body *:not(.zmove){clip-path:none!important}
+body *:not(.zmove){clip-path:none!important} /* tab bars exempt themselves with !important clip below (uifix2) */
 .tile{border-radius:var(--r-md);box-shadow:0 4px 14px rgba(30,52,86,.18)}
 .notice{border-radius:var(--r-lg);overflow:hidden}
 .card,.metric,.calc-row,.sources,.lc,.bcard,.bpick,.sc{border-radius:var(--r-md)}
@@ -1502,11 +1502,14 @@ html[data-theme=dark] .lpill:hover{background:rgba(255,255,255,.18)}
  opacity:0;transform:translateY(10px) scale(.96);transition:opacity .18s ease,transform .26s cubic-bezier(.2,1.25,.3,1)}
 .apop.in .apb{opacity:1;transform:none}
 html[data-theme=dark] .apb{background:var(--lg-bg)} /* opt4: dark popup keeps Liquid Glass, flat fill hid the blur */
-.apx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;font-size:1.25rem;line-height:1;
+.apx{position:absolute;top:10px;right:10px;width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.25rem;line-height:1;
  color:var(--ink);background:rgba(30,52,86,.08)}
 .apx:hover{background:rgba(30,52,86,.16)}
 html[data-theme=dark] .apx{background:rgba(255,255,255,.1)}
-.aph{display:flex;align-items:center;gap:12px;padding:0 40px 12px 0;margin-bottom:12px;border-bottom:3px solid var(--c)}
+/* uifix2: true-centred popup title family - icon cell | title | equal reserve (x sits in it) */
+.aph{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;column-gap:12px;padding:0 0 12px;margin-bottom:12px;border-bottom:3px solid var(--c,var(--sky));text-align:center}
+.aph>.apic{grid-column:1}
+.aph>div{grid-column:2;min-width:0}
 .aph .apic{width:52px;height:52px;flex:none;border-radius:var(--icr);object-fit:contain;object-position:center;background:rgba(30,52,86,.08);box-shadow:0 2px 6px rgba(15,40,70,.2)}
 .aph small{display:block;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-on-glass,var(--muted))}
 .aph h4{margin:2px 0 0;font-size:var(--fs-lg)}
@@ -1594,7 +1597,7 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
 .rpn:active{transform:scale(.96)}
 @keyframes rpnWob{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-9deg)}76%{transform:rotate(8deg)}84%{transform:rotate(-5deg)}92%{transform:rotate(3deg)}}
 @keyframes rpnDot{0%,100%{opacity:1}50%{opacity:.35}}
-.clog{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:var(--s4);background:rgba(15,40,70,.45)}
+.clog{position:fixed;inset:0;z-index:120; /* uifix2: shared popup layer, above lobby cluster z90 */display:none;align-items:center;justify-content:center;padding:var(--s4);background:rgba(15,40,70,.45)}
 .clog.on{display:flex}
 .clog-box{position:relative;width:min(1000px,100%);height:min(620px,calc(100dvh - 2*var(--s4)));border-radius:var(--r-md);overflow:hidden;
  background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(15,40,70,.35)}
@@ -1626,12 +1629,17 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
 .clog-tx h3{margin:0 0 var(--s3);font-size:var(--fs-xl);font-style:italic;color:var(--ink)}
 .clog-tx ul{margin:0;padding-left:20px}
 .clog-tx li{margin:0 0 var(--s3);font-size:var(--fs-md);line-height:1.55}
+.clog-fill{display:none} /* phone grid filler only */
 @media (max-width:900px){
  .clog{padding:var(--s2)}
  .clog-box{height:calc(100dvh - 2*var(--s2))}
  .clog-bd{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- .clog-ls{display:flex;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
- .clog-ls button{flex:none;width:auto;min-height:44px;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) var(--s4)}
+ /* uifix2: every version visible, 4-per-row grid, no sideways swipe (phone law) */
+ .clog-ls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
+ .clog-ls button{width:auto;min-width:0;min-height:52px;text-align:center;border-left:0;border-bottom:3px solid transparent;padding:var(--s2) 4px}
+ .clog-ls button b{font-size:var(--fs-md)}
+ .clog-ls button small{font-size:var(--fs-xs);white-space:nowrap}
+ .clog-ls .clog-fill{display:block;border-bottom:3px solid transparent}
  .clog-ls button.on{border-bottom-color:var(--tab-on-accent)}
  .clog-tx{padding:var(--s4)}
 }
@@ -1813,10 +1821,10 @@ html[data-theme=dark] #teams.bx .bxdot{box-shadow:0 0 0 2px #22253f}
 #teams.bx .bxpl{top:5px;right:7px}
 /* popup — DESIGN.md: Apple Liquid Glass + light/dark theme */
 .bxpop{display:flex;flex-direction:column;background:transparent;color:var(--ink);border-radius:inherit}
-.bxpop .bxph2{display:flex;align-items:stretch;background:linear-gradient(135deg,var(--sky-soft),rgba(255,255,255,.72));border-bottom:3px solid var(--k);min-height:72px}
+.bxpop .bxph2{display:grid;grid-template-columns:84px minmax(0,1fr) 84px;align-items:stretch;background:linear-gradient(135deg,var(--sky-soft),rgba(255,255,255,.72));border-bottom:3px solid var(--k);min-height:72px}
 .bxpop .bxpic{flex:none;width:84px;display:grid;place-items:center;border-right:1px solid var(--line);background:rgba(30,52,86,.06)}
 .bxpop .bxpi{width:56px;height:56px;border-radius:var(--icr,27%);object-fit:contain;background:none}
-.bxpop .bxptt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--s2) calc(var(--s4) + 28px) var(--s2) var(--s3)}
+.bxpop .bxptt{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--s2) var(--s3)}
 .bxpop .bxptt h4{margin:0;font-size:var(--fs-lg);font-weight:500;color:var(--ink);line-height:1.25}
 .bxpop .bxptt h4 b{font-weight:800}
 .bxpop .bxptt small{margin-top:3px;font-size:var(--fs-xs);color:var(--muted-on-glass,var(--muted))}
@@ -1838,6 +1846,7 @@ html[data-theme=dark] .bxpop .bxlab.warn{color:#ffad55}
 html[data-theme=dark] .bxpop .bxpd b{color:#fff}
 html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
 @media (max-width:900px){
+ .bxpop .bxph2{grid-template-columns:64px minmax(0,1fr) 64px}
  .bxpop .bxpic{width:64px}.bxpop .bxpi{width:44px;height:44px}
  .bxpop .bxptt h4{font-size:var(--fs-md)}
  .bxpop .bxpm{margin:var(--s2)}
@@ -2869,9 +2878,12 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
 /* popup: own size via the .gacharow marker, .apb itself untouched (DESIGN §8) */
 #apop.mk-gacharow .apb{width:min(560px,100%);max-height:min(94vh,900px);max-height:min(94dvh,900px)}
 #apop .gacharow{display:flex;flex-direction:column;gap:var(--s2);color:var(--ink);overflow-x:hidden}
-#apop .gc-tgts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+/* uifix1: one equal 2-column pill grid; the label is its own row, every
+   pill (incl. custom) is the same cell size - no three layout styles */
+#apop .gc-tgts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:stretch}
+#apop .gc-tgt-lab{grid-column:1/-1}
 #apop .gc-tgt-lab{font-size:var(--fs-sm);font-weight:800;color:var(--ink)}
-#apop .gc-tgt{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 6px;
+#apop .gc-tgt{display:inline-flex;align-items:center;gap:6px;min-height:44px;width:100%;min-width:0;padding:4px 14px 4px 6px;
  border:1px solid var(--line);border-radius:var(--r-pill);background:var(--btn-bg);color:var(--ink);
  font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
 #apop .gc-tgt[aria-pressed="true"]{background:var(--tab-on-bg);color:var(--tab-on-ink);border-color:transparent}
@@ -2892,14 +2904,15 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  background:linear-gradient(90deg,var(--sky),#a855f7);transition:width .4s ease}
 #apop .gc-cv{display:block;width:min(100%,38.4dvh);height:auto;aspect-ratio:430/560;
  margin:0 auto;border-radius:var(--r-md);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#apop .gc-controls{display:flex;gap:var(--s2);align-items:stretch;padding:0 8px}
+/* uifix1: fixed column fractions sized by the longest label (Mở nhanh /
+   Xem hết) - changing the skip label never resizes any card */
+#apop .gc-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,.74fr);gap:var(--s2);align-items:stretch;padding:0 8px}
 #apop .gc-pull,#apop .gc-skip{display:inline-flex;align-items:center;justify-content:center;gap:7px;
  min-height:48px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;
  transform:skewX(var(--skw,-12deg));background:var(--btn-bg);color:var(--ink);
  font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer;white-space:nowrap}
 #apop .gc-pull img{width:30px;height:30px;object-fit:contain;transform:skewX(12deg)}
-#apop .gc-pull{flex:1 1 0;min-width:0}
-#apop .gc-skip{flex:0 1 auto;min-width:0}
+#apop .gc-pull,#apop .gc-skip{width:100%;min-width:0}
 #apop .gacharow>*{min-width:0}
 #apop .gc-pull:active,#apop .gc-skip:active{transform:skewX(var(--skw,-12deg)) scale(.96)}
 #apop .gc-pull:disabled,#apop .gc-skip:disabled{opacity:.5;cursor:default}
@@ -2952,7 +2965,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #apop .gc-tgts{grid-area:tgts}
  #apop .gc-meta{grid-area:meta}
  #apop .gc-cv{grid-area:cv;width:min(52dvh,560px);align-self:center}
- #apop .gc-controls{grid-area:controls;flex-wrap:wrap;padding:0 10px;align-items:center}
+ #apop .gc-controls{grid-area:controls;padding:0 10px}
  #apop .gc-hint{grid-area:hint;text-align:left}
  #apop .gacharow>.apnone{grid-area:note;align-self:end;margin:0}
  #apop .gc-meta,#apop .gc-hint{font-size:var(--fs-md)}
@@ -2966,7 +2979,7 @@ html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline
  #apop .gc-cv{width:min(100%,40dvh)}
  /* gacha4: Safari renders the skewed pull row wider than Chromium; grid + smaller icon keeps
     Quay x1 / Quay x10 / Bỏ qua inside the sheet on a real iPhone */
- #apop .gc-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) auto;gap:6px;padding:0 10px}
+ #apop .gc-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,.74fr);gap:6px;padding:0 10px}
  #apop .gc-pull,#apop .gc-skip{width:100%;padding:6px 4px;font-size:var(--fs-sm);gap:4px}
  #apop .gc-pull img{width:20px;height:20px;flex:none}
 }
@@ -3006,10 +3019,6 @@ body.pop-open{overflow:hidden;overscroll-behavior:none}
    cluster left 12px => icon exactly 12px from the left edge = gap below the top bar
    (top 70 - bar 58). */
 #mbx{position:fixed!important;top:70px!important;left:12px!important;right:auto!important;margin:0;z-index:90!important}
-#mbx .mbx-b img,#mbx .nw-ic img{align-self:flex-start}
-/* arrow4: only the 88px Changelog/Người mới columns shift their label back under the icon;
-   the 40px mailbox column centres its label on its own */
-#mbx .nw-ic .nw-lab{transform:translateX(-24px)}
 body:not(.scr-home) #mbx{display:none!important}
 
 /* ===== ski4+ski5: student sheet "Kỹ năng" tab (skill cards, level sliders, term tooltips) =====
@@ -3148,7 +3157,7 @@ details.lqk>summary{transition:color var(--dur-hover) ease}
 #fopen:focus-visible,#fpop button:focus-visible,#fchips button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .fbadge{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
  background:#ff3b30;color:#fff;font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums} /* same count badge as the phone Dock (.dock .bd) */
-.fbadge[hidden]{display:none}
+.fbadge[hidden]{display:grid;visibility:hidden} /* uifix1: reserve badge space, Lọc/search never shift */
 #fchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #fchips[hidden]{display:none}
 .fchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid transparent;
@@ -3241,8 +3250,8 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
     because segments are addressed by data-t. */
  #ttabs{flex:1 1 100%;overflow:visible}
  #tier #ttabs button{flex:1 1 0;min-width:0;padding:0 2px!important}
- #tier #ttabs button[data-t="all"]{flex-grow:1.35}
- #tier #ttabs button[data-t="4"]{flex-grow:1.1}
+ 
+ 
  /* boss: wrapped trough out, one labelled row in */
  #uboss{display:none!important}
  /* right padding 20px, not 6: the -12deg button's top corner juts ~5px past its layout
@@ -3271,23 +3280,23 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 
 /* ===== tab1 (21/12/2026): game tab bar system, group A screen tab rows.
    Sensei approved the Nhiệm vụ sample (uxg1) and widened it: ONE continuous
-   bar, outer ends vertical, only the dividers slant -12deg, segments tile
+   bar, outer ends vertical, dividers vertical (tabfix2), equal segments tile
    edge to edge filling the bar height (46px desktop / 48px phone), all four
    corners round 14px at the segment edge, chosen = navy + yellow text (dark: white #f4f6ff + navy text, tab3 —
    navy chosen sank into the dark panel), resting = white/ink (dark #23263f),
-   labels upright via counter-skew span.tlab, background cross-fades (the
+   labels upright span.tlab (no transform, tabfix2), background cross-fades (the
    mot1 sliding slab is gone for these rows; pane stagger stays in app.js).
    Phone law (Sensei 21/12 15:14): show EVERY item, no sideways swipe hiding
    items — long rows wrap into a segment grid (Nhiệm vụ 3x2, banner weeks
    5 per row, student sheet 2x2 compact 44px). Group B segmented rows
    (.settabs/.inv-tabs/...) keep the old trough until tab2; multi-select
-   filter pills are untouched. Geometry without clip-path (DESIGN section 4):
-   skewed segments tile exactly, row-end segments bleed 6px past the bar box
-   via negative margins and the bar overflow+radius clips them vertical. */
+   filter pills are untouched. Geometry (tabfix2+uifix2): straight equal
+   segments, vertical dividers (pseudo-element, not border), bar clipped
+   inset(0 round 14px) - exempt from the global clip-path kill above. */
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
  padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;
- transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 14px);
+ transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 14px)!important; /* uifix2: !important beats the global clip kill */
  filter:drop-shadow(0 2px 6px rgba(30,52,86,.18))}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)[hidden]{display:none!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
@@ -3297,9 +3306,7 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:1px solid rgba(30,52,86,.16)!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{margin-left:0;padding-left:10px!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{margin-right:0;padding-right:10px!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:0!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:none;text-align:center}
@@ -3319,7 +3326,7 @@ html[data-theme=dark] :is(.pvtabs,#s-new .nw-tabs)>button{
  background:#23263f!important;color:var(--ink)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{
- border-left-color:rgba(255,255,255,.16)!important}
+ }
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button.on{
  background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;
  box-shadow:inset 0 1px 0 rgba(30,43,62,.22),inset 0 -1px 0 rgba(30,43,62,.16)!important}
@@ -3329,29 +3336,21 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 }
 /* per-row placement (look comes from the bar above) */
 #tkTabs{flex:1 1 100%}
-#tkTabs>button[data-c=daily]{flex-grow:1.15}
-#tkTabs>button[data-c=raid]{flex-grow:.8}
-#tkTabs>button[data-c=ue]{flex-grow:1.3}
-#tkTabs>button[data-c=jfd]{flex-grow:1.65}
-#tkTabs>button .tkdot{position:absolute;top:3px;right:14px;width:10px;height:10px;border-radius:50%;
- background:#ff3b30;pointer-events:none}
-#tkTabs>button:last-of-type .tkdot{right:22px} /* clear of the rounded corner arc */
-#stumode{flex:none;min-width:max-content}
-#tier #stumode>button{flex:none;padding:0 18px!important}
-#stumode>button:first-of-type{padding-left:10px!important}
-#stumode>button:last-of-type{padding-right:10px!important}
+/* uifix1: red dot anchored identically in every tab (top:6 right:8, inside
+   the cell so the bar clip never cuts it) - no special last-tab offset */
+#tkTabs>button .tkdot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;
+ background:#ff3b30;box-shadow:0 0 0 2px #fff;pointer-events:none}
+html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
+#stumode{flex:0 0 430px;min-width:0} /* fixed bar width: equal segments must not squeeze the long label */
+#tier #stumode>button{flex:1 1 0;padding:0 10px!important}
 #ttabs{flex:1 1 280px}
-#ttabs>button[data-t=all]{flex-grow:1.35}
-#ttabs>button[data-t="4"]{flex-grow:1.1}
 #uboss{flex:1 1 100%} /* 10 bosses fit one desktop row, labels may wrap inside a segment */
 #uarm{flex:1 1 100%}
 #bw{margin:0 0 var(--s3)}
 .pvtabs{margin:12px 0 0}
 #s-new .nw-tabs{margin:20px 0 32px}
-#bf{flex:none;min-width:max-content}
-#s-boss #bf>button{flex:none;padding:0 16px!important}
-#bf>button:first-of-type{padding-left:10px!important}
-#bf>button:last-of-type{padding-right:10px!important}
+#bf{flex:0 1 560px;min-width:0}
+#s-boss #bf>button{flex:1 1 0;padding:0 10px!important}
 #rfil{flex:1 1 360px;margin:0} /* .filters base margin-bottom:14px made the bar's margin box 60px tall; centred in .tools it sat 7px above the search box (Sensei 22/12) */
 /* search box sharing a toolbar row with a group-A bar: same 46px height, edges flush */
 #roster .tools{align-items:stretch}
@@ -3361,10 +3360,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 @media (max-width:900px){
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
   height:48px;min-height:48px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
- :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{padding-left:10px!important}
- :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{padding-right:10px!important}
  /* Nhiệm vụ: all six tabs visible, 3x2 segment grid, no sideways swipe */
- #s-task #tkTabs{display:grid;grid-template-columns:1fr 1.12fr 1.18fr}
+ #s-task #tkTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  #tkTabs>button .tlab,#s-new .nw-tabs>button .tlab,#uarm>button .tlab{white-space:normal}
  #tkTabs>button,#bw>button,#gtabs .seg>button{margin-left:0}
  #tkTabs>button{width:auto;padding:0 4px!important}
@@ -3372,8 +3369,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #tkTabs>button:nth-child(3n){margin-right:0;padding-right:6px!important}
  #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
- #tkTabs>button .tkdot{right:8px}
- #tkTabs>button:nth-child(3n) .tkdot{right:16px}
+ #tkTabs>button .tkdot{top:6px;right:8px}
+ #tkTabs>button:nth-child(n+4) .tkdot{top:5px} /* row-2 border-top compensation, measured */
  /* banner weeks: every week visible, 5 per row */
  #s-banner #bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
  #bw>button{width:auto;padding:0 2px!important}
@@ -3390,18 +3387,12 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  html[data-theme=dark] .gtabs .seg>button:nth-child(n+3){border-top-color:rgba(255,255,255,.16)!important}
  #tier #stumode{flex:1 1 100%;min-width:0;margin:0}
  #tier #stumode>button{flex:1 1 0;padding:0 6px!important}
- #stumode>button:first-of-type{padding-left:10px!important}
- #stumode>button:last-of-type{padding-right:10px!important}
  #tier #ttabs>button{padding:0 2px!important}
- #tier #ttabs>button:first-of-type{padding-left:10px!important}
- #tier #ttabs>button:last-of-type{padding-right:10px!important}
  #bf{flex:1 1 100%}
  /* selector must match the desktop #s-boss scope above: with plain #bf>button
     the desktop flex:none won, segments kept content width inside the stretched
     bar and the last segment's slanted edge showed unclipped (Sensei 21/12) */
  #s-boss #bf>button{flex:1 1 0;padding:0 6px!important}
- #bf>button:first-of-type{padding-left:10px!important}
- #bf>button:last-of-type{padding-right:10px!important}
  #rfil{flex:1 1 100%}
  #roster .tools input,#tier .qrow input{height:48px}
  #fopen{min-height:48px}
@@ -3412,7 +3403,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 
 /* ===== tab2 (21/12/2026): compact group B segmented rows + colour-only chosen states.
    Same game-bar geometry as tab1 group A, one size down: continuous bar, outer
-   ends vertical, only inner dividers slant -12deg, segments tile edge to edge
+   ends vertical, inner dividers vertical (tabfix2), equal segments tile edge to edge
    filling the bar (40px desktop / 44px phone), all four corners round 10px at
    the segment edge, chosen = navy + yellow text (dark: white + navy, tab3),
    resting = white/ink (dark #23263f), labels upright via span.tlab,
@@ -3423,7 +3414,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
  padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;
- transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 10px);
+ transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 10px)!important;
  filter:drop-shadow(0 2px 5px rgba(30,52,86,.16))}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
  position:relative;flex:1 1 0;min-width:0;height:40px;min-height:40px!important;padding:0 10px!important;
@@ -3432,9 +3423,7 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:1px solid rgba(30,52,86,.16)!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{margin-left:0;padding-left:10px!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{margin-right:0;padding-right:10px!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:0!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:none;text-align:center}
@@ -3452,7 +3441,7 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
  background:#23263f!important;color:var(--ink)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{
- border-left-color:rgba(255,255,255,.16)!important}
+ }
 html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:is(.on,[aria-pressed="true"]){
  background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;
  box-shadow:inset 0 1px 0 rgba(30,43,62,.22),inset 0 -1px 0 rgba(30,43,62,.16)!important}
@@ -3462,13 +3451,9 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 }
 /* per-row placement (look comes from the bar above) */
 #setPop .settabs{margin:0}
-.inv-tabs,.inv-chips{flex:none}
-#invest .inv-tabs>button{flex:none;padding:0 18px!important}
-#invest .inv-tabs>button:first-of-type{padding-left:10px!important}
-#invest .inv-tabs>button:last-of-type{padding-right:10px!important}
-#invest .inv-chips>button{flex:none;padding:0 14px!important}
-#invest .inv-chips>button:first-of-type{padding-left:10px!important}
-#invest .inv-chips>button:last-of-type{padding-right:10px!important}
+.inv-tabs{flex:0 1 430px}.inv-chips{flex:1 1 520px}
+#invest .inv-tabs>button{flex:1 1 0;padding:0 10px!important}
+#invest .inv-chips>button{flex:1 1 0;padding:0 8px!important}
 .uepick{margin:8px 0 2px}
 .uepick>button{padding:0 4px!important}
 .uepick>button .tlab{white-space:normal}
@@ -3477,29 +3462,20 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
    overflowed its half and sat off-centre (Sensei 23/12/2026). Segments size to their label. */
 #gmb .sk-seg{display:inline-flex;flex:0 1 auto;max-width:100%}
 #gmb .sk-seg>button{flex:1 1 auto;padding:0 16px!important}
-#gmb .sk-seg>button:first-of-type{padding-left:10px!important}
-#gmb .sk-seg>button:last-of-type{padding-right:10px!important}
 @media (max-width:900px){
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
   height:44px;min-height:44px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
- :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{padding-left:10px!important}
- :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{padding-right:10px!important}
  /* Kế hoạch Đầu tư: tabs and all five filter chips visible, stacked full width */
  #invest .inv-bar{flex-direction:column;align-items:stretch}
  #invest .inv-tabs,#invest .inv-chips{width:100%}
  #invest .inv-tabs>button{flex:1 1 0;padding:0 4px!important}
- #invest .inv-tabs>button:first-of-type{padding-left:10px!important}
- #invest .inv-tabs>button:last-of-type{padding-right:10px!important}
  #invest .inv-tabs>button .tlab{white-space:normal}
- #invest .inv-chips{display:grid;grid-template-columns:1.55fr .68fr .68fr .68fr 1.05fr}
+ #invest .inv-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
  #invest .inv-chips>button{width:auto;margin-left:0;padding:0 2px!important}
  #invest .inv-chips>button:first-of-type{padding-left:10px!important;border-left:0!important}
- #invest .inv-chips>button:last-of-type{margin-right:0;padding-right:10px!important}
  #invest .inv-chips>button .tlab{white-space:normal}
  .uepick>button{padding:0 2px!important}
  #gmb .sk-seg>button{flex:1 1 auto;padding:0 10px!important}
- #gmb .sk-seg>button:first-of-type{padding-left:10px!important}
- #gmb .sk-seg>button:last-of-type{padding-right:10px!important}
  #gmb .sk-seg>button .tlab{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
@@ -3596,3 +3572,73 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
    block is deleted: with straight cells there is no divider jog to correct.
    Buttons that are not tab segments (.go/.rf/scanner/gacha/filter footer)
    keep the -12deg button language of DESIGN section 6. */
+
+/* ===== uifix1 (23/12/2026, Sensei final warning on sloppy UI): layout
+   stability laws from DESIGN section 23 applied in one clean block.
+   1) Student toolbar: fixed top tier (mode + search + filter) never moves
+      when switching Sức mạnh / Mức sử dụng raid; mode-specific controls
+      (tier tabs / boss bar + note) live in the tier below.
+   3) Banner weeks: inert filler cells complete the phone 5-per-row grid.
+   7) Lobby corner icons: equal 88px columns, equal centre pitch, labels
+      centred; the expand arrow overlays the gap, it is not a column. */
+#tier .stu-tools{display:block}
+#tier .stu-top{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#tier .stu-top #stumode{margin:0}
+#tier .stu-top .qrow{flex:1 1 300px}
+#tier .stu-sub{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#tier .stu-sub>*{margin:0}
+#tier .stu-sub #ttabs{flex:0 1 640px}
+#tier .stu-sub #uboss,#tier .stu-sub #uarm,#tier .stu-sub .unote{flex:1 1 100%}
+#tier .stu-sub .ubossrow{flex:1 1 100%}
+@media (max-width:900px){
+ #tier .stu-top{flex-direction:column}
+ #tier .stu-top #stumode{flex:none;width:100%}
+ #tier .stu-top .qrow{flex:none;width:100%}
+ #tier .stu-sub #ttabs{flex:1 1 100%}
+}
+#bw .bw-fill{display:none}
+@media (max-width:900px){
+ #bw .bw-fill{display:block;background:#fff;border-left:1px solid rgba(30,52,86,.16);border-top:1px solid rgba(30,52,86,.16)}
+ html[data-theme=dark] #bw .bw-fill{background:#23263f;border-left-color:rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.16)}
+}
+#mbx{display:grid;grid-template-columns:88px;column-gap:14px;align-items:start}
+#mbx .nw-cluster,#mbx .nw-more{display:contents}
+#mbx .nw-more[hidden]{display:none}
+#mbx.nw-open{grid-template-columns:repeat(3,88px)} /* class from JS, never :has() (perf2) */
+#mbx .mbx-b,#mbx .nw-ic{width:88px;height:auto;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative!important;inset:auto!important;margin:0!important}
+#mbx .mbx-b img,#mbx .nw-ic img{width:40px;height:40px;flex:none}
+#mbx .nw-lab{text-align:center}
+#mbx .nw-arrow{position:absolute;left:85px; /* gap centre */top:10px;z-index:2;width:20px;height:20px;margin:0}
+
+html{scrollbar-gutter:stable} /* uifix1: scrollbar appearing must not shift fixed controls */
+
+/* ===== uifix2 (23/12/2026, independent audit of uifix1): one clean block.
+   2) Corner cluster: icon centre = label centre (old align-self/translate
+      patches deleted above), arrow sits in the column gap, never on an icon.
+   3) Student intro reserves its tallest phone height so search never jumps.
+   4) Task red dot straddles the tab top edge (game reference), bar lets it
+      show: overflow visible + per-corner radius instead of bar clip.
+   9) Segment dividers are pseudo-elements, not borders, so every segment
+      has identical content width; padding uniform, segments equal. */ 
+#mbx .mbx-b img,#mbx .nw-ic img{align-self:center}
+#mbx .nw-lab{transform:none}
+@media (max-width:900px){#tierSub{min-height:104px}} /* 5 lines reserved: 412/430 measured 4 vs 3-4 lines, search dy must be 0 */
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(30,52,86,.16);pointer-events:none}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{background:rgba(255,255,255,.16)}
+#s-task #tkTabs{overflow:visible!important;clip-path:none!important;filter:none;margin-top:6px;box-shadow:0 2px 6px rgba(30,52,86,.18);border-radius:14px}
+#tkTabs>button .tkdot{top:-5px;right:10px;z-index:3}
+#tkTabs>button:first-of-type{border-radius:14px 0 0 14px!important}
+#tkTabs>button:last-of-type{border-radius:0 14px 14px 0!important}
+@media (max-width:900px){
+ #tkTabs>button{border-radius:0!important}
+ #tkTabs>button:nth-child(1){border-radius:14px 0 0 0!important}
+ #tkTabs>button:nth-child(3){border-radius:0 14px 0 0!important}
+ #tkTabs>button:nth-child(4){border-radius:0 0 0 14px!important}
+ #tkTabs>button:nth-child(6){border-radius:0 0 14px 0!important}
+ #tkTabs>button:nth-child(n+4) .tkdot{top:-6px} /* border-top 1px compensation: measured dy -5 like row 1 */
+}
+/* gacha pills: equal row height even when a name wraps to two lines */
+#apop .gc-tgts{grid-auto-rows:1fr}
+#apop .gc-tgt{height:100%}
+#apop .gc-tgt img{flex:none}

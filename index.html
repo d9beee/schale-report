@@ -48,7 +48,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261223-perf2&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261223-tabfix2">
+<link rel="stylesheet" href="css/ui.css?d=20261223-uifix2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -362,16 +362,22 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="note">Các tier cao gần như đã có UE hết. <span id="m4">130 em chưa mở UE (60% roster)</span> dồn chủ yếu ở tier A và B–C, phần lớn không cần đụng tới.</div>
     </div>
 
-    <div class="tools">
-      <div class="useg" id="stumode" role="group" aria-label="Chế độ xem học sinh"><button type="button" data-m="p" class="on"><span class="tlab">Sức mạnh</span></button><button type="button" data-m="u"><span class="tlab">Mức sử dụng raid</span></button></div>
-      <div class="uchips" id="uboss" hidden></div>
-      <!-- mob2: phone boss picker is one row + bottom sheet (#ubpop); desktop keeps the wrapped trough above -->
-      <div class="ubossrow" id="ubossRow" hidden><span class="ubosslab"><small>Boss đang xem</small><b id="ubossCur">Tất cả các boss</b></span><button type="button" id="ubossBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ubpop">Đổi boss ›</button></div>
-      <div class="uchips" id="uarm" hidden></div>
-      <p class="note unote" id="unote" hidden></p>
-      <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all"><span class="tlab">Tất cả</span></button><button type="button" data-t="0"><span class="tlab">SS+</span></button><button type="button" data-t="1"><span class="tlab">SS</span></button><button type="button" data-t="2"><span class="tlab">S</span></button><button type="button" data-t="3"><span class="tlab">A</span></button><button type="button" data-t="4"><span class="tlab">B–C</span></button></div>
-      <div class="qrow"><input id="q" type="search" placeholder="Tìm học sinh… (Hina)"><button type="button" id="fopen" aria-haspopup="dialog" aria-expanded="false" aria-controls="fpop"><img src="Icons/badge/rp-list.png" alt="">Lọc<span class="fbadge" id="fbadge" hidden></span></button></div>
-      <div id="fchips" hidden></div>
+    <!-- uifix1: fixed top tier (mode + search + filter) never moves when the
+         mode switches; mode-specific controls live in the tier below it -->
+    <div class="tools stu-tools">
+      <div class="stu-top">
+        <div class="useg" id="stumode" role="group" aria-label="Chế độ xem học sinh"><button type="button" data-m="p" class="on"><span class="tlab">Sức mạnh</span></button><button type="button" data-m="u"><span class="tlab">Mức sử dụng raid</span></button></div>
+        <div class="qrow"><input id="q" type="search" placeholder="Tìm học sinh… (Hina)"><button type="button" id="fopen" aria-haspopup="dialog" aria-expanded="false" aria-controls="fpop"><img src="Icons/badge/rp-list.png" alt="">Lọc<span class="fbadge" id="fbadge" hidden></span></button></div>
+        <div id="fchips" hidden></div>
+      </div>
+      <div class="stu-sub">
+        <div class="uchips" id="uboss" hidden></div>
+        <!-- mob2: phone boss picker is one row + bottom sheet (#ubpop); desktop keeps the wrapped trough above -->
+        <div class="ubossrow" id="ubossRow" hidden><span class="ubosslab"><small>Boss đang xem</small><b id="ubossCur">Tất cả các boss</b></span><button type="button" id="ubossBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ubpop">Đổi boss ›</button></div>
+        <div class="uchips" id="uarm" hidden></div>
+        <p class="note unote" id="unote" hidden></p>
+        <div class="ttabs" id="ttabs"><button type="button" class="on" data-t="all"><span class="tlab">Tất cả</span></button><button type="button" data-t="0"><span class="tlab">SS+</span></button><button type="button" data-t="1"><span class="tlab">SS</span></button><button type="button" data-t="2"><span class="tlab">S</span></button><button type="button" data-t="3"><span class="tlab">A</span></button><button type="button" data-t="4"><span class="tlab">B–C</span></button></div>
+      </div>
     </div>
 
     <div class="tier"><div class="tier-badge tb-ssp">SS+<small>15 em</small></div>
@@ -759,7 +765,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261222-pyro1"></script>
 <script src="data/gacha.js?d=20261223-maint1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261223-perf2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2"></script>
+<script src="js/app.js?d=20261223-uifix2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?d=20261223-perf2&v=202611281405-perf2"></script>

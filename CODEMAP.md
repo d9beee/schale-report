@@ -71,7 +71,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Kỷ luật CTA/trạng thái (focus nút Thông tin JFD + popup roster, vùng bấm 44px điện thoại) | `===== uxg1:` (cuối `css/ui.css`) |
 | Khung cố định trang boss (cột trái 320 + Stats 360 + thẻ cơ chế luôn 2 cột + lore dải đáy; bảng hai phase nén ô P1/P2) | `===== drum1 sửa kèm 2` trong `css/ui.css`; `bxStb`/`bxStbM`/`bxPage` trong `js/app.js` |
 | Dòng chú thích dải icon boss + đĩa giáp sheet usage + bong bóng sảnh chỉ việc thật | `===== uxg2:` (cuối `css/ui.css`); `bxCap`/`bxLab`/`bxMode` + render `#ubgrid` + tile `tPvp`/`tStu` trong `js/app.js`, `#bselCap` trong `index.html` |
-| Thanh tab game nhóm A (liền mạch hai đầu thẳng đứng, vách trong nghiêng, chọn sáng navy/vàng tối trắng/navy, bo 14 bốn góc, điện thoại hiện hết mục lưới đoạn; nhãn bọc `span.tlab`) | `===== tab1` (cuối `css/ui.css`); chấm đỏ/aria-label Nhiệm vụ trong `renderTasks`, template boss/giáp/tuần/Người mới trong `js/app.js` |
+| Thanh tab game nhóm A (liền mạch hai đầu thẳng đứng, vách trong thẳng đứng, đoạn bằng nhau, chọn sáng navy/vàng tối trắng/navy, bo 14 bốn góc, điện thoại hiện hết mục lưới đoạn; nhãn bọc `span.tlab`; chấm đỏ Nhiệm vụ vắt mép trên, thanh không clip — uifix2) | `===== tab1` (cuối `css/ui.css`); chấm đỏ/aria-label Nhiệm vụ trong `renderTasks`, template boss/giáp/tuần/Người mới trong `js/app.js` |
 | Thanh tab gọn nhóm B (`.settabs/.inv-tabs/.inv-chips/.uepick/.sk-seg/.bxseg` 40/44 bo10 navy/vàng) + màu-chỉ chọn navy/vàng | `===== tab2` (cuối `css/ui.css`); nhãn `span.tlab` trong `index.html` (settabs) + template Kế hoạch/UE/skill/boss trong `js/app.js` |
 | Màn Roster (hàng học sinh) | `===== ROSTER screen: one glass row` |
 | Ảnh phòng trên ô Banner / PvP / UE | `#home #tBan{--room` |
@@ -120,7 +120,7 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 | Quét ảnh/video (AI lai j7x6, một nút) | `aiPopup('j7')` · `function aiScanRun(file,mode)` seek sự kiện/MAD 7,0/OCR lô + cứu hộ multi-crop/đa ngưỡng · `aiDetect` · `aiExtract` · model `models/ai-scanner/*.onnx` · credit j7x6 / AGPL-3.0 |
 | Độ mới dữ liệu (dòng Cập nhật · nguồn + chip cũ >14 ngày, ngày tier từ `TIER.u`) | `freshLine` · `staleChip` · `tierDate` trong `js/app.js`; chip `.stale-chip` cuối `css/ui.css` |
 | Gacha mô phỏng phong bì tuyển dụng | `function gcPop` · `gcBanner` · pool `data/gacha.js` (`window.GACHA_POOL`, sinh bằng `scripts/gen_gacha.py`, override `MANUAL_ADD` khi SchaleDB chậm cờ Global) · khóa `ba_gacha` |
-| Changelog (loa sảnh + popup `#clog`) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
+| Changelog (loa sảnh + popup `#clog` z-120 trên cụm sảnh; điện thoại lưới phiên bản 4/hàng + filler, hiện hết không vuốt ngang — uifix2) | `const CLOG=[` trong `js/app.js` (mới nhất ở đầu, khóa đọc `ba_clog`) |
 | Máy tính Eligma / kế hoạch UE | `===== Eligma plan` · `function planFor` · `function renderCalc` |
 | Nhiệm vụ: danh sách, tích, hoàn thành hết | `===== Nhiệm vụ (replaces MomoTalk)` · `function taskList` · `function renderTasks` |
 | Đổi sáng / tối + khung mục Cài đặt | `===== theme toggle` · `===== settings (set1)` · `showSetView` (set5) |
@@ -160,3 +160,5 @@ Quy tắc: khối CSS viết **sau** thắng khối viết trước, nên các k
 ## 7. Thư mục ảnh
 
 `Icons/` icon chia thư mục con: `brand/` logo + favicon · `badge/` rp-* (all files, incl. rp-st-*, rp-home, rp-star*, rp-tr-*, rp-recruitment, rp-x1, rp-x10) (icon thay emoji) · `gacha/` mặt hồ sơ theo sao + phong bì Schale · `game/` Role_* / pos-* / Type_* · `jfd/wiki/` icon JFD · `BG/` ảnh nền phòng · `Avatar_Collection/` avatar · `Portrait_Full/` chân dung · `BlueArchive_TA_GA_Bosses_HD/` boss · `Spine/` nhân vật động + thoại.
+
+| Ổn định bố cục uifix1+uifix2 (tầng tìm cố định + `#tierSub` giữ chiều cao, cụm góc sảnh cột đều, chấm Nhiệm vụ vắt mép, `.aph` tiêu đề giữa, segmented đoạn đều, clip-path tab khai !important thắng luật giết toàn cục) | DESIGN §23; khối `===== uifix1` + `===== uifix2` cuối `css/ui.css`; `bxSkill` lọc Nhật giữ điều kiện, filler Changelog trong `js/app.js` |

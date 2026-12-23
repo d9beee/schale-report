@@ -1189,7 +1189,16 @@ const bxKind=(k,i)=>{const s=(BXI[k]||[])[i]||'';return s.startsWith('e:')?'Hi�
 // popup = owner's reference (06/12): header bar [icon cell | "Name - EX Skill"], big media frame ringed in the kind colour,
 // text strip below (description, then "Cách xử lý"). No video yet = the boss portrait, dimmed, with a small note.
 function bxSkill(k,i,from){const b=BOSSES3.find(x=>keyOf(x)===k),s=b&&b.sk[i];if(!s)return;
- const [c,sn,e,f,m,e2,f2]=s,nm2=sn.split(' · '),o=bxOrd(b),j=o.indexOf(i),lite=e2!==undefined,vm=lite&&LS.get('ba_bxview','full')==='lite'?'lite':'full';
+ const [c,sn,e,f,m,e2,f2]=s,o=bxOrd(b),j=o.indexOf(i),lite=e2!==undefined,vm=lite&&LS.get('ba_bxview','full')==='lite'?'lite':'full';
+ /* uifix1: drop the Japanese original-name suffix from the popup subtitle
+    (Sensei 23/12: leftover JP text); the data keeps it, display does not */
+ /* uifix2: strip JP runs inside each segment, keep non-JP conditions
+    (Insane+/phase 2/Shiro/Kuro) riding in the same segment */
+ const nm2=sn.split(' · ').reduce((a,x)=>{
+  const keep=x.replace(/[\u3000-\u30ff\u3400-\u9fff\uff01\uff1f]+/g,'').replace(/\s+/g,' ').trim();
+  if(!keep)return a;
+  if(/^\(.*\)$/.test(keep)&&a.length)a[a.length-1]+=' '+keep;else a.push(keep);
+  return a;},[]);
  const ZM=k==='Perorodzilla'||k==='Shiro'; // zoom1: blurred backdrop + zoom/pan, only for the two bosses with real guide images
  apOpen(`<div class="bxpop ${c}" style="--k:${BXC[c]}">
   <div class="bxph2"><span class="bxpic"><img class="bxpi" src="${bxIc(k,i)}" alt="" onerror="bxIcErr(this,'${k}')"></span>
@@ -1584,7 +1593,11 @@ function renderBan(){const now=new Date();banPrune(now);
   document.getElementById('bpick').innerHTML='Chưa có học sinh nào đáng quay trong lịch.';return;}
  const cur=curBan(now);if(BSEL===null||BSEL>=BAN.length)BSEL=cur;
  document.getElementById('bupd').innerHTML=freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");
- document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}"><span class="tlab">${b.E<now?'✓ ':''}${i===cur?'● ':''}${dshort(b.S)}</span></button>`).join('');
+ /* uifix1: phone week grid is 5 per row; pad the last row with inert filler
+   cells so the frame stays a rounded rectangle (no square exposed corner,
+   no missing-cell hole). Fillers are display:none on desktop (one row). */
+ document.getElementById('bw').innerHTML=BAN.map((b,i)=>`<button data-i="${i}" class="${i===BSEL?'on':''}${b.E<now?' past':''}"><span class="tlab">${b.E<now?'✓ ':''}${i===cur?'● ':''}${dshort(b.S)}</span></button>`).join('')
+  +'<span class="bw-fill" aria-hidden="true"></span>'.repeat((5-BAN.length%5)%5);
  const b=BAN[BSEL],live=b.S<=now&&now<=b.E,soon=now<b.S,t=soon?b.S:b.E;
  // background: best not-yet-owned pick of this window, else its first student
  const top=b.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||b.st.find(s=>!(s[0] in OWN)&&s[7]!=='skip')||b.st[0];
@@ -6113,7 +6126,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  btn.innerHTML='<img src="Icons/badge/rp-notice.png" alt=""><i></i>';cast.appendChild(btn);
  let seen='';try{seen=localStorage.getItem(KEY)||'';}catch(_){}
  btn.classList.toggle('new',seen!==cur);
- ls.innerHTML=CLOG.map(c=>`<button type="button"><b>Bản ${c.v}</b><small>${c.d}</small></button>`).join('');
+ ls.innerHTML=CLOG.map(c=>`<button type="button"><b>Bản ${c.v}</b><small>${c.d}</small></button>`).join('')
+  +'<span class="clog-fill" aria-hidden="true"></span>'.repeat((4-CLOG.length%4)%4); /* uifix2: filler completes phone 4-per-row grid */
  const pick=i=>{[...ls.children].forEach((b,j)=>b.classList.toggle('on',j===i));const c=CLOG[i];
   tx.innerHTML=`<h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;tx.scrollTop=0;};
  ls.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...ls.children].indexOf(b));});
@@ -6719,7 +6733,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const mb=mbx.querySelector('.mbx-b');if(mb&&!mb.querySelector('.nw-lab')){const l=document.createElement('span');l.className='nw-lab';l.textContent='Góp ý';mb.appendChild(l);}
   mbx.appendChild(c);
   const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
-  const setOpen=o=>{more.hidden=!o;arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
+  const setOpen=o=>{more.hidden=!o;mbx.classList.toggle('nw-open',o);arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
   setOpen(LS.get('ba_corner_open',0)===1);
   // new9 (12/12/2026): all 15 steps done = hide the roadmap icon from the corner cluster
   // (secondary entry: #s-new hash still opens it; unticking any step brings the icon back)
