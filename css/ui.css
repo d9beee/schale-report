@@ -1185,9 +1185,14 @@ html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-sha
 .gbox .gl{background:var(--room,none) center/cover no-repeat,linear-gradient(165deg,#cfe7fb,#7fb9ea)!important}
 .gbox .gl:before{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%)!important;-webkit-backdrop-filter:blur(5px) saturate(1.25);backdrop-filter:blur(5px) saturate(1.25)}
 .gbox .gr{background:rgba(255,255,255,.82)!important}
-/* phone: a moving glass sheet re-blurs the page under it every frame (the lag on iPhone), so it gets a plain fill instead;
-   it covers almost the whole screen, so the look barely changes */
-@media (max-width:760px){.gm .gbox.sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--paper)!important}
+/* phone: a moving glass sheet re-blurs the page under it every frame (the lag on iPhone), so it gets a plain fill instead.
+   white1 (Sensei 23/12/2026 "Nền trắng"): the plain fill must NOT be --paper white in light theme — resting tabs are
+   white too, so the whole sheet read as blank white with no tab trough. Solid sky-tinted gradient instead (no blur,
+   no perf cost); .gr goes transparent on phone so the tint shows through (its 82% white washed it out). */
+@media (max-width:760px){.gm .gbox.sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(180deg,#dcecf9,#eaf3fc 42%,#f0f7fd)!important}
+ html[data-theme=dark] .gm .gbox.sheet{background:var(--paper)!important}
+ .gbox .gr{background:transparent!important}
  .gbox .gl:before{-webkit-backdrop-filter:none;backdrop-filter:none}}
 .gid{background:linear-gradient(0deg,rgba(255,255,255,.9) 45%,rgba(255,255,255,0))!important}
 .gid .pin{clip-path:none!important;border-radius:6px!important;padding:1px 10px}

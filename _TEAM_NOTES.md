@@ -1,3 +1,10 @@
+## white1 — nền trắng popup học sinh theme sáng điện thoại (23/12/2026, nền 7e95d6d perf2)
+
+- Sensei chụp iPhone Nagisa (Swimsuit) sáng: sheet trắng tinh, rãnh 4 tab mất nền, tab chưa chọn trắng trên trắng. Truy gốc: không phải perf2/hdr — ảnh sáng hdr1/hdr2/perf2 đều trắng sẵn; rule cũ chống lag điện thoại đặt sheet `background:var(--paper)` (#fff sáng) + `.gr` trắng 82%, trong khi tab chưa chọn hệ tab1 cũng trắng, rãnh trong suốt.
+- Sửa tại rule cũ trong `css/ui.css`: sheet điện thoại sáng gradient đặc xanh nhạt `#dcecf9→#eaf3fc→#f0f7fd` (không blur, không tốn hiệu năng), `.gr` điện thoại trong suốt cho tint hiện, tối giữ `--paper`/`.gr` navy như cũ, máy tính kính `--lg-bg` không đổi. Không quay lại `:has()`.
+- Họ hàng rà sáng điện thoại: Pyroxene `#apop` kính + thẻ xanh/trắng phân biệt, Cài đặt nền 94% gần đặc, Lọc `#fpop` 94% gần đặc, changelog `.clog-box` giấy + thanh tiêu đề sky — không cùng gốc trắng-trên-trắng, không sửa.
+- Sửa `index.html` (cache ui `d=20261223-white1`), `css/ui.css`, `DESIGN.md` §5, team notes. Giữ `ba_terms_v1`.
+
 ## perf2 — sửa lag popup học sinh: bỏ toàn bộ `:has()` (23/12/2026, nền bd9aa5e hdr2)
 
 - Sensei báo điện thoại bấm mở popup học sinh rất lag, vuốt xuống đóng cũng lag. Chẩn đoán A/B (412 DSF2.625, CPU throttle 4x, tối): lag có từ trước hdr, gốc là 53 rule `:has()` trên DOM 29.308 node (Roster ẩn 20.950) — mỗi lần thêm class/ghi inline style khi mở và kéo đóng bắt tính lại style gần toàn bộ DOM. Xóa thử mọi `:has()` sync mở 303→9ms.

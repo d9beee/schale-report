@@ -105,6 +105,7 @@ Tên gọi: **Apple Liquid Glass + UI Blue Archive** (tablet Schale trong game).
 | Thẻ trong kính (`.lc`, `.bcard`) | trắng 82% (tối: `rgba(24,26,46,.8)`) | không |
 | Thanh trên cùng | cùng công thức kính chung `--lg-bg` như khung lớn — **không dùng nền phẳng** (chốt 09/12) | `--lg-blur` |
 | Popup / sheet | `--lg-bg`, nền mờ tối phía sau | `--lg-blur` |
+| Sheet học sinh điện thoại ≤760px | **gradient đặc xanh nhạt** `#dcecf9→#f0f7fd` sáng (tối `--paper`), không blur để vuốt không lag — **cấm nền `--paper` trắng ở sáng**: tab chưa chọn trắng trên trắng, mất rãnh tab (white1, Sensei báo "Nền trắng" 23/12/2026) | không |
 
 - **Ngoại lệ thanh bar ở sảnh, theme sáng (bar3):** gradient xanh trời trong hơn công thức chung, vì sảnh không cuộn nên blur không có gì để làm nhòe. Các màn khác và theme tối dùng công thức chung. Không quay lại nền trắng phẳng cho thanh bar.
 - **Viền sáng** `--lg-rim`: mép trên sáng nhất, mép dưới và hai bên nhạt hơn.
