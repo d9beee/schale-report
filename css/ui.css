@@ -3280,22 +3280,31 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
 
 /* ===== tab1 (21/12/2026): game tab bar system, group A screen tab rows.
    Sensei approved the Nhiệm vụ sample (uxg1) and widened it: ONE continuous
-   bar, outer ends vertical, dividers vertical (tabfix2), equal segments tile
-   edge to edge filling the bar height (46px desktop / 48px phone), all four
-   corners round 14px at the segment edge, chosen = navy + yellow text (dark: white #f4f6ff + navy text, tab3 —
-   navy chosen sank into the dark panel), resting = white/ink (dark #23263f),
-   labels upright span.tlab (no transform, tabfix2), background cross-fades (the
+   bar filling the bar height (46px desktop / 48px phone), chosen = navy +
+   yellow text (dark: white #f4f6ff + navy text, tab3), resting = white/ink
+   (dark #23263f), labels upright span.tlab, background cross-fades (the
    mot1 sliding slab is gone for these rows; pane stagger stays in app.js).
-   Phone law (Sensei 21/12 15:14): show EVERY item, no sideways swipe hiding
-   items — long rows wrap into a segment grid (Nhiệm vụ 3x2, banner weeks
-   5 per row, student sheet 2x2 compact 44px). Group B segmented rows
-   (.settabs/.inv-tabs/...) keep the old trough until tab2; multi-select
-   filter pills are untouched. Geometry (tabfix2+uifix2): straight equal
-   segments, vertical dividers (pseudo-element, not border), bar clipped
-   inset(0 round 14px) - exempt from the global clip-path kill above. */
+   GEOMETRY (uifix3, Sensei re-stated 23/12/2026 after tabfix2/uifix2 read
+   it wrong twice): the two OUTER ends are straight vertical + rounded
+   corners, the INTERNAL dividers slant -12deg like the game tab bar.
+   First segment: straight left edge, slanted right edge. Middle segments:
+   parallelograms. Last segment: slanted left edge, straight right edge.
+   The chosen block is clipped to exactly that segment shape - never a
+   straight rectangle, never a parallelogram poking past the outer frame.
+   Mechanism: each segment after the first overlaps its neighbour by --sl
+   (negative margin, --sl = tan12deg x bar height) and is clip-path clipped
+   to its polygon, so neighbouring slanted edges coincide exactly; the bar
+   hard-clips inset(0 round 14px) for the rounded outer corners. Multi-row
+   phone grids shift each lower row's dividers one more --sl left so a
+   divider is ONE straight slanted line continuing through every row
+   (row r: non-first segments overlap (r+1)*--sl, first segment's right
+   edge insets r*--sl at top). Phone law (Sensei 21/12 15:14): show EVERY
+   item, no sideways swipe hiding items — long rows wrap into a segment
+   grid (Nhiệm vụ 3x2, banner weeks 5 per row, student sheet 2x2 compact
+   44px). Multi-select filter pills are untouched. */
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
- padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;
+ padding:0!important;border:0!important;border-radius:14px!important;background:transparent!important;--sl:9.8px; /* tan12deg x 46px */
  transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 14px)!important; /* uifix2: !important beats the global clip kill */
  filter:drop-shadow(0 2px 6px rgba(30,52,86,.18))}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)[hidden]{display:none!important}
@@ -3306,7 +3315,13 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
-:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:0!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:0!important;margin-left:calc(-1*var(--sl));
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:only-of-type{clip-path:none!important;margin-left:0}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:none;text-align:center}
@@ -3338,11 +3353,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #tkTabs{flex:1 1 100%}
 /* uifix1: red dot anchored identically in every tab (top:6 right:8, inside
    the cell so the bar clip never cuts it) - no special last-tab offset */
-#tkTabs>button .tkdot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;
- background:#ff3b30;box-shadow:0 0 0 2px #fff;pointer-events:none}
-html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
-#stumode{flex:0 0 430px;min-width:0} /* fixed bar width: equal segments must not squeeze the long label */
-#tier #stumode>button{flex:1 1 0;padding:0 10px!important}
+html[data-theme=dark] #stumode{flex:0 0 430px;min-width:0} /* fixed bar width: equal segments must not squeeze the long label */
+#tier #stumode>button{flex:1 1 0}
 #ttabs{flex:1 1 280px}
 #uboss{flex:1 1 100%} /* 10 bosses fit one desktop row, labels may wrap inside a segment */
 #uarm{flex:1 1 100%}
@@ -3350,7 +3362,7 @@ html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
 .pvtabs{margin:12px 0 0}
 #s-new .nw-tabs{margin:20px 0 32px}
 #bf{flex:0 1 560px;min-width:0}
-#s-boss #bf>button{flex:1 1 0;padding:0 10px!important}
+#s-boss #bf>button{flex:1 1 0}
 #rfil{flex:1 1 360px;margin:0} /* .filters base margin-bottom:14px made the bar's margin box 60px tall; centred in .tools it sat 7px above the search box (Sensei 22/12) */
 /* search box sharing a toolbar row with a group-A bar: same 46px height, edges flush */
 #roster .tools{align-items:stretch}
@@ -3358,41 +3370,67 @@ html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
 #fopen{min-height:46px}
 .gtabs .seg{flex:1 1 auto}
 @media (max-width:900px){
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil){--sl:10.2px} /* tan12deg x 48px */
+ #gm .gtabs .seg{--sl:9.4px} /* 44px rows; #gm scope beats :is() bar specificity */
  :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button{
   height:48px;min-height:48px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{padding-right:calc(6px + var(--sl)/2)!important}
+ :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{padding-left:calc(6px + var(--sl)/2)!important}
  /* Nhiệm vụ: all six tabs visible, 3x2 segment grid, no sideways swipe */
  #s-task #tkTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  #tkTabs>button .tlab,#s-new .nw-tabs>button .tlab,#uarm>button .tlab{white-space:normal}
- #tkTabs>button,#bw>button,#gtabs .seg>button{margin-left:0}
  #tkTabs>button{width:auto;padding:0 4px!important}
- #tkTabs>button:nth-child(3n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
- #tkTabs>button:nth-child(3n){margin-right:0;padding-right:6px!important}
- #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
- html[data-theme=dark] #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
- #tkTabs>button .tkdot{top:6px;right:8px}
- #tkTabs>button:nth-child(n+4) .tkdot{top:5px} /* row-2 border-top compensation, measured */
- /* banner weeks: every week visible, 5 per row */
+ /* row 1: first straight-left/slanted-right, last-in-row slanted-left/straight-right */
+ #s-task #tkTabs>button:nth-child(1){margin-left:0;padding-right:calc(4px + var(--sl)/2)!important}
+ #s-task #tkTabs>button:nth-child(3){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
+ /* row 2: dividers continue the row-1 slant line (shifted one --sl left) */
+ #s-task #tkTabs>button:nth-child(4){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
+  padding-right:calc(4px + 1.5*var(--sl))!important}
+ #s-task #tkTabs>button:nth-child(5){margin-left:calc(-2*var(--sl));
+  clip-path:polygon(var(--sl) 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;padding-right:calc(4px + var(--sl))!important}
+ #s-task #tkTabs>button:nth-child(6){margin-left:calc(-2*var(--sl));padding-left:calc(4px + var(--sl)/2)!important}
+ #s-task #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] #s-task #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
+  /* banner weeks: every week visible, 5 per row */
  #s-banner #bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
  #bw>button{width:auto;padding:0 2px!important}
- #bw>button:nth-child(5n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
- #bw>button:nth-child(5n){margin-right:0;padding-right:6px!important}
- #bw>button:nth-child(n+6){border-top:1px solid rgba(30,52,86,.16)!important}
- html[data-theme=dark] #bw>button:nth-child(n+6){border-top-color:rgba(255,255,255,.16)!important}
+ #s-banner #bw>button:nth-child(5){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(2px + var(--sl)/2)!important}
+ /* row 2 (buttons 6-10): divider line continues through the row boundary */
+ #s-banner #bw>button:nth-child(6){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
+  padding-right:calc(2px + 1.5*var(--sl))!important}
+ #s-banner #bw>button:nth-child(n+7):nth-child(-n+9){margin-left:calc(-2*var(--sl));
+  clip-path:polygon(var(--sl) 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;padding-right:calc(2px + var(--sl))!important}
+ #s-banner #bw>button:nth-child(10){margin-left:calc(-2*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
+  padding-left:calc(2px + var(--sl)/2)!important}
+ /* row 3 if the forecast ever passes 10 weeks: shift one more --sl */
+ #s-banner #bw>button:nth-child(11){margin-left:0;clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - 3*var(--sl)) 100%,0 100%)!important;
+  padding-right:calc(2px + 2.5*var(--sl))!important}
+ #s-banner #bw>button:nth-child(n+12):nth-child(-n+14){margin-left:calc(-3*var(--sl));
+  clip-path:polygon(var(--sl) 0,calc(100% - 2*var(--sl)) 0,calc(100% - 3*var(--sl)) 100%,0 100%)!important;padding-right:calc(2px + 2*var(--sl))!important}
+ #s-banner #bw>button:nth-child(15){margin-left:calc(-3*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
+  padding-left:calc(2px + var(--sl)/2)!important}
+ #s-banner #bw>button:nth-child(n+6){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] #s-banner #bw>button:nth-child(n+6){border-top-color:rgba(255,255,255,.16)!important}
  /* student sheet tabs: compact 2x2 grid, same geometry/colours */
  #gtabs .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .gtabs .seg>button{width:auto;height:44px;min-height:44px!important;padding:0 4px!important}
- .gtabs .seg>button:nth-child(2n+1){margin-left:0;padding-left:6px!important;border-left:0!important}
- .gtabs .seg>button:nth-child(2n){margin-right:0;padding-right:6px!important}
- .gtabs .seg>button:nth-child(n+3){border-top:1px solid rgba(30,52,86,.16)!important}
- html[data-theme=dark] .gtabs .seg>button:nth-child(n+3){border-top-color:rgba(255,255,255,.16)!important}
+ #gm .gtabs .seg>button{width:auto;height:44px;min-height:44px!important;padding:0 4px!important}
+ #gm .gtabs .seg>button:nth-child(1){margin-left:0;padding-right:calc(4px + var(--sl)/2)!important}
+ #gm .gtabs .seg>button:nth-child(2){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
+ #gm .gtabs .seg>button:nth-child(3){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
+  padding-right:calc(4px + 1.5*var(--sl))!important}
+ #gm .gtabs .seg>button:nth-child(4){margin-left:calc(-2*var(--sl));padding-left:calc(4px + var(--sl)/2)!important}
+ #gm .gtabs .seg>button:nth-child(n+3){border-top:1px solid rgba(30,52,86,.16)!important}
+ html[data-theme=dark] #gm .gtabs .seg>button:nth-child(n+3){border-top-color:rgba(255,255,255,.16)!important}
  #tier #stumode{flex:1 1 100%;min-width:0;margin:0}
- #tier #stumode>button{flex:1 1 0;padding:0 6px!important}
- #tier #ttabs>button{padding:0 2px!important}
+ #tier #stumode>button{flex:1 1 0}
+ #tier #ttabs>button{padding-left:2px!important;padding-right:2px!important}
+ #tier #ttabs>button:first-of-type{padding-right:calc(2px + var(--sl)/2)!important}
+ #tier #ttabs>button:last-of-type{padding-left:calc(2px + var(--sl)/2)!important}
  #bf{flex:1 1 100%}
  /* selector must match the desktop #s-boss scope above: with plain #bf>button
     the desktop flex:none won, segments kept content width inside the stretched
     bar and the last segment's slanted edge showed unclipped (Sensei 21/12) */
- #s-boss #bf>button{flex:1 1 0;padding:0 6px!important}
+ #s-boss #bf>button{flex:1 1 0}
  #rfil{flex:1 1 100%}
  #roster .tools input,#tier .qrow input{height:48px}
  #fopen{min-height:48px}
@@ -3402,10 +3440,10 @@ html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
 }
 
 /* ===== tab2 (21/12/2026): compact group B segmented rows + colour-only chosen states.
-   Same game-bar geometry as tab1 group A, one size down: continuous bar, outer
-   ends vertical, inner dividers vertical (tabfix2), equal segments tile edge to edge
-   filling the bar (40px desktop / 44px phone), all four corners round 10px at
-   the segment edge, chosen = navy + yellow text (dark: white + navy, tab3),
+   Same game-bar geometry as tab1 group A (uifix3: outer ends straight +
+   rounded, internal dividers slant -12deg, chosen block clipped to the
+   segment polygon), one size down: 40px desktop / 44px phone, corners
+   round 10px, chosen = navy + yellow text (dark: white + navy, tab3),
    resting = white/ink (dark #23263f), labels upright via span.tlab,
    background cross-fades (mot1 slab retired everywhere). Phone law: every item
    visible, no sideways swipe. Colour-only rows (boss sheet grid, Đổi boss,
@@ -3413,7 +3451,7 @@ html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
    take the navy/yellow chosen colours at their own rules above. */
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg){
  display:flex;flex-wrap:nowrap;align-items:stretch;gap:0!important;box-sizing:border-box;min-width:0;max-width:100%;
- padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;
+ padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;--sl:8.5px; /* tan12deg x 40px */
  transform:none!important;overflow:hidden!important;overflow:clip!important;clip-path:inset(0 round 10px)!important;
  filter:drop-shadow(0 2px 5px rgba(30,52,86,.16))}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
@@ -3423,7 +3461,13 @@ html[data-theme=dark] #tkTabs>button .tkdot{box-shadow:0 0 0 2px #23263f}
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.15;
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
-:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:0!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:0!important;margin-left:calc(-1*var(--sl));
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
+:is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:only-of-type{clip-path:none!important;margin-left:0}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:none;text-align:center}
@@ -3452,30 +3496,47 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 /* per-row placement (look comes from the bar above) */
 #setPop .settabs{margin:0}
 .inv-tabs{flex:0 1 430px}.inv-chips{flex:1 1 520px}
-#invest .inv-tabs>button{flex:1 1 0;padding:0 10px!important}
-#invest .inv-chips>button{flex:1 1 0;padding:0 8px!important}
+#invest .inv-tabs>button{flex:1 1 0}
+#invest .inv-chips>button{flex:1 1 0;padding-left:8px!important;padding-right:8px!important}
+#invest .inv-chips>button:first-of-type{padding-right:calc(8px + var(--sl)/2)!important}
+#invest .inv-chips>button:last-of-type{padding-left:calc(8px + var(--sl)/2)!important}
 .uepick{margin:8px 0 2px}
 .uepick>button{padding:0 4px!important}
+.uepick>button:first-of-type{padding-right:calc(4px + var(--sl)/2)!important}
+.uepick>button:last-of-type{padding-left:calc(4px + var(--sl)/2)!important}
 .uepick>button .tlab{white-space:normal}
 /* #gmb on purpose: the shared bar rule's :is() carries an ID (#apop .bxseg), so its flex:1 1 0
    beat .sk-seg>button and squeezed both labels to equal halves — "Basic+ · trang bị yêu thích"
    overflowed its half and sat off-centre (Sensei 23/12/2026). Segments size to their label. */
 #gmb .sk-seg{display:inline-flex;flex:0 1 auto;max-width:100%}
 #gmb .sk-seg>button{flex:1 1 auto;padding:0 16px!important}
+#gmb .sk-seg>button:first-of-type{padding-right:calc(16px + var(--sl)/2)!important}
+#gmb .sk-seg>button:last-of-type{padding-left:calc(16px + var(--sl)/2)!important}
 @media (max-width:900px){
+ :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg){--sl:9.4px} /* tan12deg x 44px */
  :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button{
   height:44px;min-height:44px!important;padding:0 6px!important;font-size:min(0.84375rem,14px)!important}
+ :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{padding-right:calc(6px + var(--sl)/2)!important}
+ :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{padding-left:calc(6px + var(--sl)/2)!important}
  /* Kế hoạch Đầu tư: tabs and all five filter chips visible, stacked full width */
  #invest .inv-bar{flex-direction:column;align-items:stretch}
  #invest .inv-tabs,#invest .inv-chips{width:100%}
- #invest .inv-tabs>button{flex:1 1 0;padding:0 4px!important}
+ #invest .inv-tabs>button{flex:1 1 0;padding-left:4px!important;padding-right:4px!important}
+ #invest .inv-tabs>button:first-of-type{padding-right:calc(4px + var(--sl)/2)!important}
+ #invest .inv-tabs>button:last-of-type{padding-left:calc(4px + var(--sl)/2)!important}
  #invest .inv-tabs>button .tlab{white-space:normal}
  #invest .inv-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
- #invest .inv-chips>button{width:auto;margin-left:0;padding:0 2px!important}
- #invest .inv-chips>button:first-of-type{padding-left:10px!important;border-left:0!important}
+ #invest .inv-chips>button{width:auto;padding-left:2px!important;padding-right:2px!important}
+ #invest .inv-chips>button:first-of-type{margin-left:0}
+ #invest .inv-chips>button:last-of-type{padding-left:calc(2px + var(--sl)/2)!important}
+ #invest .inv-chips>button:first-of-type{padding-right:calc(2px + var(--sl)/2)!important}
  #invest .inv-chips>button .tlab{white-space:normal}
  .uepick>button{padding:0 2px!important}
+ .uepick>button:first-of-type{padding-right:calc(2px + var(--sl)/2)!important}
+ .uepick>button:last-of-type{padding-left:calc(2px + var(--sl)/2)!important}
  #gmb .sk-seg>button{flex:1 1 auto;padding:0 10px!important}
+ #gmb .sk-seg>button:first-of-type{padding-right:calc(10px + var(--sl)/2)!important}
+ #gmb .sk-seg>button:last-of-type{padding-left:calc(10px + var(--sl)/2)!important}
  #gmb .sk-seg>button .tlab{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
@@ -3559,19 +3620,17 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
  .sf .sv{font-size:0.65625rem}
 }
 
-/* ===== tabfix2 (23/12/2026): straight tab cells, no skewed selected block.
-   Sensei: the frame had already become straight-sided + rounded, but the
-   chosen/motion block still rendered as the old slanted card (parallelogram
-   divider, square corner poking past the rounded frame on iPhone Safari,
-   which does not clip transformed children by overflow+radius reliably).
-   Fix in the canonical tab1/tab2 blocks above, not another override layer:
-   segments and labels carry no skew, dividers are vertical, no bleed
-   margins, and the bar hard-clips with clip-path inset round 14px (group A)
-   / 10px (group B) so the chosen cell is a straight rectangle whose outer
-   corners follow the frame radius in every engine. The tabfix1 row-translate
-   block is deleted: with straight cells there is no divider jog to correct.
-   Buttons that are not tab segments (.go/.rf/scanner/gacha/filter footer)
-   keep the -12deg button language of DESIGN section 6. */
+/* ===== tabfix2 (23/12/2026) + uifix3 correction: segment shape.
+   tabfix2 read Sensei's video note as "straight cells, vertical dividers"
+   and uifix1/uifix2 kept that; Sensei re-stated 23/12: outer ends straight
+   + rounded, INTERNAL dividers slant -12deg like the game. The canonical
+   tab1/tab2 blocks above now clip each segment to its polygon (first:
+   straight left + slanted right; middle: parallelogram; last: slanted
+   left + straight right) with --sl overlap so slanted edges coincide,
+   bar hard-clip inset round for outer corners, multi-row grids continuing
+   the divider line through rows. Labels carry no transform. Buttons that
+   are not tab segments (.go/.rf/scanner/gacha/filter footer) keep the
+   -12deg button language of DESIGN section 6. */
 
 /* ===== uifix1 (23/12/2026, Sensei final warning on sloppy UI): layout
    stability laws from DESIGN section 23 applied in one clean block.
@@ -3598,8 +3657,12 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
 }
 #bw .bw-fill{display:none}
 @media (max-width:900px){
- #bw .bw-fill{display:block;background:#fff;border-left:1px solid rgba(30,52,86,.16);border-top:1px solid rgba(30,52,86,.16)}
- html[data-theme=dark] #bw .bw-fill{background:#23263f;border-left-color:rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.16)}
+ #bw .bw-fill{display:block;position:relative;background:#fff;border-top:1px solid rgba(30,52,86,.16);
+  margin-left:calc(-2*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important}
+ #bw .bw-fill::before{content:"";position:absolute;left:0;top:0;width:var(--sl);height:100%;
+  clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important;background:rgba(30,52,86,.16)}
+ html[data-theme=dark] #bw .bw-fill{background:#23263f;border-top-color:rgba(255,255,255,.16)}
+ html[data-theme=dark] #bw .bw-fill::before{background:rgba(255,255,255,.16)}
 }
 #mbx{display:grid;grid-template-columns:88px;column-gap:14px;align-items:start}
 #mbx .nw-cluster,#mbx .nw-more{display:contents}
@@ -3624,21 +3687,26 @@ html{scrollbar-gutter:stable} /* uifix1: scrollbar appearing must not shift fixe
 #mbx .nw-lab{transform:none}
 @media (max-width:900px){#tierSub{min-height:104px}} /* 5 lines reserved: 412/430 measured 4 vs 3-4 lines, search dy must be 0 */
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{
- content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(30,52,86,.16);pointer-events:none}
-html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{background:rgba(255,255,255,.16)}
-#s-task #tkTabs{overflow:visible!important;clip-path:none!important;filter:none;margin-top:6px;box-shadow:0 2px 6px rgba(30,52,86,.18);border-radius:14px}
-#tkTabs>button .tkdot{top:-5px;right:10px;z-index:3}
-#tkTabs>button:first-of-type{border-radius:14px 0 0 14px!important}
-#tkTabs>button:last-of-type{border-radius:0 14px 14px 0!important}
+ content:"";position:absolute;left:0;top:0;width:var(--sl);height:100%;pointer-events:none;
+ clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important;background:rgba(30,52,86,.16)}
 @media (max-width:900px){
- #tkTabs>button{border-radius:0!important}
- #tkTabs>button:nth-child(1){border-radius:14px 0 0 0!important}
- #tkTabs>button:nth-child(3){border-radius:0 14px 0 0!important}
- #tkTabs>button:nth-child(4){border-radius:0 0 0 14px!important}
- #tkTabs>button:nth-child(6){border-radius:0 0 14px 0!important}
- #tkTabs>button:nth-child(n+4) .tkdot{top:-6px} /* border-top 1px compensation: measured dy -5 like row 1 */
+ /* first cell of a grid row has no left divider */
+ #s-task #tkTabs>button:nth-child(4)::before,#s-banner #bw>button:nth-child(6)::before,#s-banner #bw>button:nth-child(11)::before,
+ #gm .gtabs .seg>button:nth-child(3)::before{content:none}
+}
+html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{background:rgba(255,255,255,.16)}
+#s-task #tkTabs{overflow:clip!important;clip-path:inset(0 round 14px)!important;filter:drop-shadow(0 2px 6px rgba(30,52,86,.18));margin-top:0;border-radius:14px} /* uifix4: red dot removed (Sensei 23/12), bar clips like every group-A bar */
+/* corner cells carry the 14px outer radius inside their clip polygon too */
+#s-task #tkTabs>button:first-of-type{clip-path:polygon(14px 0,100% 0,calc(100% - var(--sl)) 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px),0 14px,1px 9px,4px 4px)!important}
+#s-task #tkTabs>button:last-of-type{clip-path:polygon(var(--sl) 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,0 100%)!important}
+@media (max-width:900px){
+ #s-task #tkTabs>button:nth-child(1){clip-path:polygon(14px 0,100% 0,calc(100% - var(--sl)) 100%,0 100%,0 14px,1px 9px,4px 4px)!important}
+ #s-task #tkTabs>button:nth-child(3){clip-path:polygon(var(--sl) 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% 100%,0 100%)!important}
+ #s-task #tkTabs>button:nth-child(4){clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px))!important}
+ #s-task #tkTabs>button:nth-child(6){clip-path:polygon(var(--sl) 0,100% 0,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,0 100%)!important}
 }
 /* gacha pills: equal row height even when a name wraps to two lines */
 #apop .gc-tgts{grid-auto-rows:1fr}
 #apop .gc-tgt{height:100%}
 #apop .gc-tgt img{flex:none}
+

@@ -4528,7 +4528,7 @@ function renderTasks(){const list=document.getElementById('tkList');if(!list)ret
   :'<p class="lnote">Mục này không còn việc nào.</p>';
  // done / total on every tab (label kept in data-l the first time)
  document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent;
-  b.innerHTML=`<span class="tlab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>${left?'<i class="tkdot" aria-hidden="true"></i>':''}`;
+  b.innerHTML=`<span class="tlab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>`;
   b.setAttribute('aria-label',`${b.dataset.l}: ${dn}/${a.length} việc đã xong${left?`, còn ${left} việc`:''}`);});
  document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
  document.getElementById('rTask').textContent=`${n}/${L.length}`;
