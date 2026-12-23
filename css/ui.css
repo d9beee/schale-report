@@ -257,13 +257,13 @@ body *:not(.zmove){clip-path:none!important} /* tab bars exempt themselves with 
 .ttag,.ntag,.gid .pin,.tile .ttag,.res{border-radius:var(--r-pill)}
 @media (max-width:760px){.gm .gbox{border-radius:var(--r-lg) var(--r-lg) 0 0}.gbox .gl{border-radius:var(--r-lg) var(--r-lg) 0 0}}
 /* touchable lobby student: pat head, poke / pinch cheek, tap body; game-style dialogue box */
-.cast.lobby .l2d{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cast.lobby .l2d{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .cast.lobby .cpor{-webkit-user-drag:none}
 @media (min-width:901px){.cast.lobby .cpor{height:104%;bottom:-4%}}
 .l2d .spn{position:absolute;inset:0}
 .cast.day .l2d .spn{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(40,80,140,.16),rgba(40,80,140,.06) 60%,transparent 80%)}
 /* TA/GA: Rin from the thighs up, dialogue box over the lower part like the game's story scenes */
-.cast.talk .l2d{position:absolute;left:-12%;right:-12%;top:3%;height:128%;pointer-events:auto;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cast.talk .l2d{position:absolute;left:-12%;right:-12%;top:3%;height:128%;pointer-events:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .cast.talk .dlg p{min-height:4.5em}
 .cast.talk .dlg{z-index:4}.cast.talk .fx{z-index:3}.cast.talk .l2d{z-index:1}
 @media (max-width:900px){.cast.talk{height:210px}.cast.talk .l2d{left:42%;right:-16%;top:0;height:290%}
@@ -3709,4 +3709,5 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #apop .gc-tgts{grid-auto-rows:1fr}
 #apop .gc-tgt{height:100%}
 #apop .gc-tgt img{flex:none}
+
 

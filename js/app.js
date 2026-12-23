@@ -5187,10 +5187,11 @@ const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
  const play=c=>{L.classList.remove('poke','pat','hop');void L.offsetWidth;L.classList.add(c);};
  L.addEventListener('animationend',e=>{if(e.target===L)L.classList.remove('poke','pat','hop');});
  let st=null;
- L.addEventListener('pointerdown',e=>{if(window.sceneWake&&sceneWake())return;const z=zoneAt(e.clientX,e.clientY);if(!z)return;st={x:e.clientX,y:e.clientY,z,drag:false};
+ L.addEventListener('pointerdown',e=>{if(window.sceneWake&&sceneWake())return;const z=zoneAt(e.clientX,e.clientY);if(!z)return;st={x:e.clientX,y:e.clientY,lx:e.clientX,z,drag:false};
   const r=L.getBoundingClientRect();L.style.transformOrigin=`${e.clientX-r.left}px ${e.clientY-r.top}px`;L.classList.remove('spring');
   try{L.setPointerCapture(e.pointerId)}catch(_){}if(z==='head')HOOK.patStart();});
- L.addEventListener('pointermove',e=>{if(st&&st.z==='head'){HOOK.rub(e.movementX);return;}
+ // zon1: rub delta is measured by hand; movementX is unreliable on touch pointers
+ L.addEventListener('pointermove',e=>{if(st&&st.z==='head'){const dx=e.clientX-st.lx;st.lx=e.clientX;HOOK.rub(dx);return;}
   if(st&&st.z==='body'){if(!st.drag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10)st.drag=true;if(st.drag)HOOK.gaze(e.clientX,e.clientY);return;}
   if(!st||st.z!=='cheek')return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)<10)return;
   if(!st.drag){st.drag=true;fx('blush',st.x,st.y);pop(520);}
@@ -5298,30 +5299,39 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  return {add:(el,fn)=>{L.push({el,fn});fn();},ask};})();
 // sp42 (05/12): every rig + the lobby rooms come straight from the game's Global files (BA-AD + AssetStudio, Spine 4.2.33)
 // in Spine/game/; same file names and animation names as the old Wallpaper Engine 3.8 copies, so zones / cameras stay.
-(function(){const D='Spine/',G=D+'game/',WZ={head:[-120,955,190,1095],cheek:[-60,800,130,900]},
-  CH={Plana:{dir:G,file:'NP0035_spr',zones:WZ,vo:VO_P},Arona:{dir:G,file:'arona_spr',zones:WZ,vo:VO_A},
-  // not on lobby duty: Rin stands on the TA/GA screen. Rin_raiddungeon = her in-game raid lobby L2D
-  // (zones first measured on the Wallpaper Engine copy, same skeleton coords): Pat_01 + Touch_Point head pat, Touch_Eye gaze, Start intros, Talk_01..06 voice lines
-  // zones = skeleton coords [x1,y1,x2,y2] (y up): head from the wallpaper's HITBOX.headpat (screen 1300-1600 × 350-535 on its
-  // 2880×1620 view centred at 0,900 → x -140..160, y 1175..1360); cheek sits between that and the voice hitbox (y ≤ 900)
-  Rin:{dir:G,file:'Rin_raiddungeon',host:'#s-raid .l2d',zones:{head:[-140,1175,160,1360],cheek:[-95,1005,105,1100]}},
-  // FRR screen: the same Plana rig as the lobby (NP0035_spr), a second player of its own; with a host it takes the screen-rig camera
-  // (anchored on its head box = the lobby's WZ zones) instead of following the lobby room scene. She guides this mode in the game.
-  PlanaF:{dir:G,file:'NP0035_spr',host:'#s-frr .l2d',zones:WZ},
+(function(){const D='Spine/',G=D+'game/',
+  // zon3 (final): every rig uses bone zones (bz = centre offset + size around the Head_Rot bone, skeleton
+  // units), so the boxes ride the idle sway. Numbers are Sensei's own drag calibration (zon1 Arona/Momoka,
+  // zon2 the other five); screen-rig cheek boxes were widened to h140, same centre, so they stay ~44px tall
+  // on a 412 phone. Plana (lobby) and PlanaF (FRR) share one bz object. Calibration tool removed in zon3.
+  BZ={Arona:{head:{dx:23,dy:199,w:384,h:204},cheek:{dx:3,dy:-42,w:255,h:95}},
+   Plana:{head:{dx:10,dy:168,w:360,h:234},cheek:{dx:23,dy:-76,w:248,h:140}},
+   Rin:{head:{dx:-4,dy:189,w:356,h:269},cheek:{dx:-11,dy:-75,w:242,h:140}},
+   Aoi:{head:{dx:18,dy:169,w:420,h:198},cheek:{dx:20,dy:-73,w:234,h:140}},
+   Ayumu:{head:{dx:83,dy:145,w:379,h:196},cheek:{dx:36,dy:-66,w:250,h:140}},
+   Sora:{head:{dx:7,dy:337,w:419,h:110},cheek:{dx:7,dy:-68,w:308,h:140}},
+   Momoka:{head:{dx:6,dy:120,w:336,h:200},cheek:{dx:-10,dy:-78,w:251,h:140}}},
+  // cam = framing anchor for screen rigs (centre of the retired head box; Sora: her Touch_Point setup spot),
+  // split from the touch zones so remapping never shifts the character on screen
+  CH={Plana:{dir:G,file:'NP0035_spr',bz:BZ.Plana,vo:VO_P},
+  Arona:{dir:G,file:'arona_spr',bz:BZ.Arona,vo:VO_A},
+  // not on lobby duty: Rin stands on the TA/GA screen. Rin_raiddungeon = her in-game raid lobby L2D:
+  // Pat_01 + Touch_Point head pat, Touch_Eye gaze, Start intros, Talk_01..06 voice lines
+  Rin:{dir:G,file:'Rin_raiddungeon',host:'#s-raid .l2d',cam:{x:10,y:1267.5},bz:BZ.Rin},
+  // FRR screen: the same Plana rig as the lobby (NP0035_spr), a second player of its own; with a host it
+  // takes the screen-rig camera (cam) instead of following the lobby room scene. She guides this mode.
+  PlanaF:{dir:G,file:'NP0035_spr',host:'#s-frr .l2d',cam:{x:35,y:1025},bz:BZ.Plana},
   // Kế hoạch UE: Oki Aoi (GSC Finance Office), game rig NP0032_npc. Same rig layout as Rin.
-  // head = HITBOX.headpat (screen 1350-1660 × 410-550 → x -90..220, y 1160..1300); cheek just under it, above the voice box (y ≤ 895)
-  Aoi:{dir:G,file:'NP0032_npc',host:'.screen[data-cast="ue"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
-  // Nhiệm vụ: Iwabitsu Ayumu (GSC), the game's Tasks screen rig NP0013_quest. Same hitboxes as Aoi.
-  Ayumu:{dir:G,file:'NP0013_quest',host:'.screen[data-cast="tasks"] .l2d',zones:{head:[-90,1160,220,1300],cheek:[-35,990,165,1085]}},
+  Aoi:{dir:G,file:'NP0032_npc',host:'.screen[data-cast="ue"] .l2d',cam:{x:65,y:1230},bz:BZ.Aoi},
+  // Nhiệm vụ: Iwabitsu Ayumu (GSC), the game's Tasks screen rig NP0013_quest.
+  Ayumu:{dir:G,file:'NP0013_quest',host:'.screen[data-cast="tasks"] .l2d',cam:{x:65,y:1230},bz:BZ.Ayumu},
   // Banner: Sora (Angel 24 part-timer, the game's Shop screen), game rig sora_shop.
-  // It draws on a plain canvas (no 0,900 camera, bones Touch_Point_Key / Touch_Eye_Key), so no fixed boxes: zones follow the Touch_Point_Key bone.
-  Sora:{dir:G,file:'sora_shop',host:'.screen[data-cast="banner"] .l2d',
+  Sora:{dir:G,file:'sora_shop',host:'.screen[data-cast="banner"] .l2d',cam:{x:-580,y:1299},bz:BZ.Sora,
    // the whole baked-in shop set is hidden: BG4 room + everything under "00/" (counter, register, burger, desk light, top screen);
    // the room is BG/Angel_24_Store.png in css/ui.css. sora_shop2.png (the "00/" page) must stay: the atlas names it
-   hide:/^(BG4|00\/)/,gz:{head:'I2:L3',cheek:'I6:L6'}},
+   hide:/^(BG4|00\/)/},
   // PvP: Yuraki Momoka (GSC Transportation Office, hands out Bounty / Commissions), game rig Momoka_weekdungeon.
-  // Same layout as Rin: head = HITBOX.headpat (screen 1300-1600 × 555-720 → x -140..160, y 990..1155); cheek above the voice box (y ≤ 810)
-  Momoka:{dir:G,file:'Momoka_weekdungeon',host:'.screen[data-cast="pvp"] .l2d',zones:{head:[-140,990,160,1155],cheek:[-90,850,110,945]}}};
+  Momoka:{dir:G,file:'Momoka_weekdungeon',host:'.screen[data-cast="pvp"] .l2d',cam:{x:10,y:1072.5},bz:BZ.Momoka}};
  const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
  // the .skel header holds the Spine version as plain text ("4.2.33"); only the 4.2 player ships now, so another family is refused
  const ver=C=>fetch(C.dir+C.file+'.skel').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>{const m=String.fromCharCode(...new Uint8Array(b.slice(0,80))).match(/\d\.\d+\.\d+/);return m?m[0]:'';});
@@ -5460,7 +5470,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      // touch zones follow the skeleton: head = Touch_Point bone (where the game pats) or the top of the body, cheek = face bone or just below.
      // The player fits the skeleton bounds + 10% padding into the canvas (centered, aspect kept), so world -> screen is computed the same way.
      const fb=sk.bones.find(b=>/cheek/i.test(b.data.name))||sk.bones.find(b=>/face/i.test(b.data.name));
-     let BB=null,ZZ=null;
+     let BB=null;
      const bounds=()=>{if(BB)return BB;const o=new spine.Vector2(),s=new spine.Vector2();sk.getBounds(o,s,[]);
       if(!(s.x>0&&s.y>0))return null;BB={x:o.x-s.x*.1,y:o.y-s.y*.1,w:s.x*1.2,h:s.y*1.2,H:s.y,cx:o.x+s.x/2,top:o.y+s.y};return BB;};
      const fine=v=>v.every(n=>isFinite(n)&&n>-.5&&n<1.5);
@@ -5469,8 +5479,9 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      // (head box centre, or the Touch_Point bone). Same camera = same size on screen, framed head to thighs like in the game.
      // The camera is always 1620 tall and as wide as the box's aspect, so height decides the size: the student stands at the same
      // scale against the full-screen room picture as in the wallpaper (its bg is drawn to the 1620 view height). Refit on resize / screen change.
-     if(C.host){const z=C.zones&&C.zones.head;sk.setToSetupPose();upd(sk);
-      const hx=z?(z[0]+z[2])/2:(tp?tp.worldX:0),hy=z?(z[1]+z[3])/2:(tp?tp.worldY:900);
+     if(C.host){sk.setToSetupPose();upd(sk);
+      // zon3: screen rigs frame on cam, not on the touch box, so remapping never shifts the character
+      const hx=C.cam.x,hy=C.cam.y;
       const cam=()=>{const r=el.getBoundingClientRect(),W=r.width>0&&r.height>0?Math.max(700,Math.min(2880,1620*r.width/r.height)):1300;
        const VP={x:hx-W/2,y:hy-1180,width:W,height:1620,padLeft:0,padRight:0,padTop:0,padBottom:0,transitionTime:0};
        if(BB&&Math.abs(BB.w-W)<1)return;BB={x:VP.x,y:VP.y,w:VP.width,h:VP.height,H:VP.height,cx:hx,top:VP.y+VP.height};
@@ -5484,23 +5495,17 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
        BB={x:v.x,y:v.y,w:v.width,h:v.height,H:v.height,cx:v.x+v.width/2,top:v.y+v.height};
        try{p.config.viewport=Object.assign(p.config.viewport||{},v);if(firstL||!p.currentViewport){firstL=0;p.setAnimation(idle,true);}else{p.previousViewport=null;p.currentViewport=Object.assign({},v);}}catch(_){}};
       L2DQ.add(el,camL);}
+     const hr=sk.findBone('Head_Rot');
      (L2D[name]=L2D[name]||{}).live=()=>{try{const r=el.getBoundingClientRect(),b=bounds();if(!b||!r.width||!r.height)return null;
       const k=Math.min(r.width/b.w,r.height/b.h),ox0=(r.width-b.w*k)/2,oy0=(r.height-b.h*k)/2;
       const f=(x,y)=>[(ox0+(x-b.x)*k)/r.width,(oy0+(b.y+b.h-y)*k)/r.height];
       const box=(cx,cy,w,h)=>[...f(cx-w/2,cy+h/2),...f(cx+w/2,cy-h/2)];
       const H=b.H,hx=tp?tp.worldX:b.cx,hy=tp?tp.worldY:b.top-.12*H,cx=fb?fb.worldX:hx,cy=fb?fb.worldY:hy-.09*H;
-      const Q=ZZ||C.zones,z=Q?{head:[...f(Q.head[0],Q.head[3]),...f(Q.head[2],Q.head[1])],cheek:[...f(Q.cheek[0],Q.cheek[3]),...f(Q.cheek[2],Q.cheek[1])]}
+      // zon3: bone zones ride the Head_Rot bone, so the boxes follow the idle sway at tap time
+      const z=hr?{head:box(hr.worldX+C.bz.head.dx,hr.worldY+C.bz.head.dy,C.bz.head.w,C.bz.head.h),
+        cheek:box(hr.worldX+C.bz.cheek.dx,hr.worldY+C.bz.cheek.dy,C.bz.cheek.w,C.bz.cheek.h)}
        :{head:box(hx,hy,.17*H,.09*H),cheek:box(cx,cy,.13*H,.06*H)};
       return fine(z.head)&&fine(z.cheek)?z:null;}catch(_){return null;}};
-     // cell grid in skeleton units (100 per cell, columns A..T, rows 1..16), anchored 1000 left of and 400 above the head centre.
-     // The on-screen grid is gone (zones confirmed 02/12); rigs without fixed boxes (Sora) still name their zones by cell
-     {const hz=C.zones&&C.zones.head;sk.setToSetupPose();upd(sk);
-      const gx=(hz?(hz[0]+hz[2])/2:(tp?tp.worldX:0))-1000,gy=(hz?(hz[1]+hz[3])/2:(tp?tp.worldY:900))+400;
-      // zones picked on that grid (C.gz, e.g. head 'I2:L3' = top-left cell : bottom-right cell) win over C.zones;
-      // C.zones still anchors the grid and camera, so the cell names never move
-      if(C.gz){const cell=s=>{const m=s.trim().match(/^([A-T])(\d+)$/i);return [m[1].toUpperCase().charCodeAt(0)-65,+m[2]-1];};
-       const box=s=>{const [a,b]=s.split(':').map(cell);return [gx+a[0]*100,gy-(b[1]+1)*100,gx+(b[0]+1)*100,gy-a[1]*100];};
-       try{ZZ={head:box(C.gz.head),cheek:box(C.gz.cheek)};}catch(_){ZZ=null;}}}
      const play=(t,n,loop)=>{if(has(n))st.setAnimation(t,n,loop);};
      const face=(n,sec)=>{if(!n||!has(n))return;clearTimeout(tX);st.setAnimation(1,n,true);if(sec)tX=setTimeout(()=>st.setEmptyAnimation(1,.25),sec*1000);};
      // Plana's numbers: 07 shocked, 13 confused, 09 sparkly eyes, 03 slight smile / 14 embarrassed, 05 yelling, 20 mad; other rigs fall back to any numbered face
@@ -5614,7 +5619,9 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
  function show(name,auto){pending=name;
   load(name).then(o=>{pending=null;if(cur===name)return;cur=name;Object.assign(HOOK,o.H);
    Object.keys(made).forEach(k=>{if(CH[k].host)return;const q=made[k].p;if(k===name){q.play&&q.play();}else{q.pause&&q.pause();}});
-   lobbySwap(name,o.el);spnWake();if(!sceneIntro(name,o)){o.H.voice('start');ready();}document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');document.getElementById('home').classList.toggle('night',name!=='Arona');
+   lobbySwap(name,o.el);spnWake();
+   if(!sceneIntro(name,o)){o.H.voice('start');ready();}
+   document.getElementById('lobbyCast').classList.toggle('day',name==='Arona');document.getElementById('home').classList.toggle('night',name!=='Arona');
    })
   .catch(e=>{pending=null;const other=name==='Arona'?'Plana':'Arona';
    if(!made[other]&&cur!==other&&!cache[other+'_tried']){cache[other+'_tried']=1;show(other,auto);}
@@ -5718,10 +5725,11 @@ function stageTalk(K){const sc=document.querySelector(K.sc),cast=sc&&sc.querySel
  const gazeEnd=()=>{if(!gz)return;gz=0;
   if(has2('LookEnd_01_M')){const a=S.setAnimation(1,'LookEnd_01_M',false),b=S.setAnimation(2,'LookEnd_01_A',false);a.mixDuration=b.mixDuration=0;S.addEmptyAnimation(1,.3,0);S.addEmptyAnimation(2,.3,0);}
   clearInterval(back);back=setInterval(()=>{TE.x+=(EX-TE.x)*.25;TE.y+=(EY-TE.y)*.25;if(Math.abs(TE.x-EX)+Math.abs(TE.y-EY)<1){TE.x=EX;TE.y=EY;clearInterval(back);}},20);};
- L.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,z:zoneAt(e.clientX,e.clientY),drag:false};try{L.setPointerCapture(e.pointerId)}catch(_){}
+ L.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,lx:e.clientX,z:zoneAt(e.clientX,e.clientY),drag:false};try{L.setPointerCapture(e.pointerId)}catch(_){}
   const r=L.getBoundingClientRect();L.style.transformOrigin=`${e.clientX-r.left}px ${e.clientY-r.top}px`;L.classList.remove('spring');
   if(st.z==='head'&&H){H.patStart();if(!H.sways)nudge(0);}});
- L.addEventListener('pointermove',e=>{if(!st)return;if(st.z==='head'){if(H){H.rub(e.movementX);if(!H.sways&&e.movementX)nudge(e.movementX*.06);}return;}
+ // zon1: rub delta is measured by hand; movementX is unreliable on touch pointers
+ L.addEventListener('pointermove',e=>{if(!st)return;if(st.z==='head'){const dx=e.clientX-st.lx;st.lx=e.clientX;if(H){H.rub(dx);if(!H.sways&&dx)nudge(dx*.06);}return;}
   if(st.z==='body'){if(!st.drag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10)st.drag=true;if(st.drag)gaze(e.clientX,e.clientY);return;}
   if(st.z!=='cheek')return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)<10)return;
   if(!st.drag){st.drag=true;fxAt('blush',st.x,st.y);pop(520);}
