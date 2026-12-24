@@ -6878,7 +6878,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
  const mbx=document.getElementById('mbx');
  if(mbx&&!document.getElementById('nwCluster')){const c=document.createElement('span');c.id='nwCluster';c.className='nw-cluster';
-  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: MomoCall, Changelog và lộ trình người mới" title="MomoCall · Changelog · Người mới bắt đầu từ đâu">›<span class="nw-adot"></span></button><span class="nw-more" hidden><a class="rpn nw-ic" href="#s-momo" data-act="momo" aria-label="MomoCall: tin nhắn thoại học sinh" title="MomoCall"><img src="Icons/badge/rp-momocall.png" alt="" draggable="false"><span class="nw-rdot"></span><span class="nw-lab">MomoCall</span></a><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><a class="rpn nw-ic" href="#s-new" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></a></span>`;
+  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: MomoCall, Changelog và lộ trình người mới" title="MomoCall · Changelog · Người mới bắt đầu từ đâu">›<span class="nw-adot"></span></button><span class="nw-more" hidden><button type="button" class="rpn nw-ic" data-act="momo" aria-label="MomoCall: tin nhắn thoại học sinh" title="MomoCall"><img src="Icons/badge/rp-momocall.png" alt="" draggable="false"><span class="nw-rdot"></span><span class="nw-lab">MomoCall</span></button><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><a class="rpn nw-ic" href="#s-new" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></a></span>`;
   const mb=mbx.querySelector('.mbx-b');if(mb&&!mb.querySelector('.nw-lab')){const l=document.createElement('span');l.className='nw-lab';l.textContent='Góp ý';mb.appendChild(l);}
   mbx.appendChild(c);
   const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
@@ -6950,7 +6950,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const opened=id=>S.all?5:(S.un[id]||0);
  function loadData(){if(window.MOMO)return Promise.resolve(window.MOMO);
   if(!dataP)dataP=new Promise((res,rej)=>{const sc=document.createElement('script');
-   sc.src='data/momocall.js?d=20261225-mom2k';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
+   sc.src='data/momocall.js?d=20261225-mom3b';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
    document.head.appendChild(sc);});
   return dataP;}
  function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;}
@@ -6965,7 +6965,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    <div class="momo-bar"><img src="Icons/badge/rp-momo-peach.png" alt=""><b>MomoTalk</b>
     <span class="momo-bar-sub">${S.all?'Đã mở hết 105/105 cuộc':'Đã mở '+total()+'/105 cuộc · tin mới lúc 2 giờ sáng'}</span>
     <button type="button" class="momo-all" id="momoAll">${S.all?'Mở dần':'Mở hết'}</button>
-    <a class="momo-x" href="#home" aria-label="Đóng MomoTalk">✕</a></div>
+    <button type="button" class="momo-x" data-act="momo-close" aria-label="Đóng MomoTalk">✕</button></div>
    <div class="momo-cols">
     <nav class="momo-rail">
      <button type="button" data-tab="all" class="${tab==='all'?'on':''}" aria-label="Tất cả học sinh"><img src="Icons/badge/rp-momo-student.png" alt=""></button>
@@ -6973,7 +6973,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     </nav>
     <div class="momo-listpane">
      <div class="momo-lhead"><b>${tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)'}</b>
-      <div class="momo-search"><img src="Icons/badge/rp-search.png" alt=""><input id="momoQ" type="search" placeholder="Tìm" aria-label="Tìm học sinh" value="${esc(query)}"></div>
+      <div class="momo-search"><input id="momoQ" type="search" placeholder="Tìm" aria-label="Tìm học sinh" value="${esc(query)}"></div>
       <select id="momoSort" aria-label="Sắp xếp">
        <option value="recent"${sortBy==='recent'?' selected':''}>Tin mới</option>
        <option value="name"${sortBy==='name'?' selected':''}>Tên</option>
@@ -7066,12 +7066,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    stopAudio();syncPlayUI();};
   const p=audio.play();if(p&&p.catch)p.catch(()=>{stopAudio();syncPlayUI();});
  }
- function enter(){ensureToday();window.__momoSync();
-  if(location.hash!=='#s-momo'){stopAudio();return;}
-  loadData().then(data=>{if(location.hash==='#s-momo')shell(data);})
+ const pop=document.getElementById('momoPop');
+ function openPop(){ensureToday();window.__momoSync();pop.classList.add('on');document.body.style.overflow='hidden';
+  loadData().then(data=>{if(pop.classList.contains('on'))shell(data);})
    .catch(()=>{body.innerHTML='<p class="momo-none">Không tải được dữ liệu MomoCall, Sensei tải lại trang giúp mình nhé.</p>';});}
- addEventListener('hashchange',enter);
- if(location.hash==='#s-momo')enter();
+ function closePop(){stopAudio();pop.classList.remove('on');document.body.style.overflow='';window.__momoSync();}
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-act="momo"]'))openPop();
+  else if(e.target.closest('[data-act="momo-close"]')||e.target===pop)closePop();});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))closePop();});
+ if(location.hash==='#s-momo')openPop();
  window.__momoSync();
 })();
 
