@@ -829,7 +829,8 @@
   "Kirino": {
    "ex": "Gây <?1> sát thương lên địch trong vùng tròn và tạo màn khói trong 20 giây, làm giảm [[d:HIT|chính xác (giảm)]] của địch bên trong đi <?2>.",
    "basic": "Mỗi 20 giây, gây <?1> sát thương lên địch ở xa nhất và giảm [[d:HIT|chính xác (giảm)]] của chúng đi <?2> trong 13 giây.",
-   "sub": "Sát thương đòn đánh thường có 30% tỉ lệ giảm [[d:HealEffectiveness|hiệu quả nhận hồi máu (giảm)]] của mục tiêu đi <?1> trong 13 giây. Hồi chiêu 5 giây giữa các lần kích hoạt."
+   "sub": "Sát thương đòn đánh thường có 30% tỉ lệ giảm [[d:HealEffectiveness|hiệu quả nhận hồi máu (giảm)]] của mục tiêu đi <?1> trong 13 giây. Hồi chiêu 5 giây giữa các lần kích hoạt.",
+   "gear": "Mỗi 20 giây, gây <?1> sát thương lên địch ở xa nhất và giảm [[d:HIT]] của địch đó đi <?2> trong 13 giây.\nNảy sang 1 địch gần đó và áp dụng lại hiệu ứng (tối đa 1 lần nảy)."
   },
   "Kirino (Swimsuit)": {
    "ex": "Dựng vật chắn và tạo một vùng tròn quanh vật chắn, trong đó [[b:ATK|ATK]] của đồng đội được tăng thêm <?1> trong 45 giây.\nHP của vật chắn bằng một lượng cố định cộng <?2> HP tối đa của Kirino (Swimsuit).",
@@ -985,7 +986,8 @@
   "Mashiro (Swimsuit)": {
    "ex": "Giảm [[d:Dodge|né tránh (giảm)]] của 1 kẻ địch đi <?1> trong 30 giây, đồng thời gây <?2> sát thương lên kẻ địch đó.",
    "basic": "Mỗi 30 giây, tăng [[b:CriticalDamage|Crit DMG]] của đồng đội có ATK cao nhất thêm <?1> trong 20 giây.",
-   "sub": "Tăng [[b:HIT|chính xác]] của mọi đồng đội thêm <?1>."
+   "sub": "Tăng [[b:HIT|chính xác]] của mọi đồng đội thêm <?1>.",
+   "gear": "Mỗi 30 giây, tăng [[b:CriticalDamage]] của đồng đội có ATK cao nhất thêm <?1> trong 25 giây.\nCường hóa kỹ năng EX gây sát thương chí mạng chắc chắn trong 25 giây."
   },
   "Megu": {
    "ex": "Gây <?1> sát thương lên kẻ địch trong khu vực hình quạt, tăng [[b:ATK|ATK]] thêm <?2> và đòn đánh thường sẽ bỏ qua thời gian chờ trong 30 giây.",
@@ -1473,7 +1475,8 @@
   "Shigure": {
    "ex": "Gây <?1> sát thương lên các kẻ địch trong khu vực hình chữ nhật và gây [[d:Burn|thiêu đốt]] lên chúng, liên tục gây <?2> sát thương mỗi 4 giây trong 20 giây.",
    "basic": "Mỗi 60 giây, tăng [[b:ATK|ATK]] thêm <?1> cho đồng đội có ATK cao nhất (trừ bản thân), nhưng đồng thời giảm [[d:HIT|chính xác (giảm)]] của họ đi 27.5% trong 30 giây.",
-   "sub": "Nhân bán kính phạm vi hiệu ứng của đòn đánh thường với <?1>, nhưng thay đổi sát thương đòn đánh thường thành <?2>."
+   "sub": "Nhân bán kính phạm vi hiệu ứng của đòn đánh thường với <?1>, nhưng thay đổi sát thương đòn đánh thường thành <?2>.",
+   "gear": "Khi bắt đầu trận và mỗi 60 giây sau đó, tăng [[b:AttackSpeed]] của bản thân thêm <?1> và cường hóa đòn thường gây thêm sát thương bằng 0,5 lần lên tối đa hai địch khác gần mục tiêu trong 50 giây.\nMỗi 60 giây sau khi bắt đầu trận, tăng [[b:ATK]] của đồng đội có ATK cao nhất (không tính bản thân) thêm <?2>, nhưng giảm [[d:HIT]] của đồng đội đó đi 9,3% trong 30 giây."
   },
   "Shigure (Hot Spring)": {
    "ex": "Liên tục hồi HP cho đồng đội trong vòng tròn quanh điểm chỉ định bằng <?1> sức hồi mỗi 4 giây, kéo dài 30 giây.",
@@ -1770,6 +1773,20 @@
    "ex": "Gây <?1> sát thương lên địch trong vòng tròn quanh điểm chỉ định, rồi gây cùng lượng sát thương đó lên địch trong vùng hình vành khăn bao quanh. Địch nằm ở phần chồng lấn của cả hai vùng chỉ nhận <?2> sát thương ở đòn thứ hai.",
    "basic": "Cứ 30 giây, gây <?1> sát thương lên địch trong vòng tròn.",
    "sub": "Tăng [[b:ATK|ATK]] của mọi đồng đội thêm <?1>."
+  },
+  "Ikumi": {
+   "ex": "Tăng [[b:Penetration]] của bản thân thêm <?1>, [[b:EnhanceBasicsDamageRate]] thêm <?2> và [[b:AttackSpeed]] thêm <?3> trong 42 giây.",
+   "basic": "Khi dùng kỹ năng EX, gắn [[d:ConcentratedTarget]] lên 1 địch trong 35 giây.\nNếu mục tiêu là giáp tím, tăng [[d:ReduceWeakDamagedRate]] của mục tiêu thêm <?1> trong 35 giây.",
+   "es": "Tăng [[b:DEF]] thêm <?1>.",
+   "esplus": "Tăng [[b:ExtendDebuffDuration]] thêm <?1> và [[b:DEF]] thêm <?2>.",
+   "sub": "Mọi sát thương gây ra có 50% cơ hội giảm [[d:DEF]] của mục tiêu đi <?1> trong 19 giây. Hồi chiêu 10 giây giữa các lần kích hoạt.\nNếu mục tiêu cỡ siêu lớn, giảm [[d:DEF]] đi <?2> thay thế."
+  },
+  "Mami": {
+   "ex": "Gây <?1> sát thương lên 1 địch.",
+   "basic": "Mỗi 35 giây, tăng [[b:ATK]] của học sinh Special thêm <?1> trong 30 giây.",
+   "es": "Tăng [[b:ATK]] thêm <?1>.",
+   "esplus": "Tăng [[b:CriticalDamage]] thêm <?1> và [[b:ATK]] thêm <?2>.",
+   "sub": "Tăng [[b:CriticalDamage]] của mọi đồng đội thêm <?1>."
   }
  }
 }

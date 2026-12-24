@@ -54,13 +54,10 @@ const porImg=(n,c)=>`<img class="${c}" src="Portrait_Full/${porFile(n)}.webp"${P
 // stars. Data: data/weapons.js (window.WEAPONS, from Icons/weapons/weapons.csv). Lookup order: the form card
 // first (Hoshino (Armed) Tank / Dealer carry different weapons), then the exact student name, then the base
 // student via fBase. No data file, no row or a missing image = the block stays empty, like the portrait fallback.
-// im1: Ikumi/Mami not in SchaleDB/Joe yet (checked 23/12/2026), so no weapons.csv row / generated
-// data/weapons.js entry is invented. Icons are the real Wikiru Weapon_Icon_CH0358/CH0359 files the
-// owner downloaded by hand; type follows Wikiru + icon shape (Sten SMG / L86 MG), other sources
-// disagree (Ikumi SG at Kamigame; Mami AR/SMG elsewhere) in-game weapon name exists but sources have not filled it yet (Wikiru △△△, SchaleDB/Joe not updated).
-const MANUAL_WEP={Ikumi:{name:'Tên vũ khí đang cập nhật',type:'SMG',file:'Ikumi.webp'},Mami:{name:'Tên vũ khí đang cập nhật',type:'MG',file:'Mami.webp'}};
+// im2 (24/12/2026): Ikumi/Mami rows now in weapons.csv from SchaleDB (Id 10156/20065);
+// weapon names have no official English yet, so the CSV carries a marked temporary translation.
 const wepOf=f=>{const W=window.WEAPONS;const id=W&&(W.byForm[f]||W.byStudent[f]||W.byStudent[fBase(f)]);const w=id&&W.byId[id];
- if(w)return{id,name:w[0],type:w[1],img:w[2],file:w[3]};return MANUAL_WEP[f]||MANUAL_WEP[fBase(f)]||null;};
+ return w?{id,name:w[0],type:w[1],img:w[2],file:w[3]}:null;};
 const wepHTML=f=>{const w=wepOf(f);if(!w)return '';
  return `<img class="gwep-img" src="Icons/weapons/${w.file}" alt="${w.name}" loading="lazy" onerror="this.parentElement.innerHTML=''"><div class="gwep-cap"><b>${w.name}</b><span class="gwep-ty">${w.type}</span></div>`;};
 // boss art: BlueArchive_TA_GA_Bosses_HD/Boss_Icon|Boss_Portrait/{key}.png, falls back to .webp, hidden if both are missing.
@@ -443,8 +440,8 @@ Object.assign(BIO,{
  'Serina':['鷲見セリナ','Sumi Serina','Trinity',16,'6/1',156,'Tình nguyện ở bệnh viện','Suzumoto Akiho','Thành viên Đội Cứu hộ Trinity. Dịu dàng, luôn xuất hiện đúng lúc có người bị thương.'],
  'Shigure':['間宵シグレ','Mayoi Shigure','Red Winter',16,'22/1',156,'Tự làm đồ uống','Kawase Maki','Học sinh Red Winter, mê nấu đồ uống tự chế.'],
  'Shimiko':['円堂シミコ','Endou Shimiko','Trinity',15,'30/11',157,'Đọc sách, làm bookmark','Tomita Miyu','Thành viên Ủy ban Thư viện Trinity. Mê sách, nói nhiều khi nhắc tới sách.'],
- 'Ikumi':['肥田イクミ','Hida Ikumi','Trinity',17,'4/5',186,'Làm vườn','Yamane Aya','Học sinh năm 3 Trinity, hội trưởng Câu lạc bộ Làm vườn. Ra mắt bản Nhật 23/12/2026, chưa ra mắt Global; hồ sơ đang cập nhật theo dữ liệu JP ngày đầu.'],
- 'Mami':['真壁マミ','Makabe Mami','Trinity',16,'28/10',157,'Làm vườn','Miyamatsu Meika','Học sinh năm 2 Trinity, thành viên Câu lạc bộ Làm vườn. Ra mắt bản Nhật 23/12/2026, chưa ra mắt Global; hồ sơ đang cập nhật theo dữ liệu JP ngày đầu.']});
+ 'Ikumi':['肥田イクミ','Hida Ikumi','Trinity',17,'4/5',186,'Chăm sóc cây, đi ăn thịt nướng','Yamane Aya','Hội trưởng Câu lạc bộ Làm vườn Trinity, phụ trách cảnh quan toàn trường. Hiểu biết sâu về làm vườn, trách nhiệm, hiền lành và chăm chỉ, nhưng dường như đang ôm một điều không ai tưởng tượng nổi.'],
+ 'Mami':['真壁マミ','Makabe Mami','Trinity',16,'28/10',157,'Tiết kiệm, hay nghi ngờ','Miyamatsu Meika','Thành viên mới Câu lạc bộ Làm vườn Trinity. Tính cộc cằn nên gần như không có bạn, nhưng đã thân thì nói thật lòng và rất tận tâm. Ám ảnh chuyện tiền bạc, khó tin người, đang dần cố thoát khỏi điều đó.']});
 Object.assign(BIO,{
  'Shiroko':['砂狼シロコ','Sunaookami Shiroko','Abydos',16,'16/5',156,'Chạy bộ, tập thể lực, đạp xe','Ogura Yui','Thành viên Đội Đối sách Abydos. Ít biểu cảm, thể lực dồi dào, hay đề xuất… cướp ngân hàng để trả nợ cho trường.'],
  'Shiroko*Terror':['砂狼シロコ＊テラー','Sunaookami Shiroko＊Terror','Abydos',17,'16/5',165,'Chạy bộ, tập thể lực, đạp xe','Ogura Yui','Một Shiroko đến từ tương lai khác, nơi mọi thứ đã mất. Trầm mặc, mang sức mạnh của "Terror".'],
@@ -1582,11 +1579,25 @@ const BAN=[
  {s:'2027-04-06T02:00:00Z',e:'2027-04-20T01:59:59Z',st:[
   ['Ikumi','S','special','Striker','Tank','S','','maybe','Tank giáp xanh kiêm người giảm DEF và tập trung hỏa lực: EX 4 cost tự tăng xuyên giáp 1.001, hiệu quả cơ bản 52,8% và tốc độ đánh 64,3% trong 42 giây; dùng EX thì Normal Skill gắn tập trung hỏa lực lên 1 địch 35 giây, địch giáp tím còn chịu thêm 11,7% sát thương đạn tím. Sub Skill cứ tấn công là 50% cơ hội giảm 8,8% DEF địch 19 giây (hồi 10 giây), gặp địch Extra Large thì giảm tới 26,3% mà không tốn cost. Đất dụng dự kiến là Yesod phase 2 (Game8 và Kamigame đều xếp SS ở đó); địa hình trong nhà S cộng giảm DEF miễn phí lên địch Extra Large cũng hợp Hieronymus trong nhà, nhưng chưa có dữ liệu mức sử dụng nên chưa thể gọi là trụ cột Lunatic đã được chứng minh; nhưng em không có khiêu khích, khiên hay hồi máu nên không phải tank thuần, cũng không thay được Noa ở raid thường. Game8 JP chấm 9,0/10, Kamigame 8,5/10. Verdict cân nhắc, thiên về chờ lệch: hàng thường trực, chưa có dữ liệu mức sử dụng raid JP nên đây là đánh giá sơ bộ ngày đầu bản Nhật, đợt Global là dự đoán chưa xác nhận. UE không có mốc bắt buộc, UE3 nâng địa hình trong nhà lên SS chỉ đáng khi thật sự dùng ở raid trong nhà.'],
   ['Mami','S','heavy','Special','DPS','A','','skip','DPS đạn tím đơn mục tiêu ở slot Special: EX 6 cost gây 3.547% sát thương lên 1 địch, Normal Skill chu kỳ 35 giây tăng 29% ATK cho đồng minh Special trong 30 giây, Sub Skill tăng 17,3% Crit DMG cho cả đội thường trực. Đất dụng dự kiến hẹp: Tiphereth giáp tím (Kamigame xếp SS), Kurokage Đại quyết chiến (xếp A) và Geburah giáp tím nếu mùa đó xuất hiện; EX đắt 6 cost lại chiếm slot Special vốn thường phải nhường buffer hoặc healer, và em không đủ thay Rena trong đội DPS slot Special. Game8 JP chấm 8,5/10, Kamigame 8,0/10. Hiện tại em yếu, nhưng không phải phế: ngách Tiphereth/Kurokage vẫn còn đó nếu mùa giáp tím tới. Verdict bỏ qua, chờ lệch: hàng thường trực, chưa có dữ liệu mức sử dụng raid JP nên đây là đánh giá sơ bộ ngày đầu bản Nhật, đợt Global là dự đoán chưa xác nhận; chỉ quay ngay nếu thích nhân vật hoặc muốn tự chủ Tiphereth/Kurokage. Nếu đã có thì UE2 là mốc dừng hợp lý, UE3 nâng địa hình ngoài trời lên SS chỉ khi raid ngoài trời thật sự cần.']]}
+,
+ // Recollection Fest rerun (im2, 24/12/2026): window + 7 Fest students from Joe live data, overlapping
+ // week 2 of Ikumi/Mami. Usage % from data/usage.js (YuzuTrends, 15/12/2026). JP Recollection gave
+ // 100 Eleph of the picked student; Global bonus not confirmed, so the note says so plainly.
+ {s:'2027-04-13T02:00:00Z',e:'2027-04-20T01:59:59Z',
+  note:'<b>Recollection — chọn 1 em làm pickup</b> trong 7 em Fest dưới đây, chồng tuần hai của đợt Ikumi/Mami. Charge 100 bảo đảm 3★ với 50% ra em đã chọn, 200 lượt bảo đảm nhận em đó. Ưu tiên nếu chưa có: <b>Hoshino (Swimsuit) → Hina (Dress) → Hoshino (Armed)</b>. Pyroxene cộng dồn tới 13/04 khoảng 32.101 nếu không tiêu từ nay: đủ spark 24.000 và còn khoảng 8.101, nhưng như vậy không đủ spark đợt Fest 11/05 nên chỉ dồn hết khi em chọn là mảnh ghép còn thiếu thật sự. Bản JP Recollection có thưởng 100 Eleph của em đã chọn, Global chưa khẳng định có thưởng này.',
+  st:[
+  ['Hoshino (Swimsuit)','E','special','Striker','Buffer','SS+','F','go','Buffer đạn đỏ gần như bắt buộc ở raid giáp đỏ: EX 5 cost ở Lv5 buff đồng đội quanh em +39% ATK và +99% hiệu quả đạn đỏ trong 50 giây, Sub cộng hồi cost cho đội khi EX còn hiệu lực, Normal tự hồi máu nên đứng sân bền. Mức sử dụng raid JP: Nightmare Train 99,9%, Hieronymus 99,8%, Shiro & Kuro giáp đỏ 99,6%, Binah giáp đỏ 98%. Verdict nên quay nếu chưa có, ưu tiên số một của đợt Recollection này. Hàng Fest, ngoài đợt này chỉ chờ Fest hoặc Recollection sau. UE1 là đủ vì buff tính theo % ATK người nhận, UE không làm buff mạnh hơn.'],
+  ['Hina (Dress)','E','elastic','Striker','DPS','SS+','F','go','DPS đạn đỏ đơn mục tiêu hàng đầu: EX 6 cost vào tư thế bắn tập trung 10 giây, bắn 3 phát xuyên thẳng hàng, phát cuối 1.288% và luôn ra đủ sát thương, Sub cộng thêm hiệu quả đạn đỏ khi đang bắn và miễn khiêu khích. Mức sử dụng raid JP: Nightmare Train 99,9%, Goz giáp đỏ 98,7%, Hod giáp đỏ 89,2%, Binah giáp đỏ 87,9%. Verdict nên quay nếu chưa có, ưu tiên thứ hai sau Hoshino (Swimsuit) vì hai em đi cùng nhau ở gần như mọi boss giáp đỏ. Hàng Fest. UE3 là mốc đáng đầu tư khi em là DPS chính.'],
+  ['Hoshino (Armed)','M','heavy','Striker','DPS','SS+','F','go','Hai dạng trong một: dạng Tank chạy tới điểm chọn dựng khiên vật cản bằng 69% HP của em và tự buff ATK, dạng Dealer là DPS đạn xanh. Mức sử dụng raid JP: Shiro & Kuro giáp đỏ 97,6%, Geburah giáp gốc 73,7%, Nightmare Train 69,4%, Drum Crab 55,8%. Verdict nên quay nếu chưa có, ưu tiên thứ ba của đợt này. Hàng Fest. UE2 gần như bắt buộc cho dạng Tank vì khiên tính theo HP tối đa, UE3 khi dùng thường xuyên.'],
+  ['Hanako (Swimsuit)','S','heavy','Striker','DPS','SS+','F','maybe','DPS đạn tím diện rộng: EX chỉ 2 cost phun nước hình quạt 642%, còn nước trong thanh thì thẻ EX ở lại trên tay dùng liền nhiều lần, Normal giảm 21% DEF địch diện rộng. Kit mạnh ở map và đội cần dọn diện rộng, nhưng mức sử dụng raid JP gần đây thấp: cao nhất Perorodzilla 7%, các boss giáp tím khác dưới 2% vì chỗ đó Mika (Swimsuit) chiếm suất. Verdict cân nhắc thiên nên quay nếu chưa có DPS đạn tím diện rộng hoặc hay chơi map, còn thuần raid thì ưu tiên sau ba em trên. Hàng Fest. UE2 là mốc hợp lý.'],
+  ['Mika','P','light','Striker','DPS','SS','F','maybe','DPS đạn vàng đơn mục tiêu: EX 6 cost đánh 1.540%, địch càng nhiều máu sát thương càng lớn tới gấp đôi, mọi đòn đều chí mạng. Mức sử dụng raid JP vẫn cao ở boss giáp vàng: Hod 96,2%, Goz giáp vàng 91,6%, Hod giáp vàng 91,8%, nhưng đất dụng hẹp hơn ba em ưu tiên và đội giáp vàng hiện có thêm lựa chọn mới. Verdict cân nhắc nếu chưa có DPS đạn vàng đơn mục tiêu, không phải lựa chọn đầu tiên của đợt Recollection. Hàng Fest. UE3 khi em là DPS chính của đội giáp vàng.'],
+  ['Wakamo','M','light','Striker','DPS','SS','F','maybe','DPS đạn xanh tích sát thương: EX 4 cost đánh 325% rồi cộng dồn sát thương cả đội gây lên địch đó trong 10 giây và nổ lại thành sát thương đạn xanh, tối đa 1.322% ATK. Nghe mạnh nhưng mức sử dụng raid JP đã thấp: cao nhất Drum Crab 13,6%, còn lại dưới 3%. Verdict cân nhắc thấp, chỉ chọn khi thích nhân vật hoặc đội đạn xanh còn thiếu hẳn DPS đơn mục tiêu. Hàng Fest. UE3 mới phát huy, đầu tư Eleph khá nặng so với đất dụng hiện tại.'],
+  ['Shiroko*Terror','M','special','Striker','DPS','SS','F','maybe','DPS đạn xanh gọi drone: EX 3 cost gọi drone 40 giây tăng mạnh đòn thường, tỉ lệ chí mạng và Crit DMG, tự mất 20% máu, sắp gục thì trụ lại 15 giây. Mức sử dụng raid JP: Drum Crab 51,8% là điểm sáng duy nhất, các boss khác dưới 4%. Verdict cân nhắc thấp, chỉ chọn khi nhắm Drum Crab hoặc thích nhân vật. Hàng Fest. UE3 là mốc nên dừng, không cần dồn thêm.']]}
 ].map(b=>({...b,S:new Date(b.s),E:new Date(b.e)}));
 // banners from data/live.js: students written by hand keep their review; a new student gets verdict 'new' until reviewed
 if(LV&&LV.banners){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(x.e,g.e));
   if(!b)BAN.push(b={s:g.s,e:g.e,S:new Date(g.s),E:new Date(g.e),st:[]});
-  g.st.forEach(([n,am,ar,slot,role,lim])=>{if(!b.st.some(x=>x[0]===n))
+  g.st.forEach(([n0,am,ar,slot,role,lim])=>{const n=n0==='Hoshino (Armed) / Dealer'?'Hoshino (Armed)':n0;if(!b.st.some(x=>x[0]===n))
    b.st.push([n,am,ar,slot,role,'chưa xếp',lim,'new','Tự thêm từ lịch banner dự đoán (ba.joexyz.online), chưa có nhận xét riêng.']);});});
  BAN.sort((p,q)=>p.S-q.S);}
 banPrune(new Date());
@@ -1617,7 +1628,7 @@ function renderBan(){const now=new Date();banPrune(now);
  const top=b.st.find(s=>!(s[0] in OWN)&&s[7]==='go')||b.st.find(s=>!(s[0] in OWN)&&s[7]!=='skip')||b.st[0];
  document.getElementById('bcard').innerHTML=porImg(top[0],'bpg')+`<div class="bh"><b>${dshort(b.S)} → ${dshort(b.E)}</b><span class="st ${live?'on':soon?'soon':'off'}">${live?'Đang mở':soon?'Sắp mở':'Đã kết thúc'}</span></div>
   <div class="bt">${live||soon?`${soon?'Mở sau':'Còn lại'}: <span class="bcd" data-t="${t.getTime()}">${left(t-now)}</span>`:''}Giờ VN: ${VN(b.S)} → ${VN(b.E)}</div>
-  ${b.st.map(stuRow).join('')}`;
+  ${b.note?`<div class="why bnote">${b.note}</div>`:''}${b.st.map(stuRow).join('')}`;
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
  document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();}
 // Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
@@ -2513,10 +2524,10 @@ Object.assign(G2,{
  'Haruna':[[3,2,1,2],['hat','hairpin','watch'],'không gấp (mảnh farm Hard)','Game8: nâng EX trước tiên vì EX Lv5 giảm cost từ 4 xuống 3; sau đó SS.',643643],
  'Chise':[[3,2,2,1],['gloves','hairpin','watch'],'không gấp','Game8: EX là nguồn sát thương chính nên nâng trước; dùng thường xuyên thì lấy trang bị yêu thích T2 để mạnh BS.',643611],
  'Shun (Swimsuit)':[[3,2,1,3],['hat','hairpin','watch'],'khi cần (DPS chính mới cần nâng sao)','Game8: EX và SS ưu tiên cho sát thương; dạng Shuerin dùng lấy cost đầu trận thì BS cũng quan trọng.',793467],
- // im1 (23/12/2026): Ikumi/Mami JP day-one data (Game8 JP + Kamigame + Wikiru); SchaleDB/Joe not updated yet,
- // weapon type/name/icon unconfirmed so no weapon row is invented. Skill priority from kit role, provisional.
- 'Ikumi':[[2,3,2,3],['shoes','bag','charm'],'không bắt buộc; UE3 chỉ khi dùng raid trong nhà (địa hình S lên SS)','Nâng Normal và Sub trước vì tập trung hỏa lực + giảm DEF miễn phí là giá trị chính; EX sau, Passive cuối. Đánh giá sơ bộ ngày đầu JP, chưa có mức sử dụng raid.',861344],
- 'Mami':[[3,3,2,2],['hat','hairpin','watch'],'UE2 là mốc dừng hợp lý; UE3 chỉ khi raid ngoài trời thật sự cần','Nâng EX và Normal trước vì sát thương đơn mục tiêu + buff ATK cho đồng minh Special là lõi; Passive/Sub sau. Đánh giá sơ bộ ngày đầu JP, chưa có mức sử dụng raid.',861343],
+ // im1 (23/12/2026) + im2 (24/12/2026): Ikumi/Mami JP launch; kit numbers confirmed on SchaleDB,
+ // skill priority from kit role, provisional until raid usage exists.
+ 'Ikumi':[[2,3,2,3],['shoes','bag','charm'],'không bắt buộc; UE2 mở ES+ kéo dài debuff +1.900, UE3 chỉ khi dùng raid trong nhà (địa hình S lên SS)','Nâng Normal và Sub trước vì tập trung hỏa lực + giảm DEF miễn phí là giá trị chính; EX sau, Passive cuối. UE2 đáng cân nhắc khi đội dựa vào debuff của em vì ES+ kéo dài debuff thêm 1.900. Đánh giá sơ bộ, chưa có mức sử dụng raid.',861344],
+ 'Mami':[[3,3,2,2],['hat','hairpin','watch'],'UE2 là mốc dừng hợp lý (ES+ cộng 3.800 Crit DMG); UE3 chỉ khi raid ngoài trời thật sự cần','Nâng EX và Normal trước vì sát thương đơn mục tiêu + buff ATK cho đồng minh Special là lõi; Passive/Sub sau. UE2 là mốc dừng vì ES+ cộng thẳng 3.800 Crit DMG. Đánh giá sơ bộ, chưa có mức sử dụng raid.',861343],
  //G2B-END
 });
 const EQ={hat:['Hat','ATK + Crit DMG (tăng damage nhiều nhất)'],gloves:['Gloves','ATK + Crit Rate + Accuracy'],shoes:['Shoes','ATK + HP'],
@@ -2857,7 +2868,7 @@ const skEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const skKey=()=>SK.form?`Hoshino (Armed) · ${SK.form}`:SK.name;
 function skLoad(){if(window.SKILL_DATA)return Promise.resolve();
  if(!SK.loadP)SK.loadP=new Promise((res,rej)=>{const s=document.createElement('script');
-  s.src='data/skills.js?d=20261218-ski4';s.onload=()=>window.SKILL_DATA?res():rej(new Error('empty'));
+  s.src='data/skills.js?d=20261224-im2';s.onload=()=>window.SKILL_DATA?res():rej(new Error('empty'));
   s.onerror=()=>{SK.loadP=null;s.remove();rej(new Error('load'));};document.head.appendChild(s);});
  return SK.loadP;}
 // Parameters are not always plain numbers (DESIGN §21): seconds, multipliers, English fragments from SchaleDB.
@@ -2941,29 +2952,9 @@ function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
   <p class="sk-desc">${card.html!==undefined?card.html:skDesc(s,lv)}</p>
   ${card.note?`<p class="sk-note">${card.note}</p>`:''}${lvl}</article>`;}
 
-// im1 manual skill fallback: students launched JP before SchaleDB updates data/skills.js.
-// Max-level numbers only (Game8 JP / Wikiru / Kamigame, checked 23/12/2026); no invented per-level values,
-// so no level slider. Icons are the common skill icons shown on the official intro slides, already in Icons/skill.
-const MANUAL_SKILL={
- 'Ikumi':[
-  ['Kỹ năng EX','いかがでしょうかぁ？ · Thế này được không ạ?','COMMON_SKILLICON_WEAPONBUFF','Cost 4 · Cấp tối đa','Bản thân trong 42 giây: xuyên giáp +1.001, hiệu quả cơ bản +52,8%, tốc độ đánh +64,3%.'],
-  ['Kỹ năng Basic (Normal)','ニコライさん、お願いします♪ · Nikolai, nhờ cậu nhé','COMMON_SKILLICON_MARK','Cấp tối đa','Khi dùng EX: gắn tập trung hỏa lực lên 1 địch trong 35 giây; địch giáp tím chịu thêm 11,7% sát thương đạn tím trong 35 giây.'],
-  ['Kỹ năng Enhanced (Passive)','すくすく · Lớn nhanh nhé','COMMON_SKILLICON_STATBUFF','Cấp tối đa','DEF +26,6%.'],
-  ['Kỹ năng Sub','弾は暴力の種、ですよぉ · Đạn là hạt giống bạo lực đấy','COMMON_SKILLICON_STATDEBUFF','Cấp tối đa','Khi tấn công: 50% cơ hội giảm 8,8% DEF của 1 địch trong 19 giây (hồi 10 giây); địch Extra Large thì giảm 26,3% thay thế.']],
- 'Mami':[
-  ['Kỹ năng EX','は、やんの？ · Hả, muốn đánh nhau à?','COMMON_SKILLICON_TARGET','Cost 6 · Cấp tối đa','Gây 3.547% sát thương đạn tím lên 1 địch.'],
-  ['Kỹ năng Basic (Normal)','ちゃんと掃除しなよ · Dọn dẹp cho đàng hoàng đi','COMMON_SKILLICON_WEAPONBUFF','Cấp tối đa','Chu kỳ 35 giây: đồng minh Special tăng 29% ATK trong 30 giây.'],
-  ['Kỹ năng Enhanced (Passive)','真壁マミ流 · Phong cách Makabe Mami','COMMON_SKILLICON_WEAPONBUFF','Cấp tối đa','ATK +26,6%.'],
-  ['Kỹ năng Sub','ムダ遣い厳禁 · Cấm lãng phí','COMMON_SKILLICON_WEAPONBUFF','Cấp tối đa','Cả đội tăng 17,3% Crit DMG thường trực.']]};
-function skManualHTML(name){const rows=MANUAL_SKILL[name];if(!rows)return '';
- return `<div class="sk-bar"><span>Số liệu <b>cấp tối đa</b> từ Game8 JP / Wikiru / Kamigame (kiểm 23/12/2026). SchaleDB chưa cập nhật học sinh này nên chưa có thanh kéo cấp; khi nguồn cập nhật, tab này tự chuyển sang dữ liệu đầy đủ theo từng cấp.</span></div>
-  <div class="sk-list">${rows.map(([type,title,icon,chip,desc])=>`<article class="sk-card"><div class="sk-head"><span class="sk-ic"><img src="Icons/skill/${icon}.webp" alt="" loading="lazy"></span>
-   <div class="sk-ttl"><h5>${skEsc(title)}</h5><div class="sk-type">${type}</div></div></div>
-   <div class="sk-chips"><span class="sk-chip">${chip}</span></div><p class="sk-desc">${desc}</p></article>`).join('')}</div>
-  <p class="sk-src">Dữ liệu kỹ năng cấp tối đa: Game8 JP, Wikiru, Kamigame (23/12/2026), dịch tiếng Việt bởi Schale Report.</p>`;}
 function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)return;
  const e=window.SKILL_DATA.students[skKey()]||window.SKILL_DATA.students[SK.name];
- if(!e){pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||'';pane.innerHTML=skManualHTML(SK.name)||'<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
+ if(!e){pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||'';pane.innerHTML='<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
  SK.cards=skCards(e);pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||''; // ski5: icon tile colour follows the student's ammo type
  const form=/^Hoshino \(Armed\)/.test(SK.name)?`<div class="sk-form"><span>Dạng chiến đấu:</span><span class="sk-seg" role="group" aria-label="Dạng Hoshino (Armed)">
   ${['Tank','Dealer'].map(f=>`<button type="button" data-sk-form="${f}" aria-pressed="${SK.form===f}"><span class="tlab">${f}</span></button>`).join('')}</span></div>`:'';
