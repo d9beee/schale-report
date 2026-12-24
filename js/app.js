@@ -6950,17 +6950,17 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const opened=id=>S.all?5:(S.un[id]||0);
  function loadData(){if(window.MOMO)return Promise.resolve(window.MOMO);
   if(!dataP)dataP=new Promise((res,rej)=>{const sc=document.createElement('script');
-   sc.src='data/momocall.js?d=20261225-mom3b';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
+   sc.src='data/momocall.js?d=20261225-mom3e';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
    document.head.appendChild(sc);});
   return dataP;}
  function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;}
- let splashed=false;
+ let splashed=false,rowAnim=true;
  function shell(data){
   const splash=!splashed&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   splashed=true;
   if(splash){const sp=document.createElement('div');sp.className='momo-splash';sp.setAttribute('aria-hidden','true');
-   sp.innerHTML='<img src="Icons/badge/rp-momo-peach.png" alt="">';document.body.appendChild(sp);
-   setTimeout(()=>sp.remove(),1500)}
+   sp.innerHTML='<img src="Icons/badge/rp-momo-peach.png" alt="">';
+   document.getElementById('momo').appendChild(sp);setTimeout(()=>sp.remove(),1500)}
   body.innerHTML=`<div class="momo-win${cur?' chat-open':''}">
    <div class="momo-bar"><img src="Icons/badge/rp-momo-peach.png" alt=""><b>MomoTalk</b>
     <span class="momo-bar-sub">${S.all?'Đã mở hết 105/105 cuộc':'Đã mở '+total()+'/105 cuộc · tin mới lúc 2 giờ sáng'}</span>
@@ -6972,7 +6972,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
      <button type="button" data-tab="unread" class="${tab==='unread'?'on':''}" aria-label="Tin chưa đọc"><img src="Icons/badge/rp-momo-chat.png" alt="">${unreadN()?`<span class="momo-rail-n">${unreadN()}</span>`:''}</button>
     </nav>
     <div class="momo-listpane">
-     <div class="momo-lhead"><b>${tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)'}</b>
+     <div class="momo-lhead"><b id="momoLhead">${tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)'}</b>
       <div class="momo-search"><input id="momoQ" type="search" placeholder="Tìm" aria-label="Tìm học sinh" value="${esc(query)}"></div>
       <select id="momoSort" aria-label="Sắp xếp">
        <option value="recent"${sortBy==='recent'?' selected':''}>Tin mới</option>
@@ -6983,11 +6983,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     <div class="momo-chatpane" id="momoChat"></div>
    </div></div>`;
   document.getElementById('momoAll').onclick=()=>{S.all=S.all?0:1;save();window.__momoSync();shell(data);};
-  body.querySelectorAll('.momo-rail button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shell(data);});
+  body.querySelectorAll('.momo-rail button').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;
+   body.querySelectorAll('.momo-rail button').forEach(x=>x.classList.toggle('on',x===b));
+   document.getElementById('momoLhead').textContent=tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)';
+   renderList(data);});
   const q=document.getElementById('momoQ');
   q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();renderList(data);});
   document.getElementById('momoSort').onchange=e=>{sortBy=e.target.value;renderList(data);};
-  renderList(data);renderChat(data);
+  renderList(data);rowAnim=false;renderChat(data);
  }
  function renderList(data){
   const today=dayKey();
@@ -6996,7 +6999,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   if(sortBy==='name')rows.sort((a,b)=>a.name.localeCompare(b.name));
   else if(sortBy==='opened')rows.sort((a,b)=>b.k-a.k||b.ld.localeCompare(a.ld));
   else rows.sort((a,b)=>b.ld.localeCompare(a.ld));
-  let ri=0;const row=r=>`<button type="button" class="momo-row${r.k===0?' dim':''}${cur&&cur.id===r.id?' sel':''}" data-id="${r.id}" style="animation-delay:${Math.min(ri++,10)*35}ms">
+  let ri=0;const row=r=>`<button type="button" class="momo-row${r.k===0?' dim':''}${cur&&cur.id===r.id?' sel':''}" data-id="${r.id}" style="animation-delay:${rowAnim?Math.min(ri++,10)*35:0}ms${rowAnim?'':';animation:none'}">
     <img loading="lazy" src="${av(r.name)}" alt="">
     <span class="momo-tx"><b>${r.name}${r.ld===today&&r.k>0?' <span class="momo-today">Hôm nay</span>':''}</b>
     <small>${r.ur?'Tin nhắn mới · '+TITLES[r.k-1]:(r.k>0?TITLES[r.k-1]:'Chưa có tin nhắn nào')}</small></span>
@@ -7009,8 +7012,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    +(!rows.length?`<p class="momo-none">${tab==='unread'?'Không còn tin chưa đọc.':'Không tìm thấy học sinh nào.'}</p>`:'');
   body.querySelectorAll('.momo-row').forEach(b=>b.onclick=()=>{
    const stu=data.find(x=>x.id===b.dataset.id);if(!stu)return;
-   if(S.ur[stu.id]){delete S.ur[stu.id];save();window.__momoSync();}
-   cur=stu;shell(data);});
+   if(S.ur[stu.id]){delete S.ur[stu.id];save();window.__momoSync();
+    const rn=document.querySelector('.momo-rail-n');if(rn){const n=unreadN();if(n)rn.textContent=n;else rn.remove();}
+    if(tab==='unread')document.getElementById('momoLhead').textContent='Tin chưa đọc ('+unreadN()+')';}
+   cur=stu;body.querySelector('.momo-win').classList.add('chat-open');renderList(data);renderChat(data);});
  }
  function wave(){const hs=[10,16,22,14,24,18,11,20,15,23,12,17,21,13,19,10,16,22,14,18];
   return hs.map((h,j)=>`<i style="height:${h}px;animation-delay:${j*45}ms"></i>`).join('');}
@@ -7023,7 +7028,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    <img src="${av(stu.name)}" alt=""><b>${stu.name}</b><small>đã mở ${k}/5</small></div>
    <div id="momoMsgs"><div class="momo-msg"><img src="${av(stu.name)}" alt="">
     <div><div class="momo-nm">${stu.name}</div><div class="momo-typing"><i></i><i></i><i></i></div></div></div></div>`;
-  document.getElementById('momoBack').onclick=()=>{cur=null;shell(data);};
+  document.getElementById('momoBack').onclick=()=>{cur=null;body.querySelector('.momo-win').classList.remove('chat-open');renderList(data);renderChat(data);};
   clearTimeout(typeT);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   typeT=setTimeout(()=>{
