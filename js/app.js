@@ -6878,11 +6878,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
  const mbx=document.getElementById('mbx');
  if(mbx&&!document.getElementById('nwCluster')){const c=document.createElement('span');c.id='nwCluster';c.className='nw-cluster';
-  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: Changelog và lộ trình người mới" title="Changelog · Người mới bắt đầu từ đâu">›</button><span class="nw-more" hidden><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><a class="rpn nw-ic" href="#s-new" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></a></span>`;
+  c.innerHTML=`<button type="button" class="nw-arrow" aria-expanded="false" aria-label="Mở thêm: MomoCall, Changelog và lộ trình người mới" title="MomoCall · Changelog · Người mới bắt đầu từ đâu">›<span class="nw-adot"></span></button><span class="nw-more" hidden><a class="rpn nw-ic" href="#s-momo" data-act="momo" aria-label="MomoCall: tin nhắn thoại học sinh" title="MomoCall"><img src="Icons/badge/rp-momocall.png" alt="" draggable="false"><span class="nw-rdot"></span><span class="nw-lab">MomoCall</span></a><button type="button" class="rpn nw-ic" data-act="clog" aria-label="Xem changelog" title="Changelog"><img src="Icons/badge/rp-notice.png" alt="" draggable="false"><span class="nw-lab">Changelog</span></button><a class="rpn nw-ic" href="#s-new" data-act="new" aria-label="Người mới bắt đầu từ đâu" title="Người mới bắt đầu từ đâu"><img src="Icons/badge/rp-book.png" alt="" draggable="false"><span class="nw-lab">Người mới</span></a></span>`;
   const mb=mbx.querySelector('.mbx-b');if(mb&&!mb.querySelector('.nw-lab')){const l=document.createElement('span');l.className='nw-lab';l.textContent='Góp ý';mb.appendChild(l);}
   mbx.appendChild(c);
   const arrow=c.querySelector('.nw-arrow'),more=c.querySelector('.nw-more');
-  const setOpen=o=>{more.hidden=!o;mbx.classList.toggle('nw-open',o);arrow.setAttribute('aria-expanded',String(o));arrow.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);};
+  const setOpen=o=>{more.hidden=!o;mbx.classList.toggle('nw-open',o);arrow.setAttribute('aria-expanded',String(o));arrow.firstChild.textContent=o?'‹':'›';LS.set('ba_corner_open',o?1:0);window.__momoSync&&window.__momoSync();};
   setOpen(LS.get('ba_corner_open',0)===1);
   // new9 (12/12/2026): all 15 steps done = hide the roadmap icon from the corner cluster
   // (secondary entry: #s-new hash still opens it; unticking any step brings the icon back)
@@ -6890,7 +6890,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   window.__nwSync=()=>{const dn=LS.get('ba_new_done',{});let all=true;
    NW.forEach((d,si)=>d.steps.forEach((_,i)=>{if(!dn[si+'-'+i])all=false;}));
    if(book)book.style.display=all?'none':'';
-   arrow.setAttribute('aria-label',all?'Mở thêm: Changelog':'Mở thêm: Changelog và lộ trình người mới');};
+   arrow.setAttribute('aria-label',all?'Mở thêm: MomoCall và Changelog':'Mở thêm: MomoCall, Changelog và lộ trình người mới');};
   window.__nwSync();
   arrow.addEventListener('click',e=>{e.stopPropagation();setOpen(more.hidden);});
   
@@ -6900,6 +6900,136 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    window.__clogAnchor=e.currentTarget;
    const spk=document.querySelector('#lobbyCast .rpn');if(spk)spk.click();});}
 }
+
+/* ===== mom1 (24/12/2026): MomoCall - daily voicemail unlock, Messenger-style list + chat.
+   One student messages per day (02:00 VN reset = 04:00 JST), unlocking her next voicemail
+   (normal 1-2, then bond 1-3). State in ba_momo; subtitles VI only (data/momocall.js,
+   lazy-loaded); audio streams from Joe's CDN. Cluster icon rings while unread; a collapsed
+   cluster shows the alert on its arrow instead of auto-expanding (owner decision). */
+(function(){
+ const IDS=[['tsurugi','Tsurugi'],['hifumi','Hifumi'],['aru','Aru'],['iori','Iori'],['hina','Hina'],
+  ['shiroko','Shiroko'],['hoshino','Hoshino'],['karin','Karin'],['neru','Neru'],['hasumi','Hasumi'],
+  ['kayoko','Kayoko'],['mutsuki','Mutsuki'],['ayane','Ayane'],['serika','Serika'],['nonomi','Nonomi'],
+  ['akane','Akane'],['yuuka','Yuuka'],['suzumi','Suzumi'],['chinatsu','Chinatsu'],['haruka','Haruka'],['asuna','Asuna']];
+ const TITLES=['MomoCall 1','MomoCall 2','MomoCall gắn kết 1','MomoCall gắn kết 2','MomoCall gắn kết 3'];
+ const CDN='https://ba.cdn.nimblebun.works/v2/audio/voice/jp/';
+ const body=document.getElementById('momoBody');if(!body)return;
+ let S=LS.get('ba_momo',null);
+ if(!S||typeof S!=='object')S={d:'',last:'',un:{},ur:{},ld:{},all:0};
+ S.un=S.un||{};S.ur=S.ur||{};S.ld=S.ld||{};
+ const save=()=>LS.set('ba_momo',S);
+ const dayKey=()=>{const t=new Date(Date.now()+7*3600e3-2*3600e3);return t.toISOString().slice(0,10);};
+ const total=()=>IDS.reduce((s,x)=>s+(S.un[x[0]]||0),0);
+ function ensureToday(){const today=dayKey();if(S.d===today)return;
+  let pool=IDS.filter(x=>(S.un[x[0]]||0)<5);
+  const owned=pool.filter(x=>{try{return rget(x[1]).o===1;}catch(e){return false;}});
+  if(owned.length)pool=owned;
+  if(pool.length>1)pool=pool.filter(x=>x[0]!==S.last);
+  S.d=today;
+  if(pool.length){const pick=pool[Math.floor(Math.random()*pool.length)][0];
+   S.un[pick]=(S.un[pick]||0)+1;S.ur[pick]=1;S.ld[pick]=today;S.last=pick;}
+  save();}
+ ensureToday();
+ const anyUnread=()=>!S.all&&IDS.some(x=>S.ur[x[0]]);
+ window.__momoSync=()=>{const ic=document.querySelector('#nwCluster [data-act="momo"]'),
+   ar=document.querySelector('#nwCluster .nw-arrow'),more=document.querySelector('#nwCluster .nw-more');
+  if(ic)ic.classList.toggle('momo-ring',anyUnread());
+  if(ar)ar.classList.toggle('momo-alert',anyUnread()&&more&&more.hidden);};
+ /* ---- screen ---- */
+ let dataP=null,cur=null,query='',audio=null,playing=-1,partIdx=0,typeT=null;
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const av=n=>'Avatar_Collection/'+n+'.webp';
+ const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+ function loadData(){if(window.MOMO)return Promise.resolve(window.MOMO);
+  if(!dataP)dataP=new Promise((res,rej)=>{const sc=document.createElement('script');
+   sc.src='data/momocall.js?d=20261224-mom1';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
+   document.head.appendChild(sc);});
+  return dataP;}
+ function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;}
+ function renderList(data){
+  stopAudio();cur=null;
+  const today=dayKey(),lastStu=IDS.find(x=>x[0]===S.last);
+  const rows=IDS.map(x=>({id:x[0],name:x[1],k:S.all?5:(S.un[x[0]]||0),ld:S.ld[x[0]]||'',ur:!!S.ur[x[0]]&&!S.all}))
+   .filter(r=>r.name.toLowerCase().includes(query))
+   .sort((a,b)=>b.ld.localeCompare(a.ld));
+  body.innerHTML=
+   (lastStu&&S.ld[S.last]===today&&!S.all?`<div class="momo-banner"><img src="${av(lastStu[1])}" alt=""><div><b>Hôm nay ${lastStu[1]} nhắn cho Sensei!</b><small>Đã mở ${TITLES[(S.un[S.last]||1)-1]} của ${lastStu[1]}</small></div></div>`:'')
+   +`<div class="momo-ctl"><p class="momo-prog">${S.all?'Chế độ tra cứu: đã mở hết 105/105 cuộc.':'Đã mở '+total()+'/105 cuộc · tin mới lúc 2 giờ sáng'}</p>
+     <button type="button" class="momo-all" id="momoAll">${S.all?'Về chế độ mở dần':'Mở hết để tra cứu'}</button></div>
+     <div class="momo-search"><img src="Icons/badge/rp-search.png" alt=""><input id="momoQ" type="search" placeholder="Tìm học sinh" aria-label="Tìm học sinh" value="${esc(query)}"></div>
+     <div class="momo-list">${rows.length?rows.map(r=>`
+      <button type="button" class="momo-row${r.k===0?' dim':''}${r.ur?' unread':''}" data-id="${r.id}">
+       <span class="momo-av"><img loading="lazy" src="${av(r.name)}" alt="">${r.ur?'<span class="momo-dot"></span>':''}</span>
+       <span class="momo-tx"><b>${r.name}</b><small>${r.ur?'Tin nhắn mới · '+TITLES[r.k-1]:(r.k>0?TITLES[r.k-1]+' · đã mở '+r.k+'/5':'Chưa có tin nhắn nào')}</small></span>
+       <span class="momo-meta"><small>${r.ld===today?'Hôm nay':(r.ld?r.ld.slice(8,10)+'/'+r.ld.slice(5,7):'')}</small><span class="momo-cnt">${r.k}/5</span></span>
+      </button>`).join(''):'<p class="momo-none">Không tìm thấy học sinh nào.</p>'}</div>`;
+  document.getElementById('momoAll').onclick=()=>{S.all=S.all?0:1;save();window.__momoSync();renderList(data);};
+  const q=document.getElementById('momoQ');
+  q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();
+   const pos=q.selectionStart;renderList(data);
+   const q2=document.getElementById('momoQ');q2.focus();q2.setSelectionRange(pos,pos);});
+  body.querySelectorAll('.momo-row').forEach(b=>b.onclick=()=>{
+   const stu=data.find(x=>x.id===b.dataset.id);if(!stu)return;
+   if(S.ur[stu.id]){delete S.ur[stu.id];save();window.__momoSync();}
+   renderChat(data,stu);});
+ }
+ function wave(){const hs=[10,16,22,14,24,18,11,20,15,23,12,17,21,13,19,10,16,22,14,18];
+  return hs.map((h,j)=>`<i style="height:${h}px;animation-delay:${j*45}ms"></i>`).join('');}
+ function renderChat(data,stu){
+  stopAudio();cur=stu;
+  const k=S.all?5:(S.un[stu.id]||0);
+  body.innerHTML=`<div class="momo-chat">
+   <button type="button" class="momo-back" id="momoBack">‹ Danh sách học sinh</button>
+   <div class="momo-head"><img src="${av(stu.name)}" alt=""><div><b>${stu.name}</b><small>MomoTalk · đã mở ${k}/5 cuộc</small></div></div>
+   <div id="momoMsgs"><div class="momo-msg"><img src="${av(stu.name)}" alt=""><div class="momo-typing"><i></i><i></i><i></i></div></div></div></div>`;
+  document.getElementById('momoBack').onclick=()=>renderList(data);
+  clearTimeout(typeT);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  typeT=setTimeout(()=>{
+   const box=document.getElementById('momoMsgs');if(!box||cur!==stu)return;
+   if(k===0){box.innerHTML=`<div class="momo-msg"><img src="${av(stu.name)}" alt=""><div class="momo-bub grey">Chưa có tin nhắn nào. Chờ ${stu.name} nhắn cho Sensei nhé.</div></div>`;return;}
+   box.innerHTML=stu.calls.map((parts,i)=>{
+    if(i>=k)return `<div class="momo-msg" style="animation-delay:${i*110}ms"><img src="${av(stu.name)}" alt=""><div class="momo-bub grey">${TITLES[i]} · chưa mở</div></div>`;
+    const dur=parts.reduce((s,p)=>s+p[1],0);
+    return `<div class="momo-msg" style="animation-delay:${i*110}ms"><img src="${av(stu.name)}" alt="">
+     <div class="momo-bub"><div class="momo-vt">
+      <button type="button" class="momo-play" data-i="${i}" aria-label="Nghe ${TITLES[i]} của ${stu.name}">▶</button>
+      <div class="momo-wave" id="momoWave${i}">${wave()}</div><small>${fmt(dur)}</small></div>
+      <div class="momo-pbar"><i id="momoFill${i}"></i></div>
+      <small class="momo-ct">${TITLES[i]}</small><div id="momoCap${i}"></div></div></div>`;}).join('');
+   box.querySelectorAll('.momo-play').forEach(b=>b.onclick=()=>toggle(stu,+b.dataset.i));
+  },reduced?0:950);
+ }
+ function syncPlayUI(){body.querySelectorAll('.momo-play').forEach(b=>{const i=+b.dataset.i;
+  b.textContent=playing===i?'❚❚':'▶';
+  const w=document.getElementById('momoWave'+i);if(w)w.classList.toggle('playing',playing===i);});}
+ function toggle(stu,i){if(playing===i){stopAudio();syncPlayUI();return;}
+  stopAudio();playing=i;partIdx=0;syncPlayUI();playPart(stu,i);}
+ function playPart(stu,i){
+  const parts=stu.calls[i],part=parts[partIdx];
+  const cap=document.getElementById('momoCap'+i);
+  if(cap)cap.innerHTML=`<div class="momo-cap">${esc(part[2])}</div>`;
+  audio=new Audio(CDN+stu.id+'/'+part[0]+'.ogg');
+  const tot=parts.reduce((s,p)=>s+p[1],0),before=parts.slice(0,partIdx).reduce((s,p)=>s+p[1],0);
+  audio.ontimeupdate=()=>{const f=document.getElementById('momoFill'+i);
+   if(f&&audio)f.style.width=Math.min(100,(before+audio.currentTime)/tot*100)+'%';};
+  audio.onended=()=>{partIdx++;
+   if(partIdx<parts.length&&playing===i)playPart(stu,i);
+   else{const f=document.getElementById('momoFill'+i);if(f)f.style.width='100%';stopAudio();syncPlayUI();}};
+  audio.onerror=()=>{if(cap)cap.innerHTML='<div class="momo-cap">Không tải được file thoại, Sensei kiểm tra mạng rồi bấm phát lại nhé.</div>';
+   stopAudio();syncPlayUI();};
+  const p=audio.play();if(p&&p.catch)p.catch(()=>{stopAudio();syncPlayUI();});
+ }
+ let booted=false;
+ function enter(){ensureToday();window.__momoSync();
+  if(location.hash!=='#s-momo'){stopAudio();return;}
+  loadData().then(data=>{if(location.hash==='#s-momo'&&!cur)renderList(data);})
+   .catch(()=>{body.innerHTML='<p class="momo-none">Không tải được dữ liệu MomoCall, Sensei tải lại trang giúp mình nhé.</p>';});
+  booted=true;}
+ addEventListener('hashchange',enter);
+ if(location.hash==='#s-momo')enter();
+ window.__momoSync();
+})();
 
 /* ===== mot1: desktop motion (19/12/2026) =====
    Pane content in by direction, pill pop, PvP expand height. 240ms tempo
