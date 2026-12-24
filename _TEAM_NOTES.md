@@ -1,3 +1,53 @@
+## 24/12/2026 · hier1 (Muse): phân tầng thị giác phương án A — mẫu Kế hoạch Đầu tư
+
+- Sensei chốt thiết kế lại phân tầng thị giác toàn web vì frame trong frame
+  dễ lẫn; chọn phương án A "Phẳng" từ mockup 2 phương án, làm mẫu màn
+  Kế hoạch Đầu tư trước, đạt mới nhân rộng.
+- Hệ tầng: panel là frame duy nhất; trong panel vùng chức năng phân bằng
+  khoảng trống + nhãn vùng nhỏ, không đóng frame nữa. Hai trục điều khiển
+  tách nhãn "Loại đầu tư" / "Lọc theo": loại đầu tư giữ thanh đoạn vách
+  ngăn nghiêng -12° (mép ngoài thẳng bo góc, khối chọn khớp đa giác),
+  bộ lọc thành chip pill rời chọn nền sky-soft nên màn chỉ còn một khối
+  navy đang chọn.
+- Câu tóm tắt bỏ thanh xám, thành chữ trần vạch nhấn trái; hàng học sinh
+  bỏ frame, chỉ đường phân cách; "Cần 5★ trước" màu cảnh báo riêng khỏi
+  cột chi phí; dấu ✓ đĩa xanh; ô Eligma bỏ pill xám, nhãn trên + số lớn
+  gạch chân; "Xem thêm" bỏ frame kính, thành dòng chữ phụ.
+- Điện thoại: hai vùng xếp dọc, chip lọc 3+2 giãn đầy, hết khoảng trống
+  .inv-tabs/.inv-chips 430/520px tồn từ uifix2. Bẫy: rule tab2 :is() mang
+  specificity #apop nên gỡ clip/gap/pseudo vách ngăn của chip phải khai
+  tường minh first/last/sibling + !important.
+- Luật mới này ghi ở đây vì DESIGN.md chỉ đọc từ 23/12/2026; chữ DESIGN
+  §4 còn ghi vách thẳng đứng là cũ, luật Sensei/code uifix3 vách nghiêng
+  thắng. Nền 1285c9b (tag4). Cache d=20261224-hier1, đóng lại hier1b bo góc, hier1c màu, hier1d quét F.
+- Checklist bo góc Sensei bổ sung 24/12/2026, áp làm cổng nghiệm thu:
+  kiểm kê radius màn hier1: khung kính block 22 máy tính/20 điện thoại
+  (token shell), popup 22, 14 thẻ cũ trong Xem thêm, 10 thanh tab,
+  999 chip/tag/nút, 50% avatar/icon tròn, 8 focus ô Eligma, 0 hàng
+  divider/dòng Xem thêm. Thẻ trắng .inv trong khung kính là frame lồng
+  frame và lệch đồng tâm điện thoại (khe 15, bo 14 thay vì ~5) nên gỡ
+  hẳn nền/viền/bóng/bo của .inv, khung kính là panel duy nhất; dialog
+  14→22, container chip 10→0. Nội dung cách mép khung 29 máy tính/
+  17 điện thoại, thanh tab 10px không sát góc khung. Chưa push.
+- Bổ sung bo góc Design Motion 24/12/2026: viền tính vào khoảng hở
+  r=R-b-p (chip pill viền 1,5px không khung cha bo góc), không ảnh
+  nào chạm mép panel/thẻ trong màn, khối chọn tab lùi 0 khớp đa giác
+  rãnh bo 10px hai đầu.
+- Checklist quét F Sensei bổ sung 24/12/2026, cùng cổng hier1: câu tóm
+  tắt kết luận dời lên ngay dưới tiêu đề, trước điều khiển; mở đầu bằng
+  từ khóa lọc + số em, kết luận "Nâng được N bước với X Eligma" lặp số
+  Eligma góc phải trong hai dòng đầu; cột chi phí căn phải giữ nguyên
+  làm trục quét dọc; hàng mở đầu bằng tên học sinh. Khối chữ Xem thêm
+  đã có tiêu đề phụ từng thẻ.
+- Checklist màu trung tính Sensei bổ sung 24/12/2026, cùng cổng hier1:
+  không hex lẻ mới (warn lấy #9a5a00/#ffd38a sẵn có, đĩa ✓ token
+  --ok-ink, nền tab chưa chọn #eef4fb sẵn có), chữ chip chọn tối bỏ
+  trắng thuần về --ink #e7e9fb, divider alpha theo mực theme
+  rgba(21,48,77,.16) sáng / rgba(231,233,251,.18) tối. Tương phản chữ
+  phụ đo trên nền thật: sáng 7,79:1 trên kính, 8,04:1 trên nền tab,
+  warn 4,79:1; tối 11,23:1 trên kính, 12,28:1 trên nền tab, 12,41:1
+  chip chọn. Thang neutral toàn web để gói riêng sau hier1.
+
 ## 24/12/2026 · tag4 (Muse): tooltip tag căn theo mép thẻ Banner
 
 - Kiểm duyệt đính chính tag3: tooltip điện thoại căn theo viewport

@@ -6610,10 +6610,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const sec=document.createElement('section');sec.className='block';sec.id='invest';
  sec.innerHTML=`<div class="card inv">
   <div class="inv-hd"><div><div class="inv-k">Schale · Phòng Tài chính</div><h2>Kế hoạch Đầu tư</h2></div>
-   <label class="inv-eli">Eligma<input type="number" min="0" step="1" inputmode="numeric" aria-label="Eligma đang có"></label></div>
-  <div class="inv-bar"><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span class="tlab">${l}</span></button>`).join('')}</div>
-   <div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}><span class="tlab">${l}</span></button>`).join('')}</div></div>
-  <p class="inv-note"></p><div class="inv-list"></div><p class="inv-done"></p></div>
+   <label class="inv-eli"><span>Eligma đang có</span><input type="number" min="0" step="1" inputmode="numeric" aria-label="Eligma đang có"></label></div>
+  <p class="inv-note"></p>
+  <div class="inv-bar"><div class="inv-zone"><div class="inv-zlab">Loại đầu tư</div><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span class="tlab">${l}</span></button>`).join('')}</div></div>
+   <div class="inv-zone"><div class="inv-zlab">Lọc theo</div><div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}><span class="tlab">${l}</span></button>`).join('')}</div></div></div>
+  <div class="inv-list"></div><p class="inv-done"></p></div>
  <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Eligma</summary></details>`;
  host.parentNode.insertBefore(sec,host);
  const more=sec.querySelector('.inv-more');more.append(host);{const st=document.getElementById('steps');if(st)more.append(st);}
@@ -6638,12 +6639,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const bud=Math.max(0,Math.round(+eli.value||0));let left=bud,ok=0;
   todo.forEach(p=>{p.fit=false;if(tab==='ue'&&!p.x.ue.s5&&left>=p.x.ue.g){p.fit=true;left-=p.x.ue.g;ok++;}});
   const lab=CHIPS.find(c=>c[0]===flt)[1];let tail='';
-  if(tab==='ue')tail=`Với <b>${fmt(bud)} Eligma</b>, nâng được <b>${ok}</b> bước (dấu ✓)${ok?`, dư khoảng ${fmt(left)}`:''}.`;
+  if(tab==='ue')tail=`Nâng được <b>${ok}</b> bước với <b>${fmt(bud)} Eligma</b> (dấu ✓)${ok?`, dư khoảng ${fmt(left)}`:''}.`;
   else if(tab==='sk'){const sn=todo.reduce((a,p)=>a+p.x.sk.filter(s=>s.sn).length,0);tail=`<b>${todo.length}</b> em còn thiếu skill${sn?` · cần <b>${sn}</b> Secret Note`:''}.`;}
   else{const ne=todo.reduce((a,p)=>a+p.x.gr.filter(g=>!g.c).length,0);tail=`<b>${todo.length}</b> em còn thiếu gear${ne?` · <b>${ne}</b> ô chưa nhập bậc (<a href="#roster">nhập ở Roster</a>)`:''}.`;}
-  $('.inv-note').innerHTML=`Đang lọc <b>${lab}</b> (${L.length} em) · ${tail} Bấm từng em để xem chi tiết.`;
+  $('.inv-note').innerHTML=`<b>${lab}</b> · ${L.length} em. ${tail} Bấm từng em để xem chi tiết.`;
   $('.inv-list').innerHTML=todo.length?todo.map(p=>{const x=p.x;let sub,v;
-   if(tab==='ue'){sub=ueTxt(x);v=x.ue.s5?`<b>Cần 5★ trước</b><small>rồi ${fmt(x.ue.e)} Eleph</small>`:`<b>${fmt(x.ue.e)} Eleph${p.fit?' <i class="ok">✓</i>':''}</b><small>~${fmt(x.ue.g)} Eligma</small>`;}
+   if(tab==='ue'){sub=ueTxt(x);v=x.ue.s5?`<b class="inv-pre">Cần 5★ trước</b><small>rồi ${fmt(x.ue.e)} Eleph</small>`:`<b>${fmt(x.ue.e)} Eleph${p.fit?' <i class="ok">✓</i>':''}</b><small>~${fmt(x.ue.g)} Eligma</small>`;}
    else if(tab==='sk'){const st=x.sk.reduce((a,s)=>a+s.t-s.c,0),sn=x.sk.filter(s=>s.sn).length;sub=skTxt(x);v=`<b>+${st} bậc</b><small>${sn?sn+' Secret Note':'sách thường'}</small>`;}
    else{const ne=x.gr.filter(g=>!g.c).length;sub=grTxt(x);v=`<b>${x.gr.length} ô</b><small>${ne?ne+' ô chưa nhập':'tới T'+Math.max(...x.gr.map(g=>g.t))}</small>`;}
    return `<button type="button" class="inv-r" data-i="${POOL.indexOf(p)}">${avImg(p.n,'av-s')}<span class="inv-l"><b>${p.n}</b><small>Tier ${TNM[p.t]||'–'}${rtag(p.n)?' · '+rtag(p.n):''} · ${sub}</small></span><span class="inv-v">${v}</span></button>`;}).join('')

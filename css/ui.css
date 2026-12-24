@@ -3732,3 +3732,88 @@ html[data-theme=dark] .btag::after{background:#f4f6ff;color:var(--navy)}
 .bnote-ls{margin:6px 0 2px;padding-left:20px;color:var(--ink);font-size:var(--fs-md);line-height:1.6}
 .bnote-ls li{margin:7px 0}
 @media(max-width:900px){.binfo img{width:32px;height:32px;padding:7px}.btag{min-height:32px}}
+
+/* ===== hier1 (24/12/2026, Sensei picked mockup option A "flat"): visual
+   hierarchy sample on Ke hoach Dau tu. ONE frame only: the panel card.
+   Inside it, zones are separated by space + small zone labels, never by
+   another frame. The two control axes are labelled zones: plan type keeps
+   the group-B slanted-divider bar (outer ends straight, internal dividers
+   -12deg, chosen block = segment polygon); the filter becomes loose pills
+   so only ONE navy chosen block exists on the screen. Summary is plain
+   text with an accent bar, student rows are divider lines, "Xem them" is
+   a plain text row. Radius stays 22 panel / 14 card / pill tag. */
+#invest .inv{padding:var(--s5)}
+#invest .inv-hd{border-bottom:0;padding-bottom:0;align-items:flex-end}
+#invest .inv-eli{flex-direction:column;align-items:flex-end;gap:2px;padding:0;background:none;border-radius:0}
+#invest .inv-eli span{font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-on-glass)}
+#invest .inv-eli input{width:118px;padding:0 0 3px;border-bottom:3px solid var(--sky);font-size:1.375rem;line-height:1.15}
+#invest .inv-bar{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--s5);align-items:start;margin:var(--s5) 0 0}
+#invest .inv-zone{min-width:0}
+#invest .inv-zlab{font-size:var(--fs-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-on-glass);margin-bottom:var(--s2)}
+#invest .inv-tabs{width:100%}
+#invest .inv-tabs>button{background:#eef4fb!important}
+#invest .inv-tabs>button.on{background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
+#invest .inv-chips{display:flex;flex-wrap:wrap;gap:var(--s2);overflow:visible;clip-path:none!important;filter:none;background:transparent!important}
+#invest .inv-chips>button{flex:1 1 auto;height:44px;min-height:44px!important;margin-left:0!important;padding:0 16px!important;
+ border:1.5px solid rgba(21,48,77,.24)!important;border-radius:var(--r-pill)!important;background:transparent!important;
+ color:var(--muted-on-glass)!important;clip-path:none!important}
+#invest .inv-chips>button.on{background:var(--sky-soft)!important;border-color:var(--sky)!important;color:var(--ink)!important;
+ box-shadow:inset 0 0 0 1px var(--sky)!important}
+#invest .inv-note{margin:var(--s5) 0 var(--s3);padding:2px 0 2px 14px;border-left:4px solid var(--sky);
+ border-radius:0;background:none;font-size:var(--fs-md)}
+#invest .inv-list{gap:0;padding-right:0}
+#invest .inv-r{padding:12px 6px;border:0;border-top:1px solid rgba(21,48,77,.16);border-radius:0;background:transparent}
+#invest .inv-r:last-child{border-bottom:1px solid rgba(21,48,77,.16)}
+#invest .inv-r:hover{background:color-mix(in srgb,currentColor 4%,transparent)}
+#invest .inv-r:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+#invest .inv-r .av-s{width:44px;height:44px}
+#invest .inv-l b{font-size:var(--fs-lg)}
+#invest .inv-v .inv-pre{color:#9a5a00}
+#invest .inv-v .ok{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-left:5px;
+ border-radius:50%;background:var(--ok-ink);color:#fff;font-size:12px;font-weight:900;vertical-align:-3px}
+#invest .inv-done{margin-top:var(--s4);font-size:var(--fs-sm)}
+#invest .inv-more{margin-top:var(--s2)}
+#invest .inv-more>summary{padding:12px 6px;border-top:1px solid rgba(21,48,77,.16);border-radius:0;background:none;color:var(--sky-ink)}
+html[data-theme=dark] #invest .inv-tabs>button{background:#23263f!important}
+html[data-theme=dark] #invest .inv-tabs>button.on{background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important}
+html[data-theme=dark] #invest .inv-chips>button{border-color:rgba(231,233,251,.3)!important;color:var(--muted-on-glass)!important}
+html[data-theme=dark] #invest .inv-chips>button.on{background:var(--sky-soft)!important;border-color:var(--sky)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--sky)!important}
+html[data-theme=dark] #invest .inv-v .inv-pre{color:#ffd38a}
+@media (max-width:900px){
+ #invest .inv{padding:var(--s4)}
+ #invest .inv-bar{grid-template-columns:1fr;gap:var(--s4)}
+ #invest .inv-chips>button{flex:1 1 30%;padding:0 6px!important}
+ #invest .inv-r{padding:11px 4px}
+ #invest .inv-r .av-s{width:40px;height:40px}
+ #invest .inv-eli input{width:104px;font-size:1.25rem}}
+/* hier1 fix: tab2 :is() carries #apop specificity, so chip un-clipping must
+   name first/last/sibling states explicitly to win over the segment polygons. */
+#invest .inv-chips>button:first-of-type,#invest .inv-chips>button:last-of-type,
+#invest .inv-chips>button+button{clip-path:none!important;margin-left:0!important;padding:0 16px!important}
+#invest .inv-chips>button{height:40px;min-height:40px!important}
+@media (max-width:900px){
+ #invest .inv-chips>button{height:44px;min-height:44px!important}
+ #invest .inv-chips>button:first-of-type,#invest .inv-chips>button:last-of-type,
+ #invest .inv-chips>button+button{padding:0 6px!important}}
+#invest .inv-chips{gap:var(--s2)!important;filter:none!important}
+#invest .inv-chips>button::before{content:none!important}
+/* hier1 corner checklist (Sensei, 24/12/2026): panel/popup 22, card 14,
+   tab bar 10, pill only buttons/chips/tags, circle only avatar/icon.
+   Panel padding 24 desktop / 16 phone; no framed element sits in the
+   panel corner arc, so inner 10px bars stay independent (concentric rule
+   applies only to an element hugging the outer corner). */
+#invest .inv{border-radius:0!important;background:transparent;border:0;box-shadow:none;padding:6px;margin-bottom:0}
+#invest .inv-chips{border-radius:0!important}
+#invest .inv-eli input:focus{border-radius:8px}
+.inv-dlg{border-radius:22px}
+
+@media (max-width:900px){#invest .inv{padding:2px}}
+
+html[data-theme=dark] #invest .inv-r{border-top-color:rgba(231,233,251,.18)}
+html[data-theme=dark] #invest .inv-r:last-child{border-bottom-color:rgba(231,233,251,.18)}
+html[data-theme=dark] #invest .inv-more>summary{border-top-color:rgba(231,233,251,.18)}
+
+/* hier1 F-scan checklist (Sensei, 24/12/2026): conclusion summary sits
+   right under the title, before the controls; first words are keywords. */
+#invest .inv-note{margin:var(--s4) 0 0}
+#invest .inv-bar{margin-top:var(--s4)}
