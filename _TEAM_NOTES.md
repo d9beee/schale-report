@@ -1,3 +1,272 @@
+## 24/12/2026 · tag4 (Muse): tooltip tag căn theo mép thẻ Banner
+
+- Kiểm duyệt đính chính tag3: tooltip điện thoại căn theo viewport
+  (Android x100-400, WebKit x118-418) nhưng thẻ Banner `overflow:hidden`
+  kết thúc x385/403 nên nền tooltip bị cắt mép phải, chữ sát mép cắt.
+- `place()` trong `renderBan` nay căn theo thẻ `#bcard`: rộng tooltip
+  `min(300px, thẻ-24px, viewport-24px)` qua `--tipw`, mép trái kẹp trong
+  [thẻ.left+12, thẻ.right-12-rộng] qua `--tipx`; đệm 12px hai mép thẻ,
+  chữ không sát nền. Hover máy tính giữ nguyên hành vi.
+- Nền gói tag3 trên main 6dc8a8d (im2). Cache d=20261224-tag4. Chưa push.
+
+## 24/12/2026 · tag3 (Muse): icon info desktop bằng tag + chữ tag mực tối
+
+- Kiểm duyệt tag2: desktop đĩa icon info 26px, tag cao 29,19px lệch 3,19px.
+  Nâng đĩa icon desktop lên 29,19px, tâm trùng tag, nút vùng chạm 44x44
+  giữ nguyên; điện thoại giữ 32=32.
+- Sensei chỉ tag Mới vàng / Thường trực xanh nhạt chữ trắng chói (theme tối
+  --ink trắng trên nền sáng): chữ mọi tag đổi mực tối cố định #15304d,
+  giữ màu nền phân loại. Tương phản 5,66–9,72:1 cả 7 màu.
+- Nền gói tag2 trên main 6dc8a8d (im2). Cache d=20261224-tag3. Chưa push.
+
+## 24/12/2026 · tag2 (Muse): icon info cân tag + tooltip không cắt mép
+
+- Sensei chỉ ảnh điện thoại: icon info to hơn tag, tooltip cắt ngang mép phải.
+- Đĩa icon info thu bằng chiều cao tag (26px máy tính, 32px điện thoại),
+  nút giữ vùng chạm 44x44 trong suốt. Tooltip rộng tối đa min(300px,
+  100vw-24px), JS đặt --tipx kéo vào trong viewport chừa đệm 12px hai mép
+  khi hover/focus/chạm mọi tag.
+- Lưới tuần Banner điện thoại: bỏ filler trống, hàng cuối thiếu ô giãn ô
+  thật lấp đầy chiều ngang (13-04 một mình rộng bằng container), vách xiên
+  và góc bo giữ, desktop một hàng không đổi.
+- Nền gói tag1 trên main 6dc8a8d (im2). Cache d=20261224-tag2. Chưa push.
+
+## 24/12/2026 · tag1 (Muse): tag loại đợt banner + ghi chú vào icon info
+
+- Sensei chốt: ghi chú dài đầu đợt banner trộn nhiều thông tin khác nhau
+  không đặt cùng một hàng trên trang, đưa vào icon info; cạnh ngày giờ gắn
+  tag phân loại đợt, rê chuột/chạm hiện giải thích.
+- Trường `type` viết tay cho mọi cửa sổ `BAN` trong `js/app.js`, tối đa hai
+  tag cạnh ngày giờ: Mới, Rerun, Limited, Fest, Recollection, Encore,
+  Thường trực (`BTAG` kèm câu giải thích tooltip; máy tính hover/focus,
+  điện thoại chạm bật/tắt). Đợt hỗn hợp hai tag (22/12 Rerun+Limited,
+  23/03 Mới+Limited, 06/04 Mới+Thường trực); Recollection 13/04 một tag.
+  Không dùng Non-Limit/Pickup làm tag vì trùng nghĩa; Archive/Dash là banner
+  riêng không gắn lịch đợt. Dữ liệu Joe chỉ có cờ Limited/Fest từng em,
+  không có cờ loại đợt/rerun nên cửa sổ mới phải ghi `type` tay.
+- `note` đầu đợt đổi thành mảng từng ý; icon info thật `rp-info.png` cạnh
+  tag mở popup mỗi ý một dòng (cơ chế/Charge/ưu tiên/Pyroxene/đánh đổi/
+  chưa khẳng định), bỏ khối chữ dài `.bnote` khỏi thẻ.
+- Nền main `6dc8a8d` (im2 đã push). Cache `d=20261224-tag1`, đuôi `v=` nối
+  `-tag1`. Không kèm DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc). Nghiệm thu
+  Playwright desktop 1440/Android 412/WebKit 430 sáng tối: hover/chạm tag
+  tooltip hiện, mở info 6 dòng, tràn ngang 0. Chưa kiểm iPhone Safari thật,
+  `npm run check` (clone thiếu node_modules).
+
+<!-- Bổ sung 24/12/2026: năm mục dưới đây (im2, zon1-zon3, im1, word1) bị sót khỏi
+     _TEAM_NOTES.md trên repo dù code đã vào main (tag4 chứa code zon3 + im2).
+     Khôi phục nguyên văn từ zip từng gói để gói sau không mất dấu.
+     KHÔNG chép lại các zip cũ đó: chép đè sẽ lùi index/js/css về nền cũ. -->
+
+## 24/12/2026 · im2 (Muse): Ikumi/Mami đủ dữ liệu SchaleDB + đánh giá Recollection
+
+- SchaleDB đã có Ikumi (Id 10156) và Mami (Id 20065): thêm bản dịch kỹ năng
+  hai em vào `tools/skill-desc-vi.json`, sinh lại `data/skills.js` bằng
+  `tools/gen_skills.py` (287 khóa, 100% mô tả tiếng Việt; sinh lại cũng kéo
+  theo bond gear mới Kirino/Shigure/Mashiro (Swimsuit) đã dịch kèm và tên
+  kỹ năng Eri/Kasumi (Swimsuit) SchaleDB vừa đổi). Gỡ `MANUAL_SKILL` và
+  `MANUAL_WEP` khỏi `js/app.js`; tab Kỹ năng hai em có thanh kéo cấp và
+  ES+ UE2 (Ikumi kéo dài debuff +1.900, Mami Crit DMG +3.800), hướng dẫn
+  UE tab Nâng cấp đã ghi hai mốc này. Verdict/tier giữ nguyên.
+- Vũ khí: thêm hàng `Icons/weapons/weapons.csv` + sinh lại `data/weapons.js`.
+  Tên gốc メリー (Ikumi, SMG) và 対処困難 (Mami, MG) chưa có tên tiếng Anh
+  chính thức nên hiển thị "Merry (tạm dịch)" / "Hard to Handle (tạm dịch)"
+  theo chốt của Sensei; có tên chính thức thì sửa CSV rồi sinh lại.
+- Asset gốc SchaleDB thay bản tạm im1: avatar collection 200×226, portrait
+  820×1920 / 1013×1920, ảnh vũ khí 800×205 (`10156_Ikumi.webp`,
+  `20065_Mami.webp` file mới). Hai file vũ khí tạm cũ `Icons/weapons/Ikumi.webp`
+  và `Mami.webp` không còn được tham chiếu, xóa tay khi chép gói.
+- BIO hai em cập nhật từ hồ sơ SchaleDB (sở thích + giới thiệu). Voice title
+  chưa bổ sung: wiki chưa có `Ikumi Title.ogg` / `Mami Title.ogg` (kiểm
+  24/12/2026).
+- Đánh giá Recollection 13–20/04/2027 (7 em Fest từ dữ liệu Joe, chồng tuần
+  hai Ikumi/Mami) vào `BAN` kèm ghi chú cơ chế chọn 1 pickup, Charge 100
+  bảo đảm 3★ 50% pickup, 200 bảo đảm pickup, Pyroxene 13/04 khoảng 32.101
+  đủ spark còn 8.101 nhưng không đủ spark Fest 11/05, thưởng 100 Eleph JP
+  chưa khẳng định Global. Ưu tiên Hoshino (Swimsuit) → Hina (Dress) →
+  Hoshino (Armed) nên quay nếu chưa có; Hanako (Swimsuit) cân nhắc thiên nên;
+  Mika cân nhắc; Wakamo/Shiroko*Terror cân nhắc thấp. % usage YuzuTrends
+  15/12/2026. Tên Joe "Hoshino (Armed) / Dealer" được chuẩn hóa về
+  "Hoshino (Armed)" khi gộp lịch live để không trùng hàng.
+- Nền: main `9995a51`. Cache `d=20261224-im2` (app/weapons/skills), đuôi
+  `v=` nối `-im2`. Không kèm DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc).
+  Chưa push khi đóng gói; chưa kiểm iPhone Safari thật và `npm run check`
+  (clone thiếu node_modules).
+
+## 24/12/2026 · zon3 (Muse): bản cuối map véo má/xoa đầu theo xương, gỡ calibration
+
+- Sensei kéo xong cả 7 em (zon1 Arona/Momoka, zon2 Plana/Rin/Aoi/Ayumu/
+  Sora) và số cuối đã bake vào `BZ` trong `js/app.js` (head/cheek
+  {dx,dy,w,h} quanh `Head_Rot`): Arona head{23,199,384,204}
+  cheek{3,-42,255,95}; Plana head{10,168,360,234} cheek{23,-76,248,140};
+  Rin head{-4,189,356,269} cheek{-11,-75,242,140}; Aoi
+  head{18,169,420,198} cheek{20,-73,234,140}; Ayumu head{83,145,379,196}
+  cheek{36,-66,250,140}; Sora head{7,337,419,110}
+  cheek{7,-68,308,140}; Momoka head{6,120,336,200}
+  cheek{-10,-78,251,140}.
+- Hộp má các em màn phụ Sensei kéo cao 102–118, chỉ ~32–37px trên điện
+  thoại 412 nên nới lên h140 giữ nguyên tâm theo nguyên tắc Sensei đã
+  chốt ở Momoka (Plana 111→140 vì còn ở FRR hiện nhỏ, Rin 115→140, Aoi
+  102→140, Ayumu 118→140, Sora 116→140). Arona giữ h95 vì ở sảnh vẫn
+  ~49–50px @412. Vị trí tâm hộp không đổi so với số Sensei kéo.
+- Hộp đầu Sora dy337 (mép dưới skeleton y≈1437) đã render overlay kiểm
+  chứng: hộp nằm trên chỏm tóc/halo thật, không lơ lửng; giữ nguyên số
+  Sensei. Vùng trán/mắt giữa hai hộp không tính véo/xoa, đúng gu Sensei
+  chốt từ zon1.
+- Gỡ toàn bộ công cụ calibration `?zonemap` (overlay, panel, kéo hộp/góc,
+  Copy JSON/Reset, khóa lưu `ba_zonemap`/`ba_zonemap2`, ép trực ca) khỏi
+  `js/app.js` + `css/ui.css`; grep `zonemap` trong js/css/index = 0. Giữ
+  nguyên bone zones `BZ` + `cam` tách khung hình, bỏ `movementX`,
+  `touch-action:none` trên vùng nhân vật. Muốn chỉnh map sau này thì sửa
+  số trong `BZ` (công cụ kéo hộp nằm ở gói zon1/zon2 nếu cần dựng lại).
+- Nền: main `1e94ce5` (seo2) + zon1 + zon2 chưa push (gói cộng dồn, chép
+  đè zon2). Cache `d=20261224-zon3`, đuôi `v=` nối `-zon3`. Không kèm
+  DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc). Gói chưa push khi đóng.
+- Nghiệm thu Muse (Chromium, assets mượn clone cũ): mode thường cả 7 em
+  PC 1440 + Android 412×915, chọc má/véo má/xoa đầu ra đúng phản ứng,
+  chạm trán/mắt không tính véo/xoa, mở `?zonemap=1` không còn
+  overlay/panel, tràn ngang 0; ảnh overlay đối chiếu số bake cả 7 em ở
+  PC; Arona + Sora thêm khung Chromium 430×932. Console không lỗi mới
+  (chỉ 404 assets mượn thiếu + lỗi volume BGM cũ ngoài phạm vi).
+  `node --check js/app.js` đạt. WebKit engine 430 chưa chạy được trên máy
+  kiểm nghiệm (thiếu thư viện hệ thống) nên 430 là Chromium, chưa phải
+  Safari; `npm run check` chưa chạy được (thiếu `node_modules`:
+  stylelint/postcss).
+- Còn chờ Sensei: chép gói kiểm localhost + iPhone Safari thật (véo má/
+  xoa đầu từng em, nhất là Sora hộp đầu cao và Ayumu hộp lệch phải), rồi
+  tự push cả zon1+zon2+zon3 trong một lần vì ba gói cộng dồn cùng 4 file.
+
+## 24/12/2026 · zon2 (Muse): bake số Arona + Momoka, nhân map theo xương ra cả 7 em
+
+- Sensei kéo hộp zon1 và gửi JSON: Arona head{23,199,384,204}
+  cheek{3,-42,255,95}; Momoka head{6,120,336,200} cheek{-10,-78,251,106}.
+  Sensei chốt nới hộp má Momoka to hơn: cheek h106→140 giữ nguyên tâm
+  (h106 chỉ ~34px trên điện thoại 412, h140 đạt 44px). Cả hai đã bake
+  vào `BZ` trong `js/app.js`.
+- Nhân bone zones `bz` quanh `Head_Rot` ra Plana/Rin/Aoi/Ayumu/Sora, số
+  khởi điểm theo mẫu Sensei chốt ở zon1 (hộp đầu ở chỏm tóc trên
+  `Touch_Point`, hộp má canh tầm miệng, cheek h140): Plana
+  head{-27,189,360,200} cheek{20,-90,255,140}; Rin head{4,155,340,200}
+  cheek{-15,-88,250,140}; Aoi head{-22,168,340,200} cheek{10,-85,250,140};
+  Ayumu head{-2,167,340,200} cheek{-7,-77,250,140}; Sora
+  head{-8,209,380,210} cheek{3,-63,280,140}. Plana sảnh + PlanaF (FRR)
+  dùng chung một object `bz`, kéo ở màn nào cũng ăn cả hai.
+- Tách `cam` giữ nguyên khung hình cho mọi host rig: PlanaF {35,1025},
+  Rin {10,1267.5}, Aoi/Ayumu {65,1230}, Sora {-580,1299} (neo
+  `Touch_Point` setup cũ), Momoka {10,1072.5} từ zon1. Bỏ hẳn zones tĩnh
+  cũ + `gz` cell grid của Sora + `WZ` dùng chung, không để code chết;
+  `live()` chỉ còn đường bone zones (fallback hộp tỉ lệ khi rig thiếu
+  `Head_Rot`).
+- Calibration vòng hai cho cả 7 em: `?zonemap=1` như zon1, hoặc
+  `?zonemap=<Tên>` (Plana ép trực sảnh khi `?zonemap=Plana#home`, không
+  ghi settings). Hash thật: Rin `#live`, Aoi `#ue`, Ayumu `#tasks`, Sora
+  `#banners`, Momoka `#pvp`, Arona/Plana `#home`, PlanaF `#frr`. Copy JSON
+  xuất cả 7 em; khóa lưu đổi sang `ba_zonemap2` để số kéo cũ zon1 không
+  đè số bake mới. Mode thường không overlay/panel/rAF.
+- Nền: main `1e94ce5` (seo2) + zon1 chưa push (gói cộng dồn, chép đè
+  zon1). Cache `d=20261224-zon2`, đuôi `v=` nối `-zon2`. Không kèm
+  DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc). Gói chưa push khi đóng.
+- Nghiệm thu Muse (Chromium, assets mượn clone cũ): zonemap cả 7 em PC
+  1440 + Android 412, Plana + Sora thêm khung 430; hộp khớp đầu/má, panel
+  không che hộp, tràn ngang 0, cheek màn phụ 44px @412 (Arona 50px, Plana
+  74px ở sảnh). Kéo hộp + kéo góc + Copy JSON (đủ 7 em) + Reset test thật
+  trên Rin. Mode thường cả 7 em: không overlay, bấm má/kéo má/xoa đầu ra
+  đúng phản ứng. Console không lỗi mới (chỉ lỗi volume BGM cũ ngoài phạm
+  vi). WebKit engine 430 chưa chạy được trên máy kiểm nghiệm (thiếu thư
+  viện hệ thống) nên 430 là Chromium, chưa phải Safari; `npm run check`
+  chưa chạy được (thiếu `node_modules`: stylelint/postcss).
+- Còn chờ Sensei: chép gói kiểm localhost + iPhone Safari thật, kéo hộp 5
+  em mới (Plana/Rin/Aoi/Ayumu/Sora) theo cảm giác, bấm Copy JSON gửi lại;
+  bake số vòng hai xong mới gỡ công cụ calibration ở bản cuối.
+
+## 24/12/2026 · zon1 (Muse): mẫu map véo má/xoa đầu theo xương cho Arona + Momoka
+
+- Sensei chốt làm mẫu calibration theo bone cho Momoka + Arona trước, duyệt
+  cảm giác/số rồi mới nhân ra Plana/Rin/Aoi/Ayumu/Sora. Audit 24/12: zone
+  tĩnh cũ dùng chung/lệch tâm (Arona = Plana, Aoi = Ayumu), Momoka
+  `Touch_Point` nằm ngoài hộp head, hộp cheek Momoka/Sora ở tầm mắt, cheek
+  điện thoại ~33–39px dưới chuẩn chạm 44px; idle sway chỉ ~10–20 đơn vị.
+- Arona + Momoka chuyển sang `bz:{head:{dx,dy,w,h},cheek:{...}}` — tâm hộp
+  là offset quanh xương `Head_Rot`, hộp bám xương lúc chạm nên theo idle
+  sway. Số khởi điểm: Arona head{4,110,300,190} cheek{-1,-22,280,110};
+  Momoka head{2,70,340,190} cheek{-3,-50,280,140} (cheek Momoka nâng
+  h 120→140 sau khi đo Android 412 chỉ được 38px, h140 đạt 44px).
+  Plana/Rin/Aoi/Ayumu/Sora giữ nguyên map + khung hình.
+- Tách `cam` khỏi zones: Momoka `cam:{x:10,y:1072.5}` (tâm hộp head cũ)
+  giữ nguyên framing màn PvP, sửa map không còn dịch nhân vật. Rig có
+  `cam` thì neo camera theo `cam`, rig còn lại giữ neo cũ.
+- Công cụ calibration `?zonemap=1` chỉ cho Arona sảnh (`#home`, ép Arona
+  trực cả ca đêm, không ghi settings/theme, bỏ cảnh phòng intro) và Momoka
+  PvP (`#pvp`): hộp đỏ head / cam cheek bám `live()`, kéo hộp đổi dx/dy,
+  kéo 4 góc (handles lớp riêng trên cả hai hộp, tránh góc head bị cheek đè)
+  đổi w/h, panel số trực tiếp + Copy JSON cả hai em (fallback textarea) +
+  Reset. Số kéo lưu `ba_zonemap`, **chỉ áp dụng trong zonemap**; mode
+  thường luôn dùng số `bz` trong code, không overlay/panel/rAF.
+- Cử chỉ: bỏ `movementX` ở handler sảnh + `stageTalk` (tự tính dx từ
+  `clientX` lần trước, `movementX` không đáng tin trên cảm ứng); `.l2d`
+  sảnh + talk `touch-action:pan-y` → `none` để kéo véo dọc không bị trình
+  duyệt giành thành cuộn. Đánh đổi: bắt đầu vuốt cuộn trang ngay trên
+  người nhân vật sẽ không cuộn nữa.
+- Nền: main `1e94ce5` (seo2). Cache `d=20261224-zon1`, đuôi `v=` nối
+  `-zon1`. Không kèm DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc); repo ở nền
+  này không có `AGENTS.md`. Gói chưa push khi đóng.
+- Nghiệm thu Muse (Chromium, assets mượn từ clone cũ nên vài 404 nền/voice
+  ngoài phạm vi): PC 1440 + Android 412×915 + Chromium 430×932 zonemap hai
+  em, tràn ngang 0, panel sáng/tối đọc rõ; kéo hộp cheek + resize góc SE
+  head đổi đúng số, Copy JSON chứa cả hai em, Reset về mặc định, số kéo
+  persist qua reload trong zonemap; mode thường không overlay, Arona +
+  Momoka poke má/pinch má/pat đầu ra đúng thoại + hiệu ứng, chạm halo
+  không pat. WebKit engine không chạy được trên máy kiểm nghiệm (thiếu
+  thư viện hệ thống, như perf1) nên 430×932 là Chromium, chưa phải Safari;
+  `npm run check` chưa chạy được (thiếu `node_modules`: stylelint/postcss).
+- Còn chờ Sensei: chép gói kiểm localhost + iPhone Safari thật, mở
+  `?zonemap=1#home` và `?zonemap=1#pvp` kéo hộp theo cảm giác, bấm Copy
+  JSON gửi lại để bake số chính thức; duyệt xong mới nhân ra 5 em còn lại
+  và gỡ công cụ calibration ở bản cuối.
+
+## 23/12/2026 · im1 (Muse): Ikumi + Mami lên trước (nền 3e1169b word1)
+
+- Sensei chốt lên banner + thông tin Ikumi/Mami sớm lấy lợi thế sau khi duyệt
+  avatar 200×226 cắt cận căn tâm mặt theo mẫu SchaleDB. Hai em ra mắt JP
+  23/12/2026, thường trực; đợt Global 06–20/04/2027 trong `BAN` là **dự đoán**
+  theo nhịp JP (Joe chưa xác nhận), đánh giá ghi rõ sơ bộ ngày đầu JP, chưa có
+  mức sử dụng raid JP nên không ghi %. Ikumi tier S verdict cân nhắc thiên về
+  chờ lệch (Game8 9,0, Kamigame 8,5, Yesod SS); Mami tier A verdict bỏ qua chờ
+  lệch (Game8 8,5, Kamigame 8,0, Tiphereth SS/Kurokage A, UE2 mốc dừng).
+- Vào roster kiểu RNEW (283→285, roster mẫu giữ 216): STAT Ikumi `TSs1` /
+  Mami `ASh0`, vị trí Front/Back, STAG, địa hình JTR Ikumi `BDS` / Mami `BSD`,
+  BIO, WHY, G2 + SKD (số kỹ năng cấp tối đa Game8/Kamigame/Wikiru kiểm
+  23/12/2026). File mới: `Avatar_Collection/Ikumi.webp`, `Avatar_Collection/Mami.webp`
+  (200×226), `Portrait_Full/Ikumi.webp`, `Portrait_Full/Mami.webp` (nền trong suốt).
+- **Vũ khí:** SchaleDB/Joe chưa cập nhật hai em lúc 23/12 nên không thêm hàng
+  `weapons.csv` / không sửa `data/weapons.js` sinh tự động, không bịa Id/tên.
+  Sensei tải tay icon thật từ Wikiru (`Weapon_Icon_CH0358.png` Ikumi,
+  `Weapon_Icon_CH0359.png` Mami, 958×246) gửi 23/12; đã chuyển thành
+  `Icons/weapons/Ikumi.webp` + `Icons/weapons/Mami.webp` đúng khung 800×205
+  nền trong suốt như các icon vũ khí sẵn có. Header popup hiện icon qua fallback
+  viết tay `MANUAL_WEP` trong `js/app.js`, tên ghi "Tên vũ khí đang cập nhật" (tên trong game chắc chắn có, nguồn chưa điền: Wikiru để △△△, SchaleDB/Joe chưa cập nhật hai em),
+  loại Ikumi SMG / Mami MG theo Wikiru + hình icon (Sten / L86); nguồn khác còn
+  trái nhau (Kamigame ghi Ikumi SG; Mami có nguồn ghi AR/SMG) nên chưa chốt
+  tuyệt đối. `data/skills.js` sinh từ
+  SchaleDB chưa có hai em, không sửa tay file sinh tự động; tab Kỹ năng dùng
+  fallback viết tay trong `js/app.js` (`MANUAL_SKILL`): tên chiêu JP + tiếng Việt,
+  cost, số cấp tối đa, icon chung đúng slide giới thiệu (WEAPONBUFF/MARK/TARGET/
+  STATBUFF/STATDEBUFF đã có sẵn trong `Icons/skill`, không tải thêm, không emoji),
+  ghi nguồn Game8/Wikiru/Kamigame 23/12/2026, không thanh kéo cấp bịa số từng cấp.
+  Tab Cơ bản hiện thêm câu lạc bộ/địa hình/trang bị của hai em. Khi
+  SchaleDB cập nhật: thay avatar bằng collection gốc, thêm vũ khí/UE, sinh lại
+  skills, cập nhật verdict theo mức sử dụng raid thật. Chưa ra Global nên không
+  vào banner tự chọn gacha.
+- Sửa `index.html` (cache app `d=20261223-im1c`, đuôi `v=` nối `-im1-im1b-im1c` (im1c: đổi nhãn tên vũ khí thành "Tên vũ khí đang cập nhật") (im1b: bản im1 đầu và bản thêm vũ khí trùng khóa cache `im1` nên localhost giữ app.js cũ, popup Mami không hiện hàng vũ khí; phải chép `Icons/weapons/Ikumi.webp` + `Mami.webp` và Ctrl+Shift+R)), `js/app.js`,
+  team notes; 6 file ảnh mới (avatar/portrait/vũ khí của hai em). Không sửa DESIGN/CODEMAP/HANDOFF/AGENTS (chỉ đọc),
+  không sửa file dữ liệu sinh tự động. Giữ `ba_terms_v1`.
+
+## 23/12/2026 · word1 (đã push 3e1169b, bổ sung ghi chú còn thiếu)
+
+- Đổi "cùng cửa sổ" thành "cùng đợt banner" ở 5 chỗ đánh giá Banner Global
+  (`index.html` + `js/app.js`, push một phần 18:32 23/12/2026). Team notes trên
+  repo lúc đó vẫn bản clog17, mục này bổ sung trong gói im1 để không mất dấu gói.
+
 ## 23/12/2026 · seo2 (Muse): mã xác minh Google Search Console
 
 - Gắn thẻ `google-site-verification` của Sensei vào `<head>` `index.html`

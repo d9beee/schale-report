@@ -3392,7 +3392,13 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #s-task #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #s-task #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
   /* banner weeks: every week visible, 5 per row */
- #s-banner #bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #s-banner #bw{display:grid;grid-template-columns:repeat(var(--bwcols,5),minmax(0,1fr))}
+ #s-banner #bw>button{grid-column:span var(--bwspan,1)}
+ #s-banner #bw>button.bw-last{grid-column:span var(--bwlast,1)}
+ #s-banner #bw>button.bw-last-first{margin-left:0}
+ #s-banner #bw>button.bw-last-first.bw-last:last-of-type{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
+ #s-banner #bw>button.bw-last:last-of-type{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important}
+ #s-banner #bw>button.bw-last:only-of-type{clip-path:none!important}
  #bw>button{width:auto;padding:0 2px!important}
  #s-banner #bw>button:nth-child(5){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(2px + var(--sl)/2)!important}
  /* row 2 (buttons 6-10): divider line continues through the row boundary */
@@ -3711,3 +3717,18 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
 #apop .gc-tgt img{flex:none}
 
 
+
+/* ===== tag1/tag2/tag4: banner window type tags + note info; tag4 tooltip clamped inside the banner card (its overflow:hidden clips at the card edge) ===== */
+#bcard .bh{justify-content:flex-start;overflow:visible}
+#bcard .bh .st{margin-left:auto}
+.btag{position:relative;flex:none;border:0;border-radius:999px;padding:3px 10px;font:800 var(--fs-xs)/1.5 var(--font);color:#15304d;cursor:pointer}
+.bt-new{background:#ffd84a}.bt-rerun{background:#c9d8ea}.bt-limited{background:#ff7fa6}
+.bt-fest{background:#f5a400}.bt-recollection{background:#b6a8ff}.bt-encore{background:#8fd8c9}.bt-perm{background:#a8dcb8}
+.btag::after{content:attr(data-tip);position:absolute;left:var(--tipx,0px);top:calc(100% + 8px);z-index:30;box-sizing:border-box;width:var(--tipw,min(300px,calc(100vw - 24px)));padding:8px 11px;border-radius:var(--r-md);background:var(--navy);color:#fff;font:600 var(--fs-sm)/1.45 var(--font);text-align:left;white-space:normal;opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity var(--dur-fast),transform var(--dur-fast)}
+html[data-theme=dark] .btag::after{background:#f4f6ff;color:var(--navy)}
+.btag:hover::after,.btag:focus-visible::after,.btag.tip-on::after{opacity:1;transform:none}
+.binfo{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px -8px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.binfo img{box-sizing:border-box;width:29.19px;height:29.19px;padding:6px;border-radius:50%;background:rgba(21,48,77,.85)}
+.bnote-ls{margin:6px 0 2px;padding-left:20px;color:var(--ink);font-size:var(--fs-md);line-height:1.6}
+.bnote-ls li{margin:7px 0}
+@media(max-width:900px){.binfo img{width:32px;height:32px;padding:7px}.btag{min-height:32px}}
