@@ -5459,7 +5459,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   const w=r.width/k,h=r.height/k;
   return {x:cx+720-w/2,y:cy-h/2,width:w,height:h,padLeft:0,padRight:0,padTop:0,padBottom:0,transitionTime:0};}
  // one voice at a time in the lobby; leaving the lobby screen stops it
- let AU=null,VT=0;const home=()=>{const h=document.getElementById('home');return !!h&&h.classList.contains('on');};
+ let AU=null,VT=0;window.__attendantMute=()=>{VT++;try{AU&&AU.pause();}catch(_){}};const home=()=>{const h=document.getElementById('home');return !!h&&h.classList.contains('on');};
  addEventListener('hashchange',()=>{if(!home()){VT++;mStop(AU);}});
  // perf1 (21/12/2026, Sensei: Quantum2 lobby lag + heat at 120 Hz; revised 17:30 the same day so a strong
  // phone is not punished for a weak one): one frame governor for every Spine player.
@@ -5614,7 +5614,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
      // wallpaper behaviour: drag on the body = eyes follow the cursor (Touch_Eye bone + Look_01_M/A), tap = next voiced line
      const te=sk.findBone('Touch_Eye'),ex=te?te.x:0,ey=te?te.y:0;let gz=0,gb=0,vi=0;
      const face0=n=>{const f=n&&byNum(n);if(f){clearTimeout(tX);st.setAnimation(1,f,true);}};
-     const voice=kind=>{const V=C.vo&&C.vo[kind];if(!V||!V.length||!window.lobbySay||!home())return false;
+     const voice=kind=>{const V=C.vo&&C.vo[kind];if(!V||!V.length||!window.lobbySay||!home()||window.__momoVoiceHold)return false;
       const [fs,ls,fc]=kind==='talk'?V[vi++%V.length]:V[Math.random()*V.length|0],tok=++VT;let i=0;
       const step=()=>{if(tok!==VT)return;if(i>=fs.length){st.setEmptyAnimation(1,.3);return;}const k=i++;face0(fc[k]);if(ls[k]!==ls[k-1])lobbySay(ls[k]);
        let done=0;const nx=()=>{if(!done){done=1;step();}};
@@ -5674,7 +5674,7 @@ const L2DQ=(()=>{const L=[];let q=0,all=false;
   const tag=sp=>{const b=document.querySelector('#lobbyCast .dlg b');if(b)b.textContent=sp==='p'?'Plana':'Arona';};
   const seq=(line,done)=>{const g=++gen,[fs,ts,sp]=line;let i=0;
    const step=()=>{if(g!==gen)return;if(i>=fs.length){done&&done();return;}const k=i++;tag(sp[k]||sp[0]);window.lobbySay&&lobbySay(ts[k]);
-    let d=0;const nx=()=>{if(!d){d=1;step();}};if(!home()){setTimeout(nx,1500);return;}
+    let d=0;const nx=()=>{if(!d){d=1;step();}};if(!home()||window.__momoVoiceHold){setTimeout(nx,1500);return;}
     try{au&&au.pause();au=new Audio(awUrl(fs[k]));au.volume=.6;awGuard(au,nx);au.onended=nx;au.onerror=()=>setTimeout(nx,1500);au.play().catch(()=>setTimeout(nx,2200));}catch(_){setTimeout(nx,2200);}};
    step();};
   tok.stop=()=>{gen++;clearInterval(loop);au&&au.pause();o.el.style.opacity='';spnWake();};
@@ -6950,17 +6950,12 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const opened=id=>S.all?5:(S.un[id]||0);
  function loadData(){if(window.MOMO)return Promise.resolve(window.MOMO);
   if(!dataP)dataP=new Promise((res,rej)=>{const sc=document.createElement('script');
-   sc.src='data/momocall.js?d=20261225-mom3e';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
+   sc.src='data/momocall.js?d=20261225-mom3p';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
    document.head.appendChild(sc);});
   return dataP;}
- function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;}
+ function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;window.__momoVoiceHold=false;}
  let splashed=false,rowAnim=true;
  function shell(data){
-  const splash=!splashed&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  splashed=true;
-  if(splash){const sp=document.createElement('div');sp.className='momo-splash';sp.setAttribute('aria-hidden','true');
-   sp.innerHTML='<img src="Icons/badge/rp-momo-peach.png" alt="">';
-   document.getElementById('momo').appendChild(sp);setTimeout(()=>sp.remove(),1500)}
   body.innerHTML=`<div class="momo-win${cur?' chat-open':''}">
    <div class="momo-bar"><img src="Icons/badge/rp-momo-peach.png" alt=""><b>MomoTalk</b>
     <span class="momo-bar-sub">${S.all?'Đã mở hết 105/105 cuộc':'Đã mở '+total()+'/105 cuộc · tin mới lúc 2 giờ sáng'}</span>
@@ -7009,7 +7004,11 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   document.getElementById('momoList').innerHTML=
    (todayRows.length?'<div class="momo-sec">Tin mới hôm nay</div>'+todayRows.map(row).join(''):'')
    +(rest.length?(tab==='all'?'<div class="momo-sec">Tất cả học sinh</div>':'')+rest.map(row).join(''):'')
-   +(!rows.length?`<p class="momo-none">${tab==='unread'?'Không còn tin chưa đọc.':'Không tìm thấy học sinh nào.'}</p>`:'');
+   +(!rows.length?(tab==='unread'
+    ?'<div class="momo-empty"><span class="momo-empty-ic"><img src="Icons/badge/rp-momo-chat.png" alt=""></span><p>Không còn tin chưa đọc.</p><small>Tin mới đến lúc 2 giờ sáng mỗi ngày.</small><button type="button" class="momo-empty-btn" id="momoToAll">Xem tất cả học sinh</button></div>'
+    :'<p class="momo-none">Không tìm thấy học sinh nào.</p>'):'');
+  const toAll=document.getElementById('momoToAll');
+  if(toAll)toAll.onclick=()=>body.querySelector('.momo-rail button[data-tab="all"]').click();
   body.querySelectorAll('.momo-row').forEach(b=>b.onclick=()=>{
    const stu=data.find(x=>x.id===b.dataset.id);if(!stu)return;
    if(S.ur[stu.id]){delete S.ur[stu.id];save();window.__momoSync();
@@ -7055,7 +7054,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   b.textContent=playing===i?'❚❚':'▶';
   const w=document.getElementById('momoWave'+i);if(w)w.classList.toggle('playing',playing===i);});}
  function toggle(stu,i){if(playing===i){stopAudio();syncPlayUI();return;}
-  stopAudio();playing=i;partIdx=0;syncPlayUI();playPart(stu,i);}
+  stopAudio();window.__momoVoiceHold=true;window.__attendantMute&&window.__attendantMute();
+  playing=i;partIdx=0;syncPlayUI();playPart(stu,i);}
  function playPart(stu,i){
   const parts=stu.calls[i],part=parts[partIdx];
   const cap=document.getElementById('momoCap'+i);
@@ -7072,10 +7072,30 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const p=audio.play();if(p&&p.catch)p.catch(()=>{stopAudio();syncPlayUI();});
  }
  const pop=document.getElementById('momoPop');
- function openPop(){ensureToday();window.__momoSync();pop.classList.add('on');document.body.style.overflow='hidden';
-  loadData().then(data=>{if(pop.classList.contains('on'))shell(data);})
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const atIcon=()=>{const ic=document.querySelector('#nwCluster [data-act="momo"]'),
+   B=document.getElementById('momo');if(!ic||!B)return 'scale(.06)';
+  const r=ic.getBoundingClientRect(),q=B.getBoundingClientRect();
+  return `translate(${Math.round(r.left+r.width/2-q.left-q.width/2)}px,${Math.round(r.top+r.height/2-q.top-q.height/2)}px) scale(.06)`;};
+ let introT=0;
+ function openPop(){ensureToday();window.__momoSync();rowAnim=true;
+  loadData().then(data=>{shell(data);pop.classList.add('on');document.body.style.overflow='hidden';
+   const B=document.getElementById('momo');
+   if(calm()){pop.animate([{opacity:0},{opacity:1}],{duration:150});return;}
+   pop.classList.add('intro');
+   B.animate([{transform:atIcon(),opacity:.3},{transform:'none',opacity:1}],
+    {duration:500,easing:'cubic-bezier(.32,.72,0,1)'});
+   pop.animate([{backgroundColor:'rgba(15,40,70,0)'},{backgroundColor:'rgba(15,40,70,.45)'}],{duration:300});
+   clearTimeout(introT);introT=setTimeout(()=>pop.classList.remove('intro'),1500);})
    .catch(()=>{body.innerHTML='<p class="momo-none">Không tải được dữ liệu MomoCall, Sensei tải lại trang giúp mình nhé.</p>';});}
- function closePop(){stopAudio();pop.classList.remove('on');document.body.style.overflow='';window.__momoSync();}
+ function closePop(){stopAudio();clearTimeout(introT);
+  const B=document.getElementById('momo'),end=()=>{pop.classList.remove('on','intro');
+   document.body.style.overflow='';window.__momoSync();};
+  if(calm()||!pop.classList.contains('on'))return end();
+  const o={duration:220,easing:'ease-in',fill:'forwards'},
+   a=B.animate([{transform:'none',opacity:1},{transform:atIcon(),opacity:0}],o);
+  pop.animate([{backgroundColor:'rgba(15,40,70,.45)'},{backgroundColor:'rgba(15,40,70,0)'}],o);
+  a.onfinish=()=>{B.getAnimations().concat(pop.getAnimations()).forEach(x=>x.cancel());end();};}
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-act="momo"]'))openPop();
   else if(e.target.closest('[data-act="momo-close"]')||e.target===pop)closePop();});
