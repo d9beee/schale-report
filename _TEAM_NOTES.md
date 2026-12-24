@@ -1,3 +1,20 @@
+## 25/12/2026 · seo3 (Muse): tên site Google thành Schale Report
+
+- Google hiện tên site "Cloudflare" vì trang ở subdomain pages.dev và
+  trang chủ chưa có WebSite structured data, Google lấy thương hiệu
+  domain cha. Thêm JSON-LD WebSite name "Schale Report", url canonical,
+  alternateName gồm tên đầy đủ + schalerp.pages.dev; og:site_name đã có
+  sẵn khớp title. Giữ nguyên google-site-verification/canonical/robots/
+  sitemap.
+- Favicon tĩnh cũ Icons/brand/stu.png thực chất là WebP đội tên .png nên
+  Google bỏ qua, hiện icon chung. Đổi link rel=icon sang PNG thật
+  apple-touch-icon-white.png 180x180; JS setFav vẫn đổi icon theo theme
+  khi chạy trang.
+- Sau push Sensei vào Search Console xin index lại trang chủ để Google
+  crawl lại và cập nhật tên site; tên site do Google tự sinh nên không
+  cam kết đổi ngay. Nền main f7c9115. Không sửa CSS/JS nên không tăng
+  khóa cache.
+
 ## 24/12/2026 · hier1 (Muse): phân tầng thị giác phương án A — mẫu Kế hoạch Đầu tư
 
 - Sensei chốt thiết kế lại phân tầng thị giác toàn web vì frame trong frame
