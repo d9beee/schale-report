@@ -3858,8 +3858,10 @@ html[data-theme=dark] #invest .inv-more>summary{border-top-color:rgba(231,233,25
 #invest .inv-note{margin:var(--s4) 0 0}
 #invest .inv-bar{margin-top:var(--s4)}
 
-/* ===== mom1 (24/12/2026): MomoCall screen + corner-cluster alert.
-   Messenger-style inbox/chat in Schale tokens; pink is the MomoTalk accent only. */
+/* ===== mom1+mom2 (24-25/12/2026): MomoCall window copied from in-game MomoTalk
+   (pink header, navy rail, list|chat, heart badge, navy bubbles), Schale
+   DESIGN first: fixed bubble width + fixed 5-line caption frame, phone shows
+   list OR chat, tokens both themes. */
 #mbx.nw-open{grid-template-columns:repeat(4,88px)}
 #mbx .nw-rdot{position:absolute;top:0;right:16px;width:14px;height:14px;border-radius:50%;
  background:#ff3b5c;border:2.5px solid #fff;display:none;z-index:2}
@@ -3872,80 +3874,118 @@ html[data-theme=dark] #invest .inv-more>summary{border-top-color:rgba(231,233,25
 #mbx .nw-arrow.momo-alert .nw-adot{display:block}
 #mbx .nw-arrow.momo-alert{animation:momoNudge 1.1s ease-in-out infinite}
 @keyframes momoNudge{0%,55%,100%{transform:translateX(0)}15%,45%{transform:translateX(4px)}30%{transform:translateX(0)}}
-#momo .momo-banner{display:flex;gap:12px;align-items:center;background:#fff0f5;border:2px solid #ffb3c8;
- border-radius:var(--r-md);padding:12px;margin-bottom:12px;color:#15304d}
-#momo .momo-banner img{width:52px;height:52px;border-radius:var(--r-md);object-fit:cover;flex:none}
-#momo .momo-banner b{font-size:var(--fs-lg)}
-#momo .momo-banner small{display:block;opacity:.75}
-html[data-theme=dark] #momo .momo-banner{background:#33203a;border-color:#8a4a6b;color:var(--ink)}
-#momo .momo-ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
-#momo .momo-prog{margin:0;font-weight:700;color:var(--muted-on-glass)}
-#momo .momo-all{border:0;border-radius:var(--r-pill);padding:10px 16px;min-height:44px;font:inherit;
- font-weight:800;background:var(--navy);color:#ffd84a;cursor:pointer}
-html[data-theme=dark] #momo .momo-all{background:#f4f6ff;color:var(--navy)}
-#momo .momo-search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line,rgba(21,48,77,.14));
- border-radius:var(--r-pill);padding:0 14px;margin-bottom:10px;min-height:48px}
-#momo .momo-search img{width:20px;height:20px;flex:none}
-#momo .momo-search input{border:0;background:none;outline:0;font:inherit;width:100%;color:var(--ink);
- -webkit-text-fill-color:var(--ink);caret-color:var(--sky-ink);min-height:44px}
+#momo .momo-win{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line,rgba(21,48,77,.14));
+ background:var(--paper);box-shadow:0 10px 30px rgba(21,48,77,.16);
+ animation:momoWin .38s cubic-bezier(.2,1.25,.3,1);transform-origin:12% 0} /* game window pop-in (owner 25/12) */
+@keyframes momoWin{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+#momo .momo-row{animation:momoRow .3s cubic-bezier(.32,.72,0,1) both}
+@keyframes momoRow{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#momo .momo-bar{display:flex;align-items:center;gap:10px;background:#ff8fab;color:#fff;
+ padding:10px 12px;min-height:56px}
+#momo .momo-bar img{width:34px;height:34px;object-fit:contain;flex:none}
+#momo .momo-bar b{font-size:var(--fs-xl)}
+#momo .momo-bar-sub{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:700;opacity:.92;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#momo .momo-all{border:0;border-radius:var(--r-pill);padding:8px 14px;min-height:44px;font:inherit;
+ font-weight:800;background:#fff;color:#c2437a;cursor:pointer;flex:none}
+#momo .momo-x{color:#fff;text-decoration:none;font-size:20px;font-weight:800;flex:none;
+ width:44px;height:44px;display:grid;place-items:center}
+#momo .momo-cols{display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,6fr);min-height:560px}
+#momo .momo-rail{background:#3d4a63;display:flex;flex-direction:column;align-items:center;
+ padding:14px 0;gap:18px}
+#momo .momo-rail button{position:relative;width:48px;height:48px;border:0;border-radius:14px;
+ background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.85}
+#momo .momo-rail button.on{opacity:1;background:rgba(255,255,255,.16)}
+#momo .momo-rail img{width:34px;height:34px;object-fit:contain}
+#momo .momo-rail-n{position:absolute;top:-6px;right:-6px;background:#f0442e;color:#fff;
+ font-size:var(--fs-xs);font-weight:800;border-radius:6px;padding:1px 6px}
+#momo .momo-listpane{border-right:1px solid var(--line,rgba(21,48,77,.14));display:flex;flex-direction:column;min-width:0}
+#momo .momo-lhead{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line,rgba(21,48,77,.14))}
+#momo .momo-lhead b{font-size:var(--fs-lg);white-space:nowrap}
+#momo .momo-search{display:flex;align-items:center;gap:6px;flex:1;min-width:0;background:var(--bg);
+ border:1px solid var(--line,rgba(21,48,77,.14));border-radius:10px;padding:0 10px;min-height:44px}
+#momo .momo-search img{width:18px;height:18px;flex:none}
+#momo .momo-search input{border:0;background:none;outline:0;font:inherit;width:100%;min-width:0;
+ color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--sky-ink);min-height:44px}
 #momo .momo-search input::placeholder{color:var(--ph);opacity:1}
-#momo .momo-list{display:grid;gap:2px}
-#momo .momo-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;
- font:inherit;color:var(--ink);padding:9px 10px;border-radius:var(--r-md);cursor:pointer;min-height:64px}
+#momo #momoSort{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);
+ border:1px solid var(--line,rgba(21,48,77,.14));border-radius:10px;min-height:44px;padding:0 6px}
+#momo .momo-list{overflow-y:auto;max-height:640px}
+#momo .momo-sec{background:var(--sky-soft);color:var(--sky-ink);font-weight:800;
+ font-size:var(--fs-sm);padding:6px 14px}
+#momo .momo-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;
+ border:0;border-bottom:1px solid var(--line,rgba(21,48,77,.08));border-radius:0!important;font:inherit;color:var(--ink);
+ padding:10px 14px;cursor:pointer;min-height:72px} /* square row: .live button pill radius curved the separator (owner 25/12) */
 #momo .momo-row:hover{background:#fff0f5}
+#momo .momo-row.sel{background:#e3f2ff}
 html[data-theme=dark] #momo .momo-row:hover{background:#33203a}
-#momo .momo-av{position:relative;flex:none}
-#momo .momo-av img{width:54px;height:54px;border-radius:50%;object-fit:cover;display:block}
-#momo .momo-row.dim .momo-av img{filter:grayscale(1);opacity:.45}
-#momo .momo-dot{position:absolute;right:1px;bottom:3px;width:14px;height:14px;border-radius:50%;
- background:#ff5c8a;border:2.5px solid #fff}
+html[data-theme=dark] #momo .momo-row.sel{background:#25224a}
+#momo .momo-row>img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+#momo .momo-row.dim>img{filter:grayscale(1);opacity:.45}
 #momo .momo-tx{flex:1;min-width:0}
 #momo .momo-tx b{display:block;font-size:var(--fs-lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#momo .momo-tx small{display:block;color:var(--muted-on-glass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#momo .momo-row.unread .momo-tx small{color:#c2437a;font-weight:800}
-html[data-theme=dark] #momo .momo-row.unread .momo-tx small{color:#ff9dbd}
-#momo .momo-meta{text-align:right;flex:none}
-#momo .momo-meta small{display:block;color:var(--muted-on-glass);font-weight:700}
-#momo .momo-cnt{display:inline-block;margin-top:4px;background:var(--navy);color:#fff;font-size:var(--fs-xs);
- font-weight:800;border-radius:var(--r-pill);padding:1px 8px;font-variant-numeric:tabular-nums}
-#momo .momo-none{text-align:center;color:var(--muted-on-glass);font-weight:700;padding:18px 0}
-#momo .momo-chat{animation:momoIn .35s var(--ease-out)}
-@keyframes momoIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-#momo .momo-back{border:0;background:#ffe3ec;color:#c2437a;font:inherit;font-weight:800;
- border-radius:var(--r-pill);padding:10px 16px;min-height:44px;cursor:pointer;margin-bottom:12px}
+#momo .momo-tx small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#momo .momo-today{background:#ff5c8a;color:#fff;font-size:var(--fs-xs);border-radius:var(--r-pill);padding:1px 8px;vertical-align:2px}
+#momo .momo-heart{flex:none;min-width:44px;height:38px;display:grid;place-items:center;color:#c2437a;
+ font-weight:800;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;
+ background:#ffe3ec;border-radius:19px 19px 19px 6px}
+#momo .momo-urb{flex:none;min-width:28px;height:28px;display:grid;place-items:center;background:#f0442e;
+ color:#fff;font-weight:800;border-radius:7px}
+#momo .momo-none{text-align:center;color:var(--muted);font-weight:700;padding:22px 0}
+#momo .momo-chatpane{padding:14px;min-width:0;background:var(--paper)}
+#momo .momo-pick{text-align:center;color:var(--muted);font-weight:700;margin-top:180px}
+#momo .momo-chead{display:none;align-items:center;gap:10px;padding-bottom:10px;
+ border-bottom:1px solid var(--line,rgba(21,48,77,.14));margin-bottom:4px}
+#momo .momo-chead img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+#momo .momo-chead b{font-size:var(--fs-lg)}
+#momo .momo-chead small{color:var(--muted);font-weight:700}
+#momo .momo-back{border:0;background:none;color:#c2437a;font:inherit;font-size:26px;font-weight:800;
+ width:44px;height:44px;cursor:pointer;flex:none}
 html[data-theme=dark] #momo .momo-back{background:#33203a;color:#ff9dbd}
-#momo .momo-head{display:flex;gap:12px;align-items:center;padding-bottom:12px;
- border-bottom:1px solid var(--line,rgba(21,48,77,.14));margin-bottom:8px}
-#momo .momo-head img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
-#momo .momo-head b{font-size:var(--fs-xl);display:block}
-#momo .momo-head small{color:var(--muted-on-glass)}
-#momo .momo-msg{display:flex;gap:8px;align-items:flex-end;margin:10px 0;animation:momoPop .35s var(--ease-out) both}
+#momo .momo-msg{display:flex;gap:10px;align-items:flex-start;margin:12px 0;animation:momoPop .35s cubic-bezier(.32,.72,0,1) both}
 @keyframes momoPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-#momo .momo-msg>img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
-#momo .momo-bub{background:#fff0f5;border:1px solid #ffd3e0;border-radius:18px 18px 18px 6px;
- padding:10px 12px;max-width:min(520px,88%);color:#15304d}
-html[data-theme=dark] #momo .momo-bub{background:#33203a;border-color:#8a4a6b;color:var(--ink)}
-#momo .momo-bub.grey{background:var(--paper);border-color:var(--line,rgba(21,48,77,.14));color:var(--muted-on-glass)}
+#momo .momo-msg>img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+#momo .momo-bcol{flex:1;min-width:0;max-width:520px}
+#momo .momo-nm{font-weight:800;margin-bottom:4px}
+#momo .momo-bub{background:#3d4a63;color:#fff;border-radius:6px 16px 16px 16px;padding:11px 13px;width:100%}
+#momo .momo-bub.grey{background:var(--bg);color:var(--muted);border:1px solid var(--line,rgba(21,48,77,.14))}
 #momo .momo-vt{display:flex;gap:10px;align-items:center}
-#momo .momo-play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--navy);
- color:#ffd166;font-size:15px;cursor:pointer}
-#momo .momo-wave{display:flex;gap:2.5px;align-items:center;height:26px}
-#momo .momo-wave i{width:3.5px;border-radius:2px;background:#e5638c;display:block}
+#momo .momo-play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#ff8fab;
+ color:#fff;font-size:15px;cursor:pointer}
+#momo .momo-wave{display:flex;gap:2.5px;align-items:center;height:26px;overflow:hidden}
+#momo .momo-wave i{width:3.5px;border-radius:2px;background:#ffb3c8;display:block;flex:none}
 #momo .momo-wave.playing i{animation:momoWv .7s ease-in-out infinite alternate}
 @keyframes momoWv{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
-#momo .momo-pbar{height:5px;border-radius:3px;background:#ffd3e0;margin:9px 0 6px;overflow:hidden}
-html[data-theme=dark] #momo .momo-pbar{background:#5a3350}
-#momo .momo-pbar i{display:block;height:100%;width:0;background:#e5638c;border-radius:3px;transition:width .25s linear}
-#momo .momo-ct{color:var(--muted-on-glass);font-weight:700}
-#momo .momo-cap{background:rgba(255,255,255,.75);border-radius:10px;padding:9px 11px;margin-top:8px;line-height:1.5}
-html[data-theme=dark] #momo .momo-cap{background:rgba(0,0,0,.25)}
-#momo .momo-typing{display:inline-flex;gap:5px;background:var(--paper);border:1px solid var(--line,rgba(21,48,77,.14));
- border-radius:18px 18px 18px 6px;padding:14px 16px}
-#momo .momo-typing i{width:8px;height:8px;border-radius:50%;background:#9db4c8;animation:momoTp 1s infinite}
+#momo .momo-pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:9px 0 6px;overflow:hidden}
+#momo .momo-pbar i{display:block;height:100%;width:0;background:#ff8fab;border-radius:3px;transition:width .25s linear}
+#momo .momo-ct{opacity:.75;font-weight:700}
+#momo .momo-cap{background:rgba(255,255,255,.12);border-radius:10px;padding:9px 11px;margin-top:8px;
+ line-height:1.5;font-size:var(--fs-sm);min-height:calc(5*1.5em + 18px);display:flex;align-items:center}
+#momo .momo-cap-idle{opacity:.75;justify-content:center;text-align:center}
+#momo .momo-typing{display:inline-flex;gap:5px;background:#3d4a63;border-radius:6px 16px 16px 16px;padding:14px 16px}
+#momo .momo-typing i{width:8px;height:8px;border-radius:50%;background:#fff;animation:momoTp 1s infinite}
 #momo .momo-typing i:nth-child(2){animation-delay:.15s}
 #momo .momo-typing i:nth-child(3){animation-delay:.3s}
 @keyframes momoTp{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+@media (max-width:900px){
+ #momo .momo-cols{grid-template-columns:56px minmax(0,1fr);min-height:0}
+ #momo .momo-chatpane{display:none}
+ #momo .momo-win.chat-open .momo-listpane{display:none}
+ #momo .momo-win.chat-open .momo-chatpane{display:block}
+ #momo .momo-chead{display:flex}
+ #momo .momo-win.chat-open .momo-rail{display:none}
+ #momo .momo-win.chat-open .momo-cols{grid-template-columns:minmax(0,1fr)}
+ #momo .momo-list{max-height:none}
+ #momo .momo-bar-sub{display:none}
+ #momo .momo-lhead{flex-wrap:wrap}
+}
 @media (prefers-reduced-motion:reduce){
- #mbx [data-act="momo"].momo-ring img,#mbx .nw-arrow.momo-alert,#momo .momo-chat,#momo .momo-msg,
+ #mbx [data-act="momo"].momo-ring img,#mbx .nw-arrow.momo-alert,#momo .momo-msg,#momo .momo-win,#momo .momo-row,
  #momo .momo-wave.playing i,#momo .momo-typing i{animation:none}
 }
+
+.momo-splash{position:fixed;inset:0;z-index:130;background:#f7a8b8;display:grid;place-items:center;
+ animation:momoSplash 1.35s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
+.momo-splash img{width:120px;height:120px;object-fit:contain;animation:momoPeach .55s ease both}
+@keyframes momoPeach{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes momoSplash{0%,62%{transform:translateY(0)}100%{transform:translateY(-100%);visibility:hidden}}
