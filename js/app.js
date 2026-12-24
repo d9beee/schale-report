@@ -1152,8 +1152,11 @@ function bxZoomInit(img){const fr=img.parentElement;if(!fr)return;let z=1,tx=0,t
  img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);
  if(img.complete&&img.naturalWidth)fit();else img.addEventListener('load',fit,{once:true});}
 // avatar: owned = bright, missing = grey + dashed ring; i = opening-card number (cards 4-5 dashed: Global may allow only 3)
-const bxAv=(n,lab,i)=>{const o=bxOwn(n),tip=bxQ(n+(lab?' · '+lab:'')+(o?'':' · chưa có'));
- return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" title="${tip}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}${avImg(n,'bxav')}</span>`;};
+const bxAv=(n,lab,i)=>{const o=bxOwn(n),full=n+(lab?' · '+lab:'')+(o?'':' · chưa có');
+ /* tip1: the floating label is one short clause; the full role note stays in aria-label, and the old
+    title= twin of data-tip is gone so hover never stacks two tooltips */
+ const tip=bxQ(n+(lab?' · '+lab.split('. ')[0].replace(/\.$/,''):'')+(o?'':' · chưa có'));
+ return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" role="button" tabindex="0" aria-label="${bxQ(full)}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}${avImg(n,'bxav')}</span>`;};
 // armor / ammo pills = the same .lpill buttons as pills() (one click listener opens the matchup popup); pills() itself reads
 // bossAtk, which is not defined yet when the pages are built, so the markup is written here
 const bxPills=b=>{const k=keyOf(b);return b.a.map(a=>`<button type="button" class="lpill" data-pa="${a}" data-bk="${k}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1]}</span></button>`).join('')
@@ -1620,14 +1623,14 @@ function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[a
 function banPrune(now){for(let i=BAN.length;i--;)if(BAN[i].E<now)BAN.splice(i,1);}
 
 // ===== tag1: banner window type tags + note info popup =====
-const BTAG={new:['Mới','Học sinh mới ra mắt Global. Limited/Fest lỡ đợt này phải chờ mở lại.'],
+const BTAG={new:['Mới','Học sinh mới ra mắt Global; Limited/Fest lỡ đợt này phải chờ mở lại.'],
  rerun:['Rerun','Đợt mở lại cho học sinh đã ra trước đó.'],
  limited:['Limited','Học sinh Limited chỉ chiêu mộ được trong đợt này, hết đợt phải chờ mở lại.'],
  fest:['Fest','Đợt Fest kỷ niệm: tỉ lệ 3★ tăng gấp đôi lên 6%, học sinh Fest không vào pool thường.'],
- recollection:['Recollection','Chọn 1 học sinh Fest cũ làm pickup. Các em này không còn xuất hiện ở đợt Fest sau.'],
+ recollection:['Recollection','Chọn 1 học sinh Fest cũ làm pickup, các em này không còn xuất hiện ở đợt Fest sau.'],
  encore:['Encore','Chọn 1 học sinh Limited cũ làm pickup.'],
  perm:['Thường trực','Học sinh thường trực, sau đợt vẫn có thể lệch ra ở banner khác.']};
-const banTags=b=>(b.type||[]).slice(0,2).map(k=>BTAG[k]?`<button type="button" class="btag bt-${k}" data-tip="${BTAG[k][1]}" aria-label="${BTAG[k][0]}: ${BTAG[k][1]}">${BTAG[k][0]}</button>`:'').join('');
+const banTags=b=>(b.type||[]).slice(0,2).map(k=>BTAG[k]?`<button type="button" class="btag bt-${k}" data-tip="${BTAG[k][1]}" aria-label="${BTAG[k][0]}: ${BTAG[k][1]}">${BTAG[k][0]}<span class="btq" aria-hidden="true">?</span></button>`:'').join('');
 function banNotePop(b,from){const lines=Array.isArray(b.note)?b.note:[b.note];
  apOpen(`<div class="aph"><img class="apic" src="Icons/badge/rp-info.png" alt=""><div><small>Banner Global · ${dshort(b.S)} → ${dshort(b.E)}</small><h4 id="apT">Thông tin đợt banner</h4></div></div><ul class="bnote-ls">${lines.map(x=>`<li>${x}</li>`).join('')}</ul>`,from);}
 function renderBan(){const now=new Date();banPrune(now);
@@ -1650,9 +1653,65 @@ function renderBan(){const now=new Date();banPrune(now);
   <div class="bt">${live||soon?`${soon?'Mở sau':'Còn lại'}: <span class="bcd" data-t="${t.getTime()}">${left(t-now)}</span>`:''}Giờ VN: ${VN(b.S)} → ${VN(b.E)}</div>
   ${b.st.map(stuRow).join('')}`;
  const bi=document.getElementById('banInfo');if(bi)bi.onclick=()=>banNotePop(b,bi);
- document.querySelectorAll('#bcard .btag').forEach(x=>{const place=()=>{const r=x.getBoundingClientRect(),c=document.getElementById('bcard').getBoundingClientRect(),w=Math.min(300,c.width-24,innerWidth-24),left=Math.max(c.left+12,Math.min(r.left,c.right-12-w));x.style.setProperty('--tipw',w+'px');x.style.setProperty('--tipx',(left-r.left)+'px');};x.onmouseenter=place;x.onfocus=place;x.onclick=()=>{place();const on=x.classList.contains('tip-on');document.querySelectorAll('#bcard .btag.tip-on').forEach(y=>y.classList.remove('tip-on'));if(!on)x.classList.add('tip-on');};});
+ document.querySelectorAll('#bcard .btag').forEach(x=>{const place=()=>{const r=x.getBoundingClientRect(),c=document.getElementById('bcard').getBoundingClientRect();
+  const wMax=Math.min(300,c.width-24,innerWidth-24),cv=place.cv||(place.cv=document.createElement('canvas').getContext('2d'));
+  cv.font='600 13px "Nunito Sans",sans-serif';const w=Math.min(wMax,Math.ceil(cv.measureText(x.dataset.tip).width)+24);
+  const left=Math.max(c.left+12,Math.min(r.left,c.right-12-w));
+  x.style.setProperty('--tipw',w+'px');x.style.setProperty('--tipx',(left-r.left)+'px');
+  x.style.setProperty('--tipax',Math.max(14,Math.min(r.left+r.width/2-left,w-14))+'px');};
+ x.onmouseenter=place;x.onfocus=place;x.onblur=()=>x.classList.remove('tip-on');
+ x.onclick=()=>{place();const on=x.classList.contains('tip-on');document.querySelectorAll('#bcard .btag.tip-on').forEach(y=>y.classList.remove('tip-on'));if(!on)x.classList.add('tip-on');};});
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
  document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();}
+/* tip1 (24/12/2026, audit tooltip): shared tooltip behaviour.
+   - skip-delay: once a hover tooltip has opened (350ms), neighbours open at once
+     until the pointer has left every tooltip host for 300ms.
+   - centred labels (pill giáp/đạn, tên avatar, avatar đội boss) are clamped
+     inside the viewport by a --tipsh shift measured from their text.
+   - tap/click outside closes a pinned tag tooltip, an open details.qh note and
+     the skill-term tooltip; on touch, the first tap on a boss-team avatar pins
+     its role label, the second tap opens the profile. */
+(function(){
+ const HOSTS='.btag,.lpill,.avo .chip,#teams.bx .bxa,.sk-term';
+ let warmT=0,coolT=0;
+ const cv=document.createElement('canvas').getContext('2d');
+ const clampShift=el=>{const txt=el.dataset.tip||el.dataset.stu||'';if(!txt)return;
+  cv.font='800 13px "Nunito Sans",sans-serif';
+  const w=Math.min(260,Math.ceil(cv.measureText(txt).width)+26),r=el.getBoundingClientRect(),cx=r.left+r.width/2;
+  const want=Math.max(8+w/2,Math.min(cx,innerWidth-8-w/2));
+  el.style.setProperty('--tipsh',(want-cx)+'px');};
+ document.addEventListener('mouseover',e=>{const h=e.target.closest(HOSTS);if(!h||h.contains(e.relatedTarget))return;
+  clearTimeout(coolT);clearTimeout(warmT);
+  warmT=setTimeout(()=>document.body.classList.add('tip-warm'),350);});
+ document.addEventListener('mouseout',e=>{const h=e.target.closest(HOSTS);if(!h||h.contains(e.relatedTarget))return;
+  clearTimeout(warmT);clearTimeout(coolT);
+  coolT=setTimeout(()=>document.body.classList.remove('tip-warm'),300);});
+ document.addEventListener('mouseover',e=>{const h=e.target.closest('.lpill,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
+ document.addEventListener('focusin',e=>{const h=e.target.closest('.lpill,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
+ const noHover=matchMedia('(hover:none)');
+ /* tip1b: WebKit/Safari does not fire click for a tap on a non-clickable area,
+    so outside-close also listens on pointerdown (filter chat caught this on 430) */
+ document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.btag'))document.querySelectorAll('.btag.tip-on').forEach(y=>{y.classList.remove('tip-on');y.blur();});
+  if(!e.target.closest('#teams.bx .bxa')){document.querySelectorAll('#teams.bx .bxa.tip-on').forEach(y=>y.classList.remove('tip-on'));
+   document.querySelectorAll('#teams.bx .bxrow.tip-open').forEach(y=>y.classList.remove('tip-open'));}
+  if(!e.target.closest('details.qh'))document.querySelectorAll('details.qh[open]').forEach(d=>{d.open=false;});
+  if(!e.target.closest('.sk-term')){const t=document.getElementById('sktip');if(t&&t.classList.contains('show'))skHideTip();}
+ },true);
+ document.addEventListener('click',e=>{
+  const bxa=e.target.closest('#teams.bx .bxa');
+  if(bxa&&noHover.matches&&!bxa.classList.contains('tip-on')){
+   e.preventDefault();e.stopPropagation();clampShift(bxa);
+   document.querySelectorAll('#teams.bx .bxa.tip-on').forEach(y=>y.classList.remove('tip-on'));
+   document.querySelectorAll('#teams.bx .bxrow.tip-open').forEach(y=>y.classList.remove('tip-open'));
+   bxa.classList.add('tip-on');const row=bxa.closest('.bxrow');if(row)row.classList.add('tip-open');return;}
+  if(!e.target.closest('.btag'))document.querySelectorAll('.btag.tip-on').forEach(y=>{y.classList.remove('tip-on');y.blur();});
+  if(!bxa){document.querySelectorAll('#teams.bx .bxa.tip-on').forEach(y=>y.classList.remove('tip-on'));
+   document.querySelectorAll('#teams.bx .bxrow.tip-open').forEach(y=>y.classList.remove('tip-open'));}
+  if(!e.target.closest('details.qh'))document.querySelectorAll('details.qh[open]').forEach(d=>{d.open=false;});
+  if(!e.target.closest('.sk-term')){const t=document.getElementById('sktip');if(t&&t.classList.contains('show'))skHideTip();}
+ },true);
+})();
 // Pyroxene forecast (data/pyro.js from the Pyroxene Planner 3.0 sheet, regenerated ~every 2 weeks).
 // cum in the sheet starts from a 0 balance and assumes no spending; fmt() is declared later in this file, so format inline here.
 // ===== Pyroxene forecast (pyro3): floating icon in #banners opens the shared #apop popup
@@ -3008,8 +3067,10 @@ function skTip(){let t=document.getElementById('sktip');
 function skShowTip(btn){const term=window.SKILL_DATA&&window.SKILL_DATA.terms[btn.dataset.term];if(!term)return;
  const t=skTip();t.innerHTML=`<div class="sk-tip-h">${term.icon?`<img src="Icons/status/${term.icon}" alt="" onerror="this.remove()">`:''}<b>${skEsc(term.title)}</b></div><div>${skEsc(term.tip)}</div>`;
  t.classList.add('show');const r=btn.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
- t.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
- t.style.top=(r.top-h-8>8?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px';t.dataset.for=btn.dataset.term;t.dataset.at=Date.now();}
+ const left=Math.max(8,Math.min(r.left,innerWidth-w-8)),above=r.top-h-8>8;
+ t.style.left=left+'px';t.classList.toggle('below',!above);
+ t.style.setProperty('--skax',Math.max(14,Math.min(r.left+r.width/2-left,w-14))+'px');
+ t.style.top=(above?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px';t.dataset.for=btn.dataset.term;t.dataset.at=Date.now();}
 function skHideTip(){const t=document.getElementById('sktip');if(t){t.classList.remove('show');delete t.dataset.for;}}
 document.getElementById('gmb').addEventListener('click',e=>{
  const term=e.target.closest('.sk-term');
@@ -3033,8 +3094,13 @@ document.getElementById('gmb').addEventListener('click',e=>{
 document.getElementById('gmb').addEventListener('input',e=>{const r=e.target.closest('[data-sk-range]');if(!r)return;
  const card=SK.cards[+r.closest('.sk-card').dataset.card];SK.lv[card.lvKey]=+r.value;skRepaintLv(card.lvKey);});
 const skHover=matchMedia('(hover:hover) and (pointer:fine)'); // touch taps also fire synthetic mouse events; hover only for a real mouse
-document.getElementById('gmb').addEventListener('mouseover',e=>{const t=e.target.closest('.sk-term');if(t&&skHover.matches)skShowTip(t);});
-document.getElementById('gmb').addEventListener('mouseout',e=>{if(skHover.matches&&e.target.closest('.sk-term'))skHideTip();});
+let skInT=0,skOutT=0;
+document.getElementById('gmb').addEventListener('mouseover',e=>{const t=e.target.closest('.sk-term');if(!t||!skHover.matches)return;
+ clearTimeout(skOutT);clearTimeout(skInT);
+ if(document.body.classList.contains('tip-warm'))skShowTip(t);else skInT=setTimeout(()=>skShowTip(t),350);});
+document.getElementById('gmb').addEventListener('mouseout',e=>{const t=e.target.closest('.sk-term');
+ if(!skHover.matches||!t||t.contains(e.relatedTarget))return;
+ clearTimeout(skInT);clearTimeout(skOutT);skOutT=setTimeout(skHideTip,100);});
 document.getElementById('gmb').addEventListener('focusin',e=>{const t=e.target.closest('.sk-term');if(t)skShowTip(t);});
 document.getElementById('gmb').addEventListener('focusout',e=>{if(e.target.closest('.sk-term'))skHideTip();});
 document.querySelector('#gm .gpane').addEventListener('scroll',()=>{const t=document.getElementById('sktip');
@@ -4831,7 +4897,13 @@ function route(){const h=decHash(location.hash.slice(1))||'home';let el=document
   if(deep)zJump(0,el);else if(Math.abs(scrollY-wantY)>1)zJump(wantY);zoomScr(prev,sc,from,prevTop,prevY);});}
 // Esc closes the open screen back into its tile, unless a popup is showing (student sheet #gm, "?" help #hpop, matchup #apop,
 // a frame's source note details.qh): that one closes first. One selector check, not a getComputedStyle scan of the whole page
-addEventListener('keydown',e=>{if(e.key!=='Escape'||!curScr||curScr.id==='home')return;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+ /* tip1: Esc closes the open tooltip layer first, only then the screen */
+ const skt=document.getElementById('sktip');
+ if(skt&&skt.classList.contains('show')){skHideTip();return;}
+ const ton=document.querySelector('.btag.tip-on,#teams.bx .bxa.tip-on');
+ if(ton){ton.classList.remove('tip-on');ton.blur();document.querySelectorAll('#teams.bx .bxrow.tip-open').forEach(y=>y.classList.remove('tip-open'));return;}
+ if(!curScr||curScr.id==='home')return;
  const qh=curScr.querySelector('details.qh[open]');if(qh){qh.open=false;qh.querySelector('summary').focus({preventScroll:true});return;}
  const pop=document.querySelector('#gm.on,#hpop.on,#apop:not([hidden]),#fpop:not([hidden]),#setPop:not([hidden]),#ubpop:not([hidden])');
  if(!pop)location.hash='#home';},true);
@@ -4906,7 +4978,7 @@ const jfdTile=(()=>{const t=document.getElementById('tLock');if(!t)return ()=>{}
   if(k!==key){key=k;t.classList.remove('lock');t.classList.add('open');t.removeAttribute('aria-disabled');
    const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g],pr=b.p?' (dự đoán theo lịch JP)':'';
    lab.innerHTML=`<b>${on?b.t:'Joint Firing Drill'}</b><small></small>`;
-   t.title=on?`Joint Firing Drill · ${b.t} Exercise · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)`
+   t.title=on?`Joint Firing Drill · ${b.t} Exercise · giáp ${arm} · ${gn}`
     :soon?`Joint Firing Drill · đợt sau: ${b.t} Exercise, mở ${VN(b.S)} (giờ VN)${pr}`:'Joint Firing Drill · chưa có lịch đợt mới';
    tag.textContent=on?'Đang mở':soon?'Sắp mở':'';
    const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();}
@@ -4925,7 +4997,7 @@ t.classList.remove('lock');t.classList.add('open');t.removeAttribute('aria-disab
   const arm=AR[b.a][1].replace('Giáp ',''),gn=JFDG[b.g];
   put(tag,on?'Đang mở':'');
   put(sm,on?`${b.n} · còn ${days(b.E-now)} ngày`:soon?`${b.n} · mở sau ${days(b.S-now)} ngày`:'chưa có lịch');
-  t.title=`Final Restriction Release · ${b.n} · giáp ${arm} · ${gn}\n${VN(b.S)} → ${VN(b.E)} (giờ VN)\nLịch dự đoán theo JP (ba.joexyz.online), chưa xác nhận trong game`;
+  t.title=`Final Restriction Release · ${b.n} · giáp ${arm} · ${gn}`;
   const d=t.querySelector('.dot');if(on&&!d)t.insertAdjacentHTML('beforeend','<span class="dot"></span>');else if(!on&&d)d.remove();};})();
 // a locked lobby card (JFD / FRR between seasons, owner's rule 03/12) can't be entered: the tap only gives it a short shake,
 // the "mở sau … ngày" line already says when it opens. Capture phase, so the screen zoom never starts
@@ -6613,7 +6685,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    <label class="inv-eli"><span>Eligma đang có</span><input type="number" min="0" step="1" inputmode="numeric" aria-label="Eligma đang có"></label></div>
   <p class="inv-note"></p>
   <div class="inv-bar"><div class="inv-zone"><div class="inv-zlab">Loại đầu tư</div><div class="inv-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}"><span class="tlab">${l}</span></button>`).join('')}</div></div>
-   <div class="inv-zone"><div class="inv-zlab">Lọc theo</div><div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"${k==='raid'&&R.length?` title="${R.map((r,i)=>rname(i)+' ('+rwhen(r)+')').join(' · ')}"`:''}><span class="tlab">${l}</span></button>`).join('')}</div></div></div>
+   <div class="inv-zone"><div class="inv-zlab">Lọc theo</div><div class="inv-chips">${CHIPS.map(([k,l])=>`<button type="button" data-f="${k}"><span class="tlab">${l}</span></button>`).join('')}</div></div></div>
   <div class="inv-list"></div><p class="inv-done"></p></div>
  <details class="inv-more"><summary>Xem thêm: bảng giá UE, quy tắc chi Eligma, thứ tự nâng và máy tính Eligma</summary></details>`;
  host.parentNode.insertBefore(sec,host);
