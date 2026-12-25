@@ -1,3 +1,35 @@
+## 25/12/2026 · a11y1b (Muse): MomoTalk tương phản + focus + reduced-motion
+
+- Sensei chốt phương án A mock màu: hồng game đúng `#EF97A5` (không phải
+  `#ff8fab` tự chọn ở mom1), chữ mực `#15304d` cả hai theme đạt 6,17:1
+  (không dùng `var(--ink)` vì theme tối ink sáng). Token `--momo-*` khai
+  một chỗ ở khối Momo; tag Hôm nay `#ff5c8a` chữ mực, tim chữ mực trên
+  `#ffe3ec`, nút phát/màn trống hồng game chữ mực, badge đếm `#b4192f`
+  chữ trắng, bỏ opacity dòng phụ header + phụ đề chờ.
+- Boot: chữ `#boot .bt` theme sáng mực trên `#6CC4FF` (7,03:1), theme
+  tối giữ trắng trên `#1E222D` (selector theo `html[data-theme]`).
+- Modal `#momoPop`: lưu phần tử đang focus, mở xong focus nút đóng
+  (sau intro như Changelog, reduced-motion focus ngay), trap
+  Tab/Shift+Tab, Escape đóng, đóng trả focus về icon MomoCall; focus
+  giữ qua Mở hết/hàng học sinh/quay lại. Aria-label Tin chưa đọc kèm
+  số, badge `aria-hidden`.
+- Reduced-motion bao hết animation/transition Momo; bỏ animate opacity
+  cả panel ở open/close mọi chế độ, giữ phóng từ icon cụm + intro
+  header thu về 64px mọi lần mở. Xóa code chết `.momo-splash`,
+  `momoPeach/momoSplash`, biến `splashed`, selector `.momo-chat`.
+- Không đụng kính/bo góc/cỡ chữ/vùng bấm 44px toàn web/lint config.
+  Nền seo3 `132d0f0`. Cache `d=20261225-a11y1b` (a11y1 bị lọc độc lập
+  trả lại, không chép zip a11y1 cũ).
+- Vòng 2 a11y1b theo lọc độc lập: trong intro phần dưới header `inert`,
+  focus giữ ở container popup (Tab/Shift+Tab không lọt xuống rail), hết
+  intro chỉ focus nút đóng nếu người dùng chưa tự di chuyển focus.
+  Mọi render xóa phần tử đang focus đi qua `keepFocus`: phần tử tương
+  đương → hàng đã chọn/nút quay lại → tab rail đang active → nút đóng,
+  không rơi focus ra ngoài modal (tab chưa đọc bấm hàng, quay lại điện
+  thoại, Xem tất cả học sinh, Mở hết/Mở dần, đổi tab, tìm, sắp xếp).
+  Ô Tìm có viền `focus-within` 2px `--focus`; placeholder sáng dùng
+  `--muted` (4,75:1) riêng Momo, không đổi `--ph` toàn cục.
+
 ## 25/12/2026 · seo3 (Muse): tên site Google thành Schale Report
 
 - Google hiện tên site "Cloudflare" vì trang ở subdomain pages.dev và

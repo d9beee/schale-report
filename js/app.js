@@ -6954,7 +6954,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    document.head.appendChild(sc);});
   return dataP;}
  function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;window.__momoVoiceHold=false;}
- let splashed=false,rowAnim=true;
+ let rowAnim=true;
  function shell(data){
   body.innerHTML=`<div class="momo-win${cur?' chat-open':''}">
    <div class="momo-bar"><img src="Icons/badge/rp-momo-peach.png" alt=""><b>MomoTalk</b>
@@ -6964,7 +6964,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    <div class="momo-cols">
     <nav class="momo-rail">
      <button type="button" data-tab="all" class="${tab==='all'?'on':''}" aria-label="Tất cả học sinh"><img src="Icons/badge/rp-momo-student.png" alt=""></button>
-     <button type="button" data-tab="unread" class="${tab==='unread'?'on':''}" aria-label="Tin chưa đọc"><img src="Icons/badge/rp-momo-chat.png" alt="">${unreadN()?`<span class="momo-rail-n">${unreadN()}</span>`:''}</button>
+     <button type="button" data-tab="unread" class="${tab==='unread'?'on':''}" aria-label="Tin chưa đọc${unreadN()?', '+unreadN()+' tin':''}"><img src="Icons/badge/rp-momo-chat.png" alt="">${unreadN()?`<span class="momo-rail-n" aria-hidden="true">${unreadN()}</span>`:''}</button>
     </nav>
     <div class="momo-listpane">
      <div class="momo-lhead"><b id="momoLhead">${tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)'}</b>
@@ -6977,14 +6977,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     </div>
     <div class="momo-chatpane" id="momoChat"></div>
    </div></div>`;
-  document.getElementById('momoAll').onclick=()=>{S.all=S.all?0:1;save();window.__momoSync();shell(data);};
+  document.getElementById('momoAll').onclick=()=>{S.all=S.all?0:1;save();window.__momoSync();keepFocus(()=>shell(data));};
   body.querySelectorAll('.momo-rail button').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;
    body.querySelectorAll('.momo-rail button').forEach(x=>x.classList.toggle('on',x===b));
    document.getElementById('momoLhead').textContent=tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)';
-   renderList(data);});
+   keepFocus(()=>renderList(data));});
   const q=document.getElementById('momoQ');
-  q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();renderList(data);});
-  document.getElementById('momoSort').onchange=e=>{sortBy=e.target.value;renderList(data);};
+  q.addEventListener('input',()=>{query=q.value.trim().toLowerCase();keepFocus(()=>renderList(data));});
+  document.getElementById('momoSort').onchange=e=>{sortBy=e.target.value;keepFocus(()=>renderList(data));};
   renderList(data);rowAnim=false;renderChat(data);
  }
  function renderList(data){
@@ -7012,9 +7012,9 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   body.querySelectorAll('.momo-row').forEach(b=>b.onclick=()=>{
    const stu=data.find(x=>x.id===b.dataset.id);if(!stu)return;
    if(S.ur[stu.id]){delete S.ur[stu.id];save();window.__momoSync();
-    const rn=document.querySelector('.momo-rail-n');if(rn){const n=unreadN();if(n)rn.textContent=n;else rn.remove();}
+    const rn=document.querySelector('.momo-rail-n');if(rn){const n=unreadN();if(n)rn.textContent=n;else rn.remove();const rb=body.querySelector('[data-tab="unread"]');if(rb)rb.setAttribute('aria-label','Tin chưa đọc'+(n?', '+n+' tin':''));}
     if(tab==='unread')document.getElementById('momoLhead').textContent='Tin chưa đọc ('+unreadN()+')';}
-   cur=stu;body.querySelector('.momo-win').classList.add('chat-open');renderList(data);renderChat(data);});
+   cur=stu;body.querySelector('.momo-win').classList.add('chat-open');keepFocus(()=>{renderList(data);renderChat(data);},matchMedia('(max-width:900px)').matches?'#momoBack':'.momo-row.sel');});
  }
  function wave(){const hs=[10,16,22,14,24,18,11,20,15,23,12,17,21,13,19,10,16,22,14,18];
   return hs.map((h,j)=>`<i style="height:${h}px;animation-delay:${j*45}ms"></i>`).join('');}
@@ -7027,14 +7027,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    <img src="${av(stu.name)}" alt=""><b>${stu.name}</b><small>đã mở ${k}/5</small></div>
    <div id="momoMsgs"><div class="momo-msg"><img src="${av(stu.name)}" alt="">
     <div><div class="momo-nm">${stu.name}</div><div class="momo-typing"><i></i><i></i><i></i></div></div></div></div>`;
-  document.getElementById('momoBack').onclick=()=>{cur=null;body.querySelector('.momo-win').classList.remove('chat-open');renderList(data);renderChat(data);};
+  document.getElementById('momoBack').onclick=()=>{const id=cur&&cur.id;cur=null;body.querySelector('.momo-win').classList.remove('chat-open');keepFocus(()=>{renderList(data);renderChat(data);},id?'.momo-row[data-id="'+id+'"]':null);};
   clearTimeout(typeT);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   typeT=setTimeout(()=>{
    const box=document.getElementById('momoMsgs');if(!box||cur!==stu)return;
-   if(k===0){box.innerHTML=`<div class="momo-msg"><img src="${av(stu.name)}" alt="">
-     <div class="momo-bcol"><div class="momo-nm">${stu.name}</div><div class="momo-bub grey">Chưa có tin nhắn nào. Chờ ${stu.name} nhắn cho Sensei nhé.</div></div></div>`;return;}
-   box.innerHTML=stu.calls.map((parts,i)=>{
+   if(k===0){keepFocus(()=>{box.innerHTML=`<div class="momo-msg"><img src="${av(stu.name)}" alt="">
+     <div class="momo-bcol"><div class="momo-nm">${stu.name}</div><div class="momo-bub grey">Chưa có tin nhắn nào. Chờ ${stu.name} nhắn cho Sensei nhé.</div></div></div>`;});return;}
+   keepFocus(()=>{box.innerHTML=stu.calls.map((parts,i)=>{
     if(i>=k)return `<div class="momo-msg" style="animation-delay:${i*110}ms"><img src="${av(stu.name)}" alt="">
      <div class="momo-bcol"><div class="momo-nm">${stu.name}</div><div class="momo-bub grey">${TITLES[i]} · chưa mở</div></div></div>`;
     const dur=parts.reduce((s,p)=>s+p[1],0);
@@ -7047,7 +7047,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
       <small class="momo-ct">${TITLES[i]}</small>
       <div id="momoCap${i}"><div class="momo-cap momo-cap-idle">Bấm phát để nghe, phụ đề hiện ở đây.</div></div>
      </div></div></div>`;}).join('');
-   box.querySelectorAll('.momo-play').forEach(b=>b.onclick=()=>toggle(stu,+b.dataset.i));
+   box.querySelectorAll('.momo-play').forEach(b=>b.onclick=()=>toggle(stu,+b.dataset.i));});
   },reduced?0:950);
  }
  function syncPlayUI(){body.querySelectorAll('.momo-play').forEach(b=>{const i=+b.dataset.i;
@@ -7077,29 +7077,71 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    B=document.getElementById('momo');if(!ic||!B)return 'scale(.06)';
   const r=ic.getBoundingClientRect(),q=B.getBoundingClientRect();
   return `translate(${Math.round(r.left+r.width/2-q.left-q.width/2)}px,${Math.round(r.top+r.height/2-q.top-q.height/2)}px) scale(.06)`;};
- let introT=0;
- function openPop(){ensureToday();window.__momoSync();rowAnim=true;
+ let introT=0,lastFocus=null,introFocusMoved=false;
+ const focusables=()=>[...pop.querySelectorAll('button:not([disabled]),input,select,a[href],[tabindex]:not([tabindex="-1"])')]
+  .filter(e=>e.getClientRects().length);
+ /* a11y1b: a render that deletes the focused node must not drop focus out of
+    the modal. Order: same control again -> preferred (selected row / back)
+    -> active rail tab -> close button. */
+ function keepFocus(fn,prefer){
+  const a=document.activeElement;let sel=null;
+  if(a&&pop.contains(a)){
+   if(a.id)sel='#'+a.id;
+   else if(a.dataset&&a.dataset.tab)sel='[data-tab="'+a.dataset.tab+'"]';
+   else if(a.classList.contains('momo-row'))sel='.momo-row[data-id="'+a.dataset.id+'"]';
+   else if(a.classList.contains('momo-play'))sel='.momo-play[data-i="'+a.dataset.i+'"]';
+   else if(a.classList.contains('momo-x'))sel='.momo-x';}
+  fn();
+  if(!pop.classList.contains('on'))return;
+  const now=document.activeElement;
+  if(now&&pop.contains(now))return;
+  const vis=e=>e&&e.getClientRects().length?e:null;
+  const t=vis(sel&&body.querySelector(sel))||vis(prefer&&body.querySelector(prefer))
+   ||vis(body.querySelector('.momo-rail button.on'))||vis(body.querySelector('.momo-x'));
+  if(t)t.focus();}
+ pop.tabIndex=-1;
+ document.addEventListener('focusin',e=>{if(pop.classList.contains('intro')&&e.target!==pop)introFocusMoved=true;});
+ function openPop(){if(pop.classList.contains('on'))return;
+  lastFocus=document.activeElement;ensureToday();window.__momoSync();rowAnim=true;
   loadData().then(data=>{shell(data);pop.classList.add('on');document.body.style.overflow='hidden';
-   const B=document.getElementById('momo');
-   if(calm()){pop.animate([{opacity:0},{opacity:1}],{duration:150});return;}
-   pop.classList.add('intro');
-   B.animate([{transform:atIcon(),opacity:.3},{transform:'none',opacity:1}],
+   const B=document.getElementById('momo'),X=pop.querySelector('.momo-x');
+   if(calm()){if(X)X.focus();return;}
+   pop.classList.add('intro');introFocusMoved=false;
+   const cols=pop.querySelector('.momo-cols');if(cols)cols.inert=true;
+   pop.focus(); /* a11y1b: hold focus on the dialog while the intro header covers the content */
+   B.animate([{transform:atIcon()},{transform:'none'}],
     {duration:500,easing:'cubic-bezier(.32,.72,0,1)'});
    pop.animate([{backgroundColor:'rgba(15,40,70,0)'},{backgroundColor:'rgba(15,40,70,.45)'}],{duration:300});
-   clearTimeout(introT);introT=setTimeout(()=>pop.classList.remove('intro'),1500);})
+   clearTimeout(introT);introT=setTimeout(()=>{pop.classList.remove('intro');
+    const c=pop.querySelector('.momo-cols');if(c)c.inert=false;
+    if(X&&!introFocusMoved)X.focus();},1500);}) /* focus() can fail while #app is still visibility:hidden at boot */
    .catch(()=>{body.innerHTML='<p class="momo-none">Không tải được dữ liệu MomoCall, Sensei tải lại trang giúp mình nhé.</p>';});}
- function closePop(){stopAudio();clearTimeout(introT);
+ function closePop(){if(!pop.classList.contains('on'))return;stopAudio();clearTimeout(introT);
   const B=document.getElementById('momo'),end=()=>{pop.classList.remove('on','intro');
-   document.body.style.overflow='';window.__momoSync();};
-  if(calm()||!pop.classList.contains('on'))return end();
+   const c=pop.querySelector('.momo-cols');if(c)c.inert=false;
+   document.body.style.overflow='';window.__momoSync();
+   const icon=document.querySelector('#nwCluster [data-act="momo"]');
+   const back=(lastFocus&&lastFocus!==document.body&&lastFocus.isConnected
+    &&lastFocus.getClientRects().length&&(lastFocus.tabIndex>=0||lastFocus.matches('button,a[href],input,select')))?lastFocus
+    :(icon&&icon.getClientRects().length?icon:document.querySelector('#nwCluster .nw-arrow'));
+   lastFocus=null;if(back)back.focus();};
+  if(calm())return end();
   const o={duration:220,easing:'ease-in',fill:'forwards'},
-   a=B.animate([{transform:'none',opacity:1},{transform:atIcon(),opacity:0}],o);
+   a=B.animate([{transform:'none'},{transform:atIcon()}],o);
   pop.animate([{backgroundColor:'rgba(15,40,70,.45)'},{backgroundColor:'rgba(15,40,70,0)'}],o);
   a.onfinish=()=>{B.getAnimations().concat(pop.getAnimations()).forEach(x=>x.cancel());end();};}
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-act="momo"]'))openPop();
   else if(e.target.closest('[data-act="momo-close"]')||e.target===pop)closePop();});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))closePop();});
+ addEventListener('keydown',e=>{if(!pop.classList.contains('on'))return;
+  if(e.key==='Escape'){closePop();return;}
+  if(e.key!=='Tab')return;
+  if(pop.classList.contains('intro')){e.preventDefault();pop.focus();return;}
+  const f=focusables();if(!f.length)return;
+  const i=f.indexOf(document.activeElement);
+  if(i===-1){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();}
+  else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus();}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}});
  if(location.hash==='#s-momo')openPop();
  window.__momoSync();
 })();
