@@ -1,3 +1,32 @@
+## 25/12/2026 · tap1 (Muse): vùng bấm 44px màn Nhiệm vụ (mẫu đầu)
+
+- Sensei chốt làm màn Nhiệm vụ trước làm mẫu vùng bấm 44px, nền
+  lint1b `3fdadba`. Kiểm kê lại 412/430/desktop đủ 6 tab: trong
+  `#s-task` chỉ hai họ dưới chuẩn — ô tích `.tk-ck` 36x36 (15 ở tab
+  Tất cả) và nút Đi tới `.tk-go` 75,5x40 (13); tab 48px điện thoại/
+  46px desktop, Hoàn thành tất cả 44px điện thoại nhưng 40px desktop.
+  Số 33 của báo cáo kiểm duyệt gồm cả ngoài màn: thanh trượt BGM
+  `#bgmVol` 104x16 nằm ở topbar dùng chung mọi màn, không thuộc
+  Nhiệm vụ nên gói này không sửa, ghi nhận cho gói topbar sau.
+- Sửa tại khối canonical Nhiệm vụ `css/ui.css`, không chồng override:
+  `.tk-ck` hộp thật 44x44 trong suốt, vòng tròn nhìn thấy giữ 36px
+  bằng `::before` inset 4px (hover/done/tối chuyển sang `::before`),
+  cột lưới hàng 40/36px -> 44px; `.tk-go` và `.tk-all` min-height
+  44px mọi viewport. Không đụng tab vách nghiêng -12°, số đếm,
+  Roster/FRR/JFD để gói sau. Cache ui `d=20261225-tap1`.
+- Nghiệm thu Playwright desktop 1280 + Android 412 + Chromium 430
+  (WebKit không khởi động được trên VM lượt này: symlink thư viện
+  gstreamer của bản build hỏng, chưa kiểm WebKit/iPhone thật) x
+  sáng/tối, bấm thật đủ 6 tab: trong `#s-task` còn 0 vùng tương tác
+  <44x44 mọi tab, tọa độ thanh tab + khối tiến độ qua 6 tab lệch
+  0px, tràn ngang 0, 0 lỗi JS. Bấm góc hộp tích (ngoài đĩa 36px,
+  trong hộp 44px) tích được 0/15 -> 1/15, bỏ tích về 0/15, Đi tới
+  chuyển đúng màn, Hoàn thành tất cả 6/15 (9 việc UE không tự tích
+  theo logic cũ) và reload giữ nguyên. Layout spec tasks Android
+  toàn trang: 42 -> 12 vùng <44px (12 còn lại ngoài `#s-task`:
+  topbar/slider BGM/cụm icon), laptop đạt. `npm run lint` xanh
+  0 errors, check-rules đạt.
+
 ## 25/12/2026 · lint1b (Muse): xanh lint/rules, đồng bộ luật máy kiểm
 
 - Nền a11y1b `3dc3d24`. Không sửa giao diện css/js/index.html nên

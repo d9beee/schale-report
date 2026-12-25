@@ -416,11 +416,14 @@ html[data-theme=dark] #order.card{background:linear-gradient(rgba(20,22,42,.86),
 .tk-prog small{color:var(--muted-on-glass);font-size:var(--fs-sm);font-weight:700}
 .tk-prog .pbar{grid-column:1/-1}.tk-prog .pbar i{background:var(--cy);transition:width .3s}
 .tk-list{display:grid;gap:8px}
-.tk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--cy);padding:10px 14px;transition:opacity .2s}
-/* empty tick circle: a clear mid-grey ring that stands out from the row */
-.tk-ck{width:36px;height:36px;border-radius:50%;border:2.5px solid #7f93ab;background:#fff;color:transparent;font-size:1.125rem;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:.15s}
-.tk-ck:hover:not(:disabled){border-color:var(--sky-ink);color:var(--sky-ink)}
-.tk.done .tk-ck{background:var(--cy);border-color:var(--sky-ink);color:#fff}
+.tk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--cy);padding:10px 14px;transition:opacity .2s}
+/* tap1: real 44x44 touch box (DESIGN section 8), the visible tick disc stays 36px via ::before */
+.tk-ck{position:relative;isolation:isolate;width:44px;height:44px;border:0;background:transparent;color:transparent;font-size:1.125rem;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0}
+.tk-ck::before{content:"";position:absolute;inset:4px;z-index:-1;border-radius:50%;border:2.5px solid #7f93ab;background:#fff;transition:.15s}
+.tk-ck:hover:not(:disabled){color:var(--sky-ink)}
+.tk-ck:hover:not(:disabled)::before{border-color:var(--sky-ink)}
+.tk.done .tk-ck{color:#fff}
+.tk.done .tk-ck::before{background:var(--cy);border-color:var(--sky-ink)}
 .tk-ck:disabled{cursor:default}
 /* done row: calmer (grey stripe, soft fill, struck title) but full-strength text so it stays readable */
 .tk.done{background:#f3f6fa;border-left-color:#b8c6d6}
@@ -434,20 +437,21 @@ html[data-theme=dark] #order.card{background:linear-gradient(rgba(20,22,42,.86),
 .tkn{font-size:var(--fs-xs);font-weight:700;opacity:.8;margin-left:2px}
 /* "Đi tới" of a task = the page's main action button (.go: yellow, slant, 40px); no underline, and (like "Xong") centred
    vertically at the right end of the row (.go's own align-self:flex-start pushed it to the top) */
-.tk-go{text-decoration:none}
+.tk-go{text-decoration:none;min-height:44px!important}
 :is(.tk-go,.tk-ok){align-self:center!important;justify-self:end;margin:0!important}
 .tk-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
 .tk-foot .lnote{margin:0;flex:1 1 280px}
-.tk-all{font-size:var(--fs-md)!important;padding:10px 26px!important}
+.tk-all{font-size:var(--fs-md)!important;padding:10px 26px!important;min-height:44px!important}
 .tk-all:disabled{filter:grayscale(1);opacity:.5;cursor:default}
-html[data-theme=dark] :is(.tasks,.tk,.tk-ck){background:var(--paper);border-color:var(--line)}
-html[data-theme=dark] .tk-ck{border-color:#9aa1d6}
+html[data-theme=dark] :is(.tasks,.tk){background:var(--paper);border-color:var(--line)}
+html[data-theme=dark] .tk-ck::before{background:var(--paper);border-color:#9aa1d6}
 html[data-theme=dark] .tk.done{background:#1b1d36}
 html[data-theme=dark] .tk.done .tk-t b{text-decoration-color:rgba(255,255,255,.45)}
 html[data-theme=dark] .tk-ok{background:rgba(33,179,127,.18);color:#7fe0b8}
-html[data-theme=dark] .tk.done .tk-ck{background:var(--cy);border-color:var(--sky-ink);color:#fff}
+html[data-theme=dark] .tk.done .tk-ck{color:#fff}
+html[data-theme=dark] .tk.done .tk-ck::before{background:var(--cy);border-color:var(--sky-ink)}
 html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
-@media (max-width:600px){.tk{grid-template-columns:36px minmax(0,1fr)}:is(.tk-go,.tk-ok){grid-column:2;justify-self:start!important}}
+@media (max-width:600px){.tk{grid-template-columns:44px minmax(0,1fr)}:is(.tk-go,.tk-ok){grid-column:2;justify-self:start!important}}
 /* TA/GA: the two boss cards always match in height; the "Xem cơ chế" button sits at the bottom of each card at full width;
    quick prep (sample team + must rules) folded inside each card, season list underneath */
 #live,#frr{display:flex;flex-direction:column}
