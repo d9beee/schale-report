@@ -1,3 +1,60 @@
+## 25/12/2026 · lint1b (Muse): xanh lint/rules, đồng bộ luật máy kiểm
+
+- Nền a11y1b `3dc3d24`. Không sửa giao diện css/js/index.html nên
+  không tăng cache (luật B check-rules chỉ đòi index/team notes khi
+  sửa css/ hoặc js/). Không đụng bốn file chỉ đọc.
+- Stylelint: core không có ignore theo selector nên thêm plugin
+  `tools/stylelint-schale.mjs` (file mới) hai luật `schale/*` thay
+  `declaration-property-value-disallowed-list`. Vòng 2 lint1b theo
+  lọc độc lập (bản regex lỏng lọt selector ghép): plugin parse
+  selector tử tế, tách từng selector trong list, MỖI selector phải
+  tự khớp mẫu cho phép. Polygon chỉ dạng <họ tab>>button(+button)
+  (::before) với họ tab khai allowTabFamilies, scope tổ tiên chỉ
+  #s-task/#s-banner/#gm/theme tối, :is trần mọi nhánh là họ tab,
+  cộng `#bw .bw-fill`; `.ttabs>button,.evil`, `.evil:is(.ttabs)`,
+  attribute/universal/:where/:has, POLYGON hoa, `polygon (` đều đỏ.
+  Align: cấm cả align-items/align-self/place-items/place-self trục
+  dọc start/flex-start/self-start (kể cả safe/hoa thường; place-*
+  thành phần hai là justify ngang không cấm); allowlist selector
+  chính xác 14 chỗ align-items + 6 chỗ align-self hợp lệ ngoài
+  hàng thẻ (.go, .tk-c, tlab, tic, .bmore, .gid .pin), place-*
+  start hiện không có chỗ hợp lệ nào. Ma trận âm tính tạm 64 ca
+  (21 polygon + 10 align + 18 vàng xấu đều đỏ, 15 ca tốt đều qua),
+  file tạm đã xóa. Kết quả: 44 errors -> 0, warnings giữ 457.
+- check-rules luật vàng: `.go` + `.scn-file` + `.nw-go` (CTA lặp
+  cùng loại theo uxg1) neo chặt: mọi selector trong list phải tự
+  là CTA (compound cuối đúng một class CTA, không
+  :is/:not/:where/:has/attribute/universal), tổ tiên chỉ scope
+  khai sẵn #s-new/.scn-calbtns/theme tối nối descendant/child nên
+  `#s-new .nw-go` qua còn `.evil .go` đỏ; bắt cả rgb/rgba/hsl/hex
+  alpha tương đương #fde100/#d4bc00 và khai báo lại --ylw ngoài
+  :root. 3 vi phạm -> 0.
+- Tests: test viewport chống khóa zoom chuyển skip kèm lý do
+  ngoại lệ Sensei chốt 04/12 (DESIGN §8). `tests/helpers.js` tự
+  gieo trạng thái mẫu xác định (ba_terms_v1, ba_rbase demo,
+  ba_clog 1.7) thay `tests/state.json` ghi tay rỗng; không dữ
+  liệu cá nhân, theme vẫn ép bằng đồng hồ. Baseline vẫn rỗng,
+  KHÔNG chạy baseline: số lỗi Playwright hiện tại là nợ thật
+  (vùng bấm <44px, axe), chốt baseline chờ Sensei đồng ý riêng.
+  Playwright toàn bộ sau gieo trạng thái: 21 passed / 48 skipped
+  (44 a11y ngoài iPhone+laptop + 4 viewport ngoại lệ) / 67 failed,
+  hết kẹt cổng điều khoản; failed gồm nợ thật (vùng bấm, axe) lẫn
+  timeout/browser-closed trong VM, chưa phải xanh.
+- Bảng tra tham chiếu DESIGN cũ (bản hiện tại chỉ §1-§8, 122
+  dòng; §9+ trong code/notes/tests là số mục bản cũ):
+  §9 kiểm nghiệm/bố cục -> §6 + §8; §10 chuyển động -> §6;
+  §13 boss -> §7; §14 thanh cuộn/pattern -> §6 + §8;
+  §15 độ mới dữ liệu -> §5; §19 popup gacha -> §7;
+  §21 số liệu -> §3; §22 cấm :has()/chip stats -> §1 + §7;
+  §23 ổn định bố cục -> §6. Luật tab nghiêng thắng DESIGN §4
+  chữ cũ theo uifix3 ghi ở đây (DESIGN chỉ đọc).
+- MomoTalk/MomoCall tóm tắt (CODEMAP chỉ đọc, ghi ở đây): popup
+  `#momoPop` kiểu Changelog mở từ icon cụm sảnh, dữ liệu lười
+  `data/momocall.js` 21 em/105 cuộc/1.047 đoạn phụ đề Việt,
+  khóa `ba_momo` mở khóa mỗi ngày một em reset 02:00 VN, audio
+  CDN Joe credit Bản quyền & nguồn, header hồng game `#EF97A5`
+  chữ mực (a11y1b `3dc3d24`, cache `d=20261225-a11y1b`).
+
 ## 25/12/2026 · a11y1b (Muse): MomoTalk tương phản + focus + reduced-motion
 
 - Sensei chốt phương án A mock màu: hồng game đúng `#EF97A5` (không phải

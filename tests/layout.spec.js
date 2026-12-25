@@ -1,10 +1,12 @@
-// Kiểm tra bố cục theo DESIGN.md: không tràn ngang, vùng bấm >= 44px (điện thoại), viewport cho phép zoom.
+// Kiểm tra bố cục theo DESIGN.md §8: không tràn ngang, vùng bấm >= 44px (điện thoại).
 import { test, expect } from '@playwright/test';
 import { SCREENS, openScreen, readBaseline, writeBaseline, UPDATING } from './helpers.js';
 
 const baseline = readBaseline('layout');
 
-test('viewport không chặn phóng to (WCAG 1.4.4)', async ({ page }) => {
+// Ngoại lệ Sensei chốt 04/12/2026 (DESIGN §8): khóa zoom viewport vì pinch zoom
+// phá bố cục tablet; test WCAG 1.4.4 này skip có chủ đích, không phải bỏ sót.
+test.skip('viewport không chặn phóng to (WCAG 1.4.4) — ngoại lệ khóa zoom Sensei chốt 04/12', async ({ page }) => {
   await page.goto('/');
   const content = await page.locator('meta[name="viewport"]').getAttribute('content');
   expect(content, 'Bỏ user-scalable=no và maximum-scale=1.0 khỏi thẻ viewport').not.toMatch(/user-scalable\s*=\s*(no|0)/i);

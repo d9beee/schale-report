@@ -30,6 +30,16 @@ export const UPDATING = !!process.env.UPDATE_BASELINE;
 /* Mở một màn ở theme chỉ định, đảm bảo đã qua cổng và đúng theme */
 export async function openScreen(page, screen, theme) {
   const t = THEMES[theme];
+  // Gieo trạng thái mẫu xác định thay cho tests/state.json ghi tay (lint1):
+  // đã qua điều khoản ba_terms_v1, roster mẫu, changelog đã đọc bản hiện tại.
+  // Không dữ liệu cá nhân; theme vẫn ép bằng đồng hồ như cũ.
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('ba_terms_v1', '1');
+      localStorage.setItem('ba_rbase', JSON.stringify('demo'));
+      localStorage.setItem('ba_clog', '1.7');
+    } catch {}
+  });
   await page.clock.setFixedTime(new Date(t.time)); // chỉ cố định Date, các timer vẫn chạy
   await page.goto(`/#${screen}`);
   await page.waitForLoadState('networkidle');
@@ -38,7 +48,7 @@ export async function openScreen(page, screen, theme) {
   // Cổng điều khoản chưa qua => file state hết hạn
   const gate = page.getByText('Trượt để vào sảnh');
   if (await gate.isVisible().catch(() => false)) {
-    throw new Error('Còn kẹt ở cổng điều khoản. Chạy lại: npm run state (xem README-TOOLING.md).');
+    throw new Error('Còn kẹt ở cổng điều khoản: khóa ba_terms_v1 trong tests/helpers.js có thể đã cũ, kiểm tra phiên bản điều khoản trong js/app.js.');
   }
 
   // Kiểm tra theme đã ép đúng chưa (thanh trình duyệt đổi theo theme, DESIGN.md mục 2)

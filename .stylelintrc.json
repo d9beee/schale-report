@@ -1,22 +1,104 @@
 {
-  "plugins": ["stylelint-declaration-strict-value"],
-  "referenceFiles": ["css/base.css"],
+  "plugins": [
+    "stylelint-declaration-strict-value",
+    "./tools/stylelint-schale.mjs"
+  ],
+  "referenceFiles": [
+    "css/base.css"
+  ],
   "rules": {
-    "no-unknown-custom-properties": [true, { "severity": "warning" }],
-    "scale-unlimited/declaration-strict-value": [
-      ["/color$/", "font-size", "border-radius"],
+    "no-unknown-custom-properties": [
+      true,
       {
-        "ignoreValues": ["inherit", "initial", "unset", "none", "transparent", "currentColor", "0", "50%", "6px"],
+        "severity": "warning"
+      }
+    ],
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/",
+        "font-size",
+        "border-radius"
+      ],
+      {
+        "ignoreValues": [
+          "inherit",
+          "initial",
+          "unset",
+          "none",
+          "transparent",
+          "currentColor",
+          "0",
+          "50%",
+          "6px"
+        ],
         "message": "Dùng token trong DESIGN.md (var(--...)) thay vì giá trị tự đặt: \"${value}\" ở \"${property}\"",
         "severity": "warning"
       }
     ],
-    "declaration-property-value-disallowed-list": [
+    "schale/align-items-start": [
+      true,
       {
-        "align-items": ["start", "flex-start"],
-        "clip-path": ["/polygon/"]
-      },
-      { "message": "DESIGN.md mục 9 cấm align-items:start; mục 4 cấm clip-path polygon (góc cắt)." }
+        "allowSelectors": [
+          ".sec-head",
+          "#home .tile",
+          "#home .tile:is(#tSrv,#tLock,#tFrr)",
+          "#home .tile:is(#tSrv,#tLock,#tFrr) .tlab",
+          "#home :is(#tRaid,#tBan,#tPvp,#tStu,#tUe)",
+          ".myue .mu-c",
+          ".tos-agree",
+          ".bxtop",
+          "#s-new .nw-step",
+          "#mbx",
+          "#mbx .nw-cluster",
+          "#s-new .nw-row",
+          "#invest .inv-bar",
+          "#momo .momo-msg"
+        ],
+        "allowSelfSelectors": [
+          ".go",
+          ".tk-c",
+          "#home .tile:is(#tSrv,#tLock,#tFrr) .tlab",
+          "#home .tile.cmp .tic",
+          ".bmore",
+          ".gid .pin"
+        ]
+      }
+    ],
+    "schale/clip-path-polygon": [
+      true,
+      {
+        "allowTabFamilies": [
+          ".ttabs",
+          ".gtabs .seg",
+          ".useg",
+          ".pvtabs",
+          "#s-new .nw-tabs",
+          "#bw",
+          "#uboss",
+          "#uarm",
+          "#bf",
+          "#rfil",
+          "#tkTabs",
+          ".settabs",
+          ".inv-tabs",
+          ".inv-chips",
+          ".uepick",
+          ".sk-seg",
+          "#apop .bxseg"
+        ],
+        "allowScopes": [
+          "#s-task",
+          "#s-banner",
+          "#gm",
+          "html[data-theme=dark]"
+        ],
+        "allowExtraSelectors": [
+          "#bw .bw-fill",
+          "#bw .bw-fill::before",
+          "html[data-theme=dark] #bw .bw-fill",
+          "html[data-theme=dark] #bw .bw-fill::before"
+        ]
+      }
     ]
   }
 }
