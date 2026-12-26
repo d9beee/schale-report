@@ -3,9 +3,11 @@
  // 1) things that open a popup on click but are plain span / div / img (student names & avatars, growth chips, boss links):
  //    make them reachable with Tab, announce them as buttons, and let Enter / Space click them. One delegated key handler;
  //    new elements from later renders are marked in one batch per frame.
- const ACT='[data-stu],.hasg,.bl';
+ const ACT='[data-stu],.hasg,.bl[data-k]';
  const mark=root=>{(root.matches&&root.matches(ACT)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(ACT):[])]).forEach(el=>{
-  if(el.hasAttribute('tabindex')||el.closest('button,a[href]'))return;el.tabIndex=0;el.setAttribute('role','button');
+  // skip nested: an avatar img inside its own chip (both carry data-stu) must not become a second
+  // focusable button inside the chip button (axe nested-interactive, tap3 FRR); the chip stays the target
+  if(el.hasAttribute('tabindex')||el.closest('button,a[href]')||(el.parentElement&&el.parentElement.closest(ACT)))return;el.tabIndex=0;el.setAttribute('role','button');
   if(el.tagName==='IMG'&&el.dataset.stu)el.setAttribute('aria-label',el.dataset.stu);});};
  mark(document.body);
  let Q=[],f=0;new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&Q.push(n)));

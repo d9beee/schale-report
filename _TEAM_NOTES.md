@@ -1,3 +1,39 @@
+## 26/12/2026 · tap3 (Muse): vùng bấm 44px màn FRR
+
+- Sensei chốt làm tiếp FRR sau tap2 JFD đã push `ecf6d90`.
+  FRR = Final Restriction Release, màn `#s-frr`. Kiểm kê độc lập
+  desktop 1280/Android 412/WebKit 430 thật x sáng/tối: 31 phần tử
+  tương tác, 29 dưới 44px — chip đội gợi ý `.avo .chip` 42x42 kèm
+  avatar `.av-s` 42x42 lồng trong (10 cặp, axe nested-interactive
+  10 node), pill giáp/đạn `.lpill` 28x28 x2, pill lịch mùa
+  `.lpill.sm` 20x20 x4, nút ? `.qh>summary` 24x24 (vùng chạm cũ
+  44 nhờ halo `::after` inset -10px), nút Xem cơ chế `.go` cao 40,
+  summary `.lqk` cao 40. Số 35 của báo cáo kiểm duyệt gồm cả
+  ngoài màn/dùng chung.
+- Sửa scope `#s-frr` tại khối FRR canonical `css/ui.css`, một khối
+  tap3: qh summary hộp thật 44x44 glyph giữ 12px bỏ halo, lpill
+  min 44x44, go min-height 44, avatar chip avo 44x44, lqk summary
+  min-height 44. Chip học sinh trong popup giáp/đạn mở từ pill FRR
+  (`.aps .chip` cao 32,4) nâng min-height 44 cạnh rule jmeta tap2.
+  Nested-interactive sửa tại gốc `js/a11y.js`: phần tử ACT nằm
+  trong phần tử ACT khác (avatar trong chip) không gắn thêm
+  tabindex/role=button, chip là đích duy nhất — hết nested mọi
+  màn dùng chip, click/keyboard giữ nguyên.
+- Vòng tap3b theo lọc độc lập: còn 4 pill `.lpill` lồng trong thẻ
+  mùa `.bl.ls` là link thật tới trang boss (lịch FRR + cùng pattern
+  lịch TA/GA màn raid). Sửa stretched-link tại canonical: thẻ mùa
+  thành `div.ls`, link `.bl` chỉ bọc tên boss và `::after` phủ toàn
+  thẻ, pill là anh em nằm trên (`z-index:1`) — bấm thẻ đi boss,
+  bấm pill mở popup giáp/đạn, giao diện/tọa độ giữ nguyên, focus
+  link viền quanh thẻ. `js/a11y.js` ACT thu `.bl` → `.bl[data-k]`
+  để thẻ Pyro `div.bl.ls` không bị gắn role=button oan. Cache
+  ui+app+a11y `d=20261226-tap3b`.
+- Ghi nhận ngoài phạm vi: thanh kéo `.grab` popup dùng chung,
+  sheet học sinh `#gm` (nút x 32, link inline), link nguồn inline
+  trong note ? (ngoại lệ inline WCAG), pattern qh/lpill/avo/lqk
+  ở màn khác giữ cỡ cũ chờ gói riêng (Roster/topbar).
+  Chưa kiểm iPhone Safari thật; chưa qua lọc độc lập.
+
 ## 25/12/2026 · tap2 (Muse): vùng bấm 44px màn JFD
 
 - Sensei nói tiếp chuỗi vùng bấm sau tap1 đã push `e2f5fc6`, JFD

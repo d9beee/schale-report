@@ -1508,9 +1508,9 @@ function renderLive(){const now=new Date();
  const dd=dshort;
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S)
   .map(x=>{const on=x.S<=now;
-   return `<a href="#teams" class="bl ls${on?' on':''}" data-k="${x.k}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
-   <span class="lrw"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b><span class="la">${pills(x.a,x.k,1)}</span></span>
-   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></a>`;}).join('')+'</div>';
+   return `<div class="ls${on?' on':''}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
+   <span class="lrw"><a href="#teams" class="bl" data-k="${x.k}"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b></a><span class="la">${pills(x.a,x.k,1)}</span></span>
+   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
  document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");}
 renderLive();
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
@@ -5026,10 +5026,11 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
  const rl=document.getElementById('frrRules');if(rl&&!rl.children.length)rl.innerHTML=FRR_RULE.map(x=>`<li>${x}</li>`).join('');
  const dd=dshort;
  document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
-  .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k),tg=k?'a':'div';
-   return `<${tg}${k?` href="#teams" data-k="${x.k}"`:''} class="${k?'bl ':''}ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
-   <span class="lrw"><b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b><span class="la">${pills([x.a],x.k||x.n,1)}</span></span>
-   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></${tg}>`;}).join('')+'</div>';
+  .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k);
+   const nm=`<b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b>`;
+   return `<div class="ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
+   <span class="lrw">${k?`<a href="#teams" class="bl" data-k="${x.k}">${nm}</a>`:nm}<span class="la">${pills([x.a],x.k||x.n,1)}</span></span>
+   <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
  document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
 // ===== Joint Firing Drill guide screen (#jfd, opened from the lobby card) =====
 // Terrain grade of every roster student: Blue Archive Wiki "Characters" table (read 24/11/2026), wiki names mapped to the Global

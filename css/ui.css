@@ -468,6 +468,20 @@ html[data-theme=dark] :is(.tk-t b,.tk-prog b){color:var(--ink)}
 #s-frr .fteam .jgrid{gap:8px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important}
 #s-frr .fteam .jk{padding:8px 10px}
 #s-frr .fteam .jk h4{margin:0 0 6px;font-size:var(--fs-sm)}
+/* tap3: every FRR touch target >=44px (DESIGN §8), scoped to this screen; shared patterns
+   (qh/lpill/avo/lqk) keep their size on other screens until their own package.
+   qh summary: real 44 box, the info glyph stays 12px, the old -10px halo is retired here. */
+#s-frr .qh>summary{width:44px;height:44px;background:none;box-shadow:none}
+#s-frr .qh>summary img{width:12px;height:12px;position:relative;z-index:1}
+/* the visible disc stays 24px centred in the 44 box (info3 navy disc, light theme only) */
+#s-frr .qh>summary::after{inset:10px}
+html[data-theme=light] #s-frr .qh>summary::after{background:rgba(30,43,62,.88);box-shadow:inset 0 0 0 1px rgba(21,48,77,.3),0 1px 4px rgba(21,48,77,.2)}
+#s-frr .qh[open]>summary{background:none}
+#s-frr .qh[open]>summary::after{background:var(--sky-soft);box-shadow:none}
+#s-frr .lpill{min-width:44px;min-height:44px}
+#s-frr .lc button.go{min-height:44px}
+#s-frr .avo .chip :is(img,.noav){width:44px!important;height:44px!important}
+#s-frr .lqk>summary{min-height:44px}
 /* ===== AVATAR-ONLY student lists (.avo: FRR team, TA/GA "Xem nhanh"): avatar 42px + optional badge on the corner,
    name in the yellow bubble on hover (attr(data-stu), same look as .lpill), tap still opens the student sheet.
    Nothing around them may clip (the bubble rises above the box) ===== */
@@ -543,7 +557,15 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .lsched{margin-top:14px}
 .lsched h4{margin:0 0 8px;font-size:var(--fs-md);color:var(--navy)}
 .lsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.lsched .ls{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:var(--r-md);background:#fbfdff;border:1px solid var(--line);border-left:5px solid var(--c);color:var(--ink);text-decoration:none}
+.lsched .ls{position:relative;display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:var(--r-md);background:#fbfdff;border:1px solid var(--line);border-left:5px solid var(--c);color:var(--ink);text-decoration:none}
+/* tap3b: the season card is a div, the boss link inside it stretches over the whole card (::after),
+   the armor/ammo pills sit above it as siblings — no interactive inside interactive (axe nested) */
+.lsched .ls .bl{flex:1 1 auto;min-width:0;display:flex;align-items:center;color:inherit;text-decoration:none}
+#s-frr .lsched .ls .bl{min-height:44px}
+.lsched .ls .bl::after{content:"";position:absolute;inset:0}
+.lsched .ls .bl:focus-visible{outline:none}
+.lsched .ls .bl:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-md)}
+.lsched .ls .la{position:relative;z-index:1}
 .lsched .ls:hover{border-color:var(--sky-ink);border-left-color:var(--c)}
 .lsched .ls.on{background:var(--sky-soft)}
 .lsched .lm{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -1151,6 +1173,8 @@ html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-colo
 #apop .jcore .chip{position:relative}
 /* tap2: student chips open the profile, so they are touch targets: 44px tall, width and avatar unchanged */
 #apop .jmeta .chip{min-height:44px}
+/* tap3: student chips in the armor/ammo popup (opened from FRR pills) get the same 44px floor as jmeta */
+#apop .aps .chip{min-height:44px}
 #apop .jmeta .chip.no{filter:grayscale(1);opacity:.62}
 html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 @media (max-width:900px){
