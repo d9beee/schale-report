@@ -1,3 +1,32 @@
+## 25/12/2026 · tap2 (Muse): vùng bấm 44px màn JFD
+
+- Sensei nói tiếp chuỗi vùng bấm sau tap1 đã push `e2f5fc6`, JFD
+  trước rồi FRR/Roster/topbar gói sau. Kiểm kê độc lập desktop
+  1280/Android 412/WebKit 430 thật x sáng/tối: trên màn `#s-jfd`
+  chỉ 2 nút Vào/Thông tin và cả hai đã 137,6x44 desktop,
+  84,6x44 Android, 88,4x44 WebKit (sàn uxg1); số 3 của báo cáo
+  kiểm duyệt gồm chỗ dùng chung ngoài màn (toàn trang Android còn
+  `#bgmVol` 104x16 topbar và `#totop` 42x42). Họ dưới chuẩn thuộc
+  JFD nằm trong popup meta mở từ nút Vào: 44 chip học sinh
+  `.jmeta .chip` (đội mẫu + cốt lõi, bấm mở hồ sơ) cao 32,4px.
+- Sửa tại khối canonical jmeta `css/ui.css`, một rule
+  `#apop .jmeta .chip{min-height:44px}`: chip cao thật 44, bề
+  ngang/avatar giữ nguyên, không chồng override. Frame Học sinh
+  cốt lõi desktop vẫn đều nhau 438x445,2 cả 4 frame, thẻ đội đều
+  513,1, chip chưa có roster vẫn xám, không dấu gạch. Cache ui
+  `d=20261225-tap2`.
+- Nghiệm thu Playwright desktop/Android/WebKit thật (env EGL
+  `~/workspace/webkit-deps/README.md`) x sáng/tối, bấm thật Vào/
+  Thông tin/chip mép dưới mở hồ sơ/Esc/reload: màn + hai popup
+  còn 0 vùng <44 thuộc JFD, tọa độ hai nút màn qua chu kỳ popup
+  lệch 0px, tràn ngang 0, 0 lỗi JS, ảnh tự mở xem. Ghi nhận
+  ngoài phạm vi: thanh kéo `.grab` 22px của popup `#apop` dùng
+  chung mọi popup và avatar `.av-s` 22px trong chip bị
+  `js/a11y.js` gắn tabindex/role=button lồng trong chip
+  (nested-interactive pattern chip dùng chung nhiều màn) — để
+  gói dùng chung, không sửa riêng JFD. Chưa kiểm iPhone Safari
+  thật; chưa qua lọc độc lập.
+
 ## 25/12/2026 · tap1 (Muse): vùng bấm 44px màn Nhiệm vụ (mẫu đầu)
 
 - Sensei chốt làm màn Nhiệm vụ trước làm mẫu vùng bấm 44px, nền

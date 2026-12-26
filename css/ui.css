@@ -1149,6 +1149,8 @@ html[data-theme=dark] #apop .jrl li{background:rgba(255,255,255,.06);border-colo
 #apop .jcore section{display:grid;align-content:start;gap:6px;padding:10px 12px;border:1px solid rgba(30,52,86,.1);border-radius:var(--r-md);background:rgba(255,255,255,.45)}
 #apop .jcore .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 #apop .jcore .chip{position:relative}
+/* tap2: student chips open the profile, so they are touch targets: 44px tall, width and avatar unchanged */
+#apop .jmeta .chip{min-height:44px}
 #apop .jmeta .chip.no{filter:grayscale(1);opacity:.62}
 html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 @media (max-width:900px){
