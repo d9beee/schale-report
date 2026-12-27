@@ -1374,12 +1374,15 @@ const JFD=[
 // terrain -> name (card tooltip, guide screen, task text)
 const JFDG={indoor:'Trong nhà',outdoor:'Ngoài trời',urban:'Đô thị'};
 // ===== Final Restriction Release (Global name of 制約解除決戦, wiki EN "Limit Break Assault"), lobby card #tFrr =====
-// Global schedule: ba.joexyz.online/global/roadmap, "Final Restriction Release" row (read 01/12/2026), times UTC. Predicted from the
-// JP order, not confirmed in game. k = BOSSES3 key when the site has a boss page (only Set), a = armor (AR key), g = terrain (JFDG key).
+// Global schedule predicted from the JP order, not confirmed in game: ba.joexyz.online/global/roadmap (read 01/12/2026); Set 10/02
+// from Joe/YuzuTrends (27/12/2026), Chokmah 10/03 armor/terrain from JP season 33, its dates only inferred from the 4-week Wed->Tue
+// rhythm. Times UTC. k = BOSSES3 key, a = armor (AR key), g = terrain (JFDG key). Keep chronological: the list shows the first 3 open.
 const FRR=[
  {m:'FRR',k:'Set',n:'The Fury of Set',a:'light',g:'outdoor',s:'2026-11-11T02:00:00Z',e:'2026-12-07T18:59:00Z'},
  {m:'FRR',k:'Chokmah',n:'Chokmah',a:'special',g:'outdoor',s:'2026-12-09T02:00:00Z',e:'2027-01-04T18:59:00Z'},
- {m:'FRR',k:'Tiphareth',n:'Tiphareth',a:'heavy',g:'indoor',s:'2027-01-06T02:00:00Z',e:'2027-02-08T18:59:00Z'}];
+ {m:'FRR',k:'Tiphareth',n:'Tiphareth',a:'heavy',g:'indoor',s:'2027-01-06T02:00:00Z',e:'2027-02-08T18:59:00Z'},
+ {m:'FRR',k:'Set',n:'The Fury of Set',a:'special',g:'outdoor',s:'2027-02-10T02:00:00Z',e:'2027-03-08T18:59:00Z'},
+ {m:'FRR',k:'Chokmah',n:'Chokmah',a:'heavy',g:'outdoor',s:'2027-03-10T02:00:00Z',e:'2027-04-05T18:59:00Z'}];
 // JFD seasons from data/live.js: a hand-written season keeps its rules and only takes the newer dates; a new one is
 // added as predicted (p:1) and not checked (u:1). The API calls Assault "Destruction" (assumed, Game8 突破演習).
 // The 4 type names are written here because JTYPE is defined further down (it cannot be read yet at this point).
@@ -1525,9 +1528,9 @@ function renderLive(){const now=new Date();
    ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}
    <details class="lqk has-avo"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
- // the rest of the season list: every TA / GA still to come, tap one to open its boss page
+ // the rest of the season list: the nearest four TA / GA seasons (one full row on desktop, two rows on tablet/phone)
  const dd=dshort;
- document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S)
+ document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S).slice(0,4)
   .map(x=>{const on=x.S<=now;
    return `<div class="ls${on?' on':''}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
    <span class="lrw"><a href="#teams" class="bl" data-k="${x.k}"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b></a><span class="la">${pills(x.a,x.k,1)}</span></span>
@@ -5083,7 +5086,7 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
   <div class="lc fteam avo">${frrTeam(b)}</div>`;
  const rl=document.getElementById('frrRules');if(rl&&!rl.children.length)rl.innerHTML=FRR_RULE.map(x=>`<li>${x}</li>`).join('');
  const dd=dshort;
- document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now)
+ document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).slice(0,3)
   .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k);
    const nm=`<b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b>`;
    return `<div class="ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>

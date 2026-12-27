@@ -550,6 +550,8 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .qhp p{margin:0}
 #s-frr .lsched{margin-top:10px}
 @media (min-width:901px){#s-frr .lsched .lsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* frr2: phone schedule grid is 2 columns, so an odd last season card spans the full row (401-900 only: <=400 stays 1 column, span 2 would add a phantom column) */
+@media (min-width:401px) and (max-width:900px){#s-frr .lsched .ls:last-child:nth-child(odd){grid-column:span 2}}
 .lprep{display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:8px 10px}
 .lprep .k{font-size:var(--fs-xs);font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lprep .keys{display:flex;flex-wrap:wrap;gap:6px}
@@ -620,6 +622,10 @@ html,body{overflow-x:clip}
 .pane table{overflow-wrap:normal}
 .pane .tbl-wrap{overflow-x:auto}
 .pane td .ue{white-space:nowrap}
+/* TA/GA season list shows the nearest 4 seasons (frr2b, tablet fix frr2c): the shared auto-fit grid
+   turns 3 columns around 540-660px wide, leaving a 3+1 row, and 4 columns at 700-900px squeezes boss
+   names unreadable. Pin this list only to 2 columns (2x2) across 401-900px; desktop keeps 4 columns. */
+@media (min-width:401px) and (max-width:900px){#s-raid .lsched .lsg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (min-width:901px){
  /* TA/GA season list on desktop: 4 even columns, every card shown (no height cap, no inner scroll) */
  #s-raid .lsched .lsg{grid-template-columns:repeat(4,minmax(0,1fr))!important}

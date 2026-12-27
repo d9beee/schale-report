@@ -1,3 +1,61 @@
+## 27/12/2026 · frr2c (Muse): lịch FRR 1 + 2, lịch TA/GA 4 mùa gần nhất
+
+- **frr2c là gói cộng dồn thay frr2/frr2b** (frr2 đạt lọc nhưng
+  Sensei tạm chưa push, bảo làm TA/GA giống FRR; frr2b lọc độc lập
+  chưa đạt vì tablet 700–900px lưới 4 cột tên boss không đọc
+  được, vòng c gộp rule TA/GA thành 2 cột 2 hàng ở 401–900px;
+  không chép zip frr2/frr2b cũ). Cache `d=20261227-frr2c`. Lịch
+  TA/GA trước hiện mọi mùa API Joe cấp (6 mùa, hàng hai máy tính trống 2 ô); nay thêm đúng một
+  `.slice(0,4)` sau sort trong `renderLive` (`js/app.js`) hiện
+  **4 mùa gần nhất**, fill đủ mọi bề rộng: ≥901px lưới 4 cột
+  đúng 1 hàng, 401–900px lưới 2 cột đúng 2 hàng (tablet 700–900
+  để 4 cột thì tên boss rút không đọc được, 2×2 tên đủ cả 4);
+  ≤400px giữ auto-fit sẵn có (đo thật Playwright 27/12: mốc
+  chuyển 1→2 cột ở 360px — ≤359px 1 cột, 360–400px 2 cột
+  2 hàng). Rule auto-fit dùng chung
+  (`#s-raid .lsched .lsg`, `css/ui.css`) ở dải ~540–660px thành
+  3 cột làm 4 thẻ lẻ 3+1, nên đúng một rule chỉ scope
+  `#s-raid .lsched .lsg` cạnh rule 4 cột máy tính: 401–900px
+  `repeat(2,...)`; không sửa rule auto-fit dùng chung (FRR 3 thẻ
+  ở dải đó đang khít).
+  Không thêm dữ liệu mùa xa, không sửa `data/live.js`: lịch
+  TA/GA lấy từ API Joe qua `data/live.js`, mùa thứ 5–6 (Goz/Hod)
+  tự trồi lên khi mùa trước kết thúc, hàng luôn đầy chừng nào Joe
+  còn cấp ≥4 mùa. Nghiệm thu Playwright bề rộng
+  360/370/400/600/699/700/768/820/900/901/1024/1440 + Android
+  412 + WebKit 430 thật, sáng/tối ở 412/768: cột computed đúng
+  từng dải, tên boss đủ ở 700–900, hàng đầy khít mép, tràn ngang
+  0, đổi theme lệch 0px. Chưa kiểm iPhone Safari thật.
+
+- Sensei chốt: hàng "Lịch FRR Global sắp tới" luôn hiện **1 mùa
+  đang mở + 2 mùa sắp tới** (trước chỉ Chokmah + Tiphareth, cột
+  phải máy tính trống). Nền allstu1d `a10ea99`, dặn bớt vẽ code.
+  Chỉ sửa đúng chỗ: thêm 2 dòng dữ liệu vào mảng `FRR`
+  (`js/app.js`) tái dùng nguyên thẻ/icon/pill/link cơ chế sẵn có,
+  thêm đúng một `.slice(0,3)` sau filter trong `renderFrr` để
+  không tràn 4 thẻ, 1 rule CSS điện thoại, bump cache (gói cộng
+  dồn nay `d=20261227-frr2c`, ui + app).
+- Hai mùa thêm: **The Fury of Set giáp xanh · Ngoài trời ·
+  10/02 → 09/03/2027** (Joe roadmap + YuzuTrends đọc 27/12/2026,
+  dự đoán theo JP) và **Chokmah giáp vàng · Ngoài trời ·
+  10/03 → 06/04/2027** (giáp/địa hình theo thứ tự JP mùa 33;
+  ngày chỉ suy theo nhịp 4 tuần thứ Tư → thứ Ba, **chưa có nguồn
+  công bố**, ghi rõ trong comment cạnh mảng `FRR`).
+- Điện thoại lưới lịch 2 cột nên thẻ thứ 3 lẻ nửa hàng: rule
+  `#s-frr .lsched .ls:last-child:nth-child(odd){grid-column:
+  span 2}` chỉ trong 401–900px cạnh rule lưới 3 cột máy tính
+  (đo thật ≤400px lưới FRR 1 cột, span 2 sinh cột thừa). Không
+  đụng rule `lsg` dùng chung / TA-GA.
+- Giới hạn: dữ liệu hiện giữ đủ 1+2 tới khi Tiphareth kết thúc
+  09/02/2027; từ 10/02/2027 hàng lịch còn 2 thẻ (Set + Chokmah
+  giáp vàng) chờ bổ sung mùa kế (dự kiến Tiphareth giáp tím
+  tháng 04, chưa thêm vì ngày xa chưa có nguồn). **Mỗi tháng bổ
+  sung 1 mùa vào mảng `FRR` để giữ đủ 3 thẻ.**
+- Nghiệm thu Playwright desktop 1440/Android 412/WebKit 430 thật
+  x sáng/tối + giả lập ngày 27/12/2026, 20/01/2027, 20/02/2027
+  (hiện đúng 3/3/2 thẻ): số đo ở báo cáo gói. Đã đạt lọc độc
+  lập Playwright 27/12/2026. Chưa kiểm iPhone Safari thật.
+
 ## 27/12/2026 · allstu1d (Muse): nút Tất cả / Roster trong mục Học sinh
 
 - Sensei chốt: mục Học sinh thêm nút chuyển đổi Tất cả/Roster kế nút
