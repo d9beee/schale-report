@@ -512,18 +512,23 @@ function chips(id,arr){document.getElementById(id).innerHTML=arr.map(([n,u])=>`<
 // student list as a grid of cards (like the in-game Student List): avatar, UE stars, ammo corner, Striker/Special badge
 const TIERROW={};[SSP,SS].forEach(g=>g.forEach(x=>TIERROW[x[0]]=x));
 function gridCards(id,arr){const el=document.getElementById(id);el.className='sgrid';
- el.innerHTML=arr.map(([n,u,slot,t])=>{const st=STAT[n];if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
-  return `<div class="scard" data-n="${n.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(n,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${u?'★'.repeat(u):'<span class="no">Chưa UE</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(n):''}</div><b>${n}</b></div>`}).join('');}
-// cards per tier: a form-switching student becomes one card per form, in place; a form Game8 ranks in another tier
+ el.innerHTML=arr.map(([n,u,slot,t])=>{const st=STAT[n];if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null,own=rget(fBase(n)).o;
+  return `<div class="scard" data-n="${n.toLowerCase()}" data-own="${own}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(n,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us">${own?(u?'★'.repeat(u):'<span class="no">Chưa UE</span>'):'<span class="no">Chưa có</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(n):''}</div><b>${n}</b></div>`}).join('');}
+// allstu1: cards per tier for EVERY student in RALL (taken before not-owned students leave the tier lists);
+// Roster scope only hides the not-owned cards (class on #tier), so search / filters / focus survive the switch.
+// A form-switching student becomes one card per form, in place; a form Game8 ranks in another tier
 // (data/tier.js key "Name · Form") goes to the end of that tier
 const VIEW=[[],[],[],[],[]];
 {const TF=(window.TIER&&window.TIER.t)||{},GI={'SS+':0,SS:1,S:2,A:3,B:4,C:4};
- [SSP,SS,S,A,BC].forEach((g,i)=>g.forEach(x=>{const fs=Object.keys(FORM).filter(f=>FORM[f][0]===x[0]);
-  if(!fs.length)return VIEW[i].push(x);
-  fs.forEach(f=>VIEW[GI[TF[f]]??i].push([f,...x.slice(1)]));}));}
+ RALL.forEach(([n,t,u])=>{const fs=Object.keys(FORM).filter(f=>FORM[f][0]===n);
+  if(!fs.length)return VIEW[t].push([n,u]);
+  fs.forEach(f=>VIEW[GI[TF[f]]??t].push([f,u]));});}
 ['ssp','ss','s','a','bc'].forEach((id,i)=>gridCards(id,VIEW[i]));
-// tier headers count what is really listed (the Roster screen can remove students)
-document.querySelectorAll('#tier .tier-badge small').forEach((s,i)=>s.textContent=[SSP,SS,S,A,BC][i].length+' em');
+document.getElementById('tier').classList.toggle('ownonly',LS.get('ba_stuscope','own')!=='all');
+// tier headers count students (not form cards) in each scope: own = the spliced tier lists, all = RALL
+document.querySelectorAll('#tier .tier-badge small').forEach((s,i)=>{s.dataset.own=[SSP,SS,S,A,BC][i].length;
+ s.dataset.all=RALL.filter(x=>x[1]===i).length;
+ s.textContent=(LS.get('ba_stuscope','own')==='all'?s.dataset.all:s.dataset.own)+' em';});
 document.querySelector('footer').insertAdjacentHTML('afterbegin',`<div class="fcast">${SSP.map(x=>avImg(x[0],'')).join('')}</div>`);
 // ===== use1: Students "raid usage" view — a second, additive mode next to the power tiers.
 // Data: data/usage.js (window.USAGE), built weekly by scripts/extract_usage.py from the YuzuTrends
@@ -537,7 +542,8 @@ const UBANDS=[[2.5,'Dùng rất nhiều','tb-u1','Được top rank JP mang vào
  [0,'Hầu như không dùng','tb-u4','~6 tháng qua gần như không xuất hiện trong raid ở top rank JP.']];
 const UBOSSG=[[60,'Trụ cột','tb-u1'],[25,'Thường dùng','tb-u2'],[5,'Ngách','tb-u3']];
 const UARM_L={all:'Gộp cả 3 giáp',light:'Giáp đỏ',heavy:'Giáp vàng',special:'Giáp xanh',elastic:'Giáp tím',composite:'Giáp xanh ngọc',base:'Giáp gốc'};
-const UM={m:LS.get('ba_stumode','p'),boss:'all',arm:'all'};
+const UM={m:LS.get('ba_stumode','p')==='u'?'u':'p',boss:'all',arm:'all',all:LS.get('ba_stuscope','own')==='all'}; /* allstu1c: a strange saved mode/scope falls back to Sức mạnh/Roster, never a blank segment */
+let UREST=[]; /* allstu1c: form names in the count-only "Dưới 5%" group of the current boss/armor, for truthful empty-state wording */
 const fmtP=x=>{const v=Math.round(x*10)/10;return (v%1?(''+v).replace('.',','):v)+'%';};
 const uStarImg=(file,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/badge/${file}.png" alt="" draggable="false" onerror="this.replaceWith('★')">`).join('');
 // use3: usage cards draw their stars exactly like sti1 does for the power cards (UE open = blue
@@ -546,11 +552,11 @@ const uStarImg=(file,k)=>Array.from({length:k},()=>`<img class="sti" src="Icons/
 function uStars(f,u){const s=rget(fBase(f)).s;
  return u?`<span class="sti-u" title="UE ${u}★" aria-label="UE ${u} sao">${uStarImg('rp-star-ue',u)}</span>`:`<span class="sti-g" title="Học sinh ${s}★" aria-label="${s} sao">${uStarImg('rp-star',s)}</span>`;}
 function ugCards(el,items){el.className='sgrid';
- el.innerHTML=items.map(({f})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f];
+ el.innerHTML=items.map(({f})=>{const x=UROW[f];if(!x)return '';let[,u,slot,t]=x;const st=STAT[f],own=rget(fBase(f)).o;
   if(st){t=t||st.a;slot=slot||(st.k?'Striker':'Special');}const T=t?TYPE[t]:null;
-  return `<div class="scard" data-n="${f.toLowerCase()}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us usi">${uStars(f,u)}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b></div>`;}).join('');}
-const uGroup=(label,cls,desc,items,cnt)=>`<div class="utier"><div class="tier-badge ${cls}">${label}<small>${cnt===undefined?items.length:cnt} em</small></div><div class="tier-body"><p class="desc">${desc}</p><div class="ucards"></div></div></div>`;
-function uRender(){const uv=document.getElementById('uview');
+  return `<div class="scard" data-n="${f.toLowerCase()}" data-own="${own}"${st?` data-r="${st.r}${st.r2||''}" data-a="${st.a}" data-m="${st.m}" data-k="${st.k?1:0}" data-p="${st.p||''}"`:''}${T?` style="--c:${T[2]}"`:''}><div class="ph">${avImg(f,'')}${slot?`<span class="sl${slot==='Special'?' sp':''}">${slot==='Special'?'SPECIAL':'STRIKER'}</span>`:''}<span class="us${own?' usi':''}">${own?uStars(f,u):'<span class="no">Chưa có</span>'}</span>${T?`<span class="am ai ${T[0]}" title="${T[1]}"></span>`:''}${st?rDisc(f):''}</div><b>${f}</b></div>`;}).join('');}
+const uGroup=(label,cls,desc,items,cnt)=>`<div class="utier${cnt===undefined?'':' ucount'}"><div class="tier-badge ${cls}">${label}<small>${cnt===undefined?items.length:cnt} thẻ</small></div><div class="tier-body"><p class="desc">${desc}</p><div class="ucards"></div></div></div>`;
+function uRender(){UREST=[];const uv=document.getElementById('uview');
  if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
  const ub=document.getElementById('uboss'),ua=document.getElementById('uarm');
  const bosses=Object.keys(UBS).sort((a,b)=>UBS[b].d<UBS[a].d?-1:1);
@@ -570,15 +576,17 @@ function uRender(){const uv=document.getElementById('uview');
  }else{const B=UBS[UM.boss],arms=Object.keys(B.arms).filter(a=>a!=='all');
   if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}"><span class="tlab">${UARM_L[a]}</span></button>`).join('');}
   else{ua.hidden=true;UM.arm='all';}
-  const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0;
+  const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0,restOwn=0;
   list.forEach(([n,o,bo])=>{const fs=UBASE[n];if(!fs)return;const tot=o+bo,gi=UBOSSG.findIndex(b=>tot>=b[0]);
-   fs.forEach(f=>{if(seen.has(f))return;seen.add(f);if(gi<0){rest++;return;}
+   fs.forEach(f=>{if(seen.has(f))return;seen.add(f);if(gi<0){rest++;UREST.push(f);if(rget(fBase(f)).o)restOwn++;return;}
     by[gi].push({f});});});
   groups=UBOSSG.map((b,i)=>({label:b[1],cls:b[2],desc:`${b[0]}% trở lên trong số top rank JP ở ${UM.boss}${UM.arm!=='all'?' · '+UARM_L[UM.arm]:''} (kỳ gần nhất ${B.d}).`,items:by[i]})).filter(g=>g.items.length);
-  if(rest)groups.push({label:'Dưới 5%',cls:'tb-u4',desc:`Còn ${rest} em trong roster của bạn dưới 5% ở kỳ này — mở popup của từng em để xem số chi tiết.`,items:[],cnt:rest});}
+  if(rest)groups.push({label:'Dưới 5%',cls:'tb-u4',desc:'Các em dưới 5% ở kỳ này — mở popup của từng em để xem số chi tiết.',items:[],cnt:rest,own:restOwn});}
  uv.innerHTML=groups.map(g=>uGroup(g.label,g.cls,g.desc,g.items,g.cnt)).join('');
  uv.querySelectorAll('.utier').forEach((t,i)=>{if(groups[i].items.length)ugCards(t.querySelector('.ucards'),groups[i].items);
-  const sm=t.querySelector('.tier-badge small');if(sm)sm.dataset.t=sm.textContent;});
+  const sm=t.querySelector('.tier-badge small');
+  if(sm){sm.dataset.all=groups[i].cnt??groups[i].items.length;
+   sm.dataset.own=groups[i].own??groups[i].items.filter(({f})=>rget(fBase(f)).o).length;}});
  document.getElementById('unote').innerHTML=`Chỉ tính raid TA/GA · số liệu top rank JP (${freshLine(window.USAGE.u,'Plana Stats qua YuzuTrends')}) · không phải xếp hạng sức mạnh. % = tỉ lệ người chơi trong mẫu dùng học sinh (tự có + đi mượn; tính gộp nhiều đội nên có thể hơn 100%).`;}
 // ===== maint2 (23/12/2026): data freshness (DESIGN §15) — one place formats the
 // update date of tier/usage/live and adds the stale chip past 14 days.
@@ -598,6 +606,11 @@ function metaInfo(f){const n=fBase(f),g=TIERG.find(([a])=>a.some(x=>x[0]===n)),r
  const u=uInfo(n),bk=bkLine(n);
  if(!d&&!u&&!bk)return '';
  return `<div class="bs ginfo">${d?`<div class="why${why?' wy':''}">${d}</div>`:''}${u}${bk}</div>`;}
+/* allstu1b: filter state lives here, before setStuMode/applyFilter first run during
+   initial evaluation — declared later it was a TDZ trap that forced the saved
+   scope/mode restore onto DOMContentLoaded, painting cards before the toggle/title. */
+const FSEL={r:new Set(),a:new Set(),m:new Set(),k:new Set(),p:new Set()};
+const FLAB={};document.querySelectorAll('#sfil .fb').forEach(b=>FLAB[b.dataset.g+b.dataset.v]=b.textContent.trim());
 const TIER_SUB0=document.getElementById('tierSub').innerHTML;
 {const td=tierDate();if(td){document.querySelectorAll('[data-tier-date]').forEach(e=>e.textContent=td);
  const ts=document.getElementById('tierSub');ts.innerHTML=ts.innerHTML.replace('30/11/2026',td)+staleChip(window.TIER.u);ts.dataset.sub0=ts.innerHTML;}}
@@ -609,11 +622,20 @@ function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  document.getElementById('ubossRow').hidden=!u;
  document.getElementById('unote').hidden=!u;
  if(!u)document.getElementById('uarm').hidden=true;
- document.getElementById('tierH').textContent=u?'Roster của bạn theo mức sử dụng raid':'Tier list roster của bạn';
- document.getElementById('tierSub').innerHTML=u?'Xếp theo mức sử dụng thật ở raid TA/GA của top rank JP trong ~6 tháng gần nhất. Chọn một boss để xem học sinh trụ cột của boss đó. Bấm vào một học sinh để xem số chi tiết.':document.getElementById('tierSub').dataset.sub0||TIER_SUB0;
+ document.getElementById('tierH').textContent=u?(UM.all?'Tất cả học sinh theo mức sử dụng raid':'Roster của bạn theo mức sử dụng raid'):(UM.all?'Tier list tất cả học sinh':'Tier list roster của bạn');
+ const sub0=document.getElementById('tierSub').dataset.sub0||TIER_SUB0;
+ document.getElementById('tierSub').innerHTML=u?'Xếp theo mức sử dụng thật ở raid TA/GA của top rank JP trong ~6 tháng gần nhất. Chọn một boss để xem học sinh trụ cột của boss đó. Bấm vào một học sinh để xem số chi tiết.':UM.all?sub0.replace(/^\d+ học sinh, kèm mốc UE hiện tại\./,`${RALL.length} học sinh, em chưa sở hữu ghi “Chưa có”.`):sub0.replace(/^\d+ học sinh/,`${Object.keys(OWN).length} học sinh`);
  if(u)uRender();
  applyFilter();}
 document.getElementById('stumode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStuMode(b.dataset.m);});
+/* allstu1: Tất cả / Roster scope next to the Lọc button. Default Roster, choice remembered (ba_stuscope);
+   only the not-owned cards hide, search text + active filters stay as they are. */
+function setScope(all){UM.all=all;LS.set('ba_stuscope',all?'all':'own');
+ document.getElementById('tier').classList.toggle('ownonly',!all);
+ document.querySelectorAll('#stuall button').forEach(b=>{const on=(b.dataset.a==='all')===all;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+ setStuMode(UM.m);}
+document.getElementById('stuall').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScope(b.dataset.a==='all');});
 const uPickBoss=k=>{UM.boss=k;UM.arm='all';uRender();applyFilter();};
 document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.closest('button');if(b)uPickBoss(b.dataset.b);});
 /* mob2: phone boss sheet, same open/close pattern as the fil14 filter popup */
@@ -630,10 +652,8 @@ document.getElementById('uboss').addEventListener('click',e=>{const b=e.target.c
   if(b){uPickBoss(b.dataset.b);openUb(false);}});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)openUb(false);});}
 document.getElementById('uarm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UM.arm=b.dataset.a;uRender();applyFilter();});
-/* use5: restore the saved mode only after the whole script has been evaluated — setStuMode calls
-   applyFilter, which reads FSEL (const, declared much later in this file); calling it here during
-   initial evaluation threw a TDZ ReferenceError that killed every block below (cast, BGM, Spine). */
-if(UM.m==='u')document.addEventListener('DOMContentLoaded',()=>setStuMode('u'));
+/* use5/allstu1b: the saved mode + scope restore runs after BOSSES3/keyOf are built (below),
+   still during initial evaluation, so toggle/title/cards paint in sync. */
 
 
 // bosses
@@ -1070,6 +1090,7 @@ function altLine(b){const all=[...new Set([...b.k,...(b.team?[...b.team[1],...b.
 // BF = tab (Tất cả / TA·GA / FRR), CUR = key of the boss shown; keyOf is read by later blocks too (bossAtk, lobby cards)
 let BF='all',CUR=BOSSES3[0].n.split(' ')[0];
 const keyOf=b=>b.n.split(' ')[0];
+setScope(UM.all); /* allstu1b: sync saved scope+mode before first paint — here FSEL/OWN/BOSSES3/keyOf are all ready (uRender reads BOSSES3), no TDZ, no DOMContentLoaded wait */
 const visible=()=>BOSSES3.filter(b=>BF==='all'||(BF==='frr')===!!b.v);
 const BXI={Binah:['BINAH_EXSKILL02','BINAH_EXSKILL03','BINAH_EXSKILL01','BINAH_PASSIVESKILL01','e:Debuff_DEF'],
  Chesed:['CHESED_PASSIVESKILL01','CHESED_EXSKILL01','CHESED_EXSKILL02','CHESED_EXSKILL03',''],
@@ -2734,7 +2755,7 @@ const SKD={
 function skRows(s,u,n){const d=SKD[n];return s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i],k)=>
  `<div class="grw"><span><b class="stp">${k+1}</b>${skName(i,u)}</span><span class="lv p${v}">Lv ${skLv(i,v)}<small> / ${SKMAX[i]}</small> · ${PRI[v]}</span></div>${d&&d[i]?`<div class="skd">${d[i]}</div>`:''}`).join('');}
 const skLine=s=>s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`${SKN[i].split(' ')[0]} Lv${skLv(i,v)}`).join(' → ');
-const NAMEOF={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>NAMEOF[x[0].toLowerCase()]=x[0]));
+const NAMEOF={};RALL.forEach(x=>NAMEOF[x[0].toLowerCase()]=x[0]); /* allstu1: not-owned cards must open their profile too */
 for(const f in FORM)NAMEOF[f.toLowerCase()]=f;
 // quick facts at the top of the popup: tier, ammo, slot, armor, best bosses, banner dates
 const TIERG=[[SSP,'SS+'],[SS,'SS'],[S,'S'],[A,'A'],[BC,'B–C']];
@@ -2742,7 +2763,8 @@ const BANOF={};BAN.forEach(b=>b.st.forEach(s=>(BANOF[s[0]]=BANOF[s[0]]||[]).push
 // f = the card name (a form card keeps its own role in STAT), n = the student behind it (tier, UE, banner, bio)
 function stuInfo(f){const n=fBase(f),own=n in OWN,g=TIERG.find(([a])=>a.some(x=>x[0]===n)),row=g&&g[0].find(x=>x[0]===n);
  const bn=BANOF[n]||[],bs=bn[0]&&bn[0][0],st=STAT[f],T=row&&row[3]?TYPE[row[3]]:st?TYPE[st.a]:bs?TYPE[bs[1]]:null;
- const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`<span class="vd ${bs?(bs[7]==='go'?'pull':bs[7]):'skip'}">Bạn chưa có</span>`;
+ const rt=RALL.find(x=>x[0]===n);
+ const tags=own?`<span class="tierb">Tier ${g[1]}</span>${ueChip(OWN[n])}`:`${rt?`<span class="tierb">Tier ${['SS+','SS','S','A','B–C'][rt[1]]}</span>`:''}<span class="vd ${bs?(bs[7]==='go'?'pull':bs[7]):'skip'}">Bạn chưa có</span>`;
  // fact row in ONE fixed order: Type · Role · ATK · DEF · Position, each in its own labelled cell (STAT first, banner data as fallback)
  const slot=st?(st.k?'Striker':'Special'):(row&&row[2])||(bs&&bs[3])||'';
  const rl=st?[RLV[st.r],st.r2&&RLV[st.r2]].filter(Boolean):bs&&ROLE[bs[4]]?[ROLE[bs[4]]]:[];
@@ -2770,9 +2792,9 @@ function growBody(n){const g=GROW[n],u=OWN[n];
  const ord=g[1].map((x,i)=>[...x,i]).sort((a,b)=>b[1]-a[1]);
  const eq=ord.map(([k,v,i],j)=>`<div class="grw"><span><b class="stp">${j+1}</b>Ô ${i+1} · <b>${EQ[k][0]}</b> <small>${EQ[k][1]}</small></span><span class="lv p${v}">${EQLV[v]}<small> / T10</small> · ${PRI[v]}</span></div>`).join('');
  const why=`Skill: <b>${skLine(g[0])}</b>. Trang bị: <b>${ord.map(([k,v])=>`${EQ[k][0]} ${EQLV[v]}`).join(' → ')}</b>.`;
- const ueNow=u>0?`UE ${u}★`:'chưa mở UE';
+ const ueNow=u===undefined?'chưa có em này':u>0?`đang UE ${u}★`:'đang chưa mở UE';
  return `<p class="gwhy">${why}</p><h5>Skill · nâng theo số thứ tự</h5>${skRows(g[0],u,n)}<h5>Trang bị (Equipment) · nâng theo số thứ tự</h5>${eq}
-  <p class="gnote">Game8 khuyên UE <b>${g[2]}★</b>; bạn đang ${ueNow}.${u<g[2]?' Xem mục ② để biết nên nâng lúc nào.':''}</p>`;}
+  <p class="gnote">Game8 khuyên UE <b>${g[2]}★</b>; bạn ${ueNow}.${u!==undefined&&u<g[2]?' Xem mục ② để biết nên nâng lúc nào.':''}</p>`;}
 // ===== UE: how many stars each student is worth (owner 06/12/2026: "tìm nhiều nguồn, đối chiếu, tự đọc skill ... xứng đáng với UE
 // và lượng Eligma bỏ ra"). Done tier by tier; step 1 = SS+ (Game8 tier 04/12/2026, data/tier.js). Sources, read 06/12/2026:
 //   Game8 JP individual pages (the GROW / G2 UE advice) + the UE 4★ page game8.jp/blue-archive/706922 (23/07/2026),
@@ -2887,13 +2909,14 @@ function grow2(n,u){const [s,e,ue,x,id]=G2[n];
  // s = null: Game8 gives no skill order for this student, so only the equipment part is shown
  const why=`${s?`Skill: <b>${skLine(s)}</b>.`:'Game8 chưa ghi thứ tự nâng skill.'}${x?' '+x:''}${e?` Trang bị: ${e.map(k=>EQ[k][0]).join(', ')}; nguồn chưa xếp ô nào trước, nên nâng đều cả 3 ô.`:''}`;
  return `<p class="gwhy">${why}</p>${s?`<h5>Skill · nâng theo số thứ tự</h5>${skRows(s,u,n)}`:''}<h5>Trang bị (Equipment)</h5>${eq}
-  <p class="gnote">Game8 khuyên UE: <b>${ue}</b>; bạn đang ${u>0?`UE ${u}★`:'chưa mở UE'}.</p>
+  <p class="gnote">Game8 khuyên UE: <b>${ue}</b>; bạn ${u===undefined?'chưa có em này':u>0?`đang UE ${u}★`:'đang chưa mở UE'}.</p>
   <p class="gnote">Chưa có trong bảng tổng hợp: dữ liệu lấy từ <a href="https://game8.jp/blue-archive/${id}" target="_blank" rel="noopener">trang riêng trên Game8</a> (cập nhật 10–11/2026).</p>`;}
 document.querySelectorAll('#tier .scard').forEach(el=>{const n=fBase(NAMEOF[el.dataset.n]);
  if(GROW[n]||G2[n])el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gico" title="Có thứ tự nâng skill & trang bị">🛠</span>');});
 document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#ttabs button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('#tier .tier').forEach((t,i)=>t.style.display=b.dataset.t==='all'||+b.dataset.t===i?'':'none');});
+ document.querySelectorAll('#tier .tier').forEach((t,i)=>t.style.display=b.dataset.t==='all'||+b.dataset.t===i?'':'none');
+ applyFilter();}); /* allstu1b: a tier tab can hide every match — refresh #stuEmpty */
 const GM=document.getElementById('gm');
 // every student name the report knows: roster + banner students, longest first so "Hina (Dress)" wins over "Hina"
 const STU=[...new Set([...Object.keys(OWN),...Object.keys(BANOF)])].sort((a,b)=>b.length-a.length);
@@ -4494,9 +4517,7 @@ addEventListener('resize',skHideTip);
 // search + filters (role, ammo, armor, slot, position): OR inside one group, AND between groups; empty tiers fold away.
 // fil14: the groups live in the #fpop popup; the screen keeps search + the "Lọc" button (badge), active-filter
 // chips under the search box, and the popup footer count. Filtering applies live on every pill tap.
-const FSEL={r:new Set(),a:new Set(),m:new Set(),k:new Set(),p:new Set()};
-document.querySelectorAll('#tier .tier-badge small').forEach(s=>s.dataset.t=s.textContent);
-const FLAB={};document.querySelectorAll('#sfil .fb').forEach(b=>FLAB[b.dataset.g+b.dataset.v]=b.textContent.trim());
+/* FSEL/FLAB are declared up by setStuMode (allstu1b) so applyFilter can run at load. */
 function fSync(tot,all){const n=Object.values(FSEL).reduce((a,s)=>a+s.size,0);
  const badge=document.getElementById('fbadge');badge.hidden=!n;badge.textContent=n;
  document.getElementById('fopen').setAttribute('aria-label',n?`Lọc học sinh, đang bật ${n} bộ lọc`:'Lọc học sinh');
@@ -4504,17 +4525,53 @@ function fSync(tot,all){const n=Object.values(FSEL).reduce((a,s)=>a+s.size,0);
  chips.innerHTML=n?Object.entries(FSEL).flatMap(([g,set])=>[...set].map(v=>
   `<button type="button" class="fchip" data-g="${g}" data-v="${v}" aria-label="Gỡ lọc ${FLAB[g+v]}">${FLAB[g+v]}<span aria-hidden="true">×</span></button>`)).join('')
   +'<button type="button" class="fchip clr" id="fchipClr">Xóa lọc</button>':'';
- document.getElementById('fcnt').textContent=`Đang hiện ${tot} / ${all} em`;
+ document.getElementById('fcnt').textContent=`Đang hiện ${tot} / ${all} thẻ`;
  const clr=document.getElementById('fclr');clr.disabled=!n;clr.textContent=`Xóa ${n} bộ lọc`;
- document.getElementById('fdone').textContent=`Xem ${tot} em`;}
-function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase(),on=Object.values(FSEL).some(s=>s.size);let tot=0,all=0;
- (document.getElementById('tier').classList.contains('umode')?document.querySelectorAll('#uview .utier'):document.querySelectorAll('#tier .tier')).forEach(t=>{let n=0;const cs=t.querySelectorAll('[data-n]');all+=cs.length;
-  cs.forEach(el=>{const d=el.dataset,mq=!q||d.n.includes(q),
-   mf=!on||((!FSEL.r.size||[...FSEL.r].some(v=>(d.r||'').includes(v)))&&['a','m','k','p'].every(g=>!FSEL[g].size||FSEL[g].has(d[g])));
-   el.classList.toggle('hide',!(mq&&mf));el.classList.toggle('hit',!!q&&mq&&mf);if(mq&&mf)n++;});
-  tot+=n;t.classList.toggle('fempty',(on||!!q)&&!n);
-  const s=t.querySelector('.tier-badge small');if(s)s.textContent=on||q?`${n}/${cs.length} em`:s.dataset.t;});
- fSync(tot,all);}
+ document.getElementById('fdone').textContent=`Xem ${tot} thẻ`;}
+function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase(),on=Object.values(FSEL).some(s=>s.size);let tot=0,all=0,vis=0,countShown=false;
+ const umode=document.getElementById('tier').classList.contains('umode');
+ /* allstu1c: one match test for cards and for count-only "Dưới 5%" names (no card dataset to read) */
+ const hit=(n,d)=>(!q||n.includes(q))&&(!on||((!FSEL.r.size||[...FSEL.r].some(v=>(d.r||'').includes(v)))&&['a','m','k','p'].every(g=>!FSEL[g].size||FSEL[g].has(d[g]))));
+ (umode?document.querySelectorAll('#uview .utier'):document.querySelectorAll('#tier .tier')).forEach(t=>{let n=0;
+  const cs=[...t.querySelectorAll('[data-n]')].filter(el=>UM.all||el.dataset.own!=='0');
+  cs.forEach(el=>{const m=hit(el.dataset.n,el.dataset);
+   el.classList.toggle('hide',!m);el.classList.toggle('hit',!!q&&m);if(m)n++;});
+  tot+=n;
+  const s=t.querySelector('.tier-badge small'),cnt=+(UM.all?s?.dataset.all:s?.dataset.own),uc=t.classList.contains('ucount');
+  /* allstu1c: popup denominator = cards that could show in the current view (selected tier tab,
+     or boss/armor incl. the count-only group); numerator below = cards really visible */
+  if(uc)all+=cnt||0;else if(t.style.display!=='none')all+=cs.length;
+  /* "Dưới 5%" is count-only (no cards): it stays while its scoped count is >0 and no
+     search/filter narrows the list; a card group with no scoped students folds. */
+  const empty=uc?(on||!!q||!(cnt>0)):(!n&&(on||!!q||!cs.length));
+  t.classList.toggle('fempty',empty);
+  if(!empty){if(uc)countShown=true;else if(t.style.display!=='none')vis+=n;}
+  /* badge units: power tiers count students, usage groups and search/filter counts count cards */
+  if(s)s.textContent=uc?(on||q?`0/${cnt||0} thẻ`:`${cnt||0} thẻ`):on||q?`${n}/${cs.length} thẻ`:`${(UM.all?s.dataset.all:s.dataset.own)??cs.length} ${umode?'thẻ':'em'}`;});
+ /* one empty state for every 0-visible-card combination (power/usage x scope x search/filter/
+    tier tab); a visible count-only group is content, not emptiness. Wording names the real reason:
+    the tier-in-roster sentence only when nothing is searched/filtered (allstu1c). */
+ const em=document.getElementById('stuEmpty');em.hidden=vis>0||countShown;
+ if(!em.hidden){const tt=document.querySelector('#ttabs button.on')?.dataset.t,
+  why=q&&on?'tìm kiếm và bộ lọc':q?'tìm kiếm':'bộ lọc';
+  /* usage by boss: a match can sit in the count-only "Dưới 5%" group, or outside this
+     boss/armor list entirely — neither is "no student matches" (allstu1c) */
+  let restHit=0,outHit=0;
+  if(umode&&UM.boss!=='all'&&(q||on)&&!tot){const dOf=f=>{const st=STAT[f];
+    return st?{r:st.r+(st.r2||''),a:st.a,m:st.m,k:st.k?'1':'0',p:st.p||''}:{};},
+   inScope=f=>UM.all||rget(fBase(f)).o;
+   restHit=UREST.filter(f=>inScope(f)&&hit(f.toLowerCase(),dOf(f))).length;
+   if(!restHit)outHit=Object.keys(UROW).filter(f=>inScope(f)&&hit(f.toLowerCase(),dOf(f))).length;}
+  em.innerHTML=!UM.all&&!Object.keys(OWN).length
+  ?'Roster của bạn đang trống. Chuyển sang <b>Tất cả</b> để xem mọi học sinh, hoặc vào <a href="#roster">Roster</a> đánh dấu học sinh bạn có.'
+  :restHit?`Học sinh khớp ${why} đang nằm trong nhóm <b>Dưới 5%</b> ở boss/giáp này nên không có thẻ riêng ở đây — nhóm này chỉ hiện số lượng khi không tìm/lọc.`
+  :outHit?`Có học sinh khớp ${why} nhưng không xuất hiện trong số liệu của boss/giáp đang chọn nên không có thẻ ở đây.`
+  :!umode&&tt&&tt!=='all'&&(q||on)&&tot>0?`Có học sinh khớp ${why} nhưng ở tier khác — bấm <b>Tất cả</b> ở thanh tier để xem.`
+  :!umode&&tt&&tt!=='all'&&!q&&!on?(UM.all?'Tier đang chọn chưa có học sinh nào. Bấm <b>Tất cả</b> ở thanh tier để xem.':'Tier đang chọn chưa có học sinh nào trong roster của bạn. Chuyển sang <b>Tất cả</b> hoặc bấm <b>Tất cả</b> ở thanh tier.')
+  :umode&&!q&&!on?(UM.all?'Lựa chọn boss/giáp này chưa có học sinh nào trong số liệu.':'Roster của bạn không có học sinh nào ở lựa chọn boss/giáp này. Chuyển sang <b>Tất cả</b> để xem mọi học sinh.')
+  :!q&&!on?'Chưa có học sinh nào để hiện ở lựa chọn này.'
+  :`Không thấy học sinh nào ${UM.all?'':'trong roster '}khớp ${why} đang bật.`;}
+ fSync(vis,all);}
 function fToggle(g,v){const set=FSEL[g];set.has(v)?set.delete(v):set.add(v);
  const b=document.querySelector(`#sfil .fb[data-g="${g}"][data-v="${v}"]`);
  if(b){b.classList.toggle('on',set.has(v));b.setAttribute('aria-pressed',set.has(v));}
@@ -4568,8 +4625,9 @@ new MutationObserver(()=>{const c=chTx();Chart.defaults.color=c;const o=chart.op
 const fmt=n=>n.toLocaleString('vi-VN');
 document.getElementById('m1').textContent=`${SSP.filter(x=>x[1]>=2).length} em đã có UE 2★ trở lên`;
 document.getElementById('m2').textContent=[...SSP,...SS].filter(x=>!x[1]).length;
-{const all=[SSP,SS,S,A,BC].flat(),z0=all.filter(x=>!x[1]).length;
- document.getElementById('m4').textContent=`${z0} em chưa mở UE (${Math.round(z0/all.length*100)}% roster)`;}
+{const all=[SSP,SS,S,A,BC].flat(),z0=all.filter(x=>!x[1]).length,m4=document.getElementById('m4');
+ if(all.length)m4.textContent=`${z0} em chưa mở UE (${Math.round(z0/all.length*100)}% roster)`;
+ else m4.parentElement.textContent='Roster đang trống nên biểu đồ chưa có số liệu UE.';} /* allstu1b: no NaN% on an empty roster */
 document.querySelectorAll('.lane[data-t] .nm').forEach(el=>{const n=el.textContent.trim(),t=+el.closest('.lane').dataset.t;
  if(OWN[n]>=t)el.textContent=n+' ✓';});
 document.querySelectorAll('.lane .nm').forEach(el=>{const n=el.textContent.replace(' ✓','').trim();el.insertAdjacentHTML('afterbegin',avImg(n,'av-s'));});

@@ -1,3 +1,85 @@
+## 27/12/2026 · allstu1d (Muse): nút Tất cả / Roster trong mục Học sinh
+
+- Sensei chốt: mục Học sinh thêm nút chuyển đổi Tất cả/Roster kế nút
+  Lọc, thu nhỏ thanh tìm kiếm; mặc định Roster, nhớ lựa chọn lần sau.
+  Nền tap4 `bcb0c62`. **allstu1d thay thế allstu1 + allstu1b + allstu1c**
+  (a/b lọc không đạt; c đạt lọc nhưng Sensei hô khoan push, xem
+  vòng d dưới; không chép ba bản cũ). Tái dùng pattern
+  sẵn có, không cơ chế mới: toggle là thanh nhóm A `.useg` như
+  `#stumode` (46px máy tính/48px điện thoại, vách nghiêng, chọn
+  navy/vàng, tối trắng/navy) đặt trong `.qrow` giữa ô tìm và nút Lọc;
+  placeholder rút "Tìm học sinh". Điện thoại 412: ô tìm 149px, toggle
+  116px, Lọc 77px, thẳng hàng 48px, tràn ngang 0 (số vòng d).
+- Cách làm ít code: thẻ vẽ đủ mọi học sinh một lần từ `RALL` (285 học
+  sinh, 286 thẻ kể Hoshino 2 dạng; roster mẫu 216 học sinh/217 thẻ),
+  thẻ chưa sở hữu ghi "Chưa có" thay sao UE (`data-own`), phạm vi
+  Roster chỉ ẩn thẻ chưa có bằng class `#tier.ownonly` — chuyển phạm
+  vi không vẽ lại nên chữ tìm kiếm, bộ lọc đang bật và focus giữ
+  nguyên, hàng điều khiển lệch 0px. Áp cả Sức mạnh và Mức sử dụng
+  raid. Lưu khóa `ba_stuscope` qua `LS`, không có khóa = Roster. Chỉ
+  xem: bấm thẻ chưa có mở popup như thường (nhãn Tier lấy từ `RALL`,
+  câu UE "bạn chưa có em này"), không tự thêm vào roster, không đụng
+  logic mục Roster. `NAMEOF` dựng từ `RALL` để thẻ chưa có mở được
+  hồ sơ.
+- Vòng b sửa 5 lỗi allstu1: nhóm "Dưới 5%" usage theo boss là nhóm
+  chỉ-đếm không thẻ (`.ucount`, hiện khi số đếm theo phạm vi >0 và
+  không tìm/lọc thu hẹp); biểu đồ "Phân bố tier × UE của roster" cả
+  hai phạm vi, roster rỗng hết "NaN%"; `#stuEmpty` dùng chung mọi tổ
+  hợp 0 thẻ visible; đơn vị đếm học sinh (badge tier/tiêu đề
+  285/216 em) tách khỏi đếm thẻ (badge usage/tìm-lọc/popup Lọc);
+  reload khôi phục phạm vi+chế độ ngay lúc nạp script sau khi
+  `OWN`/`BOSSES3`/`keyOf` dựng xong (`FSEL`/`FLAB` dời lên trước
+  `setStuMode`, không TDZ, không chờ DOMContentLoaded) nên
+  thẻ/toggle/tiêu đề sơn cùng lúc.
+- Vòng c sửa 4 điểm tái kiểm allstu1b: (1) wording trạng thái trống
+  đúng lý do thật mọi tổ hợp phạm vi x tab tier x tìm x lọc — câu
+  "tier chưa có em trong roster" chỉ khi không tìm/lọc; khớp ở tier
+  khác / không khớp trong roster / không khớp nói riêng, nêu đúng
+  "tìm kiếm" / "bộ lọc" / cả hai. (2) Popup Lọc đếm khớp màn hình:
+  tử số = thẻ visible thật (trừ tier bị tab ẩn), mẫu số = thẻ của
+  khung đang xem (tab tier đang chọn; boss/giáp gồm cả nhóm chỉ-đếm
+  Dưới 5% theo phạm vi) — vd Goz/Tất cả badge cộng 32, popup
+  "29/32 thẻ"; tìm Ikumi ở tab SS+/Tất cả popup "0/17 thẻ". Badge
+  Dưới 5% khi tìm/lọc ghi "0/<số đếm> thẻ" cho khớp mẫu số. (3) Tìm
+  em thuộc nhóm Dưới 5% (vd Neru (School) ở Goz) báo riêng "đang nằm
+  trong nhóm Dưới 5% ... không có thẻ riêng", phân biệt không-khớp
+  thật và lọc loại trừ; em khớp nhưng ngoài danh sách boss/giáp cũng
+  có câu riêng. `uRender` lưu tên nhóm chỉ-đếm vào `UREST`,
+  `applyFilter` dùng một phép thử khớp chung cho thẻ + tên chỉ-đếm.
+  (4) Khóa lạ/hỏng chuẩn hóa lúc khởi tạo: `ba_stumode` khác `u` về
+  Sức mạnh, `ba_stuscope` khác `all` về Roster, ghi lại khóa đã
+  chuẩn hóa — hết cảnh cả hai đoạn trắng không `.on`.
+- Bẫy WebKit: cross-fade 180ms của thanh tab đứng hình sau cú bấm
+  nặng (lọc lại 286 thẻ) làm đoạn chọn sơn ở phía cũ dù DOM đã đổi
+  — tắt transition riêng cho `#stuall` (selector hai id mới thắng
+  specificity `:is()` của khối tab1). Ngoài phạm vi gói này, ghi
+  nhận không sửa: `#stumode` cross-fade WebKit tương tự, Esc/× đóng
+  popup chậm ~1s + focus rơi body, chữ ô tìm điện thoại 14,5px.
+- Vòng d (Sensei gửi ảnh nút Lọc còn dư chỗ bên phải, khoan push
+  allstu1c): gốc là `.fbadge[hidden]` giữ chỗ badge trong nút
+  (min-width 20 + gap 7) kể cả chưa lọc. Sửa tại khối fil14
+  canonical: badge phủ góc nút `position:absolute;top:-6px;
+  right:-6px` như `.momo-rail-n`, vòng ring 2px như Dock `.bd`
+  (tối ring navy), gỡ rule giữ chỗ; `#fopen` thêm
+  `position:relative`. Không đụng JS. Nút Lọc điện thoại
+  104→77px, máy tính 116→89px; phần dư 27px trả ô tìm (412:
+  122→149px, 1440: 490→517px). Badge hiện/ẩn (1 và 2 chữ số)
+  hàng điều khiển lệch 0px vì badge ngoài luồng layout.
+- Nghiệm thu người sửa Playwright desktop 1440/Android 412/WebKit
+  430 thật x sáng/tối, bấm thật: Roster 217 thẻ, Tất cả 286 thẻ/69
+  dấu Chưa có, badge tier 16/22/51/98/98 em, tọa độ lệch 0px, lọc
+  Tank 22/28 thẻ giữ qua chuyển phạm vi, ma trận wording 54 tổ hợp
+  (phạm vi x tab tier x tìm x lọc) đối chiếu kỳ vọng độc lập, quét
+  48 tổ hợp boss x giáp x phạm vi badge cộng = mẫu số popup + tử số
+  = thẻ visible (Dưới 5% hiện 40/48), tìm em Dưới 5% hai phạm vi +
+  lọc khớp/loại trừ, khóa mode/scope lạ 69 tổ hợp + giá trị hỏng
+  frame đầu đủ `.on` và khóa ghi lại chuẩn hóa, roster rỗng hai chế
+  độ/phạm vi hết NaN%/màn trắng, reload saved phạm vi x chế độ frame
+  đầu khớp. Số đo chi tiết ở báo cáo gói. Cache ui+app
+  `d=20261227-allstu1d`. Chưa kiểm iPhone Safari thật,
+  `npm run test:e2e` baseline vẫn rỗng; chờ tái kiểm lọc độc lập,
+  chưa giao/chưa push.
+
 ## 27/12/2026 · tap4 (Muse): vùng bấm 44px topbar/dùng chung
 
 - Sensei chốt làm topbar/dùng chung trước cho nhẹ, nền tap3b

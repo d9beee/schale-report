@@ -3205,14 +3205,16 @@ details.lqk>summary{transition:color var(--dur-hover) ease}
    group label on its own row, equal-width pill grid (3 cols, Loại 2), sticky footer count/clear/done. */
 #tier .qrow{display:flex;gap:8px;align-items:stretch;flex:1 1 300px;min-width:min(300px,100%)}
 #tier .qrow input{flex:1 1 auto;width:auto;min-width:0}
-#fopen{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;
+#fopen{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;
  font:inherit;font-size:var(--fs-md);font-weight:800;color:var(--btn-ink);background:var(--btn-bg);border:1px solid var(--btn-bd);cursor:pointer}
 #fopen img{width:24px;height:24px;object-fit:contain}
 #fopen:active{transform:scale(.96)}
 #fopen:focus-visible,#fpop button:focus-visible,#fchips button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.fbadge{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
- background:#ff3b30;color:#fff;font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums} /* same count badge as the phone Dock (.dock .bd) */
-.fbadge[hidden]{display:grid;visibility:hidden} /* uifix1: reserve badge space, Lọc/search never shift */
+.fbadge{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+ background:#ff3b30;color:#fff;font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums;
+ box-shadow:0 0 0 2px rgba(255,255,255,.95)} /* allstu1d: corner badge like .momo-rail-n + Dock .bd ring; overlays the corner so no reserved space inside the button (Sensei: right side had dead room) and search/Lọc never shift when it shows */
+html[data-theme=dark] .fbadge{box-shadow:0 0 0 2px rgba(24,26,46,.95)} /* same dark ring as .dock .bd */
+.fbadge[hidden]{display:none} /* author display:grid above would otherwise beat the UA [hidden] rule */
 #fchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #fchips[hidden]{display:none}
 .fchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid transparent;
@@ -4075,3 +4077,17 @@ html[data-theme=dark] #momo .momo-back{background:#33203a;color:#ff9dbd}
 #momo .momo-all{height:44px;display:inline-flex;align-items:center}
 #momo .momo-x{width:44px;height:44px;background:#fff!important;color:#d6336c!important;font-size:18px}
 #momo .momo-x{margin-left:auto}
+
+/* ===== allstu1 (27/12/2026): Tất cả / Roster scope in the student toolbar.
+   The toggle reuses the group-A .useg bar (46px desktop / 48px phone, slanted
+   divider, navy/yellow chosen) and sits between search and Lọc; the search
+   box shrinks to make room. Roster scope hides not-owned cards by class. */
+#tier.ownonly .scard[data-own="0"]{display:none}
+#tier .qrow #stuall{flex:none;width:168px;margin:0}
+#tier .qrow #stuall>button{transition:none!important} /* WebKit: the .18s cross-fade stalls after the heavy re-filter, chosen segment stays painted on the old side; two ids to beat the tab1 :is() specificity */
+#stuEmpty{margin:10px 0 0}
+@media (max-width:900px){
+ #tier .qrow #stuall{width:116px}
+ #tier .qrow input{padding-left:12px;padding-right:12px}
+ #tier .qrow #fopen{padding:0 10px}
+}
