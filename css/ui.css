@@ -20,7 +20,7 @@ img[data-stu],.chip,.nm,.calc-row,#tier [data-n]{cursor:pointer}
 .go,.rf,.bnav button{border-radius:0!important;padding-left:20px!important;padding-right:20px!important}
 
 /* nav extras */
-.totop{position:fixed;left:16px;bottom:16px;z-index:40;width:42px;height:42px;border:0;border-radius:50%;background:var(--sky);color:#fff;font-size:1.125rem;font-weight:800;cursor:pointer;
+.totop{position:fixed;left:16px;bottom:16px;z-index:40;width:44px;height:44px;border:0;border-radius:50%;background:var(--sky);color:#fff;font-size:1.125rem;font-weight:800;cursor:pointer;
   opacity:0;pointer-events:none;transition:.25s}
 .totop.show{opacity:1;pointer-events:auto}
 
@@ -120,7 +120,7 @@ html{scroll-padding-top:calc(var(--tb) + 12px)}
 .tb-title{margin:0;font-size:var(--fs-xl);font-weight:800;font-style:italic;color:var(--navy);white-space:nowrap;letter-spacing:-.01em;flex:none}
 .tb-res{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
 .tb-res::-webkit-scrollbar{display:none}
-.res{display:flex;align-items:center;gap:.6em;flex:none;text-decoration:none;color:var(--navy);background:#eef2f7;border:1px solid var(--line);border-radius:var(--r-pill);padding:3px .95em 3px 4px;font-size:var(--fs-sm)}
+.res{display:flex;align-items:center;gap:.6em;flex:none;min-height:44px;text-decoration:none;color:var(--navy);background:#eef2f7;border:1px solid var(--line);border-radius:var(--r-pill);padding:3px .95em 3px 4px;font-size:var(--fs-sm)}
 .res:hover{border-color:var(--sky-ink)}
 .res i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:var(--fs-md);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .res b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -676,8 +676,9 @@ html[data-theme=dark] .screen.zmove{background-color:#0e0f1d}
 /* edge swipe back: the screen being dragged away casts a soft shadow on the one underneath */
 .screen.swp{z-index:3!important;box-shadow:0 0 40px rgba(10,25,50,.35);will-change:transform}
 /* student profile: grab bar on top, drag it (or the portrait) down to close, like an iOS sheet */
-.gm .grab{position:absolute;top:0;left:0;right:0;height:28px;z-index:6;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
-.gm .grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+/* tap4: grab drag area is a real 44px tall; the pill keeps its old centre via translateY */
+.gm .grab{position:absolute;top:0;left:0;right:0;height:44px;z-index:6;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.gm .grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5);transform:translateY(-8px)}
 .gm .grab:active{cursor:grabbing}
 html[data-theme=dark] .gm .grab i{background:rgba(231,233,251,.5);box-shadow:none}
 @media (max-width:760px){.gm .gbox .gl{touch-action:none}}
@@ -965,10 +966,10 @@ html[data-theme=dark] .flogo img+img{filter:none}
 .gm .gbox.sheet .gl{border-radius:var(--r-lg) 0 0 0!important}
 @media (max-width:760px){.gm .gbox.sheet .gl{border-radius:var(--r-lg) 24px 0 0!important}}
 /* grab bar across the top of the sheet: drag / tap / double-click / Enter */
-.gbox.sheet>.grab{display:flex!important;position:absolute!important;left:0;right:0;top:0;height:24px;z-index:6;justify-content:center;align-items:center;
+.gbox.sheet>.grab{display:flex!important;position:absolute!important;left:0;right:0;top:0;height:44px;z-index:6;justify-content:center;align-items:center;
  cursor:grab;touch-action:none;background:none!important;border:0!important;outline-offset:-4px}
 .gbox.sheet>.grab:active{cursor:grabbing}
-.gbox.sheet>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s,background .25s}
+.gbox.sheet>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s,background .25s;transform:translateY(-10px)}
 .gbox.sheet>.grab:hover i{width:56px;background:#fff}
 .gbox.sheet .gl{touch-action:pan-x;cursor:grab}
 /* ===== LOBBY TILES: Skewed Card + Text Scrim =====
@@ -1205,7 +1206,7 @@ html[data-theme=dark] #apop :is(.jprin p,.jteam,.jcore section){background:rgba(
 /* ===== AUTO-COMPACT (desktop, JS adds .cmp only when the text doesn't fit; full text stays in the hover tooltip) =====
    top bar pills -> round icons · lobby card title -> round icon · ammo / armor filter chips -> icon only */
 .tb-res.cmp{gap:6px}
-.tb-res.cmp .res{padding:3px;gap:0}
+.tb-res.cmp .res{padding:3px;gap:0;min-width:44px;justify-content:center}
 .tb-res.cmp .res :is(b,small){display:none}
 #home .tile .tic{display:none}
 #home .tile.cmp .tlab{display:none}
@@ -1245,9 +1246,8 @@ html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-sha
 @media (min-width:761px){.gtabs{padding-top:32px!important}}
 .gtabs .seg{display:inline-flex;min-width:0}
 .gtabs .seg button{clip-path:none!important;transition:background .2s,box-shadow .2s}
-.gtabs #gmx{position:relative;z-index:1;margin:0 0 0 auto!important;width:32px!important;height:32px!important;border-radius:50%!important;clip-path:none!important;
+.gtabs #gmx{position:relative;z-index:1;margin:0 0 0 auto!important;width:44px!important;height:44px!important;border-radius:50%!important;clip-path:none!important;
  background:rgba(110,125,150,.18)!important;color:var(--ink)!important;font-size:var(--fs-md)}
-.gtabs #gmx::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 .gpane :is(.bs,.gbio,.uepick,.grw){border-radius:var(--r-md)}
 html[data-theme=dark] .gm .gbox{border-color:rgba(255,255,255,.12)!important}
 html[data-theme=dark] .gbox .gr{background:rgba(24,26,46,.84)!important}
@@ -1602,13 +1602,14 @@ html[data-theme=dark] .bgm-vis i{background:#a79bff}
 .bgm-ctl.muted .bgm-vis{display:none}
 .bgm-ctl.muted .bgm-off{display:block}
 @keyframes bgmBar{0%{height:4px}100%{height:16px}}
-.bgm-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:80;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r-md);
+.bgm-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:80;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:var(--r-md);
  background:var(--lg-bg);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),var(--lg-drop);
  opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .16s,transform .16s;white-space:nowrap}
 .bgm-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .bgm-ctl:hover .bgm-pop,.bgm-ctl:focus-within .bgm-pop,.bgm-ctl.open .bgm-pop{opacity:1;pointer-events:auto;transform:none}
 .bgm-pct{min-width:34px;font-size:var(--fs-xs);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
-#bgmVol{width:104px;margin:0;accent-color:var(--sky-ink);cursor:pointer}
+/* tap4: slider drag area a real 44px tall (track/thumb stay centred), pop height follows it */
+#bgmVol{width:104px;height:44px;margin:0;accent-color:var(--sky-ink);cursor:pointer}
 html[data-theme=dark] #bgmVol{accent-color:#a79bff}
 /* phone: the button stays in the top bar like on desktop, always in view with its 4 moving bars (a fixed button above the Dock
    hid behind Safari's toolbar on iOS 26, and the top bar's blur made it a containing block). No hover on touch: the volume slider
@@ -2326,14 +2327,15 @@ html[data-theme=dark] .tb-help[aria-expanded=true],html[data-theme=dark] .qh[ope
    #clog's bar floats over its sky title bar, so its pill is the white variant. */
 #apop .apb{display:flex;flex-direction:column;overflow:hidden}
 #apop #apC{overflow:auto;min-height:0;overscroll-behavior:contain}
-.apb>.grab{flex:none;height:22px;margin:-6px 0 2px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+/* tap4: 44px drag area, negative margins keep the layout height and pill centre unchanged */
+.apb>.grab{flex:none;height:44px;margin:-17px 0 -9px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab;position:relative;z-index:1}
 .apb>.grab:active{cursor:grabbing}
 .apb>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5);transition:width .25s}
 .apb>.grab:hover i{width:56px}
 html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:none}
-.clog-box>.grab{position:absolute;top:0;left:0;right:0;height:24px;z-index:3;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.clog-box>.grab{position:absolute;top:0;left:0;right:0;height:44px;z-index:3;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
 .clog-box>.grab:active{cursor:grabbing}
-.clog-box>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s}
+.clog-box>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s;transform:translateY(-10px)}
 .clog-box>.grab:hover i{width:56px}
 /* mbx1 (09/12/2026): feedback mailbox in the lobby corner (#lobbyCast), built by app.js mbx1. The button reuses the speaker's
    .rpn look; the tag "Hòm thư góp ý ở đây" and the small card open towards the middle of the screen (.lt = to the left,

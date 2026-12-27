@@ -6417,7 +6417,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     ac.createMediaElementSource(au).connect(gn).connect(ac.destination);}catch(e){ac=gn=null;return;}}
   if(ac.state!=='running')ac.resume().catch(()=>{});};
  const getV=()=>gn?gn.gain.value:au.volume;
- const setV=v=>{if(gn)gn.gain.value=v;else au.volume=v;};
+ const setV=v=>{v=Math.max(0,Math.min(1,v));if(gn)gn.gain.value=v;else au.volume=v;};
  const talking=()=>[...MEDIA].some(a=>!a.paused&&!a.ended&&!a.__hid&&a.src&&!a.src.startsWith('data:'));
  const targetVol=()=>(muted||hold)?0:(vol/100)*(talking()?0.2:1);
  const ramp=(to,ms=220)=>{cancelAnimationFrame(raf);const from=getV(),t0=performance.now();

@@ -1,3 +1,37 @@
+## 27/12/2026 · tap4 (Muse): vùng bấm 44px topbar/dùng chung
+
+- Sensei chốt làm topbar/dùng chung trước cho nhẹ, nền tap3b
+  `dbee892`, dặn bớt vẽ code: cái gì dùng được lấy lại dùng, chỉ
+  sửa chỗ cần sửa. Kiểm kê desktop 1280/Android 412/WebKit 430
+  thật x sáng/tối: slider BGM `#bgmVol` 104x16 (WebKit 104x20),
+  `#totop` 42x42, grab popup `#apop` 22 / Changelog 24 / sheet
+  học sinh `#gm` 24, nút x sheet `#gmx` 32x32 (halo cũ đủ 44),
+  topbar desktop `.tb-ic`/`.tb-back` 40, `.tb-help` 30, pill
+  `.res` gọn 34x34 (điện thoại topbar đã đủ 44 từ rule cũ).
+- Tái dùng pattern sẵn có, không cơ chế mới: sàn
+  `.tb-ic,.tb-back,.tb-help{min-width/min-height:44px}` vốn có
+  trong `css/base.css` cho điện thoại được nâng lên mọi viewport;
+  còn lại sửa số thẳng tại canonical `css/ui.css` kiểu
+  min-height tap1-tap3b: `.res` min-height 44 (+ min-width 44
+  khi gọn), `#bgmVol` height 44 (pop bỏ padding dọc), `#totop`
+  44x44, `#gmx` 44x44 bỏ halo `::after`, ba họ `.grab` height
+  44 với pill giữ tâm cũ (translateY âm / margin âm ở `#apop`
+  để chiều cao layout không đổi). `js/app.js` một dòng: `setV`
+  kẹp volume [0,1] tại canonical. Cache base+ui+app
+  `d=20261227-tap4`.
+- Nghiệm thu Playwright desktop/Android/WebKit thật x sáng/tối:
+  họ dùng chung còn 0 vùng <44, topbar cao 58 không phình, nút
+  phải topbar chuyển màn lệch 0px (nút ? desktop dịch theo bề
+  rộng tên màn, có từ trước), tràn ngang 0, 0 lỗi JS. Kéo mép
+  dưới slider đổi volume 50 -> 91/93 và reload giữ nguyên; kéo
+  grab đóng sheet học sinh (Android/WebKit), popup `#apop`
+  (Android/desktop) và Changelog (Android, mở từ màn sâu tránh
+  boot sảnh); bấm `#totop` về đầu trang. Ảnh tự mở xem.
+  Ghi nhận ngoài phạm vi: cụm icon sảnh `#mbx` (hình học Sensei
+  đã kéo tay, cột hộp thư 40px), tab sheet học sinh 40px desktop
+  (nhóm B theo DESIGN), Roster để gói sau. Chưa kiểm iPhone
+  Safari thật; chưa qua lọc độc lập.
+
 ## 26/12/2026 · tap3 (Muse): vùng bấm 44px màn FRR
 
 - Sensei chốt làm tiếp FRR sau tap2 JFD đã push `ecf6d90`.
