@@ -1202,11 +1202,11 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
    <p class="bxph">${b.ph}</p></div>
   <div class="bxm">${(b.stb||b.stbm)?`<div class="bxtop"><div class="bxstb">${b.stbm?bxStbM(b.stbm,b.stbh):bxStb(b.stb)}${b.st?`<p class="bxstf">${b.st}</p>`:''}</div><div class="bxcards">${cards}</div></div>`:cards}${bxLore(k)}</div>
   <div class="bxt">
-   ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
+   ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow bxteam">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
    ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu"><img src="Icons/badge/rp-info.png" alt=""></button></div><div class="bxrow">${b.op.map((n,i)=>bxAv(n,ro(n),i)).join('')}</div>`:''}
-   ${keys.length?`<div class="bxk">${b.team?'Thêm chìa khóa':'Chìa khóa'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
+   ${keys.length?`<div class="bxk">${b.team?'Học sinh quan trọng khác':'Học sinh quan trọng'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
    ${b.s?`<p class="bxs">${b.s}</p>`:''}
-   <div class="filters bxbtn">${b.teams?'<button type="button" data-bx="teams">Đội độ khó</button>':''}<button type="button" data-bx="flow">🧭 ${b.teams?'Diễn biến':'Diễn biến trận'}</button>${miss?`<button type="button" data-bx="alt">${b.teams?'Gợi ý thay':`Thiếu ${miss} em · gợi ý thay`}</button>`:''}</div>
+   <div class="filters bxbtn">${b.teams?'<button type="button" data-bx="teams">Đội độ khó</button>':''}<button type="button" data-bx="flow">${b.teams?'Diễn biến':'Diễn biến trận'}</button>${miss?`<button type="button" data-bx="alt">${b.teams?'Gợi ý thay':`Thiếu ${miss} em · gợi ý thay`}</button>`:''}</div>
   </div></div>`;}
 const BXEL=document.getElementById('bosses');BXEL.innerHTML=BOSSES3.map(bxPage).join('');
 
@@ -1520,7 +1520,7 @@ function renderLive(){const now=new Date();
  // (avatars carry their own role / ammo badges from nm)
  const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
   return `<div class="lprep avo">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
-   :`<div class="k">Chìa khóa trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
+   :`<div class="k">Học sinh quan trọng trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
    ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul>`:''}</div>`;};
  document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
   return `<div class="lc has-avo"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>

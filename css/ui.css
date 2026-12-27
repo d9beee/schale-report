@@ -1830,10 +1830,15 @@ html[data-theme=dark] #teams.bx .bxc{background:#22253f}
  #apop .bxmtx .mtx{font-size:var(--fs-sm)}
  #apop .bxmtx .mtx :is(th,td){padding:8px 7px}
 }
-/* the 3rd pair only fits on a wide window: the card is 940px from ~972px up, and each 288px cell needs room for the
-   longest chip ("Corrosive ➜ Composite" at 14.5px + 30px discs). Below 1000px the popup keeps 2 pairs per row. */
+/* bx11: 3 pairs per row only on a wide window, but a plain 3-column row left the 5th pair ("đạn xanh ngọc ➜
+   Giáp xanh ngọc", the longest labels) in a 288px cell where its chips spilled past the card edge and over the
+   arrow. A 6-column grid keeps 3 pairs on row 1 (span 2 each) and gives the last two pairs span 3 each, so the
+   long labels get a 438px cell and row 2 fills the width instead of leaving an empty column. Below 1000px the
+   popup keeps 2 pairs per row (422px cells already fit). */
 @media (min-width:1000px){
- #apop .bxmtx .pairs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #apop .bxmtx .pairs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ #apop .bxmtx .pair{grid-column:span 2}
+ #apop .bxmtx .pair:nth-child(n+4){grid-column:span 3}
 }
 /* phone */
 @media (max-width:900px){
@@ -4096,4 +4101,24 @@ html[data-theme=dark] #momo .momo-back{background:#33203a;color:#ff9dbd}
  #tier .qrow #stuall{width:116px}
  #tier .qrow input{padding-left:12px;padding-right:12px}
  #tier .qrow #fopen{padding:0 10px}
+}
+
+/* ===== bx11b (27/12/2026, Sensei): the flow button spilled out of the team frame on desktop.
+   Root: the left column is capped by the one-screen page height, but a boss with team +
+   opening cards + extra key students needs ~354px while the frame got 325px at 1440x900
+   (the 6-avatar team row wrapped to two rows, 96px), so .bxbtn (margin-top:auto) hung
+   17px below the frame; at 1280x800 it hung 117px. Fix without shrinking avatars: on
+   desktop the team row gap goes 8->4px and the column side padding 12->10px, so
+   6x44 + plus + gaps = 297px fits the 300px content box in ONE row (saves 52px).
+   .bxbtn gets 4px side padding at every width so the -12deg skew no longer pushes the
+   first button 4px past the column edge. Short desktop windows (<=860px tall at 16px root, rem so a larger
+   browser font size also counts) drop the
+   one-screen cap and scroll instead of spilling. Phone layout unchanged. */
+#teams.bx .bxbtn{padding-inline:4px}
+@media (min-width:901px){
+ #teams.bx .bxt{padding:12px 10px}
+ #teams.bx .bxteam{gap:4px}
+}
+@media (min-width:901px) and (max-height:53.75rem){
+ #teams.bx .bpage.cur{max-height:none}
 }

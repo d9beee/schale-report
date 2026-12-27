@@ -1,3 +1,61 @@
+## 27/12/2026 · bx11b (Muse): gộp bx11 + nhãn Học sinh quan trọng + nút Diễn biến vào trong frame
+
+- **bx11b là gói cộng dồn thay bx11 — không chép bx11.** Nền vẫn
+  frr2c `01079f6`, cache `d=20261227-bx11b`. Giữ nguyên hai sửa
+  bx11: popup khắc hệ lưới 6 cột ≥1000px hết tràn thẻ xanh ngọc,
+  bỏ emoji 🧭/icon EVENT khỏi nút Diễn biến cả 18 boss.
+- Sensei hỏi "Thêm chìa khóa" nghĩa là gì, thấy tối nghĩa; chốt
+  đổi nhãn hàng học sinh quan trọng ngoài đội gợi ý thành
+  **"Học sinh quan trọng khác"**, boss không có đội gợi ý là
+  **"Học sinh quan trọng"** (`bxPage` trong `js/app.js`), và nhãn
+  cùng khái niệm ở thẻ mùa giải `renderLive` thành "Học sinh quan
+  trọng trong roster". Chữ "chìa khóa" trong câu văn giải thích
+  (ghi chú vai trò, đánh giá Kanoe, trợ giúp) giữ nguyên.
+- Sensei bắt nút "Diễn biến trận" đè frame, lệch xuống: cột trái
+  trang Boss bị trần một màn hình cấp 325px ở 1440×900 trong khi
+  nội dung cần ~354px (hàng Đội gợi ý 6 avatar + dấu + quấn 2
+  hàng cao 96px), nút `margin-top:auto` tràn đáy frame 17px
+  (1280×800 tràn 117px), nút nghiêng −12° lệch trái 4px. Bốn
+  boss Binah/Chesed/Hod/Hieronymus dính ở 1440×900.
+- Sửa không thu nhỏ avatar: PC hàng đội gợi ý (class mới
+  `.bxteam`) gap 8→4px, đệm ngang cột trái 12→10px, 6 avatar +
+  dấu + vừa một hàng 297/300px, tiết kiệm 52px; hàng nút
+  `.bxbtn` thêm đệm ngang 4px mọi bề rộng bù độ nghiêng. Cửa sổ
+  PC thấp ≤53,75rem (~860px ở font gốc 16, font trình duyệt lớn
+  hơn cũng tính) bỏ trần một màn hình, trang cuộn thay vì tràn.
+  Điện thoại giữ nguyên bố cục, chỉ đổi nhãn và đệm hàng nút.
+- Nghiệm thu Playwright desktop 1440×900/1280×800/1024×768 +
+  Android 412 + WebKit 430 thật, sáng/tối: 18/18 boss nút nằm
+  trong frame, hàng đội gợi ý PC một hàng 44px, nhãn mới đủ hai
+  dạng, bấm thật Diễn biến mở popup, popup khắc hệ không tràn,
+  tràn ngang trang 0. Chưa kiểm iPhone Safari thật,
+  `npm run check`.
+
+## 27/12/2026 · bx11 (Muse): popup khắc hệ hết tràn chữ + bỏ icon EVENT cạnh Diễn biến
+
+- Sensei gửi ảnh: thẻ "đạn xanh ngọc ➜ Giáp xanh ngọc" trong popup
+  "Đạn nào khắc giáp nào" tràn chữ ra ngoài mép thẻ và đè mũi tên
+  trên PC; nút Diễn biến có icon EVENT! kế bên chữ, Sensei bảo xóa.
+  Nền frr2c `01079f6`, cache `d=20261227-bx11`.
+- Gốc tràn: lưới 3 cột ≥1000px (bx9) cho mỗi thẻ 288px, nửa thẻ
+  ~116px mà chip "Giáp xanh ngọc" (đĩa 30px + chữ 14,5px) rộng
+  ~145px nên tràn phải 10px và đè mũi tên. Sửa đúng khối
+  `@media (min-width:1000px)` sẵn có trong `css/ui.css`: lưới
+  6 cột, 3 thẻ hàng đầu span 2 (vẫn 288px), 2 thẻ hàng sau span 3
+  (438px) — thẻ xanh ngọc đủ chỗ, hàng hai fill đủ bề ngang thay
+  vì trống một cột, không thu nhỏ chữ/đĩa. Dải 901–999px giữ
+  2 cột (422–438px đã đủ), điện thoại giữ nguyên bottom sheet.
+- Icon EVENT là emoji 🧭 trong template nút `data-bx="flow"`
+  (`js/app.js`) bị `js/icons.js` đổi thành `rp-event.png`; bỏ
+  emoji khỏi đúng nút đó (cả hai nhãn "Diễn biến" / "Diễn biến
+  trận", 18 boss), không đụng bảng MAP hay icon event ở popup
+  Pyroxene. Nút gọn 160→134px, bấm vẫn mở popup diễn biến.
+- Nghiệm thu Playwright: bề rộng 900/901/950/999/1000/1001/1024/
+  1280/1440 + Android 412 + WebKit 430 thật, sáng/tối, bấm thật
+  Khắc hệ / Diễn biến / Esc: không thẻ nào tràn mép, khe hai bên
+  mũi tên ≥4px, tràn ngang trang 0, cỡ chữ gốc 20px ở 1440 vẫn
+  không tràn. Chưa kiểm iPhone Safari thật.
+
 ## 27/12/2026 · frr2c (Muse): lịch FRR 1 + 2, lịch TA/GA 4 mùa gần nhất
 
 - **frr2c là gói cộng dồn thay frr2/frr2b** (frr2 đạt lọc nhưng
