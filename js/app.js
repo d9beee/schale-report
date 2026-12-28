@@ -4846,7 +4846,7 @@ document.querySelectorAll('#setCast button').forEach(b=>b.addEventListener('clic
 const setPop=document.getElementById('setPop'),setBtn=document.getElementById('setBtn');
 // set5: category frame. Desktop shows the sidebar; phone shows the category list first.
 // Bản quyền & nguồn always stays the LAST category: new feature categories go above it.
-const SET_TITLES={list:'Cài đặt',general:'Giao diện & người trực',legal:'Bản quyền & nguồn'};
+const SET_TITLES={list:'Cài đặt',account:'Tài khoản',general:'Giao diện & người trực',legal:'Bản quyền & nguồn'};
 function showSetView(v){
  setPop.dataset.view=v;
  document.getElementById('setTitle').textContent=SET_TITLES[v];
@@ -4870,6 +4870,79 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!setPop.hidden)openSet(false
 applySet(false);
 // auto mode follows the clock while the page stays open (theme + cast together, by time)
 setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000);
+// ===== disc1: hidden Discord sign-in test entry (28/12/2026) =====
+// Normal visitors see nothing: the Account category only appears after
+// ?disc1=1 once (remembered in ba_disc1; ?disc1=0 turns it back off).
+// Sign-in/out only; roster sync is disc2. get-session is fetched ONLY in
+// this hidden mode, never on a normal page load (D1 write quota, filter).
+(function(){
+ const q=new URLSearchParams(location.search);
+ if(q.get('disc1')==='1')LS.set('ba_disc1',1);
+ if(q.get('disc1')==='0')LS.set('ba_disc1',0);
+ if(!LS.get('ba_disc1',0))return;
+ document.querySelectorAll('.disc1-only').forEach(el=>{el.hidden=false;});
+ const box=document.getElementById('disc1Box');if(!box)return;
+ const d1esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sub=document.getElementById('disc1ListSub');
+ let curUser=null;
+ function render(user,err,outErr){
+  curUser=user;
+  if(sub)sub.textContent=user?('Đã đăng nhập · '+user.name):'Chưa đăng nhập';
+  if(err){box.innerHTML='<p class="setnote">Chưa kiểm tra được đăng nhập ('+d1esc(err)+'). Thử lại sau.</p>'
+   +'<button type="button" class="d1btn d1retry"><span>Thử lại</span></button>';return;}
+  if(!user){box.innerHTML=
+   '<div class="d1prof"><span class="d1plate"><small>SCHALE REPORT</small><b>Sensei</b></span>'
+   +'<span class="d1chip">Chưa đăng nhập</span></div>'
+   +'<p class="d1tx">Đăng nhập để <b>đồng bộ roster giữa các thiết bị</b> của bạn. Web chỉ xin <b>tên và avatar Discord</b>, không xin email.</p>'
+   +'<button type="button" class="d1btn d1in"><img src="Icons/badge/rp-discord.png" alt=""><span>Đăng nhập bằng Discord</span></button>'
+   +'<p class="d1err" role="alert"></p>'
+   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu.</small></div>'
+   +'<div class="d1row"><b>Roster trên máy giữ nguyên</b><small>Đăng xuất không xóa roster đang lưu trên thiết bị này.</small></div>';return;}
+  const av=user.image?'<img class="d1av" src="'+d1esc(user.image)+'" alt="" onerror="this.onerror=null;this.src=\'Icons/badge/rp-discord.png\';this.style.padding=\'12px\';this.style.background=\'#1e2b3e\';this.style.objectFit=\'contain\'">'
+   :'<span class="d1av d1ini" aria-hidden="true">'+d1esc(String(user.name||'S').trim().charAt(0).toUpperCase())+'</span>';
+  box.innerHTML=
+   '<div class="d1prof">'+av+'<span class="d1who"><b>'+d1esc(user.name)+'</b><small>Discord</small></span>'
+   +'<span class="d1chip on">Đã đăng nhập</span></div>'
+   +'<p class="d1tx">Roster của bạn sẽ được đồng bộ giữa các thiết bị. Đăng xuất <b>không xóa roster</b> đang lưu trên máy này.</p>'
+   +'<button type="button" class="d1btn d1out"><span>Đăng xuất</span></button>'
+   +'<p class="d1err" role="alert">'+(outErr?'Chưa đăng xuất được ('+d1esc(outErr)+'). Bạn vẫn đang đăng nhập, thử lại sau.':'')+'</p>'
+   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu.</small></div>'
+   +'<div class="d1row"><b>Roster trên máy giữ nguyên</b><small>Đăng xuất không xóa roster đang lưu trên thiết bị này.</small></div>';
+  const avImgEl=box.querySelector('img.d1av');
+  if(avImgEl){const fix=()=>{avImgEl.src='Icons/badge/rp-discord.png';avImgEl.style.padding='12px';
+   avImgEl.style.background='#1e2b3e';avImgEl.style.objectFit='contain';};
+   avImgEl.addEventListener('error',fix,{once:true});
+   if(avImgEl.complete&&!avImgEl.naturalWidth)fix();}
+ }
+ async function load(){
+  try{
+   const r=await fetch('/api/auth/get-session',{credentials:'same-origin'});
+   if(!r.ok)throw new Error('mã '+r.status);
+   const d=await r.json();render(d&&d.user?d.user:null);
+  }catch(e){render(null,e.message);}
+ }
+ box.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('d1retry')){load();return;}
+  b.disabled=true;
+  try{
+   if(b.classList.contains('d1in')){
+    const r=await fetch('/api/auth/sign-in/social',{method:'POST',credentials:'same-origin',
+     headers:{'content-type':'application/json'},
+     body:JSON.stringify({provider:'discord',callbackURL:'/?disc1=1'})});
+    const d=await r.json();if(!r.ok||!d.url)throw new Error('mã '+r.status);
+    location.href=d.url;return;
+   }
+   if(b.classList.contains('d1out')){
+    const r=await fetch('/api/auth/sign-out',{method:'POST',credentials:'same-origin',
+     headers:{'content-type':'application/json'},body:'{}'});
+    if(!r.ok)throw new Error('mã '+r.status);
+    load();
+   }
+  }catch(err){if(b.classList.contains('d1out'))render(curUser,null,err.message);else render(null,err.message);}
+ });
+ load();
+})();
 
 // ===== back-to-top button (shows after 700px of scroll) =====
 const tt=document.getElementById('totop');
