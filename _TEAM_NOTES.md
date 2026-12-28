@@ -1,3 +1,31 @@
+## 29/12/2026 · voice3 (Muse): voice đăng nhập Ikumi/Mami + vũ khí Mary
+
+- Nền main `2b73928` (clog18), cache `d=20261229-voice3`
+  (voice-title + weapons, đuôi `v=` weapons nối `-voice3`).
+  Sensei chốt: sửa Ikumi thành Mary giữ (tạm dịch) cả hai,
+  xong cứ push, khỏi lọc độc lập đợt này, Sensei check nhanh.
+- Voice Title Screen Ikumi + Mami lấy từ tab Voice SchaleDB
+  (luật nguồn Sensei chốt 29/12: Fandom + SchaleDB trước,
+  không có mới mò trang khác kể cả Global/JP/KR):
+  `jp_ch0358/ch0358_title.mp3` (ブルーアーカイブ！うふふっ。,
+  2,70 giây) và `jp_ch0359/ch0359_title.mp3` (ブルーアーカイブ。,
+  2,98 giây), chuyển OGG Vorbis mono 44,1kHz ~56kbps khớp bộ cũ
+  thành `Voice/title/Ikumi_Title.ogg` + `Mami_Title.ogg` (file mới).
+  `data/voice-title.js` 283 → 285 câu; Eimi (Casual),
+  Kotori (Casual), Serina (Nurse) vẫn thiếu file Title.
+- Vũ khí Ikumi "Merry (tạm dịch)" → "Mary (tạm dịch)" (Fandom:
+  Mary (メリー), khẩu SMG Ikumi đặt tên Mary); Mami giữ
+  "Hard to Handle (tạm dịch)". Sửa `Icons/weapons/weapons.csv`
+  hàng 10156, sinh lại `data/weapons.js` từ CSV (diff chỉ
+  Merry → Mary + comment). Quét repo: "Merry" chỉ còn trong
+  mục im2 cũ của file này (lịch sử, không viết lại).
+- Kiểm tối thiểu theo chỉ đạo Sensei (bỏ lọc độc lập đợt này):
+  hai file decode hết, đúng transcript/thời lượng, dưới ngưỡng
+  6 giây cổng đăng nhập; TITLE_VOICE đủ 285 có hai file mới;
+  trang nạp local không lỗi JS rõ ràng. Chưa kiểm Playwright
+  desktop/412/WebKit sáng/tối, chưa iPhone Safari thật,
+  chưa nghe tiếng thật trên deploy — Sensei check nhanh sau push.
+
 ## 28/12/2026 · clog18 (Muse): changelog bản 1.8
 
 - Nền main `2e02ad5` (disc2 đã push + deploy), cache
