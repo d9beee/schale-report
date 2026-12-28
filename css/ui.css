@@ -90,7 +90,7 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
   -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 85%);mask-image:linear-gradient(180deg,#000 45%,transparent 85%)}
 /* footer cast */
 .fcast{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-.fcast img{width:34px;height:34px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--paper);box-shadow:0 2px 6px rgba(21,80,140,.15)}
+.fcast img{width:44px;height:44px;padding:5px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--paper);box-shadow:0 2px 6px rgba(21,80,140,.15)}
 
 /* ===== PLANA DARK THEME ===== */
 html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--tab-on-bg:#f4f6ff;--tab-on-ink:#1e2b3e;--tab-on-accent:#1e2b3e;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff;--sky-ink:#b6a8ff;--ph:#8e94b8;--focus:#cfc8ff}
@@ -3128,7 +3128,7 @@ html[data-theme=dark] .sk-card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .sk-num{font-weight:800;color:var(--sky-ink);white-space:nowrap}
 .sk-desc .ba-col-pierce{color:var(--pie)} .sk-desc .ba-col-mystic{color:var(--mys)}
 .sk-note{font-size:var(--fs-sm);color:var(--muted);margin:var(--s2) 0 0}
-.sk-term{border:0;background:none;padding:7px 2px;margin:-7px -2px;font:inherit;font-weight:700;color:var(--ink);
+.sk-term{border:0;background:none;padding:10px 2px;margin:-10px -2px;font:inherit;font-weight:700;color:var(--ink);
  display:inline-flex;align-items:center;gap:3px;cursor:pointer;border-radius:6px;
  text-decoration:underline dotted 2px;text-underline-offset:4px}
 .sk-term img{width:19px;height:19px;object-fit:contain}
@@ -3228,7 +3228,7 @@ html[data-theme=dark] .fbadge{box-shadow:0 0 0 2px rgba(24,26,46,.95)} /* same d
 .fbadge[hidden]{display:none} /* author display:grid above would otherwise beat the UA [hidden] rule */
 #fchips{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #fchips[hidden]{display:none}
-.fchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid transparent;
+.fchip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px;border-radius:999px;border:1px solid transparent;
  font:inherit;font-size:var(--fs-sm);font-weight:800;background:#23262e;color:#fff;cursor:pointer}
 .fchip span{font-size:var(--fs-md);line-height:1}
 .fchip.clr{background:#ff7fa6;color:var(--ink)}
@@ -3583,7 +3583,7 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
    beat .sk-seg>button and squeezed both labels to equal halves — "Basic+ · trang bị yêu thích"
    overflowed its half and sat off-centre (Sensei 23/12/2026). Segments size to their label. */
 #gmb .sk-seg{display:inline-flex;flex:0 1 auto;max-width:100%}
-#gmb .sk-seg>button{flex:1 1 auto;padding:0 16px!important}
+#gmb .sk-seg>button{flex:1 1 auto;min-width:44px;padding:0 16px!important}
 #gmb .sk-seg>button:first-of-type{padding-right:calc(16px + var(--sl)/2)!important}
 #gmb .sk-seg>button:last-of-type{padding-left:calc(16px + var(--sl)/2)!important}
 @media (max-width:900px){

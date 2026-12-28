@@ -1,3 +1,42 @@
+## 28/12/2026 · tap5 (Muse): vùng bấm 44px màn Học sinh
+
+- Sensei chốt làm tiếp vùng bấm Roster/Học sinh, cục cuối chuỗi
+  kiểm duyệt, dặn bớt vẽ code: cái gì dùng được lấy lại dùng.
+  Nền main `9abf23a` (bot dữ liệu sau bx11b `c5fca73`), cache ui
+  `d=20261228-tap5`. Phạm vi literal màn Học sinh `#s-stu` +
+  popup Lọc `#fpop` + sheet boss `#ubpop` + sheet hồ sơ `#gm`.
+  Kiểm kê độc lập desktop 1280/Android 412/WebKit 430 thật x
+  sáng/tối mọi trạng thái (Roster/Tất cả, Sức mạnh/Mức sử dụng
+  raid, tìm kiếm, lọc đang bật, roster rỗng/đầy): họ dưới 44
+  thuộc màn chỉ còn chip lọc đang bật `.fchip` cao 40, avatar
+  footer `.fcast img` 34x34 x15, thuật ngữ `.sk-term` cao 38,4
+  trong tab Kỹ năng sheet, đoạn `.sk-seg` ES rộng 41,7 điện
+  thoại. Số 113 của báo cáo gốc không tái hiện ở `#s-stu` (thẻ
+  học sinh/tab/ô tìm/nút Lọc/popup Lọc đã đủ 44 từ trước).
+- Sửa 4 dòng số tại canonical `css/ui.css`, tái dùng pattern
+  tap1-tap4, không JS/cơ chế mới: `.fchip` min-height 40→44
+  (kiểu tap1); `.fcast img` hộp 44x44 + padding 5px giữ mặt
+  34px như cũ (kiểu hộp thật giữ hình tap1/tap4); `.sk-term`
+  tăng chính cơ chế padding/margin âm sẵn có 7→10px, cao 44,4
+  mà bố cục chữ không đổi; `#gmb .sk-seg>button` thêm
+  min-width 44px (sàn tap4).
+- Ngoại lệ ghi nhận, không sửa lan: link tên học sinh inline
+  trong văn xuôi `.stu`/`a`/`a.bl` (ngoại lệ inline WCAG, như
+  tap3); tab nhóm B desktop cao 40 (`.gtabs .seg`, `.sk-seg`
+  chiều cao) theo DESIGN, tap4 đã ghi nhận — muốn 44 cả nhóm B
+  là đổi luật DESIGN, Sensei chốt riêng. Màn Roster của tôi
+  `#s-roster` là màn riêng ngoài phạm vi gói này: kiểm kê còn
+  hàng nghìn vùng nhỏ theo hàng học sinh (input 18-54x18-34,
+  select cao 34, avatar `.av-s` 22, nút thanh công cụ cao 40)
+  — chuỗi vùng bấm chưa đóng ở màn đó, cần gói riêng quyết
+  cách xử lý hàng sửa dày đặc.
+- Nghiệm thu người làm Playwright desktop/Android/WebKit thật
+  x sáng/tối, bấm thật mép chip lọc/avatar footer/thuật ngữ/
+  đoạn ES, hàng Tìm/Tất cả-Roster/Lọc lệch 0px qua chuyển
+  phạm vi/chế độ/badge, tràn ngang 0, nested-interactive 0,
+  reload giữ phạm vi/chế độ, lint xanh. Chưa kiểm iPhone
+  Safari thật; chờ lọc độc lập, chưa push.
+
 ## 27/12/2026 · bx11b (Muse): gộp bx11 + nhãn Học sinh quan trọng + nút Diễn biến vào trong frame
 
 - **bx11b là gói cộng dồn thay bx11 — không chép bx11.** Nền vẫn
