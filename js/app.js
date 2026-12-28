@@ -316,7 +316,7 @@ const PLV={F:'Front',M:'Middle',B:'Back'};
 const posIc=p=>PLV[p]?`<img class="psic" src="Icons/game/pos-${PLV[p].toLowerCase()}.png" alt="${PLV[p]}" title="Vị trí: ${PLV[p]}" onerror="this.replaceWith('${PLV[p]}')">`:'';
 const RLV={T:'Tank',A:'Dealer',H:'Healer',S:'Support',X:'T.S.'},ARMK={l:'light',h:'heavy',s:'special',e:'elastic',c:'composite'};
 // role label -> SchaleDB role icon (Icons/game/Role_*.png, white line art tinted by css/base.css); icon only, the name stays in the tooltip / for screen readers. Unknown label = text
-const RIC={Tank:'Tanker',Dealer:'DamageDealer',Attacker:'DamageDealer',Healer:'Healer',Support:'Supporter','T.S.':'Vehicle','T.S':'Vehicle','Tactical Support':'Vehicle'};
+const RIC={Tank:'Tanker',Dealer:'DamageDealer',Attacker:'DamageDealer',Healer:'Healer',Support:'Supporter','T.S.':'Vehicle','T.S':'Vehicle','Tactical Support':'Vehicle',DPS:'DamageDealer',Buffer:'Supporter'}; // hl1: banner role labels DPS/Buffer map to the same role icons
 const roleIc=l=>RIC[l]?`<img class="rlic" src="Icons/game/Role_${RIC[l]}.png" alt="${l}" title="${l}" onerror="this.replaceWith('${l}')">`:l||'';
 // student badges (02/12): role disc in the colour of the student's ARMOR (T.S. = its AMMO colour instead) + ammo disc in the ammo
 // colour, the shared 5-colour set of css/base.css. Avatar-only lists put them on the avatar corners (role top-left, ammo
@@ -1635,13 +1635,47 @@ if(LV&&LV.banners){LV.banners.forEach(g=>{let b=BAN.find(x=>near(x.s,g.s)&&near(
 banPrune(new Date());
 const VD={go:'Nên quay',pvp:'Nên quay nếu chơi PvP',maybe:'Cân nhắc',skip:'Bỏ qua',new:'Chưa đánh giá'};
 const ROLE={DPS:'DPS',Buffer:'Buffer',Healer:'Healer',Tank:'Tank'};
+/* hl1 (28/12/2026): banner reviews reuse the student-sheet term look (.sk-num numbers,
+   .sk-term dotted terms, shared #sktip) so the wall of text scans in layers. Only the
+   first occurrence of each term per student gets a tooltip. ATK/DEF/Crit DMG entries are
+   copied verbatim from the skills term dictionary; the rest are plain definitions kept
+   here so the banner screen never lazy-loads data/skills.js (609K) just for tooltips. */
+const BANTERM={
+ ex:{title:'Kỹ năng EX',tip:'Kỹ năng chủ động tốn cost, người chơi tự kích hoạt khi thanh cost đủ. Đây thường là chiêu quyết định giá trị của học sinh.',cls:'special'},
+ ns:{title:'Kỹ năng Normal (NS)',tip:'Kỹ năng tự kích hoạt theo chu kỳ trong trận, không tốn cost. Sách kỹ năng trong popup học sinh gọi là Basic.',cls:'special'},
+ ss:{title:'Kỹ năng Sub (SS)',tip:'Kỹ năng bị động: hiệu ứng thường trực hoặc tự kích hoạt khi đủ điều kiện, không tốn cost.',cls:'special'},
+ basic:{title:'Kỹ năng Basic (BS)',tip:'Kỹ năng tự kích hoạt theo chu kỳ trong trận, không tốn cost. Đánh giá banner hay gọi là Normal Skill (NS).',cls:'special'},
+ cost:{title:'Cost',tip:'Thanh năng lượng dùng để kích hoạt kỹ năng EX, hồi dần theo thời gian. EX càng nhiều cost càng lâu chờ mới dùng được.',cls:'special'},
+ ue:{title:'UE — vũ khí độc quyền',tip:'Mốc nâng vũ khí độc quyền của học sinh, từ UE1 tới UE4. Mốc càng cao càng tốn Eleph và Eligma, đổi lại chỉ số hoặc kỹ năng mạnh thêm.',cls:'special'},
+ atk:{title:'ATK — sức tấn công',tip:'Sức tấn công gốc của học sinh. Các hệ số % sát thương trong kỹ năng đều nhân vào chỉ số này.',cls:'stat',icon:'buff/ATK.png'},
+ def:{title:'DEF — sức phòng thủ',tip:'DEF càng cao, sát thương nhận vào càng giảm.',cls:'buff',icon:'buff/DEF.png'},
+ crit:{title:'Crit DMG — sát thương chí mạng',tip:'Phần sát thương cộng thêm khi một đòn đánh chí mạng. Crit DMG càng cao, những phát chí mạng càng đau.',cls:'stat',icon:'buff/CRIT_DMG.png'},
+ lunatic:{title:'Lunatic — độ khó raid',tip:'Độ khó raid cao nhất hiện nay, trên Torment. Chỉ đội hình và đầu tư rất mạnh mới qua được.',cls:'special'},
+ xl:{title:'Extra Large — địch cỡ lớn nhất',tip:'Cỡ địch lớn nhất trong game. Một số kỹ năng gây thêm hiệu ứng hoặc giảm DEF nhiều hơn khi đánh địch cỡ này.',cls:'special'},
+ slotsp:{title:'Slot Special',tip:'Vị trí hàng sau hỗ trợ: đội có 2 slot Special đứng sau 4 Striker, thường dành cho buffer hoặc healer thay vì đứng sân chịu đòn.',cls:'special'}};
+const BANKEY=m=>/^slot Special$/.test(m)?'slotsp':/^(Normal Skill|Normal|NS)$/.test(m)?'ns'
+ :/^(Sub [Ss]kill|Sub|SS)$/.test(m)?'ss':/^(Basic|BS)$/.test(m)?'basic':m==='EX'?'ex'
+ :m==='ATK'?'atk':m==='DEF'?'def':m==='Crit DMG'?'crit':m==='Lunatic'?'lunatic'
+ :m==='Extra Large'?'xl':m==='UE'?'ue':/^[Cc]ost$/.test(m)?'cost':null;
+/* SS only means Sub Skill before a verb (SS tăng/cộng/+, SS: tăng…); "xếp SS", "lên SS"
+   is the tier. "Cost Over" is a state name, not the cost bar. Numbers highlighted: %,
+   % ranges whole, seconds, cost amount, x/10 scores, UE steps. Dates, counts
+   ("1 địch") and plain figures stay plain. Text segments only: existing tags pass through. */
+const BANRE=/(?<![\p{L}\d])(?:slot Special|Normal Skill|Sub [Ss]kill|Extra Large|Crit DMG|Normal|Sub|Basic|EX|NS|BS|SS(?= (?:tăng|cộng|\+)|: (?:tăng|cộng|giảm|hồi))|ATK|DEF|Lunatic|UE(?!\d)|[Cc]ost(?!\s+Over\b))(?![\p{L}\d])|UE\d+(?:–UE\d+)?|\d+(?:[,.]\d+)?\/10|\+?\d[\d.,]*(?:–\d[\d.,]*)?%|\d+(?:,\d+)? giây|\d+(?:,\d+)?(?= [Cc]ost)/gu;
+function banWhy(why){const seen=new Set();
+ return why.split(/(<[^>]+>)/g).map((part,i)=>i%2?part:part.replace(BANRE,m=>{
+  const key=BANKEY(m);
+  if(!key)return `<span class="sk-num">${m}</span>`;
+  if(seen.has(key))return m;seen.add(key);const t=BANTERM[key];
+  return `<button type="button" class="sk-term ${t.cls} noicon" data-term="ban:${key}" aria-label="${t.title}">${m}</button>`;})).join('');}
+const TIERCLS={'SS+':'tb-ssp',SS:'tb-ss',S:'tb-s',A:'tb-a','B–C':'tb-bc'};
 let BSEL=null;
 function curBan(now){const i=BAN.findIndex(b=>b.S<=now&&now<=b.E);return i>=0?i:Math.max(0,BAN.findIndex(b=>b.S>now));}
 function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[am],A=AR[ar];
  const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd==='go'?'pull':vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
-  <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot">${slot} · ${ROLE[role]||role}</span><span class="tierb">Tier ${tier}</span></div>
-  <div class="why">${own?'Bạn đã có, không cần quay. ':''}${why}</div><button type="button" class="bmore" aria-expanded="false" hidden>Xem thêm</button></div>`;}
+  <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot ${slot==='Special'?'sp':'st'}">${slot}</span><span class="brole">${roleIc(role)}<b>${ROLE[role]||role}</b></span><span class="tierb ${TIERCLS[tier]||'tb-none'}">${TIERCLS[tier]?'Tier '+tier:tier}</span></div>
+  <div class="why">${own?'Bạn đã có, không cần quay. ':''}${banWhy(why)}</div><button type="button" class="bmore" aria-expanded="false" hidden>Xem thêm</button></div>`;}
 // windows that have ended are dropped (owner 06/12: Ibuki / Iroha Swimsuit stayed on the list long after they closed). Runs on every
 // render, so a window that ends while the page is open disappears at the countdown flip (BSEL is reset to null there).
 function banPrune(now){for(let i=BAN.length;i--;)if(BAN[i].E<now)BAN.splice(i,1);}
@@ -1686,7 +1720,10 @@ function renderBan(){const now=new Date();banPrune(now);
  x.onmouseenter=place;x.onfocus=place;x.onblur=()=>x.classList.remove('tip-on');
  x.onclick=()=>{place();const on=x.classList.contains('tip-on');document.querySelectorAll('#bcard .btag.tip-on').forEach(y=>y.classList.remove('tip-on'));if(!on)x.classList.add('tip-on');};});
  const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
- document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();}
+ document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();
+ /* hl1b: student names inside .why are wrapped/marked focusable after this render
+    (wrapStu + a11y.js, async) — re-run once they exist so clamped ones stay out of Tab */
+ requestAnimationFrame(()=>banClamp());}
 /* tip1 (24/12/2026, audit tooltip): shared tooltip behaviour.
    - skip-delay: once a hover tooltip has opened (350ms), neighbours open at once
      until the pointer has left every tooltip host for 300ms.
@@ -2347,11 +2384,22 @@ function gcPop(from){
 
 document.getElementById('bw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;BSEL=+t.dataset.i;renderBan();});
 // bnv1: on phones a banner review starts clamped to 2 lines and the button opens it in place (PC uses 2 columns instead)
-function banClamp(){if(innerWidth>900)return;document.querySelectorAll('#bcard .bs').forEach(r=>{const w=r.querySelector('.why'),b=r.querySelector('.bmore');if(!w||!b||!w.clientHeight)return;
- if(r.classList.contains('open')){b.hidden=false;b.textContent='Thu gọn';return;}
- b.hidden=w.scrollHeight<=w.clientHeight+2;b.textContent='Xem thêm';});}
+/* hl1b: while a review is clamped, its terms/student links leave the Tab order —
+   focusing a hidden line scrolls the clamped box and shows its tail under a
+   "Xem thêm" button. Opening (or widening past the clamp) restores natural order:
+   buttons drop the attribute, student names go back to the tabindex a11y.js sets. */
+function banClamp(){document.querySelectorAll('#bcard .bs').forEach(r=>{const w=r.querySelector('.why'),b=r.querySelector('.bmore');if(!w||!b)return;
+ const open=r.classList.contains('open'),clamped=innerWidth<=900&&!open&&!!w.clientHeight&&w.scrollHeight>w.clientHeight+2;
+ w.querySelectorAll('button.sk-term,a[href],[data-stu],[tabindex]').forEach(el=>{
+  if(clamped)el.tabIndex=-1;
+  else if(el.hasAttribute('data-stu'))el.tabIndex=0;
+  else el.removeAttribute('tabindex');});
+ if(clamped)w.scrollTop=0;
+ if(innerWidth>900||!w.clientHeight)return;
+ if(open){b.hidden=false;b.textContent='Thu gọn';return;}
+ b.hidden=!clamped;b.textContent='Xem thêm';});}
 document.getElementById('bcard').addEventListener('click',e=>{const b=e.target.closest('.bmore');if(!b)return;const r=b.closest('.bs'),open=r.classList.toggle('open');
- b.setAttribute('aria-expanded',String(open));b.textContent=open?'Thu gọn':'Xem thêm';});
+ b.setAttribute('aria-expanded',String(open));b.textContent=open?'Thu gọn':'Xem thêm';banClamp();});
 addEventListener('resize',()=>banClamp());
 renderBan();
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-banner.on'))return;const now=Date.now();let flip=false;
@@ -3090,18 +3138,28 @@ function renderSkillTab(){const pane=document.querySelector('#gmb .gp-skill');if
 // term tooltip: hover on desktop, tap/focus on touch; one shared box, clamped to the viewport
 function skTip(){let t=document.getElementById('sktip');
  if(!t){t=document.createElement('div');t.id='sktip';t.setAttribute('role','tooltip');document.body.appendChild(t);}return t;}
-function skShowTip(btn){const term=window.SKILL_DATA&&window.SKILL_DATA.terms[btn.dataset.term];if(!term)return;
+function skShowTip(btn){const term=btn.dataset.term.startsWith('ban:')?BANTERM[btn.dataset.term.slice(4)]
+ :window.SKILL_DATA&&window.SKILL_DATA.terms[btn.dataset.term];if(!term)return;
  const t=skTip();t.innerHTML=`<div class="sk-tip-h">${term.icon?`<img src="Icons/status/${term.icon}" alt="" onerror="this.remove()">`:''}<b>${skEsc(term.title)}</b></div><div>${skEsc(term.tip)}</div>`;
+ /* hl1b: banner terms clamp inside the card AND the viewport — width first
+    (min(300, card−24, viewport−24) like the tag tooltips), then left between
+    both edges, so a ≤360px screen never pushes the box out of the card */
+ const card=btn.closest('#bcard'),cr=card&&card.getBoundingClientRect();
+ t.style.width=cr?Math.min(300,cr.width-24,innerWidth-24)+'px':'';
  t.classList.add('show');const r=btn.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
- const left=Math.max(8,Math.min(r.left,innerWidth-w-8)),above=r.top-h-8>8;
+ const lo=cr?Math.max(8,cr.left+12):8,hi=cr?Math.min(innerWidth-w-8,cr.right-12-w):innerWidth-w-8;
+ const left=Math.max(lo,Math.min(r.left,Math.max(lo,hi))),above=r.top-h-8>8;
  t.style.left=left+'px';t.classList.toggle('below',!above);
  t.style.setProperty('--skax',Math.max(14,Math.min(r.left+r.width/2-left,w-14))+'px');
  t.style.top=(above?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px';t.dataset.for=btn.dataset.term;t.dataset.at=Date.now();}
 function skHideTip(){const t=document.getElementById('sktip');if(t){t.classList.remove('show');delete t.dataset.for;}}
+/* hl1: term tooltip hosts are the student sheet and the banner card, one shared behaviour */
+const skHosts=[document.getElementById('gmb'),document.getElementById('bcard')];
+skHosts.forEach(host=>host.addEventListener('click',e=>{
+ const term=e.target.closest('.sk-term');if(!term)return;
+ const t=skTip();const justShown=Date.now()-(+t.dataset.at||0)<600; // touch fires hover+focus+click together: don't let the click undo the show
+ t.classList.contains('show')&&t.dataset.for===term.dataset.term&&!justShown?skHideTip():skShowTip(term);}));
 document.getElementById('gmb').addEventListener('click',e=>{
- const term=e.target.closest('.sk-term');
- if(term){const t=skTip();const justShown=Date.now()-(+t.dataset.at||0)<600; // touch fires hover+focus+click together: don't let the click undo the show
-  t.classList.contains('show')&&t.dataset.for===term.dataset.term&&!justShown?skHideTip():skShowTip(term);return;}
  const all=e.target.closest('[data-sk-all]');
  if(all){for(const c of SK.cards)if(c.max)SK.lv[c.lvKey]=all.dataset.skAll==='max'?c.max:1;
   [...new Set(SK.cards.map(c=>c.lvKey))].forEach(skRepaintLv);return;}
@@ -3121,17 +3179,19 @@ document.getElementById('gmb').addEventListener('input',e=>{const r=e.target.clo
  const card=SK.cards[+r.closest('.sk-card').dataset.card];SK.lv[card.lvKey]=+r.value;skRepaintLv(card.lvKey);});
 const skHover=matchMedia('(hover:hover) and (pointer:fine)'); // touch taps also fire synthetic mouse events; hover only for a real mouse
 let skInT=0,skOutT=0;
-document.getElementById('gmb').addEventListener('mouseover',e=>{const t=e.target.closest('.sk-term');if(!t||!skHover.matches)return;
- clearTimeout(skOutT);clearTimeout(skInT);
- if(document.body.classList.contains('tip-warm'))skShowTip(t);else skInT=setTimeout(()=>skShowTip(t),350);});
-document.getElementById('gmb').addEventListener('mouseout',e=>{const t=e.target.closest('.sk-term');
- if(!skHover.matches||!t||t.contains(e.relatedTarget))return;
- clearTimeout(skInT);clearTimeout(skOutT);skOutT=setTimeout(skHideTip,100);});
-document.getElementById('gmb').addEventListener('focusin',e=>{const t=e.target.closest('.sk-term');if(t)skShowTip(t);});
-document.getElementById('gmb').addEventListener('focusout',e=>{if(e.target.closest('.sk-term'))skHideTip();});
-document.querySelector('#gm .gpane').addEventListener('scroll',()=>{const t=document.getElementById('sktip');
- if(t&&t.classList.contains('show')&&Date.now()-(+t.dataset.at||0)>600)skHideTip();},{passive:true});
+skHosts.forEach(host=>{
+ host.addEventListener('mouseover',e=>{const t=e.target.closest('.sk-term');if(!t||!skHover.matches)return;
+  clearTimeout(skOutT);clearTimeout(skInT);
+  if(document.body.classList.contains('tip-warm'))skShowTip(t);else skInT=setTimeout(()=>skShowTip(t),350);});
+ host.addEventListener('mouseout',e=>{const t=e.target.closest('.sk-term');
+  if(!skHover.matches||!t||t.contains(e.relatedTarget))return;
+  clearTimeout(skInT);clearTimeout(skOutT);skOutT=setTimeout(skHideTip,100);});
+ host.addEventListener('focusin',e=>{const t=e.target.closest('.sk-term');if(t)skShowTip(t);});
+ host.addEventListener('focusout',e=>{if(e.target.closest('.sk-term'))skHideTip();});});
+[document.querySelector('#gm .gpane'),document.querySelector('#s-banner .pane')].forEach(p=>p&&p.addEventListener('scroll',()=>{const t=document.getElementById('sktip');
+ if(t&&t.classList.contains('show')&&Date.now()-(+t.dataset.at||0)>600)skHideTip();},{passive:true}));
 addEventListener('resize',skHideTip);
+addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
 
 
 // ===== ROSTER screen (#roster): edit owned / stars / UE / level / skills of every student (RALL), then Save = reload =====

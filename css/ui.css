@@ -1471,8 +1471,31 @@ html[data-theme="dark"] .vd.new{background:rgba(139,124,246,.16);color:inherit}
 /* links inside frame notes: bold, underlined, a colour that reads on the glass */
 :is(.live .lnote,.sec-head p,.qhp) a{color:#0b5fa8!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 html[data-theme=dark] :is(.live .lnote,.sec-head p,.qhp) a{color:#c9c1ff!important}
-/* banner: "slot · role" and "Tier X" under each name use the readable grey, normal size */
-.bs :is(.slot,.tierb){font-size:var(--fs-sm);color:var(--muted-on-glass);opacity:1}
+/* hl1: banner meta row layers like the student sheet — slot pill in the card colours
+   (Striker #BB302E / Special #2D69F6, white text 5.87:1 / 4.71:1), real role icon +
+   bold label, tier pill on the existing .tb-* gradient scale with dark ink text
+   (#1a1a1a reads 5.57:1 or better on every gradient end, both themes) */
+#bcard .bs .slot{font-size:var(--fs-xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+ color:#fff;border:0;border-radius:var(--r-pill);padding:1px 8px;line-height:1.6;white-space:nowrap}
+#bcard .bs .slot.st{background:#BB302E}
+#bcard .bs .slot.sp{background:#2D69F6}
+#bcard .bs .brole{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);color:var(--ink)}
+#bcard .bs .brole .rlic{width:20px;height:20px;vertical-align:0}
+#bcard .bs .tierb{font-size:var(--fs-xs);font-weight:800;color:#1a1a1a;border-radius:var(--r-pill);
+ padding:1px 8px;line-height:1.6;white-space:nowrap}
+#bcard .bs .tierb.tb-none{background:var(--sky-soft);color:var(--sky-ink)}
+/* hl1b: banner terms reach the 44px floor like the student sheet (44.5px here);
+   negative margin keeps line pitch/layout at 0px. Adjacent-line boxes overlap,
+   but hit-testing splits at the midpoint between line centres, so tapping a
+   term's centre still lands on that term (measured, Mami slot Special/Normal) */
+#bcard .sk-term{padding:12.5px 2px;margin:-12.5px -2px}
+@media (max-width:900px){ /* keep the meta row on one line at 412px, longest labels included */
+ #bcard .bs .nr+.nr{gap:2px}
+ #bcard .bs :is(.tag,.ar){gap:3px}
+ #bcard .bs :is(.tag,.ar)::before{width:18px;height:18px}
+ #bcard .bs :is(.slot,.tierb){padding:1px 4px;letter-spacing:0}
+ #bcard .bs .brole{font-size:var(--fs-xs);gap:2px}
+ #bcard .bs .brole .rlic{width:16px;height:16px}}
 /* "Bỏ qua" chip in dark mode: a clear light-grey pill (light mode colours live in base.css .vd.skip) */
 html[data-theme=dark] .vd.skip{background:rgba(255,255,255,.16);color:#e3e6fa}
 /* a banner window that is over: full-strength text with a ✓ ("đã qua"), so it doesn't look like a disabled button */

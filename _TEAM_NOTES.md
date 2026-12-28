@@ -1,3 +1,57 @@
+## 28/12/2026 · hl1b (Muse): highlight kit + tooltip + phân tầng meta Banner Global — thay hl1, không chép hl1
+
+- Sensei gửi ảnh đợt Ikumi/Mami: đoạn đánh giá là wall of text,
+  role/tier chữ xám phẳng chưa phân tầng. Chốt tiết chế, không
+  confetti. hl1 làm trên tap5 `d13824d`, lọc độc lập KHÔNG ĐẠT,
+  hl1b sửa đúng lỗi lọc và cộng dồn trên tap6 `c12af02` (main
+  mới nhất lúc đóng gói), cache `d=20261228-hl1b` (ui + app,
+  đuôi `v=` nối `-hl1b`). Chỉ Banner Global: đoạn `.why` + hàng
+  meta trong `stuRow`, không sửa nội dung/verdict/số liệu.
+- Số liệu quan trọng tô đúng `.sk-num` của popup học sinh: %,
+  dải % tô trọn (25–60%), giây, lượng cost, điểm x/10, UE/dải UE
+  (`UE\d+`, UE10 không còn tô thiếu). Ngày, số đếm thường
+  ("1 địch"), phase, tầm, số trần không tô. Thuật ngữ gạch chân
+  chấm `.sk-term` + hộp `#sktip` dùng chung popup học sinh, chỉ
+  lần đầu mỗi thuật ngữ mỗi em (EX, Normal/NS, Sub/SS, Basic/BS,
+  cost, UE, ATK, DEF, Crit DMG, Lunatic, Extra Large, slot
+  Special; SS chỉ là Sub khi đứng trước tăng/cộng/+ hoặc
+  "SS: tăng…", "xếp SS" là tier; "Cost Over" là tên trạng thái,
+  không gắn tooltip cost). Hover trễ 350/100 + skip-delay tip1,
+  chạm/focus hiện ngay, chạm ngoài/Esc đóng; delegation tổng
+  quát hoá dùng chung `#gmb` + `#bcard`. Không icon inline giữa
+  dòng, icon thật nằm đầu tooltip. ATK/DEF/Crit DMG chép đúng
+  title/tip/cls/icon từ điển thuật ngữ kỹ năng vào `BANTERM`
+  nhỏ trong `js/app.js` để màn Banner không nạp
+  `data/skills.js` 609K chỉ lấy tooltip; sửa định nghĩa ba
+  thuật ngữ này phải sửa cả hai nơi.
+- Hàng meta phân tầng: slot pill Striker đỏ `#BB302E` / Special
+  xanh `#2D69F6` chữ trắng như thẻ Học sinh/popup, role icon thật
+  `Role_*.png` qua `roleIc/RIC` (thêm khóa DPS→DamageDealer,
+  Buffer→Supporter) + nhãn đậm, tier pill thang `.tb-*` sẵn có
+  chữ mực `#1a1a1a` (≥5,57:1 mọi đầu gradient), "ngoài top A"/
+  "chưa xếp" pill trung tính sky-soft. Không khung lồng khung.
+- Sửa lỗi lọc hl1: (1) điện thoại `.why` clamp 2 dòng thì mọi
+  phần tử focusable trong `.why` (thuật ngữ + tên học sinh)
+  `tabindex=-1`, mở Xem thêm/resize qua ngưỡng khôi phục thứ tự
+  Tab tự nhiên, `scrollTop` clamp luôn 0 — Shift+Tab từ Xem thêm
+  không còn focus vùng ẩn; (2) tooltip Banner kẹp bề rộng
+  `min(300, thẻ−24, viewport−24)` và vị trí trong cả thẻ +
+  viewport, 320/360px nằm trọn đệm thẻ 12px hai phía;
+  (3) thuật ngữ Banner cao 44,5px (padding/margin âm mẫu tap5,
+  bố cục lệch 0px): hộp hai dòng kề chồng nhau nhưng hit-test
+  chia tại điểm giữa hai tâm dòng, bấm tâm slot Special/Normal
+  Skill của Mami (pitch 19,5px, chồng x 59px) trúng đúng thuật
+  ngữ — không cần ngoại lệ link inline.
+- Kiểm kê 50 em BAN (40 em đang hiện sau prune): text giữ
+  nguyên 50/50 sau transform, không trùng tooltip, trung bình
+  3,9 tooltip/em (max 8 Ikumi), 5,6 highlight/em. Cao `.why`
+  Ikumi/Mami desktop giữ nguyên 312/273px, clamp điện thoại
+  39px, hàng meta desktop 24px/điện thoại 23,2px. Nghiệm thu
+  Playwright desktop 1440/Android 412/WebKit 430 thật sáng/tối
+  + tooltip 320/360 + Tab/Shift+Tab thật clamp, tràn ngang 0,
+  lint xanh. Chưa kiểm iPhone Safari thật, `npm run check`
+  baseline rỗng chưa xanh trọn; chờ lọc độc lập hl1b, chưa push.
+
 ## 28/12/2026 · tap6 (Muse): vùng bấm 44px Roster của tôi, điện thoại
 
 - Sensei giao Muse quyết cách xử lý hàng sửa dày đặc màn
