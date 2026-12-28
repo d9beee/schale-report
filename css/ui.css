@@ -4155,19 +4155,13 @@ html[data-theme=dark] #momo .momo-back{background:#33203a;color:#ff9dbd}
  #teams.bx .bpage.cur{max-height:none}
 }
 
-/* ===== disc1: hidden Discord account pane (28/12/2026), mock A =====
-   Only reachable with ?disc1=1; normal visitors never see this category.
-   Navy skewed profile plate + game pink chip + Discord blue skewed button. */
-#setPop .disc1-only[hidden]{display:none!important}
+/* ===== disc2: Discord account pane + roster sync (28/12/2026) =====
+   Open to everyone; game pink chip + Discord blue skewed button.
+   The navy SCHALE REPORT/Sensei plate was removed at Sensei's request. */
 #setPop .setic.acct{background:#5865f2}
 #setPop .setic.acct img{width:20px;height:20px}
 #setPop[data-view="account"] #setPaneAccount{display:block}
 #setPop .d1prof{display:flex;align-items:center;gap:var(--s3);min-height:56px;margin-top:var(--s2)}
-#setPop .d1plate{display:inline-flex;flex-direction:column;gap:0;padding:8px 18px 9px 14px;border-radius:6px;
- background:var(--navy);color:#fff;transform:skewX(-12deg)}
-#setPop .d1plate small{font-size:var(--fs-xs);font-weight:800;letter-spacing:.08em;color:#ffd84a}
-#setPop .d1plate b{font-size:var(--fs-lg);line-height:1.15;color:#fff}
-#setPop .d1plate>*{transform:skewX(12deg)}
 #setPop .d1chip{margin-left:auto;flex:none;padding:5px 12px;border-radius:var(--r-pill);
  background:#ef97a5;color:#15304d;font-size:var(--fs-sm);font-weight:800}
 #setPop .d1chip.on{background:var(--sky-soft);color:var(--sky-ink)}
@@ -4207,3 +4201,45 @@ html[data-theme=dark] #setPop .d1err{color:#ff9db0}
  #setPop .d1err{min-height:3em}
 }
 @media(prefers-reduced-motion:reduce){#setPop .d1btn:active{transform:skewX(-12deg)}}
+
+/* disc2: guest avatar disc, sync status button, welcome popup variant C */
+#setPop .d1ini{background:#5865f2}
+#setPop .d1ini img{width:26px;height:26px;object-fit:contain}
+#setPop .d1syncbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s2);
+ padding:0 16px;border-radius:6px;border:2px solid var(--navy);background:var(--paper);
+ color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
+html[data-theme=dark] #setPop .d1syncbtn{border-color:rgba(231,233,251,.65)}
+#setPop .d1syncbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.welpop{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;
+ background:rgba(10,18,34,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity var(--dur-base) var(--ease-out)}
+.welpop[hidden]{display:none}
+.welpop.in{opacity:1}
+.welcard{width:min(420px,100%);box-sizing:border-box;padding:34px 30px 26px;text-align:center;
+ border-radius:var(--r-lg);background:var(--lg-bg);color:var(--ink);
+ box-shadow:0 24px 60px rgba(10,25,50,.45);backdrop-filter:var(--lg-blur)}
+.welogo{height:72px;width:auto;filter:drop-shadow(0 6px 18px rgba(21,151,240,.4))}
+.weltitle{margin:18px 0 0;font-size:1.25rem;font-weight:900;color:var(--ink)}
+.weltitle span{color:var(--sky-ink)}
+.welbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 20px);
+ min-height:56px;margin:24px 10px 0;padding:0 24px;border-radius:6px;transform:skewX(-12deg);
+ font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.welbtn span{transform:skewX(12deg)}
+.welbtn img{width:28px;height:28px;flex:none;object-fit:contain;transform:skewX(12deg)}
+.weldisc{background:#5865f2;border:0;color:#fff;box-shadow:0 10px 24px rgba(88,101,242,.4)}
+.welguest{background:var(--paper);border:2px solid var(--navy);color:var(--ink);margin-top:0}
+html[data-theme=dark] .welguest{border-color:rgba(231,233,251,.65)}
+.welbtn:active{transform:skewX(-12deg) scale(.96)}
+.welbtn:disabled{opacity:.6;cursor:wait}
+.welbtn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.welcap{margin:10px 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--muted-on-glass,var(--muted))}
+.welor{display:flex;align-items:center;gap:12px;margin:18px 4px;color:var(--muted-on-glass,var(--muted));
+ font-size:var(--fs-sm);font-weight:700}
+.welor::before,.welor::after{content:"";flex:1;height:1px;background:rgba(110,125,150,.35)}
+.welerr{margin:12px 0 0;font-size:var(--fs-sm);line-height:1.5;font-weight:700;color:var(--danger,#b4192f)}
+.welerr:empty{display:none}
+html[data-theme=dark] .welerr{color:#ff9db0}
+@media(max-width:900px){
+ .welcard{padding:26px 20px 22px}
+ .welogo{height:60px}
+}
+@media(prefers-reduced-motion:reduce){.welpop{transition:none}.welbtn:active{transform:skewX(-12deg)}}
