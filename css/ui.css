@@ -4243,3 +4243,22 @@ html[data-theme=dark] .welerr{color:#ff9db0}
  .welogo{height:60px}
 }
 @media(prefers-reduced-motion:reduce){.welpop{transition:none}.welbtn:active{transform:skewX(-12deg)}}
+
+/* pop2 (29/12/2026): grab bar for the popups pop1 missed (#fpop/#ubpop/#setPop/#welPop/#momoPop),
+   same pill as .apb>.grab but overlaid top-centre at 120px wide so no layout shifts and the
+   bar never covers the × in the corner. JS: pop2 block in app.js (reuses sheet()). */
+#fpop .apb>.grab,#ubpop .apb>.grab,#setPop .setwin>.grab,.welcard>.grab,#momo>.grab{
+ position:absolute;top:0;left:50%;width:120px;height:44px;margin:0 0 0 -60px;z-index:7;
+ display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+#fpop .apb>.grab:active,#ubpop .apb>.grab:active,#setPop .setwin>.grab:active,
+.welcard>.grab:active,#momo>.grab:active{cursor:grabbing}
+#fpop .apb>.grab i,#ubpop .apb>.grab i,#setPop .setwin>.grab i,.welcard>.grab i,#momo>.grab i{
+ display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);
+ box-shadow:0 0 0 1px rgba(255,255,255,.5);transition:width .25s;transform:translateY(-10px)}
+#fpop .apb>.grab:hover i,#ubpop .apb>.grab:hover i,#setPop .setwin>.grab:hover i,
+.welcard>.grab:hover i,#momo>.grab:hover i{width:56px}
+html[data-theme=dark] :is(#fpop .apb,#ubpop .apb,#setPop .setwin,.welcard,#momo)>.grab i{
+ background:rgba(231,233,251,.5);box-shadow:none}
+#momo>.grab i{background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35)}
+.welcard{position:relative}
+.welpop{overscroll-behavior:contain}

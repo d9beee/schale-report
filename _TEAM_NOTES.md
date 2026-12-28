@@ -1,3 +1,44 @@
+## 29/12/2026 · pop2b (Muse): mọi popup vuốt xuống để đóng + khóa cuộn nền (cộng dồn voice3)
+
+- Nền main `d26d28e` (voice3: `aec0835` text + `d26d28e` hai
+  file `Voice/title/Ikumi_Title.ogg`/`Mami_Title.ogg`), cache
+  `d=20261229-pop2b` (ui + app, đuôi `v=` app nối
+  `-voice3-pop2b`; voice-title/weapons giữ cache voice3).
+  Đây là bản đóng lại của pop2 (nền cũ clog18 `2b73928`, lọc
+  độc lập ĐẠT nội dung) cộng dồn trên voice3 — **không chép
+  pop2 cũ**, chép đè sẽ xóa voice3 (285 câu, Mary (tạm dịch)).
+  Tên pop2 vì pop1 là cơ chế grab/sheet cũ từ 09/12/2026.
+  Sensei báo mobile popup chào Discord/Khách mở mà vẫn vuốt
+  được sảnh phía sau, rồi chốt: tất cả popup đều vuốt xuống
+  là đóng.
+- Rà soát: đã có vuốt đóng từ trước — popup học sinh `#gm`
+  (engine riêng), `#apop` dùng chung (cơ chế boss, khắc hệ,
+  JFD, Pyroxene, scanner, xung đột roster, gacha) và
+  `#clog` changelog (cùng `sheet()` trong khối pop1).
+  Chưa có: Lọc `#fpop`, Chọn boss `#ubpop`, Cài đặt
+  `#setPop`, popup chào `#welPop`, MomoCall `#momoPop`.
+- Sửa đúng chỗ thiếu, dùng lại `sheet()` + thanh grab sẵn
+  có: 5 popup trên được nối thêm grab, vuốt xuống bấm đúng
+  nút đóng cũ của từng popup (giữ nguyên focus/aria/lối
+  đóng). Popup chào không có × nên vuốt xuống = Esc = vào
+  với tư cách khách (roster trống lưu máy, không hỏi lại).
+  MomoCall giữ animation thu về icon nên `follow=false`
+  như changelog.
+- Khóa cuộn nền: `syncPop` trước chỉ biết
+  `#gm/#clog/#ubpop/#apop` nên popup chào (và Lọc/Cài đặt)
+  mở mà nền vẫn cuộn — gốc lỗi Sensei báo. Nay thêm
+  `#fpop/#setPop/#welPop/#momoPop` vào cùng observer
+  `html/body.pop-open`.
+- Ngoại lệ có chủ đích, giữ nguyên: gacha khóa
+  vuốt-xuống-đóng trong lúc đang quay/cắt phong bì/xem
+  chồng hồ sơ (`apSwipeLock`, chỉ vuốt đóng khi chưa quay
+  và ở màn tổng kết, chốt 13/12/2026); màn điều khoản
+  `#tos` là cổng đồng ý nên không vuốt đóng; popover nhỏ
+  `#hpop`/`#bgmPop` đóng bằng chạm ngoài/Esc như cũ.
+- Không đụng backend/auth/đồng bộ roster, không đổi nội
+  dung popup, không đụng voice3. Bốn file chỉ đọc không
+  sửa, không vào zip.
+
 ## 29/12/2026 · voice3 (Muse): voice đăng nhập Ikumi/Mami + vũ khí Mary
 
 - Nền main `2b73928` (clog18), cache `d=20261229-voice3`

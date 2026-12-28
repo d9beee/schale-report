@@ -1414,11 +1414,14 @@ apop.innerHTML='<i class="apscrim" aria-hidden="true"></i><div class="apb" role=
 document.body.appendChild(apop);
 // perf2: popup-open state as a class (was html/body:has(...), which restyled the whole 29k-node DOM
 // on every class/style write). One observer on the four popup roots only.
-const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElementById('clog'),ub=document.getElementById('ubpop');
- const open=(gm&&gm.classList.contains('on'))||(cl&&cl.classList.contains('on'))||!apop.hidden||(ub&&!ub.hidden);
+const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElementById('clog'),ub=document.getElementById('ubpop'),
+ fp=document.getElementById('fpop'),sp=document.getElementById('setPop'),wel=document.getElementById('welPop'),
+ mm=document.getElementById('momoPop');
+ const open=(gm&&gm.classList.contains('on'))||(cl&&cl.classList.contains('on'))||!apop.hidden||(ub&&!ub.hidden)
+  ||(fp&&!fp.hidden)||(sp&&!sp.hidden)||(wel&&!wel.hidden)||(mm&&mm.classList.contains('on'));
  document.documentElement.classList.toggle('pop-open',!!open);document.body.classList.toggle('pop-open',!!open);};
 {const mo=new MutationObserver(syncPop);
- [document.getElementById('gm'),document.getElementById('clog'),document.getElementById('ubpop'),apop].forEach(el=>{
+ ['gm','clog','ubpop','fpop','setPop','welPop','momoPop'].map(id=>document.getElementById(id)).concat(apop).forEach(el=>{
   if(el)mo.observe(el,{attributes:true,attributeFilter:['class','hidden']});});syncPop();}
 let apFrom=null,apSwipeLock=false; // gacha5: while a pull is being opened the swipe-down close is locked
 function apClose(){apSwipeLock=false;if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
@@ -1507,6 +1510,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClos
   cb.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div>');
   sheet(cb,cb.querySelector(':scope>.grab'),()=>{const x=cb.querySelector('.clog-x');if(x)x.click();},false,null,0,null);
  }
+ // pop2 (29/12/2026, owner: every popup swipes down to close): the popups pop1 missed reuse the
+ // same sheet() engine and grab bar; each swipe just clicks that popup's own close control, so
+ // its existing close path (focus return, aria-expanded, guest entry) stays the only one.
+ // #welPop has no ×: swipe down = Esc = guest. #momoPop keeps its shrink-to-icon close
+ // animation, so follow=false like #clog. Gacha keeps its apSwipeLock exception above.
+ const addSheet=(root,box,close,follow,scroller)=>{
+  if(!root||!box||box.querySelector(':scope>.grab'))return;
+  box.insertAdjacentHTML('afterbegin','<div class="grab" role="button" tabindex="0" aria-label="Kéo xuống để đóng" title="Kéo xuống: đóng"><i></i></div>');
+  sheet(box,box.querySelector(':scope>.grab'),close,follow,null,0,scroller||null);};
+ const clickId=id=>()=>{const x=document.getElementById(id);if(x)x.click();};
+ const fp=document.getElementById('fpop');
+ if(fp)addSheet(fp,fp.querySelector('.apb'),clickId('fpopX'),true,fp.querySelector('.apb'));
+ const ub=document.getElementById('ubpop');
+ if(ub)addSheet(ub,ub.querySelector('.apb'),clickId('ubpopX'),true,ub.querySelector('.apb'));
+ const sp=document.getElementById('setPop');
+ if(sp)addSheet(sp,sp.querySelector('.setwin'),clickId('setX'),true,sp.querySelector('.setbody'));
+ const wel=document.getElementById('welPop');
+ if(wel)addSheet(wel,wel.querySelector('.welcard'),clickId('welGuest'),true,wel.querySelector('.welcard'));
+ const mm=document.getElementById('momoPop');
+ if(mm)addSheet(mm,document.getElementById('momo'),
+  ()=>{const x=mm.querySelector('[data-act="momo-close"]');if(x)x.click();},false,null);
 })();
 // countdowns inside the popup (whenHTML band, e.g. the JFD season popup) tick once a second, only while it is open and the tab shows
 setInterval(()=>{if(apop.hidden||document.hidden)return;const now=Date.now();
