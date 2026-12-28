@@ -3167,7 +3167,9 @@ html[data-theme=dark] .sk-card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
 html[data-theme=dark] .sk-term.buff{color:#4ade80}
 html[data-theme=dark] .sk-term.debuff,html[data-theme=dark] .sk-term.cc{color:#ff7a6e}
 html[data-theme=dark] .sk-term.stat{color:#ffb25e}
-.sk-term:hover{background:var(--sky-soft)}
+/* term1: no hover fill on terms — the tall padding is only the 44px tap
+   floor (negative margin, layout 0px), so a fill paints a rounded frame
+   over the lines above and below; the dotted underline is the signal */
 .sk-lvl{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);padding-top:var(--s3);
  border-top:1px dashed var(--line)}
 .sk-step{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);

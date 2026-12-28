@@ -1,3 +1,35 @@
+## 28/12/2026 · term1 (Muse): bỏ frame tròn hover ở thuật ngữ tooltip Banner Global (hl1b)
+
+- Sensei gửi ảnh EX trong đoạn Kasumi (Swimsuit) Banner
+  Global: hover/chạm thuật ngữ hiện frame xanh nhạt bo góc
+  cao hơn dòng chữ, che dòng trên/dưới, xấu. Gốc: rule
+  dùng chung `.sk-term:hover{background:var(--sky-soft)}`
+  tô nền lên cả hộp padding dọc của sàn vùng bấm 44px
+  (Banner 12,5px/margin âm hl1b, popup Kỹ năng 10px tap5)
+  nên frame cao 44,5px trong khi chữ chỉ một dòng.
+- Sửa đúng một rule tại canonical `css/ui.css`: bỏ hẳn
+  hover fill, để comment tại chỗ. Không thêm override,
+  không đổi padding/margin âm (vùng bấm giữ 44,5px, bố cục
+  lệch 0px), gạch chân chấm + màu chữ + hộp `#sktip` giữ
+  nguyên; focus bàn phím vẫn outline 3px. Vì rule dùng
+  chung, popup học sinh tab Kỹ năng cũng hết frame — cùng
+  một lỗi, không để sót họ hàng. Cache ui
+  `d=20261228-term1`, nền main `fa0e9bf` (base1b).
+- Kiểm người làm Playwright 25/25: desktop 1440 hover
+  thật EX Kasumi sáng/tối nền trong suốt + tooltip hiện +
+  tọa độ/hàng lệch 0px + Shift+Tab focus/Esc đóng, popup
+  Kỹ năng hover thuật ngữ không fill; Android 412 +
+  WebKit 430 thật (UA AppleWebKit/605.1.15) chạm EX
+  sáng/tối không fill, tooltip hiện, chạm ngoài đóng,
+  tràn ngang 0. Stylelint 0 errors/459 warnings sẵn có,
+  `check-rules` xanh sau mục này. Chưa kiểm iPhone Safari
+  thật, chưa chạy trọn `npm run check` (e2e baseline).
+- **Chống đè disc1b:** disc1/disc1b chưa push, cũng sửa
+  `css/ui.css` + `index.html` + `_TEAM_NOTES.md` trên nền
+  `fa0e9bf`. Gói nào push sau phải cộng dồn gói kia
+  (giữ cả bỏ hover fill term1 lẫn đăng nhập ẩn disc1b,
+  cache mới), không chép nguyên zip cũ đè lên.
+
 ## 28/12/2026 · hl1b (Muse): highlight kit + tooltip + phân tầng meta Banner Global — thay hl1, không chép hl1
 
 - Sensei gửi ảnh đợt Ikumi/Mami: đoạn đánh giá là wall of text,
