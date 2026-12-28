@@ -1,1 +1,66 @@
-{}
+{
+  "iphone|dark|banners": {},
+  "iphone|dark|frr": {},
+  "iphone|dark|home": {},
+  "iphone|dark|jfd": {},
+  "iphone|dark|live": {
+    "target-size": 13
+  },
+  "iphone|dark|pvp": {},
+  "iphone|dark|roster": {},
+  "iphone|dark|tasks": {},
+  "iphone|dark|teams": {
+    "label-content-name-mismatch": 4
+  },
+  "iphone|dark|tier": {
+    "aria-prohibited-attr": 217
+  },
+  "iphone|dark|ue": {},
+  "iphone|light|banners": {},
+  "iphone|light|frr": {},
+  "iphone|light|home": {},
+  "iphone|light|jfd": {},
+  "iphone|light|live": {
+    "target-size": 13
+  },
+  "iphone|light|pvp": {},
+  "iphone|light|roster": {},
+  "iphone|light|tasks": {},
+  "iphone|light|teams": {
+    "label-content-name-mismatch": 4
+  },
+  "iphone|light|tier": {
+    "aria-prohibited-attr": 217
+  },
+  "iphone|light|ue": {},
+  "laptop|dark|banners": {},
+  "laptop|dark|frr": {},
+  "laptop|dark|home": {},
+  "laptop|dark|jfd": {},
+  "laptop|dark|live": {},
+  "laptop|dark|pvp": {},
+  "laptop|dark|roster": {},
+  "laptop|dark|tasks": {},
+  "laptop|dark|teams": {
+    "label-content-name-mismatch": 4
+  },
+  "laptop|dark|tier": {
+    "aria-prohibited-attr": 217
+  },
+  "laptop|dark|ue": {},
+  "laptop|light|banners": {},
+  "laptop|light|frr": {},
+  "laptop|light|home": {},
+  "laptop|light|jfd": {},
+  "laptop|light|live": {},
+  "laptop|light|pvp": {},
+  "laptop|light|roster": {},
+  "laptop|light|tasks": {},
+  "laptop|light|teams": {
+    "label-content-name-mismatch": 4
+  },
+  "laptop|light|tier": {
+    "aria-prohibited-attr": 217
+  },
+  "laptop|light|ue": {}
+}

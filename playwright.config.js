@@ -7,7 +7,8 @@ const UPDATING = !!process.env.UPDATE_BASELINE; // ghi lại mức nền => ch�
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
-  workers: UPDATING ? 1 : undefined,
+  timeout: 180_000, // axe quét DOM ~30k node mất 20-30s/màn (base1)
+  workers: 2, // ghi baseline có khóa trong helpers.js (base1)
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
   use: {

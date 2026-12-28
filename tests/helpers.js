@@ -5,6 +5,13 @@ import path from 'node:path';
 /* Các màn (hash) lấy từ trang thật: sảnh, TA/GA, banner, học sinh... */
 export const SCREENS = ['home', 'live', 'banners', 'tier', 'pvp', 'ue', 'teams', 'tasks', 'roster', 'jfd', 'frr'];
 
+/* Hash -> id màn trong DOM, để test chỉ quét màn đang mở (base1) */
+export const SCREEN_ID = {
+  home: '#home', live: '#s-raid', banners: '#s-banner', tier: '#s-stu',
+  pvp: '#s-pvp', ue: '#s-ue', teams: '#s-boss', tasks: '#s-task',
+  roster: '#s-roster', jfd: '#s-jfd', frr: '#s-frr',
+};
+
 /* Giờ cố định để ép theme (DESIGN.md mục 2: sáng 06:00-18:00, tối 18:00-06:00 giờ VN) */
 export const THEMES = {
   light: { time: '2026-12-12T10:00:00+07:00', themeColor: '#6CC4FF' },
@@ -20,10 +27,24 @@ export function readBaseline(name) {
 }
 export function writeBaseline(name, key, value) {
   const f = path.join(BASE_DIR, `${name}.json`);
-  const data = readBaseline(name);
-  data[key] = value;
-  const sorted = Object.fromEntries(Object.entries(data).sort(([a], [b]) => a.localeCompare(b)));
-  fs.writeFileSync(f, JSON.stringify(sorted, null, 2) + '\n');
+  // Khóa thư mục để nhiều worker ghi baseline không đè mất key của nhau (base1).
+  const lock = `${f}.lock`;
+  const deadline = Date.now() + 30_000;
+  for (;;) {
+    try { fs.mkdirSync(lock); break; }
+    catch {
+      if (Date.now() > deadline) throw new Error(`Không lấy được khóa ghi baseline ${lock}`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+  try {
+    const data = readBaseline(name);
+    data[key] = value;
+    const sorted = Object.fromEntries(Object.entries(data).sort(([a], [b]) => a.localeCompare(b)));
+    fs.writeFileSync(f, JSON.stringify(sorted, null, 2) + '\n');
+  } finally {
+    fs.rmdirSync(lock);
+  }
 }
 export const UPDATING = !!process.env.UPDATE_BASELINE;
 
@@ -41,8 +62,10 @@ export async function openScreen(page, screen, theme) {
     } catch {}
   });
   await page.clock.setFixedTime(new Date(t.time)); // chỉ cố định Date, các timer vẫn chạy
-  await page.goto(`/#${screen}`);
-  await page.waitForLoadState('networkidle');
+  await page.goto(`/#${screen}`, { waitUntil: 'domcontentloaded' });
+  // Trang giữ kết nối nền (Spine/audio/ảnh CDN) nên networkidle không bao giờ
+  // yên hẳn: chờ tối đa 4s rồi đi tiếp, tránh mỗi test treo 30s (base1).
+  await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(1200); // chờ màn mở + loading
 
   // Cổng điều khoản chưa qua => file state hết hạn

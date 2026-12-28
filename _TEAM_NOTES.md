@@ -49,8 +49,55 @@
   39px, hàng meta desktop 24px/điện thoại 23,2px. Nghiệm thu
   Playwright desktop 1440/Android 412/WebKit 430 thật sáng/tối
   + tooltip 320/360 + Tab/Shift+Tab thật clamp, tràn ngang 0,
-  lint xanh. Chưa kiểm iPhone Safari thật, `npm run check`
-  baseline rỗng chưa xanh trọn; chờ lọc độc lập hl1b, chưa push.
+  lint xanh. Chưa kiểm iPhone Safari thật, `npm run check`.
+
+## 28/12/2026 · base1 (Muse): baseline Playwright đầu tiên
+
+- Sensei bảo "Làm baseline Playwright tiếp" sau tap6
+  `c12af02`. Không sửa giao diện/cache. Trước base1:
+  baseline `{}` rỗng, e2e mỗi test treo ~35s vì
+  `waitForLoadState('networkidle')` không bao giờ yên
+  (trang giữ kết nối nền Spine/audio/CDN) chạm timeout
+  30s; 10 test đầu 1 đạt/9 đỏ. Sau: `npm run check`
+  xanh (số cuối ở summary gói), baseline đủ 44 key
+  layout + 44 key a11y.
+- Hạ tầng test sửa tối thiểu: helpers chờ networkidle
+  tối đa 4s; layout/axe chỉ quét màn đang mở + topbar/
+  dock (màn ẩn quét khi chính nó mở); axe baseline ghi
+  số chỗ theo rule (thêm chỗ cùng rule vẫn đỏ);
+  ghi baseline có khóa thư mục; timeout test 180s,
+  axe 600s (DOM ~30k node, VM yếu); workers 2.
+  Chia việc axe: iPhone giữ target-size, laptop giữ
+  color-contrast, rule còn lại cả hai — phủ đủ hai
+  theme, nhanh gấp đôi. color-contrast laptop: 0 chỗ
+  mọi màn/theme.
+- Ngoại lệ đã chốt khai tường minh trong test, KHÔNG
+  ghi baseline như nợ: khóa zoom (meta-viewport tắt
+  rule + test viewport skip, Sensei 04/12); ô tích
+  Roster 18px trong nhãn chạm 44 + tên Roster cao 44
+  rộng theo tên (tap6 phương án A; desktop Roster dày
+  không đếm vì layout chỉ đo vùng bấm điện thoại);
+  link inline trong đoạn văn. Tab nhóm B desktop 40
+  theo DESIGN cũng không vào số điện thoại.
+- Nợ thật còn lại ghi baseline, chờ gói riêng, KHÔNG
+  baseline để CI xanh giả: vùng bấm điện thoại
+  banners 14 (btag/bmore/avatar 32, tên stu 18),
+  live/raid 53 (chip đội 42 x25, pill giáp/đạn 28/20,
+  Xem cơ chế + summary 40, link boss 23), pvp 25
+  (pvchip 28 x23, pvinfo 30, rf 40), tasks 10 +
+  tier 11 (tên stu inline 18-20), teams/boss 27
+  (hàng nút 40, bxar 36, lpill 30, bxq 22),
+  ue 68-70 (avatar 22 x32, tên stu 20-23, input 29).
+  home/frr/jfd/roster 0; tràn ngang 0 mọi key.
+  Axe: target-size live 13 (pill 20), 
+  label-content-name-mismatch teams 4,
+  aria-prohibited-attr tier 217 (aria-label trên
+  phần tử không role). Số ue lệch 68/70 theo
+  430/412.
+- Chứng minh răng: cấy nút 10x10 + img thiếu alt vào
+  màn raid -> layout android đỏ (53->54), axe laptop
+  đỏ image-alt; gỡ ra xanh lại. Lưu ý: topbar/dock
+  đang visibility:hidden lúc boot dưới đồng hồ cố định nên chưa đo thật trong e2e; nội dung màn đo thật. Chưa kiểm iPhone Safari thật/CI GitHub.
 
 ## 28/12/2026 · tap6 (Muse): vùng bấm 44px Roster của tôi, điện thoại
 
