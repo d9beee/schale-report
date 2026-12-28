@@ -3250,6 +3250,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
   if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)||!gok){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
   dirty.clear();location.reload();};
  save.addEventListener('click',()=>commit(D));
+ // disc2 sync hooks: snapshot = the export-file v1 shape; apply = import validation + commit
+ window.__rosterSnap=()=>({app:'schale-report',v:1,date:new Date().toISOString().slice(0,10),students:JSON.parse(JSON.stringify(D))});
+ window.__rosterApply=j=>{const S=j&&j.students;if(!S||typeof S!=='object')return false;
+  const cl=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,Math.round(+v))):d,M={};let hit=0;
+  RALL.forEach(([n])=>{const x=S[n],r=D[n];if(!x){M[n]=r;return;}hit++;
+   const k=Array.isArray(x.k)?x.k:r.k;M[n]={o:x.o===0?0:1,s:cl(x.s,1,5,r.s),u:cl(x.u,0,4,r.u),l:cl(x.l,1,90,r.l),k:[cl(k[0],1,5,5),cl(k[1],1,10,10),cl(k[2],1,10,10),cl(k[3],1,10,10)],g:[0,1,2].map(i=>cl((Array.isArray(x.g)?x.g:r.g)[i],0,10,0))};fix(M[n],'u');});
+  if(!hit)return false;commit(M);return true;};
  // file = the whole roster in plain JSON, readable and editable by hand
  document.getElementById('rexp').addEventListener('click',()=>{
   const out={app:'schale-report',v:1,date:new Date().toISOString().slice(0,10),students:D};
@@ -3268,7 +3275,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
  }).catch(()=>alert('File không đọc được. Hãy chọn file .json được xuất từ nút "Xuất file".'));});
  // start over: saved roster, UE and the demo / empty choice all go, so the first-visit question comes back
  document.getElementById('rreset').addEventListener('click',()=>{
-  if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi bạn muốn xem roster mẫu hay roster trống.'))return;
+  if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi đăng nhập Discord hay vào với tư cách khách. Roster đã đồng bộ trên tài khoản Discord không bị xóa.'))return;
   try{['ba_roster','ba_ue','ba_rbase','ba_gear'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
  // ===== scan1 (10/12/2026): fill the roster from a screen recording. The player swipes through student
  // detail screens (~1s each); frames are sampled in the browser, the name is OCR'd to spot each student,
@@ -4564,17 +4571,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
  count();
  // newcomer hint on the lobby: how many students the visitor has marked so far
  const own=Object.keys(OWN).length,hT=document.getElementById('rhT');if(hT&&own)hT.textContent=`Roster của bạn: ${own} học sinh`;
- // first visit (no choice yet): ask once, after the boot screen is gone. Closing with × keeps the demo for now and asks next visit
- if(RBASE)return;let asked=0;
- const ask=()=>{if(asked++)return;apOpen(`<div class="aph"><div><small>Chào Sensei</small><h4 id="apT">Bạn muốn xem roster nào?</h4></div></div>
-  <p class="rwtx">Trang đang hiện roster mẫu <b>${RALL.length-RNEW.size} học sinh</b> của chủ trang. Chọn <b>Roster trống</b> để bắt đầu từ 0 rồi tự đánh dấu học sinh bạn có trong màn Roster; mọi màn sẽ tính theo roster của bạn.</p>
-  <p class="rwtx">Lựa chọn chỉ lưu trên trình duyệt này. Đổi lại lúc nào cũng được bằng nút "Bắt đầu lại" trong màn Roster.</p>
-  <div class="bnav rwel"><button type="button" data-rb="demo">Xem roster mẫu ${RALL.length-RNEW.size} em</button><button type="button" class="go" data-rb="empty">Roster trống</button></div>`,null);};
- apop.addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(!b)return;
-  if(!LS.set('ba_rbase',b.dataset.rb)){alert('Trình duyệt đang chặn lưu dữ liệu, nên lựa chọn không được lưu.');return;}
-  if(b.dataset.rb==='empty')location.reload();else apClose();});
- const later=()=>setTimeout(ask,700);
- if(document.documentElement.classList.contains('booting')){addEventListener('lobbyready',later,{once:true});setTimeout(ask,31000);}else later();
+ // first visit: disc2 welcome popup (Discord / guest) lives in the account block below
 })();
 
 // search + filters (role, ammo, armor, slot, position): OR inside one group, AND between groups; empty tiers fold away.
@@ -4870,43 +4867,53 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!setPop.hidden)openSet(false
 applySet(false);
 // auto mode follows the clock while the page stays open (theme + cast together, by time)
 setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000);
-// ===== disc1: hidden Discord sign-in test entry (28/12/2026) =====
-// Normal visitors see nothing: the Account category only appears after
-// ?disc1=1 once (remembered in ba_disc1; ?disc1=0 turns it back off).
-// Sign-in/out only; roster sync is disc2. get-session is fetched ONLY in
-// this hidden mode, never on a normal page load (D1 write quota, filter).
+
+// ===== disc2: Discord sign-in for everyone + roster sync (28/12/2026) =====
+// Account category always visible. Session is only fetched when a hint says
+// this browser signed in before (ba_auth_hint / old ba_disc1 / ?disc2=1
+// callback), so guests never call the auth API on page load.
+// Sync: full v1 snapshot, server version guards overwrites; both sides
+// changed since the last sync = conflict popup, never a silent overwrite.
 (function(){
  const q=new URLSearchParams(location.search);
- if(q.get('disc1')==='1')LS.set('ba_disc1',1);
- if(q.get('disc1')==='0')LS.set('ba_disc1',0);
- if(!LS.get('ba_disc1',0))return;
- document.querySelectorAll('.disc1-only').forEach(el=>{el.hidden=false;});
+ if(q.get('disc2')==='1'||q.get('disc1')==='1')LS.set('ba_auth_hint',1);
  const box=document.getElementById('disc1Box');if(!box)return;
  const d1esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const sub=document.getElementById('disc1ListSub');
- let curUser=null;
+ let curUser=null,syncState='',syncBusy=false,conflict=null;
+ const snap=()=>window.__rosterSnap?window.__rosterSnap():null;
+ const canon=d=>JSON.stringify(Object.keys(d.students).sort().map(n=>[n,d.students[n]]));
+ const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;};
+ const isEmpty=d=>!Object.values(d.students).some(r=>r.o===1);
+ const fmtAt=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
  function render(user,err,outErr){
   curUser=user;
   if(sub)sub.textContent=user?('Đã đăng nhập · '+user.name):'Chưa đăng nhập';
   if(err){box.innerHTML='<p class="setnote">Chưa kiểm tra được đăng nhập ('+d1esc(err)+'). Thử lại sau.</p>'
    +'<button type="button" class="d1btn d1retry"><span>Thử lại</span></button>';return;}
   if(!user){box.innerHTML=
-   '<div class="d1prof"><span class="d1plate"><small>SCHALE REPORT</small><b>Sensei</b></span>'
+   '<div class="d1prof"><span class="d1av d1ini" aria-hidden="true"><img src="Icons/badge/rp-discord.png" alt=""></span>'
+   +'<span class="d1who"><b>Khách</b><small>Roster lưu trên máy này</small></span>'
    +'<span class="d1chip">Chưa đăng nhập</span></div>'
    +'<p class="d1tx">Đăng nhập để <b>đồng bộ roster giữa các thiết bị</b> của bạn. Web chỉ xin <b>tên và avatar Discord</b>, không xin email.</p>'
    +'<button type="button" class="d1btn d1in"><img src="Icons/badge/rp-discord.png" alt=""><span>Đăng nhập bằng Discord</span></button>'
    +'<p class="d1err" role="alert"></p>'
-   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu.</small></div>'
+   +'<div class="d1row"><b>Đồng bộ roster</b><small>Đăng nhập để roster đi theo bạn giữa các thiết bị.</small></div>'
+   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu. Roster đồng bộ được lưu trên máy chủ của trang, chỉ để đồng bộ cho chính bạn, không dùng làm thống kê cộng đồng.</small></div>'
    +'<div class="d1row"><b>Roster trên máy giữ nguyên</b><small>Đăng xuất không xóa roster đang lưu trên thiết bị này.</small></div>';return;}
   const av=user.image?'<img class="d1av" src="'+d1esc(user.image)+'" alt="" onerror="this.onerror=null;this.src=\'Icons/badge/rp-discord.png\';this.style.padding=\'12px\';this.style.background=\'#1e2b3e\';this.style.objectFit=\'contain\'">'
    :'<span class="d1av d1ini" aria-hidden="true">'+d1esc(String(user.name||'S').trim().charAt(0).toUpperCase())+'</span>';
   box.innerHTML=
    '<div class="d1prof">'+av+'<span class="d1who"><b>'+d1esc(user.name)+'</b><small>Discord</small></span>'
    +'<span class="d1chip on">Đã đăng nhập</span></div>'
-   +'<p class="d1tx">Roster của bạn sẽ được đồng bộ giữa các thiết bị. Đăng xuất <b>không xóa roster</b> đang lưu trên máy này.</p>'
+   +'<p class="d1tx">Roster của bạn được đồng bộ giữa các thiết bị. Đăng xuất <b>không xóa roster</b> đang lưu trên máy này.</p>'
    +'<button type="button" class="d1btn d1out"><span>Đăng xuất</span></button>'
    +'<p class="d1err" role="alert">'+(outErr?'Chưa đăng xuất được ('+d1esc(outErr)+'). Bạn vẫn đang đăng nhập, thử lại sau.':'')+'</p>'
-   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu.</small></div>'
+   +'<div class="d1row"><b>Đồng bộ roster</b><small id="d1sync">'+d1esc(syncState||'Đang kiểm tra đồng bộ…')+'</small>'
+   +(conflict?'<button type="button" class="d1syncbtn" data-sync="choose">Chọn bản roster</button>':'')
+   +(syncState.startsWith('Chưa đồng bộ được')?'<button type="button" class="d1syncbtn" data-sync="retry">Thử đồng bộ lại</button>':'')
+   +'</div>'
+   +'<div class="d1row"><b>Chỉ tên và avatar</b><small>Discord chỉ cho web biết bạn là ai, không xin email hay mật khẩu. Roster đồng bộ được lưu trên máy chủ của trang, chỉ để đồng bộ cho chính bạn, không dùng làm thống kê cộng đồng.</small></div>'
    +'<div class="d1row"><b>Roster trên máy giữ nguyên</b><small>Đăng xuất không xóa roster đang lưu trên thiết bị này.</small></div>';
   const avImgEl=box.querySelector('img.d1av');
   if(avImgEl){const fix=()=>{avImgEl.src='Icons/badge/rp-discord.png';avImgEl.style.padding='12px';
@@ -4914,34 +4921,116 @@ setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000)
    avImgEl.addEventListener('error',fix,{once:true});
    if(avImgEl.complete&&!avImgEl.naturalWidth)fix();}
  }
+ async function signIn(){
+  LS.set('ba_auth_hint',1);
+  const r=await fetch('/api/auth/sign-in/social',{method:'POST',credentials:'same-origin',
+   headers:{'content-type':'application/json'},
+   body:JSON.stringify({provider:'discord',callbackURL:'/?disc2=1'})});
+  const d=await r.json();if(!r.ok||!d.url)throw new Error('mã '+r.status);
+  location.href=d.url;
+ }
+ function setSync(t){syncState=t;const el=document.getElementById('d1sync');if(el)el.textContent=t;}
+ async function push(local,base){
+  const r=await fetch('/api/roster',{method:'PUT',credentials:'same-origin',
+   headers:{'content-type':'application/json'},
+   body:JSON.stringify({baseVersion:base,data:local})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===409)return d;
+  if(!r.ok)throw new Error('mã '+r.status);
+  LS.set('ba_sync',{ver:d.version,hash:hash(canon(local)),at:d.updatedAt});
+  conflict=null;setSync('Đã đồng bộ lúc '+fmtAt(d.updatedAt)+'.');render(curUser);
+  return null;
+ }
+ function pull(cloud){
+  LS.set('ba_sync',{ver:cloud.version,hash:hash(canon(cloud.data)),at:cloud.updatedAt});
+  conflict=null;setSync('Đã lấy roster từ tài khoản, đang tải lại…');
+  if(window.__rosterApply)window.__rosterApply(cloud.data);
+ }
+ function askConflict(cloud){
+  conflict=cloud;render(curUser);
+  setSync('Roster trên máy này và trên tài khoản đang khác nhau. Chọn bản bạn muốn giữ.');
+  apOpen('<div class="aph"><div><small>Đồng bộ roster</small><h4 id="apT">Hai bản roster khác nhau</h4></div></div>'
+   +'<p class="rwtx">Roster trên <b>máy này</b> và roster trên <b>tài khoản Discord</b> đều đã thay đổi kể từ lần đồng bộ trước. Giữ bản nào? Bản còn lại sẽ bị thay thế.</p>'
+   +'<div class="bnav rwel"><button type="button" data-sync="mine">Giữ roster máy này</button>'
+   +'<button type="button" class="go" data-sync="cloud">Lấy roster trên tài khoản</button></div>',null);
+ }
+ async function syncNow(){
+  if(!curUser||syncBusy)return;const local=snap();if(!local)return;
+  syncBusy=true;setSync('Đang đồng bộ…');
+  try{
+   const r=await fetch('/api/roster',{credentials:'same-origin'});
+   if(!r.ok)throw new Error('mã '+r.status);
+   const cloud=await r.json(),meta=LS.get('ba_sync',null);
+   if(!cloud.data){const c=await push(local,0);if(c)askConflict(c);return;}
+   const lc=canon(local),cc=canon(cloud.data);
+   if(lc===cc){LS.set('ba_sync',{ver:cloud.version,hash:hash(lc),at:cloud.updatedAt});
+    conflict=null;setSync('Đã đồng bộ lúc '+fmtAt(cloud.updatedAt)+'.');render(curUser);return;}
+   const localChanged=!meta||meta.hash!==hash(lc);
+   const cloudChanged=!meta||meta.ver!==cloud.version;
+   if(isEmpty(local)&&!isEmpty(cloud.data)){pull(cloud);return;}
+   if(isEmpty(cloud.data)&&!isEmpty(local)){const c=await push(local,cloud.version);if(c)askConflict(c);return;}
+   if(localChanged&&!cloudChanged){const c=await push(local,cloud.version);if(c)askConflict(c);return;}
+   if(cloudChanged&&!localChanged){pull(cloud);return;}
+   askConflict(cloud);
+  }catch(e){setSync('Chưa đồng bộ được ('+e.message+'). Roster trên máy vẫn nguyên.');render(curUser);}
+  finally{syncBusy=false;}
+ }
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-sync]');if(!b)return;
+  if(b.dataset.sync==='retry'){syncNow();return;}
+  if(b.dataset.sync==='choose'){if(conflict)askConflict(conflict);return;}
+  if(!conflict)return;const cloud=conflict;
+  if(b.dataset.sync==='cloud'){apClose();pull(cloud);}
+  if(b.dataset.sync==='mine'){apClose();const local=snap();if(!local)return;
+   try{const c=await push(local,cloud.version);if(c)askConflict(c);}
+   catch(err){setSync('Chưa đồng bộ được ('+err.message+'). Roster trên máy vẫn nguyên.');render(curUser);}}
+ });
  async function load(){
+  if(!LS.get('ba_auth_hint',0)&&!LS.get('ba_disc1',0)){render(null);return;}
   try{
    const r=await fetch('/api/auth/get-session',{credentials:'same-origin'});
    if(!r.ok)throw new Error('mã '+r.status);
-   const d=await r.json();render(d&&d.user?d.user:null);
+   const d=await r.json(),user=d&&d.user?d.user:null;
+   if(!user)LS.set('ba_auth_hint',0);
+   render(user);if(user)syncNow();
   }catch(e){render(null,e.message);}
  }
  box.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b||b.dataset.sync)return;
   if(b.classList.contains('d1retry')){load();return;}
   b.disabled=true;
   try{
-   if(b.classList.contains('d1in')){
-    const r=await fetch('/api/auth/sign-in/social',{method:'POST',credentials:'same-origin',
-     headers:{'content-type':'application/json'},
-     body:JSON.stringify({provider:'discord',callbackURL:'/?disc1=1'})});
-    const d=await r.json();if(!r.ok||!d.url)throw new Error('mã '+r.status);
-    location.href=d.url;return;
-   }
+   if(b.classList.contains('d1in')){await signIn();return;}
    if(b.classList.contains('d1out')){
     const r=await fetch('/api/auth/sign-out',{method:'POST',credentials:'same-origin',
      headers:{'content-type':'application/json'},body:'{}'});
     if(!r.ok)throw new Error('mã '+r.status);
-    load();
+    LS.set('ba_auth_hint',0);syncState='';conflict=null;render(null);
    }
   }catch(err){if(b.classList.contains('d1out'))render(curUser,null,err.message);else render(null,err.message);}
  });
  load();
+ // first visit (no roster choice yet): welcome popup variant C, no close button;
+ // guest is the exit, Esc = guest. Existing users (RBASE set) are never asked.
+ if(!RBASE){
+  const wel=document.getElementById('welPop');
+  const guest=()=>{if(!LS.set('ba_rbase','empty')){alert('Trình duyệt đang chặn lưu dữ liệu, nên lựa chọn không được lưu.');return;}location.reload();};
+  const show=()=>{if(!wel||!wel.hidden)return;wel.hidden=false;
+   requestAnimationFrame(()=>{wel.classList.add('in');
+    const b=document.getElementById('welDiscord');if(b)b.focus({preventScroll:true});});};
+  if(wel){
+   document.getElementById('welGuest').addEventListener('click',guest);
+   document.getElementById('welDiscord').addEventListener('click',async e=>{
+    const b=e.currentTarget;b.disabled=true;
+    LS.set('ba_rbase','empty');
+    try{await signIn();}catch(err){b.disabled=false;
+     const t=document.getElementById('welErr');if(t)t.textContent='Chưa đăng nhập được ('+err.message+'). Thử lại, hoặc vào với tư cách khách.';}});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wel.hidden)guest();});
+   const later=()=>setTimeout(show,700);
+   if(document.documentElement.classList.contains('booting')){
+    addEventListener('lobbyready',later,{once:true});setTimeout(show,31000);}else later();
+  }
+ }
 })();
 
 // ===== back-to-top button (shows after 700px of scroll) =====
@@ -6203,7 +6292,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Nguồn và ghi công đầy đủ của cả report nằm trong Cài đặt → Bản quyền & nguồn.'],
-  's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.'],
+  's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: đăng nhập Discord hay vào với tư cách khách.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],
   's-jfd':['Joint Firing Drill','Thẻ trái là đợt đang mở: bấm Vào để xem luật, meta, ba đội mẫu và học sinh thay thế.|Thẻ phải là đợt tiếp theo đã biết tên; bấm Thông tin để xem trước lịch, địa hình và giáp địch.|Thẻ giữa Coming soon là nội dung chưa công bố. Giờ trên trang đã đổi sang giờ Việt Nam.']};
