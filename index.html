@@ -57,7 +57,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261227-tap4&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261228-disc1c">
+<link rel="stylesheet" href="css/ui.css?d=20261228-disc2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -434,7 +434,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
     <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscanj7">Quét ảnh/video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
-    <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu và hỏi lại: xem roster mẫu hay bắt đầu từ roster trống.</p>
+    <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu trên máy này và hỏi lại: đăng nhập Discord hay vào với tư cách khách. Roster đã đồng bộ trên tài khoản không bị xóa.</p>
     <div class="rlist" id="rlist"></div>
   </section>
   </div>
@@ -670,6 +670,19 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
  </div>
 </div>
 <!-- Changelog popup (js/app.js CHANGELOG block; the lobby speaker button that opens it is added there too) -->
+<!-- First visit (disc2): welcome variant C, no close button; guest is the exit, Esc = guest -->
+<div class="welpop" id="welPop" hidden role="dialog" aria-modal="true" aria-label="Chào Sensei, vào Schale Report">
+ <div class="welcard">
+  <img class="welogo" src="Icons/brand/ba-logo.png" alt="Blue Archive">
+  <h2 class="weltitle">Chào <span>Sensei</span></h2>
+  <button class="welbtn weldisc" id="welDiscord" type="button"><img src="Icons/badge/rp-discord.png" alt=""><span>Đăng nhập bằng Discord</span></button>
+  <p class="welcap"><b>Đồng bộ roster</b> giữa các thiết bị · không xin email</p>
+  <div class="welor" aria-hidden="true">hoặc</div>
+  <button class="welbtn welguest" id="welGuest" type="button"><span>Vào với tư cách khách</span></button>
+  <p class="welcap"><b>Roster lưu trên máy này</b> · đăng nhập sau trong Cài đặt</p>
+  <p class="welerr" id="welErr" role="alert"></p>
+ </div>
+</div>
 <!-- Settings (set5): sidebar on desktop, category list on phone. New feature categories go ABOVE
      Bản quyền & nguồn, which always stays the LAST item (owner rule, 21/12/2026).
      Auto = by Vietnam time, nothing else shown; manual reveals theme + lobby cast, chosen independently.
@@ -680,7 +693,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <aside class="setside">
    <h3>Cài đặt</h3>
    <nav class="setnav" aria-label="Mục cài đặt">
-    <button class="setitem disc1-only" type="button" data-setview="account" hidden><span class="setic acct"><img src="Icons/badge/rp-discord.png" alt=""></span><span>Tài khoản</span></button>
+    <button class="setitem" type="button" data-setview="account"><span class="setic acct"><img src="Icons/badge/rp-user.png" alt=""></span><span>Tài khoản</span></button>
     <button class="setitem" type="button" data-setview="general" aria-current="true"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span>Giao diện &amp; người trực</span></button>
     <button class="setitem" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span>Bản quyền &amp; nguồn</span></button>
    </nav>
@@ -693,7 +706,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
    </div>
    <div class="setbody" id="setBody">
     <section class="setpane" id="setPaneList" aria-label="Danh sách mục cài đặt">
-     <button class="setrow disc1-only" type="button" data-setview="account" hidden><span class="setic acct"><img src="Icons/badge/rp-discord.png" alt=""></span><span class="setrowtx"><b>Tài khoản</b><small id="disc1ListSub">Chưa đăng nhập</small></span><span class="setchev" aria-hidden="true">›</span></button>
+     <button class="setrow" type="button" data-setview="account"><span class="setic acct"><img src="Icons/badge/rp-user.png" alt=""></span><span class="setrowtx"><b>Tài khoản</b><small id="disc1ListSub">Chưa đăng nhập</small></span><span class="setchev" aria-hidden="true">›</span></button>
      <button class="setrow" type="button" data-setview="general"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span class="setrowtx"><b>Giao diện &amp; người trực</b><small id="setListSub">Theo giờ</small></span><span class="setchev" aria-hidden="true">›</span></button>
      <button class="setrow" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span class="setrowtx"><b>Bản quyền &amp; nguồn</b><small>Credits, giấy phép và nguồn dữ liệu</small></span><span class="setchev" aria-hidden="true">›</span></button>
     </section>
@@ -727,6 +740,8 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <h5>Bản quyền</h5>
         <p><b>Blue Archive</b>: logo, hình học sinh, ảnh nền, icon, Spine, nhạc và dữ liệu game © NEXON Games / Yostar. Trang dùng cho mục đích fan, phi thương mại, không liên kết với NEXON hay Yostar.</p>
         <p class="lnote">Code và chữ tiếng Việt của Schale Report © 2026 <a href="https://github.com/d9beee/schale-report" target="_blank" rel="noopener">d9beee</a>. Hình ảnh và dữ liệu ở trên thuộc chủ sở hữu của chúng. Bạn là chủ sở hữu và muốn gỡ hoặc sửa ghi công, mở issue trên GitHub.</p>
+        <h5>Đăng nhập Discord &amp; đồng bộ roster</h5>
+        <p>Đăng nhập chỉ xin <b>tên và avatar Discord</b>, không xin email hay mật khẩu. Roster bạn đồng bộ được lưu trên máy chủ của trang (Cloudflare D1), chỉ để đồng bộ giữa các thiết bị của chính bạn, không dùng làm thống kê cộng đồng. Vào với tư cách khách thì roster chỉ nằm trên máy này.</p>
         <h5>Credits</h5>
         <ul>
         <li><a href="https://schaledb.com" target="_blank" rel="noopener">SchaleDB</a>: danh sách học sinh JP, avatar, ảnh toàn thân, hệ đạn, giáp, vai trò, vị trí, dữ liệu và icon kỹ năng học sinh.</li>
@@ -790,7 +805,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261222-pyro1"></script>
 <script src="data/gacha.js?d=20261223-maint1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261228-disc1c&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c"></script>
+<script src="js/app.js?d=20261228-disc2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>

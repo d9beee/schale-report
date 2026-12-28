@@ -1,1 +1,1 @@
-{"exclude":[],"include":["/api/auth/*"],"version":1}
+{"exclude":[],"include":["/api/auth/*","/api/roster"],"version":1}

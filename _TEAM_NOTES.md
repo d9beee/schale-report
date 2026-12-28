@@ -1,3 +1,45 @@
+## 28/12/2026 · disc2 (Muse): mở đăng nhập Discord + đồng bộ roster + popup chào
+
+- Nền main `dc4035f` (disc1c đã deploy, Sensei đăng nhập thật thành công),
+  cache `d=20261228-disc2`. Sensei chốt làm luôn tối 28/12, xóa frame navy
+  "SCHALE REPORT / Sensei" (`.d1plate`) trong mục Tài khoản chưa đăng nhập.
+- Mở đăng nhập cho mọi người: mục Tài khoản trong Cài đặt hiện luôn (bỏ cổng
+  `?disc1=1`/`ba_disc1`), Bản quyền & nguồn vẫn cuối. Icon mục Tài khoản là
+  `Icons/badge/rp-user.png` (Sensei gửi, chuyển từ webp 26×26 phóng nét
+  104×104); icon Discord giữ trong nút đăng nhập + avatar fallback.
+  Session chỉ fetch khi có gợi ý đã đăng nhập (`ba_auth_hint`/`ba_disc1`/
+  callback `?disc2=1`), khách không gọi auth API mỗi lần tải trang.
+- Đồng bộ roster: `functions/api/roster.js` + `_routes.json` thêm
+  `/api/roster`; auth dùng chung tách sang `functions/_lib/auth.js`.
+  Ảnh chụp đầy đủ định dạng xuất file v1 (`{app,v:1,students}`), bảng D1
+  `roster(user_id,version,data,updated_at)` tự tạo `IF NOT EXISTS`.
+  Chưa đăng nhập 401; ghi kiểm Origin đúng domain; validate cấu trúc/khoảng
+  giá trị, trần 400 học sinh + 256KB; user id chỉ từ session. Ghi theo
+  `baseVersion`, lệch phiên bản trả 409 kèm bản cloud — không ghi đè im lặng.
+  Preview thiếu binding/secret trả 503 như disc1.
+- Client: đăng nhập xong cloud trống thì đẩy roster máy; máy trống cloud có
+  thì kéo xuống; cả hai đổi từ lần đồng bộ trước thì popup chọn giữ máy /
+  lấy tài khoản. Trạng thái đồng bộ hiện trong mục Tài khoản, lỗi có nút
+  thử lại. Đăng xuất không xóa roster máy. Mốc đồng bộ lưu `ba_sync`
+  (version + hash ảnh chụp).
+- Popup lần đầu biến thể C tối giản logo Sensei đã chọn: bỏ hẳn "Xem roster
+  mẫu / Roster trống", thay bằng Đăng nhập bằng Discord / Vào với tư cách
+  khách, không nút ×, Esc = Khách, focus đầu nút Discord. Người đã có
+  `ba_rbase`/roster không bị hỏi lại. Nút Bắt đầu lại + chữ info đổi lời
+  theo; roster trên tài khoản không bị xóa khi bắt đầu lại trên máy.
+- Riêng tư: mục Tài khoản + Bản quyền & nguồn ghi rõ chỉ tên/avatar Discord,
+  roster lưu D1 của trang chỉ để đồng bộ cho chính người dùng, không dùng
+  làm thống kê cộng đồng.
+- Kiểm người làm: backend local wrangler + D1 trống + Discord mock (mock
+  không vào gói): 401 chưa đăng nhập, đẩy/kéo, base cũ 409, Origin lạ 403,
+  payload xấu/quá 400 học sinh 400, hai user cách ly, sign-out xong 401.
+  Playwright desktop 1440/Android 412/WebKit 430 thật sáng/tối: popup chào
+  không × + focus Discord, khách vào roster trống, Tài khoản hiện luôn
+  không frame, nút chuyển trạng thái lệch 0px, tràn ngang 0, xung đột hiện
+  popup chọn, đẩy lên cloud trống. Lint 0 errors, check-rules đạt.
+  Chưa kiểm: iPhone Safari thật, CPU Cloudflare theo request, trọn
+  `npm run check`, tấn công backend độc lập (lọc riêng).
+
 ## 28/12/2026 · term1 (Muse): bỏ frame tròn hover ở thuật ngữ tooltip Banner Global (hl1b)
 
 - Sensei gửi ảnh EX trong đoạn Kasumi (Swimsuit) Banner
