@@ -1,3 +1,26 @@
+## 28/12/2026 · clog18 (Muse): changelog bản 1.8
+
+- Nền main `2e02ad5` (disc2 đã push + deploy), cache
+  `d=20261228-clog18` (ui + app, đuôi `v=` nối `-clog18`).
+  Sensei chốt viết thành bản 1.8 riêng, không cập nhật đè 1.7
+  (người đã đọc 1.7 vẫn thấy loa báo mới qua `ba_clog`).
+- Chỉ thêm mục mới nhất `{v:'1.8', d:'28/12/2026'}` vào đầu
+  mảng `CLOG` trong `js/app.js`, 7 dòng: MomoCall (21 em /
+  105 cuộc / 1.047 đoạn, mở khóa mỗi ngày 02:00 VN), nút
+  Tất cả / Roster ở mục Học sinh, lịch FRR 1 mùa hiện tại +
+  2 sắp tới và TA/GA 4 mùa gần nhất (không ghi ngày dự đoán
+  cụ thể trong changelog), đánh giá Ikumi (Cân nhắc) / Mami
+  (Bỏ qua) + roster 285 + tối đa hai tag banner + tooltip
+  thuật ngữ bỏ khung tròn hover, popup khắc hệ lưới 6 cột +
+  nhãn Học sinh quan trọng + nút Diễn biến trong khung,
+  Kế hoạch Đầu tư phân tầng phẳng + vùng bấm điện thoại +
+  véo má/xoa đầu chuẩn vị trí, dòng cảm ơn mẫu cũ.
+- **Không nhắc đăng nhập Discord / đồng bộ roster / popup chào
+  trong changelog 1.8** — Sensei chốt để dành giới thiệu ở
+  bản 2.0 dù tính năng đã debut ở disc2.
+- Không sửa CSS, không sửa logic changelog; bốn file chỉ đọc
+  (DESIGN/HANDOFF/CODEMAP/AGENTS) không đụng, không vào zip.
+
 ## 28/12/2026 · disc2 (Muse): mở đăng nhập Discord + đồng bộ roster + popup chào
 
 - Nền main `dc4035f` (disc1c đã deploy, Sensei đăng nhập thật thành công),
