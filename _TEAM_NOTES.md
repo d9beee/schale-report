@@ -30,6 +30,125 @@
   (giữ cả bỏ hover fill term1 lẫn đăng nhập ẩn disc1b,
   cache mới), không chép nguyên zip cũ đè lên.
 
+
+## 28/12/2026 · disc1c (Muse): giữ chỗ dòng lỗi sign-out điện thoại — thay disc1b, không chép disc1/disc1b
+
+- Cộng dồn trên disc1b + term1, nền main `cacba14` (term1 đã push), cache
+  `d=20261228-disc1c` (ui + app, đuôi `v=` nối
+  `-disc1c`). Backend disc1 giữ nguyên từng byte,
+  không sửa lan; nợ cũ `#setBack` 38px không thuộc gói.
+- Tái lọc disc1b bắt 1 lỗi: sheet Cài đặt điện thoại
+  neo đáy, cao theo nội dung; dòng lỗi `.d1err` hiện
+  sau sign-out 500 làm sheet cao thêm 49,6px, nút
+  Đăng xuất nhảy Y 678,1→628,5 (Android 412) /
+  714,6→665,0 (WebKit 430), vi phạm đứng yên 0px.
+- Sửa: render luôn ô `.d1err` (rỗng khi không lỗi) ở
+  cả hai trạng thái chưa/đã đăng nhập; điện thoại
+  ≤900px ô giữ `min-height:3em` = 2 dòng
+  (`line-height:1.5`), desktop ≥901px ô rỗng
+  `display:none` nên desktop không đổi. Sheet giữ
+  nguyên chiều cao, nút lệch 0px khi lỗi hiện/mất và
+  khi chuyển chưa↔đã đăng nhập.
+- Kiểm Playwright desktop 1440/Android 412/WebKit 430
+  thật sáng/tối, mock get-session + sign-out 500: nút
+  trước/sau lỗi lệch 0px mọi điều kiện, 3 lỗi disc1b
+  vẫn hết, trang thường không mục Tài khoản/không gọi
+  get-session, tràn ngang 0. Chưa kiểm: tấn công
+  backend độc lập chưa hoàn tất, CPU Cloudflare thật,
+  Discord thật, iPhone Safari.
+
+## 28/12/2026 · disc1b (Muse): sửa 3 lỗi lọc UI disc1 — thay disc1, không chép disc1
+
+- Cộng dồn trên disc1, nền main `fa0e9bf`, cache
+  `d=20261228-disc1b` (ui + app, đuôi `v=` nối
+  `-disc1b`). Backend disc1 giữ nguyên, không sửa lan;
+  nợ cũ `#setBack` 38px từ nền không thuộc gói này.
+- Lọc UI disc1 (108 check, 90 đạt) bắt 3 lỗi, sửa đúng
+  3 chỗ: (1) đăng xuất thất bại (mock 500) trước đây
+  hiện như đã đăng xuất — nay giữ trạng thái đã đăng
+  nhập (chip + dòng phụ danh sách), hiện dòng lỗi riêng
+  `.d1err` role=alert dưới nút, nút Đăng xuất bấm lại
+  được; lỗi get-session giữ đường Thử lại như cũ.
+  (2) chữ trong `.d1plate` nghiêng theo khối — thêm
+  counter-skew `.d1plate>*{transform:skewX(12deg)}`
+  như mẫu A, đo rendered matrix plate -0,212557 /
+  chữ +0,212557. (3) đĩa chữ TK ở sidebar/danh sách
+  Tài khoản thay bằng icon thật `rp-discord.png` trắng
+  trên đĩa blurple `#5865F2`, tương phản cả sáng/tối
+  và khi mục đang chọn; không thêm file icon mới.
+- Kiểm Playwright desktop 1440/Android 412/WebKit 430
+  thật sáng/tối, mock get-session hai trạng thái +
+  sign-out 500: 3 lỗi đã hết, trang thường không mục
+  Tài khoản/không gọi get-session, `?disc1=1/0` đúng,
+  tọa độ nút chuyển trạng thái lệch 0px, tràn ngang 0.
+  Chưa kiểm: tấn công backend độc lập chưa hoàn tất,
+  CPU Cloudflare thật, Discord thật, iPhone Safari.
+
+## 28/12/2026 · disc1 (Muse): đăng nhập Discord nút ẩn, chưa mở cho người dùng
+
+- Sensei giao Muse tự quyết kỹ thuật, chỉ kêu khi cần quyết
+  sản phẩm/chi phí/push. Nền main `fa0e9bf` (base1b), cache
+  `d=20261228-disc1` (ui + app, đuôi `v=` nối `-disc1`).
+  Phạm vi: chỉ đăng nhập/đăng xuất Discord bằng Better Auth
+  pin **1.7.32** trên Pages Functions + D1 binding `DB`,
+  `_routes.json` chỉ `/api/auth/*`, scope duy nhất
+  `identify` (tắt scope mặc định, email giả
+  `@discord.placeholder.invalid`), token mã hoá
+  (`encryptOAuthTokens`). **Chưa đồng bộ roster (disc2),
+  chưa đổi popup chào lần đầu, chưa mở cho người dùng.**
+- UI ẩn: người thường không thấy gì đổi. Vào
+  `schalerp.pages.dev/?disc1=1` một lần (nhớ `ba_disc1`,
+  `?disc1=0` tắt) mới hiện mục **Tài khoản** đầu Cài đặt
+  (Bản quyền & nguồn vẫn cuối) theo mẫu A: plate navy
+  nghiêng chữ vàng, chip hồng game `#EF97A5`, nút Discord
+  xanh nghiêng kèm icon thật `Icons/badge/rp-discord.png`
+  (file mới, Sensei gửi, bản trắng nền trong suốt), avatar
+  + tên khi đã đăng nhập, đăng xuất không xoá roster máy.
+  `get-session` chỉ gọi trong chế độ ẩn, không gọi mỗi
+  lần tải trang thường.
+- Chống lỗi lọc prototype: migration D1 trống bắt
+  `already exists` + thử lại (test 12 request đồng thời
+  đầu tiên 12/12 lần 200), isolate sau chỉ đọc
+  `sqlite_master` một lần thay introspection đầy đủ.
+  rateLimit lưu **memory** (không ghi D1 mỗi request auth;
+  yếu hơn database trên nhiều isolate, chấp nhận ở disc1),
+  `/sign-in/social` nới 30/60 giây/IP cho IP dùng chung,
+  `/get-session` bỏ rate-limit. Ước dòng ghi D1: khách
+  thường 0; một vòng đăng nhập khoảng 5-6 dòng
+  (verification + user/account/session), không còn dòng
+  rateLimit. Preview không có binding/secret trả 503
+  `auth_not_configured`, không chạm D1 thật, không khai
+  wildcard `*.pages.dev`. Không thêm `wrangler.toml` vào
+  repo (giữ cấu hình dashboard, compatibility date
+  project 2026-12-08 không đổi). `package.json` thêm
+  dependency runtime đầu tiên `better-auth` 1.7.32 +
+  lockfile; Pages Git build tự cài, Sensei không chạy
+  terminal. Dependabot alerts + security updates đã bật
+  28/12; Muse tự kiểm security release Better Auth định
+  kỳ, không chỉ chờ Dependabot (advisory từng trễ 7 tuần).
+- Kiểm local (wrangler pages dev + D1 local + Discord
+  mock ở bản sao test, mock không vào gói): 12/12 đồng
+  thời D1 trống, scope chỉ `identify`, callback 302 về
+  `/?disc1=1`, cookie HttpOnly/SameSite=Lax, get-session
+  đúng tên, `callbackURL` domain ngoài 403, state sửa
+  bị chặn, đăng xuất xong session 0 dòng, token trong D1
+  không dạng thô, sign-in chạm 429 đúng trần 30/60s.
+  Ảnh UI ẩn desktop 1440/Android 412/WebKit 430 sáng/tối
+  + ảnh thường không có mục Tài khoản. Lỗi bắt lúc chụp:
+  CSS `display:flex` của `.setitem` đè thuộc tính
+  `hidden` làm mục Tài khoản hiện cả khi thường, đã sửa
+  rule `.disc1-only[hidden]{display:none!important}`.
+- **Chưa đo CPU Cloudflare thật** (chỉ đo sau deploy
+  production nút ẩn): điều kiện dừng p95 callback >8ms
+  hoặc lỗi exceeded CPU thì không mở đăng nhập, báo
+  Sensei quyết, không tự nâng Workers Paid. Chưa kiểm
+  Discord thật (màn hình đồng ý chỉ xin identify là cổng
+  cuối khi Sensei đăng nhập thử), iPhone Safari thật.
+  Session lưu IP/userAgent + email giả placeholder phải
+  nêu trong chính sách riêng tư khi mở tính năng (disc2).
+  Popup lần đầu Discord/Khách biến thể C tối giản đã chốt
+  mẫu, chỉ mở thật khi disc2 đồng bộ xong.
+
 ## 28/12/2026 · hl1b (Muse): highlight kit + tooltip + phân tầng meta Banner Global — thay hl1, không chép hl1
 
 - Sensei gửi ảnh đợt Ikumi/Mami: đoạn đánh giá là wall of text,

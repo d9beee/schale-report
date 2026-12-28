@@ -57,7 +57,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261227-tap4&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261228-term1">
+<link rel="stylesheet" href="css/ui.css?d=20261228-disc1c">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -680,6 +680,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <aside class="setside">
    <h3>Cài đặt</h3>
    <nav class="setnav" aria-label="Mục cài đặt">
+    <button class="setitem disc1-only" type="button" data-setview="account" hidden><span class="setic acct"><img src="Icons/badge/rp-discord.png" alt=""></span><span>Tài khoản</span></button>
     <button class="setitem" type="button" data-setview="general" aria-current="true"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span>Giao diện &amp; người trực</span></button>
     <button class="setitem" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span>Bản quyền &amp; nguồn</span></button>
    </nav>
@@ -692,8 +693,13 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
    </div>
    <div class="setbody" id="setBody">
     <section class="setpane" id="setPaneList" aria-label="Danh sách mục cài đặt">
+     <button class="setrow disc1-only" type="button" data-setview="account" hidden><span class="setic acct"><img src="Icons/badge/rp-discord.png" alt=""></span><span class="setrowtx"><b>Tài khoản</b><small id="disc1ListSub">Chưa đăng nhập</small></span><span class="setchev" aria-hidden="true">›</span></button>
      <button class="setrow" type="button" data-setview="general"><span class="setic gear"><img src="Icons/badge/rp-setting.png" alt=""></span><span class="setrowtx"><b>Giao diện &amp; người trực</b><small id="setListSub">Theo giờ</small></span><span class="setchev" aria-hidden="true">›</span></button>
      <button class="setrow" type="button" data-setview="legal"><span class="setic info"><img src="Icons/badge/rp-info.png" alt=""></span><span class="setrowtx"><b>Bản quyền &amp; nguồn</b><small>Credits, giấy phép và nguồn dữ liệu</small></span><span class="setchev" aria-hidden="true">›</span></button>
+    </section>
+    <section class="setpane" id="setPaneAccount" aria-label="Tài khoản">
+      <div class="setk">Đồng bộ roster</div>
+      <div id="disc1Box" aria-live="polite"><p class="setnote">Đang kiểm tra đăng nhập…</p></div>
     </section>
     <section class="setpane" id="setPaneGeneral" aria-label="Giao diện và người trực">
       <p class="setnote">Nút mặt trăng/mặt trời trên thanh bar đổi nhanh sáng/tối và tự chuyển sang <b>Thủ công</b>. Muốn về tự động thì chọn <b>Theo giờ</b> ở đây.</p>
@@ -784,7 +790,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261222-pyro1"></script>
 <script src="data/gacha.js?d=20261223-maint1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261228-hl1b&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b"></script>
+<script src="js/app.js?d=20261228-disc1c&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>
