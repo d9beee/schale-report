@@ -1,3 +1,36 @@
+## 28/12/2026 · tap6 (Muse): vùng bấm 44px Roster của tôi, điện thoại
+
+- Sensei giao Muse quyết cách xử lý hàng sửa dày đặc màn
+  Roster của tôi `#s-roster`; chốt phương án A: điện thoại
+  đủ 44px, desktop giữ mật độ dày (chuẩn chạm cho ngón tay,
+  bảng desktop sống nhờ quét nhanh bằng chuột). Nền tap5
+  `d13824d`, cache ui `d=20261228-tap6`.
+- Kiểm kê desktop 1280/Android 412/WebKit 430 thật x sáng/
+  tối: 3.696 phần tử tương tác, 3.691 dưới 44 cả ba nền
+  (select 1.425 cao 34, input số 1.425 cao 34, checkbox
+  285 ô 18, avatar `.av-s` 285 ô 22, tên `.stu` 264 cao
+  20, nút công cụ 7 cao 40; ô tìm/tab lọc đã 46-48).
+- Sửa một khối tại canonical Roster trong `css/ui.css`,
+  chỉ `@media (max-width:900px)` sẵn có, tái dùng pattern
+  tap1-tap5, không JS/cơ chế mới: nút `.rbar` min-height
+  44; select/input số min-height 44; nhãn `.rown` hộp
+  44x44 giữ ô tích 18; avatar hộp 44x44 padding 11 giữ
+  mặt 22 (kiểu `.fcast img` tap5); tên `.stu` inline-flex
+  min-height 44.
+- Ngoại lệ ghi nhận: desktop giữ nguyên mọi kích thước
+  theo phương án A (đo đối chứng số đo y hệt nền, lệch
+  0px); ô checkbox tự thân vẫn 18px trong nhãn chạm 44
+  (chạm mép nhãn bật/tắt đúng); tên ngắn rộng dưới 44
+  nhưng cao đủ 44.
+- Nghiệm thu người làm Playwright desktop/Android/WebKit
+  thật (UA AppleWebKit/605.1.15) x sáng/tối: điện thoại
+  select/input/avatar/nút công cụ/nhãn Có đều 44, hàng
+  263→334px, tràn ngang 0, nested 0, chạm mép nhãn Có
+  đổi trạng thái, đổi sao khóa UE đúng, sửa Lv 90→87
+  Lưu + nạp lại giữ nguyên, chạm mép avatar mở sheet,
+  lint xanh. Chưa kiểm iPhone Safari thật; chờ lọc độc
+  lập, chưa push.
+
 ## 28/12/2026 · tap5 (Muse): vùng bấm 44px màn Học sinh
 
 - Sensei chốt làm tiếp vùng bấm Roster/Học sinh, cục cuối chuỗi

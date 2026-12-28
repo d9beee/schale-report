@@ -1303,7 +1303,14 @@ html[data-theme=dark] :is(.rf,.bnav button:not(.go),.filters button,.sfil .fb:no
 .rr .rown input{width:18px;height:18px;accent-color:var(--btn-on)}
 .rr .rsk{display:flex;flex-wrap:wrap;gap:6px}
 html[data-theme=dark] .rr{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
-@media (max-width:900px){.rr{grid-template-columns:repeat(4,auto);justify-content:start}.rr :is(.rn,.rsk){grid-column:1/-1}}
+@media (max-width:900px){.rr{grid-template-columns:repeat(4,auto);justify-content:start}.rr :is(.rn,.rsk){grid-column:1/-1}
+ /* tap6: phone touch floor 44px for the dense roster rows (option A: desktop keeps its density);
+    same patterns as tap1-tap5 — min-height floor, real box keeping the visible face */
+ #s-roster .rbar button{min-height:44px}
+ .rr :is(select,input[type=number]){min-height:44px}
+ .rr .rown{min-width:44px;min-height:44px;justify-content:center}
+ .rr .rn .av-s{width:44px;height:44px;padding:11px;margin:0}
+ .rr .rn .stu{display:inline-flex;align-items:center;min-height:44px}}
 /* Roster round 1: empty roster (html.rempty, js RBASE) hides the owner's own lobby notice and shows the newcomer hint instead;
    first-visit choice popup = the shared #apop card with two buttons */
 html:not(.rempty) #home .rhint,html.rempty #home .notice.owner{display:none!important}
