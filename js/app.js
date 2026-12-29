@@ -3108,10 +3108,12 @@ function skCards(e){const cards=[{id:'normal',...skNormal(e)}];
  for(const sm of e.summons||[])for(const s of sm.skills)
   cards.push({id:'sum'+sm.id+'-'+s.n,type:`Kỹ năng của ${sm.name}`,skill:s,lvKey:'ex',max:s.max,note:'Số liệu theo cấp EX của người triệu hồi ở thẻ trên.'});
  add('basic','Kỹ năng Basic',SK.gear&&e.gear?e.gear:e.basic,'basic',
-  e.gear?{toggle:{kind:'gear',labels:['Basic thường','Basic+ · trang bị yêu thích'],on:SK.gear?1:0}}:null);
+  e.gear?{toggle:{kind:'gear',labels:['Basic thường','Basic+ · trang bị yêu thích'],on:SK.gear?1:0},
+   alt:{skill:SK.gear?e.basic:e.gear,type:'Kỹ năng Basic'}}:null);
  addX('basic','Kỹ năng Basic',SK.gear&&e.gear?e.gear:e.basic,'basic');
  add('es','Kỹ năng Enhanced',SK.plus?e.esplus:e.es,'es',
-  {toggle:{kind:'plus',labels:['ES','ES+ · UE 2★'],on:SK.plus?1:0}});
+  {toggle:{kind:'plus',labels:['ES','ES+ · UE 2★'],on:SK.plus?1:0},
+   alt:{skill:SK.plus?e.es:e.esplus,type:'Kỹ năng Enhanced'+(SK.plus?' · ES':' · ES+')}});
  add('sub','Kỹ năng Sub',e.sub,'sub');
  return cards;}
 function skLevel(card){if(!card.max)return 1;return Math.min(card.max,SK.lv[card.lvKey]||card.max);}
@@ -3125,12 +3127,37 @@ function skCardHTML(card,i){const s=card.skill,lv=skLevel(card);
      <input type="range" min="1" max="${card.max}" step="1" value="${lv}" data-sk-range aria-label="Cấp kỹ năng">
      <button type="button" class="sk-step" data-sk-step="1" aria-label="Tăng cấp" ${lv>=card.max?'disabled':''}>+</button>
      <span class="sk-lvlab">Lv ${lv} / ${card.max}</span></div>`:'';
- return `<article class="sk-card" data-card="${i}"><div class="sk-head">${icon}
+ return `<article class="sk-card${card.toggle?' sk-tog':''}" data-card="${i}"><div class="sk-head">${icon}
   <div class="sk-ttl"><h5>${skEsc(card.title||s.n)}</h5><div class="sk-type">${card.type}${card.id==='es'?(SK.plus?' · ES+':' · ES'):''}</div></div>${tog}</div>
   <div class="sk-chips">${card.chips!==undefined?card.chips:skChips(s,lv)}</div>
   <p class="sk-desc">${card.html!==undefined?card.html:skDesc(s,lv)}</p>
   ${card.note?`<p class="sk-note">${card.note}</p>`:''}${lvl}</article>`;}
 
+/* card1: variant cards reserve the tallest variant's title/chips/description
+   so switching ES<->ES+ or Basic<->Basic+ never moves the segment bar, the
+   level slider or the cards below (Sensei's hard rule 29/12/2026). Gear
+   descriptions can run 300+ chars longer than Basic; Sensei chose the blank
+   lines in plain Basic over a card that grows (29/12/2026). */
+function skReserve(){SK.cards.forEach((card,i)=>{if(!card.toggle||!card.alt)return;
+ const el=document.querySelector(`#gmb .sk-card[data-card="${i}"]`);if(!el)return;
+ const lv=skLevel(card),lvls=[...new Set([1,lv,card.max||1])];
+ const keep=(node,htmls)=>{if(!node)return;const cur=node.innerHTML;let h=0;
+  node.style.minHeight=''; /* card1: measure content, not the old reserve;
+   WebKit keeps the stale box height until display toggles, so force it */
+  const disp=node.style.display,tr=node.style.transition;
+  node.style.transition='none'; /* reserve must not animate (calc-size) */
+  node.style.display='none';void node.offsetHeight;node.style.display=disp;
+  for(const html of htmls){node.innerHTML=html;void node.offsetHeight;
+   h=Math.max(h,node.getBoundingClientRect().height);}
+  node.innerHTML=cur;node.style.minHeight=h?h+'px':'';
+  void node.offsetHeight;node.style.transition=tr;};
+ keep(el.querySelector('h5'),[skEsc(card.skill.n),skEsc(card.alt.skill.n)]);
+ const type=card.type+(card.id==='es'?(SK.plus?' · ES+':' · ES'):'');
+ keep(el.querySelector('.sk-type'),[type,card.alt.type]);
+ const chips=el.querySelector('.sk-chips');
+ keep(chips,lvls.flatMap(l=>[skChips(card.skill,l),skChips(card.alt.skill,l)]));
+ if(chips)chips.style.display=chips.style.minHeight?'flex':'';
+ keep(el.querySelector('.sk-desc'),lvls.flatMap(l=>[skDesc(card.skill,l),skDesc(card.alt.skill,l)]));});}
 function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)return;
  const e=window.SKILL_DATA.students[skKey()]||window.SKILL_DATA.students[SK.name];
  if(!e){pane.dataset.ammo=(STAT[fBase(SK.name)]||{}).a||'';pane.innerHTML='<p class="sk-state">Chưa có dữ liệu kỹ năng cho học sinh này.</p>';return;}
@@ -3142,7 +3169,11 @@ function skPaint(){const pane=document.querySelector('#gmb .gp-skill');if(!pane)
   <button type="button" class="sk-all" data-sk-all="max">Tất cả tối đa</button></div>
   <div class="sk-list">${SK.cards.map(skCardHTML).join('')}</div>
   <p class="sk-src">Dữ liệu kỹ năng: SchaleDB (${window.SKILL_DATA.date.split('-').reverse().join('/')}), dịch tiếng Việt bởi Schale Report.</p>`;
- pane.querySelectorAll('[data-sk-range]').forEach(r=>skTrack(r));}
+ pane.querySelectorAll('[data-sk-range]').forEach(r=>skTrack(r));skReserve();
+ /* card1: first paint can measure while the sheet/font is still settling
+    (WebKit reserved a 2-line title that fits 1 line once settled) */
+ requestAnimationFrame(()=>requestAnimationFrame(skReserve));setTimeout(skReserve,480);
+ if(document.fonts&&document.fonts.load)document.fonts.load('800 17px "Nunito Sans"').then(()=>skReserve()).catch(()=>{});}
 function skTrack(r){const pct=r.max<=1?100:(r.value-1)/(r.max-1)*100;
  r.style.setProperty('--track',`linear-gradient(90deg,var(--btn-on) ${pct}%,var(--line) ${pct}%)`);}
 function skRepaintLv(lvKey){SK.cards.forEach((card,i)=>{if(card.lvKey!==lvKey)return;
@@ -3192,12 +3223,16 @@ document.getElementById('gmb').addEventListener('click',e=>{
   SK.lv[card.lvKey]=Math.max(1,Math.min(card.max,skLevel(card)+ +step.dataset.skStep));skRepaintLv(card.lvKey);return;}
  const tog=e.target.closest('[data-sk-tog]');
  if(tog){if(tog.dataset.skTog==='plus')SK.plus=tog.dataset.v==='1';else SK.gear=tog.dataset.v==='1';
-  const st=document.querySelector('#gm .gpane').scrollTop;skPaint();document.querySelector('#gm .gpane').scrollTop=st;return;}
+  const st=document.querySelector('#gm .gpane').scrollTop;skPaint();document.querySelector('#gm .gpane').scrollTop=st;
+  const again=document.querySelector(`#gmb [data-sk-tog="${tog.dataset.skTog}"][data-v="${tog.dataset.v}"]`);
+  if(again)again.focus({preventScroll:true});return;}
  const form=e.target.closest('[data-sk-form]');
  if(form&&form.dataset.skForm!==SK.form){SK.form=form.dataset.skForm;SK.lv={};
   const key=skKey(),gp=document.getElementById('gpor');gp.style.display='';gp.dataset.f=avFile(key);
   gp.src=`Portrait_Full/${porFile(key)}.webp`;document.getElementById('gmt').textContent=key;
-  document.querySelector('#gm .gpane').scrollTop=0;skPaint();return;}
+  document.querySelector('#gm .gpane').scrollTop=0;skPaint();
+  const again=document.querySelector(`#gmb [data-sk-form="${form.dataset.skForm}"]`);
+  if(again)again.focus({preventScroll:true});return;}
  if(e.target.closest('[data-sk-retry]'))renderSkillTab();});
 document.getElementById('gmb').addEventListener('input',e=>{const r=e.target.closest('[data-sk-range]');if(!r)return;
  const card=SK.cards[+r.closest('.sk-card').dataset.card];SK.lv[card.lvKey]=+r.value;skRepaintLv(card.lvKey);});
@@ -3214,7 +3249,10 @@ skHosts.forEach(host=>{
  host.addEventListener('focusout',e=>{if(e.target.closest('.sk-term'))skHideTip();});});
 [document.querySelector('#gm .gpane'),document.querySelector('#s-banner .pane')].forEach(p=>p&&p.addEventListener('scroll',()=>{const t=document.getElementById('sktip');
  if(t&&t.classList.contains('show')&&Date.now()-(+t.dataset.at||0)>600)skHideTip();},{passive:true}));
-addEventListener('resize',skHideTip);
+addEventListener('resize',()=>{skHideTip();skReserve();
+ /* card1b: re-measure once the new layout settles, like skPaint does —
+    a single pass at the breakpoint can reserve a fraction short */
+ requestAnimationFrame(()=>requestAnimationFrame(skReserve));setTimeout(skReserve,480);});
 addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
 
 

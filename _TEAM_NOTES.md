@@ -1,3 +1,109 @@
+## 29/12/2026 · card1c (Muse): bổ sung border .mu + .jrl li sau lọc vòng 2
+
+- Bản đóng lại của card1b sau lọc độc lập vòng 2 — **không chép
+  card1/card1b**, chép card1c thay hẳn. Nền vẫn main `256779f`
+  (pop2b), cache `d=20261229-card1c` (ui + app, đuôi `v=` app
+  nối `-card1-card1b-card1c`). Ba lỗi vòng 1 (Basic+ dự trữ,
+  specificity, token sáng) lọc vòng 2 xác nhận đã hết, giữ
+  nguyên không làm lại.
+- Lọc vòng 2 bắt sót `.mu` (37 hàng "Kế hoạch UE của bạn" bo
+  góc nền tint bấm được, border 0/outline none cả hai theme,
+  `.mu.ok` chỉ vạch xanh trái) và `.jrl li` popup Thông tin
+  JFD border mờ .1 cả hai theme. Nay `.mu` nhận outline ăn
+  vào trong token `--card-bd` (vạch xanh trái `.mu.ok` giữ
+  nguyên), `.jrl li` tăng rõ màu border sẵn có cùng token.
+  Quét họ hàng cùng dạng thêm luôn các hộp border mờ .1/.08
+  cùng bệnh: `#apop .jprin p`, `#apop .jcore section` (cùng
+  popup JFD), `.scn-row`/`.scn-log` (popup scanner),
+  `#s-new .nw-grp` (nhóm Người mới). Hàng phẳng A Phẳng
+  `.inv-r/.setitem/.momo-row/.clog-ls`, `li` chữ thuần
+  (`.hpop/.clog-tx/.inv-dlg/.pvmiss li`), `.mx li` vạch trái
+  ngữ nghĩa, pill `.pyro-tag` và select roster là loại trừ
+  hợp lý, không thêm viền.
+- Khẳng định đếm họ sửa cho trung thực: khối border phủ 62
+  họ selector, **không đếm `.card`** (panel chính của mục,
+  không khung riêng). Trong đó `.notice/.metric` ở sảnh đang
+  `display:none` nên chỉ có computed style trong DOM, không
+  có bằng chứng rendered; `.jteam` render bằng hàm thật
+  `jfdPop` + dữ liệu meta thật nhưng season object mẫu vì
+  cổng meta mùa hiện tại đóng; `.welcard` có bằng chứng rendered (profile mới) trong
+  harness card1c; `.uepick/.uep/#s-new .nw-grp` computed
+  đúng token nhưng chưa render được trong harness card1c. Bốn file chỉ đọc
+  không sửa, không vào zip. Chưa kiểm iPhone Safari thật,
+  chưa chạy trọn `npm run check`; chờ lọc độc lập vòng 3,
+  chưa push.
+
+## 29/12/2026 · card1b (Muse): border mọi card thắng specificity + đậm token sáng
+
+- Bản đóng lại của card1 sau lọc độc lập KHÔNG ĐẠT phần border —
+  **không chép card1**, chép card1b thay hẳn. Nền vẫn main
+  `256779f` (pop2b), cache `d=20261229-card1b` (ui + app, đuôi
+  `v=` app nối `-card1-card1b`). Phần ES ↔ ES+ lệch 0px của
+  card1 giữ nguyên, không làm lại.
+- **Basic+ dự trữ luôn (Sensei chốt 29/12/2026):** mô tả
+  Basic+ dài hơn Basic (Kirara chênh ~160px điện thoại) nay
+  dự trữ chiều cao mô tả như ES, chấp nhận khoảng trống ở
+  Basic thường thay vì card phình đẩy nội dung dưới. Mọi biến
+  thể ES/ES+ và Basic/Basic+ đều lệch 0px khi chuyển.
+- Token sáng đậm từ `rgba(30,52,86,.26)` (1,65:1 trên trắng,
+  vệt xám mờ) lên `.45` (2,52:1 trên trắng, 2,42–2,48:1 trên
+  nền tint), ngang theme tối `.30` (2,63–2,71:1). Selector khối
+  border scoped `html[data-theme] …` để thắng rule kính/dark cũ
+  giữ viền nhạt (`.live .lc/.bcard`, `.lsched .ls`, `.lc .when`,
+  `#s-jfd .jcard`, danh sách dark `.lane/.tk/.sf/.rr/.lqk/
+  .pvpill/.pair`); thêm `.qhp` popover info (trắng trên trắng)
+  vào nhóm outline và `.gbox` sheet học sinh thắng rule
+  `!important` cũ bằng rule cùng cấp cuối file. `.pvclock`
+  chuyển sang outline ăn vào trong vì border cũ khai bằng token
+  shadow `--lg-rim` nên border thật bằng 0.
+- Border ngữ nghĩa giữ nguyên: thẻ cơ chế boss, hồ sơ boss,
+  nhóm skill/gear Roster, cạnh nhấn giáp/stats, rim ô sảnh,
+  `.jk.now` 2px sky, `.ls.next` cạnh trái vàng, `.metric/
+  .notice` cạnh trên sky, `.tk/.ls` cạnh trái màu, rim hover
+  `.scard/.ls`. Ghi chú phẳng `.gnote/.lnote/.inv-note/
+  .setnote` là chữ ghi chú, không phải card, không thêm viền.
+  `.sf` POSITION bị cắt mép phải sheet Android là lỗi có sẵn
+  ngoài card1b, chỉ ghi nhận.
+- `.notice/.metric` ở sảnh đang `display:none`
+  (`#home .notice`) nên không có bằng chứng rendered; computed
+  style trong DOM đúng token (`.metric` ba cạnh token, cạnh
+  trên sky). Bốn file chỉ đọc không sửa, không vào zip. Chưa
+  kiểm iPhone Safari thật, chưa chạy trọn `npm run check`;
+  chờ lọc độc lập vòng 2, chưa push.
+
+## 29/12/2026 · card1 (Muse): card không dịch chuyển khi chuyển trạng thái + border mọi card
+
+- Nền main `256779f` (pop2b), cache `d=20261229-card1` (ui + app,
+  đuôi `v=` app nối `-card1`). Sensei chốt luật cứng: hạn chế tối đa
+  dịch chuyển card khi chuyển trạng thái; rồi chốt thêm border cho
+  tất cả card trong web, cả card nội dung, cả theme sáng/tối.
+- Card kỹ năng biến thể (ES ↔ ES+, Basic ↔ Basic+ trang bị yêu
+  thích): gốc lỗi `.sk-head` flex-wrap theo độ dài tên — ES+ thêm
+  dấu `+` là thanh chọn nhảy xuống hàng dưới (Mami WebKit 430:
+  thanh chọn lệch −240,7px/+61px, card cao thêm 56px; Yuuka
+  Android 412: −221,6px/+61px, card +104,8px). Nay điện thoại
+  thanh chọn luôn nằm hàng riêng full-width, máy tính neo phải;
+  `skReserve()` dự trữ chiều cao tên/chip theo biến thể dài nhất
+  và riêng ES dự trữ cả mô tả (tính cả cấp 1/tối đa), nên ES ↔ ES+
+  lệch 0px mọi phần tử ở desktop/Android/WebKit. Mô tả Basic+
+  dài hơn Basic tới ~330 ký tự (Kirara +160px điện thoại) nên
+  không dự trữ phần mô tả đó — dự trữ sẽ để trống nhiều dòng ở
+  trạng thái Basic thường; thanh chọn/đầu card Basic vẫn 0px.
+  Chuyển biến thể xong focus trả về đúng nút vừa bấm (trước rơi
+  về body vì vẽ lại toàn bộ tab).
+- Border mọi card: token `--card-bd` (sáng `rgba(30,52,86,.26)`,
+  tối `rgba(255,255,255,.30)`) một khối cuối `css/ui.css`. Thanh
+  tab/chọn một nhóm A + B và card nội dung chưa có viền nhận viền
+  ăn vào trong 1px (`outline-offset:-1px`); card đã có border chỉ
+  tăng rõ màu border sẵn có. Cách này không đổi kích thước/vị trí
+  card hay hàng xóm (đo bật/tắt border lệch 0px). Border ngữ
+  nghĩa giữ nguyên: thẻ cơ chế boss Bắt buộc/Cẩn thận/Mẹo, hồ sơ
+  boss, nhóm skill/gear Roster, cạnh nhấn giáp/stats, rim ô sảnh
+  theo hình nghiêng. Không thêm viền cho pill/chip/tag, nút, ô
+  nhập, bong bóng chat, dock/header, vỏ popup và panel chính.
+- Bốn file chỉ đọc không sửa, không vào zip. Chưa kiểm iPhone
+  Safari thật; chờ lọc độc lập, chưa push.
+
 ## 29/12/2026 · pop2b (Muse): mọi popup vuốt xuống để đóng + khóa cuộn nền (cộng dồn voice3)
 
 - Nền main `d26d28e` (voice3: `aec0835` text + `d26d28e` hai

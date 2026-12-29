@@ -3136,7 +3136,9 @@ body:not(.scr-home) #mbx{display:none!important}
 .sk-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);
  padding:var(--s4);box-shadow:0 2px 10px rgba(21,74,128,.06)}
 html[data-theme=dark] .sk-card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.sk-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+/* card1: head never wraps by title length — the variant bar keeps one anchored
+   spot (right on desktop, its own full-width row on phones, see media below) */
+.sk-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:nowrap}
 .gp-skill[data-ammo=E]{--sk-ammo:var(--exp)} .gp-skill[data-ammo=P]{--sk-ammo:var(--pie)}
 .gp-skill[data-ammo=M]{--sk-ammo:var(--mys)} .gp-skill[data-ammo=S]{--sk-ammo:var(--son)}
 .gp-skill[data-ammo=C]{--sk-ammo:var(--cor)}
@@ -3144,7 +3146,7 @@ html[data-theme=dark] .sk-card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
  background:linear-gradient(145deg,color-mix(in srgb,var(--sk-ammo,#c97a1e) 68%,#fff),var(--sk-ammo,#c97a1e))}
 .sk-ic img{width:78%;height:78%;object-fit:contain}
 .sk-ic.plain img{width:88%;height:88%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-.sk-ttl{min-width:0;margin-right:auto}
+.sk-ttl{flex:1 1 auto;min-width:0;margin-right:auto}
 .sk-ttl h5{text-transform:none;letter-spacing:0;font-size:var(--fs-lg);margin:0;font-weight:800;line-height:1.2;color:var(--ink)}
 #gmb .sk-ttl h5{color:var(--ink)}
 .sk-type{font-size:var(--fs-sm);color:var(--muted);font-style:italic;margin-top:2px}
@@ -3202,6 +3204,11 @@ html[data-theme=dark] .sk-term.stat{color:#ffb25e}
 #sktip>div:last-child{font-size:var(--fs-sm);line-height:1.6}
 @media (max-width:900px){
  .sk-card{padding:var(--s3)}
+ /* card1: variant bar always on its own full-width row on phones, so a longer
+    ES+/Basic+ title can never push it down a row (Sensei 29/12/2026) */
+ .sk-tog .sk-head{flex-wrap:wrap}
+ .sk-tog .sk-ttl{flex:1 1 calc(100% - 66px)}
+ #gmb .sk-tog .sk-seg{flex:1 1 100%}
  .sk-bar>span{flex:1 1 100%;margin-right:0}
  .sk-all{flex:1}
  .sk-lvl{gap:var(--s2)}
@@ -4262,3 +4269,58 @@ html[data-theme=dark] :is(#fpop .apb,#ubpop .apb,#setPop .setwin,.welcard,#momo)
 #momo>.grab i{background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35)}
 .welcard{position:relative}
 .welpop{overscroll-behavior:contain}
+
+/* ===== card1/card1b/card1c (29/12/2026): every card gets a recognisable frame, light
+   + dark (Sensei: "Tất cả card có trong web này nha. Cả theme sáng tối" + "Cả
+   card nội dung nữa"). One token, stronger than the pale --line / white glass
+   rim that sank into the background: light .45 ≈ 2.5:1 on white, dark .30
+   ≈ 2.7:1 on paper, so both themes read at the same strength. The frame is
+   drawn INSIDE the existing box (outline-offset:-1px, or a stronger colour
+   on a border that already exists) so no card, bar or neighbour moves by a
+   single pixel. Selectors are scoped (html[data-theme] …) to beat the older
+   glass/dark rules that kept the pale rim (.live .lc/.bcard, .lsched .ls,
+   .lc .when, #s-jfd .jcard, dark html[data-theme=dark] … lists).
+   Semantic borders keep their meaning: boss mechanic cards (.bxc must/warn/
+   tip), lore (.bxlore), roster skill/gear groups (.rgp), armour/stat cards
+   (.armor/.sc accent edge), lobby tiles (.tile rim follows its slanted
+   shape), .jk.now (2px sky), .ls.next (yellow left edge), .metric/.notice
+   sky top edge, .tk/.ls coloured left edge, hover rims (.scard, .ls).
+   Not cards, no frame: pills/chips/tags, buttons, inputs, chat bubbles,
+   dock/header, popup shells, the main panel of each screen, and the flat
+   notes (.gnote/.lnote/.inv-note/.setnote — plain text notes, not cards). */
+:root{--card-bd:rgba(30,52,86,.45)}
+html[data-theme=dark]{--card-bd:rgba(255,255,255,.30)}
+/* single-select card bars (group A + group B), content cards with no border,
+   and the info popover (.qhp) that sat white-on-white */
+:is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,
+ .settabs,.inv-tabs,.uepick,.sk-seg,#apop .bxseg,
+ .bt,.bpick,.bxh,.bxm,.bxt,.bsel-cap,.note,.bgrid,.gwhy,.uep,.welcard,.pyro-bal,
+ .lprep,.notice,.apr,.qhp,.pvclock,.myue .mu){
+ outline:1px solid var(--card-bd);outline-offset:-1px}
+/* content cards that already carry a border: same single border, clearer
+   colour; scoped so the dark-theme pale-rim lists lose */
+html[data-theme] :is(.card,.lane,.pair,.tier,.utier,.tk:not(.done),.sk-card,.sf,
+ .calc-row,.ls,.scard,.nw-step,.jteam,.lc,.bcard,.rr,.jcard,.jk,.lqk,.when,
+ .pvpill,.setnow){border-color:var(--card-bd)}
+/* families whose older rule is scoped heavier than the list above */
+html[data-theme] :is(.live :is(.lc,.bcard),.lc .when,.sk .sf,
+ :is(#s-jfd,#s-frr) .jk:not(.now),#apop .jteam,#setPop .setnow,
+ #s-new .nw-step,#apop .jrl li,#apop .jprin p,#apop .jcore section,
+ .scn-row,.scn-log,#s-new .nw-grp){border-color:var(--card-bd)}
+html[data-theme] #s-jfd .jcard{border-color:var(--card-bd)}
+/* the dark pale-rim list for these four carries .lsched .ls inside :is(), so
+   its specificity is higher than it looks; scope to their real containers */
+html[data-theme] :is(.pane,.bxmtx) :is(.lane,.pair,.tk:not(.done),.calc-row){
+ border-color:var(--card-bd)}
+/* coloured accent edges and hover rims stay semantic */
+html[data-theme] .metric{border-color:var(--card-bd);border-top-color:var(--sky)}
+html[data-theme] #s-jfd .jk.now{border-color:var(--sky)}
+html[data-theme] :is(.pane .tk:not(.done),.tk:not(.done)){border-left-color:var(--cy)}
+html[data-theme] .lsched .ls:not(:hover){border-color:var(--card-bd);
+ border-left-color:var(--c)}
+html[data-theme] .scard:hover{border-color:var(--sky-ink)}
+html[data-theme] .lsched .ls:hover{border-color:var(--sky-ink);
+ border-left-color:var(--c)}
+/* student sheet shell: its glass border is declared !important, so the
+   clearer colour needs the same weight, scoped and last in the file */
+html[data-theme] .gm .gbox{border-color:var(--card-bd)!important}
