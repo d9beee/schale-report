@@ -1,3 +1,48 @@
+## 31/12/2026 · ui4 (Muse): mười lỗi Sensei bắt sau ui3b
+
+- Nền main `105a58c` (ui3b live), cache `d=20261231-ui4`. Chép đè
+  `index.html`, `css/ui.css`, `_TEAM_NOTES.md`; không file mới; bốn
+  file chỉ đọc không sửa, không vào zip. Chưa push.
+- **Luật lọc tab phụ mới (Sensei chốt 31/12/2026):** mỗi lần
+  làm/sửa/tối ưu xong, người làm tự lọc sơ những chỗ đã sửa/thêm/
+  tối ưu, sau đó tự mở **một tab phụ mới** để lọc độc lập Playwright
+  trong phạm vi đã làm. Tuyệt đối không dùng chung một tab phụ kiểm
+  tra qua nhiều vòng vì đầy ngữ cảnh dễ lỗi/quên.
+- Ngăn Lọc học sinh: `#fpop`/`#setPop`/`#ubpop` là lớp phủ toàn màn,
+  bị khối surface ui2 sơn đặc che mất mục Học sinh phía sau (tối).
+  Gỡ ba lớp phủ khỏi danh sách surface/shadow, chỉ `.apb` bên trong
+  giữ surface; mục Học sinh hiện sau ngăn lọc cả hai theme.
+- Chip lọc: nền pill bầu dục cũ (`#sfil .fb` fil10) thắng vỏ nghiêng
+  `::before` nên hai hình chồng nhau. Gỡ nền/border pill tại gốc,
+  một vỏ nghiêng bo góc duy nhất, chọn = navy/vàng theo tab token.
+- Đội gợi ý Boss một hàng đều, không rớt icon lẻ xuống hàng hai:
+  slot chia đều chiều ngang hàng, vỏ giữ vuông trong slot.
+- Icon chọn boss: vỏ nghiêng bo góc 9px, ảnh counter-skew, chọn =
+  vòng vàng trên vỏ; bỏ clip-path góc nhọn sắc. Quét họ card nghiêng
+  cùng cơ chế (avatar đội/EX đã bo từ ui3).
+- Thanh UE popup Kế hoạch Đầu tư: class pill `.ue` ở base.css áp cả
+  dòng `li.ue` thành thanh trắng chói theme tối. Dòng UE về nền
+  trong suốt, chữ theo popup, pill UE tím giữ vai nhãn.
+- Tab chọn một: vách ngăn lật chiều nghiêng khớp vỏ nút −12° (trước
+  nghiêng ngược nên khối chọn lẹm mép). Lật polygon cả họ tab nhóm
+  A/B, lưới nhiều hàng điện thoại, vách ngăn và thẻ Nhiệm vụ bo góc;
+  mép ngoài thẳng bo góc, khối chọn khớp đa giác.
+- Thẻ JFD: nhãn mùa vàng phẳng `#F5E94B` chữ nâu, nút Thông tin vỏ
+  phụ sáng chữ navy cả hai theme; bỏ nhãn cam và gradient tối.
+- Đội hình Striker/Special: bỏ clip-path vuông đè card tròn trên
+  avatar `.avo`/`.bxa`, một vỏ nghiêng bo góc duy nhất; badge vai
+  trò/đạn/địa hình neo cố định −6px đúng góc vỏ.
+- Ô i thanh trên về cỡ mặc định 24px (sàn 44px ở base.css phình ô
+  thành 53px), vùng bấm 44px trong suốt quanh ô, sát chữ.
+- Popup hướng dẫn sảnh: cụm icon Góp ý/MomoCall/Changelog/Người mới
+  (z90) đè lên danh sách gạch đầu dòng, icon cắt cụt mép trên.
+  `#hpop` lên z95, trên cụm icon, nội dung không chồng nhau.
+- Tự lọc sơ của người làm: Playwright desktop 1440 + Android 412 +
+  WebKit thật 430, sáng/tối, bấm thật mở ngăn lọc/popup UE/hướng
+  dẫn/tab; ảnh `ui4-crops/` ngoài zip. Lint stylelint 0 error +
+  check-rules đạt (node_modules mượn). Chưa iPhone Safari thật,
+  chưa trọn `npm run check`. Lọc độc lập do tab phụ mới làm.
+
 ## 31/12/2026 · ui3b (Muse): sửa sau lọc ui3 KHÔNG ĐẠT + lỗi Sensei bắt
 
 - Thay hẳn ui3, nền main `a038f78` + ui3, cache `d=20261231-ui3b`.
