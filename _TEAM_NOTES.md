@@ -1,3 +1,159 @@
+## 30/12/2026 · ui2c (Muse): sửa sau lọc độc lập KHÔNG ĐẠT ui2b, thay hẳn ui2/ui2b
+
+- Lọc độc lập ui2b không đạt vì 4 họ border sót trong popup khó mở,
+  ui2/ui2b KHÔNG chép/giao nữa. Gói ui2c sửa tiếp trên nền main
+  `0c5bd26` + ui2b, cache `d=20261230-ui2c` (base.css + ui.css +
+  app.js, đuôi `v=` nối `-ui2c`). Chép đè `index.html`,
+  `css/base.css`, `css/ui.css`, `.stylelintrc.json`,
+  `_TEAM_NOTES.md`; không file mới; bốn file chỉ đọc không sửa,
+  không vào zip. Chưa push. Chín lỗi Sensei, thang shadow/surface,
+  4 họ ui2b và 3 lỗi nhẹ đã đạt giữ nguyên.
+- Kiểm kê toàn bộ khai báo border/outline/box-shadow vòng
+  `0 0 0` trong `css/ui.css` + `css/base.css` bằng grep/script:
+  383 khai báo còn màu/độ dày nhìn thấy, phân loại theo họ —
+  focus ring 66, vạch một cạnh ngữ nghĩa/separator 74, chọn/trạng
+  thái 27, pseudo vỏ/mũi tên 21, vòng badge/avatar/icon 16,
+  dashed ô trống 14, checkbox/range/`.rgp` 14, khung bốn phía 151
+  (phần lớn đã bị khối ui2 vô hiệu hoặc gỡ tại gốc ở vòng này).
+  Ngoại lệ còn lại đúng luật ui2: vàng đang chọn + badge, focus
+  ring, vạch ngữ nghĩa một cạnh, separator tóc, `.rgp`, vòng
+  badge, checkbox/range, dashed ô trống; kèm pill giáp `.ar` màu
+  hệ, đĩa ? `.btq`, khung vàng hộp quét `.scn-box`, ô số cảnh báo
+  `.scn-low`, underline ô Eligma.
+- Bốn lỗi lọc gỡ tại rule gốc: `#sktip` tooltip thuật ngữ bỏ
+  border 1px, shadow popup `--sh-pop`, tối surface `--surf3` cả
+  mũi tên; `.armor` popup Khắc hệ (rule gốc ở `css/base.css`) bỏ
+  border phải/dưới/trái, chỉ giữ vạch trên 5px màu hệ +
+  `--sh-card`, tối vào thang surface; `.pyro-bal-in` ô nhập
+  Pyroxene bỏ border, fill giấy + `--sh-card`, focus-within ring
+  giữ; `.pair` thẻ cặp bỏ border tại gốc base.css, thẻ đạn xanh
+  ngọc bỏ inline `border-color` (thắng khối ui2 nên sót) thành
+  class `.pair-new` nền nhuộm xanh ngọc + vạch trái 4px ngữ nghĩa,
+  không khai ngoại lệ mới.
+- Quét họ hàng cùng cơ chế, gỡ tại gốc luôn: MomoTalk
+  `.momo-win`/`.momo-search`/`#momoSort`/`.momo-bub.grey`, popup
+  boss `.bxpm`/`.bxpf`/thumbnail chưa chọn/nút zoom, điều khoản
+  `.tos-box`/`.tos-track`, gacha picker `.gc-picker` vòng inset/
+  `.gc-pick`/`.gc-pick-x`/`.gc-pick-q` + thanh `.gc-prog`/`.scn-bar`
+  vòng inset, hàng thắng `.apr.w` vòng xanh, icon i `.tb-help`/
+  `.pvinfo` vòng inset sáng, scanner `.scn-row input`/`.scn-gu`/
+  `#aiExport`/`#j7Export`/`.scn-warn`, `.calc input`, `.tools
+  input`, `.slot`, `.sk-step`, `.ubgrid button`, nút Discord Cài
+  đặt `.d1out`/`.d1retry`/`.d1syncbtn` vào họ nút phụ. Ô nhập số
+  toàn web: wrapper/input còn khung đều về fill + shadow.
+- Nghiệm thu Playwright desktop 1440 + Android 412 + WebKit thật
+  430, sáng/tối: quét rendered DOM border/outline/vòng inset mọi
+  màn chính + popup Khắc hệ/Diễn biến/Pyroxene/gacha + picker/Lọc/
+  Cài đặt và popup khó mở MomoTalk (danh sách + chat)/hòm thư/
+  changelog mở bằng nút thật ở sảnh; bấm/hover thật tooltip, chip
+  UE (thanh đứng yên 0px desktop, khoảng dưới đúng 4px cả 6 tổ
+  hợp), nút Lọc; tràn ngang 0 (desktop −10 do thanh cuộn), 0 page
+  error; ảnh ngoài zip `ui2c-crops/`. `npm run lint` (stylelint 0
+  error, warnings token cũ như nền) + check-rules đạt. Chưa kiểm
+  iPhone Safari thật, chưa chạy trọn `npm run check` (e2e/axe).
+
+## 30/12/2026 · ui2b (Muse): sửa sau lọc độc lập KHÔNG ĐẠT ui2, thay hẳn ui2
+
+- Lọc độc lập ui2 không đạt vì 4 họ border sót, ui2 KHÔNG chép/giao
+  nữa. Gói ui2b sửa tiếp trên nền main `0c5bd26` + ui2, cache
+  `d=20261230-ui2b`. Chép đè `index.html`, `css/ui.css`,
+  `.stylelintrc.json`, `_TEAM_NOTES.md`; không file mới; bốn file
+  chỉ đọc không sửa, không vào zip. Chưa push. Chín lỗi Sensei và
+  thang shadow/surface ui2 giữ nguyên.
+- Bốn họ sót gỡ border tại rule gốc, không chồng override:
+  (1) `#welGuest` popup chào Discord bỏ border 2px navy, vào họ
+  nút phụ vỏ nghiêng `--act2-bg` + `--sh-btn` (tối `--surf2`);
+  nút Discord brand giữ nguyên. (2) `nav#dock` bỏ border 1px
+  trắng cả sáng/tối, phân tầng bằng glass blur + rim sáng mép +
+  shadow sẵn có; topbar vốn không border. (3) thẻ cơ chế boss
+  `.bxc.must/.warn/.tip` bỏ border hồng/cam/xanh và vòng hover
+  `0 0 0 1px`, nghĩa giữ bằng chấm màu + chú giải Bắt buộc/Cẩn
+  thận/Mẹo + nền nhuộm màu loại + `--sh-card`, hover
+  `--sh-raised`, focus outline giữ; `.bxlore` bỏ border sky,
+  giữ nền nhuộm sky + `--sh-card`. (4) select gear Roster (855
+  ô) bỏ border cam tại gốc (`.rr select/input` border 0,
+  `.rg-gr select` hết border-color thắng specificity), nền fill
+  + shadow ui2, chữ ink đậm giữ; quét mọi select/input/textarea.
+- Lỗi nhẹ lọc nêu sửa luôn: chip `.inv-chips` desktop 40 → 44px
+  (`--sl` 9.4px khớp tan12°×44, khoảng 4px dưới thanh giữ, chuyển
+  trạng thái 0px); avatar đội `.avo .chip` 42 → 44px; icon chọn
+  boss `.bsel` bỏ ô tròn trắng thành ô hình bình hành clip 20%
+  cùng họ avatar học sinh, nút 44×44, đang chọn hào quang vàng
+  drop-shadow thay vòng sky, focus outline giữ.
+- `.stylelintrc.json`: khai thêm `#teams.bx .bsel button .bsi`
+  vào allowExtraSelectors clip-path.
+- Ngoại lệ border còn lại sau quét rendered DOM (đối chiếu luật
+  ui2): viền vàng đang chọn + badge, focus ring, vạch ngữ nghĩa
+  cạnh (đạn/giáp, `.tk/.ls`, `.mu.ok`, `.metric/.notice` sky,
+  `.jk.now`), nhóm SKILL/GEAR Roster `.rgp` xanh/cam, separator
+  tóc trong nhóm, vòng trắng tách badge trên ảnh, checkbox/range.
+  Chi tiết số đo + ảnh `ui2b-crops/` ngoài zip. Chưa kiểm iPhone
+  Safari thật, chưa chạy trọn `npm run check`.
+
+## 30/12/2026 · ui2 (Muse): bỏ border, shadow phân tầng kiểu Apple + 9 lỗi Sensei gửi
+
+- Sensei duyệt mockup ui2 ("có vẻ ổn đó. làm luôn") và chốt luật
+  mới thay luật border mọi card của card1 (29/12): **bỏ border
+  khung ngoài của card/tab/nút/chip/ô nhập/avatar, phân tầng
+  thông tin bằng shadow và bề mặt kiểu Apple**. Nền main
+  `0c5bd26` (ui1b live), cache `d=20261230-ui2` (ui.css + app.js,
+  đuôi `v=` nối `-ui2`). Chép đè `index.html`, `css/ui.css`,
+  `.stylelintrc.json`, `_TEAM_NOTES.md`; không file mới; bốn file
+  chỉ đọc không sửa, không vào zip. Chưa push.
+- Thang phân tầng đúng mockup: sáng card thường
+  `0 1px 2px rgba(30,52,86,.05),0 4px 14px rgba(30,52,86,.08)`,
+  card nổi/hover `0 2px 6px .10,0 10px 28px .13`, popup
+  `0 12px 40px rgba(15,40,70,.24)`, nút shadow nhỏ
+  `0 1px 3px + 0 4px 10px`, thanh tab đoạn shadow theo silhouette
+  bằng drop-shadow (clip-path ăn mất box-shadow). Tối bề mặt
+  sáng dần theo tầng `--surf1 #1e2038 → --surf2 #232543 →
+  --surf3 #262946` + inset sáng mép trên + shadow đen nhẹ, đúng
+  cách Apple tách lớp trong dark mode thay vì vẽ viền.
+- Khối card1/card1b/card1c và token `--card-bd` **xóa hẳn khỏi
+  css/ui.css**, không chồng override; khối ui2 cuối file là luật
+  canonical. Quét rendered DOM 12 màn sáng/tối tìm họ còn khung:
+  gỡ thêm `.jk` JFD/FRR (`.now` giữ sky), outline `.qhp`, rim
+  panel chính `.live/section.block`, nút tròn topbar `.tb-ic`,
+  hộp thoại `.cast .dlg`, chip tên/tài nguyên `.nm/.res/.lpill/
+  .jc/.pvbadge/.btq`. Ngoại lệ giữ viền có nghĩa: vàng đang chọn
+  + badge số, focus ring bàn phím, vạch ngữ nghĩa đạn/giáp/
+  `.tk/.ls` cạnh trái/`.mu.ok`/`.metric/.notice` cạnh trên sky,
+  nhóm skill/gear Roster `.rgp` xanh/cam, separator tóc trong
+  nhóm (hàng đầu tư, bảng), vòng trắng tách badge/avatar trên
+  ảnh, checkbox/range accent. DESIGN.md mục card border cũ bị
+  luật này thắng; DESIGN chỉ đọc nên không sửa.
+- Chín lỗi ảnh Sensei sửa hết: (1) nút Lọc hết pill viền xanh,
+  vỏ hình bình hành ngăn icon trái + TẮT/BẬT + tam giác phải,
+  bo hộp khớp vỏ để focus không vẽ pill; (2) nút đổi giờ PvP
+  vào họ nút phụ vỏ nghiêng chữ ink/navy (tối chữ sáng) 44px —
+  gốc là popup nằm ở `#apop` nên selector `.live .rwt` cũ không
+  khớp, nay `.rwt` trần; (3) `.inv-chips` đoạn Tất cả hết khe
+  xanh và mép phải thẳng bo góc (hier1 `margin-left:0` của
+  `:last-of-type` thắng overlap ui1b); (4) khoảng cách thanh
+  chọn Kế hoạch Đầu tư → danh sách học sinh đúng **4px** đo
+  được cả 6 tổ hợp; (5) pager boss ‹ 1/18 › vỏ nghiêng 44×44,
+  disabled xám phẳng; (6–8) một lớp vỏ duy nhất hết viền đôi
+  Khắc hệ/Thẻ mở màn/i/Diễn biến trận/Thông tin JFD (vỏ
+  `::before` là mặt nút, hộp nút không sơn gì, vỏ không border),
+  nhãn Diễn tập tiếp theo bỏ pill vàng đuôi nhọn thành tag cam
+  `#c96a00` chữ trắng bo 6px; (9) avatar đội Striker/Special và
+  đội boss ô hình bình hành clip 20% bỏ vòng tròn ngoài, badge
+  tier/vai trò/đạn và badge số vàng giữ nguyên góc — clip phải
+  `!important` vì rule reset clip-path toàn cục giết polygon.
+- `.stylelintrc.json`: khai allowExtraSelectors cho họ clip-path
+  Sensei đã duyệt (`.inv-chips` 4 selector có sẵn từ ui1b vốn
+  báo lỗi lint, avatar ô nghiêng 3 selector ui2). Lint sau sửa:
+  0 error (warnings token cũ còn nguyên như nền).
+- Nghiệm thu Playwright desktop 1440 + Android 412 + WebKit thật
+  430, sáng/tối, 7 màn chính mỗi tổ hợp: tràn ngang 0 (desktop
+  −10 do thanh cuộn), 0 page error; bấm thật Lọc mở/đóng (nút
+  đứng yên 0px khi đã ổn định), chip UE SS, pager boss 1/18 →
+  2/18, popup PvP + đổi giờ, checkbox Nhiệm vụ; ảnh ngoài zip
+  `ui2-crops/` (toàn cảnh + crop 9 điểm). `npm run lint` chạy
+  bằng node_modules mượn: stylelint 0 error, check-rules đạt sau
+  khi ghi mục này. Chưa chạy trọn `npm run check` (e2e/axe chưa
+  chạy), chưa kiểm iPhone Safari thật.
+
 ## 30/12/2026 · ui1b (Muse): sửa sau lọc độc lập KHÔNG ĐẠT ui1, thay hẳn ui1 + duo1 + geb1
 
 - Lọc độc lập ui1 không đạt, ui1 KHÔNG chép/giao nữa. Gói ui1b

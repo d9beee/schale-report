@@ -85,7 +85,7 @@ tr:last-child td{border-bottom:none}
 .ar-elastic{background:#efe4ff;color:#6a2fb8;border-color:#c9a9f3}
 .arrow{color:var(--muted);font-weight:700}
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.pair{border-radius:14px;padding:12px;text-align:center;border:1px solid var(--line);background:#fbfdff}
+.pair{border-radius:14px;padding:12px;text-align:center;border:0;background:#fbfdff;box-shadow:var(--sh-card)}
 .pair .big{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
 .pair small{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:6px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -128,7 +128,7 @@ tr:last-child td{border-bottom:none}
 .mtx .w{background:#e7f8f0;color:#178a5f;font-weight:700}.mtx .e{background:#f0f9f4;color:#2c8a5f}.mtx .r{background:#fde8ee;color:#c23a63}.mtx .n{color:var(--muted)}
 .sc .bk{margin-top:7px;font-size:var(--fs-xs);background:var(--sky-soft);color:#0f5f9c;border-radius:var(--r-md);padding:4px 8px}
 .chip .bk2{font-size:0.65625rem;font-weight:600;color:#0f5f9c;background:var(--sky-soft);border-radius:999px;padding:1px 7px}
-.slot{font-size:var(--fs-xs);font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.slot{font-size:var(--fs-xs);font-weight:600;color:var(--muted);border:0;background:var(--sky-soft);border-radius:6px;padding:1px 7px;white-space:nowrap}
 /* LIVE TRACKER */
 .live{margin-top:24px;border-radius:22px;padding:20px 22px}
 .live-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
@@ -261,14 +261,14 @@ html[data-theme=dark] .live .rwt,html[data-theme=dark] .pbar{background:#22253f;
 
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 /* explicit text colour: some browsers default form text to white, which vanishes on the light paper */
-.tools input{flex:1;min-width:220px;font:inherit;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--sky-ink);outline:none}
+.tools input{flex:1;min-width:220px;font:inherit;padding:11px 16px;border-radius:999px;border:0;box-shadow:var(--sh-card);background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--sky-ink);outline:none}
 .tools input::placeholder{color:var(--ph);-webkit-text-fill-color:var(--ph);opacity:1}
-.tools input:focus{border-color:var(--sky-ink);box-shadow:0 0 0 4px rgba(21,151,240,.12)}
+.tools input:focus{box-shadow:0 0 0 4px rgba(21,151,240,.12)}
 
 .chart-box{position:relative;width:100%;height:260px}
 
 /* ARMOR TEAM CARDS */
-.armor{border-radius:var(--r-md);padding:16px 18px;border:1px solid var(--line);background:#fff;border-top:5px solid var(--c)}
+.armor{border-radius:var(--r-md);padding:16px 18px;border:0;background:#fff;border-top:5px solid var(--c);box-shadow:var(--sh-card)}
 .armor h4{margin:0 0 8px;font-size:var(--fs-md);display:flex;align-items:center;gap:8px}
 .armor .k{font-size:var(--fs-xs);font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
 .armor .v{font-size:var(--fs-md)}

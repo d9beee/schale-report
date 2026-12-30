@@ -96,7 +96,15 @@
           "#bw .bw-fill",
           "#bw .bw-fill::before",
           "html[data-theme=dark] #bw .bw-fill",
-          "html[data-theme=dark] #bw .bw-fill::before"
+          "html[data-theme=dark] #bw .bw-fill::before",
+          "#invest .inv-chips>button+button",
+          "#invest .inv-chips>button:first-of-type",
+          "#invest .inv-chips>button:last-of-type",
+          "#invest .inv-chips>button+button::before",
+          ".avo .chip :is(img,.noav)",
+          "#teams.bx .bxa .bxav",
+          "#teams.bx .bxa.no::after",
+          "#teams.bx .bsel button .bsi"
         ]
       }
     ]
