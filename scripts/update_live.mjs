@@ -27,6 +27,19 @@ const ARMOR = { LightArmor: 'light', HeavyArmor: 'heavy', Unarmed: 'special', El
 const ROLE = { DamageDealer: 'DPS', Supporter: 'Buffer', Healer: 'Healer', Tanker: 'Tank' };
 const uniq = a => [...new Set(a.filter(Boolean))];
 
+// Raid / JFD seasons run Tue 02:00 UTC -> Mon 18:59:59 UTC (6d 16h59m59s). Joe's roadmap once
+// shipped Geburah ending 14:59 UTC, which showed the wrong end date in VN time; snap a season
+// end that lands within 12h of the standard slot back onto it, and say so in the job log.
+const SEASON_MS = (6 * 24 + 16) * 3600e3 + 59 * 60e3 + 59e3;
+function seasonEnd(s, e, label) {
+  const want = Date.parse(s) + SEASON_MS, got = Date.parse(e);
+  if (Number.isFinite(want) && Number.isFinite(got) && got !== want && Math.abs(got - want) <= 12 * 3600e3) {
+    console.log(`Normalized ${label} end ${e} -> ${new Date(want).toISOString()}`);
+    return new Date(want).toISOString();
+  }
+  return e;
+}
+
 // TA / GA seasons still running today or later. TA armor is on the season, GA armor is one per room.
 const today = new Date().toISOString().slice(0, 10);
 const road = await get(`/roadmap?categories=raid&from=${today}`);
@@ -36,13 +49,13 @@ const raids = road
     m: x.type === 'Raid' ? 'TA' : 'GA',
     b: x.raidBoss,
     a: uniq((x.type === 'Raid' ? x.defenseTypes : x.rooms.map(r => r.defenseTypes[0])).map(d => ARMOR[d])),
-    s: x.startDate, e: x.endDate,
+    s: x.startDate, e: seasonEnd(x.startDate, x.endDate, x.raidBoss),
   }));
 // Joint Firing Drill: exercise type, enemy armor, terrain (Street = the site's 'urban')
 const TERR = { Indoor: 'indoor', Outdoor: 'outdoor', Street: 'urban' };
 const jfd = road
   .filter(x => x.type === 'TimeAttackDungeon')
-  .map(x => ({ t: x.timeAttackDungeonType, a: ARMOR[x.defenseTypes[0]] || '', g: TERR[x.terrains[0]] || '', s: x.startDate, e: x.endDate }));
+  .map(x => ({ t: x.timeAttackDungeonType, a: ARMOR[x.defenseTypes[0]] || '', g: TERR[x.terrains[0]] || '', s: x.startDate, e: seasonEnd(x.startDate, x.endDate, x.timeAttackDungeonType) }));
 
 // Banners: one API item per pick-up student; armor and Striker / Special come from each student's own profile
 const list = await get('/banners');

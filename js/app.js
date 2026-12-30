@@ -4642,6 +4642,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
 /* FSEL/FLAB are declared up by setStuMode (allstu1b) so applyFilter can run at load. */
 function fSync(tot,all){const n=Object.values(FSEL).reduce((a,s)=>a+s.size,0);
  const badge=document.getElementById('fbadge');badge.hidden=!n;badge.textContent=n;
+ const fstate=document.getElementById('fstate');if(fstate){fstate.textContent=n?'BẬT':'TẮT';fstate.classList.toggle('on',!!n);}
  document.getElementById('fopen').setAttribute('aria-label',n?`Lọc học sinh, đang bật ${n} bộ lọc`:'Lọc học sinh');
  const chips=document.getElementById('fchips');chips.hidden=!n;
  chips.innerHTML=n?Object.entries(FSEL).flatMap(([g,set])=>[...set].map(v=>
@@ -4826,7 +4827,7 @@ function renderTasks(){const list=document.getElementById('tkList');if(!list)ret
  const L=taskList(),m=tkGet(),done=x=>x.lock||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat).sort((a,b)=>done(a)-done(b)),n=L.filter(done).length;
  list.innerHTML=v.length?v.map(x=>`<div class="tk${done(x)?' done':''}" data-id="${x.id}">
   <button type="button" class="tk-ck" aria-label="${done(x)?'Bỏ đánh dấu':'Đánh dấu hoàn thành'}"${x.lock?' disabled':''}>✓</button>
-  <div class="tk-t"><span class="tk-c">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
+  <div class="tk-t"><span class="tk-c" data-c="${x.c}">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
   :'<p class="lnote">Mục này không còn việc nào.</p>';
  // done / total on every tab (label kept in data-l the first time)
  document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent;

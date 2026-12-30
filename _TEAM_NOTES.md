@@ -1,3 +1,145 @@
+## 30/12/2026 · ui1b (Muse): sửa sau lọc độc lập KHÔNG ĐẠT ui1, thay hẳn ui1 + duo1 + geb1
+
+- Lọc độc lập ui1 không đạt, ui1 KHÔNG chép/giao nữa. Gói ui1b
+  cộng dồn duo1 + geb1 + ui1 trên nền main `8b7dc82`, cache
+  `d=20261230-ui1b` (ui.css + app.js, đuôi `v=` nối `-ui1b`).
+  Chép đè `index.html`, `css/ui.css`, `js/app.js`,
+  `scripts/update_live.mjs`, `data/live.js`, `_TEAM_NOTES.md`;
+  không file mới; bốn file chỉ đọc không sửa, không vào zip.
+  Chưa push.
+- Lỗi chặn 1: hàng lọc Kế hoạch Đầu tư `.inv-chips` vốn họ tab
+  đoạn tab2, ui1 xếp nhầm vào họ pill lọc nên chip đang chọn mất
+  chữ sáng+tối, chip SS+/SS/S chưa chọn mất vỏ trắng. Đã gỡ mọi
+  khai báo ui1 chồng lên họ này và trả về cơ chế tab đoạn gốc:
+  mép ngoài thẳng bo góc, vách giữa nghiêng, chọn navy chữ vàng,
+  chưa chọn trắng chữ navy, tối theo token (chọn trắng chữ navy).
+- Lỗi chặn 2: nút Cơ chế boss `.filters.bxref/.bxbtn` (Khắc hệ,
+  Thẻ mở màn, Diễn biến trận, Thiếu N em) còn skew cả chữ. Nay
+  vỏ `::before` nghiêng + chữ thẳng như các họ ui1 khác, giữ màu
+  phụ trắng/navy (tối kính tím nhạt) và trạng thái chọn.
+- Lỗi chặn 3: icon i đảo ngược luật (#tbHelp, #pvInfo, .bxq sơn
+  ô navy chữ trắng, tối đảo ô trắng). Nay mọi họ i (tbHelp, qh,
+  pvInfo, bxq, binfo Banner, setic.info Cài đặt, đĩa FRR) đều ô
+  trắng/xanh xám nhạt nghiêng + glyph navy cả hai theme; trạng
+  thái mở viền vàng thay vì đảo navy. Họ ? giữ ô navy glyph trắng.
+- Sót họ sửa kèm: tag nổi #gachaBtn/#pyroBtn bỏ pill vàng, vỏ
+  hình bình hành xanh trời chữ navy thẳng (tối tím Plana);
+  `.nw-go` Người mới xanh trời chữ navy (tối tím), bỏ counter-
+  skew span; `#ubossBtn` điện thoại vỏ hình bình hành chữ thẳng,
+  giữ màu chọn navy/vàng. Dọn chồng lớp khối ui1: `.ffoot .fclr`
+  chỉ còn một khối trắng, `.inv-chips` không còn khai trong ui1.
+- Giữ nguyên phần lọc đã đạt: duo1, geb1, Nhiệm vụ, Lọc TẮT/BẬT
+  0px, gacha, scanner, roster, popup, tràn ngang 0. Nợ cũ ngoài
+  phạm vi (icon boss 40px, link Banner, checkbox roster, link
+  Roster) không sửa vòng này.
+- Nghiệm thu Playwright desktop 1440 + Android 412 + WebKit thật
+  430, sáng/tối; bấm thật chip UE (SS/SS+/S), nút Khắc hệ, i/?,
+  Đổi boss; chuyển trạng thái chip + Lọc lệch 0px, tràn ngang 0;
+  ảnh ngoài zip `ui1b-crops/`. Chưa kiểm iPhone Safari thật,
+  chưa chạy trọn `npm run check` (worktree không có node_modules,
+  check-rules thiếu postcss).
+
+## 30/12/2026 · ui1 (Muse): luật mẫu UI game áp khắp web, cộng dồn duo1 + geb1
+
+- Sensei chốt luật mẫu UI game 30/12/2026 ("bây giờ áp dụng
+  vào web luôn, rà soát khắp web luôn") và chốt tiếp "Giữ geb1,
+  chờ ui1 gộp": gói này thay hẳn duo1 + geb1, Sensei chỉ chép
+  một zip, không chép lại hai gói đó. Nền main `8b7dc82`,
+  cache `d=20261230-ui1` (ui.css + app.js, đuôi `v=` app nối
+  `-duo1-ui1`). Chép đè `index.html`, `css/ui.css`, `js/app.js`,
+  `scripts/update_live.mjs`, `data/live.js`, `_TEAM_NOTES.md`;
+  không file mới; bốn file chỉ đọc không sửa, không vào zip.
+  Chưa push.
+- Luật hình học theo họ phần tử (chi tiết mẫu ở ghi chú Sensei
+  30/12): nút hành động/bộ lọc/checkbox/ô chọn là hình bình
+  hành bo góc, chỉ vỏ nghiêng (lớp `::before` skew -12deg),
+  chữ/icon đứng thẳng; chính xanh trời chữ navy (tối: tím
+  Plana), phụ trắng/xanh xám nhạt chữ navy, disabled xám phẳng
+  chữ xám; bộ lọc có ngăn icon trái, chữ trạng thái TẮT/BẬT,
+  tam giác xổ phải; tab chọn một giữ mép ngoài thẳng bo góc +
+  vách giữa nghiêng, chọn navy chữ vàng; card nội dung thẳng
+  bo góc border + bóng mềm, tag loại nhỏ bo góc màu bão hòa
+  chữ trắng, hạn đỏ cam, thanh tiến trình đầu nghiêng trên
+  rãnh tối; card/ô đang chọn viền vàng dày, badge thứ tự vàng;
+  popup tiêu đề giữa + gạch vàng ngắn + x navy trọn khung;
+  icon i ô trắng nghiêng chữ navy, ?/help ô navy bo góc chữ
+  trắng. Trạng thái đọc bằng chữ/viền/badge, không chỉ màu.
+- Thay đổi này thắng DESIGN.md mục 2 cũ (vàng chanh --ylw cho
+  CTA chính .go) và mục 4 cũ (vách tab thẳng): .go nay xanh
+  trời, tab giữ luật 23/12. DESIGN.md chỉ đọc nên không sửa;
+  khi Sensei cho sửa DESIGN thì cập nhật hai mục này.
+- Ngoại lệ giữ nguyên có chủ đích: màu brand Discord, chip
+  Xóa lọc hồng + nút Xóa lọc footer trắng (fil14), màu
+  đạn/giáp/tier/verdict, header chân dung popup học sinh,
+  header hồng MomoTalk, header sky Changelog, tile sảnh,
+  select roster thẳng bo góc (ô nhập dày), ảnh card học sinh
+  thẳng (overlay neo sao/tên, skew phá neo — hoãn), nút Xem
+  thêm dạng link chữ. Web không có ô trống EMPTY thật nên
+  không tự thêm.
+- duo1 trong gói: màn chặn xoay chỉ phủ tỉ lệ ngang dài hơn
+  7/4, dải gần vuông (Duo gập ngang) vào layout gọn ẩn .cast.
+  geb1 trong gói: `seasonEnd()` chuẩn hóa giờ kết thúc mùa
+  raid/JFD, Geburah hiện 26-01 → 02-02; geb1 đã qua lọc độc
+  lập đạt trước khi gộp. Mục duo1/geb1 gốc giữ ngay dưới.
+- Nghiệm thu Playwright: desktop 1440 sáng/tối, Android
+  412x915 sáng/tối, WebKit thật 430x932 sáng/tối; tràn ngang
+  0; bấm thật lọc/checkbox/tab/boss/roster, chuyển trạng thái
+  đo lệch 0px (nút Lọc TẮT/BẬT, card nhiệm vụ, hàng lọc UE,
+  hàng icon boss). Chưa kiểm iPhone Safari thật, chưa chạy
+  trọn `npm run check` (worktree không có node_modules).
+
+## 30/12/2026 · geb1 (Muse): chuẩn hóa giờ kết thúc mùa raid/JFD ở script kéo dữ liệu
+
+- Thẻ Geburah ghi 26-01 → 01-02 (6 ngày) vì dữ liệu Joe ghi
+  kết thúc `2027-02-01T14:59:59Z`, lệch 4 tiếng so mẫu mọi
+  mùa 18:59 UTC. Đúng phải 26-01 → 02-02 giờ VN
+  (09:00 26/01 → 01:59 02/02), khớp YuzuTrends
+  1/26 02:00 ~ 2/1 18:59 UTC. Sensei chốt gói nhỏ riêng sau
+  duo1, sửa ở script chứ không sửa tay `data/live.js` bị bot
+  ghi đè.
+- `scripts/update_live.mjs` thêm `seasonEnd()`: mùa raid/JFD
+  chuẩn chạy 6 ngày 16h59m59s từ giờ mở; giờ kết thúc lệch
+  trong vòng 12 tiếng so mốc chuẩn thì kéo về mốc chuẩn và
+  ghi log trong job. Lệch xa hơn 12 tiếng giữ nguyên dữ liệu
+  nguồn (có thể là mùa đặc biệt thật). Áp cả raids lẫn JFD.
+- Đã chạy script thật với API Joe: log chuẩn hóa Geburah
+  14:59:59 → 18:59:59 UTC, các mùa ghi 18:59:00 được đệm
+  thành 18:59:59; `data/live.js` trong gói là bản script tự
+  sinh lại, không sửa tay. Ảnh nghiệm thu desktop thẻ
+  Geburah hiện 26-01 → 02-02.
+- Nền main `8b7dc82`, không gộp duo1, không đổi css/js nên
+  không tăng khóa cache. Chép đè `scripts/update_live.mjs`,
+  `data/live.js`, `_TEAM_NOTES.md`; không file mới; bốn file
+  chỉ đọc không sửa, không vào zip. Chưa push.
+
+## 29/12/2026 · duo1 (Muse): whitelist tỉ lệ gần vuông + layout gọn cho Duo gập ngang
+
+- Sensei chốt sau khi xem ảnh Tablet/Fold/iPhone Duo: màn chặn
+  xoay `#rot` nay chỉ phủ khi tỉ lệ ngang dài hơn 7/4
+  (`min-aspect-ratio:7/4`, vẫn kèm landscape + cao <500px +
+  cảm ứng). Duo gập ngang 594×368 (1,61; thu thanh Safari
+  594×406 = 1,46) được vào; điện thoại thường nằm ngang
+  2,17–2,22 và Fold gập ngang 2,56 vẫn bị chặn như cũ.
+  Đây là whitelist theo tỉ lệ, không nhận diện máy: cửa sổ
+  nào cùng dải tỉ lệ cũng được mở. Duo mở ngang 951×585 vốn
+  không bị chặn (cao qua mốc 500px).
+- Dải được mở nhận layout gọn trong cùng khối ROTATE BLOCK:
+  ẩn cột nhân vật/hộp thoại `.cast` (ở cao ~368px nó ăn hết
+  màn), panel nội dung lên ngay dưới thanh trên, đệm đáy
+  dock dùng lại của `.pane` điện thoại. Popup giữ nguyên
+  kích thước dvh, cuộn bên trong.
+- Nền main `6675dfc` (card1c), cache `d=20261229-duo1`
+  (chỉ ui.css). Chép đè `index.html`, `css/ui.css`,
+  `_TEAM_NOTES.md`; không file mới; bốn file chỉ đọc không
+  sửa, không vào zip.
+- Nghiệm thu WebKit: 594×368 đủ 12 màn sáng/tối tràn ngang
+  0, `#rot` ẩn, `.cast` ẩn; 594×406 (thu thanh) cũng vào
+  được; 932×430 điện thoại thường vẫn hiện màn chặn; 430×932
+  dọc không đổi. Ảnh WebKit local có chỗ render chậm (chữ
+  thẻ sảnh, ảnh boss, panel Roster sáng) không phải lỗi
+  layout. Chưa lọc độc lập, chưa kiểm iPhone Duo/Safari thật,
+  chưa chạy trọn `npm run check`, chưa push.
+
 ## 29/12/2026 · card1c (Muse): bổ sung border .mu + .jrl li sau lọc vòng 2
 
 - Bản đóng lại của card1b sau lọc độc lập vòng 2 — **không chép

@@ -1407,11 +1407,14 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
  #home .tiles .tile:is(#tTask,#tSrv,#tLock) .tlab b{font-size:var(--fs-md)!important}
 }
 /* LOBBY · PHONE LAYOUT A — END ===== */
-/* ===== ROTATE BLOCK (03/12, owner: "chặn luôn, không cho xoay"). A web page cannot lock iOS orientation, so a phone held
-   sideways (touch, landscape, under 500px tall) gets a full cover asking to turn back. Desktop, iPad and narrow desktop
-   windows never match. The page stays loaded underneath, turning back shows it at once. */
+/* ===== ROTATE BLOCK (03/12, owner: "chặn luôn, không cho xoay"; duo1 29/12 whitelist). A web page cannot lock iOS
+   orientation, so a phone held sideways (touch, landscape, under 500px tall) gets a full cover asking to turn back.
+   Exception: near-square ratios (aspect <= 7/4, e.g. a folded iPhone Duo at 594x368 = 1.61, 594x406 = 1.46 with
+   Safari bars tucked) are usable, so they skip the cover and get the compact layout below instead. Ordinary phones
+   sideways are 2.17+ and stay blocked. Desktop, iPad and narrow desktop windows never match. The page stays loaded
+   underneath, turning back shows it at once. */
 #rot{display:none}
-@media (orientation:landscape) and (max-height:500px) and (hover:none) and (pointer:coarse){
+@media (orientation:landscape) and (max-height:500px) and (min-aspect-ratio:7/4) and (hover:none) and (pointer:coarse){
  #rot{display:flex;position:fixed;inset:0;z-index:2147483647;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   padding:24px;text-align:center;background:#F3F6FB;color:#1B2440}
  html[data-theme=dark] #rot{background:#0D162C;color:#EAF0FF}
@@ -1422,6 +1425,14 @@ html[data-theme=dark] #home #tBan{--room:url(../BG/BG_Convenience_Night.jpg)}
 }
 @keyframes rot-turn{0%,25%{transform:rotate(90deg)}55%,100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){#rot svg{animation:none}}
+/* Compact landscape for the whitelisted near-square band (duo1): at ~368px tall the student band + dialogue would
+   eat the whole screen, so the cast column hides and the content pane starts right under the top bar. The pane
+   already carries bottom padding for the dock. Popups keep their dvh sizing and scroll inside. */
+@media (orientation:landscape) and (max-height:500px) and (max-aspect-ratio:7/4) and (hover:none) and (pointer:coarse){
+ .cast{display:none!important}
+ .screen.on{grid-template-columns:minmax(0,1fr)}
+ .pane{padding-top:12px}
+}
 /* ===== BOOT SCREEN (#boot, js/boot.js): flat Arona / Plana colour + the flipping SCHALE logo while the lobby and its Spine load
    (every window size since 03/12, the owner's call: the desktop loading video is gone), then the 0.25s CRT switch-off on desktop.
    #boot background is var(--bc) (theme colour, declared on html in index.html, NOT scoped to html.booting): boot.js removes
@@ -4324,3 +4335,360 @@ html[data-theme] .lsched .ls:hover{border-color:var(--sky-ink);
 /* student sheet shell: its glass border is declared !important, so the
    clearer colour needs the same weight, scoped and last in the file */
 html[data-theme] .gm .gbox{border-color:var(--card-bd)!important}
+
+/* ===== ui1 (30/12/2026, Sensei chốt mẫu UI game + "áp dụng vào web luôn, rà
+   soát khắp web"): game geometry by element family, applied site-wide.
+   Parallelogram families (action buttons, filter pills/chips, item/target
+   slots) get the slanted SHELL on a ::before layer so the label and icon
+   stay upright (the old whole-button skewX leaned the text too); the layout
+   box never moves, so state switches stay 0px. Primary = sky (dark: Plana
+   purple token family), secondary = white / pale blue-grey with navy text,
+   disabled = flat grey. Chosen filter = navy/yellow like the tab bars.
+   Content cards stay straight with the card1 frame; category tags become
+   small saturated rounded rectangles with white text; progress bars slant
+   at both ends on a dark track; popup titles centre over a short yellow
+   rule with a plain navy x; info = white slanted tile, help = navy tile.
+   Tab bars (tab1/tab2 geometry), lobby tiles, the student-sheet art header
+   and the MomoTalk pink header keep their settled shapes. */
+:root{--act-bg:linear-gradient(180deg,#8fd8ff,#38b6f6);--act-ink:#15304d;
+ --act2-bg:rgba(255,255,255,.92);--dis-bg:#d9dee6;--dis-ink:#5f6d80;--sel-ylw:#ffd400}
+html[data-theme=dark]{--act-bg:linear-gradient(180deg,#b6a8ff,#8b7cf6);
+ --act2-bg:rgba(255,255,255,.12);--dis-bg:rgba(255,255,255,.10);--dis-ink:#9aa0c4}
+/* --- slanted shell, upright content --- */
+:is(.go,.rf,.bnav button,.uchips button,#fopen,.sfil .fclr,
+ .sfil .fb,.fchip,.d1syncbtn,.inv-go,.mbx-go,.mbx-cl,
+ #apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,#scnExport){
+ position:relative;isolation:isolate;background:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+ transform:none!important;font-style:normal!important}
+:is(.go,.rf,.bnav button,.uchips button,#fopen,.sfil .fclr,
+ .sfil .fb,.fchip,.d1syncbtn,.inv-go,.mbx-go,.mbx-cl,
+ #apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,#scnExport)::before{
+ content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--skw));
+ border-radius:6px;background:var(--act2-bg);border:1px solid var(--btn-bd);
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme=dark] :is(.go,.rf,.bnav button,.uchips button,#fopen,
+ .sfil .fclr,.sfil .fb,.fchip,.d1syncbtn,.inv-go,
+ .mbx-go,.mbx-cl,#apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,
+ #scnExport)::before{box-shadow:0 2px 6px rgba(0,0,0,.35)}
+:is(.go,.rf,.bnav button,.uchips button,#fopen,.sfil .fclr,
+ .sfil .fb,.fchip,.d1syncbtn,.inv-go,.mbx-go,.mbx-cl,
+ #apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,#scnExport):active{
+ transform:scale(.96)!important}
+/* counter-skewed children from the old whole-button skew stand upright again */
+.scn-file span,#apop .gc-pull img{transform:none}
+/* primary action: sky, navy text (replaces the lemon .go of DESIGN section 2) */
+html[data-theme] :is(.go,.scn-file,.inv-go,.mbx-go){color:var(--act-ink)!important}
+html[data-theme] :is(.go,.scn-file,.inv-go,.mbx-go)::before{
+ background:var(--act-bg)!important;border-color:rgba(21,48,77,.18)}
+/* secondary action: white / pale, navy text */
+html[data-theme] :is(.rf,.bnav button:not(.go),.uchips button,#fopen,
+ .d1syncbtn,.mbx-cl,.scn-stop,.scn-calbtns button:not(.go),#scnExport){
+ color:var(--btn-ink)!important}
+/* clear-filter keeps its settled red (destructive reset), shell only */
+html[data-theme] .sfil .fclr{color:#fff!important}
+html[data-theme] .sfil .fclr::before{background:#ff5a79!important;border-color:#d93d5c}
+/* disabled: flat grey shell + grey text, no press, no fade of the label */
+html[data-theme] :is(.go,.rf,.bnav button,.uchips button,#fopen,
+ .sfil .fclr,.sfil .fb,.fchip,.d1syncbtn,.inv-go,
+ .mbx-go,.mbx-cl,#apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,
+ #scnExport,#apop .gc-pull,#apop .gc-skip):disabled{
+ color:var(--dis-ink)!important;filter:none;opacity:1;cursor:default}
+html[data-theme] :is(.go,.rf,.bnav button,.uchips button,#fopen,
+ .sfil .fclr,.sfil .fb,.fchip,.d1syncbtn,.inv-go,
+ .mbx-go,.mbx-cl,#apop .gc-tgt,.scn-file,.scn-stop,.scn-calbtns button,
+ #scnExport):disabled::before{background:var(--dis-bg)!important;border-color:transparent;
+ box-shadow:none}
+/* gacha pull/skip already counter-skewed their icon; shell them the same way
+   so the label stands upright too (pull = primary sky, skip = secondary) */
+#apop :is(.gc-pull,.gc-skip){position:relative;isolation:isolate;
+ background:transparent!important;border-color:transparent!important;
+ box-shadow:none!important;transform:none!important}
+#apop :is(.gc-pull,.gc-skip)::before{content:"";position:absolute;inset:0;
+ z-index:-1;transform:skewX(var(--skw));border-radius:6px;
+ background:var(--act2-bg);border:1px solid var(--btn-bd);
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+#apop .gc-pull{color:var(--act-ink)!important}
+#apop .gc-pull::before{background:var(--act-bg);border-color:rgba(21,48,77,.18)}
+#apop :is(.gc-pull,.gc-skip):active{transform:scale(.96)!important}
+#apop :is(.gc-pull,.gc-skip):disabled::before{background:var(--dis-bg);
+ border-color:transparent;box-shadow:none}
+/* welcome / Discord buttons already counter-skew span+img; only their
+   disabled state joins the flat-grey rule */
+.welbtn:disabled,.d1btn:disabled{opacity:1;color:var(--dis-ink)!important;
+ background:var(--dis-bg)!important;box-shadow:none!important;cursor:default}
+/* --- filter button: icon bay left, state word, dropdown triangle right --- */
+#fopen{padding:0 26px 0 12px!important}
+#fopen img{position:relative;z-index:1}
+#fopen .fstate{font-weight:800;color:var(--muted-on-glass);letter-spacing:.02em}
+#fopen .fstate.on{color:var(--sky-ink)}
+html[data-theme=dark] #fopen .fstate.on{color:var(--sky-ink)}
+#fopen::after{content:"";position:absolute;right:11px;top:50%;width:0;height:0;
+ transform:translateY(-50%);border-left:5px solid transparent;
+ border-right:5px solid transparent;border-top:7px solid var(--muted-on-glass)}
+/* filter pills (popup) + active chips + investment filter: chosen = navy/yellow */
+html[data-theme] .sfil .fb{color:var(--btn-ink)!important;border-radius:6px!important}
+html[data-theme] .sfil .fb.on{color:var(--tab-on-ink)!important}
+html[data-theme] .sfil .fb.on::before{background:var(--tab-on-bg)!important;border-color:transparent}
+html[data-theme] .fchip{color:#fff!important}
+html[data-theme] .fchip::before{background:var(--navy)!important;border-color:transparent}
+html[data-theme=dark] .fchip{color:var(--navy)!important}
+html[data-theme=dark] .fchip::before{background:#f4f6ff!important}
+html[data-theme] .fchip.clr{color:var(--ink)!important}
+html[data-theme] .fchip.clr::before{background:#ff7fa6!important;border-color:transparent}
+/* --- checkbox family: slanted square, tick by glyph, state by fill+word --- */
+.tk-ck::before{inset:6px;border-radius:5px;transform:skewX(var(--skw))}
+.tk.done .tk-ck::before{background:var(--cy)}
+.nw-chk{border-radius:6px;transform:skewX(var(--skw))}
+.nw-chk img{transform:skewX(calc(var(--skw)*-1))}
+.rr .rown input,#tosAgree{appearance:none;-webkit-appearance:none;width:20px;
+ height:20px;flex:none;margin:0;border:2px solid var(--muted-on-glass);
+ border-radius:5px;background:var(--act2-bg);transform:skewX(var(--skw));
+ cursor:pointer;display:inline-grid;place-items:center}
+.rr .rown input:checked,#tosAgree:checked{background:var(--cy);
+ border-color:var(--sky-ink)}
+.rr .rown input:checked::after,#tosAgree:checked::after{content:"✓";
+ color:#fff;font-size:13px;font-weight:900;line-height:1;
+ transform:skewX(calc(var(--skw)*-1))}
+.rr .rown input:disabled,#tosAgree:disabled{background:var(--dis-bg);
+ border-color:transparent;cursor:default}
+/* --- category tags: small saturated rounded rectangle, white upright text --- */
+.tk-c{transform:none;border-radius:6px;padding:2px 10px;color:#fff;
+ background:#5d7088}
+.tk-c[data-c="daily"]{background:#1677c8}
+.tk-c[data-c="raid"]{background:#c96a00}
+.tk-c[data-c="banner"]{background:#d63d72}
+.tk-c[data-c="ue"]{background:#7c4dbd}
+.tk-c[data-c="jfd"]{background:#0f766e}
+html[data-theme] :is(.vd,.tierb,.btag,.st,.pill,.scard .sl,.gid .pin,.ttag,.ntag){
+ border-radius:6px!important;transform:none!important;font-style:normal}
+.scard .sl{padding:1px 8px}
+/* deadline / expiry text reads orange-red, never colour alone (date is text) */
+html[data-theme] :is(.ls .when,.lc .when,.bcard .when){color:#d9480f}
+html[data-theme=dark] :is(.ls .when,.lc .when,.bcard .when){color:#ffa94d}
+/* --- progress: slanted ends, dark track, sky fill --- */
+:is(.pbar,.apbar,.scn-bar,.momo-pbar){transform:skewX(var(--skw));
+ border-radius:3px;background:#39424f;overflow:hidden}
+html[data-theme=dark] :is(.pbar,.apbar,.scn-bar,.momo-pbar){
+ background:rgba(255,255,255,.18)}
+:is(.pbar,.apbar,.scn-bar,.momo-pbar) i{border-radius:0;
+ background:linear-gradient(90deg,#38b6f6,#7fd4ff)}
+html[data-theme=dark] :is(.pbar,.apbar,.scn-bar,.momo-pbar) i{
+ background:linear-gradient(90deg,#8b7cf6,#b6a8ff)}
+/* --- popup header: centred navy title, short yellow rule, plain navy x --- */
+.aph{border-bottom:0}
+.aph h4{position:relative;padding-bottom:9px;color:var(--ink)}
+.aph h4::after{content:"";position:absolute;left:50%;bottom:0;width:56px;
+ height:3px;border-radius:2px;background:var(--sel-ylw);
+ transform:translateX(-50%)}
+html[data-theme] :is(.apx,.gtabs #gmx){background:transparent!important;
+ color:var(--ink)!important;font-weight:800}
+html[data-theme] :is(.apx,.gtabs #gmx):hover{background:rgba(30,52,86,.10)!important}
+html[data-theme=dark] :is(.apx,.gtabs #gmx):hover{background:rgba(255,255,255,.12)!important}
+.setmhd h4{position:relative;padding-bottom:8px}
+.setmhd h4::after{content:"";position:absolute;left:0;bottom:0;width:44px;
+ height:3px;border-radius:2px;background:var(--sel-ylw)}
+/* --- info tiles: i = white/pale slanted tile + navy glyph, both themes
+   (ui1b: tbHelp/pvInfo/bxq were painted navy/white, the reverse of the
+   settled rule and of .qh; every i family now shares one look, open state
+   marked by a yellow frame, never by inverting to navy). The rp-info glyph
+   ships white, so it is filtered navy on the pale tile in both themes. --- */
+.tb-help,.qh>summary,.pvinfo,.bxq{border-radius:8px!important;
+ transform:skewX(var(--skw));background:#fff!important;color:var(--navy)!important;
+ border:1px solid var(--btn-bd)!important;
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme=dark] :is(.tb-help,.qh>summary,.pvinfo,.bxq){
+ background:#eef2fb!important;border-color:rgba(255,255,255,.35)!important}
+.tb-help img,.qh>summary img,.pvinfo img,.bxq img{
+ transform:skewX(calc(var(--skw)*-1));
+ filter:brightness(0) invert(16%) sepia(32%) saturate(1400%) hue-rotate(182deg)}
+html[data-theme] :is(.tb-help[aria-expanded=true],.qh[open]>summary){
+ background:#fff!important;color:var(--navy)!important;
+ outline:3px solid var(--sel-ylw);outline-offset:-3px}
+html[data-theme=dark] :is(.tb-help[aria-expanded=true],.qh[open]>summary){
+ background:#eef2fb!important}
+/* banner info + settings info icon join the same i family (shell on the
+   button ::before: filtering the img would repaint its own background) */
+.binfo{position:relative;isolation:isolate}
+.binfo::before{content:"";position:absolute;inset:7px;z-index:-1;
+ transform:skewX(var(--skw));border-radius:8px;background:#fff;
+ border:1px solid var(--btn-bd);box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme=dark] .binfo::before{background:#eef2fb}
+.binfo img{background:transparent!important;
+ filter:brightness(0) invert(16%) sepia(32%) saturate(1400%) hue-rotate(182deg)}
+#setPop .setic.info{background:#fff!important;border:1px solid var(--btn-bd);
+ border-radius:8px;transform:skewX(var(--skw))}
+html[data-theme=dark] #setPop .setic.info{background:#eef2fb!important}
+#setPop .setic.info img{transform:skewX(calc(var(--skw)*-1));
+ filter:brightness(0) invert(16%) sepia(32%) saturate(1400%) hue-rotate(182deg)}
+/* --- chosen card / slot: thick yellow frame (order badge where numbered) --- */
+.scard.hit{outline:3px solid var(--sel-ylw);outline-offset:-3px}
+#teams.bx .bsel button.on{outline:3px solid var(--sel-ylw);outline-offset:-3px;
+ border-color:transparent}
+.ubgrid button.on{outline:3px solid var(--sel-ylw);outline-offset:-3px}
+#apop .gc-tgt[aria-pressed="true"]{color:var(--ink)!important}
+#apop .gc-tgt[aria-pressed="true"]::before{background:var(--act2-bg)!important;
+ border:3px solid var(--sel-ylw)}
+/* boss opening-order badges: yellow square, navy number */
+.bxa .bxo{background:var(--sel-ylw)!important;color:var(--navy)!important;
+ border-radius:5px!important;transform:skewX(var(--skw))}
+/* facet backdrop stays a whisper on content cards (light only) */
+@media (hover:none),(hover:hover){
+ html[data-theme=light] :is(.tk,.lc,.bcard){
+  background-image:linear-gradient(115deg,rgba(56,182,246,.05) 0 38%,transparent 38% 62%,rgba(56,182,246,.04) 62% 100%)}}
+
+/* ui1: the refresh glyph ships white; on the white secondary shell it must
+   read navy like the game sample (dark theme keeps the white glyph) */
+html[data-theme=light] .rf img{filter:brightness(0) invert(16%) sepia(32%) saturate(1400%) hue-rotate(182deg)}
+/* ui1: FRR keeps its 44px box + centred disc (::after); disc is the same
+   white i-tile, glyph navy, both themes */
+#s-frr .qh>summary{background:transparent!important;border:0!important;
+ box-shadow:none;transform:none}
+#s-frr .qh>summary::after{border-radius:6px;transform:skewX(var(--skw));
+ background:#fff!important;border:1px solid var(--btn-bd);
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme=dark] #s-frr .qh>summary::after{background:#eef2fb!important}
+#s-frr .qh[open]>summary{outline:none}
+#s-frr .qh[open]>summary::after{background:#fff!important;
+ outline:3px solid var(--sel-ylw);outline-offset:-3px}
+html[data-theme=dark] #s-frr .qh[open]>summary::after{background:#eef2fb!important}
+#s-frr .qh>summary img{transform:none}
+/* ui1 fix: state word keeps a fixed bay so TAT/BAT never moves the filter
+   button (0px); skill level shortcuts join the secondary shell family */
+#fopen .fstate{min-width:2.4em;text-align:center}
+.sk-all{position:relative;isolation:isolate;background:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;color:var(--btn-ink)!important}
+.sk-all::before{content:"";position:absolute;inset:0;z-index:-1;
+ transform:skewX(var(--skw));border-radius:6px;background:var(--act2-bg);
+ border:1px solid var(--btn-bd);box-shadow:0 2px 6px rgba(30,52,86,.14)}
+.sk-all:active{transform:scale(.96)}
+/* ui1: fil14 settled the footer clear as a secondary white button (pink
+   stays on the chip); shell it, do not recolour it red */
+html[data-theme] .ffoot .fclr{position:relative;isolation:isolate;
+ background:transparent!important;border-color:transparent!important;
+ box-shadow:none!important;transform:none!important;color:var(--btn-ink)!important}
+html[data-theme] .ffoot .fclr::before{content:"";position:absolute;inset:0;
+ z-index:-1;transform:skewX(var(--skw));border-radius:6px;
+ background:var(--act2-bg)!important;border:1px solid var(--btn-bd);
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme] .ffoot .fclr:active{transform:scale(.96)!important}
+html[data-theme] .ffoot .fclr:disabled{color:var(--dis-ink)!important;filter:none;opacity:1}
+html[data-theme] .ffoot .fclr:disabled::before{background:var(--dis-bg)!important;
+ border-color:transparent;box-shadow:none}
+/* ui1 fix: WebKit does not inherit the button colour into the label span */
+#sfil .fb span{color:inherit}
+#sfil .fb.on span{color:var(--tab-on-ink)!important;-webkit-text-fill-color:var(--tab-on-ink)}
+#sfil .fb.on:is([data-g="k"],[data-g="p"]) span{color:inherit!important;-webkit-text-fill-color:currentColor}
+
+/* ===== ui1b (30/12/2026, independent filter of ui1 FAILED): one clean block.
+   1) .inv-chips is a tab2 segmented bar, not a filter-pill family: ui1 put
+      it in the pill shell list and killed the segment backgrounds (chosen
+      text unreadable, resting segments lost their white). The ui1 pill
+      declarations for this family are deleted above; here the bar returns
+      to the settled tab geometry (outer ends straight + rounded, internal
+      dividers slant -12deg, chosen navy/yellow, resting white/navy, dark
+      by token), overriding the hier1 loose-pill detour for this row only.
+   2) Boss action buttons (.bxref/.bxbtn/.bxpn) still skewed the whole
+      button, label included: they join the ::before shell family.
+   3) Floating gacha/pyro tags, .nw-go and phone #ubossBtn join the shell
+      family with primary/secondary colours (no yellow pill/CTA left). */
+#invest .inv-chips{display:flex;flex-wrap:nowrap;align-items:stretch;
+ gap:0!important;width:100%;min-width:0;max-width:100%;padding:0!important;
+ border:0!important;border-radius:10px!important;background:transparent!important;
+ --sl:8.5px;transform:none!important;overflow:hidden!important;
+ overflow:clip!important;clip-path:inset(0 round 10px)!important;
+ filter:drop-shadow(0 2px 5px rgba(30,52,86,.16));
+ outline:1px solid var(--card-bd);outline-offset:-1px}
+#invest .inv-chips>button{position:relative;flex:1 1 0;min-width:0;width:auto;
+ height:40px;min-height:40px!important;margin-left:0!important;
+ padding:0 8px!important;border:0!important;border-radius:0!important;
+ background:#fff!important;color:var(--ink)!important;box-shadow:none!important;
+ transform:none!important;cursor:pointer;font:inherit;
+ font-size:0.84375rem!important;font-weight:800!important;
+ font-style:normal!important;line-height:1.15;display:inline-flex;
+ align-items:center;justify-content:center;
+ transition:background .18s ease,color .18s ease!important}
+#invest .inv-chips>button+button{margin-left:calc(-1*var(--sl))!important;
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
+#invest .inv-chips>button:first-of-type{margin-left:0!important;
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;
+ padding-right:calc(8px + var(--sl)/2)!important}
+#invest .inv-chips>button:last-of-type{
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
+ padding-left:calc(8px + var(--sl)/2)!important}
+#invest .inv-chips>button+button::before{content:""!important;
+ position:absolute;left:0;top:0;width:var(--sl);height:100%;
+ pointer-events:none;background:rgba(30,52,86,.16);
+ clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important}
+#invest .inv-chips>button .tlab{display:inline-flex;align-items:center;
+ justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
+ transform:none;text-align:center;color:inherit}
+#invest .inv-chips>button.on{background:var(--tab-on-bg)!important;
+ color:var(--tab-on-ink)!important}
+#invest .inv-chips>button:focus-visible{outline:2px solid var(--focus);
+ outline-offset:-3px;z-index:2}
+#invest .inv-chips>button:active{transform:scale(.97)!important}
+html[data-theme=dark] #invest .inv-chips{
+ filter:drop-shadow(0 2px 7px rgba(0,0,0,.45))}
+html[data-theme=dark] #invest .inv-chips>button{background:#23263f!important;
+ color:var(--ink)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08)!important}
+html[data-theme=dark] #invest .inv-chips>button+button::before{
+ background:rgba(255,255,255,.16)}
+html[data-theme=dark] #invest .inv-chips>button.on{
+ background:var(--tab-on-bg)!important;color:var(--tab-on-ink)!important;
+ box-shadow:inset 0 1px 0 rgba(30,43,62,.22),inset 0 -1px 0 rgba(30,43,62,.16)!important}
+@media (hover:hover) and (pointer:fine){
+ #invest .inv-chips>button:not(.on):hover{background:#eef4fb!important}
+ html[data-theme=dark] #invest .inv-chips>button:not(.on):hover{background:#2b2e4d!important}}
+@media (max-width:900px){
+ #invest .inv-chips{--sl:9.4px}
+ #invest .inv-chips>button{height:44px;min-height:44px!important;
+  padding:0 2px!important;font-size:min(0.84375rem,14px)!important}
+ #invest .inv-chips>button:first-of-type{
+  padding-right:calc(2px + var(--sl)/2)!important}
+ #invest .inv-chips>button:last-of-type{
+  padding-left:calc(2px + var(--sl)/2)!important}
+ #invest .inv-chips>button .tlab{white-space:normal}}
+@media (prefers-reduced-motion:reduce){
+ #invest .inv-chips>button{transition:none!important}}
+/* boss action buttons: slanted shell, upright label (secondary white/navy,
+   chosen navy/yellow where a state exists) */
+:is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button{
+ position:relative;isolation:isolate;background:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+ transform:none!important;color:var(--btn-ink)!important}
+:is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button::before{
+ content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--skw));
+ border-radius:6px;background:var(--act2-bg);border:1px solid var(--btn-bd);
+ box-shadow:0 2px 6px rgba(30,52,86,.14)}
+html[data-theme=dark] :is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button::before{
+ box-shadow:0 2px 6px rgba(0,0,0,.35)}
+:is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button.on{
+ color:var(--tab-on-ink)!important}
+:is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button.on::before{
+ background:var(--tab-on-bg)!important;border-color:transparent}
+:is(.filters.bxref,.filters.bxbtn,.filters.bxpn) button:active{
+ transform:scale(.96)!important}
+/* floating tags: parallelogram shell, primary sky (dark Plana purple),
+   upright navy text, no yellow pill and no tail */
+#s-banner .pyro-tag{isolation:isolate;background:transparent!important;
+ color:var(--act-ink)!important;border-radius:6px}
+#s-banner .pyro-tag::before{content:"";position:absolute;inset:0;z-index:-1;
+ transform:skewX(var(--skw));border-radius:6px;background:var(--act-bg);
+ border:1px solid rgba(21,48,77,.18);box-shadow:0 4px 12px rgba(20,45,80,.18)}
+#s-banner .pyro-tag::after{display:none!important}
+#s-banner .pyro-flo:focus-visible{border-radius:6px}
+/* newbie go link: primary sky shell via .go, label upright (the old
+   counter-skew span leaned the text the other way) */
+#s-new .nw-go{background:transparent!important;transform:none!important;
+ color:var(--act-ink)!important}
+#s-new .nw-go span{transform:none}
+/* phone boss switch: slanted shell, upright label, chosen colours kept */
+@media (max-width:900px){
+ #ubossBtn{position:relative;isolation:isolate;background:transparent;
+  transform:none;color:var(--tab-on-ink)}
+ #ubossBtn::before{content:"";position:absolute;inset:0;z-index:-1;
+  transform:skewX(var(--skw));border-radius:6px;background:var(--tab-on-bg);
+  box-shadow:0 2px 6px rgba(15,40,70,.22)}
+ #ubossBtn:active{transform:scale(.96)}}
