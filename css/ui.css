@@ -93,20 +93,20 @@ html[data-theme=dark] .sc .pbg{opacity:.26}
 .fcast img{width:44px;height:44px;padding:5px;object-fit:cover;object-position:50% 15%;border-radius:50%;border:2px solid var(--paper);box-shadow:0 2px 6px rgba(21,80,140,.15)}
 
 /* ===== PLANA DARK THEME ===== */
-html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--tab-on-bg:#f4f6ff;--tab-on-ink:#1e2b3e;--tab-on-accent:#1e2b3e;--muted:#9aa0c4;--line:#2c2f52;--sky:#8b7cf6;--sky-soft:#25224a;--cyan:#b6a8ff;--sky-ink:#b6a8ff;--ph:#8e94b8;--focus:#cfc8ff}
-html[data-theme=dark] body{background-image:linear-gradient(rgba(139,124,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,124,246,.06) 1px,transparent 1px)}
+html[data-theme=dark]{--bg:#0e0f1d;--paper:#181a2e;--ink:#e7e9fb;--tab-on-bg:#f4f6ff;--tab-on-ink:#1e2b3e;--tab-on-accent:#1e2b3e;--muted:#9aa0c4;--line:#2c2f52;--sky:#56ccf2;--sky-soft:#1e2c4d;--cyan:#77DEFF;--sky-ink:#9fe3ff;--ph:#8e94b8;--focus:#aee9ff}
+html[data-theme=dark] body{background-image:linear-gradient(rgba(119,222,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(119,222,255,.06) 1px,transparent 1px)}
 html[data-theme=dark] .lede,html[data-theme=dark] .lede strong{color:var(--ink)}
 html[data-theme=dark] :is(.sc,.chip,.nm,.lane,.pair,.armor,.lc,.bcard,.gbox,.step .dot){background:var(--paper);color:var(--ink)}
 html[data-theme=dark] :is(.lc .when,.bcard .bt,.gtop button){background:#22253f;color:var(--ink)}
 html[data-theme=dark] :is(.bs .why,.gnote,.mx li){color:#cfd3ef}
-html[data-theme=dark] :is(.bl,.gbox h5,.sc .bk,.chip .bk2){color:#b6a8ff}
+html[data-theme=dark] :is(.bl,.gbox h5,.sc .bk,.chip .bk2){color:#9fe3ff}
 html[data-theme=dark] .mx .must{background:#3a1d2a}
 html[data-theme=dark] .mx .warn{background:#3a2e17}
 html[data-theme=dark] .mx .tip{background:#1d2845}
 html[data-theme=dark] .mx .must b{background:linear-gradient(transparent 58%,#6b2a3c 58%)}
 html[data-theme=dark] .mx .warn b{background:linear-gradient(transparent 58%,#6b5220 58%)}
 html[data-theme=dark] .sk .sf{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.12)}
-html[data-theme=dark] .lc .cd,html[data-theme=dark] .bcard .bcd{color:#b6a8ff}
+html[data-theme=dark] .lc .cd,html[data-theme=dark] .bcard .bcd{color:#9fe3ff}
 html[data-theme=dark] .calc-row{background:#141629}
 
 /* ===== GAME UI: top bar, lobby tiles, screens with a student on the left ===== */
@@ -157,7 +157,7 @@ section.block{scroll-margin-top:calc(var(--tb) + 12px)}
 .tile .ttag:empty{display:none}
 .tile .ttag.pink{background:#ff6f9a;color:#fff}
 .tile .dot{position:absolute;top:9px;right:12px;width:11px;height:11px;border-radius:50%;background:#ff4d6a;border:2px solid #fff}
-#tPvp{background:linear-gradient(135deg,#25a07f,#0d4a3c)}#tUe{background:linear-gradient(135deg,#8a6be8,#3a2a7a)}#tBoss{background:linear-gradient(135deg,#e05a64,#5a1c2a)}
+#tPvp{background:linear-gradient(135deg,#25a07f,#0d4a3c)}#tUe{background:linear-gradient(135deg,#2ea8e0,#17365d)}#tBoss{background:linear-gradient(135deg,#e05a64,#5a1c2a)}
 .notice{margin-top:16px;background:#fff;padding:18px 22px;border-top:4px solid var(--sky)}
 .nhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ntag{background:var(--navy);color:#fff;font-size:var(--fs-xs);font-weight:800;padding:2px 12px;letter-spacing:.06em}
@@ -237,7 +237,7 @@ html[data-theme=dark] .scard .us .no{color:#fff}
 }
 @media (max-width:760px){.gm{padding:0}.gm .gbox{grid-template-columns:minmax(0,1fr);grid-template-rows:210px minmax(0,1fr);height:94vh}
   .gbox .gpor{height:330%;top:-8px;left:auto;right:-6%;transform:none}.gid{padding:30px 14px 10px}.gid h4{font-size:var(--fs-lg)}}
-html[data-theme=dark] body{background:#0e0f1d;background-image:repeating-linear-gradient(-60deg,rgba(139,124,246,.06) 0 2px,transparent 2px 22px)}
+html[data-theme=dark] body{background:#0e0f1d;background-image:repeating-linear-gradient(-60deg,rgba(119,222,255,.06) 0 2px,transparent 2px 22px)}
 html[data-theme=dark] :is(.topbar){background:rgba(24,26,46,.95)}
 html[data-theme=dark] :is(.res,.tb-ic){background:#22253f;border-color:var(--line);color:var(--ink)}
 html[data-theme=dark] :is(.tb-title,.notice h2,.sec-head h2,.scard>b,.gid h4,.cast .bubble){color:var(--ink)}
@@ -747,8 +747,8 @@ html.pop-open{overflow:hidden}
  .dock .bd{transform-origin:0 0;transition:transform .55s var(--spring),color .2s}
  html[data-theme=dark] .dock{background:rgba(24,26,46,.6);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
  html[data-theme=dark] .dock a{color:#dfe6ff}
- html[data-theme=dark] .dock a.on{background:rgba(139,124,246,.22);color:#c9c0ff}
- html[data-theme=dark] .dock a.on::after{background:#c9c0ff}
+ html[data-theme=dark] .dock a.on{background:rgba(119,222,255,.22);color:#bdefff}
+ html[data-theme=dark] .dock a.on::after{background:#77DEFF}
  html[data-theme=dark] .dock .bd{box-shadow:0 0 0 2px rgba(24,26,46,.95)}
  body.hud-off .dock{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px)}
  /* the floating buttons sit above the Dock */
@@ -891,7 +891,7 @@ html[data-theme=dark] .sec-head h2{color:var(--ink)}
 .lc .when .cd,.bcard .bcd{display:block;margin-top:2px;font-size:clamp(1.5rem,3vw,1.875rem);font-weight:800;letter-spacing:-.01em;line-height:1.1;color:var(--sky);font-variant-numeric:tabular-nums}
 .lc .go{margin-top:auto;display:flex}
 .lprep{border-radius:var(--r-md)!important;padding:var(--s3)!important;gap:var(--s2)!important;background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.7)!important}
-html[data-theme=dark] .lc .when{background:linear-gradient(135deg,rgba(139,124,246,.16),rgba(139,124,246,.05));border-color:rgba(139,124,246,.25)}
+html[data-theme=dark] .lc .when{background:linear-gradient(135deg,rgba(119,222,255,.16),rgba(119,222,255,.05));border-color:rgba(119,222,255,.25)}
 html[data-theme=dark] .lprep{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important}
 
 /* lobby on a phone: an even 2-column grid like the iOS app library, TA/GA (the live one) twice as wide on top */
@@ -925,7 +925,7 @@ html[data-theme=dark] .tile.flat{background:linear-gradient(135deg,#2a2d52,#1b1d
 html[data-theme=dark] .tile.flat :is(b,small){color:var(--ink)!important}
 html[data-theme=dark] .tile.flat small{opacity:.8}
 html[data-theme=dark] :is(.lc .mode,.lm,.k){color:#b4b9dc}
-html[data-theme=dark] .lc .when .cd,html[data-theme=dark] .bcard .bcd{color:#b6a8ff}
+html[data-theme=dark] .lc .when .cd,html[data-theme=dark] .bcard .bcd{color:#9fe3ff}
 html[data-theme=dark] :is(.lsched .ls,.tk,.tk-ck,.pair,.lane,.calc-row){border-color:var(--line)}
 /* ===== game icons (Icons/badge/<key>.png, Blue Archive wiki "Game Icons") in place of emoji: sized to the text they sit in ===== */
 img.bai{display:inline-block;width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;margin:0 .1em;
@@ -1266,7 +1266,7 @@ html[data-theme=dark] .gtabs #gmx{background:rgba(255,255,255,.1)!important}
    Lemon yellow stays for the one main action ".go" (open / go there). Tabs that sit in a track (Tier list, student sheet) are
    34px inside a 3px track = 40px. Icon-only filters (role / position / ammo / armor) keep their bare game icon. */
 :root{--btn-bg:rgba(255,255,255,.72);--btn-bd:rgba(30,52,86,.16);--btn-ink:var(--navy);--btn-on:#0b6bcb} /* accent token: checkbox/slider/hover only, tabs choose navy/yellow (tab1/tab2) */
-html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#6b5ce6} /* Plana purple accent, same scope as light */
+html[data-theme=dark]{--btn-bg:rgba(255,255,255,.14);--btn-bd:rgba(255,255,255,.22);--btn-ink:#eef0ff;--btn-on:#1597f0} /* Plana purple accent, same scope as light */
 /* size + text */
 :is(.go,.rf,.bnav button,.filters button,.sfil .fb:not(.has-ic),.sfil .fclr,.uchips button){
  font:inherit;font-size:0.84375rem!important;font-weight:800!important;font-style:normal!important;line-height:1.1;min-height:40px;padding:0 16px!important;
@@ -1477,7 +1477,7 @@ html.booting body>:not(#boot){visibility:hidden!important}
 }
 /* banner student added automatically from data/live.js, not reviewed yet: neutral chip (same look as "Đã kết thúc") */
 .vd.new{background:#eef3f8;color:var(--muted)}
-html[data-theme="dark"] .vd.new{background:rgba(139,124,246,.16);color:inherit}
+html[data-theme="dark"] .vd.new{background:rgba(119,222,255,.16);color:inherit}
 /* ===== CONTRAST PASS (01/12): small text on the glass frames and banner cards reaches about 4.5:1 in both themes ===== */
 /* links inside frame notes: bold, underlined, a colour that reads on the glass */
 :is(.live .lnote,.sec-head p,.qhp) a{color:#0b5fa8!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -2097,7 +2097,7 @@ html[data-theme=dark] .bxpop .bxpf{background:rgba(255,255,255,.06)}
 .tos-slide-note{margin:8px 2px 0;font-size:var(--fs-xs);color:var(--muted);text-align:center}
 .tos-save{margin:12px 0 0;font-size:var(--fs-xs);color:var(--muted);text-align:center}
 html[data-theme=dark] .tos{background:rgba(6,8,20,.66)}
-html[data-theme=dark] .tos-hd{background:linear-gradient(180deg,rgba(139,124,246,.16),rgba(139,124,246,0))}
+html[data-theme=dark] .tos-hd{background:linear-gradient(180deg,rgba(119,222,255,.16),rgba(119,222,255,0))}
 html[data-theme=dark] .tos-body{background:rgba(14,16,34,.28)}
 html[data-theme=dark] .tos-foot{background:rgba(24,26,46,.52)}
 html[data-theme=dark] .tos-track{background:rgba(255,255,255,.06);box-shadow:inset 0 2px 8px rgba(0,0,0,.28)}
@@ -2299,7 +2299,7 @@ html[data-theme=dark] .gwep-ty{background:rgba(255,255,255,.1)}
 
 /* ===== pyro9: balance box in the Pyroxene popup; each banner row totals balance + cum ===== */
 #apop .pyrow{--sky-ink:#0b6bcb;--focus:#0b5ed7;--ph:#66758a}
-html[data-theme=dark] #apop .pyrow{--sky-ink:#b6a8ff;--focus:#cfc8ff;--ph:#8e94b8}
+html[data-theme=dark] #apop .pyrow{--sky-ink:#9fe3ff;--focus:#aee9ff;--ph:#8e94b8}
 #apop .pyrow .pcum{color:var(--sky-ink)}
 #apop .pyro-bal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s3);
  padding:10px var(--s3);border-radius:var(--r-md);background:var(--sky-soft)}
@@ -2534,7 +2534,7 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
  #bcard .bs{border-bottom:0;padding:7px 0;min-width:0;break-inside:avoid}
 }
 .bmore{align-self:flex-start;margin-top:2px;padding:2px 0;background:none;border:0;color:var(--sky-ink);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
-html[data-theme=dark] .bmore{color:#b6a8ff}
+html[data-theme=dark] .bmore{color:#9fe3ff}
 @media (min-width:901px){.bmore{display:none}}
 @media (max-width:900px){
  #bcard .why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2592,7 +2592,7 @@ html[data-theme=light] .pvinfo{background:rgba(30,43,62,.88);box-shadow:var(--sh
 .pvpills{display:flex;gap:10px}
 .pvpill{flex:1;background:linear-gradient(135deg,rgba(21,151,240,.10),rgba(0,174,239,.04));
  border:1px solid rgba(21,151,240,.18);border-radius:var(--r-md);padding:9px 13px}
-html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(139,124,246,.16),rgba(139,124,246,.05));border-color:rgba(139,124,246,.25)}
+html[data-theme=dark] .pvpill{background:linear-gradient(135deg,rgba(119,222,255,.16),rgba(119,222,255,.05));border-color:rgba(119,222,255,.25)}
 .pvk{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky-ink)}
 .pvv{font-size:var(--fs-lg);font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pvv span{font-size:var(--fs-sm);font-weight:600;color:var(--muted-on-glass)}
@@ -2887,7 +2887,7 @@ html[data-theme=dark] #setPop .setic.info{background:rgba(255,255,255,.14);borde
  font-size:var(--fs-sm);line-height:1.55;color:var(--ink)}
 html[data-theme=dark] #setPop .setnow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 #setPop .setnow b{color:#0b6bcb}
-html[data-theme=dark] #setPop .setnow b{color:#b6a8ff}
+html[data-theme=dark] #setPop .setnow b{color:#9fe3ff}
 #setPop .setlegal{font-size:var(--fs-sm);line-height:1.6;color:var(--ink)}
 #setPop .setlegal h5{margin:18px 0 6px;font-size:var(--fs-md);color:var(--sky-ink)}
 #setPop .setlegal h5:first-child{margin-top:4px}
@@ -2953,8 +2953,8 @@ html[data-theme=dark] #s-new .nw-gnote{border-top-color:rgba(255,255,255,.18)}
 /* new15 rendered-check fixes: long strip names must not break mid-word; group label stays readable
    in dark theme (the --sky-ink token is not declared in code yet, so the light fallback leaked);
    on phones the checkbox moves to the card corner so the detail text gets the full card width. */
-html[data-theme=dark] #s-new .nw-glab{color:#b6a8ff}
-html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline-color:#cfc8ff}
+html[data-theme=dark] #s-new .nw-glab{color:#9fe3ff}
+html[data-theme=dark] #s-new :is(.nw-mini,.nw-av,.nw-drop):focus-visible{outline-color:#aee9ff}
 @media(max-width:900px){
  #s-new .nw-step.has-drop{position:relative;padding:14px 12px;gap:8px}
  #s-new .nw-step.has-drop .nw-chk{position:absolute;top:8px;right:8px}
@@ -4023,7 +4023,7 @@ html[data-theme=dark] #momo .momo-search input::placeholder{color:var(--ph)}
 #momo .momo-row:hover{background:#fff0f5}
 #momo .momo-row.sel{background:#e3f2ff}
 html[data-theme=dark] #momo .momo-row:hover{background:#33203a}
-html[data-theme=dark] #momo .momo-row.sel{background:#25224a}
+html[data-theme=dark] #momo .momo-row.sel{background:#1e2c4d}
 #momo .momo-row>img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
 #momo .momo-row.dim>img{filter:grayscale(1);opacity:.45}
 #momo .momo-tx{flex:1;min-width:0}
@@ -4303,9 +4303,9 @@ html[data-theme=dark] :is(#fpop .apb,#ubpop .apb,#setPop .setwin,.welcard,#momo)
    rule with a plain navy x; info = white slanted tile, help = navy tile.
    Tab bars (tab1/tab2 geometry), lobby tiles, the student-sheet art header
    and the MomoTalk pink header keep their settled shapes. */
-:root{--act-bg:linear-gradient(180deg,#8fd8ff,#38b6f6);--act-ink:#15304d;
+:root{--act-bg:#77DEFF;--act-ink:#15304d;--yel-bg:#F5E94B;--yel-ink:#4b2116;--red-bg:#F14400;
  --act2-bg:rgba(255,255,255,.92);--dis-bg:#d9dee6;--dis-ink:#5f6d80;--sel-ylw:#ffd400}
-html[data-theme=dark]{--act-bg:linear-gradient(180deg,#b6a8ff,#8b7cf6);
+html[data-theme=dark]{--act-bg:#77DEFF;
  --act2-bg:rgba(255,255,255,.12);--dis-bg:rgba(255,255,255,.10);--dis-ink:#9aa0c4}
 /* --- slanted shell, upright content --- */
 :is(.go,.rf,.bnav button,.uchips button,#fopen,.sfil .fclr,
@@ -4340,7 +4340,7 @@ html[data-theme] :is(.rf,.bnav button:not(.go),.uchips button,#fopen,
  color:var(--btn-ink)!important}
 /* clear-filter keeps its settled red (destructive reset), shell only */
 html[data-theme] .sfil .fclr{color:#fff!important}
-html[data-theme] .sfil .fclr::before{background:#ff5a79!important;border-color:#d93d5c}
+html[data-theme] .sfil .fclr::before{background:var(--red-bg)!important;border-color:transparent}
 /* disabled: flat grey shell + grey text, no press, no fade of the label */
 html[data-theme] :is(.go,.rf,.bnav button,.uchips button,#fopen,
  .sfil .fclr,.sfil .fb,.fchip,.d1syncbtn,.inv-go,
@@ -4387,8 +4387,8 @@ html[data-theme] .fchip{color:#fff!important}
 html[data-theme] .fchip::before{background:var(--navy)!important;border-color:transparent}
 html[data-theme=dark] .fchip{color:var(--navy)!important}
 html[data-theme=dark] .fchip::before{background:#f4f6ff!important}
-html[data-theme] .fchip.clr{color:var(--ink)!important}
-html[data-theme] .fchip.clr::before{background:#ff7fa6!important;border-color:transparent}
+html[data-theme] .fchip.clr{color:#fff!important}
+html[data-theme] .fchip.clr::before{background:var(--red-bg)!important;border-color:transparent}
 /* --- checkbox family: slanted square, tick by glyph, state by fill+word --- */
 .tk-ck::before{inset:6px;border-radius:5px;transform:skewX(var(--skw))}
 .tk.done .tk-ck::before{background:var(--cy)}
@@ -4425,9 +4425,9 @@ html[data-theme=dark] :is(.ls .when,.lc .when,.bcard .when){color:#ffa94d}
 html[data-theme=dark] :is(.pbar,.apbar,.scn-bar,.momo-pbar){
  background:rgba(255,255,255,.18)}
 :is(.pbar,.apbar,.scn-bar,.momo-pbar) i{border-radius:0;
- background:linear-gradient(90deg,#38b6f6,#7fd4ff)}
+ background:#77DEFF}
 html[data-theme=dark] :is(.pbar,.apbar,.scn-bar,.momo-pbar) i{
- background:linear-gradient(90deg,#8b7cf6,#b6a8ff)}
+ background:#77DEFF}
 /* --- popup header: centred navy title, short yellow rule, plain navy x --- */
 .aph{border-bottom:0}
 .aph h4{position:relative;padding-bottom:9px;color:var(--ink)}
@@ -4825,3 +4825,116 @@ html[data-theme] .pair.pair-new{background:color-mix(in srgb,#2fbf8f 10%,#fbfdff
  border-left:4px solid #2fbf8f}
 html[data-theme=dark] .pair.pair-new{background:color-mix(in srgb,#2fbf8f 16%,var(--surf1))}
 html[data-theme=dark] .armor{background-color:var(--surf1)}
+
+/* ===== ui3 (31/12/2026, Sensei: flat three colours, outlined labels,
+   rounded slanted boss student icons). Buttons are flat colour, no
+   gradient/facet: blue #77DEFF primary (token --act-bg above, both
+   themes), yellow #F5E94B for complete/confirm, red #F14400 for
+   delete/danger. Secondary white/pale and disabled grey unchanged. */
+html[data-theme] :is(#tkAll,#rsave,button[id$="Apply"]){color:var(--yel-ink)!important}
+html[data-theme] :is(#tkAll,#rsave,button[id$="Apply"])::before{background:var(--yel-bg)!important}
+html[data-theme] #rreset{color:#fff!important}
+html[data-theme] #rreset::before{background:var(--red-bg)!important}
+/* outlined labels: white bold text with a navy outline round every
+   stroke, only where the label sits straight on a dark surface or
+   artwork with no light frame behind it (boss section heads in dark,
+   boss hero title, lobby tile labels, dock labels). Text inside a
+   light frame/card stays flat navy, no outline. The shadow stack is
+   the outline (text-stroke alone eats the fill); thickness scales
+   with the label size so small heads still show it. */
+html[data-theme=dark] #teams.bx .bxk{color:#fff;
+ text-shadow:1.5px 0 0 #16264a,-1.5px 0 0 #16264a,0 1.5px 0 #16264a,0 -1.5px 0 #16264a,
+ 1.5px 1.5px 0 #16264a,-1.5px 1.5px 0 #16264a,1.5px -1.5px 0 #16264a,-1.5px -1.5px 0 #16264a,
+ 0 3px 6px rgba(0,0,0,.35)}
+#teams.bx .bxht h3{color:#fff;
+ text-shadow:2px 0 0 #16264a,-2px 0 0 #16264a,0 2px 0 #16264a,0 -2px 0 #16264a,
+ 2px 2px 0 #16264a,-2px 2px 0 #16264a,2px -2px 0 #16264a,-2px -2px 0 #16264a,
+ 0 4px 8px rgba(0,0,0,.4)}
+#home .tile:not(.flat) .tlab{color:#fff;
+ text-shadow:2px 0 0 #16264a,-2px 0 0 #16264a,0 2px 0 #16264a,0 -2px 0 #16264a,
+ 2px 2px 0 #16264a,-2px 2px 0 #16264a,2px -2px 0 #16264a,-2px -2px 0 #16264a,
+ 0 4px 8px rgba(0,0,0,.4)}
+html[data-theme=dark] #dock a span{color:#fff;
+ text-shadow:1.5px 0 0 #16264a,-1.5px 0 0 #16264a,0 1.5px 0 #16264a,0 -1.5px 0 #16264a,
+ 1.5px 1.5px 0 #16264a,-1.5px 1.5px 0 #16264a,1.5px -1.5px 0 #16264a,-1.5px -1.5px 0 #16264a,
+ 0 3px 6px rgba(0,0,0,.35)}
+/* boss student icons: rounded slanted slot like the game, not the sharp
+   clip-path parallelogram. The wrapper is the slanted rounded window;
+   the art counter-skews inside it so the face stays upright. The order
+   badge and tooltip live outside the wrapper, never clipped. */
+#teams.bx .bxa .bxavw{display:block;width:44px;height:44px;overflow:hidden;
+ border-radius:9px;transform:skewX(var(--skw));background:var(--sky-soft);
+ box-shadow:var(--sh-btn)}
+#teams.bx .bxa .bxavw .bxav{display:block;width:100%;height:100%;object-fit:cover;
+ border-radius:0;clip-path:none!important;box-shadow:none;
+ transform:skewX(calc(var(--skw)*-1)) scale(1.22)}
+#teams.bx .bxa.no .bxavw{outline:2px dashed var(--muted);outline-offset:1px}
+#teams.bx .bxa.no::after{display:none}
+/* same slot family in avatar-only lists (TA/GA suggested team, FRR):
+   .avw is display:contents everywhere else, a slanted rounded window
+   only inside .avo; corner badges stay outside it. */
+.avw{display:contents}
+.avo .chip .avw{display:block;width:44px;height:44px;overflow:hidden;
+ border-radius:9px;transform:skewX(var(--skw));background:var(--sky-soft);
+ box-shadow:var(--sh-btn)}
+.avo .chip .avw :is(img,.noav){display:block;width:100%!important;height:100%!important;
+ object-fit:cover;border-radius:0;clip-path:none!important;box-shadow:none;
+ transform:skewX(calc(var(--skw)*-1)) scale(1.22)}
+.avo .chip.no .avw{outline:2px dashed var(--muted);outline-offset:1px}
+.avo .chip.no :is(img,.noav){outline:none}
+
+/* EX opening cards (ui3): five slots, rounded slanted shell, thick
+   yellow frame + ammo-colour strip at the foot; EMPTY slots keep the
+   same shape and size. Only this family gets the yellow frame/strip. */
+#teams.bx .bxop{flex-wrap:nowrap;gap:8px}
+#teams.bx .bxex{position:relative;flex:1 1 0;min-width:0;max-width:78px;
+ aspect-ratio:1/.9;cursor:pointer}
+#teams.bx .bxex .bxexw{position:absolute;inset:0;display:block;overflow:hidden;
+ border-radius:10px;transform:skewX(var(--skw));background:var(--sky-soft);
+ border:3px solid #ffd400;box-shadow:var(--sh-btn)}
+#teams.bx .bxex .bxexw::after{content:"";position:absolute;left:-12%;right:-12%;
+ bottom:0;height:13%;background:var(--ammo);z-index:1}
+#teams.bx .bxex .bxav{display:block;width:100%;height:100%;object-fit:cover;
+ border-radius:0;clip-path:none!important;box-shadow:none;
+ transform:skewX(calc(var(--skw)*-1)) scale(1.24)}
+#teams.bx .bxex.no .bxav{filter:grayscale(1);opacity:.55}
+#teams.bx .bxex .bxo{position:absolute;top:-7px;left:-7px;z-index:2;background:#ffd400;color:var(--navy)}
+#teams.bx .bxex.empty{cursor:default}
+#teams.bx .bxex.empty .bxexw{background:#e9ebef;border-color:rgba(30,52,86,.14)}
+#teams.bx .bxex.empty .bxexw::after{display:none}
+html[data-theme=dark] #teams.bx .bxex.empty .bxexw{background:#262946;
+ border-color:rgba(255,255,255,.14)}
+#teams.bx .bxempty{position:absolute;inset:0;display:grid;place-items:center;
+ font-weight:800;font-style:italic;letter-spacing:.04em;color:#9aa3ad;
+ font-size:min(13px,3.4vw);white-space:nowrap;transform:skewX(calc(var(--skw)*-1))}
+
+/* ===== ui3b (31/12/2026, after ui3 filter + Sensei's catches) ===== */
+/* 1) EX order badge lifts clear of the yellow frame: a background gap
+   between badge and frame, never one continuous yellow line. The row
+   reserves the badge height so nothing shifts. */
+#teams.bx .bxop{padding-top:16px}
+#teams.bx .bxex .bxo{top:-20px;left:-4px;box-shadow:0 2px 5px rgba(30,52,86,.25)}
+/* 2) boss student icons: the skewed 44px shell sticks out ~5px a side,
+   so the slot is wider than the shell and the dashed not-owned ring is
+   a border on the shell itself — no corner clipped by the row. */
+#teams.bx .bxa{width:54px;display:grid;place-items:center}
+#teams.bx .bxa .bxavw{box-sizing:border-box}
+#teams.bx .bxa.no .bxavw{outline:none;border:2px dashed var(--muted)}
+.avo .chip .avw{box-sizing:border-box}
+.avo .chip.no .avw{outline:none;border:2px dashed var(--muted)}
+/* 3+4) info tiles smaller, even shell, glyph centred, glued to the
+   title they explain; the 44px tap target is transparent padding. */
+.tb-help{position:relative;width:24px;height:24px;margin-left:-4px;border-radius:7px!important}
+.tb-help::after{content:"";position:absolute;inset:-10px}
+.tb-help img{width:13px;height:13px}
+.topbar .tb-title{flex:0 1 auto}
+#teams.bx .bxq{width:24px;height:24px;border-radius:7px!important}
+#teams.bx .bxq img{width:13px;height:13px}
+.qh>summary{width:24px;height:24px;border-radius:7px!important}
+.qh>summary img{width:13px;height:13px}
+.pvinfo{width:24px;height:24px;border-radius:7px!important}
+.pvinfo img{width:13px;height:13px}
+/* 5) dock labels: outlined white only on the dark glass; light dock
+   labels are flat navy, readable, no outline. */
+html[data-theme=light] #dock a span{color:var(--navy);text-shadow:none}
+html[data-theme=light] #dock a.on span{color:var(--navy);font-weight:800}

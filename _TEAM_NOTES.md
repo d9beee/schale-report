@@ -1,3 +1,73 @@
+## 31/12/2026 · ui3b (Muse): sửa sau lọc ui3 KHÔNG ĐẠT + lỗi Sensei bắt
+
+- Thay hẳn ui3, nền main `a038f78` + ui3, cache `d=20261231-ui3b`.
+  Chép đè `index.html`, `css/ui.css`, `js/app.js`, `_TEAM_NOTES.md`;
+  không file mới; bốn file chỉ đọc không sửa, không vào zip. Chưa push.
+- Badge số thẻ EX lùi lên trên viền vàng có khe nền rõ, hàng thẻ
+  dự trữ chiều cao badge, không còn đường vàng nối ngang đỉnh thẻ.
+- Icon học sinh Boss: ô chứa rộng hơn vỏ nghiêng, dashed chưa-có là
+  border trên chính vỏ, bốn góc bo trọn không bị cắt mép phải
+  (đội gợi ý/học sinh quan trọng/TA-GA cùng họ).
+- Ô i thu nhỏ 24px vỏ nghiêng bo đều, glyph 13px căn giữa, neo sát
+  chữ/tiêu đề nó giải thích (thanh trên, THẺ MỞ ĐẦU, họ qh/pvinfo),
+  vùng bấm 44px bằng vùng trong suốt quanh ô.
+- Nhãn dock theme sáng chữ navy phẳng không viền; viền text chỉ
+  nền tối/ảnh. Nhãn sảnh giữ viền cả hai theme vì nằm trên ảnh.
+- Họ tím Plana gỡ tại token gốc theme tối: `--sky` #8b7cf6 →
+  #56ccf2, `--sky-ink`/`--cyan`/`--focus` về họ xanh, `--sky-soft`
+  #25224a → #1e2c4d, `--btn-on` #6b5ce6 → #1597f0, tile #tUe hết
+  gradient tím (xanh/navy), dock đang chọn tối nền xanh nhạt
+  #77DEFF, các tint tím rgba(139,124,246) → rgba(119,222,255).
+  Giữ tím ngữ nghĩa: đạn/giáp tím, tag Recollection. Nút Xem cơ chế
+  xanh trơn #77DEFF giữ nguyên đã đạt.
+- Nghiệm thu Playwright desktop 1440 + Android 412 + WebKit thật
+  430, sáng/tối, ảnh `ui3b-crops/`; lint + check-rules đạt
+  (node_modules mượn). Chưa iPhone Safari thật, chưa trọn
+  `npm run check`.
+
+## 31/12/2026 · ui3 (Muse): ba màu trơn + viền text + icon Boss bo góc + thẻ EX 5 slot
+
+- Sensei chốt 00:36–00:39 31/12/2026: áp ba màu trơn, viền text
+  kiểu MomoTalk, icon học sinh mục Boss góc bo như game, thẻ EX mở
+  đầu 5 slot giống ảnh mẫu. Nền main `a038f78` (ui2c live), cache
+  `d=20261231-ui3` (ui.css + app.js, đuôi `v=` nối `-ui3`). Chép đè
+  `index.html`, `css/ui.css`, `js/app.js`, `_TEAM_NOTES.md`; không
+  file mới; bốn file chỉ đọc không sửa, không vào zip. Chưa push.
+- Ba màu trơn, bỏ gradient/facet trên nút hành động: xanh
+  `#77DEFF` chữ navy (hành động chính họ `.go`, token `--act-bg`
+  sửa tại gốc cả hai theme, tối không còn tím Plana trên nút),
+  vàng `#F5E94B` chữ nâu `#4b2116` (Hoàn thành tất cả, Lưu roster,
+  Áp dụng vào roster), đỏ `#F14400` chữ trắng (Xóa lọc chip/pill,
+  Bắt đầu lại roster). Nút phụ trắng/xanh xám, disabled xám
+  TẮT/EMPTY, màu ngữ nghĩa đạn/giáp/tier/verdict, brand Discord giữ.
+  Thanh tiến trình fill về xanh trơn `#77DEFF`.
+- Viền text: nhãn nằm thẳng trên nền tối/ảnh không frame sáng đỡ sau
+  thì chữ trắng đậm viền navy quanh nét (tiêu đề mục Boss
+  `.bxk` theme tối, tên boss trên ảnh hero, nhãn ô sảnh, nhãn dock);
+  viền bằng text-shadow stack 1.5–2px đủ dày thấy rõ ở cỡ thật, mỏng
+  theo cỡ chữ. Chữ trong frame/card sáng giữ navy phẳng không viền;
+  không áp cho đoạn văn dài.
+- Icon học sinh Boss bo góc như game: vỏ nghiêng bo 9px overflow
+  hidden, ảnh counter-skew scale 1.22 mặt không méo, thay clip-path
+  góc nhọn. Áp đội gợi ý/học sinh quan trọng (`.bxa .bxavw`, JS bọc
+  wrapper) và họ avatar-only TA/GA + FRR (`.avo .chip .avw`, ngoài
+  `.avo` là display:contents nên chip chữ thường không đổi). Badge
+  góc và tooltip ngoài wrapper, không bị cắt; dashed chưa có theo vỏ.
+- Thẻ EX mở đầu 5 slot: dữ liệu `op` hiện có 3–6 thẻ tùy boss;
+  hiển thị 5 slot đầu, boss ít hơn 5 pad slot EMPTY, không bịa học
+  sinh. Thẻ vỏ nghiêng bo 10px, viền vàng dày 3px, dải đáy là **màu
+  đạn của từng học sinh** (token TYPE đỏ/vàng/xanh/tím/xanh ngọc,
+  không phải tím cố định), badge số vàng 1–5 góc trên trái ngoài vỏ.
+  Slot trống xám nhạt, EMPTY xám nghiêng giữa, cùng hình/kích thước.
+  Hàng 5 thẻ flex đều, vừa 412/430 không tràn. Họ icon khác không
+  thêm viền vàng/dải đạn.
+- Nghiệm thu Playwright desktop 1440 + Android 412 + WebKit thật
+  430, sáng/tối: màu nút đo đúng rgb(119,222,255)/(245,233,75)/
+  (241,68,0), 5 slot EX (boss đầu 4 thẻ + 1 EMPTY, dải đạn
+  đỏ/tím/vàng/xanh khác nhau), tràn ngang 0, 0 page error; ảnh
+  ngoài zip `ui3-crops/`. Lint + check-rules đạt (node_modules mượn).
+  Chưa kiểm iPhone Safari thật, chưa trọn `npm run check`.
+
 ## 30/12/2026 · ui2c (Muse): sửa sau lọc độc lập KHÔNG ĐẠT ui2b, thay hẳn ui2/ui2b
 
 - Lọc độc lập ui2b không đạt vì 4 họ border sót trong popup khó mở,

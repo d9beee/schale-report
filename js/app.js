@@ -667,7 +667,7 @@ const DIFF=['','Dễ','Hơi dễ','Trung bình','Hơi khó','Khó','Rất khó',
 const OWN={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>OWN[x[0]]=x[1]));
 // student chip; data-stu = the exact name, so a click anywhere on it opens the right profile (reading the chip's text failed:
 // the UE badge right after the name, "KokonaUE2", broke the name match)
-const nm=n=>n in OWN?`<span class="chip" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}">${avImg(n,'av-s')}${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
+const nm=n=>n in OWN?`<span class="chip" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
 const MX={must:'Bắt buộc',warn:'Cẩn thận',tip:'Mẹo'};
 // "Cách xử lý" + checklist: the sentence stays plain text with NO name links (.nostu, skipped by wrapStu), and the students it names
 // follow as ONE row of the normal chips (avatar, role, ammo, armor, UE) below it. Longest names first so "Shun (Swimsuit)" wins over "Shun".
@@ -1177,7 +1177,13 @@ const bxAv=(n,lab,i)=>{const o=bxOwn(n),full=n+(lab?' · '+lab:'')+(o?'':' · ch
  /* tip1: the floating label is one short clause; the full role note stays in aria-label, and the old
     title= twin of data-tip is gone so hover never stacks two tooltips */
  const tip=bxQ(n+(lab?' · '+lab.split('. ')[0].replace(/\.$/,''):'')+(o?'':' · chưa có'));
- return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" role="button" tabindex="0" aria-label="${bxQ(full)}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}${avImg(n,'bxav')}</span>`;};
+ return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" role="button" tabindex="0" aria-label="${bxQ(full)}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}<span class="bxavw">${avImg(n,'bxav')}</span></span>`;};
+// EX opening cards: always 5 slots (Sensei 31/12); a boss with fewer
+// opening cards pads with EMPTY slots, never invented students. The
+// bottom strip is the student's ammo colour (TYPE token), not fixed.
+const bxEx=(n,i)=>{if(!n)return `<span class="bxex empty" aria-label="Slot ${i+1} trống"><b class="bxo">${i+1}</b><span class="bxexw"><span class="bxempty">EMPTY</span></span></span>`;
+ const o=bxOwn(n),st=STAT[n],ammo=st&&TYPE[st.a]?TYPE[st.a][2]:'var(--son)';
+ return `<span class="bxex${o?'':' no'}" data-stu="${n}" data-tip="${bxQ(n+(o?'':' · chưa có'))}" role="button" tabindex="0" aria-label="${bxQ(n)}" style="--ammo:${ammo}"><b class="bxo">${i+1}</b><span class="bxexw">${avImg(n,'bxav')}</span></span>`;};
 // armor / ammo pills = the same .lpill buttons as pills() (one click listener opens the matchup popup); pills() itself reads
 // bossAtk, which is not defined yet when the pages are built, so the markup is written here
 const bxPills=b=>{const k=keyOf(b);return b.a.map(a=>`<button type="button" class="lpill" data-pa="${a}" data-bk="${k}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1]}</span></button>`).join('')
@@ -1203,7 +1209,7 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
   <div class="bxm">${(b.stb||b.stbm)?`<div class="bxtop"><div class="bxstb">${b.stbm?bxStbM(b.stbm,b.stbh):bxStb(b.stb)}${b.st?`<p class="bxstf">${b.st}</p>`:''}</div><div class="bxcards">${cards}</div></div>`:cards}${bxLore(k)}</div>
   <div class="bxt">
    ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow bxteam">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
-   ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu"><img src="Icons/badge/rp-info.png" alt=""></button></div><div class="bxrow">${b.op.map((n,i)=>bxAv(n,ro(n),i)).join('')}</div>`:''}
+   ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu"><img src="Icons/badge/rp-info.png" alt=""></button></div><div class="bxrow bxop">${Array.from({length:5},(_,i)=>bxEx(b.op[i],i)).join('')}</div>`:''}
    ${keys.length?`<div class="bxk">${b.team?'Học sinh quan trọng khác':'Học sinh quan trọng'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
    ${b.s?`<p class="bxs">${b.s}</p>`:''}
    <div class="filters bxbtn">${b.teams?'<button type="button" data-bx="teams">Đội độ khó</button>':''}<button type="button" data-bx="flow">${b.teams?'Diễn biến':'Diễn biến trận'}</button>${miss?`<button type="button" data-bx="alt">${b.teams?'Gợi ý thay':`Thiếu ${miss} em · gợi ý thay`}</button>`:''}</div>
