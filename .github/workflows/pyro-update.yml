@@ -25,7 +25,7 @@ jobs:
         run: pip install openpyxl
 
       - name: Download the sheet export
-        run: curl -sL "https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ/export?format=xlsx" -o /tmp/pyro.xlsx
+        run: curl -fsSL "https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ/export?format=xlsx" -o /tmp/pyro.xlsx
 
       - name: Extract forecast data
         run: python3 scripts/extract_pyro.py /tmp/pyro.xlsx /tmp/pyro_new.js
