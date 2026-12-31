@@ -1310,6 +1310,12 @@ html[data-theme=dark] .rr{background:rgba(255,255,255,.05);border-color:rgba(255
  /* tap6: phone touch floor 44px for the dense roster rows (option A: desktop keeps its density);
     same patterns as tap1-tap5 — min-height floor, real box keeping the visible face */
  #s-roster .rbar button{min-height:44px}
+ /* pkgG4 (Sensei): count takes its own line so all roster buttons flow as
+    one cluster from Luu to Bat dau lai at the far end, none stranded up top */
+ .rbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rbar #rcnt{grid-column:1/-1;margin-right:0}
+ .rbar button{width:100%;min-width:0}
+ .rbar #rreset{grid-column:1/-1}
  .rr :is(select,input[type=number]){min-height:44px}
  .rr .rown{min-width:44px;min-height:44px;justify-content:center}
  .rr .rn .av-s{width:44px;height:44px;padding:11px;margin:0}
@@ -3698,7 +3704,10 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
  padding:4px 12px;border-radius:var(--r-md);background:var(--btn-bg);color:var(--ink);font-size:var(--fs-sm)}
 #teams.bx .bsel-cap b{font-size:var(--fs-md);font-weight:800}
 #teams.bx .bsel-cap .ar::before{width:20px;height:20px}
-.ubgrid button{display:flex;align-items:center;justify-content:center;gap:8px}
+/* pkgG7: fixed armor slot + left-aligned name so every boss row lines up */
+.ubgrid button{display:flex;align-items:center;gap:8px;text-align:left}
+.ubgrid .ubars{flex:0 0 68px;min-width:68px;display:flex;justify-content:center;gap:4px}
+.ubgrid .ubname{flex:1;min-width:0}
 .ubgrid button .ubar::before{width:20px;height:20px}
 @media (min-width:901px){
  /* caption line + gap come out of the page height so desktop boss stays one screen */
@@ -5173,3 +5182,8 @@ html[data-theme=dark] #s-task .tk-ok.wait{background:rgba(160,170,220,.16)}
  backdrop-filter:blur(14px);box-shadow:var(--sh-card);z-index:-1}
 #mbx .nw-arrow::after{content:none}
 #mbx [data-act="clog"].clog-new .clog-dot{display:block}
+
+/* ===== pkgG: usage boss/armor rows are segmented tabs (tab1/tab2), not
+   slanted-shell buttons — the .uchips ::before white shell painted over the
+   chosen segment's navy, leaving yellow text on white (audit 11). ===== */
+#tier #uboss>button::before,#tier #uarm>button::before{content:none}

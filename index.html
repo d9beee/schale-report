@@ -62,7 +62,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261230-ui2c&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261231-pkgF2">
+<link rel="stylesheet" href="css/ui.css?d=20270101-pkgG8">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -147,7 +147,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <div class="metric"><b id="m3">2.595</b><span>Eligma còn lại</span><small id="m3s">đủ cho 3 bước ở mục ②, dư khoảng 195</small></div>
         <div class="metric"><b>4/4</b><span>Loại giáp raid</span><small>có sẵn đội cho mỗi loại</small></div>
       </div>
-      <p class="meta-line">Tier theo Game8 JP (<span data-tier-date>30/11/2026</span>); JP đi trước Global khoảng nửa năm. Nguồn đầy đủ trong Cài đặt → Bản quyền & nguồn.</p>
+      <p class="meta-line">Tier JP (cập nhật <span data-tier-date>30/11/2026</span>); JP đi trước Global khoảng nửa năm.</p>
     </section>
     <!-- newcomer hint: replaces the owner's notice above when the visitor chose an empty roster (html.rempty, js RBASE) -->
     <section class="notice rhint">
@@ -191,7 +191,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
         <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
         <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
-          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, giờ server UTC+9 đã đổi sang giờ VN. Mùa đang mở là chính thức; mùa sắp tới boss/địa hình/giáp theo roadmap, ngày giờ là dự đoán và ghi nhãn Dự đoán ngay trên thẻ. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
+          <p class="qhp">Lịch Global: giờ server UTC+9 đã đổi sang giờ VN. Mùa đang mở là chính thức; mùa sắp tới boss/địa hình/giáp theo roadmap, ngày giờ là dự đoán và ghi nhãn Dự đoán ngay trên thẻ. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
         </details></div>
         <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
     </div>
@@ -211,7 +211,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
           <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
-          <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>. Mùa đang mở theo patch notes Global; mùa sau là dự đoán theo thứ tự bên JP, mùa ghi Ngày suy là ngày suy theo nhịp 4 tuần chưa có nguồn công bố — nhãn ghi ngay trên từng thẻ. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
+          <p>Lịch Global: mùa đang mở theo patch notes Global; mùa sau là dự đoán theo thứ tự bên JP, mùa ghi Ngày suy là ngày suy theo nhịp 4 tuần chưa có nguồn công bố — nhãn ghi ngay trên từng thẻ.</p></div>
         </details></div>
         <small id="fupd">Giờ Việt Nam (UTC+7)</small></div>
     </div>
@@ -232,7 +232,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div><div class="hrow"><h2>🎟️ Upcoming Global Banners</h2>
         <!-- source note behind a "?" next to the title, same as TA/GA -->
         <details class="qh"><summary aria-label="Nguồn lịch banner" title="Nguồn lịch"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
-          <p class="qhp">Lịch: <a href="https://ba.joexyz.online/global/banners" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đạn và giáp lấy từ <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki</a>; tier theo <a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a>. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
+          <p class="qhp">Lịch dự đoán theo lịch JP. Global đang chạy nhanh để đuổi kịp JP nên banner có thể bị gộp, rút ngắn hoặc bỏ qua. Đánh giá "nên quay" là mình xét theo roster của bạn.</p>
         </details></div>
         <small id="bupd">Banner kế tiếp: ai, đạn gì, giáp gì, có nên quay</small></div>
     </div>
@@ -360,7 +360,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="pane">
   <!-- III -->
   <section class="block" id="tier">
-    <div class="sec-head"><div class="sec-num">3</div><div><h2 id="tierH">Tier list roster của bạn</h2><p id="tierSub">216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng Game8 JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
+    <div class="sec-head"><div class="sec-num">3</div><div><h2 id="tierH">Tier list roster của bạn</h2><p id="tierSub">216 học sinh, kèm mốc UE hiện tại. Mọi tier lấy từ bảng JP cập nhật 30/11/2026 (JP đi trước Global khoảng nửa năm). Bấm vào một học sinh để xem "Vì sao mạnh" trong Thông tin cơ bản.</p></div></div>
 
     <div class="card" id="tchart">
       <h3>Phân bố tier × UE của roster</h3>
@@ -391,22 +391,22 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="tier-body"><p class="desc">Tier 1 JP. Nhóm dùng được ở gần như mọi nội dung endgame.</p><div class="cards" id="ssp"></div></div></div>
 
     <div class="tier"><div class="tier-badge tb-ss">SS<small>18 em</small></div>
-      <div class="tier-body"><p class="desc">Tier 2 JP. Chủ lực theo từng loại giáp hoặc buffer khó thay. Mari (Pop Idol) và Himari (Armed) mới bị Game8 hạ từ SS+ xuống đây.</p><div class="cards" id="ss"></div></div></div>
+      <div class="tier-body"><p class="desc">Tier 2 JP. Chủ lực theo từng loại giáp hoặc buffer khó thay. Mari (Pop Idol) và Himari (Armed) mới bị hạ từ SS+ xuống đây.</p><div class="cards" id="ss"></div></div></div>
 
     <div class="tier"><div class="tier-badge tb-s">S<small>32 em</small></div>
-      <div class="tier-body"><p class="desc">Tier 3 JP. Mạnh theo boss hoặc cơ chế cụ thể. Theo Game8: Yuuka (Track) cho Goz / Shiro &amp; Kuro, Kanoe cho Perorodzilla, Sena (Casual) cho Kurokage, Haruka (Dress) cho Drum Crab, Misaki (Swimsuit) cho Gregorius.</p><div class="chips" id="s"></div></div></div>
+      <div class="tier-body"><p class="desc">Tier 3 JP. Mạnh theo boss hoặc cơ chế cụ thể. Gợi ý JP: Yuuka (Track) cho Goz / Shiro &amp; Kuro, Kanoe cho Perorodzilla, Sena (Casual) cho Kurokage, Haruka (Dress) cho Drum Crab, Misaki (Swimsuit) cho Gregorius.</p><div class="chips" id="s"></div></div></div>
 
     <div class="tier"><div class="tier-badge tb-a">A<small>70 em</small></div>
       <div class="tier-body"><p class="desc">Tier 4 JP. Có công dụng rõ ở vài boss hoặc chế độ, nhưng thường có bản thay thế tốt hơn.</p><div class="chips" id="a"></div></div></div>
 
     <div class="tier"><div class="tier-badge tb-bc">B–C<small>81 em</small></div>
-      <div class="tier-body"><p class="desc">Không có trong bảng tổng của Game8 (từ A trở lên), nuôi theo sở thích. Ngoại lệ PvP: Game8 xếp Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
+      <div class="tier-body"><p class="desc">Không có trong bảng tổng JP (từ A trở lên), nuôi theo sở thích. Ngoại lệ PvP: Hiyori (Swimsuit), Renge (Swimsuit), Midori, Hoshino ở tier S cho PvP.</p><div class="chips" id="bc"></div></div></div>
     <div id="uview" hidden></div>
   </section>
 
   <!-- footer closes the Học sinh screen; credits + sources moved to Settings > Bản quyền & nguồn (set5) -->
 
-  <footer><div class="flogo"><img loading="lazy" decoding="async" src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img loading="lazy" decoding="async" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Cẩm nang Blue Archive tiếng Việt<br><small>Code và chữ tiếng Việt © 2026 d9beee. Logo, icon và hình học sinh © NEXON Games / Yostar · Blue Archive. Trang fan phi thương mại, ghi công đầy đủ trong Cài đặt → Bản quyền & nguồn.</small></footer>
+  <footer><div class="flogo"><img loading="lazy" decoding="async" src="Icons/brand/schale.png" alt="SCHALE" onerror="this.remove()"><img loading="lazy" decoding="async" src="Icons/brand/ba-logo.png" alt="Blue Archive" onerror="this.remove()"></div>Schale Tactical Report · Cẩm nang Blue Archive tiếng Việt<br><small>Code và chữ tiếng Việt © 2026 d9beee · Trang fan phi thương mại.</small></footer>
   </div>
 </div>
 
@@ -417,12 +417,13 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <section class="block" id="roster">
     <div class="sec-head"><div><h2>Roster của tôi</h2><p>Sửa học sinh đang có, số sao, mốc UE, level và cấp kỹ năng. Bấm Lưu là cả report tính lại theo roster này. Dữ liệu chỉ nằm trên trình duyệt này: muốn sang máy khác thì Xuất file rồi Nhập file ở máy kia.</p></div></div>
     <div class="tools">
-      <input id="rq" type="search" placeholder="Tìm học sinh… (Hina, Swimsuit)">
+      <input id="rq" type="search" placeholder="Tìm học sinh… (Hina Dress, Swimsuit)" aria-label="Tìm học sinh theo tên">
       <div class="filters" id="rfil"><button type="button" class="on" data-f="all"><span class="tlab">Tất cả</span></button><button type="button" data-f="no"><span class="tlab">Chưa có</span></button><button type="button" data-f="noue"><span class="tlab">Chưa UE</span></button><button type="button" data-f="ed"><span class="tlab">Đã sửa</span></button></div>
     </div>
     <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscanj7">Quét ảnh/video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
     <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu trên máy này và hỏi lại: đăng nhập Discord hay vào với tư cách khách. Roster đã đồng bộ trên tài khoản không bị xóa.</p>
+    <p class="note" id="rEmpty" hidden aria-live="polite"></p>
     <div class="rlist" id="rlist"></div>
   </section>
   </div>
@@ -446,7 +447,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <div class="qhp"><p><b>Màu thẻ:</b> Bắt buộc = làm sai là gần như thua · Cẩn thận = bẫy dễ dính · Mẹo = tăng điểm, tối ưu. Bấm một thẻ để xem chi tiết và cách xử lý; trong popup dùng ‹ › hoặc phím mũi tên để qua thẻ khác.</p>
           <p><b>Avatar sáng</b> = học sinh bạn có, <b>mờ viền nét đứt</b> = chưa có (mượn của bạn bè / club hoặc xem gợi ý thay thế). Số ở góc avatar = thứ tự thẻ mở đầu, số viền nét đứt là thẻ thứ 4–5.</p>
-          <p>Số liệu skill: Blue Archive Wiki (bản Total Assault). Giáp, đội mẫu và độ khó: Kamigame (10/11/2026) và Game8. Icon skill: SchaleDB và Blue Archive Wiki; vài icon được ghép theo thứ tự skill nên có thể lệch. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p></div>
+          <p>Vài icon skill được ghép theo thứ tự skill nên có thể lệch. Grand Assault mỗi mùa có 3 giáp khác nhau nhưng cơ chế giữ nguyên.</p></div>
         </details></div>
     </div>
     <div class="bsel-cap" id="bselCap" aria-live="polite"></div>
@@ -502,7 +503,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
           <li><b>Thứ tự ô trong đội hình = chỗ đứng khi vào trận.</b> Người đứng gần boss ăn các đòn nhắm "người gần nhất", ví dụ Binah dồn đòn lên 4 Striker gần nhất. Đặt tank vào ô đứng trước, DPS xa ra.</li>
           <li><b>Không cài gì thì 3 thẻ đầu tiên trên tay là ngẫu nhiên.</b> Vì vậy người chơi raid hay thoát ra vào lại tới khi được thẻ đúng.</li>
           <li><b>Cài thẻ mở đầu</b> trong màn chọn đội (raid, drill…; không áp dụng cho PvP và cốt truyện chính). JP từ 27/5/2026 cài được <b>5 thẻ</b> (Unrestricted Battle 9). Bản Global của bạn có thể vẫn là 3.</li>
-          <li>Theo Game8: cài A B C D E thì <b>A, B, C có sẵn trên tay</b>, dùng xong mới tới D rồi E. Họ cũng nhắc là thứ tự thẻ mở đầu <b>phụ thuộc vị trí xếp đội</b>. Đây là cách hiểu của họ, chưa phải thông báo chính thức.</li>
+          <li>Theo dữ liệu JP: cài A B C D E thì <b>A, B, C có sẵn trên tay</b>, dùng xong mới tới D rồi E. Thứ tự thẻ mở đầu <b>phụ thuộc vị trí xếp đội</b>. Đây là cách hiểu theo dữ liệu JP, chưa phải thông báo chính thức.</li>
           <li><b>Thẻ đã lên tay thì bấm thẻ nào trước cũng được</b>, miễn đủ cost.</li>
         </ul>
         <ul class="mx" style="margin:0">
@@ -511,7 +512,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
           <li class="tip"><span class="lab">Mẹo</span>Thử thứ tự thẻ và chỗ đứng ở <b>chế độ luyện tập (không tốn vé)</b> trước khi đánh thật. Nếu Global chỉ cài được 3 thẻ, bỏ qua thẻ thứ 4–5 (số viền nét đứt) trong gợi ý bên dưới.</li>
         </ul>
       </div>
-      <div class="note">Thứ tự "Thẻ mở đầu gợi ý" ở từng boss là mình suy ra theo quy tắc trên và vai trò của từng học sinh, <b>không phải timeline (TL) có sẵn</b>. Muốn leo hạng cao thì làm theo TL top của mùa đó. Nguồn: <a href="https://x.com/BlueArchive_kg2/status/2059154172373836095" target="_blank" rel="noopener">Game8 (X, 26/5/2026)</a>, <a href="https://game8.jp/blue-archive/642762" target="_blank" rel="noopener">Game8: cách xếp đội hình</a>.</div>
+      <div class="note">Thứ tự "Thẻ mở đầu gợi ý" ở từng boss là mình suy ra theo quy tắc trên và vai trò của từng học sinh, <b>không phải timeline (TL) có sẵn</b>. Muốn leo hạng cao thì làm theo TL top của mùa đó.</div>
     </div>
 
     </div><!-- /#bInfo · the boss list card that sat here was replaced by #bosses (06/12); the PvP and Map / Mission / Hard cards
@@ -546,7 +547,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div></div>
     <div class="jp" data-p="b" hidden><div class="jgrid" id="jfdType"></div></div>
     <div class="jp" data-p="d" hidden><div id="jfdRw"></div></div>
-    <p class="lnote">Nguồn: <a href="https://bluearchive.wiki/wiki/Joint_Firing_Drill" target="_blank" rel="noopener">Blue Archive Wiki · Joint Firing Drill</a> (luật, lịch Global, mốc thưởng), <a href="https://bluearchive.fandom.com/wiki/Joint_Firepower_Exercise" target="_blank" rel="noopener">Fandom · Joint Firepower Exercise</a> (mở khóa, cấp địch), bảng địa hình ở <a href="https://bluearchive.wiki/wiki/Characters" target="_blank" rel="noopener">Blue Archive Wiki · Characters</a> (đọc 24/11/2026).</p>
+    <p class="lnote">Luật, lịch Global, mốc thưởng, mở khóa và cấp địch theo dữ liệu JP (đọc 24/11/2026).</p>
   </section>
   </div>
 </div>
@@ -559,7 +560,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
   <div class="gr"><div class="gtabs" id="gtabs"><span class="seg"><button type="button" data-t="info" class="on" aria-pressed="true"><span class="tlab">Cơ bản</span></button><button type="button" data-t="skill" aria-pressed="false"><span class="tlab">Kỹ năng</span></button><button type="button" data-t="grow" aria-pressed="false"><span class="tlab">Nâng cấp</span></button><button type="button" data-t="meta" id="gtMeta" aria-pressed="false"><span class="tlab">Meta &amp; Raid</span></button></span><button id="gmx" type="button" aria-label="Đóng">✕</button></div>
   <div class="gpane"><div id="gmb"></div>
   <p class="gsrc"><b>Cách đọc:</b> nâng theo số thứ tự 1 → 2 → 3…, mỗi dòng ghi cấp cần đạt. Skill: EX tối đa Lv5, BS/ES/SS tối đa Lv10. Mức <b>Lv7</b> là điểm dừng trước khi cần sách bậc cao; <b>Lv10</b> cần Secret Note. Từ UE 2★, ES nâng thành <b>ES+</b>. Trang bị tính theo bậc T1–T10.<br>
-  Mức ưu tiên lấy từ <a href="https://game8.jp/blue-archive/669424" target="_blank" rel="noopener">Game8: スキルと装備強化優先度の早見表</a>; mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8. Tác dụng trang bị: <a href="https://bluearchive.wiki/wiki/Equipment" target="_blank" rel="noopener">Blue Archive Wiki</a>.</p>
+  Mức ưu tiên JP, mình quy đổi sang cấp như sau: Ưu tiên = Lv5 / Lv10 / T10, Nâng vừa = Lv4 / Lv7 / T9, Để sau = Lv3 / Lv4 / T8.</p>
   </div></div>
 </div></div>
 
@@ -597,7 +598,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       </section>
       <section class="tos-sec">
         <h3><span class="tos-n">4</span>Nguồn tham khảo</h3>
-        <p>Nội dung trên trang được tổng hợp và đối chiếu từ nhiều nguồn tham khảo khác nhau. Mục xem chi tiết từng nguồn sẽ được bổ sung sau.</p>
+        <p>Nội dung trên trang được tổng hợp và đối chiếu từ nhiều nguồn tham khảo khác nhau. Bản quyền và nguồn chi tiết xem trong Cài đặt → Bản quyền & nguồn.</p>
       </section>
       <section class="tos-sec">
         <h3><span class="tos-n">5</span>Điều khoản sử dụng</h3>
@@ -736,6 +737,11 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <li><a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>: lịch banner và lịch TA / GA bên Global (dự đoán); file thoại MomoCall phát trực tiếp từ CDN của Joe.</li>
         <li><a href="https://game8.jp/blue-archive/635287" target="_blank" rel="noopener">Game8 JP</a> (株式会社ゲームエイト): xếp hạng tier và bài boss. Trang chỉ ghi lại tier, đánh giá đầy đủ xem trên Game8.</li>
         <li><a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>: icon game (vai trò, vị trí, huy hiệu, Joint Firing Drill), luật chơi, skill boss.</li>
+        <li><a href="https://yuzutrends.app" target="_blank" rel="noopener">YuzuTrends</a>: mức sử dụng raid của top rank JP (dữ liệu Plana Stats), cập nhật hằng tuần cho màn Học sinh và popup học sinh.</li>
+        <li><a href="https://bluearchive.fandom.com" target="_blank" rel="noopener">Blue Archive Fandom</a>: thoại đăng nhập học sinh (Title Screen), lore boss và thông tin Joint Firing Drill.</li>
+        <li><a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a>: bảng dự báo Pyroxene theo tuần cho màn Banner Global.</li>
+        <li><a href="https://appmedia.jp/bluearchive/" target="_blank" rel="noopener">AppMedia</a>: đội mẫu, luật Joint Firing Drill và thứ tự nâng kỹ năng đối chiếu.</li>
+        <li><a href="https://bluearchive.wikiru.jp/" target="_blank" rel="noopener">Wikiru</a>: thông tin học sinh JP và mùa Tactical Challenge đối chiếu.</li>
         <li>Một số icon giao diện: bộ icon do cộng đồng người chơi chia sẻ.</li>
         <li>Font chữ: <a href="https://fonts.google.com/specimen/Nunito+Sans" target="_blank" rel="noopener">Nunito Sans</a>, giấy phép <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</li>
         <li>Quét học sinh bằng AI (beta): model và phương pháp quét của <a href="https://github.com/j7x69/" target="_blank" rel="noopener"><b>j7x6</b></a>, dùng với sự cho phép cho Schale Report, theo giấy phép <a href="LICENSE-AGPL-3.0.txt" target="_blank" rel="noopener">AGPL-3.0</a> (xem <a href="NOTICE-AI-SCANNER.md" target="_blank" rel="noopener">thông báo AI scanner</a>).</li>
@@ -791,7 +797,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script defer src="data/weapons.js?d=20261229-voice3&v=20261208-weap1-maint2-im2-voice3"></script>
 <script defer src="data/usage.js?d=20261223-maint1&v=20261215-use1"></script>
 <script defer src="data/pyro.js?v=20261229-pyro1"></script>
-<script defer src="js/app.js?d=20261231-pkgF2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5-pkgF-pkgF2"></script>
+<script defer src="js/app.js?d=20270101-pkgG8&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5-pkgF-pkgF2-pkgG-pkgG2-pkgG3-pkgG4-pkgG5-pkgG6-pkgG7-pkgG8"></script>
 <script defer src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script defer src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script defer src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>

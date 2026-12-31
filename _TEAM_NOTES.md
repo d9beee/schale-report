@@ -1,3 +1,72 @@
+## 01/01/2027 · pkgG8 (Muse): Gói G — Học sinh + Cài đặt + Hướng dẫn
+
+- Nền pkgF2 `770876c` live CI xanh, cache `d=20270101-pkgG8` (ui.css + app.js,
+  đuôi `v=` nối `-pkgG-pkgG2-pkgG3-pkgG4-pkgG5-pkgG6-pkgG7-pkgG8`). Sensei cho phép Maker làm trên repo pkgF2 00:18
+  01/01/2027, điều phối chọn phạm vi từ REPORT 11/17/18. Bốn file chỉ đọc
+  không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Tìm học sinh (11 lỗi 4):** helper `stuNorm/stuMatch` khai ngay sau `LS`
+  (trước `setScope()` chạy lúc nạp, tránh TDZ): bỏ dấu tiếng Việt, dấu
+  câu/ngoặc thành khoảng trắng, khớp từng từ — "Hina Dress" ra Hina (Dress),
+  "Shiroko Terror" ra Shiroko*Terror, "Hoshino Tank" ra dạng Tank. Áp cả
+  màn Học sinh (`applyFilter`, dòng báo rỗng `#stuEmpty` sẵn có) và Roster
+  (`show()`, thêm dòng báo `#rEmpty` khi 0 hàng).
+- **Chữ vàng nền trắng (11 lỗi 2):** `#uboss/#uarm` là tab đoạn nhưng mang
+  class `.uchips` nên vỏ nghiêng `::before` trắng phủ nền navy của ô đang
+  chọn. Tắt `::before` đúng hai hàng này ở cuối ui.css, không đụng họ vỏ
+  dùng chung, không `!important`.
+- **Sheet boss điện thoại (11 lỗi 3):** đĩa giáp + aria-label lấy từ
+  `USAGE.bs[].arms` (biến thể giáp GA thật cho chọn) thay giáp gốc
+  `BOSSES3`; KAITEN hết mất đĩa. "Giáp gốc" không có đĩa màu riêng: mượn
+  đĩa giáp gốc của boss khi khớp bản ghi, KAITEN chỉ ghi chữ trong aria.
+- **Cài đặt hai tab (17 lỗi 3):** nghe sự kiện `storage` khóa
+  `ba_settings`, chuẩn hóa rồi `applySet(false)` — tab còn lại đổi
+  theme/người trực ngay, hết ghi đè im lặng.
+- **Bản quyền (17 lỗi 4):** bổ sung Credits YuzuTrends (dữ liệu Plana
+  Stats), Blue Archive Fandom, Pyroxene Planner 3.0; mục vẫn cuối cùng.
+- **Hướng dẫn (18 lỗi 4):** `HELP` cập nhật Sảnh (Theo giờ/Thủ công, cụm
+  Góp ý/MomoCall/Changelog/Người mới), TA/GA + FRR bỏ "nút vàng/nút ?",
+  PvP bỏ Refresh, Kế hoạch Đầu tư đúng tên, Nhiệm vụ ô tích, Học sinh
+  Tất cả/Roster + hai chế độ + tìm không ngoặc, Roster đồng bộ Discord,
+  Cơ chế boss tab Tất cả/TA·GA/FRR + dải icon + ‹ ›, JFD ba thẻ.
+- **Web clean (Sensei bổ sung 00:22 01/01/2027):** gỡ mọi credit/tên nguồn
+  tham khảo hiển thị ngoài trang (nhãn tier/usage, chú thích lịch, popup
+  info, hồ sơ boss, PvP, Pyroxene, đánh giá banner, đội mẫu, footer) —
+  chỉ giữ thông số/ngày/điểm với nhãn trung tính "tier JP / dữ liệu JP /
+  Điểm JP x/10 / đội mẫu"; bản quyền + nguồn đầy đủ chỉ còn trong Cài đặt
+  → Bản quyền & nguồn. Giữ nguyên: dấu © d9beee, credit j7x6 + AGPL-3.0
+  trong popup quét AI (nghĩa vụ giấy phép, đã báo điều phối), lịch sử
+  Changelog và comment code (dấu vết nguồn cho nhóm). Điều khoản mục 4
+  trỏ vào Cài đặt nên tăng khóa `ba_terms_v1` → `ba_terms_v2`.
+- **Vòng sửa pkgG2 (Checker pkgG KHÔNG ĐẠT):** Roster tìm "Hoshino Tank"
+  ra 0 hàng vì hàng Roster chỉ mang tên gốc, dạng Tank/Dealer chỉ có ở thẻ
+  Học sinh; `stuMatch` nay cộng tên dạng của `FORM` khi khớp tên gốc, cả
+  hai màn dùng chung. Kèm guide Nhiệm vụ "kế hoạch UE" → "Kế hoạch Đầu tư",
+  "Nút vàng" → "Nút Hoàn thành tất cả". Cache tăng pkgG2, zip thay pkgG —
+  không chép pkgG.
+- **Vòng sửa pkgG3 (Checker thứ hai pkgG):** Bản quyền bổ sung AppMedia +
+  Wikiru (nguồn đã gỡ khỏi mặt trang khi clean mà credits thiếu); viết lại
+  câu clean cụt/trùng nhãn Ikumi/Mami/Azusa ("hai bảng JP chấm…"), index
+  thẻ mở đầu hết mất chủ ngữ, đội Drum "bảng đội mẫu gốc". Cache pkgG3
+  thay pkgG2 — không chép pkgG/pkgG2.
+- **Vòng sửa pkgG4 (Sensei):** điện thoại dòng đếm Roster chiếm trọn một
+  hàng, 7 nút chảy thành một cụm từ Lưu tới Bắt đầu lại ngoài cùng, hết
+  cảnh Lưu/Xuất file tách lên hàng trên. Cache pkgG4 thay pkgG3.
+- **Vòng sửa pkgG5 (Sensei chê pkgG4 xấu không đều):** nút Roster điện
+  thoại thành lưới 3 cột bằng nhau, Bắt đầu lại trọn hàng cuối. Cache
+  pkgG5 thay pkgG4.
+- **Vòng sửa pkgG6 (Checker vòng 2 bản đóng băng pkgG2):** câu JFD meta
+  "đối chiếu và JP tháng 09/2026" viết lại "đối chiếu dữ liệu JP tháng
+  09/2026"; credits AppMedia/Wikiru + WHY Ikumi đã có từ pkgG3. Cache
+  pkgG6 thay pkgG5.
+- **Vòng sửa pkgG7 (Sensei):** sheet chọn boss mọi boss đều có đĩa giáp
+  (TA lấy giáp gốc), khe icon cố định 68px, tên căn trái thẳng hàng.
+  Cache pkgG7 thay pkgG6.
+- **Vòng sửa pkgG8 (Checker vòng 3):** cột lưới nút Roster dùng
+  `repeat(3,minmax(0,1fr))` để cột đều thật, hết bị "Quét ảnh/video" ép
+  cột 1. Cache pkgG8 thay pkgG7.
+- Ngoài phạm vi: WHY/Stats research và các lỗi còn lại của REPORT 11/17/18.
+  Chưa iPhone Safari thật, chưa trọn `npm run check`.
+
 ## 31/12/2026 · pkgF2 (Muse): sửa Checker pkgF KHÔNG ĐẠT — CSP thiếu 2 nguồn thật
 
 - Checker độc lập pkgF KHÔNG ĐẠT: `media-src` thiếu `data:` chặn clip câm prime
