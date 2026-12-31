@@ -1,3 +1,68 @@
+## 31/12/2026 · pkgE5 (Muse): Gói E — Nhiệm vụ + Người mới + Sảnh + focus Cài đặt
+
+- Nền origin/main `f885da2` (pkgD2 live), cache `d=20261231-pkgE5`
+  (ui.css + app.js, đuôi `v=` nối `-pkgE5`; zip pkgE…pkgE4 đã phát rồi
+  thay bằng pkgE5). Sensei chốt "cứ làm theo ý bạn",
+  điều phối chọn hướng dùng hằng ngày. Bốn file chỉ đọc không sửa, không
+  vào zip. Gỡ `README-pkgD2.md` khỏi gốc repo. Chưa push.
+- **Nhiệm vụ (10):** việc gắn cờ đang-cần-làm (hằng ngày/hằng tuần + mùa,
+  banner đang mở) tách khỏi việc chuẩn bị tương lai và bước UE dài hạn:
+  badge dock, tile sảnh, số thanh trên, đếm chính và thoại Ayumu chỉ đếm
+  việc đang cần làm, tab giữ đếm x/y từng loại không dấu đỏ. "Hoàn thành
+  tất cả" chỉ tích việc đang cần làm trong tab đang xem; id banner kèm
+  ngày mở để rerun nhắc lại. Thêm việc Final Restriction Release (tab
+  Raid, chip riêng), việc hằng tuần đặt lại thứ Hai, việc đánh JFD khi
+  mùa đang mở; lịch TA/GA/FRR/JFD/banner hết hạn hiện dòng báo cần cập
+  nhật thay tab 0/0 im lặng. Bước UE "chờ bước trước" khóa tích (trần
+  Eligma pkgA giữ nguyên), tab đang xem lưu `ba_tkcat` nên tích UE xong
+  tải lại vẫn ở đúng tab. Khung Nhiệm vụ cao đúng phần màn còn lại,
+  danh sách cuộn trong khung, chân + nút ở đáy khung thấy ngay trên dock
+  điện thoại (dải người trực màn này gọn 38dvh), hết trống nửa màn ở
+  tab ít việc. Vẽ lại mỗi 60 giây chỉ
+  khi danh sách đổi và trả focus về đúng ô tích; aria-label ô tích kèm
+  tên việc + aria-pressed, tab role/aria-selected, thanh tiến độ
+  progressbar.
+- **Người mới (02):** nút "Xem mức sử dụng" đặt chế độ Mức sử dụng raid
+  trước khi nhảy sang Học sinh. Bước vé Fest hết hạn 15/12/2026 thành
+  tham khảo: không ô tích, không tính tiến độ, không chặn ẩn icon, chữ
+  ghi rõ đợt vé sau có thể đổi học sinh. Desktop giai đoạn 1 hai thẻ bài
+  viết xếp cột trái + năm bước ngắn cột phải vừa một màn, giai đoạn 2/3
+  thẻ giãn đầy khung hết trống nửa dưới; nút đi tới cao 44px. Bấm nút đi
+  tới nhớ chỗ đọc, Back trình duyệt về đúng bước.
+- **Sảnh (01):** Sensei chốt 20:00 31/12/2026 không thêm gì ở Sảnh, cho
+  về như cũ — không thẻ số liệu roster, `#home .notice` ẩn như trước
+  Gói E. Thoại người
+  trực nhắc cả TA lẫn GA đang mở/sắp mở. Changelog chưa đọc không còn
+  ẩn cụm Góp ý/MomoCall/Người mới: cụm hiện ngay, chấm chưa đọc nằm trên
+  icon Changelog trong cụm. Mũi tên mở cụm hộp bấm thật 44x44 (vòng tròn
+  20px giữ nguyên tâm).
+- Ngoài phạm vi: seo4/headers, research WHY/Stats. Chưa iPhone Safari
+  thật, chưa trọn `npm run check`.
+
+- pkgE2 gộp lỗi Checker pkgD2 KHÔNG ĐẠT: focus #setBack race setTimeout
+  260ms trong sync() — focus đồng bộ trong showSetView() (list→#setX,
+  mục con→#setBack), sync() bỏ timer, #setBack transition:none (visibility
+  transition từng giữ nút ẩn thêm một nhịp sau khi đổi view). Tự lọc
+  timeline rAF 412/430 sáng/tối chuột/chạm/Enter: không mẫu BODY/hidden.
+
+- pkgE3 sửa 2 lỗi Checker Gói E: (1) chân Nhiệm vụ sticky đè tab/hàng việc
+  ở scrollY=0 — khung cao đúng phần màn còn lại, danh sách cuộn trong
+  khung, chân đứng cuối khung, ghi chú chân rút ngắn; (2) đổi Eligma không
+  cập nhật khóa UE vì chữ ký renderTasks thiếu lock/wait/mô tả — đã đưa
+  vào chữ ký kèm dòng lịch hết hạn. Tự lọc đúng trạng thái Checker
+  1440/412/430 sáng/tối + Eligma 2595→0→99999 không tải lại: đạt.
+
+- pkgE4 theo Sensei chốt 20:00 31/12/2026 "ở sảnh không thêm cái gì nữa
+  nha, cho về như cũ đi": gỡ thẻ số liệu roster ở Sảnh (HTML/CSS/JS về
+  trước Gói E, #home .notice ẩn như cũ). Giữ thoại nhắc GA, cụm góc không
+  bị changelog chưa đọc giấu, mũi tên 44×44; Nhiệm vụ/Người mới/focus giữ.
+
+- pkgE5 sửa lỗi Checker pkgE4: chân Nhiệm vụ điện thoại nằm dưới dock ở
+  scrollY=0 vì dải người trực 56dvh đẩy khung xuống y582 — màn Nhiệm vụ
+  dải gọn 38dvh, khung vừa phần trên dock, chân gọn một hàng; tự lọc
+  đường thật Sảnh→dock 412/430 sáng/tối chân/nút thấy + bấm trên dock
+  không cuộn trang, 0px đè, tab hàng 2 trúng.
+
 ## 31/12/2026 · pkgD2 (Muse): vòng sửa Checker Gói D — 4 lỗi chặn
 
 - Checker độc lập pkgD KHÔNG ĐẠT 4 lỗi, pkgD2 là zip cộng dồn thay pkgD

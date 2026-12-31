@@ -345,7 +345,7 @@ body.hud-off .totop{display:none}
 @media (min-width:901px){html body #home.screen.on{grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr)}}
 /* ===== LOBBY LAYOUT (confirmed on the 20×12 screen grid): the room fills the screen, every tile sits inside cells L2→S10
    = columns 12-19 (left 55%, width 40%) × rows 2-10 (top 1/12, height 9/12). Card sizes: see the 12-column grid in the LOBBY TILES block */
-#home .notice{display:none}
+#home .notice{display:none} /* Sensei 31/12/2026: lobby back to how it was, nothing added */
 /* the boss "Cách xử lý" box shares the class .sf with the student-sheet fact cells (a flex COLUMN): here it is normal flowing text,
    so bold parts stay inside the sentence; only the label sits on its own line */
 /* the row of students a boss note names (js stuRow): the normal chips, under the note */
@@ -2911,7 +2911,7 @@ html[data-theme=dark] #setPop .setnow b{color:#9fe3ff}
   padding-bottom:env(safe-area-inset-bottom)}
  #setPop .setside{display:none}
  #setPop .setmhd{padding-left:14px}
- #setPop #setBack{display:block;visibility:hidden} /* pkgC: slot reserved in list view, title x fixed */
+ #setPop #setBack{display:block;visibility:hidden;transition:none} /* pkgC slot reserved; pkgE2 no visibility transition - focus must land the same frame the view switches */
  #setPop:not([data-view="list"]) #setBack{visibility:visible}
  #setPop[data-view="list"] #setPaneList{display:block}
  #setPop[data-view="list"] #setPaneGeneral{display:none}
@@ -2954,7 +2954,7 @@ html[data-theme=dark] #setPop .setnow b{color:#9fe3ff}
 html[data-theme=dark] #s-new .nw-drop{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 html[data-theme=dark] #s-new .nw-grp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
 html[data-theme=dark] #s-new .nw-gnote{border-top-color:rgba(255,255,255,.18)}
-@media(max-width:900px){#s-new .nw-minia{width:40px;height:40px}}
+@media(max-width:900px){#s-new .nw-minia{width:36px;height:36px}}
 /* new15 fix from rendered check: a skewed card shifts sideways by height x tan(6deg), so the tall
    expandable steps 1-2 must not skew or their text column slants off the card on phones. */
 #s-new .nw-step.has-drop{transform:none}
@@ -5092,3 +5092,82 @@ html.lite[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg
 @media(max-width:760px){
  .sfacts{grid-template-columns:1fr .9fr 1.2fr 1.2fr .95fr}
 }
+
+/* ===== pkgE (31/12/2026): Nhiệm vụ + Người mới + Sảnh (audit 10/02/01).
+   One scoped block; canonical rules it supersedes are edited in place. */
+
+/* --- Nhiệm vụ: the frame is exactly the screen space left (pkgE3, Checker
+   pkgE: a sticky footer in a taller-than-viewport frame floated up over the
+   tab bar at scrollY=0). The list scrolls inside the frame; the footer sits
+   at the frame bottom and never overlaps tabs or rows. --- */
+#s-task #tasks{display:flex;flex-direction:column;height:calc(100dvh - var(--tb,56px) - 36px)}
+#s-task .tk-list{flex:1 1 auto;min-height:0;overflow:auto;align-content:start;padding-right:2px}
+#s-task .tk-foot{margin-top:14px;padding:10px 12px;
+ border-radius:var(--r-md);background:var(--paper);box-shadow:var(--sh-raised,var(--sh-card))}
+#s-task .tk-ok.wait{color:var(--muted-on-glass);background:rgba(120,140,165,.16)}
+html[data-theme=dark] #s-task .tk-ok.wait{background:rgba(160,170,220,.16)}
+#s-task .tk-stale{margin:0;padding:12px 14px;border-radius:var(--r-md);
+ background:rgba(255,216,74,.22);color:var(--ink);font-weight:700}
+@media(max-width:900px){
+ /* pkgE5 (Checker pkgE4): the phone cast band is 56dvh, so the frame started
+    at y582 and its footer sat under the dock at scrollY=0, unreachable by
+    swiping the inner list. Tasks is the daily screen: a compact 38dvh band
+    plus a frame sized to the space above the dock keeps tabs, list and the
+    footer/button visible and tappable without scrolling the page. */
+ #s-task .cast.talk{height:min(38dvh,380px)}
+ #s-task #tasks{height:calc(100dvh - var(--tb,56px) - min(38dvh,380px) - 112px - env(safe-area-inset-bottom))}
+ #s-task .tk-foot{flex-wrap:nowrap;padding:8px 10px;justify-content:flex-end}
+ #s-task .tk-foot .lnote{display:none} /* the note lives in HELP; phone space goes to the list */
+ #s-task .tk-all{flex:none}
+}
+
+/* --- Người mới: desktop stages fill the frame; stage 1 (7 steps) puts the
+   two article steps in the left column and the five short steps right, so it
+   fits one screen; stages 2-3 stretch their two rows --- */
+#s-new .nw-go{min-height:44px;line-height:44px}
+#s-new .nw-ref{flex:none;align-self:center;padding:5px 12px;border-radius:var(--r-pill);
+ background:rgba(120,140,165,.18);color:var(--muted-on-glass);font-size:var(--fs-xs);font-weight:800}
+#s-new .nw-step.nw-exp h3{color:var(--muted-on-glass)}
+@media(min-width:901px){
+ #s-new #newbie{display:flex;flex-direction:column}
+ #s-new .nw-tabs{margin:8px 0 12px}
+ #s-new .nw-steps{flex:1 0 auto;grid-auto-rows:1fr;align-content:stretch}
+ /* stage 1: the two article steps stack in the left column, the five short
+    steps list down the right — three equal rows could never fit their content */
+ #s-new .nw-steps.nw-n7{grid-template-columns:1.12fr 1fr;grid-template-rows:repeat(10,minmax(0,1fr));gap:10px}
+ #s-new .nw-n7>.nw-step:nth-child(1){grid-area:1/1/6/2}
+ #s-new .nw-n7>.nw-step:nth-child(2){grid-area:6/1/11/2}
+ #s-new .nw-n7>.nw-step:nth-child(3){grid-area:1/2/3/3}
+ #s-new .nw-n7>.nw-step:nth-child(4){grid-area:3/2/5/3}
+ #s-new .nw-n7>.nw-step:nth-child(5){grid-area:5/2/7/3}
+ #s-new .nw-n7>.nw-step:nth-child(6){grid-area:7/2/9/3}
+ #s-new .nw-n7>.nw-step:nth-child(7){grid-area:9/2/11/3}
+ #s-new .nw-n7>.nw-step:nth-child(n+3){padding:8px 14px}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) h3{margin:0 0 2px}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) p{line-height:1.4}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) .nw-bd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-content:center}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) h3{grid-column:1/-1}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) p{margin:0}
+ #s-new .nw-n7>.nw-step:nth-child(n+3) .nw-go{margin:0;align-self:center}
+ #s-new .nw-step{padding:14px 18px}
+ #s-new .nw-bd{display:flex;flex-direction:column}
+ #s-new .nw-bd .nw-go{margin-top:auto;margin-right:auto}
+ #s-new .nw-bd .nw-drop{margin-top:auto}
+ #s-new .nw-strip{flex-wrap:nowrap}
+ #s-new .nw-mini{flex:1 1 0;width:auto;min-width:0}
+ #s-new .nw-minia{width:40px;height:40px}
+ #s-new .nw-mini small{max-width:100%;overflow:hidden;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #s-new .nw-prog{margin-top:8px}
+}
+
+/* --- Sảnh corner cluster: real 44x44 hit box for the expand arrow (the
+   20px circle is drawn by ::before, centre unchanged open or closed);
+   unread-changelog dot on the cluster icon --- */
+#mbx .nw-arrow{left:73px;top:-2px;width:44px;height:44px;z-index:7;background:transparent;
+ backdrop-filter:none;box-shadow:none}
+#mbx .nw-arrow::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;
+ transform:translate(-50%,-50%);border-radius:50%;background:var(--lg-bg);
+ backdrop-filter:blur(14px);box-shadow:var(--sh-card);z-index:-1}
+#mbx .nw-arrow::after{content:none}
+#mbx [data-act="clog"].clog-new .clog-dot{display:block}

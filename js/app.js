@@ -1482,14 +1482,15 @@ const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElement
     if(a&&a!==document.body&&!el.contains(a))back.set(el,a);
     if(!el.contains(document.activeElement)){
      const pref=el.querySelector('.apx,#gmx,.clog-x,#setX,#fpopX,#ubpopX')||foc(el).find(e=>!e.classList.contains('grab'));
-     if(pref)setTimeout(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden'))pref.focus({preventScroll:true});},260);}}
+     if(pref){const a=document.activeElement;if(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden')pref.focus({preventScroll:true});}}}
    if(!open&&was.get(el)){const a=document.activeElement,t=back.get(el);back.delete(el);
     if(t&&t.isConnected&&(!a||a===document.body||el.contains(a)))
      requestAnimationFrame(()=>{if(!isOpen(el)&&t.getClientRects().length)t.focus({preventScroll:true});});}
-   if(open&&was.get(el)&&el.id==='setPop'){/* view switch may hide the focused
-     control a frame later (visibility transition) - recheck in rAF below */
+   if(open&&was.get(el)&&el.id==='setPop'){/* pkgE2: view switch hides the focused
+     control - showSetView already moved focus synchronously; this is the
+     same-frame safety net, no timer (pkgD2 race: focus sat on hidden/BODY) */
     const t=document.getElementById('setBack'),pref=el.dataset.view!=='list'&&t&&t.getClientRects().length?t:el.querySelector('#setX');
-    if(pref)setTimeout(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden'))pref.focus({preventScroll:true});},260);}
+    if(pref){const a=document.activeElement;if(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden')pref.focus({preventScroll:true});}}
    was.set(el,open);});};
  const mo=new MutationObserver(sync);
  roots.forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class','hidden','data-view']}));
@@ -4947,53 +4948,104 @@ const tkGet=()=>LS.get('ba_tasks',{})||{};
 const tkPut=m=>LS.set('ba_tasks',m);
 const vnDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
 const TKC={daily:'Hằng ngày',raid:'Raid',banner:'Banner',ue:'Kế hoạch UE',jfd:'Joint Firing Drill'};
+/* pkgE (audit 10): every task says whether it is due now (daily/weekly + a season or banner
+   already open) or future prep. Only due-now work feeds the badge/tile/topbar counts and
+   "Hoàn thành tất cả"; UE steps and prep stay long-term plan, counted on their own tabs. */
+const vnWeek=()=>{const d=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'})+'T12:00:00Z');
+ d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10);};
 function taskList(){const now=new Date(),out=[];
- out.push({id:'pvp-'+vnDay(),c:'daily',t:'Đánh hết 5 vé Tactical Challenge',s:'Trước 12:00 trưa, lúc phát thưởng hạng ngày.',h:'#pvp'});
+ out.push({id:'pvp-'+vnDay(),c:'daily',now:1,t:'Đánh hết 5 vé Tactical Challenge',s:'Trước 12:00 trưa, lúc phát thưởng hạng ngày.',h:'#pvp'});
  // the two daily modes Momoka (GSC Transportation Office) hands to Sensei in the game. No h: the site has no screen for them
  // (they used to point at #tasks = the screen already open, so "Đi tới" did nothing); the row then shows no button
- out.push({id:'bounty-'+vnDay(),c:'daily',t:'Truy nã tội phạm (Bounty): dùng hết vé',s:'Momoka giao. Đánh màn cao nhất đã mở, hoặc quét nhanh; nguồn đá nâng cấp vũ khí của học sinh.'});
- out.push({id:'comm-'+vnDay(),c:'daily',t:'Ủy thác đặc biệt (Commissions): dùng hết vé',s:'Momoka giao. Ưu tiên màn tín dụng hoặc màn báo cáo kinh nghiệm, tùy bạn đang thiếu thứ nào.'});
+ out.push({id:'bounty-'+vnDay(),c:'daily',now:1,t:'Truy nã tội phạm (Bounty): dùng hết vé',s:'Momoka giao. Đánh màn cao nhất đã mở, hoặc quét nhanh; nguồn đá nâng cấp vũ khí của học sinh.'});
+ out.push({id:'comm-'+vnDay(),c:'daily',now:1,t:'Ủy thác đặc biệt (Commissions): dùng hết vé',s:'Momoka giao. Ưu tiên màn tín dụng hoặc màn báo cáo kinh nghiệm, tùy bạn đang thiếu thứ nào.'});
+ out.push({id:'week-'+vnWeek(),c:'daily',lab:'Hằng tuần',now:1,t:'Làm nhiệm vụ tuần trong game',s:'Nhiệm vụ tuần đặt lại khi tuần mới bắt đầu (thứ Hai). Nhận thưởng các mốc tuần trước khi đặt lại.'});
  MODES.forEach(([md,,lab])=>{const b=pick(md,now);if(!b||now>b.E)return;const k=`${md}-${b.n}-${dshort(b.S)}`;
-  if(now<b.S)out.push({id:k+'-prep',c:'raid',t:`Chuẩn bị đội cho ${lab} ${b.n}`,s:`Mở ${dshort(b.S)}, sau ${days(b.S-now)} ngày. Đọc cơ chế boss và cài thẻ mở đầu trước.`,h:'#teams'});
-  else out.push({id:k+'-run',c:'raid',t:`Đánh ${lab} ${b.n}`,s:`Đang mở, còn ${days(b.E-now)} ngày.`,h:'#live'});});
- // Joint Firing Drill: only a "prep teams" task while no season is open (the player's choice: no task during the season, the
- // lobby reminds instead); the id carries the season's start date, so the tick belongs to that season only
- {const j=pick('JFD',now,JFD);if(now<j.S)out.push({id:'jfd-'+j.s.slice(0,10)+'-prep',c:'jfd',t:`Chuẩn bị 3 đội cho Joint Firing Drill · ${j.t} Exercise`,
-  s:`Mở ${dshort(j.S)}, sau ${days(j.S-now)} ngày${j.p?' (dự đoán theo lịch JP)':''}. Giáp ${AR[j.a][1].replace('Giáp ','')} → mang ${AR[j.a][3]}; địa hình ${JFDG[j.g].toLowerCase()}. 3 màn, mỗi màn một đội riêng.`,h:'#jfd'});}
+  if(now<b.S)out.push({id:k+'-prep',c:'raid',fut:1,t:`Chuẩn bị đội cho ${lab} ${b.n}`,s:`Mở ${dshort(b.S)}, sau ${days(b.S-now)} ngày. Đọc cơ chế boss và cài thẻ mở đầu trước.`,h:'#teams'});
+  else out.push({id:k+'-run',c:'raid',now:1,t:`Đánh ${lab} ${b.n}`,s:`Đang mở, còn ${days(b.E-now)} ngày.`,h:'#live'});});
+ // Final Restriction Release shares the Raid tab (its own chip label): a run task while the
+ // season is open, a prep task only when the next season is near (seasons run about a month)
+ {const f=pick('FRR',now,FRR);
+  if(f&&now>=f.S&&now<=f.E)out.push({id:`frr-${f.k}-${dshort(f.S)}-run`,c:'raid',lab:'Final Restriction Release',now:1,
+   t:`Đánh Final Restriction Release · ${f.n}`,s:`Đang mở, còn ${days(f.E-now)} ngày. Leo tầng cao nhất đánh được, tiến độ đặt lại khi mùa mới mở.`,h:'#frr'});
+  else if(f&&now<f.S&&f.S-now<=21*864e5)out.push({id:`frr-${f.k}-${dshort(f.S)}-prep`,c:'raid',lab:'Final Restriction Release',fut:1,
+   t:`Chuẩn bị đội cho Final Restriction Release · ${f.n}`,s:`Mở ${dshort(f.S)}, sau ${days(f.S-now)} ngày. Một đội 10 người, xem cơ chế và đội gợi ý trước.`,h:'#frr'});}
+ // Joint Firing Drill: a prep task before the season, a run task while it is open (audit 10:
+ // the tab used to sit empty 0/0 exactly while the season was running); the id carries the
+ // season's start date, so the tick belongs to that season only
+ {const j=pick('JFD',now,JFD);
+  if(j&&now<j.S)out.push({id:'jfd-'+j.s.slice(0,10)+'-prep',c:'jfd',fut:1,t:`Chuẩn bị 3 đội cho Joint Firing Drill · ${j.t} Exercise`,
+   s:`Mở ${dshort(j.S)}, sau ${days(j.S-now)} ngày${j.p?' (dự đoán theo lịch JP)':''}. Giáp ${AR[j.a][1].replace('Giáp ','')} → mang ${AR[j.a][3]}; địa hình ${JFDG[j.g].toLowerCase()}. 3 màn, mỗi màn một đội riêng.`,h:'#jfd'});
+  else if(j&&now<=j.E)out.push({id:'jfd-'+j.s.slice(0,10)+'-run',c:'jfd',now:1,t:`Đánh Joint Firing Drill · ${j.t} Exercise`,
+   s:`Đang mở, còn ${days(j.E-now)} ngày. Giáp ${AR[j.a][1].replace('Giáp ','')} → mang ${AR[j.a][3]}; địa hình ${JFDG[j.g].toLowerCase()}. 3 màn, mỗi màn một đội riêng.`,h:'#jfd'});}
  const nb=BAN.flatMap(x=>x.E>=now?x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go').map(s=>[s[0],x]):[])[0];
- if(nb)out.push({id:'ban-'+nb[0],c:'banner',t:`Để dành pyroxene cho ${nb[0]}`,
+ if(nb)out.push({id:'ban-'+nb[0]+'-'+dshort(nb[1].S),c:'banner',now:nb[1].S<=now?1:0,fut:nb[1].S>now?1:0,t:`Để dành pyroxene cho ${nb[0]}`,
   s:nb[1].S<=now?`Banner đang mở, tới ${dshort(nb[1].E)}.`:`Banner mở ${dshort(nb[1].S)}. Mốc chắc chắn có học sinh là 200 lượt (24.000 pyroxene).`,h:'#banners'});
- // UE steps come straight from the Eligma plan; ones already in the roster show as done and can't be unticked
- planFor(Math.max(0,+eliIn.value||0)).rows.forEach(r=>out.push({id:`ue-${r.n}-${r.t}`,c:'ue',t:`Nâng ${r.n} lên UE ${r.t}★`,ue:[r.n,r.t],lock:r.st==='done',h:'#calc',
-  s:r.st==='done'?'Đã có trong roster.':`${r.why} · tối đa ${fmt(r.cost)} Eligma${r.st==='short'?` · còn thiếu ${fmt(r.short)}`:r.st==='wait'?' · chờ bước trước':''}.`}));
+ // UE steps come straight from the Eligma plan; ones already in the roster show as done and can't be unticked.
+ // A "wait" step is locked too: ticking it would jump the queue the plan is built on (audit 10)
+ planFor(Math.max(0,+eliIn.value||0)).rows.forEach(r=>out.push({id:`ue-${r.n}-${r.t}`,c:'ue',t:`Nâng ${r.n} lên UE ${r.t}★`,ue:[r.n,r.t],lock:r.st==='done'||r.st==='wait',wait:r.st==='wait'?1:0,h:'#calc',
+  s:r.st==='done'?'Đã có trong roster.':`${r.why} · tối đa ${fmt(r.cost)} Eligma${r.st==='short'?` · còn thiếu ${fmt(r.short)}`:r.st==='wait'?' · chờ bước trước xong mới tích được':''}.`}));
  return out;}
-let tkCat='all';
+/* pkgE: a schedule whose last recorded season/banner already ended must say so instead of
+   leaving a silent 0/0 tab (audit 10) */
+const tkStale=()=>{const now=new Date(),out=[];
+ const endOf=L=>Math.max(...L.map(x=>new Date(x.e)));
+ if(endOf(SCHED)<now)out.push(['raid','Lịch TA/GA']);
+ if(endOf(FRR)<now)out.push(['raid','Lịch Final Restriction Release']);
+ if(endOf(JFD)<now)out.push(['jfd','Lịch Joint Firing Drill']);
+ if(!BAN.some(x=>x.E>=now))out.push(['banner','Lịch Banner Global']);
+ return out;};
+let tkCat=LS.get('ba_tkcat','all');if(!['all','daily','raid','banner','ue','jfd'].includes(tkCat))tkCat='all';
+let tkSig='';
 function renderTasks(){const list=document.getElementById('tkList');if(!list)return;
  // to-do first, done at the bottom (stable sort keeps each group in its own order); a done task shows "Xong" instead of "Đi tới"
- const L=taskList(),m=tkGet(),done=x=>x.lock||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat).sort((a,b)=>done(a)-done(b)),n=L.filter(done).length;
- list.innerHTML=v.length?v.map(x=>`<div class="tk${done(x)?' done':''}" data-id="${x.id}">
-  <button type="button" class="tk-ck" aria-label="${done(x)?'Bỏ đánh dấu':'Đánh dấu hoàn thành'}"${x.lock?' disabled':''}>✓</button>
-  <div class="tk-t"><span class="tk-c" data-c="${x.c}">${TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
-  :'<p class="lnote">Mục này không còn việc nào.</p>';
- // done / total on every tab (label kept in data-l the first time)
- document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent;
+ const L=taskList(),m=tkGet(),done=x=>(x.lock&&!x.wait)||!!m[x.id],v=L.filter(x=>tkCat==='all'||x.c===tkCat).sort((a,b)=>done(a)-done(b));
+ const due=L.filter(x=>x.now),dueDone=due.filter(done).length,dueLeft=due.length-dueDone;
+ /* pkgE: the once-a-minute redraw must not rebuild the list (and drop keyboard focus) when
+    nothing changed; when it does rebuild, focus returns to the same task's tick box */
+ const stale=tkStale().filter(([c])=>tkCat==='all'||c===tkCat);
+ /* pkgE3: lock/wait + description are part of the signature - changing Eligma
+    flips UE locks without touching ids/done, and the old signature kept the
+    stale locks on screen (Checker pkgE: ticking past a locked UE step) */
+ const sig=tkCat+'|'+v.map(x=>x.id+(done(x)?'=1':'')+(x.lock?'L':'')+(x.wait?'W':'')+':'+x.s).join(',')+'|'+dueDone+'/'+due.length+'|'+stale.map(([c])=>c).join(',');
+ if(sig!==tkSig){tkSig=sig;
+  const focId=document.activeElement&&document.activeElement.closest&&list.contains(document.activeElement)
+   ?document.activeElement.closest('.tk')?.dataset.id:null;
+  list.innerHTML=(v.length?v.map(x=>`<div class="tk${done(x)?' done':''}" data-id="${x.id}">
+   <button type="button" class="tk-ck" aria-pressed="${done(x)}" aria-label="${done(x)?'Bỏ đánh dấu':'Đánh dấu hoàn thành'}: ${x.t}"${x.lock?' disabled':''}>✓</button>
+   <div class="tk-t"><span class="tk-c" data-c="${x.c}">${x.lab||TKC[x.c]}</span><b>${x.t}</b><small>${x.s}</small></div>${x.wait?'<span class="tk-ok wait">Chờ bước trước</span>':done(x)?'<span class="tk-ok">Xong</span>':x.h?`<a class="tk-go go" href="${x.h}">Đi tới</a>`:''}</div>`).join('')
+   :stale.length?stale.map(([,lab])=>`<p class="lnote tk-stale">${lab} trong report đã hết hạn, cần cập nhật dữ liệu — chưa có việc mới để giao ở mục này.</p>`).join('')
+   :'<p class="lnote">Mục này không còn việc nào.</p>')
+   +(v.length&&stale.length?stale.map(([,lab])=>`<p class="lnote tk-stale">${lab} trong report đã hết hạn, cần cập nhật dữ liệu.</p>`).join(''):'');
+  if(focId){const nb=list.querySelector(`.tk[data-id="${CSS.escape(focId)}"] .tk-ck`);if(nb&&!nb.disabled)nb.focus({preventScroll:true});}}
+ // done / total on every tab (label kept in data-l the first time); the tab bar keeps counts, never a red dot
+ document.querySelectorAll('#tkTabs button').forEach(b=>{const a=L.filter(x=>b.dataset.c==='all'||x.c===b.dataset.c),dn=a.filter(done).length,left=a.length-dn;b.dataset.l??=b.textContent.trim();
   b.innerHTML=`<span class="tlab">${b.dataset.l} <small class="tkn">${dn}/${a.length}</small></span>`;
+  b.classList.toggle('on',b.dataset.c===tkCat);b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.c===tkCat);
   b.setAttribute('aria-label',`${b.dataset.l}: ${dn}/${a.length} việc đã xong${left?`, còn ${left} việc`:''}`);});
- document.getElementById('tkCnt').textContent=`${n}/${L.length}`;document.getElementById('tkBar').style.width=(L.length?n/L.length*100:0)+'%';
- document.getElementById('rTask').textContent=`${n}/${L.length}`;
- {const d=document.getElementById('dTask');if(d){d.textContent=n<L.length?L.length-n:'';d.title=`Còn ${L.length-n} việc`;}}
- const t=document.getElementById('tTask');t.querySelector('.ttag').textContent=n<L.length?`Còn ${L.length-n} việc`:'Xong hết';
- t.classList.toggle('alert',n<L.length);document.getElementById('tkAll').disabled=v.every(x=>done(x)||x.ue);}
-document.getElementById('tkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tkCat=b.dataset.c;
- document.querySelectorAll('#tkTabs button').forEach(x=>x.classList.toggle('on',x===b));renderTasks();});
+ document.getElementById('tkTabs').setAttribute('role','tablist');
+ const prog=document.querySelector('.tk-prog');prog.setAttribute('role','progressbar');
+ prog.setAttribute('aria-valuemin','0');prog.setAttribute('aria-valuemax',due.length);prog.setAttribute('aria-valuenow',dueDone);
+ prog.setAttribute('aria-label',`Việc đang cần làm: đã xong ${dueDone}/${due.length}`);
+ document.getElementById('tkCnt').textContent=`${dueDone}/${due.length}`;
+ document.getElementById('tkBar').style.width=(due.length?dueDone/due.length*100:0)+'%';
+ document.getElementById('rTask').textContent=`${dueDone}/${due.length}`;
+ {const d=document.getElementById('dTask');if(d){d.textContent=dueLeft||'';d.title=dueLeft?`Còn ${dueLeft} việc đang cần làm`:'Việc đang cần làm đã xong hết';}}
+ const t=document.getElementById('tTask');t.querySelector('.ttag').textContent=dueLeft?`Còn ${dueLeft} việc`:'Xong hết';
+ t.classList.toggle('alert',dueLeft>0);
+ document.getElementById('tkAll').disabled=!v.some(x=>x.now&&!x.ue&&!done(x));}
+document.getElementById('tkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tkCat=b.dataset.c;LS.set('ba_tkcat',tkCat);renderTasks();});
 document.getElementById('tkList').addEventListener('click',e=>{const b=e.target.closest('.tk-ck');if(!b||b.disabled)return;
  const id=b.closest('.tk').dataset.id,x=taskList().find(y=>y.id===id);if(!x)return;
  // a UE step is real roster data: ticking it records the new UE level and recomputes the whole report
  if(x.ue){ueChange(x.ue[0],x.ue[1],e.target.closest('.tk-ck'));return;}
  const m=tkGet(),on=!m[id];if(on)m[id]=1;else delete m[id];tkPut(m);renderTasks();window.tkSay&&tkSay(on?'done':'undo',x);});
-document.getElementById('tkAll').addEventListener('click',()=>{const m=tkGet(),v=taskList().filter(x=>(tkCat==='all'||x.c===tkCat)&&!x.ue&&!x.lock&&!m[x.id]);
+/* pkgE: Claim All ticks only work that is due now in the open tab — never future prep,
+   a banner that has not opened, or UE steps (audit 10) */
+document.getElementById('tkAll').addEventListener('click',()=>{const m=tkGet(),v=taskList().filter(x=>(tkCat==='all'||x.c===tkCat)&&x.now&&!x.ue&&!x.lock&&!m[x.id]);
  if(!v.length)return;v.forEach(x=>m[x.id]=1);tkPut(m);renderTasks();window.tkSay&&tkSay('all',v);});
-// once a minute, skipped while the tab is hidden (nothing to see, saves battery on phones)
+// once a minute, skipped while the tab is hidden (nothing to see, saves battery on phones);
+// renderTasks itself no-ops when the list signature is unchanged, so focus survives
 setInterval(()=>{if(!document.hidden)renderTasks();},60000);
 renderCalc();
 
@@ -5061,13 +5113,21 @@ function showSetView(v){
   const on=b.dataset.setview===v;b.classList.toggle('on',on);
   if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
  const body=document.getElementById('setBody');if(body)body.scrollTop=0;
+ // pkgE2: move focus synchronously with the view (list->#setX, detail->#setBack
+ // where that button shows); desktop detail keeps focus on the visible sidebar
+ // item. No timer: the old 260ms wait left focus on a hidden button or BODY.
+ if(!setPop.hidden){const back=document.getElementById('setBack'),
+  backShown=v!=='list'&&back&&back.getClientRects().length,
+  a=document.activeElement,
+  aBad=!a||a===document.body||!setPop.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden';
+  if(v==='list'||backShown||aBad)(backShown?back:document.getElementById('setX')).focus({preventScroll:true});}
  // mot1 thumb tracks measure 0 while their pane is hidden; re-place once visible
  requestAnimationFrame(()=>dispatchEvent(new Event('resize')));
 }
 setPop.querySelectorAll('[data-setview]').forEach(b=>b.addEventListener('click',()=>showSetView(b.dataset.setview)));
 document.getElementById('setBack').addEventListener('click',()=>showSetView('list'));
 const openSet=o=>{
- if(o){showSetView(matchMedia('(max-width:900px)').matches?'list':'general');setPop.hidden=false;setPop.classList.add('in');}
+ if(o){setPop.hidden=false;showSetView(matchMedia('(max-width:900px)').matches?'list':'general');setPop.classList.add('in');}
  else if(!setPop.hidden){setPop.hidden=true;setPop.classList.remove('in');setBtn.focus({preventScroll:true});}};
 setBtn.addEventListener('click',()=>openSet(setPop.hidden));
 document.getElementById('setX').addEventListener('click',()=>openSet(false));
@@ -5746,9 +5806,12 @@ const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
   <div class="dlg"><b>Shittim Chest</b><p></p><i>▼</i></div>`;
  const L=cast.querySelector('.l2d'),FX=cast.querySelector('.fx'),dlg=cast.querySelector('.dlg'),dp=dlg.querySelector('p'),img=()=>cast.querySelector('.spn')||cast.querySelector('.cpor'),Z=()=>{let z=null;try{z=P.live&&P.live();}catch(_){}return z||P.z;};
  // reminders taken from the report's live data, mixed into the normal lines
- function remind(){const now=new Date(),out=[],ta=pick('TA',now),pl=who==='Plana',me=pl?'Plana':who==='Arona'?'Arona':'em';
-  if(now>=ta.S&&now<=ta.E)out.push(pl?`Total Assault ${ta.n} còn ${days(ta.E-now)} ngày. Sensei đã đánh chưa? Cơ chế boss Plana đã ghi sẵn trong mục Cơ chế boss.`:`Total Assault ${ta.n} còn ${days(ta.E-now)} ngày nữa ạ. Sensei đã đánh chưa? Cơ chế boss ${me} ghi sẵn trong mục Cơ chế boss rồi đó.`);
-  else if(now<ta.S)out.push(pl?`Total Assault ${ta.n} mở sau ${days(ta.S-now)} ngày. Xin Sensei chuẩn bị đội hình từ bây giờ.`:`Total Assault ${ta.n} mở sau ${days(ta.S-now)} ngày. Chuẩn bị đội hình từ bây giờ nhé, Sensei.`);
+ function remind(){const now=new Date(),out=[],pl=who==='Plana',me=pl?'Plana':who==='Arona'?'Arona':'em';
+  /* pkgE (audit 01): remind about whichever of TA/GA is open or next — an open Grand
+     Assault used to get no line at all because only TA was picked */
+  MODES.forEach(([md,,lab])=>{const b=pick(md,now);if(!b||now>b.E)return;
+   if(now>=b.S)out.push(pl?`${lab} ${b.n} đang mở, còn ${days(b.E-now)} ngày. Sensei đã đánh chưa? Cơ chế boss Plana đã ghi sẵn trong mục Cơ chế boss.`:`${lab} ${b.n} đang mở, còn ${days(b.E-now)} ngày nữa ạ. Sensei đã đánh chưa? Cơ chế boss ${me} ghi sẵn trong mục Cơ chế boss rồi đó.`);
+   else out.push(pl?`${lab} ${b.n} mở sau ${days(b.S-now)} ngày. Xin Sensei chuẩn bị đội hình từ bây giờ.`:`${lab} ${b.n} mở sau ${days(b.S-now)} ngày. Chuẩn bị đội hình từ bây giờ nhé, Sensei.`);});
   // Joint Firing Drill: only while a season is open (before it opens, the "prep" task in Nhiệm vụ does the reminding)
   const jf=pick('JFD',now,JFD);
   if(now>=jf.S&&now<=jf.E)out.push(pl?`Joint Firing Drill ${jf.t} Exercise còn ${days(jf.E-now)} ngày, Sensei. Giáp ${AR[jf.a][1].replace('Giáp ','')} nên mang ${AR[jf.a][3]}; đội gợi ý Plana đã xếp sẵn trong ô Joint Firing Drill.`:`Joint Firing Drill ${jf.t} Exercise còn ${days(jf.E-now)} ngày, Sensei. Giáp ${AR[jf.a][1].replace('Giáp ','')} nên mang ${AR[jf.a][3]}; đội gợi ý ${me} xếp sẵn trong ô Joint Firing Drill rồi ạ.`);
@@ -6412,7 +6475,7 @@ stageTalk({sc:'.screen[data-cast="ue"]',cast:'ue',ch:'Aoi',lookA:false,
 // Ayumu (GSC, the game's Tasks screen guide): timid, reads out what's left on the to-do list
 const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',lookA:false,
  login:'S-Sensei, em là Iwabitsu Ayumu, Trưởng phòng Điều phối Hội Học sinh Liên bang ạ. Danh sách việc cần làm của Sensei, em xin phụ trách ạ.',
- status:()=>{const m=tkGet(),left=taskList().filter(x=>!x.lock&&!m[x.id]);
+ status:()=>{const m=tkGet(),left=taskList().filter(x=>x.now&&!x.lock&&!m[x.id]);
   return left.length?[`Sensei còn ${left.length} việc chưa xong ạ. Việc tiếp theo là: ${left[0].t}.`,...left.slice(1,3).map(x=>`À… còn việc này nữa ạ: ${x.t}. ${x.s}`)]
    :['Sensei xong hết việc rồi ạ! …Em cũng phải cố để làm việc giỏi như Sensei mới được ạ.'];},
  tips:['Việc hằng ngày sẽ tự đặt lại lúc 0:00, Sensei không cần bỏ tích bằng tay đâu ạ.',
@@ -6434,7 +6497,7 @@ const AY=stageTalk({sc:'.screen[data-cast="tasks"]',cast:'tasks',ch:'Ayumu',look
 let AYG=0,AYC=0;
 const AY_GET=['Giỏi quá… Sensei giải quyết cả việc này rồi ạ?','Đã xong rồi sao…?! Giỏi, giỏi quá…!','Giỏi, Sensei giỏi thật đấy ạ. Việc này mà xử lý dễ dàng thế này…','K-khoan đã ạ?! Đơn giản vậy sao?! Giỏi, giỏi quá ạ.'];
 const AY_DONE=['Hôm nay vậy là xong hết rồi ạ. Sensei vất vả rồi…!','Haa… các việc gấp đã tạm ổn rồi ạ. Vậy hẹn Sensei ngày mai…!'];
-window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().filter(y=>!y.lock&&!m[y.id]).length;
+window.tkSay=(kind,x)=>{if(!AY||!AY.on())return;const m=tkGet(),left=taskList().filter(y=>y.now&&!y.lock&&!m[y.id]).length;
  let line=kind==='undo'?`Dạ, em đã ghi nhận việc bỏ tích "${x.t}" rồi ạ.`:'';
  if(kind!=='undo'){if(kind==='all'||!left){const n=AYC%2+1;AYC++;AY.act(`Complete_0${n}`);AY.audio(`NP0013_Mission_Daycomplete_${n}.ogg`);
    line=AY_DONE[n-1]+(left?` Còn ${left} việc nữa ạ.`:'');}
@@ -6512,7 +6575,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
   's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Mùa đang mở là chính thức, mùa sau ghi Dự đoán/Ngày suy ngay trên thẻ.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
-  's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
+  's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng chỉ hoàn thành việc đang cần làm trong tab đang xem (hằng ngày, hằng tuần và mùa/banner đang mở), không tích việc chuẩn bị tương lai hay bước UE. Số trên thanh trên cùng, ô Nhiệm vụ ở sảnh và badge chỉ đếm việc đang cần làm; bước UE và việc chuẩn bị đếm riêng trên tab của chúng.'],
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Nguồn và ghi công đầy đủ của cả report nằm trong Cài đặt → Bản quyền & nguồn.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: đăng nhập Discord hay vào với tư cách khách.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
@@ -6801,7 +6864,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   box.animate([{backgroundColor:CLR},{backgroundColor:DIM}],{duration:300});
   tm=setTimeout(()=>{box.classList.remove('intro');X.focus();},1500);};
  const close=()=>{if(!box.classList.contains('on')||busy)return;busy=true;clearTimeout(tm);
-  const end=()=>{box.classList.remove('on','intro');busy=false;const anchor=window.__clogAnchor,fromCluster=!!anchor;window.__clogAnchor=null;if(fromCluster){try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(anchor.getClientRects&&anchor.getClientRects().length)anchor.focus({preventScroll:true});return;}try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
+  const end=()=>{box.classList.remove('on','intro');busy=false;const anchor=window.__clogAnchor,fromCluster=!!anchor;window.__clogAnchor=null;if(fromCluster){try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSync)window.__clogSync();if(anchor.getClientRects&&anchor.getClientRects().length)anchor.focus({preventScroll:true});return;}try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
   if(calm())return end();
   const o={duration:220,easing:'ease-in',fill:'forwards'},a=B.animate([{transform:'none',opacity:1},{transform:at(),opacity:0}],o);
   box.animate([{backgroundColor:DIM},{backgroundColor:CLR}],o);
@@ -7314,7 +7377,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
  addEventListener('hashchange',closePop);addEventListener('resize',side);
  // start: newest changelog still unread = keep the speaker; already read = mailbox in place (no slide on every visit)
- if(!spk.classList.contains('new'))showMbx(false);
+ showMbx(false); /* pkgE (audit 01): the corner cluster shows from the start; an unread changelog is a dot on its Changelog icon, not a reason to hide Góp ý/MomoCall/Người mới */
  }catch(e){console.warn('[mbx1]',e);}}
 
 // ===== new1 (11/12/2026): newbie roadmap (#s-new) + lobby corner cluster next to the feedback mailbox.
@@ -7344,7 +7407,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     +nwGrp('Trường hợp đặc biệt',
      nwRow('Shun','Một mình Shun không phải lựa chọn ưu tiên. Chỉ thật sự mạnh khi ra cùng Aru trong một lượt x10, nhờ buff cost đầu trận giúp Aru xả chiêu sớm.'),
      'Không ra cặp Aru + Shun cũng đừng reset tài khoản săn đội hình hoàn hảo: giữ kết quả tốt nhất trong 10 lần rồi chơi tiếp.')}],
-  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn',(Date.now()<Date.parse('2026-12-15T08:59:00+07:00')?'Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. ':'Vé kỷ niệm 5 năm đã hết hạn dùng 15/12/2026, phần này giữ làm tham khảo cho đợt vé chọn sau. ')+'Roster trống: Hanako (Swimsuit) hoặc Rio. Đã có đội cơ bản và hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu.','',null,
+  ['Có vé chọn học sinh Fest? Chọn theo roster của bạn',(Date.now()<Date.parse('2026-12-15T08:59:00+07:00')?'Vé kỷ niệm 5 năm chọn 1 trong 13 học sinh Fest, dùng tới 08:59 sáng 15/12/2026. ':'Vé kỷ niệm 5 năm đã hết hạn dùng 15/12/2026 nên bước này chỉ còn là tham khảo, không cần đánh dấu xong. Danh sách dưới đây là của đợt vé đó; đợt vé chọn sau có thể đổi học sinh. ')+'Roster trống: Hanako (Swimsuit) hoặc Rio. Đã có đội cơ bản và hướng tới raid: Rio và Nagisa (Swimsuit) ngang hàng đầu.','',null,
    {strip:['Hanako (Swimsuit)','Rio','Nagisa (Swimsuit)','Aris (Armed)','Kei','Wakamo','Shiroko*Terror','Mika (Swimsuit)'],html:
     nwGrp('Roster còn trống',
      nwRow('Hanako (Swimsuit)','Gánh cày ải và sát thương diện rộng, giúp qua màn đầu game nhanh. Đổi lại đây là lựa chọn cày ải, không phải trụ cột raid.')
@@ -7368,26 +7431,38 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  {n:'Đã có đội cơ bản',steps:[
   ['Mở rộng đội theo từng màu đạn','Raid đổi giáp theo mùa. Chuẩn bị DPS cho đạn đỏ, đạn xanh, đạn vàng và đạn tím thay vì một đội dùng mọi nơi.','#tier','Xem mục Học sinh'],
   ['Kiểm tra roster, tìm chỗ hổng','Thiếu buffer hay healer ở màu đạn nào thì banner sắp tới là nơi bổ sung, không phải quay theo cảm tính.','#roster','Mở Roster'],
-  ['Đầu tư chiều sâu cho trụ cột raid','Em nào dùng ở nhiều boss thì nâng trước. Mức sử dụng raid cho biết ai là trụ cột thật.','#tier','Xem mức sử dụng'],
+  ['Đầu tư chiều sâu cho trụ cột raid','Em nào dùng ở nhiều boss thì nâng trước. Mức sử dụng raid cho biết ai là trụ cột thật.','#tier','Xem mức sử dụng',null,'u'],
   ['Đọc cơ chế boss mùa này','Đội gợi ý và điểm cần tránh nằm sẵn theo từng boss, đọc trước khi vào đánh.','#teams','Xem Cơ chế boss']]},
  {n:'Đang đánh raid',steps:[
   ['Xem đội gợi ý theo boss hiện tại','Đội mẫu theo độ khó, kèm học sinh chìa khóa không thay thế được.','#teams','Xem Cơ chế boss'],
-  ['Đối chiếu mức sử dụng của top JP','Ai đang được dùng thật ở độ khó cao, tránh đầu tư theo tin đồn.','#tier','Xem mức sử dụng'],
+  ['Đối chiếu mức sử dụng của top JP','Ai đang được dùng thật ở độ khó cao, tránh đầu tư theo tin đồn.','#tier','Xem mức sử dụng',null,'u'],
   ['Lên kế hoạch banner dài hạn','Tính Pyroxene tới banner limited quan trọng, tránh hụt đá đúng đợt cần.','#banners','Xem Banner Global'],
   ['PvP khi đã ổn định raid','Meta PvP đổi theo mùa, chỉ nên đầu tư riêng khi đội raid đã xong.','#pvp','Xem PvP']]}];
  const tabs=document.getElementById('nwTabs'),box=document.getElementById('nwSteps'),prog=document.getElementById('nwProg');
  if(tabs&&box){let stage=LS.get('ba_new_stage',0);if(!(stage>=0&&stage<NW.length))stage=0;
   const done=LS.get('ba_new_done',{});
+  /* pkgE (audit 02): the Fest ticket step expired 15/12/2026 — reference only after that,
+     excluded from the required count and from hiding the lobby icon */
+  const festExp=(si,i)=>si===0&&i===1&&Date.now()>Date.parse('2026-12-15T08:59:00+07:00');
   const render=()=>{tabs.innerHTML=NW.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===stage}" class="nw-tab${i===stage?' on':''}" data-i="${i}"><span class="tlab">${d.n}</span></button>`).join('');
-   const d=NW[stage];let dn=0;
-   box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,ok=!!done[k];if(ok)dn++;
-    return `<div class="nw-step${ok?' done':''}${s[4]?' has-drop':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go go" href="${s[2]}"><span>${s[3]}</span></a>`:''}</div><button type="button" class="nw-chk" data-k="${k}" aria-label="Đánh dấu bước ${i+1} đã xong" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button></div>`}).join('');
-   prog.textContent=dn===d.steps.length?'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.':`Đã xong ${dn}/${d.steps.length} bước ở giai đoạn này.`;
+   const d=NW[stage];let dn=0,req=0;
+   box.className='nw-steps nw-n'+d.steps.length;
+   box.innerHTML=d.steps.map((s,i)=>{const k=stage+'-'+i,exp=festExp(stage,i),ok=!exp&&!!done[k];if(!exp){req++;if(ok)dn++;}
+    return `<div class="nw-step${ok?' done':''}${s[4]?' has-drop':''}${exp?' nw-exp':''}"><span class="nw-num">${i+1}</span><div class="nw-bd"><h3>${s[0]}</h3><p>${s[1]}</p>${s[4]?nwDrop(s,k):''}${s[2]?`<a class="nw-go go" href="${s[2]}"${s[5]?` data-mode="${s[5]}"`:''}><span>${s[3]}</span></a>`:''}</div>${exp?'<span class="nw-ref">Tham khảo</span>':`<button type="button" class="nw-chk" data-k="${k}" aria-label="${ok?'Bỏ đánh dấu':'Đánh dấu'} bước ${i+1}: ${s[0]}" aria-pressed="${ok}"><img src="Icons/badge/${ok?'rp-check':'rp-recheck'}.png" alt="" draggable="false"></button>`}</div>`}).join('');
+   prog.textContent=dn===req?(stage===NW.length-1?'Xong hết cả ba giai đoạn rồi, Sensei giỏi lắm.':'Xong hết giai đoạn này rồi, Sensei giỏi lắm. Sang giai đoạn tiếp theo khi sẵn sàng nhé.'):`Đã xong ${dn}/${req} bước cần làm ở giai đoạn này.`;
    tabs.querySelectorAll('.nw-tab').forEach(b=>b.onclick=()=>{stage=+b.dataset.i;LS.set('ba_new_stage',stage);render();});
    box.querySelectorAll('.nw-chk').forEach(b=>b.onclick=()=>{done[b.dataset.k]=!done[b.dataset.k];LS.set('ba_new_done',done);render();if(window.__nwSync)window.__nwSync();});
    box.querySelectorAll('.nw-drop').forEach(b=>b.onclick=()=>{const k=b.dataset.k,p=document.getElementById('nw-d-'+k),open=p.hidden;
     p.hidden=!open;b.setAttribute('aria-expanded',String(open));open?openD.add(k):openD.delete(k);});};
   render();
+  /* pkgE: a step link that promises raid usage switches the Học sinh mode before jumping;
+     every step link remembers the reading spot so browser Back lands back on the step */
+  box.addEventListener('click',e=>{const a=e.target.closest('.nw-go');if(!a)return;
+   try{sessionStorage.setItem('ba_nw_y',String(scrollY));}catch(_){}
+   if(a.dataset.mode==='u'&&typeof setStuMode==='function')setStuMode('u');});
+  addEventListener('hashchange',()=>{if(location.hash!=='#s-new')return;let y=null;
+   try{y=sessionStorage.getItem('ba_nw_y');sessionStorage.removeItem('ba_nw_y');}catch(_){}
+   if(y!==null)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,+y)));});
   box.addEventListener('keydown',e=>{const t=e.target.closest('.nw-mini,.nw-av');
    if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openStu(t.dataset.stu);}});}
  // lobby corner cluster: arrow next to the mailbox expands changelog + roadmap icons (owner 11/12/2026)
@@ -7402,8 +7477,16 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   // new9 (12/12/2026): all 15 steps done = hide the roadmap icon from the corner cluster
   // (secondary entry: #s-new hash still opens it; unticking any step brings the icon back)
   const book=c.querySelector('[data-act="new"]');
+  /* pkgE: unread-changelog dot on the cluster icon (the speaker that used to carry it
+     now always yields its spot to the cluster) */
+  const clogIc=c.querySelector('[data-act="clog"]');
+  if(clogIc&&!clogIc.querySelector('.nw-rdot'))clogIc.insertAdjacentHTML('beforeend','<span class="nw-rdot clog-dot"></span>');
+  window.__clogSync=()=>{const spk=document.querySelector('#lobbyCast .rpn'),un=!!(spk&&spk.classList.contains('new'));
+   if(clogIc){clogIc.classList.toggle('clog-new',un);
+    clogIc.setAttribute('aria-label',un?'Xem changelog: có bản mới chưa đọc':'Xem changelog');}};
+  window.__clogSync();
   window.__nwSync=()=>{const dn=LS.get('ba_new_done',{});let all=true;
-   NW.forEach((d,si)=>d.steps.forEach((_,i)=>{if(!dn[si+'-'+i])all=false;}));
+   NW.forEach((d,si)=>d.steps.forEach((_,i)=>{if(si===0&&i===1&&Date.now()>Date.parse('2026-12-15T08:59:00+07:00'))return;if(!dn[si+'-'+i])all=false;}));
    if(book)book.style.display=all?'none':'';
    arrow.setAttribute('aria-label',all?'Mở thêm: MomoCall và Changelog':'Mở thêm: MomoCall, Changelog và lộ trình người mới');};
   window.__nwSync();
