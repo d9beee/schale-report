@@ -563,7 +563,7 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 /* tap3b: the season card is a div, the boss link inside it stretches over the whole card (::after),
    the armor/ammo pills sit above it as siblings — no interactive inside interactive (axe nested) */
 .lsched .ls .bl{flex:1 1 auto;min-width:0;display:flex;align-items:center;color:inherit;text-decoration:none}
-#s-frr .lsched .ls .bl{min-height:44px}
+/* pkgC: no 44px name row in FRR (the stretched card link is the tap target); it left a tall empty band above the pill row */
 .lsched .ls .bl::after{content:"";position:absolute;inset:0}
 .lsched .ls .bl:focus-visible{outline:none}
 .lsched .ls .bl:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-md)}
@@ -571,8 +571,9 @@ html[data-theme=dark] .sf{background:rgba(255,255,255,.06);border-color:rgba(255
 .lsched .ls:hover{border-color:var(--sky-ink);border-left-color:var(--c)}
 .lsched .ls.on{background:var(--sky-soft)}
 .lsched .lm{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* one line per name (long names end in "…", full name on hover) so every season card has the same height */
-.lsched .ls b{font-size:var(--fs-md);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* pkgC: the boss name reads in full (wraps if it must); the armor/ammo pills sit on their own row
+   below it instead of squeezing the name into an ellipsis on phone and desktop alike */
+.lsched .ls b{font-size:var(--fs-md);display:block;line-height:1.25;white-space:normal;overflow:visible}
 .lsched .ls b .bsi{vertical-align:middle}
 .lsched .ld{font-size:var(--fs-sm);color:var(--muted)}
 .lsched .la{display:flex;flex-wrap:wrap;gap:4px}
@@ -683,7 +684,7 @@ html[data-theme=dark] .screen.zmove{background-color:#0e0f1d}
 .screen.swp{z-index:3!important;box-shadow:0 0 40px rgba(10,25,50,.35);will-change:transform}
 /* student profile: grab bar on top, drag it (or the portrait) down to close, like an iOS sheet */
 /* tap4: grab drag area is a real 44px tall; the pill keeps its old centre via translateY */
-.gm .grab{position:absolute;top:0;left:0;right:0;height:44px;z-index:6;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.gm .grab{position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:44px;z-index:6; /* pkgC: 120px centre strip like pop2, never over the x */display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
 .gm .grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5);transform:translateY(-8px)}
 .gm .grab:active{cursor:grabbing}
 html[data-theme=dark] .gm .grab i{background:rgba(231,233,251,.5);box-shadow:none}
@@ -972,7 +973,7 @@ html[data-theme=dark] .flogo img+img{filter:none}
 .gm .gbox.sheet .gl{border-radius:var(--r-lg) 0 0 0!important}
 @media (max-width:760px){.gm .gbox.sheet .gl{border-radius:var(--r-lg) 24px 0 0!important}}
 /* grab bar across the top of the sheet: drag / tap / double-click / Enter */
-.gbox.sheet>.grab{display:flex!important;position:absolute!important;left:0;right:0;top:0;height:44px;z-index:6;justify-content:center;align-items:center;
+.gbox.sheet>.grab{display:flex!important;position:absolute!important;left:50%;width:120px;margin-left:-60px;top:0;height:44px;z-index:6;justify-content:center;align-items:center;
  cursor:grab;touch-action:none;background:none!important;border:0!important;outline-offset:-4px}
 .gbox.sheet>.grab:active{cursor:grabbing}
 .gbox.sheet>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s,background .25s;transform:translateY(-10px)}
@@ -1252,7 +1253,7 @@ html[data-theme=dark] #home .tile.cmp .tic{background:rgba(30,32,58,.88);box-sha
 @media (min-width:761px){.gtabs{padding-top:32px!important}}
 .gtabs .seg{display:inline-flex;min-width:0}
 .gtabs .seg button{clip-path:none!important;transition:background .2s,box-shadow .2s}
-.gtabs #gmx{position:relative;z-index:1;margin:0 0 0 auto!important;width:44px!important;height:44px!important;border-radius:50%!important;clip-path:none!important;
+.gtabs #gmx{position:relative;z-index:7; /* pkgC: above the sheet .grab (z6) */margin:0 0 0 auto!important;width:44px!important;height:44px!important;border-radius:50%!important;clip-path:none!important;
  background:rgba(110,125,150,.18)!important;color:var(--ink)!important;font-size:var(--fs-md)}
 .gpane :is(.bs,.gbio,.uepick,.grw){border-radius:var(--r-md)}
 html[data-theme=dark] .gm .gbox{border-color:rgba(255,255,255,.12)!important}
@@ -1540,7 +1541,8 @@ html[data-theme=dark] .noav{background:linear-gradient(135deg,#3a3f6e,#262946)}
 .lpill.sm{padding:1px;background:none;border:0;box-shadow:none}
 .lpill.sm:hover{background:none;box-shadow:none}
 .lpill.sm :is(.tag,.ar)::before{width:18px!important;height:18px!important}
-.lsched .lrw{display:flex;align-items:center;gap:6px;min-width:0}
+.lsched .lrw{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
+.lsched .lrw .bl,.lsched .lrw>b{flex:1 1 100%}
 .lsched .lrw b{flex:1 1 auto;min-width:0}
 .lsched .la{flex:none;display:inline-flex;gap:2px}
 .lpill::after,.lpill::before{position:absolute;left:50%;z-index:6;pointer-events:none;opacity:0;
@@ -1596,7 +1598,7 @@ html[data-theme=dark] .apb{background:var(--lg-bg)} /* opt4: dark popup keeps Li
    grow past the viewport (the two nowrap confirm buttons pushed it off both edges). */
 #apop .apb{max-width:100%;box-sizing:border-box;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.93) 55%,rgba(255,255,255,.95))}
 html[data-theme=dark] #apop .apb{background:linear-gradient(135deg,rgba(34,37,72,.97),rgba(18,20,40,.95) 55%,rgba(30,32,64,.96))}
-.apx{position:absolute;top:10px;right:10px;width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.25rem;line-height:1;
+.apx{position:absolute;top:10px;right:10px;z-index:8; /* pkgC: above every .grab bar, centre of the x stays tappable */width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.25rem;line-height:1;
  color:var(--ink);background:rgba(30,52,86,.08)}
 .apx:hover{background:rgba(30,52,86,.16)}
 html[data-theme=dark] .apx{background:rgba(255,255,255,.1)}
@@ -1709,7 +1711,7 @@ html[data-theme=dark] #bgmVol{accent-color:#a79bff}
  transition:left .45s cubic-bezier(.32,.72,0,1),top .45s cubic-bezier(.32,.72,0,1),transform .45s cubic-bezier(.32,.72,0,1),opacity .3s .15s}
 .clog-sp img{width:110px;height:110px;object-fit:contain}
 .clog.intro .clog-sp{left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:50% 50%;opacity:1}
-.clog-x{position:absolute;right:var(--s3);top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;
+.clog-x{position:absolute;right:var(--s3);top:50%;z-index:4; /* pkgC: above .clog-box>.grab (z3) */transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;
  font:inherit;font-size:1.875rem;line-height:1;cursor:pointer;transition:opacity .25s .2s}
 .clog.intro .clog-x{opacity:0;pointer-events:none;transition:none}
 .clog-bd{position:absolute;inset:56px 0 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
@@ -1903,7 +1905,7 @@ html[data-theme=dark] #teams.bx .bxc{background:color-mix(in srgb,var(--k) 14%,#
 /* ===== CƠ CHẾ BOSS · boss strip on its own row (06/12, owner: the 1/18 strip was too small, icons cut and squeezed).
    Row 1: tabs · ‹ 1/18 › · Khắc hệ / Thẻ mở màn / ?; row 2: all 18 boss icons, wrapping (phone: one scrolling row, more padding).
    Separate block on purpose: it overrides the bar rules above, so a repo that already has that block needs no rewrite. */
-#teams.bx .bxtab{order:1}
+#teams.bx .bxtab{order:1;margin:0} /* pkgC: .filters margin-bottom:14px made the tab trough sit 7px above the pager line */
 #teams.bx #bprev{order:2}#teams.bx .bxcnt{order:3;min-width:44px;text-align:center}#teams.bx #bnext{order:4}
 #teams.bx .bxref{order:5;margin-left:auto}
 #teams.bx .bxbar .bsel{order:6;flex:1 1 100%;width:100%;height:auto;max-height:none;min-height:0;flex-wrap:wrap;overflow:visible;gap:var(--s2);padding:0}
@@ -2386,12 +2388,12 @@ html[data-theme=dark] .tb-help[aria-expanded=true],html[data-theme=dark] .qh[ope
 #apop .apb{display:flex;flex-direction:column;overflow:hidden}
 #apop #apC{overflow:auto;min-height:0;overscroll-behavior:contain}
 /* tap4: 44px drag area, negative margins keep the layout height and pill centre unchanged */
-.apb>.grab{flex:none;height:44px;margin:-17px 0 -9px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab;position:relative;z-index:1}
+.apb>.grab{flex:none;width:120px;align-self:center;height:44px;margin:-17px 0 -9px; /* pkgC: centre strip only, x corner stays free */display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab;position:relative;z-index:1}
 .apb>.grab:active{cursor:grabbing}
 .apb>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(30,43,62,.38);box-shadow:0 0 0 1px rgba(255,255,255,.5);transition:width .25s}
 .apb>.grab:hover i{width:56px}
 html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:none}
-.clog-box>.grab{position:absolute;top:0;left:0;right:0;height:44px;z-index:3;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.clog-box>.grab{position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:44px;z-index:3; /* pkgC: centre strip; full width sat over .clog-hd (z2) and ate the x centre */display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
 .clog-box>.grab:active{cursor:grabbing}
 .clog-box>.grab i{display:block;width:44px;height:5px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(15,40,70,.35);transition:width .25s;transform:translateY(-10px)}
 .clog-box>.grab:hover i{width:56px}
@@ -2836,8 +2838,8 @@ html[data-theme=dark] #setBtn img{filter:none}
 #setPop .apb.setwin{width:min(760px,100%);height:min(88vh,620px);max-height:min(88vh,620px);
  display:flex;padding:0;overflow:hidden;color:var(--ink)}
 /* long legal text needs a denser fill than the shared glass (WebKit without blur showed the screen through) */
-#setPop .apb.setwin{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(248,251,255,.9))}
-html[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,rgba(34,37,72,.96),rgba(18,20,40,.94))}
+#setPop .apb.setwin{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(248,251,255,.96))} /* pkgC: near-opaque; fixed-height sheet must not show the page through its empty part */
+html[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,rgba(34,37,72,.98),rgba(18,20,40,.97))}
 #setPop .setside{display:flex;flex-direction:column;flex:none;width:232px;padding:18px 12px 14px;
  background:rgba(110,125,150,.12);border-right:1px solid rgba(110,125,150,.28)}
 html[data-theme=dark] #setPop .setside{background:rgba(255,255,255,.05);border-right-color:rgba(255,255,255,.12)}
@@ -2903,12 +2905,14 @@ html[data-theme=dark] #setPop .setnow b{color:#9fe3ff}
 #setPop :is(.setitem,.setrow,#setBack):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:900px){
  #setPop{align-items:flex-end;padding:0}
- #setPop .apb.setwin{width:100%;height:auto;max-height:94dvh;border-radius:22px 22px 0 0;
+ /* pkgC: one fixed sheet height for every view/state (was height:auto, legal 94dvh), so the
+    header, x and back button never jump when switching views or Theo gio/Thu cong; body scrolls */
+ #setPop .apb.setwin{width:100%;height:94dvh;max-height:94dvh;border-radius:22px 22px 0 0;
   padding-bottom:env(safe-area-inset-bottom)}
- #setPop[data-view="legal"] .apb.setwin{height:94dvh}
  #setPop .setside{display:none}
  #setPop .setmhd{padding-left:14px}
- #setPop:not([data-view="list"]) #setBack{display:block}
+ #setPop #setBack{display:block;visibility:hidden} /* pkgC: slot reserved in list view, title x fixed */
+ #setPop:not([data-view="list"]) #setBack{visibility:visible}
  #setPop[data-view="list"] #setPaneList{display:block}
  #setPop[data-view="list"] #setPaneGeneral{display:none}
  #setPop .setbody{padding:8px 14px calc(18px + env(safe-area-inset-bottom))}
@@ -3128,7 +3132,8 @@ body.pop-open{overflow:hidden;overscroll-behavior:none}
    but the icon aligns to the column's left edge and the label shifts back under it:
    cluster left 12px => icon exactly 12px from the left edge = gap below the top bar
    (top 70 - bar 58). */
-#mbx{position:fixed!important;top:70px!important;left:12px!important;right:auto!important;margin:0;z-index:90!important}
+#mbx{position:fixed!important;top:70px!important;left:12px!important;right:auto!important;bottom:auto!important;margin:0;z-index:90!important;pointer-events:none} /* pkgC: bottom:auto kills the stretched inline inset; only the controls take touches */
+#mbx :is(.mbx-b,.nw-arrow,.nw-ic,.mbx-pop){pointer-events:auto}
 body:not(.scr-home) #mbx{display:none!important}
 
 /* ===== ski4+ski5: student sheet "Kỹ năng" tab (skill cards, level sliders, term tooltips) =====
@@ -4149,6 +4154,13 @@ html[data-theme=dark] #momo .momo-back{background:#33203a;color:#ff9dbd}
 
 /* mom3o: header controls aligned, X readable */
 #momo .momo-bar{align-items:center}
+/* pkgC: on phones the centred grab bar sat on the "Mo het" button; the header reserves a 34px
+   grab strip above the controls instead (bar 64->96px, columns follow), button centre stays free */
+@media (max-width:900px){
+ #momo .momo-bar{height:96px;min-height:96px;padding-top:34px}
+ #momo .momo-cols{top:96px}
+ .momo-pop.intro #momo .momo-bar{height:100%;padding-top:10px}
+}
 #momo .momo-all{height:44px;display:inline-flex;align-items:center}
 #momo .momo-x{width:44px;height:44px;background:#fff!important;color:#d6336c!important;font-size:18px}
 #momo .momo-x{margin-left:auto}

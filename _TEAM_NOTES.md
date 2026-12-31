@@ -1,3 +1,44 @@
+## 31/12/2026 · pkgC (Muse): Gói C — thao tác điện thoại + pager boss lệch line
+
+- Nền origin/main `4032f25` (pkgB live), cache `d=20261231-pkgC`
+  (ui.css + app.js, đuôi `v=` nối `-pkgC`). Sensei chốt "xong rồi tiếp
+  tục gói C" và bổ sung cụm pager ‹ 1/18 › Cơ chế boss lệch line.
+  Bốn file chỉ đọc không sửa, không vào zip. Chưa push.
+- **Grab che tâm ×/nút chính (06/07/16/18):** mọi grab toàn ngang
+  (`.gm .grab`, `.gbox.sheet>.grab`, `.apb>.grab`, `.clog-box>.grab`)
+  thu về dải giữa 120px như pop2; `.apx` z8, `#gmx` z7, `.clog-x` z4.
+  Riêng Changelog grab nằm trên `.clog-hd` (z2) nên nâng z cho × không
+  đủ, phải thu grab. MomoTalk điện thoại header dự trữ dải grab 34px
+  (bar 64→96px, cột top:96px, intro reset) để tâm "Mở hết" thoát grab
+  mà vẫn giữ vuốt đóng. Ngoại lệ giữ nguyên: gacha khóa vuốt khi quay/
+  cắt phong bì/xem chồng hồ sơ, điều khoản không vuốt, popover chạm
+  ngoài/Esc.
+- **`#mbx` chặn chạm Sảnh (18):** `pin()` không còn sao chép computed
+  right/bottom từ loa (inline bottom kéo container cao 378px); CSS
+  opt8 thêm `bottom:auto!important;pointer-events:none`, chỉ nút/icon/
+  mũi tên/thẻ Góp ý nhận chạm. Vào thẳng Sảnh container cao 66px, thẻ
+  Góp ý ngay dưới cụm.
+- **Sheet Cài đặt điện thoại nhảy chiều cao (17):** khóa một chiều cao
+  94dvh cho mọi mục/trạng thái (bỏ height:auto + rule riêng legal),
+  `.setbody` cuộn trong; `#setBack` giữ slot bằng visibility nên tiêu
+  đề không dịch ngang; nền sheet gần đục (.98/.96 sáng, .98/.97 tối)
+  để phần trống không xuyên trang. ×/tiêu đề/‹/hàng Theo giờ-Thủ công
+  lệch 0px.
+- **Lịch lsched cụt tên boss (03):** tên đọc trọn (bỏ nowrap/ellipsis),
+  chiếm hàng riêng, pill giáp/đạn xuống hàng dưới; áp cả TA/GA và FRR
+  dùng chung `.lsched`. Bỏ hàng tên 44px của FRR (link phủ thẻ là vùng
+  bấm) để không còn dải trống trên pill.
+- **Pager boss lệch line (Sensei bắt 31/12):** `.bxtab` thừa hưởng
+  `margin-bottom:14px` của `.filters` nên máng tab ngồi cao hơn tâm
+  pager 7px; bỏ margin ở rule hàng boss, tâm tab/pager/count/nút tham
+  chiếu trùng một line desktop, điện thoại giữ hàng riêng thẳng tâm.
+- **Footer:** bỏ câu roster viết cứng, đổi "Cẩm nang Blue Archive
+  tiếng Việt".
+- Tự lọc Playwright desktop 1440 + Android 412 + WebKit thật 430,
+  sáng/tối: tâm ×/nút chính bấm thật, vuốt grab đóng, tên boss trọn,
+  0px Cài đặt/pager, tràn ngang 0. Chưa iPhone Safari thật, chưa trọn
+  `npm run check`. Ngoài phạm vi: Gói D, research WHY/Stats/đội/media.
+
 ## 31/12/2026 · pkgB (Muse): Gói B — nội dung khách + nhãn mùa + giáp boss + topbar/badge
 
 - Nền origin/main `de31cb6` (pkgA2 live), cache `d=20261231-pkgB4` (pkgB phát lại sau khi Sensei bắt badge phải nằm đè góc avatar)

@@ -7236,7 +7236,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  // tag stayed behind, above it. Now #mbx itself takes the speaker's spot (read while the speaker is still shown) and the
  // button sits still inside it (ui.css mbx2), so the tag always opens right next to the icon.
  const pin=()=>{if(spk.style.display==='none')return;const cs=getComputedStyle(spk);
-  if(cs.position==='absolute'||cs.position==='fixed'){w.style.position=cs.position;['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]=cs[k]);}
+  if(cs.position==='absolute'||cs.position==='fixed'){w.style.position=cs.position;['top','left','zIndex'].forEach(k=>w.style[k]=cs[k]);w.style.right='';w.style.bottom='';} /* pkgC: copying computed right/bottom stretched #mbx into a transparent touch blocker over the lobby student */
   else{w.style.position='';['top','right','bottom','left','zIndex'].forEach(k=>w.style[k]='');}};
  const showMbx=anim=>{pin();document.body.appendChild(w);spk.style.display='none';w.hidden=false;side(); /* opt7: cluster lives on body so the right-edge fixed spot escapes .cast overflow */if(!anim)return;
   if(calm()){tagOn(4500);return;}
