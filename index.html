@@ -57,7 +57,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261230-ui2c&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261231-pkgA2">
+<link rel="stylesheet" href="css/ui.css?d=20261231-pkgB4">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -135,7 +135,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <section class="notice owner">
       <div class="nhead"><span class="ntag">Thông báo</span><span class="kicker">Schale Tactical Report · 17/11/2026</span></div>
       <h2>216 học sinh, có <em>15/16 SS+</em>. Giờ chỉ cần tiêu Eligma cho đúng.</h2>
-      <p class="lede"><strong>Bạn không cần quay gacha thêm. Bạn đã nâng xong Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ và Hare (Camp) lên UE 1★.</strong> Với 2.595 Eligma còn lại, nên chi theo đúng lịch raid sắp tới: Seia UE 1★ trước Grand Assault Binah (1/12), Kayoko (New Year) UE 1★ trước Perorodzilla (15/12), rồi Kokona UE 2★. Buffer Special như Ibuki (Swimsuit), Ako, Himari không cần UE.</p>
+      <p class="lede"><strong>Kế hoạch UE tính theo roster đang chọn và mốc UEP của trang.</strong> Nhập số Eligma đang có ở mục Kế hoạch Đầu tư, máy tính sẽ xếp thứ tự nâng và ghi bước nào đủ, bước nào còn thiếu.</p>
       <div class="metrics">
         <div class="metric"><b>15/16</b><span>SS+ đã sở hữu</span><small id="m1">14 em đã có UE 2★ trở lên · thiếu Urara (mới ở JP)</small></div>
         <div class="metric"><b id="m2">9</b><span>SS+/SS chưa mở UE</span><small>chưa lên 5★</small></div>
@@ -186,7 +186,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div><div class="hrow"><h2>Boss TA / GA đang mở · Global</h2>
         <!-- source note behind a "?" next to the title (native details: tap ? to open / close, no script) -->
         <details class="qh"><summary aria-label="Nguồn lịch TA / GA" title="Nguồn lịch"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
-          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (17/11/2026), giờ server UTC+9 đã đổi sang giờ VN. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
+          <p class="qhp">Lịch Global lấy từ <a href="https://bluearchive.wiki/wiki/Total_Assault" target="_blank" rel="noopener">bluearchive.wiki</a> và <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>, giờ server UTC+9 đã đổi sang giờ VN. Mùa đang mở là chính thức; mùa sắp tới boss/địa hình/giáp theo roadmap, ngày giờ là dự đoán và ghi nhãn Dự đoán ngay trên thẻ. Nếu game có thông báo đổi lịch, hãy theo thông báo trong game.</p>
         </details></div>
         <small id="lupd">Giờ Việt Nam (UTC+7)</small></div>
     </div>
@@ -206,7 +206,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
         <details class="qh"><summary aria-label="Luật và nguồn FRR" title="Luật &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <!-- rules list filled from FRR_RULE (js/app.js, renderFrr), then the sources -->
           <div class="qhp"><b>Luật riêng của FRR (khác TA / GA)</b><ul class="rl" id="frrRules"></ul>
-          <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a> (01/12/2026), dự đoán theo thứ tự bên JP, chưa xác nhận trong game. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
+          <p>Lịch Global: <a href="https://ba.joexyz.online/global/roadmap" target="_blank" rel="noopener">Joe's Blue Archive Tools</a>. Mùa đang mở theo patch notes Global; mùa sau là dự đoán theo thứ tự bên JP, mùa ghi Ngày suy là ngày suy theo nhịp 4 tuần chưa có nguồn công bố — nhãn ghi ngay trên từng thẻ. Luật chơi: <a href="https://bluearchive.wiki/wiki/Limit_Break_Assault" target="_blank" rel="noopener">Blue Archive Wiki</a> (tên EN của wiki: Limit Break Assault) và <a href="https://bluearchive.fandom.com/wiki/Unrestricted_Decisive_Battle" target="_blank" rel="noopener">Fandom</a>.</p></div>
         </details></div>
         <small id="fupd">Giờ Việt Nam (UTC+7)</small></div>
     </div>
@@ -283,22 +283,21 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="card">
         <h3>Bốn quy tắc chi Eligma</h3>
         <ul>
-          <li><b>UE chỉ đáng tiền khi sức mạnh tăng theo chỉ số:</b> DPS, healer, tank và mọi Striker (đứng trên sân nên cần HP). Buffer Special buff theo %, không cần UE.</li>
-          <li><b>Buffer Striker: mở UE 1★ rồi dừng.</b> 5★ đã đủ HP để trụ ở Torment.</li>
+          <li><b>UE chỉ đáng tiền khi sức mạnh tăng theo chỉ số hoặc kéo dài buff:</b> DPS, healer, tank cần chỉ số; buffer có Buff Retention ở UE 2★ (Ibuki (Swimsuit), Himari, Kisaki…) đáng lên UE 2★ để buff dài hơn. Buffer không có Buff Retention thì giữ 3★.</li>
+          <li><b>Buffer Striker: xem mốc từng em ở bảng điểm dừng.</b> Nhiều em dừng ở UE 2★ vì Buff Retention, không phải cứ UE 1★ là đủ.</li>
           <li><b>UE 3★/4★ chỉ cho DPS chủ lực.</b> UE 3★ khi raid đúng địa hình; UE 4★ cộng thẳng +10% damage.</li>
           <li><b>DPS chỉ dùng cho một boss: mượn thay vì nâng.</b> Mượn bản max UE của bạn bè hoặc club vào đúng tuần đó. Không đổ thêm cho Hasumi (Track) (tier B).</li>
         </ul>
       </div>
       <div class="card">
         <h3>Điểm dừng cho từng học sinh</h3>
-        <p class="sub lgd"><b>✓</b> = học sinh trong roster của bạn đã tới mốc của hàng đó</p>
+        <p class="sub lgd"><b>✓</b> = học sinh trong roster của bạn đã tới mốc của hàng đó · mốc theo bảng UEP của trang</p>
         <div class="lanes">
-          <div class="lane"><div class="lab">Không cần UE<small>buffer Special</small></div><div class="names"><span class="nm">Ibuki (Swimsuit)</span><span class="nm">Ako</span><span class="nm">Himari</span><span class="nm">Fuuka (New Year)</span><span class="nm">Reisa (Magical)</span></div></div>
-          <div class="lane" data-t="1"><div class="lab">UE 1★ rồi dừng<small>900 Eligma</small></div><div class="names"><span class="nm">Hare (Camp)</span><span class="nm">Seia</span><span class="nm">Kayoko (New Year)</span><span class="nm">Aru (Dress)</span><span class="nm">Seia (Swimsuit)</span><span class="nm">Hikari</span></div></div>
-          <div class="lane" data-t="2"><div class="lab">Lên UE 2★<small>+600 Eligma</small></div><div class="names"><span class="nm">Kokona</span></div></div>
-          <div class="lane" data-t="2"><div class="lab">Dừng ở UE 2★<small>đã đủ</small></div><div class="names"><span class="nm">Shiroko (Swimsuit)</span><span class="nm">Michiru (Dress)</span><span class="nm">Iroha (Swimsuit)</span><span class="nm">Satsuki (Swimsuit)</span><span class="nm">Kisaki</span><span class="nm">Rio</span><span class="nm">Nagisa (Swimsuit)</span><span class="nm">Kei</span><span class="nm">Hoshino (Swimsuit)</span><span class="nm">Mari (Pop Idol)</span><span class="nm">Himari (Armed)</span></div></div>
-          <div class="lane" data-t="3"><div class="lab">UE 3★ khi đúng địa hình<small>+900 Eligma</small></div><div class="names"><span class="nm">Mika (Swimsuit)</span><span class="nm">Aris (Armed)</span><span class="nm">Hoshino (Armed)</span><span class="nm">Shiroko*Terror</span><span class="nm">Wakamo</span></div></div>
-          <div class="lane" data-t="4"><div class="lab">UE 4★<small>+1.000 Eligma</small></div><div class="names"><span class="nm">Hina (Dress)</span><span class="nm">Hanako (Swimsuit)</span><span class="nm">Neru (School)</span><span class="nm">Mika</span></div></div>
+          <div class="lane" data-t="0"><div class="lab">Không cần UE<small>UEP chốt 0★</small></div><div class="names"><span class="nm">Ako</span><span class="nm">Fuuka (New Year)</span><span class="nm">Aru (Dress)</span><span class="nm">Himari (Armed)</span></div></div>
+          <div class="lane" data-t="1"><div class="lab">UE 1★ rồi dừng<small>900 Eligma</small></div><div class="names"><span class="nm">Kokona</span><span class="nm">Michiru (Dress)</span><span class="nm">Kei</span><span class="nm">Hoshino (Swimsuit)</span></div></div>
+          <div class="lane" data-t="2"><div class="lab">Dừng ở UE 2★<small>đã đủ</small></div><div class="names"><span class="nm">Ibuki (Swimsuit)</span><span class="nm">Himari</span><span class="nm">Hare (Camp)</span><span class="nm">Seia</span><span class="nm">Kayoko (New Year)</span><span class="nm">Seia (Swimsuit)</span><span class="nm">Hikari</span><span class="nm">Shiroko (Swimsuit)</span><span class="nm">Satsuki (Swimsuit)</span><span class="nm">Kisaki</span><span class="nm">Rio</span><span class="nm">Nagisa (Swimsuit)</span><span class="nm">Mari (Pop Idol)</span><span class="nm">Hanako (Swimsuit)</span></div></div>
+          <div class="lane" data-t="3"><div class="lab">UE 3★<small>+900 Eligma</small></div><div class="names"><span class="nm">Hoshino (Armed)</span><span class="nm">Shiroko*Terror</span><span class="nm">Wakamo</span><span class="nm">Mika</span></div></div>
+          <div class="lane" data-t="4"><div class="lab">UE 4★<small>+1.000 Eligma</small></div><div class="names"><span class="nm">Iroha (Swimsuit)</span><span class="nm">Mika (Swimsuit)</span><span class="nm">Aris (Armed)</span><span class="nm">Hina (Dress)</span><span class="nm">Neru (School)</span></div></div>
         </div>
       </div>
     </div>
@@ -306,9 +305,9 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 
   <!-- II -->
   <section class="block" id="steps">
-    <div class="sec-head"><div class="sec-num">2</div><div><h2>Thứ tự nâng UE cho roster của bạn</h2><p>Ngân sách: <b>2.595 Eligma</b>. Bước 1–3 tốn tối đa 2.400, xếp theo lịch raid sắp tới.</p></div></div>
+    <div class="sec-head"><div class="sec-num">2</div><div><h2>Thứ tự nâng UE cho roster của bạn</h2><p>Tính từ roster của bạn và mốc UEP ở mục ①. Nhập Eligma đang có, máy tính xếp bước nào nâng được trước.</p></div></div>
     <div class="card calc" id="calc">
-      <h3>🧮 Máy tính Eligma</h3>
+      <h3>Máy tính Eligma</h3>
       <div class="calc-in">
         <label>Eligma đang có<input id="eli" type="number" min="0" step="1" inputmode="numeric"></label>
       </div>
@@ -317,35 +316,19 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="note">Bấm vào thẻ học sinh tier SS+, SS, S để cập nhật mốc UE bạn vừa nâng. Trang tự lưu trên trình duyệt này, rồi tính lại mọi số liệu. <span id="cstore"></span> <button class="linkbtn" id="ureset" type="button">Khôi phục roster gốc</button></div>
     </div>
     <div class="steps">
-      <div class="step card done"><div class="dot">✓</div>
-        <div class="step-top"><h3>Đã xong: Shiroko (Swimsuit), Michiru (Dress), Iroha (Swimsuit), Satsuki (Swimsuit) lên UE 2★ · Hare (Camp) lên UE 1★</h3><span class="pill">Hoàn thành</span></div>
-        <p>Mấy em này đã tới điểm dừng hợp lý, không cần đổ thêm Eligma. Hare (Camp) là buffer Striker nên dừng ở UE 1★.</p>
-      </div>
       <div class="step card"><div class="dot">1</div>
-        <div class="step-top"><h3>Seia: mở UE 1★</h3><span class="pill">Trước 1/12 · tối đa 900</span></div>
-        <p>Grand Assault Binah (1/12) có giáp vàng. Seia buff đạn vàng và giảm cost cho Mika, Neru (School), lại đứng slot Striker nên cần HP từ UE để trụ ở Torment.</p>
-        <ul><li>Còn lại sau bước này: khoảng 1.695 Eligma.</li></ul>
+        <div class="step-top"><h3>Buffer có Buff Retention: lên UE 2★ trước</h3><span class="pill">Ưu tiên cao</span></div>
+        <p>Seia, Kayoko (New Year), Seia (Swimsuit), Ibuki (Swimsuit), Himari, Kisaki, Rio, Nagisa (Swimsuit): UE 2★ kéo dài buff thêm khoảng 2,5 giây, đủ ôm trọn thêm một lượt EX của DPS. Đây là khoản Eligma lời nhất cho đội raid.</p>
       </div>
       <div class="step card"><div class="dot">2</div>
-        <div class="step-top"><h3>Kayoko (New Year): mở UE 1★</h3><span class="pill">Trước 15/12 · tối đa 900</span></div>
-        <p>Total Assault Perorodzilla (15/12) có giáp xanh. Kayoko (New Year) buff đạn xanh cho Aris (Armed), Hoshino (Armed), Kei.</p>
-        <ul><li>Còn lại: khoảng 795 Eligma.</li></ul>
+        <div class="step-top"><h3>DPS chủ lực: UE 3★/4★ theo địa hình và hệ đạn</h3><span class="pill">Khi đủ Eligma</span></div>
+        <p>UE 3★ cộng một bậc địa hình, UE 4★ cộng +10% hiệu quả khắc hệ cho Striker. Chỉ đổ cho DPS bạn mang gần như mọi mùa raid (Hina (Dress), Neru (School), Iroha (Swimsuit), Aris (Armed), Mika (Swimsuit)); mốc từng em ở bảng điểm dừng mục ①.</p>
       </div>
       <div class="step card"><div class="dot">3</div>
-        <div class="step-top"><h3>Kokona: UE 1★ → 2★</h3><span class="pill">Sau đó · +600</span></div>
-        <p>Healer Striker tier SS, chìa khóa ở Hieronymus và Kurokage. Nâng xong là healer chính của bạn đều đã ở UE 2★.</p>
-        <ul><li>Còn lại: khoảng 195 Eligma. Để dành, không chi lẻ.</li></ul>
+        <div class="step-top"><h3>Học sinh chỉ dùng cho một boss: mượn thay vì nâng</h3><span class="pill">Khi cần</span></div>
+        <p>Em chỉ mạnh ở một boss hoặc một mùa thì mượn bản max UE của bạn bè/club vào đúng tuần đó, để Eligma cho trụ cột dùng quanh năm. Học sinh chưa ra Global không nằm trong kế hoạch này.</p>
       </div>
-      <div class="step card"><div class="dot">4</div>
-        <div class="step-top"><h3>UE 4★ cho DPS chủ lực</h3><span class="pill">Khi tích lại đủ 1.000</span></div>
-        <p>Hina (Dress), Hanako (Swimsuit), Neru (School), Mika đã UE 3★. Mốc tiếp theo là UE 4★ (+1.000): +10% hiệu quả khắc hệ, cộng thẳng vào damage. Mika (Swimsuit), Aris (Armed), Hoshino (Armed) chỉ lên UE 3★ (+900) khi raid rơi đúng địa hình được cộng.</p>
-        <ul><li>Nếu bạn muốn đánh Binah hạng cao hơn thay vì nâng Kokona: dùng 1.000 cho UE 4★ của Neru (School) hoặc Hina (Dress) sau bước 1. Khi đó Kayoko (New Year) phải chờ Eligma của tháng sau.</li><li>Để sau: Aru (Dress), Seia (Swimsuit), mỗi em cũng chỉ cần UE 1★.</li></ul>
-      </div>
-      <div class="step card"><div class="dot">5</div>
-        <div class="step-top"><h3>Học sinh chỉ dùng cho một boss</h3><span class="pill">Khi cần</span></div>
-        <p>Suzumi (Magical), Yuuka (Track), Kanoe, Sena (Casual) là Striker: mở UE 1★ khi lịch raid ra đúng boss. Reisa (Magical) là Special, dùng luôn. Với DPS chỉ mạnh ở một boss, mượn bản max UE thường lời hơn tự nâng.</p>
-      </div>
-      <div class="note">Số Eligma ở trên là mức tối đa, tính khi phải mua toàn bộ eleph bằng Eligma. Học sinh nào đã có sẵn eleph, hoặc mua được eleph trong shop Total Assault / Grand Assault / PvP, sẽ tốn ít hơn.</div>
+      <div class="note">Số Eligma trong máy tính là mức tối đa, tính khi phải mua toàn bộ eleph bằng Eligma. Học sinh nào đã có sẵn eleph, hoặc mua được eleph trong shop Total Assault / Grand Assault / PvP, sẽ tốn ít hơn.</div>
     </div>
   </section>
 
@@ -805,7 +788,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script src="data/pyro.js?v=20261229-pyro1"></script>
 <script src="data/gacha.js?d=20261223-maint1"></script>
 <script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261231-pkgA2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2"></script>
+<script src="js/app.js?d=20261231-pkgB4&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4"></script>
 <script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>

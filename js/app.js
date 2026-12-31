@@ -665,9 +665,16 @@ const ATK={E:['t-exp','đạn đỏ'],P:['t-pie','đạn vàng'],M:['t-mys','đ�
 const RES={E:['special','elastic'],P:['light'],M:['heavy','composite']};
 const DIFF=['','Dễ','Hơi dễ','Trung bình','Hơi khó','Khó','Rất khó','Cực khó'];
 const OWN={};[SSP,SS,S,A,BC].forEach(g=>g.forEach(x=>OWN[x[0]]=x[1]));
+/* pkgB: students whose Global banner is still in the future (date = predicted
+   banner start). They may sit in the demo roster data, but no screen may
+   present them as owned/usable before that date. */
+const FUTST={'Suzumi (Magical)':'2027-03-23','Reisa (Magical)':'2027-03-23'};
+const futOf=n=>FUTST[n]&&new Date(FUTST[n]+'T02:00:00Z')>new Date()?FUTST[n]:null;
+const futLab=n=>{const d=futOf(n);return d?`Chưa ra Global · banner dự kiến ${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}`:'';};
 // student chip; data-stu = the exact name, so a click anywhere on it opens the right profile (reading the chip's text failed:
 // the UE badge right after the name, "KokonaUE2", broke the name match)
-const nm=n=>n in OWN?`<span class="chip" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
+const nm=n=>futOf(n)?`<span class="chip no" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}<span class="ue u0">${futLab(n)}</span></span>`
+ :n in OWN?`<span class="chip" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}${ueChip(OWN[n])}</span>`:`<span class="chip no" data-stu="${n}"><span class="avw">${avImg(n,'av-s')}</span>${n}${stuBd(n)}<span class="ue u0">chưa có · mượn</span></span>`;
 const MX={must:'Bắt buộc',warn:'Cẩn thận',tip:'Mẹo'};
 // "Cách xử lý" + checklist: the sentence stays plain text with NO name links (.nostu, skipped by wrapStu), and the students it names
 // follow as ONE row of the normal chips (avatar, role, ammo, armor, UE) below it. Longest names first so "Shun (Swimsuit)" wins over "Shun".
@@ -675,7 +682,13 @@ const STUN=[...new Set([...Object.keys(OWN),...Object.keys(STAT).filter(n=>!FORM
 const STURX=new RegExp(`(?<![A-Za-z])(${STUN.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})(?![A-Za-z])`,'g');
 // (a div in the boss box: the box styles its <span> label)
 const noLink=t=>`<span class="nostu">${t}</span>`;
-const noteKeys=t=>{const L=[...new Set(t.replace(/<[^>]+>/g,' ').replace(/Hoshino \(Battle\)/g,'Hoshino (Armed)').match(STURX)||[])];return L.length?`<div class="keys sk-k">${L.map(nm).join('')}</div>`:'';};
+const noteKeys=t=>{let x=t.replace(/<[^>]+>/g,' ').replace(/Hoshino \(Battle\)/g,'Hoshino (Armed)')
+  .replace(/\bArmed (Aris|Hoshino)\b/g,'$1 (Armed)').replace(/\bDress (Hina|Aru)\b/g,'$1 (Dress)')
+  .replace(/\bU\.Neru\b/g,'Neru (School)')
+  .replace(/\bS\.([A-Z][a-z]+)\b/g,(m,n)=>STUN.includes(n+' (Swimsuit)')?n+' (Swimsuit)':m);
+ let L=[...new Set(x.match(STURX)||[])];
+ L=L.filter(n=>n.includes('(')||!L.some(m=>m.startsWith(n+' (')));
+ return L.length?`<div class="keys sk-k">${L.map(nm).join('')}</div>`:'';};
 const BOSSES3=[
  {n:'Binah',a:['heavy'],atk:'P',t:'Đô thị · Ngoài trời',d:1,time:'3:00',
   ph:'3 phase. Dưới ~60% HP Binah chui xuống đất, cả đội phải đổi chỗ đuổi theo; dưới ~20% HP vào phase cuối.',
@@ -706,7 +719,7 @@ const BOSSES3=[
   team:['Kamigame, đô thị',['Seia','Neru (School)','Hare (Camp)','Kotama (Camp)'],['Kisaki','Ako']],op:['Kotama (Camp)','Hare (Camp)','Kisaki','Neru (School)','Ako']},
  {n:'Hovercraft',a:['heavy'],atk:'P',t:'Ngoài trời',d:3,time:'4:00',
   ph:'Phase 1 đánh Wakamo (Swimsuit), phase 2 đánh tàu đệm khí. Cả 2 phase boss giảm 75% damage nhận.',
-  sk:[['must','Dấu của Wakamo · Eliminate Disturbers','Mỗi EX của Wakamo khắc <b>2 dấu</b> lên người trúng; <b>đủ 5 dấu là rút lui ngay</b>, xuyên cả khiên và bất tử.','Làm Wakamo choáng để xóa toàn bộ dấu; xoay vị trí để dấu không dồn vào 1 người.'],
+  sk:[['must','Dấu của Wakamo · Eliminate Disturbers','Mỗi EX của Wakamo khắc <b>2 dấu</b> lên người trúng; <b>đủ 5 dấu là rút lui ngay</b>, xuyên cả khiên và bất tử.','Làm boss choáng để xóa toàn bộ dấu; xoay vị trí để dấu không dồn vào 1 người.'],
       ['must','Just for You','Wakamo miễn CC nhưng <b>tích thời gian CC</b> (Insane: 10 / 14 / 18 giây). Đầy → choáng (tối đa 3 lần), xóa dấu, boss +25/50/75% ATK nhưng <b>nhận thêm 100/200/300% damage</b>.','Mang CC (nhân theo CC Power); canh choáng vừa để sống vừa để xả.'],
       ['tip','Howitzer','Tên lửa nhắm <b>người đứng xa nhất</b>, bị chặn bởi học sinh, summon hoặc vật cản.','Đặt summon hoặc vật cản trước hàng sau.'],
       ['must','If It Comes to This...! (phase 2)','Tàu vào chế độ tên lửa nhắm khu nghỉ dưỡng: còn <b>5 máu (Insane) / 4 (Torment)</b>, mất hết là <b>thua ngay</b>. Tên lửa chỉ trúng bằng EX hoặc AoE.','Phá Missile Guidance System (damage truyền 100% sang tàu, <b>+50% thanh choáng</b>). Từ Insane, hệ thống đánh chặn bắt đầu ở 0 HP: <b>phải hồi máu cho nó</b> thì nó mới tự bắn tên lửa.'],
@@ -789,7 +802,7 @@ const BOSSES3=[
       ['tip','Vùng an toàn & xếp vị trí','<b>Slot 1 và Slot 4</b> là vùng an toàn tự nhiên: xếp học sinh tầm bắn <b>650/750</b> vào hai slot này sẽ tránh được bom ở Phase 1 và đứng vào điểm mù của đoàn xe ở Phase 2 — đơn vị tầm 650+ ở Slot 4 gần như <b>không cần di chuyển suốt Phase 2</b> (Aris bản gốc luôn xếp Slot 4). Điểm mù kinh điển thứ hai nằm <b>ngay sau Slot 2</b> (tâm hình ngôi sao trên sàn): miễn nhiễm toàn bộ đoàn xe của Kuro. Phase 2 còn một điểm an toàn nữa ở <b>góc trên-phải bản đồ</b>: kéo cả đội lên đó (bằng EX dời đội như nồi cà ri của Fuuka) là né được gần như mọi tổ hợp xe; Asuna và Izuna tự lên đó được một mình. Aris ở Slot 4 phải dùng EX ít nhất 1 lần để lùi hẳn vào góc mới hoàn toàn an toàn. AI của game có cơ chế <b>dây thun</b>: học sinh bị kéo đi sẽ tự chạy về đúng tầm bắn mặc định và tự tản ra nếu đứng quá khít.','Canh kích hoạt Yuuka (Track), S.Shizuko hoặc Mimori sao cho học sinh <b>vừa gom vào ô an toàn — hoặc còn đang trên đường chạy</b> — đúng khoảnh khắc bom nổ/xe qua (kỹ thuật đón điểm nổ). <b>Michiru</b> chỉ cần EX 1 lần là thoát vùng sát thương tới hết trận; <b>Izuna</b> cần tọa độ chính xác từng pixel. <b>Asuna</b> cũng tự dịch chuyển rẻ, vừa né bom vừa giữ DPS — EX của Asuna và Izuna còn “đẩy” được DPS bất động ra khỏi vùng bom. S.Nonomi hay bước lên khi nạp đạn quanh mốc 2:40–2:50 — canh EX của chính cô để ngắt bước đi vào vùng bom. Lưu ý: giáo án Shizuko/Shimiko <b>không tương thích</b> với S.Mimori (buff tốc đánh làm lệch nhịp di chuyển). <b>Đội mồi Groggy:</b> đội phụ bật bóng nạp Groggy 75–90% ở Phase 1 rồi rút lui (đừng choáng sớm) để đội chính vào choáng ngay. Thanh Groggy <b>giữ nguyên khi đổi đội</b>; có thể nhét thêm 1 DPS không phải đạn xanh (vd Iori) để bào máu mà không nạp đầy thanh choáng quá sớm. GA: qua một màu ở độ khó cao nhất, rồi vào lại độ khó thấp của màu đó và <b>rút lui để bảo lưu điểm</b>.',['video/boss/ShiroKuro/p2-safe-spot-top-right.webp','video/boss/ShiroKuro/p2-arisu-corner.webp'],
    'Tầm <b>650/750 → Slot 1 và Slot 4</b>; điểm mù sau Slot 2 miễn nhiễm đoàn xe. Phase 2: <b>góc trên-phải</b> né gần hết xe; Aris ở Slot 4 dùng EX 1 lần để lùi hẳn vào góc. Đội phụ <b>bơm Groggy 75–90%</b> rồi rút cho đội chính.','Canh EX kéo đội để học sinh <b>đang chạy qua ô an toàn đúng lúc</b> bom nổ/xe qua; Asuna/Izuna tự dịch chuyển rẻ, còn đẩy được DPS bất động khỏi vùng bom. Shizuko/Shimiko kỵ đi cùng S.Mimori.']],
   k:['Aris (Armed)','Kei','Wakamo','Yuuka (Track)'],
-  s:'Vật cản trong roster của bạn: Hoshino (Armed), Kirino (Swimsuit). Né Kuro: Yuuka (Track), Eimi (Swimsuit). Dọn cuối trận Phase 2: Airi.'},
+  s:'Vật cản: Hoshino (Armed), Kirino (Swimsuit). Né Kuro: Yuuka (Track), Eimi (Swimsuit). Dọn cuối trận Phase 2: Airi.'},
  {n:'Perorodzilla',a:['special'],atk:'M',t:'Ngoài trời · Trong nhà',d:4,time:'4:00',
   st:'DEF 4.000 · Crit RES 100 · Crit DMG RES 5.000 — cố định từ Normal tới Extreme',
   stb:[['Normal','380.000','400'],['Hard','1.100.000','650'],['Very Hard','1.600.000','900'],['Hardcore','2.500.000','1.400'],['Extreme','8.000.000','6.000']],
@@ -810,8 +823,8 @@ const BOSSES3=[
    'ATG 100%: <b>300% ATK toàn đội</b>, chia 2 hit. Kéo học sinh xuống <b>cực nam bản đồ</b> là ra khỏi tầm tia.','<b>Né xuống cực nam</b> (kéo tay, hoặc <b>Yuuka (Track)</b> / <b>Mine (Pop Idol)</b> dời cả đội), heal chen giữa 2 hit; không kịp thì khiên cả đội trước đòn.'],
       ['warn','Burning Perorodzilla · Nội tại bùng cháy','Nội tại chỉ có ở <b>Torment và Lunatic</b>: tăng vĩnh viễn <b>hiệu quả sát thương đạn xanh</b> cho cả boss và Peroro — <b>+50%</b> ở Torment, <b>+200%</b> ở Lunatic. Vì mọi chiêu của boss từ Insane đều là đạn xanh, học sinh mặc <b>giáp xanh nhận sát thương gấp 2–3 lần</b> ở Lunatic — hỗ trợ giáp xanh như <b>Kayoko (New Year)</b> là nhóm dễ gục nhất.','Hạn chế mang hỗ trợ <b>giáp xanh</b> vào đội đánh dài hơi ở Lunatic. Bù lại, TA mặc định boss giáp xanh nên <b>DPS đạn xanh</b> vẫn là sát thương chính đánh boss; GA thì boss xoay giáp đỏ / vàng / xanh / tím theo mùa, chọn DPS theo giáp của mùa.','',
    'Torment+: boss và Peroro <b>+50% (Torment) / +200% (Lunatic) hiệu quả đạn xanh</b> — giáp xanh ăn đòn gấp 2–3 lần ở Lunatic.','Né hỗ trợ giáp xanh ở Lunatic; DPS đánh boss vẫn ưu tiên theo giáp mùa GA / Special ở TA.'],
-      ['tip','Địa hình & hướng đội hình','Hai địa hình chơi khác nhau: <b>Ngoài trời</b> — Hoshino (Armed) dạng Attack là DPS chủ lực (xuyên 85% DEF, tầm chiêu khớp bố cục Peroro). <b>Trong nhà</b> — Hoshino (Armed) chỉ có thích ứng địa hình <b>D</b>; chủ lực là Makoto (Swimsuit) hoặc trục Iroha + Ibuki. Khung đội chuẩn mọi độ khó: <b>1 Tank giải debuff + 1 giảm DEF diện rộng/xuyên DEF + 1–2 AoE DPS</b>; hỗ trợ hồi Cost kiểu Rio + Seia giúp các EX giá cao (Hoshino (Armed), Hasumi (Swimsuit)) xoay vòng.','Theo độ khó: <b>Extreme trở xuống</b> 1 đội cơ bản là đủ, chưa cần Cleanser. <b>Insane</b> bắt buộc Tank tự giải debuff hoặc cặp Cleanser. <b>Torment</b> hoặc 1 đội tối ưu điểm (Kanoe + DPS chủ lực + Rio, Seia, Kisaki, Kayoko (New Year) đứng cuối hàng), hoặc chia 2–3 đội bơm Groggy. <b>Lunatic</b> cần ít nhất <b>4 đội đầu tư</b> luân phiên Tank (Kanoe, Natsu, Reisa, Yuuka/Marina + Cleanser); đừng nâng quá tay HP của Marina kẻo nội tại bất tử không kịp kích hoạt.','',
-   'Ngoài trời: <b>Hoshino (Armed)</b>. Trong nhà: <b>Makoto (Swimsuit)</b> hoặc Iroha + Ibuki. Khung chuẩn: Tank giải debuff + giảm DEF + AoE DPS.','Insane+ bắt buộc có cách giải debuff; Lunatic chuẩn bị <b>ít nhất 4 đội</b> luân phiên.']],
+      ['tip','Địa hình & hướng đội hình','Hai địa hình chơi khác nhau: <b>Ngoài trời</b> — Hoshino (Armed) dạng Attack là DPS chủ lực (xuyên 85% DEF, tầm chiêu khớp bố cục Peroro). <b>Trong nhà</b> — Hoshino (Armed) chỉ có thích ứng địa hình <b>D</b>; chủ lực là Makoto (Swimsuit) hoặc trục Iroha + Ibuki. Khung đội chuẩn mọi độ khó: <b>1 Tank giải debuff + 1 giảm DEF diện rộng/xuyên DEF + 1–2 AoE DPS</b>; hỗ trợ hồi Cost kiểu Rio + Seia giúp các EX giá cao (Hoshino (Armed), Hasumi (Swimsuit)) xoay vòng.','Theo độ khó: <b>Extreme trở xuống</b> 1 đội cơ bản là đủ, chưa cần Cleanser. <b>Insane</b> bắt buộc Tank tự giải debuff hoặc cặp Cleanser. <b>Torment</b> hoặc 1 đội tối ưu điểm (Kanoe + DPS chủ lực + Rio, Seia, Kisaki, Kayoko (New Year) đứng cuối hàng), hoặc chia 2–3 đội bơm Groggy. <b>Lunatic</b> cần ít nhất <b>4 đội đầu tư</b> luân phiên Tank (Kanoe, Natsu, Reisa, Yuuka (Track)/Marina + Cleanser); đừng nâng quá tay HP của Marina kẻo nội tại bất tử không kịp kích hoạt.','',
+   'Ngoài trời: <b>Hoshino (Armed)</b>. Trong nhà: <b>Makoto (Swimsuit)</b> hoặc Iroha (Swimsuit) + Ibuki (Swimsuit). Khung chuẩn: Tank giải debuff + giảm DEF + AoE DPS.','Insane+ bắt buộc có cách giải debuff; Lunatic chuẩn bị <b>ít nhất 4 đội</b> luân phiên.']],
   k:['Makoto (Swimsuit)','Hoshino (Armed)','Kanoe','Natsu']},
  {n:'Goz',a:['special'],atk:'E',t:'Ngoài trời · Trong nhà',d:3,time:'4:00',
   ph:'Phase 1 đoàn tàu + lính Slumpia; phase 2 Goz tách phân thân. Grand Assault Goz mở ở JP từ 18/11/2026.',
@@ -832,7 +845,7 @@ const BOSSES3=[
       ['tip','Whispered Legends · 広がる街談巷説','Đốt sân, hút vào rồi đẩy ra (2 lần 250%). Ai còn uy áp: uy áp giảm 300/giây nhưng nhận damage bằng 20% uy áp còn lại.',''],
       ['tip','Procession / Wail / Aftershock','Lao tới đẩy lùi 300%; các vùng tròn 200–250%.','']],
   k:['Hanako (Swimsuit)','Sena (Casual)','Atsuko','Koharu'],
-  s:'Healer Game8 gợi ý: Sena (Casual), Atsuko, Koharu, Mari (Pop Idol), Kokona; bạn có đủ cả 5.'},
+  s:'Healer Game8 gợi ý: Sena (Casual), Atsuko, Koharu, Mari (Pop Idol), Kokona.'},
  {n:'Yesod',a:['elastic'],atk:'E',t:'Đô thị',d:7,time:'4:30',
   ph:'Phase 1 phá đèn để mở buff; phase 2 chạy trốn, bị tay phải Yesod chặn 2 lần. Yesod không bao giờ choáng.',
   sk:[['must','Unshakeable Bedrock · 不動の地盤','Boss <b>giảm 99% damage nhận</b>. Mỗi lần dùng EX, gọi 3 đèn xanh + 3 đèn đỏ. <b>Một học sinh phá 2 đèn trong vòng 2 giây</b> → 10 giây sau cả đội choáng và nhận 999.999 damage (xóa đội).','Phá <b>từng đèn một</b> bằng đòn đơn mục tiêu; <b>không dùng AoE ở phase 1</b>.'],
@@ -858,11 +871,11 @@ const BOSSES3=[
    'Insane+: boss Penetration <b>+300% Piercing Effectiveness</b>; Phase 1 Spit <b>+500%</b> lên giáp vàng, giáp vàng ăn một đòn là gục. Phase 2 hết phần phạt 500%, chỉ còn +300%.','Phase 1 không xếp Striker giáp vàng; tank Kurumi, thay thế Konoka, Eimi. Phase 2 Hoshino (Battle) đứng được.'],
       ['must','Phase 2 thùng phuy rỉ sét','Thùng phuy mỗi <b>10 giây thêm 1 stack</b>, gây damage mỗi 4 giây; trần stack <b>1 ở Normal–Extreme, 3 Insane, 5 Torment/Lunatic</b>. Mỗi lần giải debuff thùng phuy, đội nhận <b>+25% ATK và +75% tốc đánh trong 35 giây</b>. Mỗi stack đã giải cộng dồn thêm <b>5% damage cua nhận vào</b>, giữ tới hết lượt. Giải sớm từng stack là phí buff.','Erika chờ đủ <b>3 stack</b> rồi giải một lúc — không có thay thế ngang hàng cho việc giải 3 stack. Đây là lý do Erika nằm trong nhóm nên mượn.',['video/boss/DrumCrab/rusted-oil-drum.webp','video/boss/DrumCrab/oil-drum-stacks.webp'],
    'Thùng phuy +1 stack/10 giây, trần <b>1/3/5</b> theo độ khó. Mỗi lần giải: đội <b>+25% ATK, +75% tốc đánh 35 giây</b>; mỗi stack đã giải cộng dồn <b>+5% damage cua nhận vào</b>.','Erika chờ đủ <b>3 stack</b> mới giải; nên mượn nếu thiếu.'],
-      ['must','Counter Claw · Thế thủ tích lũy','Khi cua vào thế thủ Counter Claw, damage gây vào thế thủ được <b>tích lũy gấp 6 lần</b> (thanh đỏ). Trần tích lũy ban đầu: <b>900.000 Extreme · 3.000.000 Insane · 6.000.000 Torment · 10.000.000 Lunatic</b> (90.000 chỉ là Normal). Kích hoạt cần cẩu đúng lúc biến tích lũy thành <b>True damage lên boss</b>; không ngắt kịp thì tích lũy <b>dội vào đội, học sinh còn tối thiểu 2 HP</b>, kèm debuff Cost Recovery từ Insane.','Dồn EX đạn đỏ lên Càng phải để tích nhanh: Haruka (Dress) là DPS chính, Rio chép EX của Haruka. Canh cần cẩu sẵn sàng trước khi tích lũy chạm trần.',['video/boss/DrumCrab/counter-claw.webp','video/boss/DrumCrab/counter-claw-bar.webp'],
+      ['must','Counter Claw · Thế thủ tích lũy','Khi cua vào thế thủ Counter Claw, damage gây vào thế thủ được <b>tích lũy gấp 6 lần</b> (thanh đỏ). Trần tích lũy ban đầu: <b>900.000 Extreme · 3.000.000 Insane · 6.000.000 Torment · 10.000.000 Lunatic</b> (90.000 chỉ là Normal). Kích hoạt cần cẩu đúng lúc biến tích lũy thành <b>True damage lên boss</b>; không ngắt kịp thì tích lũy <b>dội vào đội, học sinh còn tối thiểu 2 HP</b>, kèm debuff Cost Recovery từ Insane.','Dồn EX đạn đỏ lên Càng phải để tích nhanh: Haruka (Dress) là DPS chính, Rio chép EX của Haruka (Dress). Canh cần cẩu sẵn sàng trước khi tích lũy chạm trần.',['video/boss/DrumCrab/counter-claw.webp','video/boss/DrumCrab/counter-claw-bar.webp'],
    'Counter Claw tích lũy <b>6 lần</b> damage vào thế thủ, trần <b>0,9 / 3 / 6 / 10 triệu</b> theo độ khó. Kích cần cẩu = <b>True damage lên boss</b>; trễ = dội vào đội còn <b>tối thiểu 2 HP</b>.','Haruka (Dress) dồn EX lên Càng phải, Rio chép EX.'],
       ['must','Cần cẩu & Groggy','Đánh thường nạp thanh cần cẩu; cần cẩu đầy kích hoạt gây <b>Groggy 20 giây, đội +100% Cost Recovery</b>, Càng phải lộ ra. Lượng damage cần nạp <b>tăng gấp đôi sau mỗi lần dùng</b> nên các lần kích sau khó hơn hẳn. Công thức nạp và HP từng bộ phận <b>chưa kiểm chứng</b> — trang không ghi số đoán.','Izuna và Izuna (Swimsuit) đánh thường nạp cần cẩu; thay thế Subaru, Shiroko*Terror. Giữ kích hoạt cho đúng Counter Claw thay vì kích ngay khi đầy.','video/boss/DrumCrab/cargo-crane.webp',
    'Cần cẩu đầy: <b>Groggy 20 giây +100% Cost Recovery</b>, Càng phải lộ ra; lần sau cần nạp gấp đôi.','Izuna, Izuna (Swimsuit) nạp bằng đánh thường; thay thế Subaru, Shiroko*Terror.'],
-      ['tip','Đội theo độ khó & người mượn','JP mùa 93: <b>Torment meta 2 lượt</b> tách riêng khỏi <b>đội clear phổ thông Himari + Nagisa (Swimsuit)</b> (Himari chỉ 6,65% usage, không gọi meta). Tier Phase 1 Insane+ gồm 4 core (DPS đạn đỏ phá Vỏ tàu, DPS đạn xanh phá Càng, giải debuff, tank) cộng 1–2 filler Additional Support; <b>Ibuki (Swimsuit)</b> là filler SPECIAL buffer nuôi hai DPS, khoảng <b>97% usage</b>, trụ cột không bỏ sót — bổ sung sau bảng đội gốc vì bảng làm trước khi em ra mắt, hai ảnh bảng đội kèm theo chưa có em. Người mượn theo dữ liệu: <b>Haruka (Dress) UE4</b>, tự có Haruka thì mượn <b>Erika</b>. Mốc UE trong đội mẫu là mốc đội mẫu/khuyến nghị giảm restart, không phải ngưỡng tối thiểu phổ quát. Lunatic chỉ có clear JP 5 đội đầu tư rất cao để tham khảo. Bấm nút <b>Đội độ khó</b> dưới cột trái để xem đủ Extreme → Lunatic.','Thay thế: tank Kurumi → Konoka, Eimi; phá Vỏ tàu Otogi → Eimi (Armed); DPS đạn xanh Aris (Armed) → Aris (Maid), Wakamo, Mutsuki (Dress); DPS Phase 2 Haruka (Dress) → Hina (Dress), Toki, Iroha (Swimsuit).',['video/boss/DrumCrab/team-building-p1.webp','video/boss/DrumCrab/team-building-p2.webp'],
+      ['tip','Đội theo độ khó & người mượn','JP mùa 93: <b>Torment meta 2 lượt</b> tách riêng khỏi <b>đội clear phổ thông Himari + Nagisa (Swimsuit)</b> (Himari chỉ 6,65% usage, không gọi meta). Tier Phase 1 Insane+ gồm 4 core (DPS đạn đỏ phá Vỏ tàu, DPS đạn xanh phá Càng, giải debuff, tank) cộng 1–2 filler Additional Support; <b>Ibuki (Swimsuit)</b> là filler SPECIAL buffer nuôi hai DPS, khoảng <b>97% usage</b>, trụ cột không bỏ sót — bổ sung sau bảng đội gốc vì bảng làm trước khi em ra mắt, hai ảnh bảng đội kèm theo chưa có em. Người mượn theo dữ liệu: <b>Haruka (Dress) UE4</b>, tự có Haruka (Dress) thì mượn <b>Erika</b>. Mốc UE trong đội mẫu là mốc đội mẫu/khuyến nghị giảm restart, không phải ngưỡng tối thiểu phổ quát. Lunatic chỉ có clear JP 5 đội đầu tư rất cao để tham khảo. Bấm nút <b>Đội độ khó</b> dưới cột trái để xem đủ Extreme → Lunatic.','Thay thế: tank Kurumi → Konoka, Eimi; phá Vỏ tàu Otogi → Eimi (Armed); DPS đạn xanh Aris (Armed) → Aris (Maid), Wakamo, Mutsuki (Dress); DPS Phase 2 Haruka (Dress) → Hina (Dress), Toki, Iroha (Swimsuit).',['video/boss/DrumCrab/team-building-p1.webp','video/boss/DrumCrab/team-building-p2.webp'],
    'Tier Phase 1: 4 core + 1–2 filler; Ibuki (Swimsuit) là filler SPECIAL buffer nuôi hai DPS, ~<b>97% usage</b> (bổ sung sau bảng gốc). Torment meta 2 lượt ≠ đội phổ thông Himari/Nagisa (Swimsuit). Mượn <b>Haruka (Dress) UE4</b> hoặc Erika.','Xem đủ đội ở nút <b>Đội độ khó</b>; thay thế tank Konoka, Eimi.']],
   k:['Otogi','Haruka (Dress)','Erika','Izuna (Swimsuit)'],
   s:'Mượn Haruka (Dress) UE4 hoặc Erika. HP bộ phận/công thức cần cẩu chưa kiểm chứng.',
@@ -873,7 +886,7 @@ const BOSSES3=[
    ['Insane/Torment phổ thông · Đội 1 Phase 1',['Aris (Armed)','Otogi','Niko','Kurumi'],['Himari','Nagisa (Swimsuit)'],'Khung clear phổ thông, không phải meta điểm cao mùa 93 (Himari 6,65% usage). Mốc Kamigame: Aris UE4, Otogi UE1, Niko 4★, Kurumi UE1, Himari 4★, Nagisa UE4. Filler Additional Support Phase 1 bổ sung sau bảng gốc: Ibuki (Swimsuit), SPECIAL buffer nuôi hai DPS (~97% usage), thay một slot Special khi roster cho phép.'],
    ['Insane/Torment phổ thông · Đội 2 Phase 2',['Izuna','Hoshino (Swimsuit)','Haruka (Dress)','Seia (Swimsuit)'],['Rio','Erika'],'Haruka DPS chính Càng phải, Rio chép EX, Erika giải ở 3 stack, Izuna nạp cần cẩu. Mượn Haruka (Dress) hoặc Erika tùy sở hữu.'],
    ['Torment meta mùa 93 · Đội 1 Phase 1',['Aris (Armed)','Niko','Otogi','Kurumi'],['Yuzu (Armed)','Ibuki (Swimsuit)'],'Điểm tham khảo 40.068.400 pt cả hai đội. Mở đầu: Kurumi → Ibuki (Swimsuit) → Yuzu (Armed) → Otogi → Niko. Aris UE4 bắt buộc trong đội mẫu, Otogi UE3 khuyến nghị (UE2 restart tăng mạnh), Ibuki UE2 khuyến nghị. Bào xuống mốc 110 triệu HP rồi rút.'],
-   ['Torment meta mùa 93 · Đội 2 Phase 2',['Izuna (Swimsuit)','Hoshino (Swimsuit)','Seia (Swimsuit)','Haruka (Dress)'],['Erika','Rio'],'Mở đầu: Erika → Hoshino (Swimsuit) → Rio → Haruka (Dress) → Seia (Swimsuit). Haruka UE4 là slot mượn; tự có Haruka thì mượn Erika, không mượn cả hai trong một đội. Izuna (Swimsuit) UE2+ khuyến nghị, Erika chỉ giải từ 3 stack.'],
+   ['Torment meta mùa 93 · Đội 2 Phase 2',['Izuna (Swimsuit)','Hoshino (Swimsuit)','Seia (Swimsuit)','Haruka (Dress)'],['Erika','Rio'],'Mở đầu: Erika → Hoshino (Swimsuit) → Rio → Haruka (Dress) → Seia (Swimsuit). Haruka UE4 là slot mượn; tự có Haruka (Dress) thì mượn Erika, không mượn cả hai trong một đội. Izuna (Swimsuit) UE2+ khuyến nghị, Erika chỉ giải từ 3 stack.'],
    ['Torment 3 lượt · thiếu trụ cột (1/3 Phase 1)',['Aris (Armed)','Otogi','Niko','Kurumi'],['Himari','Nagisa (Swimsuit)'],'Điểm tham khảo 39.366.720 pt. Mốc: Aris UE4, Otogi UE2+, Niko 4★, Kurumi UE1, Himari UE2, Nagisa UE3. Filler Additional Support Phase 1 bổ sung sau bảng gốc: Ibuki (Swimsuit), SPECIAL buffer nuôi hai DPS (~97% usage), thay một slot Special khi roster cho phép.'],
    ['Torment 3 lượt · thiếu trụ cột (2/3 bào Phase 2)',['Hoshino (Swimsuit)','Toki (Armed)','Haruka (Dress)','Izuna'],['Rio','Kisaki'],'Bào xuống khoảng 30 triệu HP, giả định thiếu cả Haruka lẫn Erika nên mượn Haruka UE4. Mốc: Hoshino UE3, Toki (Armed) UE2, Izuna UE4, Rio UE3, Kisaki UE4.'],
    ['Torment 3 lượt · thiếu trụ cột (3/3 kết thúc)',['Kei','Shiroko*Terror','Rena','Hoshino (Armed)'],['Michiru (Dress)','Marie'],'Kết thúc khoảng 30 triệu HP; cần cẩu kích hoạt cố định khoảng 2:55 và 1:05 theo đội mẫu. Mốc: Kei UE3, Shiroko*Terror UE4, Rena 3★, Hoshino (Armed) UE4, Michiru UE2, Marie UE3.'],
@@ -881,7 +894,7 @@ const BOSSES3=[
    ['Lunatic · tham khảo (2/5)',['Eimi (Armed)','Kokoro','Kurumi','Aris (Maid)'],['Koyuki (Pajamas)','Ritsu'],'Mốc đội mẫu: Eimi (Armed) UE2, Kokoro UE2, Kurumi UE2, Aris (Maid) UE3, Koyuki (Pajamas) UE1, Ritsu UE2.'],
    ['Lunatic · tham khảo (3/5)',['Iroha (Swimsuit)','Hoshino (Swimsuit)','Seia (Swimsuit)','Izuna'],['Fuuka (New Year)','Erika'],'Mốc đội mẫu: Iroha UE4, Hoshino UE3, Seia UE2, Izuna UE4, Fuuka (New Year) UE2, Erika UE1.'],
    ['Lunatic · tham khảo (4/5)',['Kokona','Toki','Shiroko*Terror','Toki (Armed)'],['Kisaki','Rio'],'Mốc đội mẫu: Kokona UE1, Toki UE4, Shiroko*Terror UE4, Toki (Armed) UE2, Kisaki UE4, Rio UE4.'],
-   ['Lunatic · tham khảo (5/5)',['Suzumi (Magical)','Kei','Rio (Armed)','Hoshino (Armed)'],['Marie','Reisa (Magical)'],'Mốc đội mẫu: Suzumi (Magical) UE2, Kei UE2, Rio (Armed) UE4, Hoshino (Armed) UE4, Marie UE4, Reisa (Magical) UE2. Toàn bộ học sinh đội chính đã có Global trước mốc dự kiến.']]},
+   ['Lunatic · tham khảo (5/5)',['Suzumi (Magical)','Kei','Rio (Armed)','Hoshino (Armed)'],['Marie','Reisa (Magical)'],'Mốc đội mẫu: Suzumi (Magical) UE2, Kei UE2, Rio (Armed) UE4, Hoshino (Armed) UE4, Marie UE4, Reisa (Magical) UE2. Đội tham khảo JP: Suzumi (Magical) và Reisa (Magical) chưa ra Global ở mốc Drum dự kiến 12/01/2027 (banner dự kiến 23/03/2027), Marie chưa có dữ liệu học sinh trên trang.']]},
  // Final Restriction Release (not TA/GA): floors 1→124, the armor alternates by season (v:1 = "one armor per season", not per body part).
  // Skills = floor 50+ (đạn đỏ attacks); Blue Archive Wiki / Fandom "The Fury of Set" guide, 11/2026
  {n:'Set (The Fury of Set)',a:['light','special'],v:1,atk:'E',t:'Ngoài trời',d:5,time:'4:30',
@@ -1173,20 +1186,37 @@ function bxZoomInit(img){const fr=img.parentElement;if(!fr)return;let z=1,tx=0,t
  img.addEventListener('pointerup',up);img.addEventListener('pointercancel',up);
  if(img.complete&&img.naturalWidth)fit();else img.addEventListener('load',fit,{once:true});}
 // avatar: owned = bright, missing = grey + dashed ring; i = opening-card number (cards 4-5 dashed: Global may allow only 3)
-const bxAv=(n,lab,i)=>{const o=bxOwn(n),full=n+(lab?' · '+lab:'')+(o?'':' · chưa có');
+const bxAv=(n,lab,i)=>{const o=bxOwn(n)&&!futOf(n),full=n+(lab?' · '+lab:'')+(futOf(n)?' · '+futLab(n):o?'':' · chưa có');
  /* tip1: the floating label is one short clause; the full role note stays in aria-label, and the old
     title= twin of data-tip is gone so hover never stacks two tooltips */
- const tip=bxQ(n+(lab?' · '+lab.split('. ')[0].replace(/\.$/,''):'')+(o?'':' · chưa có'));
+ const tip=bxQ(n+(lab?' · '+lab.split('. ')[0].replace(/\.$/,''):'')+(futOf(n)?' · '+futLab(n):o?'':' · chưa có'));
  return `<span class="bxa${o?'':' no'}" data-stu="${n}" data-tip="${tip}" role="button" tabindex="0" aria-label="${bxQ(full)}">${i!=null?`<b class="bxo${i>2?' x':''}">${i+1}</b>`:''}<span class="bxavw">${avImg(n,'bxav')}</span></span>`;};
 // EX opening cards: always 5 slots (Sensei 31/12); a boss with fewer
 // opening cards pads with EMPTY slots, never invented students. The
 // bottom strip is the student's ammo colour (TYPE token), not fixed.
 const bxEx=(n,i)=>{if(!n)return `<span class="bxex empty" aria-label="Slot ${i+1} trống"><b class="bxo">${i+1}</b><span class="bxexw"><span class="bxempty">EMPTY</span></span></span>`;
- const o=bxOwn(n),st=STAT[n],ammo=st&&TYPE[st.a]?TYPE[st.a][2]:'var(--son)';
- return `<span class="bxex${o?'':' no'}" data-stu="${n}" data-tip="${bxQ(n+(o?'':' · chưa có'))}" role="button" tabindex="0" aria-label="${bxQ(n)}" style="--ammo:${ammo}"><b class="bxo">${i+1}</b><span class="bxexw">${avImg(n,'bxav')}</span></span>`;};
+ const o=bxOwn(n)&&!futOf(n),st=STAT[n],ammo=st&&TYPE[st.a]?TYPE[st.a][2]:'var(--son)';
+ return `<span class="bxex${o?'':' no'}" data-stu="${n}" data-tip="${bxQ(n+(futOf(n)?' · '+futLab(n):o?'':' · chưa có'))}" role="button" tabindex="0" aria-label="${bxQ(n+(futOf(n)?' · '+futLab(n):''))}" style="--ammo:${ammo}"><b class="bxo">${i+1}</b><span class="bxexw">${avImg(n,'bxav')}</span></span>`;};
+/* pkgB: armor of the season that is open (or next) for this boss, from
+   data/live.js — GA rotates 3 armors per season, the static b.a is only
+   the boss's usual armor. Torment split is only stated where the page's
+   own schedule notes already record it (Shiro, Geburah). */
+const BXTOR={Shiro:'giáp đỏ + giáp xanh tới Torment, giáp tím chỉ Insane',
+ Geburah:'giáp xanh + giáp đỏ tới Torment, giáp vàng chỉ Insane'};
+const bxSeason=b=>{const R=window.LIVE&&window.LIVE.d&&window.LIVE.d.raids;if(!R)return null;
+ const k=keyOf(b),now=new Date();
+ const L=R.filter(r=>BOSS_KEYS.find(x=>r.b.toLowerCase().startsWith(x.toLowerCase()))===k)
+  .map(r=>({...r,S:new Date(r.s),E:new Date(r.e),a:r.a.filter(x=>AR[x])})).filter(r=>r.a.length)
+  .sort((x,y)=>x.S-y.S);
+ return L.find(r=>r.S<=now&&now<=r.E)||L.find(r=>r.S>now)||null;};
+const bxArm=b=>{const r=bxSeason(b);return r?r.a:b.a;};
+const bxSeasonLine=b=>{const r=bxSeason(b);if(!r)return '';
+ const now=new Date(),on=r.S<=now&&now<=r.E;
+ const dd=d=>d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit'});
+ return `<p class="bxs bxseason">${r.m} ${on?'đang mở':'sắp mở'} ${dd(r.S)} → ${dd(r.E)}: ${r.a.map(a=>AR[a][1].toLowerCase()).join(' + ')}${BXTOR[keyOf(b)]?' ('+BXTOR[keyOf(b)]+')':r.a.length>1?' (giáp Torment chưa ghi rõ trong dữ liệu trang)':''}. Mang DPS theo đạn khắc giáp của mùa này.</p>`;};
 // armor / ammo pills = the same .lpill buttons as pills() (one click listener opens the matchup popup); pills() itself reads
 // bossAtk, which is not defined yet when the pages are built, so the markup is written here
-const bxPills=b=>{const k=keyOf(b);return b.a.map(a=>`<button type="button" class="lpill" data-pa="${a}" data-bk="${k}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1]}</span></button>`).join('')
+const bxPills=b=>{const k=keyOf(b);return bxArm(b).map(a=>`<button type="button" class="lpill" data-pa="${a}" data-bk="${k}" data-tip="${AR[a][1]}" aria-label="${AR[a][1]}: nên mang đạn gì"><span class="ar ${AR[a][0]}">${AR[a][1]}</span></button>`).join('')
  +(AM[b.atk]?`<button type="button" class="lpill" data-pt="${b.atk}" data-bk="${k}" data-tip="Boss bắn ${AM[b.atk][1]}" aria-label="Boss bắn ${AM[b.atk][1]}: Striker nên mặc giáp gì"><span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span></button>`:'');};
 // students the visitor lacks, counted the same way as altLine (its popup lists exactly these)
 const bxMiss=b=>[...new Set([...b.k,...(b.team?[...b.team[1],...b.team[2]]:[]),...(b.op||[])])].filter(n=>!(n in OWN)).length;
@@ -1201,11 +1231,11 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
  const cards=`<div class="bxlg">${BXG.filter(([c])=>b.sk.some(s=>s[0]===c)).map(([c,l])=>`<span class="${c}"><i></i>${l}</span>`).join('')}</div>
   <div class="bxgrid">${bxOrd(b).map(i=>{const s=b.sk[i],c=s[0];
    return `<button type="button" class="bxc ${c}" data-bk="${k}" data-i="${i}" aria-label="${MX[c]}: ${bxQ(s[1])}"><img class="bxi" src="${bxIc(k,i)}" alt="" loading="lazy" onerror="bxIcErr(this,'${k}')"><span class="bxn">${s[1].split(' · ')[0]}</span>${s[4]?'<i class="bxpl" aria-hidden="true">▶</i>':''}<i class="bxdot" aria-hidden="true"></i></button>`;}).join('')}</div>`;
- return `<div class="bpage" data-key="${k}" data-a="${b.a.join(' ')}">
-  <div class="bxh" style="--c:${AR[b.a[0]][4]}">
+ return `<div class="bpage" data-key="${k}" data-a="${bxArm(b).join(' ')}">
+  <div class="bxh" style="--c:${AR[bxArm(b)[0]][4]}">
    <div class="bxhero">${bossImg(k,'Portrait','bxpor'+(k==='Set'?' tall':''))}<div class="bxht"><h3>${bossImg(k,'Icon','bxico')}<span>${b.n}</span></h3><span class="dif d${b.d}">${DIFF[b.d]}</span></div></div>
    <div class="bxpills">${bxPills(b)}<span class="bxmeta">📍 ${b.t}</span><span class="bxmeta">⏱ ${b.time}</span>${b.v?'<span class="bxmeta">FRR</span>':''}</div>
-   <p class="bxph">${b.ph}</p></div>
+   ${bxSeasonLine(b)}<p class="bxph">${b.ph}</p></div>
   <div class="bxm">${(b.stb||b.stbm)?`<div class="bxtop"><div class="bxstb">${b.stbm?bxStbM(b.stbm,b.stbh):bxStb(b.stb)}${b.st?`<p class="bxstf">${b.st}</p>`:''}</div><div class="bxcards">${cards}</div></div>`:cards}${bxLore(k)}</div>
   <div class="bxt">
    ${b.team?`<div class="bxk">Đội gợi ý <small>${b.team[0]}</small></div><div class="bxrow bxteam">${b.team[1].map(n=>bxAv(n,ro(n)||'Striker')).join('')}<span class="bxplus">+</span>${b.team[2].map(n=>bxAv(n,ro(n)||'Special')).join('')}</div>`:''}
@@ -1255,7 +1285,8 @@ function bxFlow(b,from){const g=GUIDE[keyOf(b)]||{fl:[]},arms=['light','heavy','
   <p>Boss bắn <span class="tag ${AM[b.atk][0]}">${AM[b.atk][1]}</span>: Striker ${good.map(ch).join(' ')} chỉ nhận 50%${bad.length?`; tránh để giáp ${bad.map(ch).join(' ')} đứng đầu`:''}.</p></div>
   ${g.fl.length?`<ol class="bxfl">${g.fl.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p class="apnone">Chưa có diễn biến trận cho boss này.</p>'}`,from);}
 // drum1: full team list by difficulty (the left column only fits one avatar row)
-function bxTeams(b,from){apOpen(`${bxHd(b,'Đội theo độ khó')}<div class="bxteams">${b.teams.map(t=>`<section><h5>${t[0]}</h5><div class="keys">${t[1].map(nm).join('')}<span class="plus">+</span>${t[2].map(nm).join('')}</div><p class="nostu">${t[3]}</p></section>`).join('')}</div>`,from);}
+function bxTeams(b,from){const chip=n=>STAT[n]||n in OWN?nm(n):`<span class="chip no">${n}<span class="ue u0">chưa có dữ liệu Global</span></span>`;
+ apOpen(`${bxHd(b,'Đội theo độ khó')}<div class="bxteams">${b.teams.map(t=>`<section><h5>${t[0]}</h5><div class="keys">${t[1].map(chip).join('')}<span class="plus">+</span>${t[2].map(chip).join('')}</div><p class="nostu">${t[3]}</p></section>`).join('')}</div>`,from);}
 function bxAlt(b,from){apOpen(`${bxHd(b,'Học sinh bạn còn thiếu')}<div class="bxalt">${altLine(b)}</div>`,from);}
 // "Khắc hệ" / "Thẻ mở màn": the old reference cards kept in #bInfo (index.html)
 function bxInfo(w,from){const I=document.getElementById('bInfo');if(!I)return;const o=I.querySelector('#order');
@@ -1283,14 +1314,14 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 
 // ---- one boss per page: tabs + icon strip + prev / next
 const bxMode=b=>b.v?'FRR':'TA · GA';
-const bxLab=b=>`${b.n}, ${b.a.map(a=>AR[a][1]).join(' + ')}, ${b.t}, ${b.time}, ${bxMode(b)}`;
+const bxLab=b=>`${b.n}, ${bxArm(b).map(a=>AR[a][1]).join(' + ')}, ${b.t}, ${b.time}, ${bxMode(b)}`;
 /* uxg2: one caption line under the icon strip so the row reads without tapping each icon;
    hover/focus previews that boss, leaving returns to the chosen one */
 function bxCap(k){const b=BOSSES3.find(x=>keyOf(x)===k),el=document.getElementById('bselCap');if(!b||!el)return;
- el.innerHTML=`<b>${b.n}</b>`+b.a.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join('')
+ el.innerHTML=`<b>${b.n}</b>`+bxArm(b).map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join('')
   +`<span class="bxmeta">${b.t}</span><span class="bxmeta">${b.time} · ${bxMode(b)}</span>`;}
 function renderSel(){const s=document.getElementById('bsel');s.innerHTML=visible().map(b=>{const k=keyOf(b);
-  return `<button type="button" data-k="${k}" style="--c:${AR[b.a[0]][4]}" class="${k===CUR?'on':''}" title="${bxQ(b.n)}" aria-label="${bxQ(bxLab(b))}"${k===CUR?' aria-current="true"':''}>${bossImg(k,'Icon','bsi')}</button>`;}).join('');
+  return `<button type="button" data-k="${k}" style="--c:${AR[bxArm(b)[0]][4]}" class="${k===CUR?'on':''}" title="${bxQ(b.n)}" aria-label="${bxQ(bxLab(b))}"${k===CUR?' aria-current="true"':''}>${bossImg(k,'Icon','bsi')}</button>`;}).join('');
  // keep the chosen icon in view by scrolling the strip only (scrollIntoView would also scroll the page)
  const on=s.querySelector('.on');if(on)s.scrollLeft=on.offsetLeft-(s.clientWidth-on.offsetWidth)/2;}
 function showBoss(k,flash){if(!BOSSES3.some(b=>keyOf(b)===k))return;CUR=k;
@@ -1333,8 +1364,8 @@ const SCHED=[
  {m:'GA',k:'Binah',n:'Binah',a:['light','heavy','elastic'],s:'2026-12-01T11:00:00+09:00',e:'2026-12-08T03:59:59+09:00',
   x:'Mùa 36 · Ngoài trời. 3 giáp theo bản JP cùng mùa: giáp đỏ và giáp vàng tới Torment, giáp tím tới Insane'},
  {m:'TA',k:'Perorodzilla',n:'Perorodzilla',a:['special'],s:'2026-12-15T11:00:00+09:00',e:'2026-12-22T03:59:59+09:00',x:'Trong nhà · lịch dự đoán theo JP'},
- {m:'GA',k:'Shiro',n:'Shiro & Kuro',a:['light','special','elastic'],s:'2026-12-29T11:00:00+09:00',e:'2027-01-05T03:59:59+09:00',x:'Đô thị · giáp đỏ và giáp xanh tới Torment · lịch dự đoán theo JP'},
- {m:'TA',k:'Drum',n:'Drum Crab',a:['light','special'],s:'2027-01-12T11:00:00+09:00',e:'2027-01-19T03:59:59+09:00',x:'Đô thị · lịch dự đoán theo JP'}];
+ {m:'GA',k:'Shiro',n:'Shiro & Kuro',a:['light','special','elastic'],s:'2026-12-29T11:00:00+09:00',e:'2027-01-05T03:59:59+09:00',f:'off',x:'Đô thị · giáp đỏ + giáp xanh tới Torment, giáp tím chỉ Insane'},
+ {m:'TA',k:'Drum',n:'Drum Crab',a:['light','special'],s:'2027-01-12T11:00:00+09:00',e:'2027-01-19T03:59:59+09:00',f:'pred',x:'Đô thị · boss/địa hình/giáp đã có trong roadmap chính thức, ngày giờ là dự đoán'}];
 // Daily data from data/live.js (GitHub Actions, scripts/update_live.mjs; source ba.joexyz.online). If the file is missing the
 // hand-written lists are used as they are. A hand-written season keeps its note and only takes the newer dates;
 // a season not written by hand is added with a short note. Armor the site has no chip for (Composite) is dropped.
@@ -1344,7 +1375,8 @@ const bkey=b=>BOSS_KEYS.find(k=>b.toLowerCase().startsWith(k.toLowerCase()))||b;
 if(LV&&LV.raids)LV.raids.forEach(r=>{const k=bkey(r.b),a=r.a.filter(x=>AR[x]),o=SCHED.find(x=>x.m===r.m&&x.k===k&&near(x.s,r.s));
  if(o){o.s=r.s;o.e=r.e;return;}
  if(!a.length)return;const B=BOSSES3.find(b=>keyOf(b)===k);
- SCHED.push({m:r.m,k,n:B?B.n:r.b,a,s:r.s,e:r.e,x:'Tự thêm theo lịch dự đoán của ba.joexyz.online'});});
+ SCHED.push({m:r.m,k,n:B?B.n:r.b,a,s:r.s,e:r.e,f:'pred',
+  x:(B?B.t.split(' · ')[0]:'')+(BXTOR[k]?' · '+BXTOR[k]:'')+' · boss/địa hình/giáp theo roadmap, ngày giờ dự đoán'});});
 // modes shown as cards / ranked for the lobby: key -> card title, short label for text. Only TA and GA: Set belongs to
 // Final Restriction Release, a separate mode: it has its own lobby card (FRR / frrTile), its guide stays in Cơ chế boss
 const MODES=[['TA','TOTAL ASSAULT','Total Assault'],['GA','GRAND ASSAULT','Grand Assault']];
@@ -1384,11 +1416,11 @@ const JFDG={indoor:'Trong nhà',outdoor:'Ngoài trời',urban:'Đô thị'};
 // from Joe/YuzuTrends (27/12/2026), Chokmah 10/03 armor/terrain from JP season 33, its dates only inferred from the 4-week Wed->Tue
 // rhythm. Times UTC. k = BOSSES3 key, a = armor (AR key), g = terrain (JFDG key). Keep chronological: the list shows the first 3 open.
 const FRR=[
- {m:'FRR',k:'Set',n:'The Fury of Set',a:'light',g:'outdoor',s:'2026-11-11T02:00:00Z',e:'2026-12-07T18:59:00Z'},
- {m:'FRR',k:'Chokmah',n:'Chokmah',a:'special',g:'outdoor',s:'2026-12-09T02:00:00Z',e:'2027-01-04T18:59:00Z'},
- {m:'FRR',k:'Tiphareth',n:'Tiphareth',a:'heavy',g:'indoor',s:'2027-01-06T02:00:00Z',e:'2027-02-08T18:59:00Z'},
- {m:'FRR',k:'Set',n:'The Fury of Set',a:'special',g:'outdoor',s:'2027-02-10T02:00:00Z',e:'2027-03-08T18:59:00Z'},
- {m:'FRR',k:'Chokmah',n:'Chokmah',a:'heavy',g:'outdoor',s:'2027-03-10T02:00:00Z',e:'2027-04-05T18:59:00Z'}];
+ {m:'FRR',k:'Set',n:'The Fury of Set',a:'light',g:'outdoor',s:'2026-11-11T02:00:00Z',e:'2026-12-07T18:59:00Z',f:'off'},
+ {m:'FRR',k:'Chokmah',n:'Chokmah',a:'special',g:'outdoor',s:'2026-12-09T02:00:00Z',e:'2027-01-04T18:59:00Z',f:'off'},
+ {m:'FRR',k:'Tiphareth',n:'Tiphareth',a:'heavy',g:'indoor',s:'2027-01-06T02:00:00Z',e:'2027-02-08T18:59:00Z',f:'pred'},
+ {m:'FRR',k:'Set',n:'The Fury of Set',a:'special',g:'outdoor',s:'2027-02-10T02:00:00Z',e:'2027-03-08T18:59:00Z',f:'pred'},
+ {m:'FRR',k:'Chokmah',n:'Chokmah',a:'heavy',g:'outdoor',s:'2027-03-10T02:00:00Z',e:'2027-04-05T18:59:00Z',f:'suy'}];
 // JFD seasons from data/live.js: a hand-written season keeps its rules and only takes the newer dates; a new one is
 // added as predicted (p:1) and not checked (u:1). The API calls Assault "Destruction" (assumed, Game8 突破演習).
 // The 4 type names are written here because JTYPE is defined further down (it cannot be read yet at this point).
@@ -1410,6 +1442,12 @@ function pills(A,bk,sm){const at=bk?bossAtk(bk):'',tg=sm?'span':'button',ex=sm?'
   +(at?`<${tg} class="lpill${ex}" data-pt="${at}" data-bk="${bk}" data-tip="Boss bắn ${AM[at][1]}" aria-label="Boss bắn ${AM[at][1]}: Striker nên mặc giáp gì"><span class="tag ${AM[at][0]}">${AM[at][1]}</span></${tg}>`:'');}
 // card status + the one-line open → close band with the countdown on the right
 const stOf=(b,now)=>now<b.S?['soon','Sắp mở']:now<=b.E?['on','Đang diễn ra']:['off','Đã kết thúc'];
+/* pkgB: every season says whether it is official, predicted or inferred.
+   f:'off' official · 'pred' predicted dates · 'suy' inferred dates. A season
+   already open in game is official whatever the forecast said. */
+const stag=(b,now)=>{const on=b.S<=now&&now<=b.E,f=on?'off':(b.f||'pred');
+ const lab=f==='off'?'Chính thức':f==='suy'?'Ngày suy':'Dự đoán';
+ return `<span class="stag ${f}" title="${f==='off'?'Đã xác nhận trong game / thông báo chính thức':f==='suy'?'Ngày suy theo nhịp mùa, chưa có nguồn công bố':'Lịch dự đoán theo JP, chưa xác nhận trong game'}">${lab}</span>`;};
 function whenHTML(b,now,none){const st=stOf(b,now),T=st[0]==='soon'?b.S:b.E;
  return `<div class="when"><span class="wl"><b>${VNs(b.S)}</b><span class="wto">→</span><b>${VNs(b.E)}</b></span>
   ${st[0]==='off'?`<span class="wc">${none}</span>`:`<span class="wc">${st[0]==='soon'?'Mở sau':'Còn lại'} <span class="cd" data-t="${T.getTime()}">${left(T-now)}</span></span>`}</div>`;}
@@ -1553,19 +1591,19 @@ function renderLive(){const now=new Date();
    :`<div class="k">Học sinh quan trọng trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
    ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul>`:''}</div>`;};
  document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
-  return `<div class="lc has-avo"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}<span class="st ${st[0]}">${st[1]}</span></div>
+  return `<div class="lc has-avo"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}${stag(b,now)}<span class="st ${st[0]}">${st[1]}</span></div>
    <h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills(b.a,b.k)}</span></h3>
-   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}
+   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}${b.x?`<p class="lnote">${b.x}</p>`:''}
    <details class="lqk has-avo"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: the nearest four TA / GA seasons (one full row on desktop, two rows on tablet/phone)
  const dd=dshort;
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S).slice(0,4)
   .map(x=>{const on=x.S<=now;
-   return `<div class="ls${on?' on':''}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}</span>
+   return `<div class="ls${on?' on':''}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}${stag(x,now)}</span>
    <span class="lrw"><a href="#teams" class="bl" data-k="${x.k}"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b></a><span class="la">${pills(x.a,x.k,1)}</span></span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
- document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");}
+ document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · mùa đang mở là chính thức, mùa sắp tới ghi Dự đoán trên thẻ");}
 renderLive();
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-raid.on'))return;const now=Date.now();let flip=false;
@@ -1583,22 +1621,24 @@ const BAN=[
   ['Sena (Casual)','S','heavy','Striker','Healer','S','','maybe','Healer Striker chuyên hồi máu liên tục: EX 5 cost gắn hồi máu cho đồng đội trong vùng tròn suốt 32 giây (53% trị liệu), NS cứ 40 giây lại tăng trị liệu, tốc đánh của bản thân. Đất dụng rõ nhất là Kurokage, nơi máu xám bào cả đội liên tục, cần hồi bền thay vì hồi một cục; raid thường JP gần như không dùng (cao nhất Perorodzilla 2,3%). Chỉ tỏa sáng ở một boss, EX lại đắt nên verdict cân nhắc: quay nếu bạn thiếu healer hồi liên tục cho Kurokage. Hàng thường trực, UE2 trở lên mới đủ lượng hồi.'],
   ['Juri (Part-Timer)','M','light','Striker','Tank','A','','skip','Tank đạn xanh chịu đòn kèm hiệu ứng: EX gây Chill và Sợ hãi, bản thân bị khống chế thì tự hồi máu nên càng bị đánh càng lì. Đất dụng gần như chỉ có Hovercraft phase 1; raid khác dữ liệu JP gần như không ai dùng (cao nhất 0,03% ở Perorodzilla). Ngoài Hovercraft tank khác làm tốt hơn, em là hàng thường trực quay lệch vẫn ra. Chỉ cân nhắc khi đua hạng Hovercraft thiếu tank hợp cơ chế, hoặc thích nhân vật.'],
   ['Nagusa','S','elastic','Striker','DPS','ngoài top A','','skip','DPS đạn tím đánh càng đau khi địch còn nhiều máu, EX mạnh gấp khoảng 3 lần ở đầu trận nên hợp mở màn dồn damage. Đất dụng hẹp ở Final Restriction Release: Game8 xếp SS Tiphareth giáp tím, S ở Yesod; raid thường JP gần như không ai dùng (cao nhất 0,03%). DPS đạn tím khác ổn định suốt trận hơn, em không có trong bảng tier Game8, hàng thường trực. Chỉ cân nhắc khi đua hạng Tiphareth/Yesod, hoặc thích nhân vật.'],
-  ['Niya','S','heavy','Special','DPS','A','','skip','DPS đạn tím slot Special kiêm hỗ trợ: EX 4 cost giảm DEF địch trong vùng tới 33,3%, càng nhiều địch càng đau, Sub Skill tăng hồi cost cả đội. Đất dụng Kurokage, Tiphareth, Joint Firing Drill phòng thủ theo Game8; mức dùng JP thấp, cao nhất 1,25% ở Perorodzilla. Bạn đã có Mika (Swimsuit), Hanako (Swimsuit) mạnh hơn, em là hàng thường trực. Chỉ cân nhắc khi thiếu DPS đạn tím slot Special, đua hạng Kurokage, hoặc thích nhân vật.']]},
+  ['Niya','S','heavy','Special','DPS','A','','skip','DPS đạn tím slot Special kiêm hỗ trợ: EX 4 cost giảm DEF địch trong vùng tới 33,3%, càng nhiều địch càng đau, Sub Skill tăng hồi cost cả đội. Đất dụng Kurokage, Tiphareth, Joint Firing Drill phòng thủ theo Game8; mức dùng JP thấp, cao nhất 1,25% ở Perorodzilla. Ai đã có Mika (Swimsuit) hoặc Hanako (Swimsuit) thì hai em đó mạnh hơn; Niya là hàng thường trực. Chỉ cân nhắc khi thiếu DPS đạn tím slot Special, đua hạng Kurokage, hoặc thích nhân vật.']]},
  {s:'2026-12-08T02:00:00Z',e:'2026-12-22T01:59:59Z',type:['new','perm'],st:[
   ['Kokoro','M','special','Striker','Buffer','SS','','go','Buffer slot Striker: EX 2 cost đổi qua lại hai dạng buff cho 1 đồng đội, tăng tới 69,2% damage EX rồi tới 69,2% damage đòn thường, Normal và Sub; lần đầu buff một Attacker thì hiệu ứng dài gấp 3. Normal giảm tới 24,7% ATK boss. Raid JP: Goz 65,1% tự có và 13,9% đi mượn, Shiro & Kuro 64,1%. Hàng thường trực nhưng nên quay vì rẻ và đa dụng; UE tăng thời gian buff, không cần UE cao ngay. Lưu ý giáp xanh của em bị đạn xanh của Perorodzilla khắc, độ khó cao dễ gục.'],
   ['Kotone','E','special','Striker','Tank','S','','maybe','Tank giáp xanh: EX 2 cost tự hồi máu, nạp đạn ngay, đòn thường mạnh hơn tới lần nạp sau, đứng tuyến đầu khá lì. Cứ 35 giây tăng tới 15,7% damage EX cho 3 đồng đội, đòn thường có 30% cơ hội giảm tới 12,3% DEF mục tiêu. Raid JP dùng rất ít: cao nhất Nightmare Train 6,5%, boss khác dưới 0,5%. Hàng thường trực, cân nhắc: chỉ quay nếu dư Pyroxene sau Kokoro trong cùng đợt banner hoặc thiếu tank giáp xanh; quay lệch banner khác vẫn ra được. UE chỉ thêm hồi máu, không bắt buộc.']]},
- {s:'2026-12-22T02:00:00Z',e:'2027-01-05T01:59:59Z',type:['rerun','limited'],st:[
+ {s:'2026-12-22T02:00:00Z',e:'2027-01-05T01:59:59Z',type:['rerun','limited'],
+  note:['<b>Đợt trộn:</b> Seia (Swimsuit) và Hasumi (Swimsuit) là Limited mở lại; Kasumi (Swimsuit), Moe (Swimsuit) và Fubuki (Swimsuit) là hàng thường trực, sau đợt vẫn lệch ra ở banner khác được.'],st:[
   ['Kasumi (Swimsuit)','P','special','Special','Buffer','A','','skip','Buffer Special chuyên hỗ trợ đội đạn vàng: SS tăng 30,2% hiệu quả đạn vàng cho cả đội khi có mặt, EX 3 cost đánh 1 địch, nếu địch giáp vàng thì gắn thêm 41% damage khắc hệ phải chịu trong 28 giây, tức boss giáp vàng ăn damage đạn vàng đau hơn. Đất dụng hẹp mà rõ: Geburah giáp vàng có 22,1% đội top JP tự mang, 30,7% đi mượn, ngoài ra gần như không ai dùng. Game8 xếp tier A nên verdict bỏ qua, trừ khi bạn đua Geburah giáp vàng, thiếu buffer đạn vàng. Hàng thường trực, UE2 là mức dừng hợp lý.'],
-  ['Seia (Swimsuit)','P','special','Striker','Buffer','SS','L','maybe','Buffer slot Striker, bản thay Kisaki ở hàng trước: EX 3 cost tăng 74,1% damage EX cho 1 đồng đội trong 25 giây, thấp hơn Kisaki (80,7%) nhưng lâu hơn hẳn (25 giây so với 15 giây), buff vào nhanh và không chiếm slot Special, đội còn chỗ cho buffer giảm cost. Normal còn hồi máu cho mình và 1 đồng đội. Raid JP: Binah giáp vàng 97,5%, Shiro & Kuro 85,5%, Goz giáp vàng 74,1%. Cân nhắc vì đã có Kisaki thì hai em thay phiên tùy trận; nhưng đây là hàng limited, lỡ là chờ rerun, nên nâng tới UE2.'],
+  ['Seia (Swimsuit)','P','special','Striker','Buffer','SS','L','maybe','Buffer slot Striker, bản thay Kisaki ở hàng trước: EX 3 cost tăng 74,1% damage EX cho 1 đồng đội trong 25 giây, thấp hơn Kisaki (80,7%) nhưng lâu hơn hẳn (25 giây so với 15 giây), buff vào nhanh và không chiếm slot Special, đội còn chỗ cho buffer giảm cost. Normal còn hồi máu cho mình và 1 đồng đội. Raid JP: Binah giáp vàng 97,5%, Shiro & Kuro 85,5%, Goz giáp vàng 74,1%. Cân nhắc: ai đã có Kisaki thì hai em thay phiên tùy trận; nhưng đây là hàng limited, lỡ là chờ rerun, nên nâng tới UE2.'],
   ['Hasumi (Swimsuit)','P','light','Striker','DPS','S','L','pvp','DPS đạn vàng diện rộng, đất chính là PvP: EX 5 cost bắn hình quạt rất dài 866% xuyên qua tank tới hàng sau, tầm 750, có vật cản che nên đứng sau khá an toàn; càng trúng nhiều địch, Crit DMG càng tăng cho phát sau. Ở JP em là DPS hàng đầu PvP, còn raid gần như không ai dùng, cao nhất 0,2% ở Hod. Chỉ quay nếu bạn đua hạng PvP cao và chưa có em; không chơi PvP thì bỏ qua, để Pyroxene cho Seia (Swimsuit) trong cùng đợt banner. Hàng limited; dùng thì nâng sao cao, UE1 đã có mặt rõ trong PvP.'],
   ['Moe (Swimsuit)','S','special','Striker','DPS','ngoài top A','','skip','DPS đạn tím dồn damage một mục tiêu: EX 6 cost gây tới 1.892% ATK lên địch được chọn, damage phụ lên địch quanh đó, Sub Skill cộng damage đánh địch cỡ lớn. Cost rất nặng nên nhịp EX chậm, Game8 nhận xét ít nội dung dùng tới, dữ liệu JP gần như không ai dùng (cao nhất 0,01%). DPS đạn tím khác rẻ cost, ổn định hơn, em là hàng thường trực. Chỉ cân nhắc khi thiếu hẳn DPS đạn tím, sưu tầm, hoặc thích nhân vật.'],
-  ['Fubuki (Swimsuit)','E','heavy','Special','DPS','A','','skip','DPS đạn đỏ slot Special: EX 4 cost đánh ba vòng tròn lồng nhau, vòng trong tới 1.102%, xuyên qua khiên địch; Sub Skill cộng 30,2% hiệu quả đạn đỏ cả đội. Đất dụng chính Geburah, EX xuyên khiên phá cột băng nhanh, dữ liệu JP khoảng 6,28% đội top dùng ở Geburah giáp đỏ. Bạn đã có Hina (Dress), Iroha (Swimsuit) gánh damage đạn đỏ, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Geburah thiếu người phá cột băng, hoặc thích nhân vật.']]},
+  ['Fubuki (Swimsuit)','E','heavy','Special','DPS','A','','skip','DPS đạn đỏ slot Special: EX 4 cost đánh ba vòng tròn lồng nhau, vòng trong tới 1.102%, xuyên qua khiên địch; Sub Skill cộng 30,2% hiệu quả đạn đỏ cả đội. Đất dụng chính Geburah, EX xuyên khiên phá cột băng nhanh, dữ liệu JP khoảng 6,28% đội top dùng ở Geburah giáp đỏ. Ai đã có Hina (Dress) hoặc Iroha (Swimsuit) gánh damage đạn đỏ thì càng không cần em; em là hàng thường trực. Chỉ cân nhắc khi đua hạng Geburah thiếu người phá cột băng, hoặc thích nhân vật.']]},
  {s:'2027-01-05T02:00:00Z',e:'2027-01-19T01:59:59Z',type:['new','perm'],st:[
   ['Anna','P','light','Striker','DPS','A','','skip','DPS đạn vàng khởi động chậm: EX 6 cost đánh một mục tiêu tới 2.235%, cả đội hạ địch tích Huân chương cộng damage, đủ 4 cái EX chắc chắn chí mạng. Mạnh ở màn nhiều lính như Chesed, Tiphareth giáp vàng theo Game8, boss đứng một mình tích rất lâu; dữ liệu JP gần như không ai dùng, cao nhất 0,14% ở Hod. Neru (School) và Mika mạnh hơn sẵn, em là hàng thường trực. Chỉ cân nhắc khi thiếu DPS đạn vàng đánh đông, hoặc thích nhân vật.'],
   ['Erina','S','light','Special','Buffer','A','','skip','Buffer slot Special cấp khiên kèm buff: EX 3 cost tạo khiên cho đồng đội trong vùng, thả Pudding tăng ATK tới 26,5%, Sub Skill cộng 17,3% ATK cả đội. Đất dụng gần như chỉ Tiphareth ở Final Restriction Release, Game8 xếp SS; raid thường JP gần như không ai dùng, cao nhất 0,07% ở Drum Crab. Ngoài Tiphareth buffer như Kaede thay được phần lớn, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Tiphareth, hoặc thích nhân vật.']]},
- {s:'2027-01-19T02:00:00Z',e:'2027-02-02T01:59:59Z',type:['new','perm'],st:[
-  ['Tsumugi','P','special','Striker','Tank','A','','skip','Tank đạn vàng gây hỗn loạn: EX 3 cost đánh vùng tới 640%, gây Confusion tới 5 giây, sau EX giảm damage nhận, cứ 40 giây tự hồi máu. Đất dụng Chesed và PvP, Game8 xếp SS ở Chesed; dữ liệu JP khoảng 3,89% đội top dùng ở Nightmare Train, boss khác gần như không. Bạn đã có Tsubaki làm tank chính, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Chesed, PvP cần khống chế diện rộng, hoặc thích nhân vật.'],
-  ['Eri','S','special','Striker','DPS','A','','skip','DPS đạn tím đánh đơn: EX 5 cost gây tới 1.368% lên một mục tiêu, hạ địch bằng EX thường tích Magical Charge để đòn sau mạnh hơn, Normal Skill giảm kháng Crit DMG địch. Đất dụng rất hẹp, Game8 chỉ chấm C Total Assault, A Grand Assault; dữ liệu JP gần như không ai dùng, cao nhất 0,03%. Bạn đã có Mika (Swimsuit) và Hanako (Swimsuit) mạnh hơn hẳn, em là hàng thường trực. Chỉ cân nhắc khi sưu tầm hoặc thích nhân vật.'],
+ {s:'2027-01-19T02:00:00Z',e:'2027-02-02T01:59:59Z',type:['new','perm'],
+  note:['<b>Đợt trộn:</b> Miyako (Swimsuit) và Saki (Swimsuit) là rerun; không phải mọi em trong đợt đều mới. Em không có nhãn Limited/FEST cạnh tên là hàng thường trực.'],st:[
+  ['Tsumugi','P','special','Striker','Tank','A','','skip','Tank đạn vàng gây hỗn loạn: EX 3 cost đánh vùng tới 640%, gây Confusion tới 5 giây, sau EX giảm damage nhận, cứ 40 giây tự hồi máu. Đất dụng Chesed và PvP, Game8 xếp SS ở Chesed; dữ liệu JP khoảng 3,89% đội top dùng ở Nightmare Train, boss khác gần như không. Ai đã có Tsubaki làm tank chính thì càng không cần em; em là hàng thường trực. Chỉ cân nhắc khi đua hạng Chesed, PvP cần khống chế diện rộng, hoặc thích nhân vật.'],
+  ['Eri','S','special','Striker','DPS','A','','skip','DPS đạn tím đánh đơn: EX 5 cost gây tới 1.368% lên một mục tiêu, hạ địch bằng EX thường tích Magical Charge để đòn sau mạnh hơn, Normal Skill giảm kháng Crit DMG địch. Đất dụng rất hẹp, Game8 chỉ chấm C Total Assault, A Grand Assault; dữ liệu JP gần như không ai dùng, cao nhất 0,03%. Ai đã có Mika (Swimsuit) hoặc Hanako (Swimsuit) thì hai em đó mạnh hơn hẳn; Eri là hàng thường trực. Chỉ cân nhắc khi sưu tầm hoặc thích nhân vật.'],
   ['Kanoe','M','heavy','Striker','Tank','S','','maybe','Tank giáp vàng tự lo được cho mình: EX 3 cost giải ngay 1 debuff trên bản thân kèm hồi máu liên tục 20 giây, NS giảm kháng chí mạng của địch trong vùng, SS tăng hồi cost cho cả đội. Đây là chìa khóa Perorodzilla độ khó cao, nơi tia laser gắn debuff trừ DEF bắt buộc phải giải: JP dùng em ở 84,7% đội top Perorodzilla và 20,3% ở Hod. Verdict cân nhắc vì đất dụng dồn vào một boss, nhưng thiếu em thì Perorodzilla Insane trở lên rất cực. Hàng thường trực, UE1 là dùng tốt, không cần đầu tư sâu.'],
   ['Miyako (Swimsuit)','E','heavy','Striker','Tank','A','','skip','Tank đạn đỏ máu dày, né cao: EX chỉ 2 cost, vừa chịu đòn vừa giảm kháng Crit DMG của địch để đội đánh đau hơn. Đất dụng là raid cần tank đạn đỏ như Gregorius, Chesed, nhưng mức dùng thật ở JP rất thấp, cao nhất 1,14% ở Geburah giáp đỏ. Tank khác thường thay được, em là hàng thường trực. Chỉ cân nhắc khi thiếu hẳn tank cho Gregorius, đua hạng boss đó, hoặc thích nhân vật.'],
   ['Saki (Swimsuit)','E','heavy','Striker','Buffer','A','','skip','Buffer Striker gắn debuff: EX 4 cost đánh một mục tiêu kèm 3 debuff giảm DEF, ATK và kháng chí mạng trong 50 giây, có mặt là bản thân và slot Special được cộng ATK. Đất dụng chính Gregorius và Geburah, dữ liệu JP khoảng 6,51% đội top dùng ở Geburah giáp đỏ. Ngoài đó debuffer khác gọn hơn, em là hàng thường trực. Chỉ cân nhắc khi đua hạng hai boss này thiếu debuff dài, hoặc thích nhân vật.']]},
@@ -1608,23 +1648,25 @@ const BAN=[
   ['Kanna','P','heavy','Special','DPS','ngoài top A','','skip','DPS đạn vàng slot Special kiểu tích damage: EX 3 cost đánh dấu một địch 15 giây, tích lại một phần damage đồng đội gây lên địch đó rồi nổ thêm, Sub Skill cộng ATK cho đồng đội đạn vàng. Đất dụng hẹp ở Hod, Hovercraft theo Game8, mức dùng JP rất thấp, cao nhất 0,29% ở Geburah giáp vàng. Slot Special thường dành buffer mạnh hơn, em không có trong bảng tier Game8, hàng thường trực. Chỉ cân nhắc khi thiếu DPS đạn vàng phụ, hoặc thích nhân vật.'],
   ['Noa','M','special','Striker','Buffer','A','','skip','Buffer Striker chuyên tập hỏa: EX gắn Focus Fire kéo dài kèm giảm DEF hệ số cao lên một địch, Sub Skill kéo dài thời gian EX của đồng đội. Đất dụng chính Goz và đội tập hỏa ở Yesod, mức dùng JP thấp, cao nhất 1,67% ở Hieronymus. Ngoài boss cần tập hỏa, buffer khác đa dụng hơn, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Goz/Yesod thiếu người tập hỏa giảm DEF, hoặc thích nhân vật.']]},
  {s:'2027-02-09T02:00:00Z',e:'2027-02-23T01:59:59Z',type:['new','limited'],st:[
-  ['Hifumi (Racing)','E','special','Striker','DPS','S','L','maybe','DPS đạn đỏ kiểu hai DPS: EX gốc 1.220%, mỗi lần Attacker đồng đội dùng EX em tích một tầng tăng damage, đủ 4 tầng thì mạnh gấp 3, khoảng 3.663%. Bạn hợp nhất là Hina (Dress) mà bạn đã có UE3: Hina bắn trọn một lượt là Hifumi đầy tầng ngay. Normal còn khiến địch giáp đỏ nhận thêm khoảng 15,8% damage. Raid JP: Nightmare Train 90,4%, Goz giáp đỏ 31,8% tự có và 68,3% đi mượn. Cân nhắc vì thiếu bạn đồng hành mạnh thì yếu hẳn; hàng limited, đầu tư như DPS chủ lực, ưu tiên sau Azusa (Racing).'],
+  ['Hifumi (Racing)','E','special','Striker','DPS','S','L','maybe','DPS đạn đỏ kiểu hai DPS: EX gốc 1.220%, mỗi lần Attacker đồng đội dùng EX em tích một tầng tăng damage, đủ 4 tầng thì mạnh gấp 3, khoảng 3.663%. Bạn hợp nhất là Hina (Dress): Hina bắn trọn một lượt là Hifumi đầy tầng ngay. Normal còn khiến địch giáp đỏ nhận thêm khoảng 15,8% damage. Raid JP: Nightmare Train 90,4%, Goz giáp đỏ 31,8% tự có và 68,3% đi mượn. Cân nhắc vì thiếu bạn đồng hành mạnh thì yếu hẳn; hàng limited, đầu tư như DPS chủ lực, ưu tiên sau Azusa (Racing).'],
   ['Azusa (Racing)','E','special','Special','Buffer','SS','L','go','Buffer slot Special cho đội đạn đỏ: EX 4 cost gọi em ra sân cổ vũ 45 giây, hồi máu diện rộng, tăng 22,2% ATK cho đồng đội quanh mình và cứ 12 giây cộng 91,8% hiệu quả đạn đỏ, tổng buff cao hơn cả Hoshino (Swimsuit). Tự tăng hồi cost nên EX thực tế chỉ tốn khoảng 1,5 cost. Kamigame 9,7/10, Game8 JP 9,5/10; mới ra ở JP, Goz giáp đỏ đã có 48,5% đội top dùng. Hàng limited nên nên quay, lỡ là chờ rerun; nâng UE2 để buff không đứt quãng, ưu tiên hơn Hifumi (Racing) trong cùng đợt banner này.']]},
  {s:'2027-02-23T02:00:00Z',e:'2027-03-02T01:59:59Z',type:['new','perm'],st:[
   ['Miyo','S','elastic','Striker','Buffer','A','','skip','Buffer Striker hiếm hoi buff tốc đánh cho nhiều đồng đội cùng lúc, bản thân tự gây damage khá nhờ Sub Skill. Đất dụng gần như chỉ Yesod phase 2, nơi đội cần bắn nhanh qua cơ chế; raid khác dữ liệu JP gần như không ai dùng, cao nhất 0,15% ở Nightmare Train. Ngoài Yesod buffer ATK/Crit hiệu quả hơn, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Yesod thiếu buff tốc đánh diện rộng, hoặc thích nhân vật.'],
   ['Fuyu','S','special','Striker','Buffer','S','','maybe','Buffer Striker rẻ và dễ ghép đội: EX chỉ 2 cost giảm 47,2% DEF của 1 địch trong 22 giây, NS tăng tốc đánh cho đồng đội xung quanh, vừa mở cửa sổ dồn damage vừa giúp đội đánh nhanh hơn. Đất dụng chính là boss cần giảm DEF liên tục như Hieronymus (5,9% đội top JP) và Binah (4,9% giáp tím), nhưng tỉ lệ dùng còn thấp vì nhiều lựa chọn giảm DEF khác cạnh tranh. Verdict cân nhắc: đáng lấy nếu bạn thiếu người giảm DEF rẻ, đủ đội hình rồi thì bỏ qua cũng không sao. Hàng thường trực, UE1 là đủ.'],
   ['Ritsu','M','special','Special','Buffer','A','','skip','Buffer slot Special buff tốc đánh: EX 3 cost tăng tốc đánh một đồng đội tới 100%, Sub Skill cộng 17,3% Crit DMG cả đội, đồng đội chí mạng đủ nhiều còn giảm DEF địch. Đất dụng chính Set ở Final Restriction Release, hợp Shiroko*Terror, Momoi (Maid); dữ liệu JP khoảng 3,42% đội top dùng ở Drum Crab. Ngoài Set buffer ATK/Crit dễ dùng hơn, em là hàng thường trực. Chỉ cân nhắc khi đua hạng Set/Drum Crab, hoặc thích nhân vật.']]},
  // Kisaki / Shiroko (Swimsuit) / Reijo rerun window: Game8 JP scores 10 / 10 / 8 (game8.jp/blue-archive/643517, 643599, 643518, updated 28/10/2026), tiers SS+ / SS+ / A via data/tier.js; Kamigame pull advice 18/11/2026 (Kisaki must-have for raid ranks, Reijo skippable); raid usage from data/usage.js (YuzuTrends, 09/12/2026); window dates from ba.joexyz.online
- {s:'2027-03-02T02:00:00Z',e:'2027-03-09T01:59:59Z',type:['new','perm'],st:[
-  ['Kisaki','S','elastic','Special','Buffer','SS+','','go','Buffer slot Special mạnh nhất nhì game: EX 3 cost tăng tới 80,7% damage EX cho 1 đồng đội trong 15 giây, SS tăng hồi cost cả đội, NS cấp khiên cho người máu thấp nhất. Game8 JP chấm 10/10; dữ liệu raid JP gần nhất cho thấy gần như đội top nào cũng có em — Hod giáp tím gần 100%, Perorodzilla 99%, Hod giáp vàng 96%, Binah giáp đỏ 89%. Hàng thường trực nên quay lệch ở banner khác vẫn có thể ra, nhưng chưa có thì đây là đợt nên lấy. Đã có UE2 như bạn thì không cần quay thêm.'],
+ {s:'2027-03-02T02:00:00Z',e:'2027-03-09T01:59:59Z',type:['new','perm'],
+  note:['<b>Đợt trộn:</b> Kisaki và Shiroko (Swimsuit) là rerun, chỉ Reijo là học sinh mới của đợt này. Cả ba đều thường trực.'],st:[
+  ['Kisaki','S','elastic','Special','Buffer','SS+','','go','Buffer slot Special mạnh nhất nhì game: EX 3 cost tăng tới 80,7% damage EX cho 1 đồng đội trong 15 giây, SS tăng hồi cost cả đội, NS cấp khiên cho người máu thấp nhất. Game8 JP chấm 10/10; dữ liệu raid JP gần nhất cho thấy gần như đội top nào cũng có em — Hod giáp tím gần 100%, Perorodzilla 99%, Hod giáp vàng 96%, Binah giáp đỏ 89%. Hàng thường trực nên quay lệch ở banner khác vẫn có thể ra, nhưng chưa có thì đây là đợt nên lấy. Đã có em ở UE2 rồi thì không cần quay thêm.'],
   ['Shiroko (Swimsuit)','M','light','Special','DPS','SS+','','go','Slot Special đa năng không có người thay thế: EX giảm DEF mạnh kèm damage hệ số cao, đầu trận giảm 1 cost EX cho cả đội và buff tỉ lệ chí mạng, SS tăng hồi cost (không cộng dồn với Himari hay Kisaki). Game8 JP 10/10, khuyên ai chưa có đều nên lấy, nhất là nếu muốn giữ hạng cao PvP — mở màn nhanh hơn đối thủ là lợi thế quyết định. Raid JP: Geburah gần 99%, Hod giáp đỏ 84%, Shiro & Kuro 60%. Đợt rerun; ai định dùng vé chọn học sinh để đổi em thì có thể bỏ qua đợt này.'],
   ['Reijo','M','heavy','Striker','Buffer','A','','skip','Buffer chuyên khuếch đại sát thương theo thời gian: EX gắn trạng thái tăng mạnh damage Chill (lạnh) và Poison (trúng độc) lên mục tiêu — phải dùng EX trước khi đồng đội gắn hiệu ứng thì mới ăn buff. Đất dụng gần như chỉ có FRR Chokmah, nơi em là lựa chọn tối ưu ở tầng cao, ghép với Azusa (Swimsuit) hay Saori (Swimsuit) hệ Chill, hoặc Marina (Qipao) hệ Poison. Raid thường gần như không ai dùng (dưới 2% ở mọi boss theo dữ liệu JP), Game8 JP 8/10 và Kamigame khuyên không cần quay. Hàng thường trực; Pyroxene đợt này để dành cho Kisaki và Shiroko (Swimsuit).']]},
  // Manami / Urara: Game8 JP reviews (game8.jp/blue-archive/844626, 844627, updated 25/11/2026); window dates from ba.joexyz.online
  {s:'2027-03-09T02:00:00Z',e:'2027-03-23T01:59:59Z',type:['new','perm'],st:[
-  ['Urara','P','special','Special','Buffer','SS+','','go','Game8 JP 10/10, SS ở gần như mọi boss TA/GA, JFD và FRR (chỉ Geburah C). EX 2 cost: cho 1 đồng đội Cost Over (dùng EX khi chưa đủ cost, nợ tối đa 5 cost) + ATK +75,5% trong 25 giây. SS +17,3% ATK cả đội, BS cấp khiên cho người máu thấp nhất. Là người thứ 2 có Cost Over sau Nagisa (Swimsuit) bạn đã có, nên 2 người thay phiên được. Lưu ý: Cost Over chỉ chạy khi đội đủ người và chưa ai gục.'],
-  ['Manami','S','special','Striker','Tank','S','','maybe','Tank giáp xanh kiêm DPS phụ hệ đạn tím: EX 4 cost xả hết đạn vào 1 địch rồi tích toàn bộ damage cả đội gây lên địch đó trong 10 giây, hết giờ nổ thành damage đạn tím (giống Wakamo), đồng thời tự tăng DEF; NS tự nạp đạn, hồi máu nên đứng sân khá bền. Game8 JP chấm 9/10, xếp SS ở Yesod, nơi em đi cùng Mika (Swimsuit), Hanako (Swimsuit) bạn đã có; ngoài Yesod chỉ mức C–B, raid JP gần như chưa dùng. Verdict cân nhắc: quay khi Global sắp có Yesod, còn lại để dành Pyroxene. Hàng thường trực, UE1 là đủ.']]},
+  ['Urara','P','special','Special','Buffer','SS+','','go','Game8 JP 10/10, SS ở gần như mọi boss TA/GA, JFD và FRR (chỉ Geburah C). EX 2 cost: cho 1 đồng đội Cost Over (dùng EX khi chưa đủ cost, nợ tối đa 5 cost) + ATK +75,5% trong 25 giây. SS +17,3% ATK cả đội, BS cấp khiên cho người máu thấp nhất. Là người thứ 2 có Cost Over sau Nagisa (Swimsuit); có cả hai thì thay phiên nhau được. Lưu ý: Cost Over chỉ chạy khi đội đủ người và chưa ai gục.'],
+  ['Manami','S','special','Striker','Tank','S','','maybe','Tank giáp xanh kiêm DPS phụ hệ đạn tím: EX 4 cost xả hết đạn vào 1 địch rồi tích toàn bộ damage cả đội gây lên địch đó trong 10 giây, hết giờ nổ thành damage đạn tím (giống Wakamo), đồng thời tự tăng DEF; NS tự nạp đạn, hồi máu nên đứng sân khá bền. Game8 JP chấm 9/10, xếp SS ở Yesod, nơi em đi cùng Mika (Swimsuit) và Hanako (Swimsuit); ngoài Yesod chỉ mức C–B, raid JP gần như chưa dùng. Verdict cân nhắc: quay khi Global sắp có Yesod, còn lại để dành Pyroxene. Hàng thường trực, UE1 là đủ.']]},
  // Magical window: tiers from Game8 JP via data/tier.js (Suzumi + Reisa SS, Shimiko + Ui S, Tsukuyo A); Kamigame scores Reisa 9.6 / Suzumi 9.5 (kn-q.com rerun roundup, 06/12/2026); Shimiko (Magical) launched JP 09/12/2026, Kamigame 8.5/10 provisional A, AppMedia B / pull 2-5 unless UE3-4, Wikiru top Kaiten phase-1 AoE with Yakumo, YuzuTrends usage % not in yet 17/12 (Kaiten JP opened 16/12) — verdict maybe, permanent; window dates from ba.joexyz.online
- {s:'2027-03-23T02:00:00Z',e:'2027-04-06T01:59:59Z',type:['new','limited'],st:[
+ {s:'2027-03-23T02:00:00Z',e:'2027-04-06T01:59:59Z',type:['new','limited'],
+  note:['<b>Đợt trộn:</b> Suzumi (Magical) và Reisa (Magical) là Limited mới; Shimiko (Magical) mới nhưng thường trực; Ui và Tsukuyo là rerun thường trực.'],st:[
   ['Suzumi (Magical)','S','special','Striker','Buffer','SS','L','go','Buffer limited buff được cả vật triệu hồi: EX 5 cost tăng 51,4% ATK cho Striker, vật triệu hồi, cộng 25,9% damage đòn thường, Normal, Sub skill trong 41 giây (không tính damage EX), NS giảm né tránh của địch, dùng EX xong hồi cost rất nhanh. Đất dụng chính là Yesod Insane/Torment, gần như bắt buộc nếu đua thứ hạng; Drum Crab cũng dùng nhiều với 32,2% đội top JP. Verdict nên quay vì limited, lỡ đợt này chờ rerun khoảng 1 năm, nhưng ưu tiên sau Reisa (Magical) nếu Pyroxene eo hẹp. UE1 là đủ dùng.'],
   ['Reisa (Magical)','S','special','Special','Healer','SS','L','go','Healer limited hàng đầu ở slot Special: EX 4 cost triệu hồi phân thân đứng sân 22 giây, cứ 4 giây hồi máu diện rộng cho đồng đội trong vùng (tổng gần 340% trị liệu) kèm buff 22,3% ATK, SS cộng 17,3% ATK thường trực cho cả đội, còn buff Crit DMG. Hồi máu và buff gói chung một slot nên đội nào cũng ghép được: Drum Crab 24,9% đội top JP, Perorodzilla 7,4%, Hod 5,2%. Kamigame chấm 9,6/10, verdict nên quay, ưu tiên số một của đợt banner này vì limited, lỡ là chờ rerun khoảng 1 năm. UE1 là mức hợp lý.'],
   ['Shimiko (Magical)','E','light','Striker','DPS','S','','maybe','DPS đạn đỏ diện rộng, EX 4 cost gây 1.127% damage vòng tròn chỉ định mặt đất, thêm sát thương lên địch cỡ trung. Game8 JP xếp S; Kamigame chấm 8,5/10 (hạng A tạm thời, chờ màn trình diễn thật ở Kaiten). Đất dụng chính: Kaiten phase 1 — Wikiru xếp em là DPS diện rộng hàng đầu khi đi cùng Yakumo gom địch, bản nâng cấp hoàn toàn của Aru — cùng Joint Firing Drill Breakthrough và Gregorio. NS cứ 30 giây lại giảm 16,8% kháng Crit DMG của đồng đội xung quanh để tự buff +54,6% ATK, nguy hiểm cho đội ở độ khó cao; cần đầu tư UE3–UE4 mới phát huy, không nâng nổi thì AppMedia khuyên không cố quay. Hàng thường trực, không limited: cùng đợt banner còn Suzumi/Reisa (Magical) limited SS, ưu tiên Pyroxene cho hai em đó trước, Shimiko quay lệch ở banner khác vẫn có thể ra.'],
@@ -1642,10 +1684,10 @@ const BAN=[
  // 100 Eleph of the picked student; Global bonus not confirmed, so the note says so plainly.
  {s:'2027-04-13T02:00:00Z',e:'2027-04-20T01:59:59Z',type:['recollection'],
   note:['<b>Cơ chế:</b> chọn 1 em làm pickup trong 7 em Fest dưới đây, chồng tuần hai của đợt Ikumi/Mami.',
-  '<b>Charge:</b> 100 lượt bảo đảm 3★ với 50% ra em đã chọn, 200 lượt bảo đảm nhận em đó.',
+  '<b>Bảo đảm:</b> 100 lượt bảo đảm 3★ với 50% ra em đã chọn, 200 lượt bảo đảm nhận em đó (spark).',
   '<b>Ưu tiên nếu chưa có:</b> Hoshino (Swimsuit) → Hina (Dress) → Hoshino (Armed).',
-  '<b>Pyroxene:</b> cộng dồn tới 13/04 khoảng 32.101 nếu không tiêu từ nay, đủ spark 24.000 và còn khoảng 8.101.',
-  '<b>Đánh đổi:</b> quay chắc ở đây thì không đủ spark đợt Fest 11/05, chỉ dồn hết khi em chọn là mảnh ghép còn thiếu thật sự.',
+  '<b>Pyroxene:</b> spark cần 24.000; bấm viên Pyroxene ở màn này để xem số cộng dồn tới 13/04 theo ngày hiện tại.',
+  '<b>Đánh đổi:</b> quay chắc ở đây tốn quỹ spark của đợt Fest kế tiếp trong lịch, chỉ dồn hết khi em chọn là mảnh ghép còn thiếu thật sự.',
   '<b>Chưa khẳng định:</b> bản JP có thưởng 100 Eleph của em đã chọn, Global chưa khẳng định có thưởng này.'],
   st:[
   ['Hoshino (Swimsuit)','E','special','Striker','Buffer','SS+','F','go','Buffer đạn đỏ gần như bắt buộc ở raid giáp đỏ: EX 5 cost ở Lv5 buff đồng đội quanh em +39% ATK và +99% hiệu quả đạn đỏ trong 50 giây, Sub cộng hồi cost cho đội khi EX còn hiệu lực, Normal tự hồi máu nên đứng sân bền. Mức sử dụng raid JP: Nightmare Train 99,9%, Hieronymus 99,8%, Shiro & Kuro giáp đỏ 99,6%, Binah giáp đỏ 98%. Verdict nên quay nếu chưa có, ưu tiên số một của đợt Recollection này. Hàng Fest, ngoài đợt này chỉ chờ Fest hoặc Recollection sau. UE1 là đủ vì buff tính theo % ATK người nhận, UE không làm buff mạnh hơn.'],
@@ -1701,7 +1743,7 @@ function banWhy(why){const seen=new Set();
 const TIERCLS={'SS+':'tb-ssp',SS:'tb-ss',S:'tb-s',A:'tb-a','B–C':'tb-bc'};
 let BSEL=null;
 function curBan(now){const i=BAN.findIndex(b=>b.S<=now&&now<=b.E);return i>=0?i:Math.max(0,BAN.findIndex(b=>b.S>now));}
-function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[am],A=AR[ar];
+function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN&&!futOf(n),T=TYPE[am],A=AR[ar];
  const v=own?`<span class="vd own">Đã có</span>${ueChip(OWN[n])}`:`<span class="vd ${vd==='go'?'pull':vd}">${VD[vd]}</span>`;
  return `<div class="bs"><div class="nr">${avImg(n,'av-m')}<b class="stu" data-stu="${n}">${n}</b>${lim?`<span class="lim${lim==='F'?' f':''}">${lim==='F'?'FEST':'Limited'}</span>`:''}${v}</div>
   <div class="nr">${T?`<span class="tag ${T[0]}">${T[1]}</span>`:''}${A?`<span class="ar ${A[0]}">${A[1]}</span>`:''}<span class="slot ${slot==='Special'?'sp':'st'}">${slot}</span><span class="brole">${roleIc(role)}<b>${ROLE[role]||role}</b></span><span class="tierb ${TIERCLS[tier]||'tb-none'}">${TIERCLS[tier]?'Tier '+tier:tier}</span></div>
@@ -1711,13 +1753,13 @@ function stuRow([n,am,ar,slot,role,tier,lim,vd,why]){const own=n in OWN,T=TYPE[a
 function banPrune(now){for(let i=BAN.length;i--;)if(BAN[i].E<now)BAN.splice(i,1);}
 
 // ===== tag1: banner window type tags + note info popup =====
-const BTAG={new:['Mới','Học sinh mới ra mắt Global; Limited/Fest lỡ đợt này phải chờ mở lại.'],
+const BTAG={new:['Mới','Đợt có học sinh mới ra mắt Global (đợt trộn có thể kèm rerun, xem nút thông tin của đợt).'],
  rerun:['Rerun','Đợt mở lại cho học sinh đã ra trước đó.'],
- limited:['Limited','Học sinh Limited chỉ chiêu mộ được trong đợt này, hết đợt phải chờ mở lại.'],
+ limited:['Limited','Đợt có học sinh Limited: chỉ chiêu mộ được trong đợt này, hết đợt phải chờ mở lại. Em không nhãn Limited cạnh tên là thường trực.'],
  fest:['Fest','Đợt Fest kỷ niệm: tỉ lệ 3★ tăng gấp đôi lên 6%, học sinh Fest không vào pool thường.'],
  recollection:['Recollection','Chọn 1 học sinh Fest cũ làm pickup, các em này không còn xuất hiện ở đợt Fest sau.'],
  encore:['Encore','Chọn 1 học sinh Limited cũ làm pickup.'],
- perm:['Thường trực','Học sinh thường trực, sau đợt vẫn có thể lệch ra ở banner khác.']};
+ perm:['Thường trực','Đợt có học sinh thường trực, sau đợt vẫn có thể lệch ra ở banner khác.']};
 const banTags=b=>(b.type||[]).slice(0,2).map(k=>BTAG[k]?`<button type="button" class="btag bt-${k}" data-tip="${BTAG[k][1]}" aria-label="${BTAG[k][0]}: ${BTAG[k][1]}">${BTAG[k][0]}<span class="btq" aria-hidden="true">?</span></button>`:'').join('');
 function banNotePop(b,from){const lines=Array.isArray(b.note)?b.note:[b.note];
  apOpen(`<div class="aph"><img class="apic" src="Icons/badge/rp-info.png" alt=""><div><small>Banner Global · ${dshort(b.S)} → ${dshort(b.E)}</small><h4 id="apT">Thông tin đợt banner</h4></div></div><ul class="bnote-ls">${lines.map(x=>`<li>${x}</li>`).join('')}</ul>`,from);}
@@ -1725,7 +1767,7 @@ function renderBan(){const now=new Date();banPrune(now);
  if(!BAN.length){document.getElementById('bw').innerHTML='';document.getElementById('bcard').innerHTML='<div class="bh"><b>Chưa có lịch banner mới</b></div>';
   document.getElementById('bpick').innerHTML='Chưa có học sinh nào đáng quay trong lịch.';return;}
  const cur=curBan(now);if(BSEL===null||BSEL>=BAN.length)BSEL=cur;
- document.getElementById('bupd').innerHTML=freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · lịch dự đoán");
+ document.getElementById('bupd').innerHTML=freshLine(window.LIVE&&window.LIVE.updated,"Joe's Blue Archive Tools · đợt sắp tới là lịch dự đoán, đợt đang mở theo game");
  /* uifix1: phone week grid is 5 per row; pad the last row with inert filler
    cells so the frame stays a rounded rectangle (no square exposed corner,
    no missing-cell hole). Fillers are display:none on desktop (one row). */
@@ -1749,8 +1791,15 @@ function renderBan(){const now=new Date();banPrune(now);
   x.style.setProperty('--tipax',Math.max(14,Math.min(r.left+r.width/2-left,w-14))+'px');};
  x.onmouseenter=place;x.onfocus=place;x.onblur=()=>x.classList.remove('tip-on');
  x.onclick=()=>{place();const on=x.classList.contains('tip-on');document.querySelectorAll('#bcard .btag.tip-on').forEach(y=>y.classList.remove('tip-on'));if(!on)x.classList.add('tip-on');};});
- const picks=BAN.filter(x=>x.E>=now).flatMap(x=>x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', nếu chơi PvP':''})`));
- document.getElementById('bpick').innerHTML=picks.join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();
+ const picks=[],pvpPicks=[];
+ BAN.filter(x=>x.E>=now).forEach(x=>{
+  if((x.type||[]).includes('recollection')){
+   const c=x.st.filter(s=>!(s[0] in OWN)&&s[7]==='go');
+   if(c.length)picks.push(`Recollection ${dshort(x.S)}: chọn 1 trong ${c.map(s=>`<b class="stu" data-stu="${s[0]}">${s[0]}</b>`).join(' / ')}`);
+   return;}
+  x.st.filter(s=>!(s[0] in OWN)&&(s[7]==='go'||s[7]==='pvp')).forEach(s=>{
+   (s[7]==='pvp'?pvpPicks:picks).push(`<b class="stu" data-stu="${s[0]}">${s[0]}</b> (${dshort(x.S)}${s[7]==='pvp'?', chỉ nếu chơi PvP':''})`);});});
+ document.getElementById('bpick').innerHTML=[...picks,...pvpPicks].join(' → ')||'Chưa có học sinh nào đáng quay trong lịch.';banClamp();
  /* hl1b: student names inside .why are wrapped/marked focusable after this render
     (wrapStu + a11y.js, async) — re-run once they exist so clamped ones stay out of Tab */
  requestAnimationFrame(()=>banClamp());}
@@ -2456,10 +2505,10 @@ const PVM=[['Tank',[['Eimi','Tank tốt nhất S11: tự hồi rất nhiều, HP
  ['Special',[['Michiru (Dress)','Special tốt nhất: giảm cost đầu trận, hồi máu 2 cost.',1],['Reisa (Magical)','Mồi nhử HP cao, hồi máu diện rộng.'],['Yakumo','Gom 5 địch vào một chỗ.'],['Iroha','AoE đạn xanh theo số mục tiêu, phá nhanh Reisa (Magical).'],['Utaha','4 tháp súng làm mồi nhử, kèm damage đạn vàng.'],['Shiroko (Swimsuit)','Tăng tốc xoay EX, giảm DEF.'],['Atsuko (Swimsuit)','Hồi máu 2 cost.']]]];
 // teams built from the player's roster: [title, strikers, specials, why]
 const PVT=[
- ['Đội thủ',['Eimi','Tsubaki','Hoshino (Armed)','Hanako (Swimsuit)'],['Michiru (Dress)','Reisa (Magical)'],'Hai tank trụ tốt nhất bạn có và hai AoE đánh xuyên tank. Michiru (Dress) cho EX ra sớm, Reisa (Magical) làm mồi nhử và hồi máu. Người chơi JP khuyên luôn có <b>Eimi</b> trong đội thủ để chặn Hasumi (Swimsuit).'],
- ['Đánh đội thường',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Shiroko (Swimsuit)'],'Cùng khung với đội đánh phổ biến nhất S11 JP (Eimi, Tsubaki, Kanoe, Hasumi (Swimsuit) + Yakumo, Michiru (Dress)). Bạn chưa có Hasumi (Swimsuit) và Yakumo nên mình thay bằng Hanako (Swimsuit) và Shiroko (Swimsuit).'],
+ ['Đội thủ',['Eimi','Tsubaki','Hoshino (Armed)','Hanako (Swimsuit)'],['Michiru (Dress)','Reisa (Magical)'],'Đội mẫu JP: hai tank trụ tốt nhất và hai AoE đánh xuyên tank. Michiru (Dress) cho EX ra sớm, Reisa (Magical) làm mồi nhử và hồi máu — em này chưa ra Global (banner dự kiến 23/03/2027), Global hiện thay bằng Yakumo hoặc Shiroko (Swimsuit). Người chơi JP khuyên luôn có <b>Eimi</b> trong đội thủ để chặn Hasumi (Swimsuit).'],
+ ['Đánh đội thường',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Shiroko (Swimsuit)'],'Cùng khung với đội đánh phổ biến nhất S11 JP (Eimi, Tsubaki, Kanoe, Hasumi (Swimsuit) + Yakumo, Michiru (Dress)). Chưa có Hasumi (Swimsuit) hoặc Yakumo thì thay bằng Hanako (Swimsuit) và Shiroko (Swimsuit) như đội mẫu này.'],
  ['Gặp Special Iroha / Utaha',['Eimi','Tsubaki','Kanoe','Hanako (Swimsuit)'],['Michiru (Dress)','Utaha'],'Như đội trên nhưng đổi sang Utaha: tháp súng hứng đạn pháo của Iroha.'],
- ['Gặp đội có Yakumo',['Cherino','Hoshino','Eimi','Shiroko*Terror'],['Iroha','Utaha'],'Nhiều tank nên bị gom vẫn sống; Cherino đánh dấu DPS địch cho cả đội dồn bắn; Iroha và Utaha kéo dài trận. Khung "nhiều tank + Cherino" lấy từ người chơi JP; Eimi và Shiroko*Terror là mình chọn theo roster của bạn.']];
+ ['Gặp đội có Yakumo',['Cherino','Hoshino','Eimi','Shiroko*Terror'],['Iroha','Utaha'],'Nhiều tank nên bị gom vẫn sống; Cherino đánh dấu DPS địch cho cả đội dồn bắn; Iroha và Utaha kéo dài trận. Khung "nhiều tank + Cherino" lấy từ người chơi JP.']];
 const PVN={n:12,bgm:'Noble Hallway',t:'Trong nhà',jp:'11/11/2026',
  rule:['+200% HP (S11 là +400%); theo wiki EN, đòn <b>không khắc hệ bị giảm 50% damage</b>.','Đầu trận hai đội đứng xa nhau hơn; mỗi bên có một <b>Sweeper</b> với HP tự giảm dần.','FEVER giống S11.'],
  top:['Iroha','Marina','Shiroko*Terror','Shiroko (Swimsuit)','Hasumi (Swimsuit)','Michiru (Dress)'],
@@ -2502,34 +2551,34 @@ function pvInfoHTML(){const s=PVS;
  <p>5 vé/ngày, hồi lúc 04:00 giờ server (02:00 VN); nạp thêm 5 vé tốn 60 Pyroxene. Nhớ bấm nhận credit: kho credit PvP đầy ở 100.000.</p></div>`;}
 // meta chip without data-stu: tapping it opens the "why" popup (which holds a real chip for the profile)
 const PVW={};PVM.forEach(([g,L])=>L.forEach(([n,w,t])=>PVW[n]={g,w,t}));
-const pvChip=(n,t)=>`<button class="chip pvchip" type="button" data-pwhy="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${t?'<span class="pstar">★</span>':''}${n in OWN?'':'<span class="ue u0">Chưa có</span>'}</button>`;
+const pvChip=(n,t)=>`<button class="chip pvchip" type="button" data-pwhy="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${t?'<span class="pstar">★</span>':''}${futOf(n)?`<span class="ue u0">${futLab(n)}</span>`:n in OWN?'':'<span class="ue u0">Chưa có</span>'}</button>`;
 // slim chip for team/miss/S12 rows: avatar + name only (pnm's type icons + UE badge made chips wrap to 5 rows)
-const pvSlim=n=>`<span class="chip" data-stu="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${n in OWN?'':'<span class="ue u0">Chưa có</span>'}</span>`;
+const pvSlim=n=>`<span class="chip" data-stu="${n}"><img class="av-s" src="Avatar_Collection/${avFile(n)}.webp" alt="" loading="lazy" onerror="avErr(this)">${n}${futOf(n)?`<span class="ue u0">${futLab(n)}</span>`:n in OWN?'':'<span class="ue u0">Chưa có</span>'}</span>`;
 function renderPvpMeta(){const now=new Date(),s=PVS,N=PVN;
- const miss=[...new Set(PVM.flatMap(g=>g[1].map(x=>x[0])))].filter(n=>!(n in OWN)).map(n=>{
+ const miss=[...new Set(PVM.flatMap(g=>g[1].map(x=>x[0])))].filter(n=>!(n in OWN)||futOf(n)).map(n=>{
   const b=BAN.find(x=>x.E>=now&&x.st.some(z=>z[0]===n));return `<li>${pvSlim(n)}<span>${b?`có banner Global <b>${dshort(b.S)} → ${dshort(b.E)}</b>`:'chưa có banner trong lịch'}</span></li>`;}).join('');
  document.getElementById('pmeta').innerHTML=`
  <div class="pvpane" data-pvpane="meta">
-  <p class="pvhint">Bấm vào học sinh để xem vì sao mạnh · <span class="pstar">★</span> = mạnh nhất mỗi vai trò</p>
+  <p class="pvhint">Meta tổng kết JP S11 (cập nhật 19/11/2026), Global chạy cùng luật nên dùng làm tham khảo; em chưa ra Global gắn nhãn riêng. Bấm vào học sinh để xem vì sao mạnh · <span class="pstar">★</span> = mạnh nhất mỗi vai trò</p>
   <div class="pvmeta">${PVM.map(([g,L])=>`<div class="lc pvrole"><h4>${g}</h4><div class="chips">${L.map(([n,,t])=>pvChip(n,t)).join('')}</div></div>`).join('')}</div>
  </div>
  <div class="pvpane" data-pvpane="team">
   <div class="pvteams">${PVT.map(([t,st,sp,w])=>`<div class="lc pvteam"><h4>${t}</h4><div class="chips">${st.map(pvSlim).join('')}<span class="plus">+</span>${sp.map(pvSlim).join('')}</div><p class="why pvwhy">${w}</p><button class="pvmore" type="button">Xem thêm</button></div>`).join('')}</div>
-  <p class="pvhint">PvP đánh tự động: EX dùng lần lượt theo thứ tự ô <b>trái → giữa → phải</b> khi đủ cost — xếp người cần ra EX trước vào ô bên trái. Các đội ghép từ meta JP S11 và roster của bạn, chưa có người kiểm chứng trên Global.</p>
+  <p class="pvhint">PvP đánh tự động: EX dùng lần lượt theo thứ tự ô <b>trái → giữa → phải</b> khi đủ cost — xếp người cần ra EX trước vào ô bên trái. Đây là đội mẫu từ meta JP S11, không tự ghép lại theo roster: em nào ghi Chưa có/Chưa ra Global thì thay bằng em cùng vai trò ở tab Meta. Chưa có người kiểm chứng trên Global.</p>
  </div>
  <div class="pvpane" data-pvpane="law">
   <div class="pvlaw">
    <div class="lc pv-law"><h4>Luật Season ${s.n}</h4><ul class="rl">${s.rule.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div class="lc pv-mean"><h4>Nghĩa là gì khi xếp đội</h4><ul class="rl">${s.mean.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div class="lc pv-miss"><h4>Học sinh meta bạn chưa có</h4><ul class="rl pvmiss" style="list-style:none;padding:0">${miss}</ul>
-    <div class="why">Hasumi (Swimsuit) là món đáng giá nhất nếu bạn muốn leo PvP: DPS mạnh nhất S11 và vẫn ở top SS của S12 bên JP.</div></div>
+    ${'Hasumi (Swimsuit)' in OWN?'':'<div class="why">Hasumi (Swimsuit) là món đáng giá nhất nếu bạn muốn leo PvP: DPS mạnh nhất S11 và vẫn ở top SS của S12 bên JP.</div>'}</div>
    <div class="lc pv-s12"><button class="pvexp" type="button" aria-expanded="false">Mùa tới: Season ${N.n} · ${N.t}<span class="pvarr">▸</span></button>
-    <div class="pvexpbody" hidden><div class="row">JP đã mở ${N.jp} ("${N.bgm}"). Global có thể theo sau khoảng tháng 2/2027.</div>
+    <div class="pvexpbody" hidden><div class="row">JP đã mở ${N.jp} ("${N.bgm}"). Global chưa có ngày mở chính thức; khoảng tháng 2/2027 là dự đoán theo nhịp JP.</div>
      <ul class="rl">${N.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
      <div class="pvk2">Top S12 JP (Game8)</div><div class="chips">${N.top.map(pvSlim).join('')}</div>
      <div class="pvk2">Đội mẫu S12 của Game8</div><div class="chips">${N.team[0].map(pvSlim).join('')}<span class="plus">+</span>${N.team[1].map(pvSlim).join('')}</div></div></div>
   </div>
-  <p class="lnote">Lịch mùa và luật: <a href="https://bluearchive.wiki/wiki/Tactical_Challenge" target="_blank" rel="noopener">Blue Archive Wiki</a>, <a href="https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B311" target="_blank" rel="noopener">wikiru JP (S11)</a>, patch Global 8/9/2026. Meta S11 lấy từ tổng kết mùa của người chơi JP (<a href="https://note.com/yuzuhaccc/n/naef95d5b3621" target="_blank" rel="noopener">ろすと</a>, <a href="https://note.com/maple_blue/n/n50d2ce16180a" target="_blank" rel="noopener">Maple</a>), vì Global đang chạy đúng luật S11 mà JP đã chơi xong. Xem trước S12 theo <a href="https://game8.jp/blue-archive/650136" target="_blank" rel="noopener">Game8</a> (16/11/2026). Cập nhật 19/11/2026: muốn làm mới meta, nhắn Dia.</p>
+  <p class="lnote">Lịch mùa và luật: <a href="https://bluearchive.wiki/wiki/Tactical_Challenge" target="_blank" rel="noopener">Blue Archive Wiki</a>, <a href="https://bluearchive.wikiru.jp/?%E6%88%A6%E8%A1%93%E5%AF%BE%E6%8A%97%E6%88%A6%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B311" target="_blank" rel="noopener">wikiru JP (S11)</a>, patch Global 8/9/2026. Meta S11 lấy từ tổng kết mùa của người chơi JP (<a href="https://note.com/yuzuhaccc/n/naef95d5b3621" target="_blank" rel="noopener">ろすと</a>, <a href="https://note.com/maple_blue/n/n50d2ce16180a" target="_blank" rel="noopener">Maple</a>), vì Global đang chạy đúng luật S11 mà JP đã chơi xong. Xem trước S12 theo <a href="https://game8.jp/blue-archive/650136" target="_blank" rel="noopener">Game8</a> (16/11/2026). Cập nhật 19/11/2026.</p>
  </div>`;
  pvTab(LS.get('ba_pvptab','meta'));}
 function pvTab(name){if(!document.querySelector(`[data-pvpane="${name}"]`))name='meta';
@@ -2551,7 +2600,7 @@ document.addEventListener('click',e=>{
  if(pc){const n=pc.dataset.pwhy,m=PVW[n];if(!m)return;
   apOpen(`<div class="pvpop"><div class="chips">${pnm(n)}${m.t?'<span class="pstar">★</span>':''}</div>
    <p class="pvrole-k">${m.g}${m.t?' · mạnh nhất vai trò':''}</p><p>${m.w}</p>
-   ${n in OWN?'':'<p>Bạn chưa có học sinh này.</p>'}
+   ${futOf(n)?`<p>${futLab(n)} — meta JP đã dùng em này, Global chưa xếp được vào đội.</p>`:n in OWN?'':'<p>Bạn chưa có học sinh này.</p>'}
    <p class="pvhint">Bấm vào thẻ học sinh để xem hồ sơ.</p></div>`,pc);return;}
  const more=e.target.closest('.pvmore');
  if(more){const w=more.parentElement.querySelector('.pvwhy'),open=w.classList.toggle('open');
@@ -4770,9 +4819,14 @@ document.querySelectorAll('.lane .nm').forEach(el=>{const n=el.textContent.repla
 
 // ===== Eligma plan: cumulative Eligma from 3★ to each UE level =====
 const CUM=[0,900,1500,2400,3400];
-const PLAN=[['Seia',1,'trước Grand Assault Binah (1/12)'],['Kayoko (New Year)',1,'trước Perorodzilla (15/12)'],['Kokona',2,'healer chính'],
- ['Neru (School)',4,'+10% damage khắc hệ'],['Hina (Dress)',4,'+10% damage khắc hệ'],['Hanako (Swimsuit)',4,'+10% damage khắc hệ'],['Mika',4,'+10% damage khắc hệ'],
- ['Aru (Dress)',1,'buffer Striker'],['Seia (Swimsuit)',1,'buffer Striker']];
+/* pkgB: priority order only — the target star always comes from UEP, so the
+   plan can never disagree with the stop table again. No hard dates/budget:
+   the calculator reads the visitor's own roster and Eligma. */
+const PLAN=[['Seia','buffer đạn vàng, UE2 kéo dài buff'],['Kayoko (New Year)','buffer đạn xanh, UE2 kéo dài buff'],
+ ['Kokona','healer chính'],['Neru (School)','DPS đạn vàng chủ lực'],['Hina (Dress)','DPS đạn đỏ chủ lực'],
+ ['Hanako (Swimsuit)','DPS đạn tím diện rộng'],['Mika','DPS đạn vàng đơn mục tiêu'],
+ ['Seia (Swimsuit)','buffer Striker, UE2 kéo dài buff']]
+ .map(([n,why])=>[n,UEP[n]?UEP[n][0]:0,why]).filter(x=>x[1]>0);
 // only students in the player's roster (OWN): a plan step for someone they don't have can't be done
 function planFor(eli){let left=eli,blocked=false;
  const rows=PLAN.filter(([n])=>n in OWN).map(([n,t,why])=>{const cur=OWN[n]||0;
@@ -4819,7 +4873,7 @@ function renderCalc(){const eli=Math.max(0,+eliIn.value||0),p=planFor(eli);
   <span class="k">${r.st==='ok'?'Nâng được':r.st==='short'?`Thiếu ${fmt(r.short)}`:'Chờ'}</span></div>`).join(''):`<p class="lnote">${p.rows.length?'Đã nâng xong mọi bước trong kế hoạch.':'Roster của bạn chưa có học sinh nào trong kế hoạch này.'}</p>`)
   +(fin.length?`<p class="lnote">✓ Đã xong: ${fin.map(r=>`${r.n} UE ${r.t}★`).join(', ')}</p>`:'');
  const nOk=p.rows.filter(r=>r.st==='ok').length;
- document.getElementById('csum').innerHTML=`Với <b>${fmt(eli)}</b> Eligma: nâng được <b>${nOk}</b> bước, còn dư <b>${fmt(p.left)}</b>.`;
+ document.getElementById('csum').innerHTML=p.rows.length?`Với <b>${fmt(eli)}</b> Eligma: nâng được <b>${nOk}</b> bước, còn dư <b>${fmt(p.left)}</b>.`:'Roster đang trống hoặc chưa có học sinh nào trong thứ tự ưu tiên: đánh dấu roster ở màn Roster để máy tính xếp bước cho bạn.';
  document.getElementById('m3').textContent=fmt(eli);document.getElementById('rEli').textContent=fmt(eli);
  document.getElementById('m3s').textContent=nOk?`đủ cho ${nOk} bước ở mục ②, dư khoảng ${fmt(p.left)}`:'chưa đủ cho bước kế tiếp ở mục ②';
  if(typeof renderTasks==='function')renderTasks();}
@@ -5399,16 +5453,20 @@ const FRR_RULE=['Đội <b>10 người: 6 Striker + 4 Special</b>, trần cost <
  'Được <b>mượn 1 học sinh</b> của bạn bè / câu lạc bộ (chỉ mất lượt mượn khi thắng).',
  'Không tốn AP, đánh lại thoải mái. Mở sau khi xong Mission 5-1.',
  '<b>5 khu</b>, mỗi khu nhiều tầng: thắng tầng cao nhận luôn thưởng các tầng thấp hơn; xong tầng cuối mở khu sau.',
- 'Tầng càng cao boss càng mạnh và có thêm skill; từ khu 3 boss đổi hệ tấn công.',
+ 'Tầng càng cao boss càng mạnh và có thêm skill. Boss đổi hệ tấn công ở tầng cao: Set, Tiphareth và Chokmah giáp vàng từ <b>tầng 50</b>, Chokmah giáp xanh từ <b>tầng 75</b>; tầng thấp hơn boss đánh thường.',
  'Nguồn chính của <b>Training WB</b> (mở Potential). Mỗi mùa khoảng 1 tháng, tiến độ reset khi mùa mới mở.'];
+/* boss attack type by floor: [ammo, first floor]. Chokmah blue armor
+   switches at 75, every other recorded season at 50. */
+const FRRATK=b=>b.k==='Chokmah'?['M',b.a==='special'?75:50]:b.k==='Tiphareth'?['P',50]:['E',50];
 function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const now=new Date(),b=pick('FRR',now,FRR);
  const st=stOf(b,now),bk=b.k||b.n;
  const page=b.k&&BOSSES3.some(x=>keyOf(x)===b.k);
  // same card as TA/GA: name + icon pills, one-line dates; terrain sits in the status line ("lịch dự đoán" + rules live in the ? note).
  // Right of it, the suggested team (the old "Khác TA / GA ở đâu" card is gone: its rules are listed in the ? note)
- g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(bk,'Portrait',bk==='Set'?'tall':'')}</div><div class="mode">FINAL RESTRICTION RELEASE · ${JFDG[b.g]}<span class="st ${st[0]}">${st[1]}</span></div>
-  <h3 class="lch">${bossImg(bk,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills([b.a],bk)}</span></h3>
-  ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo.')}
+ const atk=FRRATK(b);
+ g.innerHTML=`<div class="lc"><div class="lbg">${bossImg(bk,'Portrait',bk==='Set'?'tall':'')}</div><div class="mode">FINAL RESTRICTION RELEASE · ${JFDG[b.g]}${stag(b,now)}<span class="st ${st[0]}">${st[1]}</span></div>
+  <h3 class="lch">${bossImg(bk,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills([b.a],'')}<button type="button" class="lpill" data-pt="${atk[0]}" data-bk="${bk}" data-tip="Boss bắn ${AM[atk[0]][1]} từ tầng ${atk[1]}" aria-label="Boss bắn ${AM[atk[0]][1]} từ tầng ${atk[1]}: Striker nên mặc giáp gì"><span class="tag ${AM[atk[0]][0]}">${AM[atk[0]][1]} từ tầng ${atk[1]}</span></button></span></h3>
+  ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo.')}<p class="lnote">Tầng 1–${atk[1]-1} boss đánh thường; từ tầng ${atk[1]} boss bắn ${AM[atk[0]][1]}.</p>
   ${page?`<button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button>`:`<p class="sub">Cơ chế ${b.n} đang được tra (Game8 JP trước), sẽ có ở mục Cơ chế boss.</p>`}</div>
   <div class="lc fteam avo">${frrTeam(b)}</div>`;
  const rl=document.getElementById('frrRules');if(rl&&!rl.children.length)rl.innerHTML=FRR_RULE.map(x=>`<li>${x}</li>`).join('');
@@ -5416,10 +5474,10 @@ function renderFrr(){const g=document.getElementById('fgrid');if(!g)return;const
  document.getElementById('fsched').innerHTML='<h4>📅 Lịch FRR Global sắp tới</h4><div class="lsg">'+FRR.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).slice(0,3)
   .map(x=>{const on=x.S<=now,a=AR[x.a],k=x.k&&BOSSES3.some(y=>keyOf(y)===x.k);
    const nm=`<b>${bossImg(x.k||x.n,'Icon','bsi')}${x.n}</b>`;
-   return `<div class="ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}</span>
-   <span class="lrw">${k?`<a href="#teams" class="bl" data-k="${x.k}">${nm}</a>`:nm}<span class="la">${pills([x.a],x.k||x.n,1)}</span></span>
+   return `<div class="ls${on?' on':''}" style="--c:${a[4]}"><span class="lm">FRR · ${on?'đang mở':'sắp tới'} · ${JFDG[x.g]}${stag(x,now)}</span>
+   <span class="lrw">${k?`<a href="#teams" class="bl" data-k="${x.k}">${nm}</a>`:nm}<span class="la">${pills([x.a],'',1)}</span></span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
- document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · cập nhật lúc '+now.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});}
+ document.getElementById('fupd').textContent='Giờ Việt Nam (UTC+7) · mùa đang mở theo patch notes Global; mùa sau ghi Dự đoán/Ngày suy trên thẻ.';}
 // ===== Joint Firing Drill guide screen (#jfd, opened from the lobby card) =====
 // Terrain grade of every roster student: Blue Archive Wiki "Characters" table (read 24/11/2026), wiki names mapped to the Global
 // ones used here. 3 letters = Đô thị · Ngoài trời · Trong nhà (the table's three terrain columns, in that order).
@@ -5525,9 +5583,10 @@ function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JAR
   </div>`:'';
  return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${JFVN[b.t]||b.t+' Drill'}${b.n?' '+b.n:''}</h4></div></div>
   ${whenHTML(b,new Date(),'')}
-  <h5 class="aph5">Luật đặc biệt</h5>${b.r?`<ul class="jrl">${ru.map(row).join('')}</ul>`:'<p class="lnote">Luật chi tiết của đợt này chưa được công bố; giáp và địa hình ở trên là dự đoán theo JP.</p>'}
-  ${b.p?'<p class="lnote">Lịch, giáp và địa hình là dự đoán theo JP; luật chi tiết chưa được xác nhận trong game.</p>':''}
-  ${metaHTML}
+  <p class="lnote">${on?'Đang mở trong game.':'Lịch, giáp và địa hình là dự đoán theo JP, chưa xác nhận trong game.'}</p>
+  <h5 class="aph5">Luật đặc biệt</h5><ul class="jrl">${ru.map(row).join('')}${row([JARI[b.a],'Mang '+AM[am][1]+' (200% lên '+AR[b.a][1].toLowerCase()+')'])}</ul>
+  ${b.r?`<ul class="jrl">${b.r.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`:`<p class="lnote">${(JTYPE.find(x=>x[0]===b.t)||[])[2]||''} Luật phase chi tiết của đợt này chưa được công bố trên trang.</p>`}
+  ${metaHTML||`<h5 class="aph5">Đội gợi ý theo roster của bạn</h5>${jfdTeam(b,am)}`}
   <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
 function jfdMap(b,on,next){const m=document.getElementById('jfdMap');if(!m)return;
  const cs=`<div class="jloc jl2"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
@@ -5550,7 +5609,7 @@ const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};
   tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t);});
   P.forEach(p=>p.hidden=p.dataset.p!==t.dataset.p);});
  return ()=>{const now=new Date(),b=pick('JFD',now,JFD),on=now>=b.S&&now<=b.E;
-  const next=JFD.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.S>b.S).sort((p,q)=>p.S-q.S)[0],k=b.s+on+(next?next.s:'');
+  const next=on?JFD.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.S>b.S).sort((p,q)=>p.S-q.S)[0]:null,k=b.s+on+(next?next.s:'');
   if(k!==key){key=k;s.dataset.g=b.g;jfdFill(b,on);jfdMap(b,on,next);}
   const v=on?`${b.t} Exercise đang mở · ${VNs(b.S)} → ${VNs(b.E)} · còn ${left(b.E-now)}`:now<b.S?`Đợt sau: ${b.t} Exercise · ${VNs(b.S)} → ${VNs(b.E)} · mở sau ${days(b.S-now)} ngày`:'Chưa có lịch đợt mới';
   if(cd.textContent!==v)cd.textContent=v;};})();
@@ -5569,7 +5628,7 @@ function frrTeam(b){const am=jAmmo(b.a),gi=JGI[b.g],grade=n=>(JTR[n]||'')[gi]||'
  const chip=n=>{const g=grade(n);return `<span class="jc">${pnm(n)}<i class="jgr g${g}" title="Địa hình ${JFDG[b.g]}: ${g||'chưa có dữ liệu'}">${g||'?'}</i></span>`;};
  const box=(h,X,c)=>`<div class="jk"><h4>${h} <small>${X.length}/${c}</small></h4><div class="chips">${X.length?X.map(chip).join(''):'<span class="lnote">Roster chưa có ai hợp.</span>'}</div></div>`;
  return `<h4>👥 Đội gợi ý cho ${b.n} · mang <span class="tag ${AM[am][0]}">${AM[am][1]}</span> · ${JFDG[b.g]}</h4><div class="jgrid">${box('6 Striker',st,6)}${box('4 Special',sp,4)}</div>
-  <details class="lqk"><summary>Xem chi tiết cách lọc đội &amp; lưu ý khu 3+</summary><p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage đạn ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Từ khu 3 boss đổi hệ tấn công, nên xem lại giáp của đội trước khi đánh.</p></details>`;}
+  <details class="lqk"><summary>Xem chi tiết cách lọc đội &amp; lưu ý tầng cao</summary><p class="lnote">Lọc tự động từ roster (tier, mốc UE) và bảng địa hình của wiki, chưa phải đội đã có người kiểm chứng. Striker: 1 tank + damage ${AM[am][1]} · Special: 1 healer + 2 hỗ trợ + 1 damage. Boss đổi hệ tấn công từ tầng ${FRRATK(b)[1]}, nên xem lại giáp của đội trước khi đánh tầng cao.</p></details>`;}
 // first draw of the FRR screen (here, after JTR / JGI / jAmmo exist). Lobby card checked once a minute; the screen's countdown
 // ticks once a second only while the FRR screen is open and the tab visible
 renderFrr();
@@ -6393,14 +6452,14 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   's-raid':['Total Assault · Grand Assault','Mỗi thẻ là boss đang mở hoặc sắp mở, giờ đã đổi sang giờ Việt Nam.|Nút vàng đưa bạn tới trang cơ chế và đội hình của boss đó.|Bấm khung hội thoại để Rin báo lịch; chạm Rin như ở sảnh.'],
   's-banner':['Banner Global','Chọn tuần ở hàng nút trên cùng; tuần đã qua mờ đi.|Mỗi học sinh ghi đạn, giáp, tier và đánh giá có nên quay theo roster của bạn.|Bấm viên Pyroxene ở góc khung để xem dự báo: nhập số Pyroxene đang có, mỗi banner cộng dồn thêm nếu không tiêu.|Lịch Global là dự đoán theo JP, có thể bị gộp hoặc rút ngắn.'],
   's-pvp':['Tactical Challenge · PvP','Đồng hồ mùa tính theo giờ Việt Nam; 🔄 Refresh tính lại theo đồng hồ máy.|Meta và đội gợi ý lấy từ tổng kết mùa của người chơi JP, vì Global đang chạy đúng luật mùa JP đã chơi xong.|Bấm khung hội thoại để Momoka nhắc vé PvP, Truy nã và Ủy thác hôm nay còn chưa đánh.'],
-  's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Lịch Global là dự đoán theo JP.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
+  's-frr':['Final Restriction Release','Thẻ bên trái là mùa đang mở hoặc sắp mở; bấm icon giáp để xem nên mang đạn gì. Mùa đang mở là chính thức, mùa sau ghi Dự đoán/Ngày suy ngay trên thẻ.|Khung bên phải là đội gợi ý 6 Striker + 4 Special lọc từ roster của bạn.|Nút ? cạnh tiêu đề: luật riêng của FRR (đội 10 người, mỗi học sinh chỉ dùng một lần…) và nguồn.|Nút vàng đưa bạn tới trang cơ chế của boss, nếu đã có.|Bấm khung hội thoại để Plana báo mùa hiện tại; chạm Plana như ở sảnh.'],
   's-ue':['Kế hoạch UE','Nhập Eligma đang có vào máy tính: kế hoạch tự xếp lại và ghi khoản nào đủ, khoản nào thiếu.|Bấm thẻ học sinh ở màn Học sinh để cập nhật mốc UE vừa nâng; trang tự lưu trên trình duyệt.|Bấm khung hội thoại để Aoi quyết toán số dư; chạm Aoi như ở sảnh.'],
   's-task':['Nhiệm vụ','Danh sách tự lập từ lịch TA/GA, Joint Firing Drill, banner và kế hoạch UE; tab trên cùng lọc theo loại.|Bấm vòng tròn ✓ để đánh dấu xong, bấm lại để bỏ. Việc hằng ngày tự làm mới lúc 0:00 giờ Việt Nam.|Tích một bước UE là ghi luôn mốc UE mới vào roster, rồi cả report tính lại.|Nút vàng hoàn thành mọi việc đang hiện, trừ các bước UE. Ô 📋 trên thanh trên cùng luôn cho biết còn bao nhiêu việc.'],
   's-stu':['Học sinh','Tab SS+ · SS · S · A · B–C lọc theo tier; ô tìm kiếm lọc theo tên.|Nút Lọc mở bộ lọc vai trò, hệ đạn, giáp, loại và vị trí; lọc đang bật hiện thành chip dưới ô tìm.|Góc thẻ là icon hệ đạn, ★ là số mốc UE.|Bấm vào tên hoặc ảnh của bất kỳ học sinh nào trong report để mở popup; thẻ có 🛠 có thêm thứ tự nâng skill và trang bị.|Nguồn và ghi công đầy đủ của cả report nằm trong Cài đặt → Bản quyền & nguồn.'],
   's-roster':['Roster của tôi','Mỗi hàng một học sinh: dấu "Có", số sao, mốc UE, level và 4 kỹ năng (EX · Normal · Passive · Sub). Hàng đã sửa có vạch màu bên trái.|Bấm Lưu để cả report tính lại theo roster mới; rời trang khi chưa lưu thì trình duyệt hỏi lại.|Dữ liệu chỉ nằm trên trình duyệt này. Xuất file để giữ bản sao hoặc mang sang máy khác, rồi Nhập file ở đó.|"Có hết" / "Bỏ hết" đánh dấu mọi học sinh đang hiện theo ô tìm và bộ lọc.|Bắt đầu lại xoá roster và mốc UE đã lưu trên máy này, rồi hỏi lại: đăng nhập Discord hay vào với tư cách khách.'],
   's-boss':['Cơ chế boss · Đội hình','Bảng khắc hệ dùng hai chiều: hàng đạn của DPS khi bạn đánh, hàng đạn của boss khi boss đánh bạn.|Chọn boss bằng tên hoặc nút Boss trước / Boss sau; lọc theo giáp ở hàng nút trên.|Đỏ = Bắt buộc, cam = Cẩn thận, xanh = Mẹo. Chip viền nét đứt là học sinh cần mượn.'],
   's-new':['Người mới bắt đầu từ đâu','Chọn giai đoạn đúng với tài khoản của bạn: mới bắt đầu, đã có đội cơ bản, hay đang đánh raid.|Mỗi bước dẫn tới đúng mục cần xem. Tích ô bên phải khi đã làm xong, trang nhớ giúp bạn.|Tích đủ cả ba giai đoạn thì icon Người mới ở góc sảnh tự ẩn đi.'],
-  's-jfd':['Joint Firing Drill','Thẻ trái là đợt đang mở: bấm Vào để xem luật, meta, ba đội mẫu và học sinh thay thế.|Thẻ phải là đợt tiếp theo đã biết tên; bấm Thông tin để xem trước lịch, địa hình và giáp địch.|Thẻ giữa Coming soon là nội dung chưa công bố. Giờ trên trang đã đổi sang giờ Việt Nam.']};
+  's-jfd':['Joint Firing Drill','Đợt đang mở: thẻ trái bấm Vào để xem luật, meta và đội mẫu; thẻ phải là đợt tiếp theo đã biết tên.|Giữa hai mùa: thẻ trái là mùa tới (bấm Thông tin xem lịch, địa hình, giáp, đạn nên mang), hai thẻ Coming soon còn lại là nội dung chưa công bố, đúng trạng thái trong game.|Giờ trên trang đã đổi sang giờ Việt Nam; mùa tới là dự đoán theo JP.']};
  const cur=()=>{const s=document.querySelector('.screen.on');return s?s.id:'home';};
  // {thm} = the theme button's own moon / sun drawings (an emoji 🌙 / ☀ would be turned into the JFD terrain icons by icons.js)
  const IC='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-.2em;fill:currentColor">',

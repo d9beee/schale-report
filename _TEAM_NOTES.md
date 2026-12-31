@@ -1,3 +1,46 @@
+## 31/12/2026 · pkgB (Muse): Gói B — nội dung khách + nhãn mùa + giáp boss + topbar/badge
+
+- Nền origin/main `de31cb6` (pkgA2 live), cache `d=20261231-pkgB4` (pkgB phát lại sau khi Sensei bắt badge phải nằm đè góc avatar)
+  (ui.css + app.js, đuôi `v=` nối `-pkgB`). Sensei chốt "qua gói B + sửa
+  lỗi vừa báo" và bổ sung badge THẺ MỞ ĐẦU. Bốn file chỉ đọc không sửa,
+  không vào zip. Chưa push.
+- **Topbar điện thoại:** nút theme `margin-left:auto` neo cụm
+  theme/volume/setting sát phải mọi màn (ui3b `flex:0 1 auto` của tiêu đề
+  đè luật mobile `flex:1`, hàng tài nguyên ẩn nên cụm nút nằm giữa).
+  Tiêu đề dài tự cắt, icon i vẫn dính tiêu đề.
+- **Badge THẺ MỞ ĐẦU:** badge 1–5 nằm đè góc trên-trái avatar/vỏ thẻ nghiêng,
+  hàng dự trữ đủ chiều cao badge, bỏ clip dọc của `.bxrow` cho riêng
+  hàng thẻ EX: badge trọn hình, tách viền vàng, không bị cắt ngang.
+- **Nội dung viết cứng cho Sensei (05/08/09/14):** câu "bạn đã có…" trong
+  đánh giá Banner viết lại điều kiện trung tính; tag đợt tooltip nói
+  "đợt có…" + note đợt trộn liệt kê em rerun/limited/thường trực;
+  "Đáng dành pyroxene" gộp Recollection thành một dòng chọn-1, PvP tách
+  cuối; info Recollection bỏ gọi pity là Charge, bỏ số Pyroxene trôi
+  mốc và Fest không trong lịch. PvP: đội mẫu JP ghi rõ không tự ghép
+  roster, nhãn nguồn JP ở tab Meta, bỏ "nhắn Dia", S12 ghi dự đoán.
+  Đầu tư: PLAN mục tiêu sinh từ UEP, lanes xếp lại đúng UEP, quy tắc
+  theo Buff Retention, bỏ ngân sách 2.595/mốc 1/12-15/12/thẻ Đã xong
+  viết cứng; máy tính tính từ roster + Eligma người dùng nhập. Boss:
+  câu b.s trung tính; noteKeys map viết tắt S./U./Dress/Armed thành key
+  đầy đủ và bỏ tên trần khi biến thể cùng gốc đã nêu; Wakamo boss không
+  còn chip counter; Marie chip trơ "chưa có dữ liệu Global".
+- **Học sinh chưa ra Global:** `FUTST` (Suzumi/Reisa (Magical),
+  23/03/2027) — chip Boss/PvP/Banner gắn "Chưa ra Global · banner dự
+  kiến", không tính đã có từ roster mẫu, bỏ khỏi lanes/kế hoạch UE.
+- **Nhãn mùa chính thức/dự đoán/ngày suy (03/04/15):** chip `.stag` trên
+  thẻ + lịch TA/GA và FRR; mùa đang mở là Chính thức, mùa sau Dự đoán,
+  Chokmah 10/03 là Ngày suy. TA/GA hiện địa hình + giáp Torment đã ghi
+  (Shiro/Geburah). FRR pill đạn ghi "từ tầng 50/75", luật tầng đúng theo
+  boss/giáp (Chokmah giáp xanh tầng 75). JFD giữa mùa khôi phục hai thẻ
+  Coming soon (thẻ mùa kế chỉ hiện khi đang mở, đúng chốt Sensei
+  29/12); popup JFD luôn hiện địa hình/giáp/đạn mang/mô tả kiểu đề/đội
+  tự lọc theo roster, luật phase chưa có nói một lần kèm nhãn dự đoán.
+- **Giáp boss theo mùa:** trang Cơ chế boss đọc `LIVE.d.raids` (đang
+  mở/sắp mở) cho pill, caption và dòng mùa; GA hiện đủ 3 giáp mùa +
+  Torment khi dữ liệu trang đã ghi, không bịa cho mùa chưa có.
+- Ngoài phạm vi, ghi nợ: Gói C/D, research WHY/Stats/đội/media boss,
+  % usage/UE còn thiếu trong đánh giá Banner. Chưa iPhone Safari thật.
+
 ## 31/12/2026 · pkgA2 (Muse): vòng 2 Gói A — Checker KHÔNG ĐẠT 2 lỗi + nghiêng tab + baseline
 
 - Nền origin/main `f0ab399` (ui4) + pkgA, cache `d=20261231-pkgA2`, zip cộng dồn

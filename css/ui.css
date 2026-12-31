@@ -4977,3 +4977,28 @@ html[data-theme] #s-jfd .jcard.next .jnext-info{color:var(--navy)!important}
 /* 9) info tile back to default size: 24px shell, 44px tap area stays
    transparent around it (base.css floor no longer inflates the tile). */
 .tb-help,.qh>summary,.pvinfo,#teams.bx .bxq{min-width:24px;min-height:24px}
+
+/* ===== pkgB (31/12/2026): topbar cluster + EX badge + season labels ===== */
+/* 1) phone topbar: the resource row is hidden, so the theme button takes
+   the auto margin and the theme/volume/settings cluster stays pinned
+   right on every screen (0px across screens); the title truncates. */
+@media (max-width:900px){
+ .topbar #thm{margin-left:auto}
+ .topbar .tb-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+/* 2) EX opening badge: sits on the slanted shell's top-left corner (the
+   shell leans right at the top), clear of the yellow frame, and the row
+   reserves its full height so no ancestor clips it on phones. */
+#teams.bx .bxop{padding-top:14px;overflow:visible}
+#teams.bx .bxex .bxo{top:-7px;left:1px}
+/* 3) season source chip: official / predicted / inferred, on the card */
+.stag{display:inline-block;white-space:nowrap;padding:1px 8px;border-radius:var(--r-pill);
+ font-size:var(--fs-xs);font-weight:800;vertical-align:middle}
+.stag.off{background:#d9f2e2;color:#0f6b3c}
+.stag.pred{background:#fff0c2;color:#7a5a00}
+.stag.suy{background:#ffe3d3;color:#8a4a12}
+html[data-theme=dark] .stag.off{background:#173d28;color:#7fe0a8}
+html[data-theme=dark] .stag.pred{background:#4a3d10;color:#ffd84a}
+html[data-theme=dark] .stag.suy{background:#4d2c14;color:#ffb27a}
+.lm .stag{margin-left:6px}
+.mode .stag{margin-left:8px}
