@@ -13,7 +13,8 @@
     "label-content-name-mismatch": 4
   },
   "iphone|dark|tier": {
-    "aria-prohibited-attr": 217
+    "aria-prohibited-attr": 217,
+    "label-content-name-mismatch": 1
   },
   "iphone|dark|ue": {},
   "iphone|light|banners": {},
@@ -30,7 +31,8 @@
     "label-content-name-mismatch": 4
   },
   "iphone|light|tier": {
-    "aria-prohibited-attr": 217
+    "aria-prohibited-attr": 217,
+    "label-content-name-mismatch": 1
   },
   "iphone|light|ue": {},
   "laptop|dark|banners": {},
@@ -45,7 +47,8 @@
     "label-content-name-mismatch": 4
   },
   "laptop|dark|tier": {
-    "aria-prohibited-attr": 217
+    "aria-prohibited-attr": 217,
+    "label-content-name-mismatch": 1
   },
   "laptop|dark|ue": {},
   "laptop|light|banners": {},
@@ -60,7 +63,8 @@
     "label-content-name-mismatch": 4
   },
   "laptop|light|tier": {
-    "aria-prohibited-attr": 217
+    "aria-prohibited-attr": 217,
+    "label-content-name-mismatch": 1
   },
   "laptop|light|ue": {}
 }

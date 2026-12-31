@@ -142,6 +142,14 @@ for boss, b in bosses.items():
     if ent and ent['arms'].get('all'):
         out_bs[boss] = ent
 
+# pkgA (audit 19): fail closed on a half-broken feed instead of committing an
+# empty usage file over the good one. Floors sit well under the real counts
+# (~285 students, 10 bosses) so a normal week never trips them.
+_with_rows = sum(1 for v in out_st.values() if v[2])
+if len(ids) < 200 or len(out_st) < 200 or len(out_bs) < 8 or _with_rows < 100:
+    sys.exit(f'extract_usage guard: ids={len(ids)} students={len(out_st)} '
+             f'bosses={len(out_bs)} with_rows={_with_rows} — refusing to write usage.js')
+
 usage = {'u': date.today().isoformat(), 'st': out_st, 'bs': out_bs}
 out = ROOT / 'data/usage.js'
 out.write_text('window.USAGE=' + json.dumps(usage, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')

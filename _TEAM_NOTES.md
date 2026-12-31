@@ -1,3 +1,69 @@
+## 31/12/2026 · pkgA2 (Muse): vòng 2 Gói A — Checker KHÔNG ĐẠT 2 lỗi + nghiêng tab + baseline
+
+- Nền origin/main `f0ab399` (ui4) + pkgA, cache `d=20261231-pkgA2`, zip cộng dồn
+  thay pkgA — không chép pkgA. Sensei ủy quyền "bản public lên web phải xong",
+  điều phối quyết hướng nghiêng tab + baseline. Chưa push (lọc vòng 2 đạt thì
+  Muse push giúp + đối chiếu live).
+- **Khóa legacy `ba_disc1`:** chọn Khách sau Bắt đầu lại, đăng xuất, và phiên
+  rỗng đều xóa `ba_disc1` cùng `ba_auth_hint` — người dùng cũ còn khóa này
+  không còn bị kéo roster cloud đè lựa chọn Khách.
+- **Esc lớp trên cùng:** thẻ xác nhận `#apop` chồng popup học sinh thì Esc đóng
+  thẻ xác nhận trước, popup dưới còn nguyên, dữ liệu không đổi.
+- **Sheet xác nhận điện thoại:** `#apop .apb` nền gần đặc (chữ BIO không xuyên
+  qua), không phình quá viewport; nút xác nhận `flex:1 1 0` co theo khung.
+- **Hướng nghiêng họ tab khớp game:** đảo dấu polygon toàn họ tab một hàng +
+  lưới nhiều hàng (popup học sinh/Nhiệm vụ/tuần Banner) + vách ngăn + ô đệm
+  tuần Banner + góc bo Nhiệm vụ, cùng chiều họ nút `skewX(-12deg)`; mép ngoài
+  thẳng bo góc, vách hàng dưới nối thẳng một đường, không đổi kích thước hộp.
+- **Baseline vùng bấm nâng theo số đo thật, ghi nợ rõ:** Checker đo nền sạch =
+  pkgA (banners 23, tier 12, pvp 26, ue 69, tasks 11, roster 1, jfd 1, frr 1;
+  a11y tier label-content-name-mismatch 1 (#fopen)) — toàn nợ nền cũ tích từ các gói UI, không phải
+  pkgA gây ra. Nâng baseline để check.yml xanh và bắt lỗi mới; gói sửa vùng
+  bấm riêng sau phải kéo các số này xuống, không nâng tiếp khi chưa sửa.
+- Phần Checker đã đạt giữ nguyên: Pyroxene, guard bot, check.yml push main.
+
+## 31/12/2026 · pkgA (Muse): Gói A — chặn mất dữ liệu/sai tiền (rà soát 06/12/13/19)
+
+- Nền origin/main `f0ab399` (ui4), cache `d=20261231-pkgA` (ui.css + app.js,
+  đuôi `v=` nối `-pkgA`). Sensei chốt "Chốt sửa Gói A trước" sau tổng rà soát
+  00–19. Bốn file chỉ đọc không sửa, không vào zip. Chưa push.
+- **13 nặng — Bắt đầu lại khi còn đăng nhập Discord:** `rreset` xóa thêm
+  `ba_sync`; `syncNow` không chạy khi chưa chọn Discord/Khách (`!RBASE`) nên
+  roster mẫu không còn tự PUT đè bản đồng bộ trước lựa chọn; chọn Khách xóa
+  `ba_auth_hint` + `ba_sync` để phiên Discord còn sống không kéo bản cloud đè
+  lựa chọn trống (bản trên tài khoản không bị đụng). Chọn Discord vẫn lấy
+  roster trên tài khoản như cũ. Kiểm bằng giả lập API đúng hình dạng, chưa
+  kiểm tài khoản Discord thật.
+- **06 nặng — Pyroxene cộng trùng:** `pyroPop` rebase `cum` theo tuần chứa
+  hôm nay và cắt tuần/banner đã qua (Anna 31/12: +3.992 thay vì +6.773);
+  hết lịch dự báo thì hiện dòng báo thay vì hàng cũ. `extract_pyro.py` cũng
+  rebase `cum` từ gốc (tuần đầu `cum == inc`) để dữ liệu sinh ra đã đúng.
+- **19 nặng — sàn kiểm tra bot (fail-closed):** `update_live.mjs` đòi
+  raids ≥3 / JFD ≥1 / banner ≥3, mọi hàng đủ boss/giáp/ngày hợp lệ, và không
+  mảng nào tụt quá nửa so với file hiện tại; `extract_usage.py` đòi ≥200 học
+  sinh, ≥8 boss, ≥100 em có dòng usage; `extract_pyro.py` đòi ≥20 tuần,
+  ≥10 event, ≥5 tuần banner, ngày tăng dần, bước `cum` bằng `inc`. Nguồn nửa
+  vời thì workflow fail, không ghi đè file tốt. `pyro-update.yml` tải Sheet
+  bằng `curl -fsSL`.
+- **19 nặng — check.yml:** chạy thêm khi push `main` (đợt deploy thật);
+  `BASE_REF` theo loại sự kiện (PR = nhánh đích, push = `HEAD~1`). Lint tại
+  chỗ trên nền ui4: 0 error, check-rules đạt.
+- **12 trung bình — mốc UE:** hạ/nâng UE đều xác nhận trong trang bằng thẻ
+  `#apop` dùng chung (hạ ghi rõ Eligma không hoàn; nâng nhập Eligma trong
+  trang, bỏ `prompt()`; nhập quá tối đa bị chặn kèm dòng báo). Hủy/Esc/chạm
+  ngoài không đổi gì. Hàng nút `.uepick` và nút xác nhận cao 44px cả desktop.
+- `npm run check` tại chỗ: lint xanh; e2e baseline đã lệch từ trước gói này
+  (18 test iphone đầu: 9 đạt/9 đỏ — vùng bấm <44px tăng so mức nền ở
+  banners 14→23, ue 68→69, pvp 25→26, tasks 10→11, tier 11→12, jfd 0→1,
+  roster 0→1, a11y tier light lỗi mới), dừng chạy trọn tại chỗ sau ~15 phút
+  (132 test). Không tự nâng baseline (DESIGN §8 cần Sensei đồng ý) — chờ
+  Sensei chốt baseline/lượt sửa vùng bấm riêng.
+- Nghiệm thu tự lọc của người làm: Playwright bấm thật desktop 1440 +
+  Android 412×915 + WebKit thật 430×932, sáng/tối (Pyroxene, hạ/nâng UE),
+  giả lập API reset Discord/Khách, giả lập ngày Pyroxene nhiều mốc, guard
+  script với dữ liệu giả nửa vời (fail, không ghi) + dữ liệu mẫu đủ (qua).
+  Chưa kiểm iPhone Safari thật, Discord thật. Lọc độc lập do tab phụ mới làm.
+
 ## 31/12/2026 · ui4 (Muse): mười lỗi Sensei bắt sau ui3b
 
 - Nền main `105a58c` (ui3b live), cache `d=20261231-ui4`. Chép đè

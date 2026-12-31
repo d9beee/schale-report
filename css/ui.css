@@ -1315,7 +1315,7 @@ html[data-theme=dark] .rr{background:rgba(255,255,255,.05);border-color:rgba(255
    first-visit choice popup = the shared #apop card with two buttons */
 html:not(.rempty) #home .rhint,html.rempty #home .notice.owner{display:none!important}
 .rwel{flex-wrap:wrap;justify-content:flex-start!important;gap:8px!important;margin-top:var(--s3)}
-.rwel button{flex:1 1 200px}
+.rwel button{flex:1 1 0;min-width:0;min-height:44px!important} /* pkgA: confirm buttons meet the 44px touch floor on desktop too (!important beats the shared 40px button size rule) */
 .apb .rwtx{margin:0 0 8px;font-size:var(--fs-sm);line-height:1.5;color:var(--ink)}
 /* lobby cards Banner / PvP / Kế hoạch UE had only the portrait on glass: each now gets the room of the screen it opens
    (PvP = Momoka's Week_Bg, UE = Aoi's GSC lobby, Banner = the wiki's convenience store BG_Convenience, Sora's Angel 24,
@@ -1591,6 +1591,11 @@ html[data-theme=dark] .lpill:hover{background:rgba(255,255,255,.18)}
  opacity:0;transform:translateY(10px) scale(.96);transition:opacity .18s ease,transform .26s cubic-bezier(.2,1.25,.3,1)}
 .apop.in .apb{opacity:1;transform:none}
 html[data-theme=dark] .apb{background:var(--lg-bg)} /* opt4: dark popup keeps Liquid Glass, flat fill hid the blur */
+/* pkgA2 (Sensei iPhone 31/12): the confirm/info sheet sits over dense text, so #apop
+   gets a near-opaque fill (BIO text showed through the .48-.66 glass) and can never
+   grow past the viewport (the two nowrap confirm buttons pushed it off both edges). */
+#apop .apb{max-width:100%;box-sizing:border-box;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.93) 55%,rgba(255,255,255,.95))}
+html[data-theme=dark] #apop .apb{background:linear-gradient(135deg,rgba(34,37,72,.97),rgba(18,20,40,.95) 55%,rgba(30,32,64,.96))}
 .apx{position:absolute;top:10px;right:10px;width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;font-size:1.25rem;line-height:1;
  color:var(--ink);background:rgba(30,52,86,.08)}
 .apx:hover{background:rgba(30,52,86,.16)}
@@ -3438,11 +3443,11 @@ html[data-theme=dark] #ubpop .ubpopic{background:rgba(255,255,255,.08)}
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button+button{border-left:0!important;margin-left:calc(-1*var(--sl));
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,var(--sl) 100%)!important}
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:first-of-type{
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:last-of-type{
- clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button:only-of-type{clip-path:none!important;margin-left:0}
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
@@ -3504,12 +3509,12 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #tkTabs>button{width:auto;padding:0 4px!important}
  /* row 1: first straight-left/slanted-right, last-in-row slanted-left/straight-right */
  #s-task #tkTabs>button:nth-child(1){margin-left:0;padding-right:calc(4px + var(--sl)/2)!important}
- #s-task #tkTabs>button:nth-child(3){clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
+ #s-task #tkTabs>button:nth-child(3){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
  /* row 2: dividers continue the row-1 slant line (shifted one --sl left) */
- #s-task #tkTabs>button:nth-child(4){margin-left:0;clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,0 100%)!important;
+ #s-task #tkTabs>button:nth-child(4){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
   padding-right:calc(4px + 1.5*var(--sl))!important}
  #s-task #tkTabs>button:nth-child(5){margin-left:calc(-2*var(--sl));
-  clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,var(--sl) 100%)!important;padding-right:calc(4px + var(--sl))!important}
+  clip-path:polygon(var(--sl) 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;padding-right:calc(4px + var(--sl))!important}
  #s-task #tkTabs>button:nth-child(6){margin-left:calc(-2*var(--sl));padding-left:calc(4px + var(--sl)/2)!important}
  #s-task #tkTabs>button:nth-child(n+4){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #s-task #tkTabs>button:nth-child(n+4){border-top-color:rgba(255,255,255,.16)!important}
@@ -3519,23 +3524,23 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #s-banner #bw>button.bw-last{grid-column:span var(--bwlast,1)}
  #s-banner #bw>button.bw-last-first{margin-left:0}
  #s-banner #bw>button.bw-last-first.bw-last:last-of-type{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
- #s-banner #bw>button.bw-last:last-of-type{clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important}
+ #s-banner #bw>button.bw-last:last-of-type{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important}
  #s-banner #bw>button.bw-last:only-of-type{clip-path:none!important}
  #bw>button{width:auto;padding:0 2px!important}
- #s-banner #bw>button:nth-child(5){clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;padding-left:calc(2px + var(--sl)/2)!important}
+ #s-banner #bw>button:nth-child(5){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(2px + var(--sl)/2)!important}
  /* row 2 (buttons 6-10): divider line continues through the row boundary */
- #s-banner #bw>button:nth-child(6){margin-left:0;clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,0 100%)!important;
+ #s-banner #bw>button:nth-child(6){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
   padding-right:calc(2px + 1.5*var(--sl))!important}
  #s-banner #bw>button:nth-child(n+7):nth-child(-n+9){margin-left:calc(-2*var(--sl));
-  clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,var(--sl) 100%)!important;padding-right:calc(2px + var(--sl))!important}
- #s-banner #bw>button:nth-child(10){margin-left:calc(-2*var(--sl));clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;
+  clip-path:polygon(var(--sl) 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;padding-right:calc(2px + var(--sl))!important}
+ #s-banner #bw>button:nth-child(10){margin-left:calc(-2*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
   padding-left:calc(2px + var(--sl)/2)!important}
  /* row 3 if the forecast ever passes 10 weeks: shift one more --sl */
- #s-banner #bw>button:nth-child(11){margin-left:0;clip-path:polygon(0 0,calc(100% - 3*var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
+ #s-banner #bw>button:nth-child(11){margin-left:0;clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - 3*var(--sl)) 100%,0 100%)!important;
   padding-right:calc(2px + 2.5*var(--sl))!important}
  #s-banner #bw>button:nth-child(n+12):nth-child(-n+14){margin-left:calc(-3*var(--sl));
-  clip-path:polygon(0 0,calc(100% - 3*var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,var(--sl) 100%)!important;padding-right:calc(2px + 2*var(--sl))!important}
- #s-banner #bw>button:nth-child(15){margin-left:calc(-3*var(--sl));clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;
+  clip-path:polygon(var(--sl) 0,calc(100% - 2*var(--sl)) 0,calc(100% - 3*var(--sl)) 100%,0 100%)!important;padding-right:calc(2px + 2*var(--sl))!important}
+ #s-banner #bw>button:nth-child(15){margin-left:calc(-3*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
   padding-left:calc(2px + var(--sl)/2)!important}
  #s-banner #bw>button:nth-child(n+6){border-top:1px solid rgba(30,52,86,.16)!important}
  html[data-theme=dark] #s-banner #bw>button:nth-child(n+6){border-top-color:rgba(255,255,255,.16)!important}
@@ -3543,8 +3548,8 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  #gtabs .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #gm .gtabs .seg>button{width:auto;height:44px;min-height:44px!important;padding:0 4px!important}
  #gm .gtabs .seg>button:nth-child(1){margin-left:0;padding-right:calc(4px + var(--sl)/2)!important}
- #gm .gtabs .seg>button:nth-child(2){clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
- #gm .gtabs .seg>button:nth-child(3){margin-left:0;clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,0 100%)!important;
+ #gm .gtabs .seg>button:nth-child(2){clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(4px + var(--sl)/2)!important}
+ #gm .gtabs .seg>button:nth-child(3){margin-left:0;clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,0 100%)!important;
   padding-right:calc(4px + 1.5*var(--sl))!important}
  #gm .gtabs .seg>button:nth-child(4){margin-left:calc(-2*var(--sl));padding-left:calc(4px + var(--sl)/2)!important}
  #gm .gtabs .seg>button:nth-child(n+3){border-top:1px solid rgba(30,52,86,.16)!important}
@@ -3590,11 +3595,11 @@ html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#
  display:inline-flex;align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button{border-left:0!important;margin-left:calc(-1*var(--sl));
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,var(--sl) 100%)!important}
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:first-of-type{
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;padding-right:calc(10px + var(--sl)/2)!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:last-of-type{
- clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;padding-left:calc(10px + var(--sl)/2)!important}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button:only-of-type{clip-path:none!important;margin-left:0}
 :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button .tlab{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
@@ -3629,6 +3634,11 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 #invest .inv-chips>button:first-of-type{padding-right:calc(8px + var(--sl)/2)!important}
 #invest .inv-chips>button:last-of-type{padding-left:calc(8px + var(--sl)/2)!important}
 .uepick{margin:8px 0 2px}
+/* pkgA (audit 12): UE level buttons are real roster edits, so they meet the 44px
+   touch floor on desktop too (the shared segmented bar is 40px). #gmb scope ties
+   the shared bar's specificity; this block sits after it, so it wins. */
+#gmb .uepick>button{height:44px;min-height:44px!important}
+#apop .pyro-bal-sum[role=alert]{color:var(--danger);font-weight:700}
 .uepick>button{padding:0 4px!important}
 .uepick>button:first-of-type{padding-right:calc(4px + var(--sl)/2)!important}
 .uepick>button:last-of-type{padding-left:calc(4px + var(--sl)/2)!important}
@@ -3786,9 +3796,9 @@ html[data-theme] .gbox .gid{background:none!important}/* hdr2: beat dark .gid gr
 #bw .bw-fill{display:none}
 @media (max-width:900px){
  #bw .bw-fill{display:block;position:relative;background:#fff;border-top:1px solid rgba(30,52,86,.16);
-  margin-left:calc(-2*var(--sl));clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important}
+  margin-left:calc(-2*var(--sl));clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important}
  #bw .bw-fill::before{content:"";position:absolute;left:0;top:0;width:var(--sl);height:100%;
-  clip-path:polygon(0 0,1px 0,var(--sl) 100%,calc(var(--sl) - 1px) 100%)!important;background:rgba(30,52,86,.16)}
+  clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important;background:rgba(30,52,86,.16)}
  html[data-theme=dark] #bw .bw-fill{background:#23263f;border-top-color:rgba(255,255,255,.16)}
  html[data-theme=dark] #bw .bw-fill::before{background:rgba(255,255,255,.16)}
 }
@@ -3816,7 +3826,7 @@ html{scrollbar-gutter:stable} /* uifix1: scrollbar appearing must not shift fixe
 @media (max-width:900px){#tierSub{min-height:104px}} /* 5 lines reserved: 412/430 measured 4 vs 3-4 lines, search dy must be 0 */
 :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{
  content:"";position:absolute;left:0;top:0;width:var(--sl);height:100%;pointer-events:none;
- clip-path:polygon(0 0,1px 0,var(--sl) 100%,calc(var(--sl) - 1px) 100%)!important;background:rgba(30,52,86,.16)}
+ clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important;background:rgba(30,52,86,.16)}
 @media (max-width:900px){
  /* first cell of a grid row has no left divider */
  #s-task #tkTabs>button:nth-child(4)::before,#s-banner #bw>button:nth-child(6)::before,#s-banner #bw>button:nth-child(11)::before,
@@ -3825,13 +3835,13 @@ html{scrollbar-gutter:stable} /* uifix1: scrollbar appearing must not shift fixe
 html[data-theme=dark] :is(.ttabs,.gtabs .seg,.useg,.pvtabs,#s-new .nw-tabs,#bw,#uboss,#uarm,#bf,#rfil,.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .bxseg)>button+button::before{background:rgba(255,255,255,.16)}
 #s-task #tkTabs{overflow:clip!important;clip-path:inset(0 round 14px)!important;filter:drop-shadow(0 2px 6px rgba(30,52,86,.18));margin-top:0;border-radius:14px} /* uifix4: red dot removed (Sensei 23/12), bar clips like every group-A bar */
 /* corner cells carry the 14px outer radius inside their clip polygon too */
-#s-task #tkTabs>button:first-of-type{clip-path:polygon(14px 0,calc(100% - var(--sl)) 0,100% 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px),0 14px,1px 9px,4px 4px)!important}
-#s-task #tkTabs>button:last-of-type{clip-path:polygon(0 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,var(--sl) 100%)!important}
+#s-task #tkTabs>button:first-of-type{clip-path:polygon(14px 0,100% 0,calc(100% - var(--sl)) 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px),0 14px,1px 9px,4px 4px)!important}
+#s-task #tkTabs>button:last-of-type{clip-path:polygon(var(--sl) 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,0 100%)!important}
 @media (max-width:900px){
- #s-task #tkTabs>button:nth-child(1){clip-path:polygon(14px 0,calc(100% - var(--sl)) 0,100% 100%,0 100%,0 14px,1px 9px,4px 4px)!important}
- #s-task #tkTabs>button:nth-child(3){clip-path:polygon(0 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% 100%,var(--sl) 100%)!important}
- #s-task #tkTabs>button:nth-child(4){clip-path:polygon(0 0,calc(100% - 2*var(--sl)) 0,calc(100% - var(--sl)) 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px))!important}
- #s-task #tkTabs>button:nth-child(6){clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,var(--sl) 100%)!important}
+ #s-task #tkTabs>button:nth-child(1){clip-path:polygon(14px 0,100% 0,calc(100% - var(--sl)) 100%,0 100%,0 14px,1px 9px,4px 4px)!important}
+ #s-task #tkTabs>button:nth-child(3){clip-path:polygon(var(--sl) 0,calc(100% - 14px) 0,calc(100% - 4px) 4px,calc(100% - 1px) 9px,100% 14px,100% 100%,0 100%)!important}
+ #s-task #tkTabs>button:nth-child(4){clip-path:polygon(0 0,calc(100% - var(--sl)) 0,calc(100% - 2*var(--sl)) 100%,14px 100%,4px calc(100% - 4px),1px calc(100% - 9px),0 calc(100% - 14px))!important}
+ #s-task #tkTabs>button:nth-child(6){clip-path:polygon(var(--sl) 0,100% 0,100% calc(100% - 14px),calc(100% - 1px) calc(100% - 9px),calc(100% - 4px) calc(100% - 4px),calc(100% - 14px) 100%,0 100%)!important}
 }
 /* gacha pills: equal row height even when a name wraps to two lines */
 #apop .gc-tgts{grid-auto-rows:1fr}
@@ -4561,17 +4571,17 @@ html[data-theme] .ffoot .fclr:disabled::before{background:var(--dis-bg)!importan
  align-items:center;justify-content:center;
  transition:background .18s ease,color .18s ease!important}
 #invest .inv-chips>button+button{margin-left:calc(-1*var(--sl))!important;
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,var(--sl) 100%)!important}
+ clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important}
 #invest .inv-chips>button:first-of-type{margin-left:0!important;
- clip-path:polygon(0 0,calc(100% - var(--sl)) 0,100% 100%,0 100%)!important;
+ clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)!important;
  padding-right:calc(8px + var(--sl)/2)!important}
 #invest .inv-chips>button:last-of-type{
- clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)!important;
+ clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)!important;
  padding-left:calc(8px + var(--sl)/2)!important}
 #invest .inv-chips>button+button::before{content:""!important;
  position:absolute;left:0;top:0;width:var(--sl);height:100%;
  pointer-events:none;background:rgba(30,52,86,.16);
- clip-path:polygon(0 0,1px 0,var(--sl) 100%,calc(var(--sl) - 1px) 100%)!important}
+ clip-path:polygon(calc(var(--sl) - 1px) 0,var(--sl) 0,1px 100%,0 100%)!important}
 #invest .inv-chips>button .tlab{display:inline-flex;align-items:center;
  justify-content:center;gap:6px;flex-wrap:wrap;white-space:nowrap;
  transform:none;text-align:center;color:inherit}

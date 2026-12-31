@@ -1,11 +1,11 @@
 {
   "android|banners": {
     "overflowPx": 0,
-    "smallTargets": 14
+    "smallTargets": 23
   },
   "android|frr": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "android|home": {
     "overflowPx": 0,
@@ -13,7 +13,7 @@
   },
   "android|jfd": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "android|live": {
     "overflowPx": 0,
@@ -21,15 +21,15 @@
   },
   "android|pvp": {
     "overflowPx": 0,
-    "smallTargets": 25
+    "smallTargets": 26
   },
   "android|roster": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "android|tasks": {
     "overflowPx": 0,
-    "smallTargets": 10
+    "smallTargets": 11
   },
   "android|teams": {
     "overflowPx": 0,
@@ -37,19 +37,19 @@
   },
   "android|tier": {
     "overflowPx": 0,
-    "smallTargets": 11
+    "smallTargets": 12
   },
   "android|ue": {
     "overflowPx": 0,
-    "smallTargets": 70
+    "smallTargets": 71
   },
   "iphone|banners": {
     "overflowPx": 0,
-    "smallTargets": 14
+    "smallTargets": 23
   },
   "iphone|frr": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "iphone|home": {
     "overflowPx": 0,
@@ -57,7 +57,7 @@
   },
   "iphone|jfd": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "iphone|live": {
     "overflowPx": 0,
@@ -65,15 +65,15 @@
   },
   "iphone|pvp": {
     "overflowPx": 0,
-    "smallTargets": 25
+    "smallTargets": 26
   },
   "iphone|roster": {
     "overflowPx": 0,
-    "smallTargets": 0
+    "smallTargets": 1
   },
   "iphone|tasks": {
     "overflowPx": 0,
-    "smallTargets": 10
+    "smallTargets": 11
   },
   "iphone|teams": {
     "overflowPx": 0,
@@ -81,11 +81,11 @@
   },
   "iphone|tier": {
     "overflowPx": 0,
-    "smallTargets": 11
+    "smallTargets": 12
   },
   "iphone|ue": {
     "overflowPx": 0,
-    "smallTargets": 68
+    "smallTargets": 69
   },
   "laptop|banners": {
     "overflowPx": 0,

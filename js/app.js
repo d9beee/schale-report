@@ -1457,7 +1457,7 @@ function ammoPop(t,k,from){const rows=ARS.slice().sort((p,q)=>MTX[t][p]-MTX[t][q
   <h5 class="aph5">Striker ${good.map(a=>`<span class="ar ${AR[a][0]}">${AR[a][1]}</span>`).join(' ')} bạn có <span>(Tank trước)</span></h5>
   ${apStu(n=>STAT[n]&&STAT[n].k&&good.includes(armOf(n))&&hasStu(n),'Roster chưa có Striker giáp này: cho Tank hoặc healer đứng đầu.',n=>STAT[n].r==='T')}`,from);}
 apop.addEventListener('click',e=>{if(e.target===apop||e.target.closest('.apx'))apClose();else if(e.target.closest('[data-stu]'))apClose();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden)apClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!apop.hidden){apClose();e.stopImmediatePropagation();}}); /* pkgA2: Esc closes only the top sheet, not the popup under it */
 // ===== pop1: swipe-down to close for #apop and #clog (the student sheet #gm has its own engine further
 // down). Every popup gets the same top grab bar: on the phone you drag the bar (or pull the #apop text
 // down from its top) to dismiss; on desktop Esc / × / backdrop already close. #clog keeps its own
@@ -1810,11 +1810,16 @@ function renderBan(){const now=new Date();banPrune(now);
 // ba_pyr key so a balance typed there carries over, and each banner row adds cum on top of it.
 function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n=>n.toLocaleString('vi-VN');
  const saved=LS.get('ba_pyr','');
- const rows=P.weeks.filter(w=>w.b).slice(0,10).map((w,i)=>
+ // pkgA: cum in the sheet is anchored before the first exported week, so rebase it on
+ // the week containing today and drop weeks already over — otherwise income already
+ // received is added again on top of today's balance (audit 06: +2,781 double-counted).
+ const td=new Date(),today=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+ const live=P.weeks.filter(w=>w.e>today),base=live.length?live[0].cum-live[0].inc:0;
+ const rows=live.filter(w=>w.b).slice(0,10).map((w,i)=>
   `<div class="bl ls${i===0?' next':''}" style="--c:var(--sky)"><span class="lm">Banner dự đoán · lịch JP</span>
    <span class="lrw"><b>${w.b}</b></span>
    <span class="ld">${dd(new Date(w.s))} → ${dd(new Date(w.e))} · +${fn(w.inc)} tuần này</span>
-   <span class="ld pyro-tot" data-cum="${w.cum}"></span></div>`).join('');
+   <span class="ld pyro-tot" data-cum="${w.cum-base}"></span></div>`).join('');
  // Pyroxene per event (breakdown columns that are 0 for every event are dropped).
  // Notices stay unshown: PYRO.notices is still extracted, but the source tab has had no new entries since 2023-08.
  const cols=[['story','Story'],['quest','Quest'],['chal','Challenge'],['ach','Achievement'],['shop','Shop'],['mile','Cột mốc'],['mini','Minigame/Daily'],['eli','Eligma']].filter(([k])=>P.events.some(e=>e[k]));
@@ -1824,7 +1829,7 @@ function pyroPop(from){if(!window.PYRO)return;const P=window.PYRO,dd=dshort,fn=n
   <div class="pyro-bal"><label for="pyroBal">Pyroxene đang có</label>
    <span class="pyro-bal-in"><img src="Icons/badge/rp-pyroxene.png" alt=""><input id="pyroBal" type="number" min="0" step="1" inputmode="numeric" placeholder="ví dụ 24000" value="${saved}"></span>
    <span class="pyro-bal-sum" role="status"></span></div>
-  <div class="lsched"><div class="lsg">${rows}</div></div>
+  <div class="lsched"><div class="lsg">${rows||'<p class="apnone">Lịch dự báo đã hết tuần còn hiệu lực. Dữ liệu sẽ được cập nhật ở đợt kế tiếp.</p>'}</div></div>
   <h5 class="aph5"><img class="pyro-ev-ic" src="Icons/badge/rp-event.png" alt=""> Pyroxene theo event</h5>${evT}
   <p class="apnone">Nguồn: bảng cộng đồng <a href="https://docs.google.com/spreadsheets/d/1KZOPcoxPEP8opxs54x4dZn2ecifJZ2_d3kqvVgbSHvQ" target="_blank" rel="noopener">Pyroxene Planner 3.0</a> — ước tính thu nhập mặc định (nhiệm vụ ngày/tuần, đăng nhập 10 ngày, event, TA/GA...), chưa trừ chiêu mộ, chưa tính gói tháng.</p></div>`,from);
  const inp=document.getElementById('pyroBal'),sum=document.querySelector('#apop .pyro-bal-sum'),tots=[...document.querySelectorAll('#apop .pyro-tot')];
@@ -3042,7 +3047,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GM.classList.contai
 const saveRoster=m=>{if(!LS.set('ba_ue',m)){alert('Trình duyệt đang chặn lưu dữ liệu, nên mốc UE không được lưu.');return;}
  try{sessionStorage.setItem('ba_y',String(scrollY))}catch(e){}location.reload();};
 document.getElementById('gmb').addEventListener('click',e=>{const b=e.target.closest('.uepick button');if(!b)return;
- const n=b.parentElement.dataset.n,u=+b.dataset.ue;if(spendEli(n,u))saveRoster({...UEX,[n]:u});});
+ ueChange(b.parentElement.dataset.n,+b.dataset.ue,b);});
 try{const y=sessionStorage.getItem('ba_y');if(y!==null){sessionStorage.removeItem('ba_y');addEventListener('load',()=>scrollTo(0,+y));}}catch(e){}
 // a link inside the student sheet (e.g. "sửa trong Roster") opens another screen: the sheet must not stay on top of it
 addEventListener('hashchange',()=>GM.classList.remove('on'));
@@ -3344,7 +3349,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
  // start over: saved roster, UE and the demo / empty choice all go, so the first-visit question comes back
  document.getElementById('rreset').addEventListener('click',()=>{
   if(!confirm('Bắt đầu lại? Roster và mốc UE đã lưu trên máy này sẽ mất (nên Xuất file trước). Trang tải lại và hỏi đăng nhập Discord hay vào với tư cách khách. Roster đã đồng bộ trên tài khoản Discord không bị xóa.'))return;
-  try{['ba_roster','ba_ue','ba_rbase','ba_gear'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
+  // pkgA: ba_sync goes too — its version/hash describe the pre-reset roster, and
+  // keeping it made sync push the demo roster over the synced one (audit 13).
+  try{['ba_roster','ba_ue','ba_rbase','ba_gear','ba_sync'].forEach(k=>localStorage.removeItem(k));}catch(e){}dirty.clear();location.reload();});
  // ===== scan1 (10/12/2026): fill the roster from a screen recording. The player swipes through student
  // detail screens (~1s each); frames are sampled in the browser, the name is OCR'd to spot each student,
  // then level / stars / skills / UE / gear tiers are read from the same frame. Nothing is uploaded:
@@ -4776,12 +4783,33 @@ function planFor(eli){let left=eli,blocked=false;
  return {rows,left};}
 const eliIn=document.getElementById('eli');
 eliIn.value=LS.get('ba_eli',RBASE==='empty'?0:2595);
-// raising a UE level spends Eligma: ask how much was used (default = the plan's max; less if the student's own shards
-// covered part of it) and take it off the saved stock before the page reloads. false = the player cancelled
-const spendEli=(n,t)=>{const cur=OWN[n]||0;if(t<=cur)return true;const max=CUM[t]-CUM[cur];
- const a=prompt(`${n} lên UE ${t}★: bạn đã dùng bao nhiêu Eligma?\nTối đa ${fmt(max)}; ít hơn nếu đã có sẵn mảnh của em ấy. Nhập 0 nếu không muốn trừ.`,max);
- if(a===null)return false;const used=+String(a).replace(/\D/g,'')||0;
- LS.set('ba_eli',Math.max(0,(+eliIn.value||0)-used));return true;};
+// pkgA (audit 12): changing a UE level is confirmed in-page (#apop, same card as the
+// roster-sync conflict), never with prompt() and never on a single tap. Lowering warns
+// that spent Eligma is not refunded; raising asks how much Eligma was used (default =
+// the plan's max; less if the student's own shards covered part of it, 0 = do not
+// deduct) and takes it off the saved stock. Cancelling (button, Esc, tap outside, ×)
+// changes nothing. Confirming saves and reloads so every section recomputes.
+function ueChange(n,t,from){const cur=OWN[n]||0;if(t===cur)return;const up=t>cur,max=up?CUM[t]-CUM[cur]:0;
+ const lab=v=>v?`UE ${v}★`:'Chưa UE';
+ apOpen('<div class="aph"><div><small>Mốc UE của bạn</small><h4 id="apT">'+n+' · '+lab(cur)+' → '+lab(t)+'</h4></div></div>'
+  +(up?'<p class="rwtx">Bạn đã dùng bao nhiêu <b>Eligma</b> để lên '+lab(t)+'? Tối đa <b>'+fmt(max)+'</b>; ít hơn nếu đã có sẵn mảnh của em ấy. Nhập <b>0</b> nếu không muốn trừ vào số Eligma đang có.</p>'
+      +'<div class="pyro-bal"><label for="ueEli">Eligma đã dùng</label>'
+      +'<span class="pyro-bal-in"><input id="ueEli" type="number" min="0" max="'+max+'" step="1" inputmode="numeric" value="'+max+'"></span>'
+      +'<span class="pyro-bal-sum" role="alert"></span></div>'
+     :'<p class="rwtx">Hạ mốc của <b>'+n+'</b> từ <b>'+lab(cur)+'</b> xuống <b>'+lab(t)+'</b>? Eligma đã dùng để nâng trước đây <b>không được hoàn lại</b>, và toàn trang sẽ tính lại theo mốc mới.</p>')
+  +'<div class="bnav rwel"><button type="button" data-uecf="cancel">Hủy, giữ nguyên</button>'
+  +'<button type="button" class="go" data-uecf="ok">'+(up?'Xác nhận nâng':'Xác nhận hạ')+'</button></div>',from);
+ const inp=document.getElementById('ueEli'),err=document.querySelector('#apop .pyro-bal-sum');
+ document.querySelectorAll('#apop [data-uecf]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.uecf==='cancel'){apClose();return;}
+  if(up){const used=+inp.value;
+   if(inp.value.trim()===''||!Number.isFinite(used)||used<0||used>max){
+    err.textContent='Nhập số Eligma từ 0 tới '+fmt(max)+'.';inp.focus();return;}
+   LS.set('ba_eli',Math.max(0,(+eliIn.value||0)-Math.round(used)));}
+  saveRoster({...UEX,[n]:t});}));
+ // focus the safe choice first (cancel when lowering, the amount when raising)
+ requestAnimationFrame(()=>{const f=inp||document.querySelector('#apop [data-uecf="cancel"]');
+  if(f){f.focus({preventScroll:true});if(inp)inp.select();}});}
 function renderCalc(){const eli=Math.max(0,+eliIn.value||0),p=planFor(eli);
  LS.set('ba_eli',eli);
  // steps already in the roster leave the numbered list; one line under it still names them
@@ -4849,7 +4877,7 @@ document.getElementById('tkTabs').addEventListener('click',e=>{const b=e.target.
 document.getElementById('tkList').addEventListener('click',e=>{const b=e.target.closest('.tk-ck');if(!b||b.disabled)return;
  const id=b.closest('.tk').dataset.id,x=taskList().find(y=>y.id===id);if(!x)return;
  // a UE step is real roster data: ticking it records the new UE level and recomputes the whole report
- if(x.ue){if(confirm(`Đánh dấu ${x.ue[0]} đã lên UE ${x.ue[1]}★?\nRoster và kế hoạch UE sẽ được tính lại.`)&&spendEli(x.ue[0],x.ue[1]))saveRoster({...UEX,[x.ue[0]]:x.ue[1]});return;}
+ if(x.ue){ueChange(x.ue[0],x.ue[1],e.target.closest('.tk-ck'));return;}
  const m=tkGet(),on=!m[id];if(on)m[id]=1;else delete m[id];tkPut(m);renderTasks();window.tkSay&&tkSay(on?'done':'undo',x);});
 document.getElementById('tkAll').addEventListener('click',()=>{const m=tkGet(),v=taskList().filter(x=>(tkCat==='all'||x.c===tkCat)&&!x.ue&&!x.lock&&!m[x.id]);
  if(!v.length)return;v.forEach(x=>m[x.id]=1);tkPut(m);renderTasks();window.tkSay&&tkSay('all',v);});
@@ -5024,7 +5052,10 @@ setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000)
    +'<button type="button" class="go" data-sync="cloud">Lấy roster trên tài khoản</button></div>',null);
  }
  async function syncNow(){
-  if(!curUser||syncBusy)return;const local=snap();if(!local)return;
+  // pkgA: no roster choice yet (first visit / just reset) = no sync at all until the
+  // player picks Discord or Guest in the welcome popup; the local demo roster must
+  // never be pushed over the synced one before that choice (audit 13).
+  if(!curUser||syncBusy||!RBASE)return;const local=snap();if(!local)return;
   syncBusy=true;setSync('Đang đồng bộ…');
   try{
    const r=await fetch('/api/roster',{credentials:'same-origin'});
@@ -5060,7 +5091,7 @@ setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000)
    const r=await fetch('/api/auth/get-session',{credentials:'same-origin'});
    if(!r.ok)throw new Error('mã '+r.status);
    const d=await r.json(),user=d&&d.user?d.user:null;
-   if(!user)LS.set('ba_auth_hint',0);
+   if(!user){LS.set('ba_auth_hint',0);try{localStorage.removeItem('ba_disc1');}catch(e){}}
    render(user);if(user)syncNow();
   }catch(e){render(null,e.message);}
  }
@@ -5074,7 +5105,7 @@ setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000)
     const r=await fetch('/api/auth/sign-out',{method:'POST',credentials:'same-origin',
      headers:{'content-type':'application/json'},body:'{}'});
     if(!r.ok)throw new Error('mã '+r.status);
-    LS.set('ba_auth_hint',0);syncState='';conflict=null;render(null);
+    LS.set('ba_auth_hint',0);try{localStorage.removeItem('ba_disc1');}catch(e){}syncState='';conflict=null;render(null);
    }
   }catch(err){if(b.classList.contains('d1out'))render(curUser,null,err.message);else render(null,err.message);}
  });
@@ -5083,7 +5114,12 @@ setInterval(()=>{if(SET.mode==='auto'&&!document.hidden)applySet(false);},60000)
  // guest is the exit, Esc = guest. Existing users (RBASE set) are never asked.
  if(!RBASE){
   const wel=document.getElementById('welPop');
-  const guest=()=>{if(!LS.set('ba_rbase','empty')){alert('Trình duyệt đang chặn lưu dữ liệu, nên lựa chọn không được lưu.');return;}location.reload();};
+  const guest=()=>{if(!LS.set('ba_rbase','empty')){alert('Trình duyệt đang chặn lưu dữ liệu, nên lựa chọn không được lưu.');return;}
+   // pkgA: guest on this device = do not sync, even if a Discord session cookie is
+   // still alive after a reset; otherwise sync would pull the cloud roster over the
+   // empty guest choice. The synced roster itself is untouched (audit 13).
+   LS.set('ba_auth_hint',0);try{localStorage.removeItem('ba_sync');localStorage.removeItem('ba_disc1');}catch(e){} /* pkgA2: legacy ba_disc1 also gates load(), leaving it pulls the cloud over the guest choice */
+   location.reload();};
   const show=()=>{if(!wel||!wel.hidden)return;wel.hidden=false;
    requestAnimationFrame(()=>{wel.classList.add('in');
     const b=document.getElementById('welDiscord');if(b)b.focus({preventScroll:true});});};
@@ -6471,6 +6507,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    if(e.target===gm||e.target.closest('#gmx')){e.preventDefault();e.stopImmediatePropagation();close();}},true);
   // Esc while the sheet is open
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||gm.__pass||!gm.classList.contains('on'))return;
+   if(!document.getElementById('apop').hidden)return; /* pkgA2: #apop sits above the sheet, Esc closes it first */
    e.preventDefault();e.stopImmediatePropagation();close();},true);
   let d=null,raf=0,pendY=0;
   // drag state; p = recent [time, y] samples: the release speed is measured over the last 100ms, not the last two events

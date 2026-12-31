@@ -65,6 +65,13 @@ def main():
         'b': ws.cell(x, 13).value or None, 'r': ws.cell(x, 16).value or None,
         'inc': num(ws.cell(x, 28).value), 'cum': num(ws.cell(x, 23).value),
     } for x, s, e in fixed]
+    # pkgA (audit 06): the sheet's cum is anchored before the first exported week
+    # (income already received), so rebase it to start from this week's income;
+    # otherwise the page adds already-received Pyroxene on top of today's balance.
+    if weeks:
+        anchor = weeks[0]['cum'] - weeks[0]['inc']
+        for w in weeks:
+            w['cum'] -= anchor
 
     # --- events: 'Event', rows 5+ while col B non-empty; col D skipped (#REF! in source) ---
     ev = wb['Event']
@@ -93,6 +100,30 @@ def main():
                           'pyro': int(m.group(1).replace(',', ''))})
     found.sort(key=lambda x: x['d'], reverse=True)
     notices = found[:10]
+
+    # pkgA (audit 19): fail closed on a half-broken source instead of committing
+    # it over the good file. Floors sit well under the real counts (40 weeks,
+    # 24 events) so a normal week never trips them.
+    errs = []
+    if len(weeks) < 20:
+        errs.append(f'weeks={len(weeks)} < 20')
+    if len(events) < 10:
+        errs.append(f'events={len(events)} < 10')
+    if sum(1 for w in weeks if w['b']) < 5:
+        errs.append('banner weeks < 5')
+    for i, w in enumerate(weeks):
+        if not w['s'] or not w['e'] or w['e'] <= w['s']:
+            errs.append(f"week {i} bad dates {w['s']}->{w['e']}")
+        if w['inc'] < 0 or w['cum'] < 0:
+            errs.append(f"week {i} negative inc/cum")
+        if i and w['s'] <= weeks[i - 1]['s']:
+            errs.append(f"week {i} start not increasing")
+        if i and w['cum'] - weeks[i - 1]['cum'] != w['inc']:
+            errs.append(f"week {i} cum step != inc")
+    if weeks and weeks[0]['cum'] != weeks[0]['inc']:
+        errs.append('first week cum != inc (rebase broken)')
+    if errs:
+        sys.exit('extract_pyro guard: ' + '; '.join(errs) + ' — refusing to write ' + a.out)
 
     data = {'u': a.date, 'weeks': weeks, 'events': events, 'notices': notices}
     with open(a.out, 'w', encoding='utf-8') as f:
