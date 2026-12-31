@@ -5075,3 +5075,20 @@ html[data-theme=dark] img[role="button"]:focus-visible{outline-color:#ffd84a}
    through its empty middle (the .96 alpha still read through on phones). */
 #setPop .apb.setwin{background:linear-gradient(135deg,#ffffff,#f8fbff)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,#222548,#121428)!important}
+
+/* ===== pkgD2 (31/12/2026): Checker round fixes.
+   1) Gacha target cards stretched to the controls column (grid-auto-rows:1fr
+      + height:100%); with the two-row banner picker on phones they reached
+      102px and the slanted shell protruded 10.9px past the 8px edge reserve.
+      Cards keep natural height, reserve 14px > 48px*tan(12deg)=10.2px. */
+#apop .gc-tgts{padding-inline:14px;grid-auto-rows:auto;align-content:start}
+#apop .gc-tgt{height:auto;min-height:48px}
+/* 2) Lite mode paints every .apb rgba .90/.92 !important, beating the solid
+      settings sheet on phones. Same solid fill, higher specificity. */
+html.lite #setPop .apb.setwin{background:linear-gradient(135deg,#ffffff,#f8fbff)!important}
+html.lite[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,#222548,#121428)!important}
+/* 3) Student facts 412: TYPE column must fit the STRIKER pill; rebalance all
+      five columns by real content width, POSITION keeps its plate inside. */
+@media(max-width:760px){
+ .sfacts{grid-template-columns:1fr .9fr 1.2fr 1.2fr .95fr}
+}

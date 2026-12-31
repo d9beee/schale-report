@@ -1482,15 +1482,14 @@ const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElement
     if(a&&a!==document.body&&!el.contains(a))back.set(el,a);
     if(!el.contains(document.activeElement)){
      const pref=el.querySelector('.apx,#gmx,.clog-x,#setX,#fpopX,#ubpopX')||foc(el).find(e=>!e.classList.contains('grab'));
-     if(pref)requestAnimationFrame(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length))pref.focus({preventScroll:true});});}}
+     if(pref)setTimeout(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden'))pref.focus({preventScroll:true});},260);}}
    if(!open&&was.get(el)){const a=document.activeElement,t=back.get(el);back.delete(el);
     if(t&&t.isConnected&&(!a||a===document.body||el.contains(a)))
      requestAnimationFrame(()=>{if(!isOpen(el)&&t.getClientRects().length)t.focus({preventScroll:true});});}
-   if(open&&was.get(el)&&el.id==='setPop'&&(!el.contains(document.activeElement)
-     ||!document.activeElement.getClientRects().length
-     ||getComputedStyle(document.activeElement).visibility==='hidden')){
-    const t=document.getElementById('setBack'),pref=t&&t.getClientRects().length&&getComputedStyle(t).visibility!=='hidden'?t:el.querySelector('#setX');
-    if(pref)requestAnimationFrame(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length))pref.focus({preventScroll:true});});}
+   if(open&&was.get(el)&&el.id==='setPop'){/* view switch may hide the focused
+     control a frame later (visibility transition) - recheck in rAF below */
+    const t=document.getElementById('setBack'),pref=el.dataset.view!=='list'&&t&&t.getClientRects().length?t:el.querySelector('#setX');
+    if(pref)setTimeout(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length||getComputedStyle(a).visibility==='hidden'))pref.focus({preventScroll:true});},260);}
    was.set(el,open);});};
  const mo=new MutationObserver(sync);
  roots.forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class','hidden','data-view']}));

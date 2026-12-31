@@ -1,3 +1,26 @@
+## 31/12/2026 · pkgD2 (Muse): vòng sửa Checker Gói D — 4 lỗi chặn
+
+- Checker độc lập pkgD KHÔNG ĐẠT 4 lỗi, pkgD2 là zip cộng dồn thay pkgD
+  (nền `aee4b28`, cache `d=20261231-pkgD2`, đuôi `v=` nối `-pkgD-pkgD2`).
+  Phần đạt của pkgD giữ nguyên. Chưa push.
+- Cắt góc cột trái còn ở Android 412 Fest: thẻ lưới bị kéo cao 102px
+  (`grid-auto-rows:1fr` + `height:100%`) nên vỏ nghiêng thò 10,9px quá đệm
+  mép 8px. Khóa hàng lưới `auto`, thẻ cao tự nhiên 48px, đệm mép 14px;
+  đo lại 412/430 sáng/tối: thẻ 48–50px, thò tối đa 10,5px, dự trữ hai mép
+  14px, nhãn tới thẻ đầu 8px.
+- Nền đặc sheet Cài đặt bị `html.lite :is(..., .apb)` rgba .90/.92
+  `!important` thắng trên điện thoại lite. Thêm luật lite riêng cho
+  `#setPop .apb.setwin` nền đặc sáng/tối, độ đặc hiệu cao hơn.
+- Focus thoát Cài đặt khi bấm ‹ về danh sách: nút ‹ ẩn bằng `visibility`
+  có transition, kiểm tra sớm còn thấy visible và chọn nhầm chính nút ‹
+  làm đích focus. Đích focus chọn theo view (list → ×, mục con → ‹) và
+  kiểm tra lại sau transition; đo 412 sáng/tối + WebKit 430 hai chiều đều
+  giữ focus trong popup.
+- Ô TYPE 412 chỉ 53px làm pill STRIKER tràn hai mép: chia lại 5 cột ô
+  thông số theo bề ngang nội dung thật (1/.9/1.2/1.2/.95fr); đo 412:
+  TYPE 67, Role 61, ATK 81, DEF 81, Position 64, nội dung mọi ô cách mép
+  ít nhất 6px; 430 tương tự.
+
 ## 31/12/2026 · pkgD (Muse): Gói D — phần còn lại theo mục + cắt góc cột trái
 
 - Nền origin/main `aee4b28` (pkgC live), cache `d=20261231-pkgD`
