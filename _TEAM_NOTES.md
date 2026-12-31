@@ -1,3 +1,66 @@
+## 31/12/2026 · pkgF2 (Muse): sửa Checker pkgF KHÔNG ĐẠT — CSP thiếu 2 nguồn thật
+
+- Checker độc lập pkgF KHÔNG ĐẠT: `media-src` thiếu `data:` chặn clip câm prime
+  voice cú chạm đầu (app.js:14), `img-src` thiếu `cdn.discordapp.com` chặn avatar
+  Discord. pkgF2 sửa đúng hai token đó, không nới CSP thêm. Cache
+  `d=20261231-pkgF2`, đuôi `v=` nối `-pkgF-pkgF2`, zip thay hẳn pkgF (không chép pkgF).
+- Kèm nhẹ Checker nêu: favicon sáng/tối cùng một emblem SCHALE, PNG RGBA góc
+  trong suốt; lazy gacha/gear onload 200 rỗng cũng reset promise để thử lại;
+  `.bmore` chữ căn giữa trong 44px; README sửa ghi gear-cat (đường quét cũ
+  không còn nút vào giao diện). Chưa push, chờ Checker mới.
+- Tự lọc: CSP 6 cấu hình 1440/412/WebKit430 sáng/tối chạm thật 0 violation,
+  avatar Discord mock (get-session + ảnh cdn.discordapp.com) nạp thật 0 violation,
+  gacha 200-rỗng → báo → bấm lại mở được.
+
+## 31/12/2026 · pkgF (Muse): Gói F — seo4 + headers + soft-404 + tải đầu
+
+- Nền pkgE5 đã push live, cache `d=20261231-pkgF` (`js/app.js` + `css/ui.css`
+  cùng đổi khóa, đuôi `v=` của app.js nối `-pkgF`). Sensei
+  "kế tiếp" + cho phép Maker làm trên repo pkgE5 20:56 31/12/2026, điều phối
+  chọn seo4+headers+tải đầu từ REPORT-19 (T4/T5/T6/T7/T8). Bốn file chỉ đọc
+  không sửa, không vào zip. Chưa push.
+- **seo4 (T7):** `setFav` bỏ vẽ canvas `data:`, chỉ đổi href giữa hai PNG thật
+  192×192 `Icons/brand/favicon-light.png` / `favicon-dark.png` (sinh từ logo
+  SCHALE cũ, đen nền trắng / trắng nền đen); favicon tĩnh trong head trỏ file
+  sáng, og:image khai type/width/height 180, `sitemap.xml` lastmod
+  2026-12-23 → 2026-12-31. Giữ nguyên google-site-verification, canonical,
+  robots, JSON-LD. Sau push: nộp lại sitemap trong Search Console, hôm sau
+  mới Yêu cầu lập chỉ mục một lần.
+- **Headers (T4/T6):** thêm `_headers` gốc repo — CSP liệt kê đúng nguồn
+  ngoài đang dùng thật (jsdelivr + artifactcdn Chart.js, Tesseract/ONNX
+  wasm/blob worker scanner, audio MomoCall CDN Joe, ảnh wikitide dự phòng,
+  redirect Discord; inline script/style giữ `unsafe-inline`), frame-ancestors
+  + X-Frame DENY, nosniff, Referrer-Policy, Permissions-Policy tắt
+  camera/mic/vị trí/thanh toán/USB, HSTS 1 năm, COOP same-origin-allow-popups.
+  Cache: HTML revalidate, css/js/fonts immutable 1 năm (khóa `d=`/`v=`),
+  `data/*` revalidate cho bot, ảnh/BGM/Spine/video/models 7 ngày (thay file
+  trùng tên có thể chờ tối đa 7 ngày với khách cũ). Thêm nguồn ngoài mới
+  phải thêm vào CSP cùng gói. `functions/api/roster.js` mọi response
+  `Cache-Control: no-store`.
+- **Soft-404 (T5):** thêm `404.html` tiếng Việt + nút về sảnh + `noindex`,
+  Pages trả 404 thật cho đường dẫn lạ thay vì 200 kèm trang chủ; site route
+  bằng hash nên không màn nào cần fallback.
+- **Tải đầu (T8):** `data/gacha.js` + `data/gear-cat.js` nạp lười khi bấm
+  thử gacha / mở quét roster (lỗi mạng báo + thử lại được, không cache
+  promise hỏng, đúng mẫu skills/momocall); script cuối body thêm `defer`
+  giữ nguyên thứ tự; BGM tắt tiếng/vol 0 không tải file nhạc, mở tiếng mới
+  tải đúng track màn hiện tại; preload ảnh phòng bỏ qua khi tiết kiệm dữ
+  liệu/mạng 2g. Đo localhost trước–sau: request vòng đầu 90→88 (1440),
+  91→88 (412), 96→94 (WebKit 430), favicon `data:` → file PNG; phần nặng
+  còn lại là texture Spine sảnh, ngoài phạm vi gói này.
+- **CI xanh (bổ sung):** CI pkgE5 `58caea7` fail e2e 4 test cùng gốc từ pkgD2 —
+  link tên boss `.lsched .ls .bl` cao 20px điện thoại (pkgC bỏ hàng 44px) làm
+  layout FRR android/iphone 4 vùng bấm <44 (baseline 1) và a11y live iphone
+  sáng/tối target-size 15 (baseline 13). Sửa thật không nâng baseline:
+  ≤900px `.bl` min-height 44px tên căn giữa, máy tính giữ 20px. Chạy lại
+  4 test đạt cả 4, lint đạt 0 error. Chạy e2e tại chỗ còn lộ layout banners
+  iphone 24>23 vì nút "Xem thêm" `.bmore` cao 27px điện thoại — sửa thật
+  min-height 44px, layout banners/live/frr android+iphone đạt 6/6.
+- Ngoài phạm vi/ghi nợ: research WHY/Stats, SRI + ghim Chart.js artifactcdn,
+  rate-limit API dashboard. Chưa iPhone Safari thật, chưa đăng nhập Discord
+  thật; `_headers`/404 kiểm bằng máy chủ mô phỏng luật Pages ở localhost,
+  hiệu lực thật chờ deploy.
+
 ## 31/12/2026 · pkgE5 (Muse): Gói E — Nhiệm vụ + Người mới + Sảnh + focus Cài đặt
 
 - Nền origin/main `f885da2` (pkgD2 live), cache `d=20261231-pkgE5`

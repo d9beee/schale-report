@@ -1,0 +1,64 @@
+# pkgF/pkgF2 (31/12/2026): security + cache headers for Cloudflare Pages (audit 19 T4/T6).
+# CSP lists only the outside sources the page really uses: Chart.js / Tesseract / ONNX
+# from jsdelivr (+ the Dia artifact CDN tried first for Chart.js), Tesseract language
+# data, MomoCall voice audio from Joe's CDN, the silent data: clip that primes
+# voice playback on first tap, Discord avatars, one wikitide fallback image, Discord
+# sign-in redirect. Inline script/style/handlers are part of index.html/app.js, so
+# 'unsafe-inline' stays; wasm + blob workers are the roster scanner.
+# If a new outside source is added, add it here in the same package or it will be blocked.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://artifactcdn.diabrowser.engineering; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://static.wikitide.net https://cdn.discordapp.com; media-src 'self' data: blob: https://ba.cdn.nimblebun.works; font-src 'self' data:; connect-src 'self' blob: https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://ba.cdn.nimblebun.works; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://discord.com; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+# The HTML shell must always revalidate so a new deploy (new cache key) is seen at once.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+# Versioned code: every css/js URL carries a d=/v= cache key that changes with the
+# package, so the file behind one URL never changes.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Bot-updated data keeps revalidating (live/tier have no version key at all).
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Pictures, music, Spine and models change rarely and keep their file names;
+# a week of cache, and a replaced file may take that long to show for old visitors.
+/Icons/*
+  Cache-Control: public, max-age=604800
+/BG/*
+  Cache-Control: public, max-age=604800
+/Avatar_Collection/*
+  Cache-Control: public, max-age=604800
+/Portrait_Full/*
+  Cache-Control: public, max-age=604800
+/BlueArchive_TA_GA_Bosses_HD/*
+  Cache-Control: public, max-age=604800
+/BGM/*
+  Cache-Control: public, max-age=604800
+/Voice/*
+  Cache-Control: public, max-age=604800
+/Spine/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800
+/models/*
+  Cache-Control: public, max-age=604800

@@ -4,6 +4,11 @@
 import { authConfigured, sessionUser } from "../_lib/auth.js";
 
 const MAX_BYTES = 256 * 1024;
+// pkgF: a roster snapshot must never sit in a shared browser/proxy cache (audit 19 T6)
+const json = (body, init = {}) => Response.json(body, {
+  ...init,
+  headers: { ...(init.headers || {}), "Cache-Control": "no-store" },
+});
 const MAX_STUDENTS = 400;
 
 let tableReady = false;
@@ -46,18 +51,18 @@ export async function onRequest(context) {
   const { request, env } = context;
   if (!authConfigured(env)) {
     // Preview deployments intentionally have no D1 binding or secrets.
-    return Response.json({ error: "auth_not_configured" }, { status: 503 });
+    return json({ error: "auth_not_configured" }, { status: 503 });
   }
   const user = await sessionUser(env, request);
-  if (!user) return Response.json({ error: "unauthorized" }, { status: 401 });
+  if (!user) return json({ error: "unauthorized" }, { status: 401 });
   await ensureTable(env);
 
   if (request.method === "GET") {
     const row = await env.DB.prepare(
       "SELECT version, data, updated_at FROM roster WHERE user_id = ?"
     ).bind(user.id).first();
-    if (!row) return Response.json({ version: 0, data: null, updatedAt: null });
-    return Response.json({
+    if (!row) return json({ version: 0, data: null, updatedAt: null });
+    return json({
       version: row.version,
       data: JSON.parse(row.data),
       updatedAt: row.updated_at,
@@ -68,19 +73,19 @@ export async function onRequest(context) {
     // Writes keep the same Origin check sign-out has (prototype filter).
     const origin = request.headers.get("origin");
     if (!origin || origin !== new URL(env.BETTER_AUTH_URL).origin) {
-      return Response.json({ error: "bad_origin" }, { status: 403 });
+      return json({ error: "bad_origin" }, { status: 403 });
     }
     const text = await request.text();
     if (text.length > MAX_BYTES) {
-      return Response.json({ error: "too_large" }, { status: 413 });
+      return json({ error: "too_large" }, { status: 413 });
     }
     let body;
     try { body = JSON.parse(text); } catch {
-      return Response.json({ error: "bad_json" }, { status: 400 });
+      return json({ error: "bad_json" }, { status: 400 });
     }
     const base = body && body.baseVersion;
     if (!Number.isInteger(base) || base < 0 || !validSnapshot(body.data)) {
-      return Response.json({ error: "bad_snapshot" }, { status: 400 });
+      return json({ error: "bad_snapshot" }, { status: 400 });
     }
     const now = Date.now();
     const data = JSON.stringify(body.data);
@@ -100,15 +105,15 @@ export async function onRequest(context) {
       const row = await env.DB.prepare(
         "SELECT version, data, updated_at FROM roster WHERE user_id = ?"
       ).bind(user.id).first();
-      return Response.json({
+      return json({
         error: "version_conflict",
         version: row ? row.version : 0,
         data: row ? JSON.parse(row.data) : null,
         updatedAt: row ? row.updated_at : null,
       }, { status: 409 });
     }
-    return Response.json({ version: base + 1, updatedAt: now });
+    return json({ version: base + 1, updatedAt: now });
   }
 
-  return Response.json({ error: "method_not_allowed" }, { status: 405 });
+  return json({ error: "method_not_allowed" }, { status: 405 });
 }

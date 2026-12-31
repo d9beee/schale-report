@@ -1977,8 +1977,15 @@ function gcBanner(banIdx){
  const targets=b.st.map(s=>info(s[0])).filter(x=>x&&x.rar===3);
  return{b,bi,bans:liveIdx.map(i=>({i,b:BAN[i],fest:isFest(BAN[i])})),live:b.S<=now&&now<=b.E,fest:isFest(b),targets:targets.length?targets:b.st.map(s=>info(s[0])).filter(Boolean),info,pool};
 }
+let gcPoolP=null;
+function gcPoolLoad(){if(window.GACHA_POOL)return Promise.resolve();
+ if(!gcPoolP)gcPoolP=new Promise((res,rej)=>{const s=document.createElement('script');
+  s.src='data/gacha.js?d=20261223-maint1';s.onload=()=>{if(window.GACHA_POOL)res();else{gcPoolP=null;s.remove();rej(new Error('empty'));}};
+  s.onerror=()=>{gcPoolP=null;s.remove();rej(new Error('load'));};document.head.appendChild(s);});
+ return gcPoolP;}
 function gcPop(from,banIdx){
- const G=gcBanner(banIdx);if(!G||!window.GACHA_POOL)return;
+ if(!window.GACHA_POOL){gcPoolLoad().then(()=>gcPop(from,banIdx)).catch(()=>apOpen('<div class="aph"><div><h3>Gacha mô phỏng</h3></div></div><p class="apnone">Chưa tải được dữ liệu gacha. Kiểm tra mạng rồi bấm lại nút thử gacha nhé.</p>',from));return;}
+ const G=gcBanner(banIdx);if(!G)return;
  const st=gcLoad();gcSave(st);
  let custom=st.custom?G.info(st.custom):null;
  let target=(st.mode==='custom'&&custom&&custom.rar===3)?custom:(G.targets.find(t=>t.name===st.target)||G.targets[0]);
@@ -3511,6 +3518,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
  // Each student wears three fixed equipment categories, so a slot only matches 10 icons of its
  // category (Icons/gear/<cat>_<tier>.webp, lazy-loaded when the scanner opens).
  const gearIcons={};
+ let gearCatP=null;
+ const gearCatLoad=()=>{if(window.GEARCAT)return Promise.resolve();
+  if(!gearCatP)gearCatP=new Promise((res,rej)=>{const s=document.createElement('script');
+   s.src='data/gear-cat.js?v=20261210-scan8';s.onload=()=>{if(window.GEARCAT)res();else{gearCatP=null;s.remove();rej(new Error('empty'));}};
+   s.onerror=()=>{gearCatP=null;s.remove();rej(new Error('load'));};document.head.appendChild(s);});
+  return gearCatP;};
  const gearIconLoad=async()=>{
   const cats=['hat','gloves','shoes','bag','badge','hairpin','charm','watch','necklace'];
   await Promise.all(cats.flatMap(c=>Array.from({length:10},(_,i)=>i+1).map(t=>new Promise(res=>{
@@ -3961,7 +3974,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
   prog.hidden=false;out.innerHTML='';
   const say=(p,t)=>{bar.style.width=Math.round(p*100)+'%';msg.textContent=t;};
   try{
-   say(0,'Đang tải bộ đọc chữ…');await Promise.all([scanLoad(),gearIconLoad(),badgeLoad(),digitLoad()]);
+   say(0,'Đang tải bộ đọc chữ…');await Promise.all([scanLoad(),gearIconLoad(),gearCatLoad(),badgeLoad(),digitLoad()]);
    await loadBadgeLearn();
    const worker=await workerGet();
    const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;
@@ -5051,17 +5064,11 @@ renderCalc();
 
 // ===== theme toggle (Arona light / Plana dark) =====
 const thm=document.getElementById('thm');
-// tab icon = the SCHALE logo, black & white (light: black schale.png on white, dark: white schale2.png on black),
-// drawn once per theme on a canvas and cached; the static Icons/brand/stu.png in <head> is only the fallback before this runs
-const FAV={light:['Icons/brand/schale.png','#FFFFFF','#111111'],dark:['Icons/brand/schale2.png','#111111','#FFFFFF']},favLink=document.querySelector('link[rel="icon"]');
-const setFav=t=>{const f=FAV[t];if(!favLink||!f)return;if(f[3]){favLink.href=f[3];return;}
- const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),x=c.getContext('2d'),m=document.createElement('canvas'),y=m.getContext('2d'),
-  k=Math.min(46/img.width,46/img.height),w=img.width*k,h=img.height*k;
-  // recolour the white logo: keep its shape (source-in), fill with the logo colour
-  m.width=c.width=c.height=m.height=64;y.drawImage(img,(64-w)/2,(64-h)/2,w,h);y.globalCompositeOperation='source-in';y.fillStyle=f[2];y.fillRect(0,0,64,64);
-  x.fillStyle=f[1];x.beginPath();x.roundRect?x.roundRect(0,0,64,64,14):x.rect(0,0,64,64);x.fill();x.drawImage(m,0,0);
-  f[3]=c.toDataURL('image/png');if(document.documentElement.dataset.theme===t)favLink.href=f[3];};
- img.src=f[0];};
+// tab icon = the SCHALE logo of the shift, as real PNG files with stable URLs (seo4/pkgF):
+// light = black logo on white, dark = white logo on black. Only the href swaps; a data: URL
+// here hid the crawlable favicon from search engines that render JS (audit 19 T7).
+const FAV={light:'Icons/brand/favicon-light.png',dark:'Icons/brand/favicon-dark.png'},favLink=document.querySelector('link[rel="icon"]');
+const setFav=t=>{if(favLink&&FAV[t])favLink.href=FAV[t];};
 // the button holds two vector icons (moon / sun); CSS shows the one for the theme you can switch to, so only the labels change here
 const setThm=t=>{document.documentElement.dataset.theme=t;setFav(t);const meta=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=THC[t];if(scheme)scheme.content=t;thm.title=t==='dark'?'Chuyển giao diện sáng':'Chuyển giao diện tối';thm.setAttribute('aria-label',thm.title);};
 setThm(document.documentElement.dataset.theme);
@@ -6761,7 +6768,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   const next=()=>{const u=q.shift();if(!u){busy=false;return;}done.add(u);const im=new Image();keep.push(im);im.src=u;
    (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(next);};next();};
  // perf1: idle time only, so the room pictures never compete with the lobby Spine textures / BGM on first entry
- const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:10000}):setTimeout(fn,6000);
+ const idle=fn=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+  window.requestIdleCallback?requestIdleCallback(fn,{timeout:10000}):setTimeout(fn,6000);};
  const go=()=>idle(run);
  if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
  new MutationObserver(()=>idle(run)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
@@ -6969,7 +6977,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   if(ta&&now>=ta.S&&now<=ta.E)return TA_TR;
   if(ta&&ga)return ta.S<=ga.S?TA_TR:GA_TR;
   return ga?GA_TR:TA_TR;};
- let curSrc='';
+ let curSrc='',loadedSrc='';
  const trackFor=id=>id==='s-raid'?raidTrack():(TR[id]||curSrc||TR.home);
  const NA=window.__NativeAudio||window.Audio,au=new NA();au.loop=true;au.preload='auto';
  // saved through LS (JSON): numbers keep the same text as the old raw values ("50", "1"), so old saves still read
@@ -7007,6 +7015,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   btn.setAttribute('aria-pressed',isMute?'false':'true');
   rng.value=String(vol);pct.textContent=vol+'%';};
  const tryPlay=()=>{if(muted||vol===0||document.hidden){au.pause();syncUI();return;}
+  if(curSrc&&loadedSrc!==curSrc){au.src=curSrc;loadedSrc=curSrc;}
   setV(targetVol());
   const p=au.play();
   if(p&&p.then)p.then(()=>{needTap=false;syncUI();},()=>{needTap=true;syncUI();});
@@ -7018,7 +7027,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  au.addEventListener('error',()=>console.warn('BGM failed to load:',curSrc,au.error&&au.error.code));
  window.__bgmHold=on=>{hold=!!on;if(!hold&&!muted&&vol>0&&!document.hidden){if(au.paused&&!needTap)tryPlay();ramp(targetVol(),400);}else ramp(targetVol(),140);syncUI();};
  window.__bgmSync=id=>{const src=trackFor(id);if(src===curSrc){if(!muted&&au.paused&&!needTap)tryPlay();return;}
-  curSrc=src;au.src=src;tryPlay();};
+  curSrc=src;if(muted||vol===0){au.pause();syncUI();return;}tryPlay();};
  btn.addEventListener('click',()=>{if(skipClick){skipClick=0;return;}
   muted=!muted;if(!muted&&vol===0){vol=50;LS.set('ba_bgm_vol',50);}
   LS.set('ba_bgm_mute',muted?1:0);

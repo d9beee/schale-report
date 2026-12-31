@@ -31,13 +31,18 @@
 <meta property="og:title" content="Schale Report — Cẩm nang Blue Archive tiếng Việt">
 <meta property="og:description" content="Học sinh &amp; tier list, banner Global, đội hình boss Total Assault / Grand Assault, PvP và kế hoạch Pyroxene, tính theo roster của bạn.">
 <meta property="og:image" content="https://schalerp.pages.dev/Icons/brand/apple-touch-icon-white.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="180">
+<meta property="og:image:height" content="180">
 <meta property="og:image:alt" content="Logo Schale Report">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://schalerp.pages.dev/Icons/brand/apple-touch-icon-white.png">
 <meta name="copyright" content="Code và chữ tiếng Việt © 2026 d9beee. Hình ảnh, icon và dữ liệu game thuộc NEXON Games / Yostar và các chủ sở hữu.">
-<link rel="icon" type="image/png" sizes="180x180" href="Icons/brand/apple-touch-icon-white.png">
-<!-- tab icon: the static 180px PNG is the crawler fallback (stu.png was WebP despite the .png name, so Google ignored it), js/app.js setFav swaps in the black & white SCHALE logo of the shift.
-     iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile version saved from icon_export.html -->
+<link rel="icon" type="image/png" sizes="192x192" href="Icons/brand/favicon-light.png">
+<!-- seo4/pkgF: tab icon is a real PNG file with a stable URL (favicon-light/dark.png, generated from the
+     SCHALE logo the old canvas drew). js/app.js setFav only swaps the href between the two files by theme;
+     never a data: URL again, crawlers that render JS must still find a crawlable favicon.
+     iPhone home screen: one icon only (iOS ignores light/dark here), the white-tile 180px version below. -->
 <link rel="apple-touch-icon" href="Icons/brand/apple-touch-icon-white.png">
 <meta name="theme-color" content="#6CC4FF">
 <!-- theme before paint = the lobby shift by Vietnam time (06:00-18:00 Arona / light, else Plana / dark), the SAME rule as byTime()
@@ -57,7 +62,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261230-ui2c&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20261231-pkgE5">
+<link rel="stylesheet" href="css/ui.css?d=20261231-pkgF2">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -780,18 +785,16 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <div id="rot" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><line x1="29" y1="50" x2="35" y2="50"/></svg><b>Xoay dọc điện thoại nhé</b><small>Schale Report chỉ hỗ trợ màn hình dọc trên điện thoại.</small></div>
 
 <!-- daily schedule / banners written by GitHub Actions; no ?v key because the file changes on its own (site still works without it) -->
-<script src="data/live.js"></script>
+<script defer src="data/live.js"></script>
 <!-- Game8 tier list, same idea (written by scripts/watch_tier.mjs, merged by PR); missing = the hand-written tiers in app.js -->
-<script src="data/tier.js"></script>
-<script src="data/weapons.js?d=20261229-voice3&v=20261208-weap1-maint2-im2-voice3"></script>
-<script src="data/usage.js?d=20261223-maint1&v=20261215-use1"></script>
-<script src="data/pyro.js?v=20261229-pyro1"></script>
-<script src="data/gacha.js?d=20261223-maint1"></script>
-<script src="data/gear-cat.js?v=20261210-scan8"></script>
-<script src="js/app.js?d=20261231-pkgE5&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5"></script>
-<script src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
-<script src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
-<script src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>
-<script src="js/bossfit.js?v=20261202-frr1-aud3c-pA2"></script>
+<script defer src="data/tier.js"></script>
+<script defer src="data/weapons.js?d=20261229-voice3&v=20261208-weap1-maint2-im2-voice3"></script>
+<script defer src="data/usage.js?d=20261223-maint1&v=20261215-use1"></script>
+<script defer src="data/pyro.js?v=20261229-pyro1"></script>
+<script defer src="js/app.js?d=20261231-pkgF2&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5-pkgF-pkgF2"></script>
+<script defer src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
+<script defer src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
+<script defer src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>
+<script defer src="js/bossfit.js?v=20261202-frr1-aud3c-pA2"></script>
 </body>
 </html>
