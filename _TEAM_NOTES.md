@@ -1,3 +1,50 @@
+## 31/12/2026 · pkgD (Muse): Gói D — phần còn lại theo mục + cắt góc cột trái
+
+- Nền origin/main `aee4b28` (pkgC live), cache `d=20261231-pkgD`
+  (ui.css + app.js, đuôi `v=` nối `-pkgD`). Sensei chốt "tiếp tục gói D",
+  bổ sung lỗi lưới chọn banner gacha cột trái bị cắt góc và trách vòng lọc
+  để lọt lỗi mép khung. Bốn file chỉ đọc không sửa, không vào zip. Chưa push.
+- **Cổng cứng mới (Sensei chốt 31/12/2026 sau lỗi cắt góc):** mọi màn/popup
+  chạm tới phải soi toàn khung, phóng 2–3x bốn góc/mép container, đo
+  bounding box phần tử sát mép so với mép khung (clip/overflow), quét họ
+  phần tử cùng lưới; ảnh nghiệm thu phải cho thấy mép khung, không cắt ảnh
+  giữa chừng. Áp cho Maker tự lọc và Checker độc lập từ gói này.
+- **Biểu đồ Phân bố tier × UE (11 nặng):** dataset thiếu UE4 nên em UE4
+  không vào cột nào, tổng cột hụt roster. Thêm dataset UE4 đứng đầu; canvas
+  có `role="img"` + nhãn chữ tổng từng mốc UE.
+- **Gacha Fest (07 nặng):** `gcBanner()` lấy đợt đầu tiên chứa thời điểm
+  hiện tại nên Ikumi/Mami che Recollection suốt tuần chồng đợt
+  13–20/04/2027. Nay mặc định vào đợt Fest/Recollection 6%, popup có hàng
+  chọn đợt khi chồng banner để quay lại đợt thường; luật ví/pity/spark
+  không đổi, không gọi Charge.
+- **Cắt góc cột trái lưới gacha (Sensei bắt 31/12):** vỏ nghiêng `::before`
+  skew −12° thò ngoài hộp ở góc dưới-trái/trên-phải; lưới sát mép ancestor
+  `overflow-x:hidden` nên cột trái bị clip thẳng, cột phải thò vào khe hở
+  nên trọn. Dự trữ đệm ngang trong lưới `.gc-tgts` và họ hàng tương tự
+  (`.uchips`, `#fchips`, `.fgrid` popup Lọc).
+- **MomoCall hai tab + tải lỗi (16 nặng):** trạng thái đọc lại trước khi
+  ghi, tab cũ không ghi đè ngày mới của tab khác; nghe sự kiện `storage`
+  để đồng bộ; chọn em xác định theo ngày + trạng thái nền nên hai tab cùng
+  qua mốc 02:00 vẫn một ngày một em. Tải `data/momocall.js` lỗi thì mở
+  popup báo lỗi kèm nút Thử lại, promise hỏng không còn bị cache.
+  Ý đồ ưu tiên roster khi chọn em giữ nguyên, trang chưa nói rõ — chờ
+  Sensei chốt, gói này không tự đổi.
+- **A11y focus popup (11/12/17/18):** một cơ chế dùng chung cho
+  `#apop/#fpop/#ubpop/#setPop/#clog/#gm`: focus vào popup khi mở, Tab/
+  Shift+Tab giữ trong popup, đóng trả focus về phần tử mở. Trạng thái chọn
+  có `aria-pressed` ở tab hồ sơ học sinh, hàng Cài đặt, phiên bản
+  Changelog, `#stumode/#ttabs/#uboss/#uarm`; ô tìm học sinh có nhãn, trạng
+  thái trống `aria-live`; avatar thẻ focus hiện vòng `.foc` quanh thẻ.
+- **Khoảng trống/cụt đáy:** sheet Cài đặt khóa chiều cao chống nhảy nhưng
+  list/general trống nửa dưới — nội dung giãn đầy khung (hàng danh sách
+  chia đều chiều cao, thẻ trạng thái ghim đáy pane Giao diện). Boss
+  desktop bỏ cap chiều cao một màn cắt cột trái (Binah: nội dung 359px
+  trong khung 237px ở 1440×900), khung lấy chiều cao tự nhiên, hai cột kết
+  thúc cùng một line, trang cuộn phần còn lại. Ô POSITION hồ sơ điện thoại
+  được chia lại bề ngang cột, đĩa vị trí không sát mép ô.
+- Ngoài phạm vi: research WHY/Stats/đội/media boss, nội dung Banner/Boss,
+  ý đồ chọn em MomoCall ưu tiên roster (chờ Sensei).
+
 ## 31/12/2026 · pkgC (Muse): Gói C — thao tác điện thoại + pager boss lệch line
 
 - Nền origin/main `4032f25` (pkgB live), cache `d=20261231-pkgC`

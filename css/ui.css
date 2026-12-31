@@ -5014,3 +5014,64 @@ html[data-theme=dark] .stag.pred{background:#4a3d10;color:#ffd84a}
 html[data-theme=dark] .stag.suy{background:#4d2c14;color:#ffb27a}
 .lm .stag{margin-left:6px}
 .mode .stag{margin-left:8px}
+
+/* ===== pkgD (31/12/2026): remaining audit items + Sensei's clipped corner.
+   1) Slanted shells (::before skew -12deg) protrude past the layout box at the
+      bottom-left / top-right corners. A grid flush against an overflow-x:hidden
+      ancestor clips the left column straight (gacha target grid, Sensei's shot)
+      while the right column protrudes into the gap and looks whole. Reserve the
+      protrusion inside every slanted-shell grid/row family. */
+#apop .gc-tgts{padding-inline:8px}
+.uchips,#fchips{padding-inline:8px}
+#fpop .fgrid{padding-inline:6px}
+/* gacha overlapping-window picker (Fest vs regular): same slanted shell family */
+#apop .gc-bans{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s2);align-items:stretch}
+#apop .gc-ban{position:relative;isolation:isolate;flex:1 1 180px;min-height:44px;
+ padding:4px 16px;border:0;background:transparent;color:var(--ink);
+ font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#apop .gc-ban::before{content:"";position:absolute;inset:0;z-index:-1;
+ transform:skewX(var(--skw));border-radius:6px;background:var(--act2-bg);box-shadow:var(--sh-btn)}
+#apop .gc-ban small{font-size:var(--fs-xs);font-weight:700;color:var(--muted-on-glass)}
+#apop .gc-ban[aria-pressed="true"]::before{background:var(--act2-bg);border:3px solid var(--sel-ylw)}
+#apop .gc-ban:disabled{color:var(--dis-ink);cursor:default}
+#apop .gc-ban:disabled::before{background:var(--dis-bg);box-shadow:none}
+#apop .gc-ban:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#apop .gc-ban:active{transform:scale(.96)}
+/* 2) Settings: the fixed-height sheet (pkgC, anti-jump) left list/general half
+      empty. Content now stretches to the frame: list rows share the height,
+      the general pane pins its status card to the bottom. Header/controls 0px. */
+#setPop .setbody{display:flex;flex-direction:column}
+#setPop .setpane{flex:1 1 auto;min-height:0}
+#setPop[data-view="list"] #setPaneList{display:flex;flex-direction:column}
+#setPop #setPaneList .setrow{flex:1 1 0}
+#setPop[data-view="general"] #setPaneGeneral,
+#setPop[data-view="list"] #setPaneGeneral{display:flex;flex-direction:column}
+@media(max-width:900px){#setPop[data-view="list"] #setPaneGeneral{display:none}}
+#setPop #setNow{margin-top:auto}
+#setPop[data-view="account"] #setPaneAccount{display:flex;flex-direction:column}
+/* 3) Boss desktop: the one-screen height cap cut the left column (team/opening/
+      key-student rows + flow button spilled past the frame bottom, Binah
+      359px of content in a 237px frame at 1440x900). The frame now takes its
+      natural height, both columns end on one line, the page scrolls the rest. */
+@media(min-width:901px){
+ #teams.bx .bpage.cur{max-height:none}
+}
+/* 4) Student facts on phones: POSITION cell was the narrowest while its label
+      and plate are the widest, both sat on the cell edges at 430. Give the
+      column its share from ATK/DEF and keep the plate inside the cell. */
+@media(max-width:760px){
+ .sfacts{grid-template-columns:.8fr .95fr 1.3fr 1.3fr 1fr;gap:4px}
+ .sf{padding:5px 2px}
+ .sf small{letter-spacing:.01em}
+ .sf .psic{max-width:100%}
+}
+/* 5) Visible keyboard focus on avatar buttons outside a card (inside a card the
+      .foc ring on the card itself is the indicator, wired in js/app.js). */
+img[role="button"]:focus-visible{outline:3px solid #0a3f7a;outline-offset:2px;border-radius:27%}
+html[data-theme=dark] img[role="button"]:focus-visible{outline-color:#ffd84a}
+:is(.scard,.sc,.chip,.lc,.bs,.tile) img[role="button"]:focus-visible{outline:none}
+/* pkgD: settings sheet near-solid so the filled frame does not show the page
+   through its empty middle (the .96 alpha still read through on phones). */
+#setPop .apb.setwin{background:linear-gradient(135deg,#ffffff,#f8fbff)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=dark] #setPop .apb.setwin{background:linear-gradient(135deg,#222548,#121428)!important}

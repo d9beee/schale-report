@@ -560,7 +560,7 @@ function uRender(){UREST=[];const uv=document.getElementById('uview');
  if(!UST){uv.innerHTML='<p class="note">Chưa có dữ liệu mức sử dụng (thiếu data/usage.js).</p>';return;}
  const ub=document.getElementById('uboss'),ua=document.getElementById('uarm');
  const bosses=Object.keys(UBS).sort((a,b)=>UBS[b].d<UBS[a].d?-1:1);
- ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" class="${UM.boss===k?'on':''}"><span class="tlab">${k==='all'?'Tất cả các boss':k}</span></button>`).join('');
+ ub.innerHTML=['all',...bosses].map(k=>`<button type="button" data-b="${k}" aria-pressed="${UM.boss===k}" class="${UM.boss===k?'on':''}"><span class="tlab">${k==='all'?'Tất cả các boss':k}</span></button>`).join('');
  /* mob2: phone row label + boss sheet grid mirror the same choice */
  document.getElementById('ubossCur').textContent=UM.boss==='all'?'Tất cả các boss':UM.boss;
  document.getElementById('ubgrid').innerHTML=['all',...bosses].map(k=>{const B=k==='all'?null:BOSSES3.find(x=>keyOf(x)===k||x.n===k);
@@ -574,7 +574,7 @@ function uRender(){UREST=[];const uv=document.getElementById('uview');
    by[i].push({f,sc});});
   groups=UBANDS.map((b,i)=>({label:b[1],cls:b[2],desc:b[3],items:by[i].sort((a,c)=>c.sc-a.sc)})).filter(g=>g.items.length);
  }else{const B=UBS[UM.boss],arms=Object.keys(B.arms).filter(a=>a!=='all');
-  if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" class="${UM.arm===a?'on':''}"><span class="tlab">${UARM_L[a]}</span></button>`).join('');}
+  if(B.t==='E'&&arms.length){ua.hidden=false;ua.innerHTML=['all',...arms].map(a=>`<button type="button" data-a="${a}" aria-pressed="${UM.arm===a}" class="${UM.arm===a?'on':''}"><span class="tlab">${UARM_L[a]}</span></button>`).join('');}
   else{ua.hidden=true;UM.arm='all';}
   const list=B.arms[UM.arm]||B.arms.all,seen=new Set(),by=UBOSSG.map(()=>[]);let rest=0,restOwn=0;
   list.forEach(([n,o,bo])=>{const fs=UBASE[n];if(!fs)return;const tot=o+bo,gi=UBOSSG.findIndex(b=>tot>=b[0]);
@@ -616,7 +616,7 @@ const TIER_SUB0=document.getElementById('tierSub').innerHTML;
  const ts=document.getElementById('tierSub');ts.innerHTML=ts.innerHTML.replace('30/11/2026',td)+staleChip(window.TIER.u);ts.dataset.sub0=ts.innerHTML;}}
 function setStuMode(m){UM.m=m;LS.set('ba_stumode',m);const u=m==='u';
  document.getElementById('tier').classList.toggle('umode',u);
- document.querySelectorAll('#stumode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ document.querySelectorAll('#stumode button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',b.dataset.m===m);});
  document.getElementById('uview').hidden=!u;
  document.getElementById('uboss').hidden=!u;
  document.getElementById('ubossRow').hidden=!u;
@@ -1466,7 +1466,49 @@ const syncPop=()=>{const gm=document.getElementById('gm'),cl=document.getElement
  document.documentElement.classList.toggle('pop-open',!!open);document.body.classList.toggle('pop-open',!!open);};
 {const mo=new MutationObserver(syncPop);
  ['gm','clog','ubpop','fpop','setPop','welPop','momoPop'].map(id=>document.getElementById(id)).concat(apop).forEach(el=>{
-  if(el)mo.observe(el,{attributes:true,attributeFilter:['class','hidden']});});syncPop();}
+  if(el)mo.observe(el,{attributes:true,attributeFilter:['class','hidden','data-view']});});syncPop();}
+/* pkgD (audit 11/12/17/18): one focus lifecycle for every aria-modal popup that
+   lacked it - focus moves in on open, Tab/Shift+Tab stay inside, focus returns to
+   the opener on close. MomoTalk/welcome/terms keep their own flows. */
+(function(){
+ const roots=['apop','fpop','ubpop','setPop','clog','gm'].map(id=>document.getElementById(id)).filter(Boolean);
+ const isOpen=el=>el.id==='gm'||el.id==='clog'?el.classList.contains('on'):!el.hidden;
+ const top=()=>roots.find(isOpen);
+ const foc=el=>[...el.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select,textarea,summary,[tabindex]:not([tabindex="-1"])')]
+  .filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+ const back=new Map(),was=new Map();
+ const sync=()=>{roots.forEach(el=>{const open=isOpen(el);
+   if(open&&!was.get(el)){const a=document.activeElement;
+    if(a&&a!==document.body&&!el.contains(a))back.set(el,a);
+    if(!el.contains(document.activeElement)){
+     const pref=el.querySelector('.apx,#gmx,.clog-x,#setX,#fpopX,#ubpopX')||foc(el).find(e=>!e.classList.contains('grab'));
+     if(pref)requestAnimationFrame(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length))pref.focus({preventScroll:true});});}}
+   if(!open&&was.get(el)){const a=document.activeElement,t=back.get(el);back.delete(el);
+    if(t&&t.isConnected&&(!a||a===document.body||el.contains(a)))
+     requestAnimationFrame(()=>{if(!isOpen(el)&&t.getClientRects().length)t.focus({preventScroll:true});});}
+   if(open&&was.get(el)&&el.id==='setPop'&&(!el.contains(document.activeElement)
+     ||!document.activeElement.getClientRects().length
+     ||getComputedStyle(document.activeElement).visibility==='hidden')){
+    const t=document.getElementById('setBack'),pref=t&&t.getClientRects().length&&getComputedStyle(t).visibility!=='hidden'?t:el.querySelector('#setX');
+    if(pref)requestAnimationFrame(()=>{const a=document.activeElement;if(isOpen(el)&&(!el.contains(a)||!a.getClientRects().length))pref.focus({preventScroll:true});});}
+   was.set(el,open);});};
+ const mo=new MutationObserver(sync);
+ roots.forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class','hidden','data-view']}));
+ sync();
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;const el=top();if(!el)return;
+  const f=foc(el);if(!f.length)return;
+  const i=f.indexOf(document.activeElement);
+  if(i===-1){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();}
+  else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus();}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+ },true);
+ /* avatar focus ring: base.css .foc on the card (the img ring is clipped by the card) */
+ document.addEventListener('focusin',e=>{const t=e.target;
+  if(t.matches&&t.matches('img[role="button"]')){const c=t.closest('.scard,.sc,.chip,.lc,.bs,.tile');if(c)c.classList.add('foc');}});
+ document.addEventListener('focusout',e=>{const t=e.target;
+  if(t.matches&&t.matches('img[role="button"]')){const c=t.closest('.scard,.sc,.chip,.lc,.bs,.tile');if(c)c.classList.remove('foc');}});
+})();
 let apFrom=null,apSwipeLock=false; // gacha5: while a pull is being opened the swipe-down close is locked
 function apClose(){apSwipeLock=false;if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
 function apOpen(html,from){const c=document.getElementById('apC');c.innerHTML=html;apFrom=from;
@@ -1918,17 +1960,25 @@ function gcLoad(){
  return st;
 }
 const gcSave=st=>LS.set('ba_gacha',st);
-function gcBanner(){
- banPrune(new Date());const now=new Date(),b=BAN[curBan(now)];if(!b)return null;
+function gcBanner(banIdx){
+ banPrune(new Date());const now=new Date();
+ const liveIdx=BAN.map((x,i)=>x.S<=now&&now<=x.E?i:-1).filter(i=>i>=0);
+ const isFest=x=>(x.type||[]).some(t=>t==='fest'||t==='recollection')||x.st.some(s=>s[6]==='F');
+ /* pkgD: overlapping windows (Ikumi/Mami + Recollection 13-20/04/2027) - the first
+    window used to hide the Fest one for the whole week. Default to the Fest window,
+    the popup row lets the player switch back to the regular one. */
+ const bi=(banIdx!=null&&liveIdx.includes(banIdx))?banIdx
+  :(liveIdx.find(i=>isFest(BAN[i]))??(liveIdx[0]??curBan(now)));
+ const b=BAN[bi];if(!b)return null;
  const pool=new Map((window.GACHA_POOL?window.GACHA_POOL.s.concat(window.GACHA_POOL.a||[]):[]).map(r=>[r[0],r])); /* gacha15: custom picker sees limited/Fest too */
  const info=n=>{const r=pool.get(n);if(r)return{name:r[0],rar:r[1],am:r[2],ar:r[3],slot:r[4],role:r[5]};
   const s=b.st.find(x=>x[0]===n);
   return s?{name:n,rar:3,am:s[1],ar:{light:'l',heavy:'h',special:'s',elastic:'e',composite:'c'}[s[2]]||'s',slot:s[3],role:s[4]}:null;};
  const targets=b.st.map(s=>info(s[0])).filter(x=>x&&x.rar===3);
- return{b,live:b.S<=now&&now<=b.E,fest:b.st.some(s=>s[6]==='F'),targets:targets.length?targets:b.st.map(s=>info(s[0])).filter(Boolean),info,pool};
+ return{b,bi,bans:liveIdx.map(i=>({i,b:BAN[i],fest:isFest(BAN[i])})),live:b.S<=now&&now<=b.E,fest:isFest(b),targets:targets.length?targets:b.st.map(s=>info(s[0])).filter(Boolean),info,pool};
 }
-function gcPop(from){
- const G=gcBanner();if(!G||!window.GACHA_POOL)return;
+function gcPop(from,banIdx){
+ const G=gcBanner(banIdx);if(!G||!window.GACHA_POOL)return;
  const st=gcLoad();gcSave(st);
  let custom=st.custom?G.info(st.custom):null;
  let target=(st.mode==='custom'&&custom&&custom.rar===3)?custom:(G.targets.find(t=>t.name===st.target)||G.targets[0]);
@@ -1940,6 +1990,7 @@ function gcPop(from){
    <small class="gc-sub">Gacha mô phỏng · ${G.live?'banner Global đang mở':'banner Global sắp mở'} ${dshort(G.b.S)} → ${dshort(G.b.E)}${G.fest?' · FEST':''}</small>
    <h4 id="apT">Thử mở phong bì tuyển dụng?</h4></div></div>
   <div class="gc-tgts" role="group" aria-label="Chọn học sinh đang tuyển dụng">
+   ${G.bans.length>1?`<span class="gc-bans" role="group" aria-label="Chọn đợt banner đang mở">${G.bans.map(x=>`<button type="button" class="gc-ban" data-gcb="${x.i}" aria-pressed="${x.i===G.bi}">${x.fest?'Recollection · FEST 6%':x.b.st.map(s=>s[0]).join(' · ')}<small>${dshort(x.b.S)} → ${dshort(x.b.E)}</small></button>`).join('')}</span>`:''}
    <span class="gc-tgt-lab">Đang tuyển dụng:</span>
    ${G.targets.map(t=>`<button type="button" class="gc-tgt" data-gct="${t.name}" aria-pressed="${t.name===target.name}">${avImg(t.name,'av-s')}${t.name}</button>`).join('')}
    <button type="button" class="gc-tgt gc-custom" aria-pressed="false" aria-haspopup="dialog"></button>
@@ -2000,6 +2051,7 @@ function gcPop(from){
   cb.innerHTML=(custom?avImg(custom.name,'av-s'):'')+'Banner tự chọn'+(custom?': '+custom.name:'');
   cb.setAttribute('aria-pressed',String(isCustom()));
   cb.disabled=!(stage==='idle'||stage==='summary');
+  root.querySelectorAll('.gc-ban').forEach(b=>b.disabled=!(stage==='idle'||stage==='summary'));
   root.querySelector('.gc-sub').textContent=isCustom()
    ?'Gacha mô phỏng · banner tự chọn: '+target.name+' · 3★ 3%'
    :'Gacha mô phỏng · '+(G.live?'banner Global đang mở':'banner Global sắp mở')+' '+dshort(G.b.S)+' → '+dshort(G.b.E)+(G.fest?' · FEST':'');
@@ -2071,6 +2123,11 @@ function gcPop(from){
   if(stage!=='idle'&&stage!=='summary')return;
   target=G.targets.find(t=>t.name===b.dataset.gct)||target;st.target=target.name;st.mode='banner';gcSave(st);meta();
   hint('Đã chọn '+target.name+' là học sinh đang tuyển dụng. Pity/spark của em này được giữ riêng.');
+ }));
+ root.querySelectorAll('.gc-ban').forEach(b=>b.addEventListener('click',()=>{
+  if(stage!=='idle'&&stage!=='summary')return;
+  gcPop(from,+b.dataset.gcb);
+  requestAnimationFrame(()=>{const n=document.querySelector('#apop .gc-ban[aria-pressed="true"]');if(n)n.focus({preventScroll:true});});
  }));
  /* gacha14: custom banner picker - every permanent 3-star in the pool */
  const picker=root.querySelector('.gc-picker'),pickGrid=root.querySelector('.gc-pick-grid'),pickQ=root.querySelector('.gc-pick-q');
@@ -3049,7 +3106,7 @@ function grow2(n,u){const [s,e,ue,x,id]=G2[n];
 document.querySelectorAll('#tier .scard').forEach(el=>{const n=fBase(NAMEOF[el.dataset.n]);
  if(GROW[n]||G2[n])el.querySelector('.ph').insertAdjacentHTML('beforeend','<span class="gico" title="Có thứ tự nâng skill & trang bị">🛠</span>');});
 document.getElementById('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- document.querySelectorAll('#ttabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('#ttabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
  document.querySelectorAll('#tier .tier').forEach((t,i)=>t.style.display=b.dataset.t==='all'||+b.dataset.t===i?'':'none');
  applyFilter();}); /* allstu1b: a tier tab can hide every match — refresh #stuEmpty */
 const GM=document.getElementById('gm');
@@ -3063,7 +3120,7 @@ function stuOf(t){let el=t.closest('[data-stu]');if(el)return el.dataset.stu;
  el=t.closest('.chip,.nm,.calc-row');if(el){const m=el.textContent.match(STU1);return m&&m[0];}
  return null;}
 const setGT=t=>{document.querySelector('#gm .gbox').dataset.t=t;
- document.querySelectorAll('#gtabs button[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelector('#gm .gpane').scrollTop=0;
+ document.querySelectorAll('#gtabs button[data-t]').forEach(x=>{x.classList.toggle('on',x.dataset.t===t);x.setAttribute('aria-pressed',x.dataset.t===t);});document.querySelector('#gm .gpane').scrollTop=0;
  skHideTip();if(t==='skill')renderSkillTab();};
 document.getElementById('gtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setGT(b.dataset.t);});
 // por2: the student sheet portrait uses the same per-form file as the cards (Hoshino (Armed) Tank / Dealer), falls back to the
@@ -4784,11 +4841,13 @@ document.getElementById('fclr').addEventListener('click',fClear);
 // distribution chart
 const count=(arr,u)=>arr.filter(x=>x[1]===u).length;
 const groups=[SSP,SS,S,A,BC];
-const ds=[[3,'UE 3★','#f5b52e'],[2,'UE 2★','#1597f0'],[1,'UE 1★','#21b37f'],[0,'Chưa mở UE','#f3a3b9']].map(([u,l,c])=>({label:l,data:groups.map(g=>count(g,u)),backgroundColor:c,borderRadius:6,borderSkipped:false}));
+const ds=[[4,'UE 4★','#7c3aed'],[3,'UE 3★','#f5b52e'],[2,'UE 2★','#1597f0'],[1,'UE 1★','#21b37f'],[0,'Chưa mở UE','#f3a3b9']].map(([u,l,c])=>({label:l,data:groups.map(g=>count(g,u)),backgroundColor:c,borderRadius:6,borderSkipped:false}));
 // label colour follows the theme (the fixed #8a94b8 was only 3:1 on the light card): light #5d7088, dark #9aa0c4.
 // It watches <html data-theme>, so the theme button needs no extra code.
 // Chart.js (~200 KB, the only chart on the site) is loaded ONLY when this chart comes near the screen: before, a blocking <script>
 // in <head> held back the first paint of every page. Dia's CDN first, jsDelivr when opened elsewhere (GitHub Pages).
+{const cv=document.getElementById('dist');if(cv){cv.setAttribute('role','img');
+ cv.setAttribute('aria-label','Biểu đồ phân bố tier theo mốc UE: '+ds.map(d=>d.label+' '+d.data.reduce((a,b)=>a+b,0)+' em').join(', ')+'. Tổng '+(SSP.length+SS.length+S.length+A.length+BC.length)+' học sinh.');}}
 function drawDist(){const chTx=()=>dark()?'#9aa0c4':'#5d7088';Chart.defaults.color=chTx();Chart.defaults.font.family="'Nunito Sans',sans-serif";
 const chart=new Chart(document.getElementById('dist'),{type:'bar',
  data:{labels:groups.map((g,i)=>['SS+','SS','S','A','B–C'][i]+` (${g.length})`),datasets:ds},
@@ -4972,9 +5031,9 @@ function applySet(save=true){
  if(save)LS.set('ba_settings',SET);
  setThm(curTheme());
  if(window.castShow)window.castShow(curCast());
- document.querySelectorAll('#setMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.mode));
- document.querySelectorAll('#setTheme button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.theme));
- document.querySelectorAll('#setCast button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.cast));
+ document.querySelectorAll('#setMode button').forEach(b=>{b.classList.toggle('on',b.dataset.v===SET.mode);b.setAttribute('aria-pressed',b.dataset.v===SET.mode);});
+ document.querySelectorAll('#setTheme button').forEach(b=>{b.classList.toggle('on',b.dataset.v===SET.theme);b.setAttribute('aria-pressed',b.dataset.v===SET.theme);});
+ document.querySelectorAll('#setCast button').forEach(b=>{b.classList.toggle('on',b.dataset.v===SET.cast);b.setAttribute('aria-pressed',b.dataset.v===SET.cast);});
  const mw=document.getElementById('setManualWrap'),an=document.getElementById('setAutoNote'),now=document.getElementById('setNow');
  if(mw)mw.hidden=SET.mode!=='manual';
  if(an)an.hidden=SET.mode!=='auto';
@@ -6729,7 +6788,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  btn.classList.toggle('new',seen!==cur);
  ls.innerHTML=CLOG.map(c=>`<button type="button"><b>Bản ${c.v}</b><small>${c.d}</small></button>`).join('')
   +'<span class="clog-fill" aria-hidden="true"></span>'.repeat((4-CLOG.length%4)%4); /* uifix2: filler completes phone 4-per-row grid */
- const pick=i=>{[...ls.children].forEach((b,j)=>b.classList.toggle('on',j===i));const c=CLOG[i];
+ const pick=i=>{[...ls.children].forEach((b,j)=>{b.classList.toggle('on',j===i);if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',j===i);});const c=CLOG[i];
   tx.innerHTML=`<h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;tx.scrollTop=0;};
  ls.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...ls.children].indexOf(b));});
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.32,.72,0,1)',DIM='rgba(15,40,70,.45)',CLR='rgba(15,40,70,0)';
@@ -6743,7 +6802,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   box.animate([{backgroundColor:CLR},{backgroundColor:DIM}],{duration:300});
   tm=setTimeout(()=>{box.classList.remove('intro');X.focus();},1500);};
  const close=()=>{if(!box.classList.contains('on')||busy)return;busy=true;clearTimeout(tm);
-  const end=()=>{box.classList.remove('on','intro');busy=false;const fromCluster=!!window.__clogAnchor;window.__clogAnchor=null;if(fromCluster){try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');return;}try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
+  const end=()=>{box.classList.remove('on','intro');busy=false;const anchor=window.__clogAnchor,fromCluster=!!anchor;window.__clogAnchor=null;if(fromCluster){try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(anchor.getClientRects&&anchor.getClientRects().length)anchor.focus({preventScroll:true});return;}try{localStorage.setItem(KEY,cur);}catch(_){}btn.classList.remove('new');if(window.__clogSeen)window.__clogSeen();else btn.focus();};
   if(calm())return end();
   const o={duration:220,easing:'ease-in',fill:'forwards'},a=B.animate([{transform:'none',opacity:1},{transform:at(),opacity:0}],o);
   box.animate([{backgroundColor:DIM},{backgroundColor:CLR}],o);
@@ -7377,20 +7436,31 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const TITLES=['MomoCall 1','MomoCall 2','MomoCall gắn kết 1','MomoCall gắn kết 2','MomoCall gắn kết 3'];
  const CDN='https://ba.cdn.nimblebun.works/v2/audio/voice/jp/';
  const body=document.getElementById('momoBody');if(!body)return;
- let S=LS.get('ba_momo',null);
- if(!S||typeof S!=='object')S={d:'',last:'',un:{},ur:{},ld:{},all:0};
- S.un=S.un||{};S.ur=S.ur||{};S.ld=S.ld||{};
- const save=()=>LS.set('ba_momo',S);
+ const normS=s=>{if(!s||typeof s!=='object')s={d:'',last:'',un:{},ur:{},ld:{},all:0};
+  s.un=s.un||{};s.ur=s.ur||{};s.ld=s.ld||{};return s;};
+ let S=normS(LS.get('ba_momo',null));
+ /* pkgD (audit 16): two tabs across the 02:00 reset - never write a stale day over
+    a newer one another tab already saved; adopt the newer state instead. */
+ const save=()=>{const fresh=normS(LS.get('ba_momo',null));
+  if(fresh.d&&S.d&&fresh.d>S.d){S=fresh;window.__momoSync&&window.__momoSync();return;}
+  LS.set('ba_momo',S);};
  const dayKey=()=>{const t=new Date(Date.now()+7*3600e3-2*3600e3);return t.toISOString().slice(0,10);};
  const total=()=>IDS.reduce((s,x)=>s+(S.un[x[0]]||0),0);
  const unreadN=()=>S.all?0:IDS.filter(x=>S.ur[x[0]]).length;
- function ensureToday(){const today=dayKey();if(S.d===today)return;
+ function ensureToday(){const today=dayKey();
+  const fresh=normS(LS.get('ba_momo',null));
+  if(fresh.d&&fresh.d>=S.d)S=fresh; /* another tab may have unlocked today already */
+  if(S.d===today)return;
   let pool=IDS.filter(x=>(S.un[x[0]]||0)<5);
   const owned=pool.filter(x=>{try{return rget(x[1]).o===1;}catch(e){return false;}});
   if(owned.length)pool=owned;
   if(pool.length>1)pool=pool.filter(x=>x[0]!==S.last);
   S.d=today;
-  if(pool.length){const pick=pool[Math.floor(Math.random()*pool.length)][0];
+  if(pool.length){/* deterministic pick: two stale tabs racing the reset choose the
+     same student from the same base state, so one day still unlocks one student */
+   const seed=today+'|'+S.last+'|'+JSON.stringify(S.un);
+   let h=0;for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+   const pick=pool[h%pool.length][0];
    S.un[pick]=(S.un[pick]||0)+1;S.ur[pick]=1;S.ld[pick]=today;S.last=pick;}
   save();}
  ensureToday();
@@ -7407,7 +7477,8 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
  const opened=id=>S.all?5:(S.un[id]||0);
  function loadData(){if(window.MOMO)return Promise.resolve(window.MOMO);
   if(!dataP)dataP=new Promise((res,rej)=>{const sc=document.createElement('script');
-   sc.src='data/momocall.js?d=20261225-mom3p';sc.onload=()=>res(window.MOMO);sc.onerror=rej;
+   sc.src='data/momocall.js?d=20261225-mom3p';sc.onload=()=>res(window.MOMO);
+   sc.onerror=()=>{dataP=null;sc.remove();rej(new Error('momocall load'));}; /* pkgD: a failed load must be retryable */
    document.head.appendChild(sc);});
   return dataP;}
  function stopAudio(){if(audio){try{audio.pause();}catch(e){}audio=null;}playing=-1;window.__momoVoiceHold=false;}
@@ -7558,6 +7629,10 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
   if(t)t.focus();}
  pop.tabIndex=-1;
  document.addEventListener('focusin',e=>{if(pop.classList.contains('intro')&&e.target!==pop)introFocusMoved=true;});
+ addEventListener('storage',e=>{if(e.key!=='ba_momo'||!e.newValue)return;
+  try{const fresh=normS(JSON.parse(e.newValue));
+   if(fresh.d>=S.d){S=fresh;window.__momoSync();
+    if(pop.classList.contains('on')&&window.MOMO&&playing<0)keepFocus(()=>shell(window.MOMO));}}catch(_){}});
  function openPop(){if(pop.classList.contains('on'))return;
   lastFocus=document.activeElement;ensureToday();window.__momoSync();rowAnim=true;
   loadData().then(data=>{shell(data);pop.classList.add('on');document.body.style.overflow='hidden';
@@ -7572,7 +7647,19 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
    clearTimeout(introT);introT=setTimeout(()=>{pop.classList.remove('intro');
     const c=pop.querySelector('.momo-cols');if(c)c.inert=false;
     if(X&&!introFocusMoved)X.focus();},1500);}) /* focus() can fail while #app is still visibility:hidden at boot */
-   .catch(()=>{body.innerHTML='<p class="momo-none">Không tải được dữ liệu MomoCall, Sensei tải lại trang giúp mình nhé.</p>';});}
+   .catch(()=>{/* pkgD: say it on screen and offer a retry, no page reload needed */
+    body.innerHTML=`<div class="momo-win"><div class="momo-bar"><img src="Icons/badge/rp-momo-peach.png" alt=""><b>MomoTalk</b>
+     <span class="momo-bar-sub">Không tải được dữ liệu</span>
+     <button type="button" class="momo-x" data-act="momo-close" aria-label="Đóng MomoTalk">✕</button></div>
+     <div class="momo-cols" style="display:block"><div class="momo-empty"><p>Không tải được dữ liệu MomoCall.</p>
+     <small>Kiểm tra mạng rồi thử lại, không cần tải lại trang.</small>
+     <button type="button" class="momo-empty-btn" id="momoRetry">Thử lại</button></div></div></div>`;
+    pop.classList.add('on');document.body.style.overflow='hidden';
+    const rb=document.getElementById('momoRetry');if(rb){rb.focus();
+     rb.onclick=()=>{rb.disabled=true;rb.textContent='Đang tải…';
+      loadData().then(data=>{ensureToday();shell(data);window.__momoSync();
+       const X=pop.querySelector('.momo-x');if(X)X.focus();})
+      .catch(()=>{rb.disabled=false;rb.textContent='Thử lại';});};}});}
  function closePop(){if(!pop.classList.contains('on'))return;stopAudio();clearTimeout(introT);
   const B=document.getElementById('momo'),end=()=>{pop.classList.remove('on','intro');
    const c=pop.querySelector('.momo-cols');if(c)c.inert=false;
