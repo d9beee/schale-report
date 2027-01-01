@@ -1,3 +1,96 @@
+## 01/01/2027 · pkgH4 (Muse): tên boss lịch trắng viền đen theo Sensei thử
+
+- Nền pkgG8 `502f23b` + pkgH2 chưa push (Checker vòng 2 ĐẠT), cache
+  `d=20270101-pkgH4` (ui.css + app.js, đuôi `v=` nối `-pkgH4`). Sensei
+  09:45 01/01/2027 yêu cầu trả chữ nhỏ thẻ lịch về như cũ (đen viền
+  trắng của pkgH2, bỏ thử trắng viền đen pkgH3) và chỉ đổi tên boss
+  trên thẻ lịch sang chữ trắng viền đen, PC + điện thoại. Chỉ đổi đúng
+  khối màu `#s-raid .lsched .ls b` (`#fff` + viền đen 1,5px 8 hướng);
+  tên boss thẻ chính/pill/đĩa/đếm ngược/frame cuộn trong/FRR không đổi.
+  pkgH4 thay hẳn pkgH/pkgH2/pkgH3, không chép ba bản cũ. Bốn file chỉ
+  đọc không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+
+## 01/01/2027 · pkgH3 (Muse): chữ lịch trắng viền đen theo Sensei thử
+
+- Nền pkgG8 `502f23b` + pkgH2 chưa push (Checker vòng 2 ĐẠT), cache
+  `d=20270101-pkgH3` (ui.css + app.js, đuôi `v=` nối `-pkgH3`). Sensei
+  09:40 01/01/2027 yêu cầu thử chuyển dòng trạng thái + ngày trên thẻ
+  lịch TA/GA sang chữ trắng viền đen cả hai theme, sửa chỗ cần sửa.
+  Chỉ đổi đúng khối màu `.lm/.ld` trong CSS pkgH khoanh `#s-raid`
+  (`#fff` + viền đen 1,5px 8 hướng); tên boss/pill/đĩa/đếm ngược/frame
+  cuộn trong/FRR không đổi. pkgH3 thay hẳn pkgH/pkgH2, không chép hai
+  bản cũ. Bốn file chỉ đọc không sửa, không vào zip. Chưa push, chờ
+  Checker độc lập mới.
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932
+  sáng tối: computed chữ nhỏ trắng `rgb(255,255,255)` + viền đen 1,5px
+  cả 4 thẻ lịch × 6 cấu hình, theme lệch thẻ 0,00px, một màn không
+  tràn, bấm trạng thái sang boss, 0 console/network lỗi. Chưa iPhone
+  Safari thật, chưa trọn `npm run check` (cây thiếu node_modules).
+
+## 01/01/2027 · pkgH2 (Muse): sửa 7 nhóm Checker/Sensei bắt ở pkgH
+
+- Nền pkgG8 `502f23b` + pkgH chưa push, cache `d=20270101-pkgH2` (ui.css +
+  app.js, đuôi `v=` nối `-pkgH-pkgH2`). Checker độc lập kết luận pkgH
+  KHÔNG ĐẠT (4 lỗi chặn + vùng chạm lịch), Sensei bắt thêm chữ tối viền tối
+  trên thẻ lịch và vi phạm luật một trang ở mục TA/GA. pkgH2 thay hẳn pkgH,
+  không chép/push pkgH. Bốn file chỉ đọc không sửa, không vào zip. Chưa
+  push, chờ Checker độc lập mới.
+- **Đếm ngược:** dải ngày + đếm ngược một hàng trọn trong thẻ mọi cấu hình
+  (chữ dải co nhỏ, điện thoại không còn rơi 2 hàng, giây không cắt mép).
+- **Chữ lịch:** luật Sensei — nền tối thì chữ đen viền trắng, ngược lại nền
+  sáng chữ trắng viền navy, viền đủ dày ở cỡ thật. Dòng trạng thái + ngày
+  trên ảnh lịch nay chữ đen `#0d162c` viền trắng 1,5px; màu khai
+  `!important` khoanh `#s-raid #live` để thắng luật muted-on-glass
+  `!important` cũ (ui.css:874) từng làm chữ tối chìm trên ảnh ở theme sáng.
+- **Đĩa:** hero 32px, lịch 24px desktop / 20px điện thoại đúng cỡ khai,
+  đều ô khu vực; kích thước khai `!important` khoanh `#s-raid` để thắng
+  luật đĩa dùng chung 22/18px `!important` cũ (ui.css:1546/1551).
+- **Bấm thẻ lịch:** hàng chữ/icon `pointer-events:none`, hàng tên tĩnh để
+  link phủ `::after` neo theo thẻ và phủ toàn thẻ; chỉ đĩa nằm trên và giữ
+  bấm mở popup khắc hệ. Hộp chạm đĩa = pitch (28px desktop, 22px điện
+  thoại) nên không chồng nhau, bấm tâm từng đĩa trúng đúng đĩa.
+- **Một trang + cuộn trong:** frame ngoài TA/GA cao đúng một màn
+  (`100dvh - topbar`), trang không cuộn, tiêu đề đứng yên; chỉ
+  `.bhscroll` (thẻ chính + lịch, bọc mới trong index.html) cuộn khi thừa,
+  thanh cuộn hiện rõ, thẻ lịch cắt dở ở đáy báo còn nội dung — cùng cơ chế
+  Sensei chốt cho Banner Global. Điện thoại dải học sinh trực 210px, frame
+  chừa dock. CSS khoanh `#s-raid` nên lịch FRR dùng chung `.lsched` không
+  đổi.
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932 sáng
+  tối, 150 kiểm đạt: dải đếm ngược trong thẻ, computed đĩa/chữ, bấm thật
+  từng vùng thẻ lịch + đĩa + Xem cơ chế + theme 0px + cuộn trong (tiêu đề
+  0px, trang đứng yên), tràn ngang 0, 0 console/network lỗi; regression
+  FRR, màn Boss, JFD. Chưa iPhone Safari thật, chưa trọn `npm run check`
+  (cây thiếu node_modules).
+
+## 01/01/2027 · pkgH (Muse): thẻ Boss TA/GA + lịch ảnh nền boss
+
+- Nền pkgG8 `502f23b`, cache `d=20270101-pkgH` (ui.css + app.js, đuôi `v=`
+  nối `-pkgH`). Sensei chốt mockup v3 thẻ chính + v6 lịch rạng 01/01/2027,
+  cho phép Maker làm trên repo 01:53 cùng ngày. Bốn file chỉ đọc không sửa,
+  không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Thẻ chính:** loại raid + một pill trạng thái gom (Sắp mở · Dự đoán /
+  Đang diễn ra · Chính thức) trên ảnh nền boss, icon + tên chữ trắng viền
+  navy góc dưới trái, hàng icon không pill đỡ/không chip chữ/không khắc hệ:
+  đĩa khiên giáp mùa, đĩa kiếm đạn khắc cùng màu, ô khu vực
+  `rp-tr-city/desert/indoor` (Nightmare Train Trong nhà → Đô thị hiện cả
+  hai). Đĩa vẫn là `.lpill` nên bấm mở popup khắc hệ như cũ; địa hình lấy
+  đoạn đầu ghi chú mùa, không lấy mọi địa hình boss từng dùng.
+- **Luật + đội hiện sẵn:** bỏ accordion Xem nhanh ở thẻ TA/GA; ghi chú giáp
+  Torment/Insane của mùa (nếu có) + 2 luật must đầu dạng tiêu đề + câu đầu
+  (bản đầy đủ ở Xem cơ chế) và Đội lõi (đội mẫu, thiếu thì học sinh quan
+  trọng; thiếu cả hai ghi chưa có dữ liệu).
+- **Lịch TA/GA:** ảnh boss phủ kín thẻ, không lớp mờ, không mặt nạ mờ, chữ
+  viền navy đậm, hàng icon đồng bộ thẻ chính, vạch mép TA đỏ/GA xanh, tên
+  đủ không cụt, điện thoại 2 cột. CSS khoanh `#s-raid` nên lịch FRR dùng
+  chung `.lsched` không đổi. Điểm neo ảnh từng boss = tâm hộp BFACE của
+  `js/bossfit.js` quy ra object-position (bossfit nạp sau app.js nên bảng
+  tâm viết trong app.js `bhFoc`; sửa BFACE thì sửa cả hai).
+- Tự lọc Playwright 1440/412/WebKit thật 430 sáng/tối: bấm đĩa giáp mở
+  popup, Xem cơ chế + thẻ lịch sang đúng boss, đổi theme, tràn ngang 0,
+  0 page/console error; regression FRR (không ảnh phủ, pill còn nguyên),
+  màn Boss, JFD. Chưa iPhone Safari thật, chưa trọn `npm run check`.
+
 ## 01/01/2027 · pkgG8 (Muse): Gói G — Học sinh + Cài đặt + Hướng dẫn
 
 - Nền pkgF2 `770876c` live CI xanh, cache `d=20270101-pkgG8` (ui.css + app.js,

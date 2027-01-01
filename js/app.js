@@ -1642,25 +1642,61 @@ setInterval(()=>{if(apop.hidden||document.hidden)return;const now=Date.now();
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.lpill');if(!p)return;e.preventDefault();e.stopPropagation();
  if(p.dataset.pa)armorPop(p.dataset.pa,p.dataset.bk,p);else ammoPop(p.dataset.pt,p.dataset.bk,p);},true);
 document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('span.lpill');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.click();}});
+// pkgH (Sensei chốt 01/01/2027): icon-only row on the boss art — shield discs = season armor, sword discs =
+// counter ammo of the same colour, square tile = terrain. No pill frame, no armor/ammo words, no "khắc hệ" line.
+// Discs stay .lpill so the matchup popup listener above keeps working. Terrain is the season note's first
+// segment (this season's terrain, not every terrain the boss ever uses), else the boss page terrain.
+const bhTer={'Đô thị':'city','Ngoài trời':'desert','Trong nhà':'indoor'};
+const bhTerrain=b=>{const B=BOSSES3.find(x=>keyOf(x)===b.k),seg=((b.x||'').split(' · ')[0]||'').trim();
+ const t=seg.split(' → ').every(s=>bhTer[s.trim()])?seg:(B?B.t.split(' · ')[0]:'');
+ return t.split(' → ').map(s=>s.trim()).filter(s=>bhTer[s])
+  .map(s=>`<img class="bhtr" src="Icons/badge/rp-tr-${bhTer[s]}.png" alt="${s}" title="${s}" loading="lazy">`)
+  .join('<span class="bharr" aria-hidden="true">→</span>');};
+function bhDiscs(b,sm){const tg=sm?'span':'button',ex=sm?' sm" role="button" tabindex="0':'" type="button';
+ const disc=(a,cls,lab)=>`<${tg} class="lpill${ex}" data-pa="${a}" data-bk="${b.k}" data-tip="${lab}" aria-label="${lab}: nên mang đạn gì"><span class="${cls}"></span></${tg}>`;
+ return b.a.map(a=>disc(a,'ar '+AR[a][0],AR[a][1])).join('')
+  +'<span class="bhsep" aria-hidden="true"></span>'
+  +b.a.map(a=>disc(a,'tag '+AR[a][2],AR[a][3].replace(/^./,c=>c.toUpperCase())+' khắc '+AR[a][1].toLowerCase())).join('')
+  +'<span class="bhsep" aria-hidden="true"></span>'+bhTerrain(b);}
+// focal point per boss = centre of the must-stay-visible box in js/bossfit.js (BFACE) as object-position %;
+// bossfit loads after app.js, so the centres are written out here (same table, converted)
+const bhFoc={Binah:'30% 50%',Chesed:'45% 45%',Hod:'35% 50%',Hovercraft:'55% 50%',Kaiten:'53% 50%',Hieronymus:'50% 50%',
+ Gregorius:'43% 50%',Geburah:'38% 50%',Nightmare:'50% 50%',Shiro:'53% 50%',Perorodzilla:'40% 50%',Goz:'55% 50%',
+ Kurokage:'28% 50%',Yesod:'50% 35%',Drum:'45% 55%',Set:'50% 30%',Chokmah:'23% 40%',Tiphareth:'48% 45%'};
+const bhArt=(k,cls)=>`<img class="${cls}" src="BlueArchive_TA_GA_Bosses_HD/Boss_Portrait/${k}.png" alt="" loading="lazy" onerror="bimgErr(this)"${bhFoc[k]?` style="object-position:${bhFoc[k]}"`:''}>`;
+// one status pill on the hero: state + official/predicted together (same f logic as stag)
+const bhSt=(b,now)=>{const st=stOf(b,now),f=st[0]==='on'?'off':(b.f||'pred');
+ return `<span class="bhst ${st[0]}">${st[1]} · ${f==='off'?'Chính thức':f==='suy'?'Ngày suy':'Dự đoán'}</span>`;};
 function renderLive(){const now=new Date();
- // quick prep inside each card, from the boss page: sample team (or the roster's keys) + the first "must" rules
- // (avatars carry their own role / ammo badges from nm)
- const prep=k=>{const B=BOSSES3.find(x=>keyOf(x)===k);if(!B)return '';const must=B.sk.filter(s=>s[0]==='must').slice(0,2);
-  return `<div class="lprep avo">${B.team?`<div class="k">Đội mẫu · ${B.team[0]}</div><div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
-   :`<div class="k">Học sinh quan trọng trong roster</div><div class="keys">${B.k.map(nm).join('')}</div>`}
-   ${must.length?`<div class="k">Phải nhớ</div><ul class="rl">${must.map(s=>`<li><b>${s[1]}</b>${s[3]?`: ${noLink(s[3])}${noteKeys(s[3])}`:''}</li>`).join('')}</ul>`:''}</div>`;};
- document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';const st=stOf(b,now);
-  return `<div class="lc has-avo"><div class="lbg">${bossImg(b.k,'Portrait',b.k==='Set'?'tall':'')}</div><div class="mode">${title}${stag(b,now)}<span class="st ${st[0]}">${st[1]}</span></div>
-   <h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span><span class="lpills">${pills(b.a,b.k)}</span></h3>
-   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}${b.x?`<p class="lnote">${b.x}</p>`:''}
-   <details class="lqk has-avo"><summary>Xem nhanh · đội mẫu &amp; luật phải nhớ</summary>${prep(b.k)}</details>
+ // rules + core team shown open under the hero (was folded in Xem nhanh): season armor note when it states the
+ // Torment/Insane split, the first two "must" rules, then the sample team (or the roster's keys)
+ const prep=b=>{const B=BOSSES3.find(x=>keyOf(x)===b.k),must=B?B.sk.filter(s=>s[0]==='must').slice(0,2):[];
+  const note=(b.x||'').replace(/^(Đô thị|Ngoài trời|Trong nhà)( → (Đô thị|Ngoài trời|Trong nhà))? · /,'');
+  // short form for the card: rule title + its first sentence (full text stays on the boss page)
+  const short=t=>{const s=noLink(t||'');const cut=s.split('. ')[0];
+   return (cut.length>150?cut.split(' — ')[0]:cut)+(cut===s?'':'.');};
+  const rules=[/Insane|Torment/.test(note)?note.replace(/^./,c=>c.toUpperCase()):'',
+   ...must.map(s=>`<b>${s[1]}</b>${s[3]?`: ${short(s[3])}`:''}`)].filter(Boolean);
+  return `<div class="lprep bhprep avo"><div class="k">Luật phải nhớ</div>
+   ${rules.length?`<ul class="rl">${rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:'<p class="lnote">Chưa có dữ liệu luật cho boss này trên trang.</p>'}
+   <div class="k">Đội lõi${B&&B.team?' · '+B.team[0]:B?' · học sinh quan trọng':''}</div>
+   ${B?(B.team?`<div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
+    :`<div class="keys">${B.k.map(nm).join('')}</div>`):'<p class="lnote">Chưa có dữ liệu đội cho boss này trên trang.</p>'}</div>`;};
+ document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';
+  return `<div class="lc has-avo bhc"><div class="lbg bhhero">${bhArt(b.k,'bhart')}
+    <div class="bhtop"><span class="bhmode">${title}</span>${bhSt(b,now)}</div>
+    <div class="bhident"><h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span></h3>
+    <div class="bhdiscs" role="group" aria-label="Giáp, đạn khắc và khu vực của mùa">${bhDiscs(b)}</div></div></div>
+   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}${prep(b)}
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
- // the rest of the season list: the nearest four TA / GA seasons (one full row on desktop, two rows on tablet/phone)
+ // the rest of the season list: the nearest four TA / GA seasons (one full row on desktop, two rows on tablet/phone);
+ // full boss art fills the card, no fade, no mask (Sensei chốt 01/01/2027), edge bar red TA / blue GA
  const dd=dshort;
  document.getElementById('lsched').innerHTML='<h4>📅 Lịch TA / GA Global sắp tới</h4><div class="lsg">'+SCHED.map(x=>({...x,S:new Date(x.s),E:new Date(x.e)})).filter(x=>x.E>=now).sort((p,q)=>p.S-q.S).slice(0,4)
   .map(x=>{const on=x.S<=now;
-   return `<div class="ls${on?' on':''}" style="--c:${AR[x.a[0]][4]}"><span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}${stag(x,now)}</span>
-   <span class="lrw"><a href="#teams" class="bl" data-k="${x.k}"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b></a><span class="la">${pills(x.a,x.k,1)}</span></span>
+   return `<div class="ls${on?' on':''}" style="--c:${x.m==='TA'?'#e5484d':'#3d9be9'}">${bhArt(x.k,'lsbg')}<span class="lm">${x.m} · ${on?'đang mở':'sắp tới'}${stag(x,now)}</span>
+   <span class="lrw"><a href="#teams" class="bl" data-k="${x.k}"><b>${bossImg(x.k,'Icon','bsi')}${x.n}</b></a></span>
+   <span class="la bhdiscs sm" role="group" aria-label="Giáp, đạn khắc và khu vực của mùa">${bhDiscs(x,1)}</span>
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
  document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"mùa đang mở là chính thức, mùa sắp tới ghi Dự đoán trên thẻ");}
 renderLive();

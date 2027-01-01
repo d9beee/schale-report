@@ -5187,3 +5187,114 @@ html[data-theme=dark] #s-task .tk-ok.wait{background:rgba(160,170,220,.16)}
    slanted-shell buttons — the .uchips ::before white shell painted over the
    chosen segment's navy, leaving yellow text on white (audit 11). ===== */
 #tier #uboss>button::before,#tier #uarm>button::before{content:none}
+
+/* ===== pkgH/pkgH2: TA/GA boss hero + full-art season list (Sensei chốt
+   mockup v3/v6 01/01/2027). Identity sits on the boss art: raid type + one
+   status pill on top, icon + name + icon-only row (shield armor / sword
+   counter ammo / terrain tile, no pill frame) at the bottom. Season list
+   art fills the card with no fade and no mask. Scoped to #s-raid so the FRR
+   list sharing .lsched is untouched.
+   pkgH2: the outer frame is exactly one screen and never scrolls (title
+   fixed); only .bhscroll inside scrolls when content overflows, the same
+   mechanism Sensei chốt for Banner Global. Visible scrollbar, and the
+   season row is cut mid-card at rest so it reads as "more below". */
+#s-raid.screen.on{height:calc(100vh - var(--tb));height:calc(100dvh - var(--tb));overflow:hidden}
+#s-raid .pane{min-height:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+#s-raid #live{flex:1 1 auto;min-height:0}
+#s-raid .live-top{flex:none}
+#s-raid .bhscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+ scrollbar-gutter:stable;padding-right:6px;scrollbar-width:thin;
+ scrollbar-color:rgba(11,107,203,.75) rgba(21,48,77,.10)}
+#s-raid .bhscroll::-webkit-scrollbar{width:10px;display:block}
+#s-raid .bhscroll::-webkit-scrollbar-track{background:rgba(21,48,77,.10);border-radius:99px}
+#s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba(11,107,203,.75);border-radius:99px;border:2px solid rgba(255,255,255,.35)}
+html[data-theme=dark] #s-raid .bhscroll{scrollbar-color:rgba(182,168,255,.55) transparent}
+html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba(182,168,255,.45)}
+#s-raid .bhhero{height:180px;pointer-events:auto;background:#1b2745}
+#s-raid .bhhero img.bhart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#s-raid .bhhero::after{inset:0;height:auto;z-index:1;background:
+ linear-gradient(90deg,rgba(10,17,34,.82) 0%,rgba(10,17,34,.45) 42%,rgba(10,17,34,0) 72%),
+ linear-gradient(0deg,rgba(10,17,34,.88) 0%,rgba(10,17,34,0) 55%),
+ linear-gradient(180deg,rgba(10,17,34,.55) 0%,rgba(10,17,34,0) 34%)}
+#s-raid .bhtop{position:absolute;z-index:2;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#s-raid .bhmode{font-size:var(--fs-sm);font-weight:800;letter-spacing:.14em;color:#fff;white-space:nowrap;
+ text-shadow:-1.5px 0 0 #12264d,1.5px 0 0 #12264d,0 -1.5px 0 #12264d,0 1.5px 0 #12264d,0 2px 6px rgba(0,0,0,.6)}
+#s-raid .bhst{font-size:var(--fs-sm);font-weight:800;padding:6px 14px;border-radius:var(--r-pill);white-space:nowrap}
+#s-raid .bhst.soon{background:#f7ead0;color:#6b4e0e}
+#s-raid .bhst.on{background:#dff5e3;color:#0f5c36}
+#s-raid .bhst.off{background:#e8edf5;color:#3a4b61}
+#s-raid .bhident{position:absolute;z-index:2;left:18px;right:18px;bottom:14px}
+#s-raid .bhident .lch{margin:0;flex-wrap:nowrap}
+#s-raid .bhident .lci{width:54px;height:54px;border:2px solid rgba(255,255,255,.75);background:#101a30;object-fit:cover}
+#s-raid .bhident .lnm{font-size:1.9375rem;font-weight:900;color:#fff;line-height:1.1;
+ -webkit-text-stroke:1.6px #12264d;paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.65)}
+/* icon row: the disc is 32px, the button box is a real 44px target pulled
+   in by negative margins so the visible pitch stays the mockup's 38px */
+#s-raid .bhdiscs{display:flex;align-items:center;gap:6px;margin-top:11px;flex-wrap:nowrap}
+#s-raid .bhdiscs .lpill{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;margin:-6px -3px;padding:0;background:none;border:0;box-shadow:none}
+#s-raid .bhdiscs .lpill :is(.tag,.ar)::before{width:32px!important;height:32px!important; /* !important: beats shared .lpill disc 22px !important */box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
+#s-raid .bhdiscs .lpill:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:50%}
+#s-raid .bhsep{width:1px;height:24px;flex:none;margin:0 4px;background:rgba(255,255,255,.35)}
+#s-raid .bhtr{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
+#s-raid .bharr{flex:none;color:#fff;font-weight:800;text-shadow:-1px 0 0 #12264d,1px 0 0 #12264d,0 -1px 0 #12264d,0 1px 0 #12264d}
+#s-raid .bhc .when{flex-wrap:nowrap;gap:6px;padding:6px 8px!important;font-size:.6875rem}
+#s-raid .bhc .when .wl{white-space:nowrap;gap:4px}
+#s-raid .bhc .when .wc{white-space:nowrap;margin-left:auto;font-size:.6875rem;gap:4px}
+#s-raid .bhc .when .cd{font-size:var(--fs-sm)}
+/* rules + core team, open under the hero */
+#s-raid .bhprep .rl li{margin:2px 0}
+#s-raid .bhprep .lnote{margin:0}
+/* season list: full art, no fade, no mask; text outline carries legibility */
+#s-raid .lsched .ls{overflow:hidden;min-height:124px;padding:12px 14px;gap:3px;border:0;border-left:5px solid var(--c);
+ background:#16203a;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#s-raid .lsched .ls.on{background:#16203a}
+#s-raid .lsched .ls:hover{border-color:transparent;border-left-color:var(--c)}
+#s-raid .lsched .lsbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#s-raid .lsched .ls>:not(.lsbg){position:relative;z-index:1;pointer-events:none}
+/* the name row itself stays static so the link's stretched ::after anchors
+   to the card (not the row) and covers the whole card above the text rows;
+   only the discs sit above it and keep their own clicks */
+#s-raid .lsched .ls .lrw{position:static}
+#s-raid .lsched .ls .bl{pointer-events:auto}
+#s-raid .lsched .ls .bl::after{z-index:2}
+#s-raid .lsched .ls .la{z-index:3}
+#s-raid .lsched .bhdiscs.sm .lpill{pointer-events:auto}
+#s-raid .lsched .lm{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:.625rem!important;letter-spacing:.02em} /* !important: beats the shared .lm fs-xs !important */
+#s-raid .lsched .lm .stag{margin-left:0;padding:1px 7px;font-size:.5625rem!important}
+/* Sensei rule: dark ground -> black text with a thick white outline (and
+   the reverse on light ground); the white halo separates the black glyphs
+   from dark art, the black fill separates them from light art.
+   !important on color: beats the shared muted-on-glass !important (ui.css:874)
+   that left this text dark-on-dark in the light theme. */
+#s-raid #live .lsched .lm,#s-raid #live .lsched .ld{color:#0d162c!important;font-weight:900;
+ text-shadow:-1.5px 0 0 #fff,1.5px 0 0 #fff,0 -1.5px 0 #fff,0 1.5px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 6px rgba(0,0,0,.45)}
+/* pkgH4 (Sensei 01/01/2027, trial): boss name on season cards white with a
+   thick black outline, desktop and phone, both themes. */
+#s-raid .lsched .ls b{font-size:var(--fs-lg);font-weight:900;color:#fff;white-space:nowrap;
+ text-shadow:-1.5px 0 0 #000,1.5px 0 0 #000,0 -1.5px 0 #000,0 1.5px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 6px rgba(0,0,0,.65)}
+#s-raid .lsched .ls b .bsi{width:26px;height:26px;margin:0 8px 0 0;border-radius:8px;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+#s-raid .lsched .ld{font-size:var(--fs-md);font-weight:800}
+#s-raid .bhdiscs.sm{gap:0;margin-top:6px}
+#s-raid .bhdiscs.sm .lpill{width:28px;height:32px;margin:0}
+#s-raid .bhdiscs.sm .lpill :is(.tag,.ar)::before{width:24px!important;height:24px!important} /* !important: beats shared .lpill.sm disc 18px !important */
+#s-raid .bhdiscs.sm .bhsep{height:18px;margin:0}
+#s-raid .bhdiscs.sm .bhtr{width:24px;height:24px;border-radius:7px}
+@media (max-width:900px){
+ #s-raid.screen.on{grid-template-rows:auto minmax(0,1fr)}
+ #s-raid .cast{height:210px}
+ #s-raid .pane{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ #s-raid .bhscroll{padding-right:2px}
+ #s-raid .bhc{--lpx:10px}
+ #s-raid .bhhero{height:198px}
+ #s-raid .bhc .when{flex-wrap:nowrap;font-size:.625rem;padding:6px 4px!important;gap:4px}
+ #s-raid .bhc .when .wc{font-size:.625rem}
+ #s-raid .bhc .when .cd{font-size:.75rem}
+ #s-raid .bhident .lci{width:46px;height:46px}
+ #s-raid .bhident .lnm{font-size:1.5625rem}
+ #s-raid .lsched .ls{min-height:140px;padding:10px 11px}
+ #s-raid .lsched .lm{font-size:.5625rem!important}
+ #s-raid .lsched .ls b{font-size:var(--fs-md)}
+ #s-raid .bhdiscs.sm .lpill{width:22px;height:30px;margin:0}
+ #s-raid .bhdiscs.sm .lpill :is(.tag,.ar)::before{width:20px!important;height:20px!important}
+ #s-raid .bhdiscs.sm .bhtr{width:20px;height:20px;border-radius:6px}
+}
