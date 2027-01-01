@@ -1,3 +1,55 @@
+## 01/01/2027 · pkgL (Muse): Changelog 2.0 + vùng bấm điện thoại về 0 nợ ở 6 màn
+
+- Nền pkgK7 `132b23b` live, cache `d=20270101-pkgL5` (ui.css + app.js, đuôi
+  `v=` nối `-pkgL-pkgL2-pkgL3-pkgL4-pkgL5`; pkgL…pkgL4 là bản trước khi Sensei đính chính dưới). Sensei bảo push pkgK xong làm gói tiếp. Bốn file chỉ
+  đọc không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Changelog 2.0 (01/01/2027)** nhắc đăng nhập Discord đồng bộ roster
+  (chỉ quyền nhận diện, không email, xung đột hỏi chọn, không tự ghi đè)
+  + tổng kết A–K đúng số: rà soát 20 mục 252 lỗi (17/109/126), WHY
+  285/285 + nhãn gear 855 ô, Stats/đội/thẻ mở đầu 18/18 boss, Điểm dừng
+  khớp 31/31, media cơ chế ghi rõ vẫn đang bổ sung (3/18, không nói đủ).
+  Không tên nguồn tham khảo trên mặt changelog (web clean).
+- **Vùng bấm điện thoại sửa thật, baseline kéo xuống 0** cho
+  banners/tier/pvp/tasks/ue/teams cả android + iphone (trước
+  23/12/26/11/71·69/27): nút đội/tham chiếu boss 40→44 (desktop đã 44 ở
+  pkgK, điện thoại sót), chip PvP + nút Làm mới, tag Banner, dock thu nhỏ
+  scale .7→.86 (hộp chạm 37→44), ô nhập Eligma + link đặt lại, đĩa giáp
+  boss hộp 44 đĩa nhìn vẫn 30. Icon i (tbHelp/qh/pvInfo/bxq) hộp thật
+  44×44, ô nhìn vẫn 24px giữa hộp theo cơ chế FRR, margin âm giữ nguyên
+  vị trí nên hàng xóm lệch 0px. Avatar Banner/UE và tên học sinh/thuật
+  ngữ trong văn xuôi giữ nguyên hình nhìn, chỉ nở vùng chạm bằng đệm
+  trong suốt + margin âm. Không nâng baseline nào; live/frr/jfd/roster
+  giữ nguyên mức nền cũ ngoài phạm vi gói này.
+- **Grab Changelog kiểm lại, không sửa:** grab đã thu dải giữa 120px ở
+  pkgC; đo tâm × ở 1440/412/WebKit 430 sáng tối phần tử tại tâm là chính
+  nút × và bấm đúng tâm đóng được popup cả 6 cấu hình.
+- **Nhãn phase/bộ phận boss trong Stats không còn link học sinh
+  (Sensei bắt ảnh Hovercraft, gộp pkgL2):** "Wakamo · Hovercraft" ở
+  caption/cột HP/ATK là phase boss nhưng bộ gắn link tên học sinh
+  (`wrapStu`) biến Wakamo thành link gạch chân mở popup học sinh.
+  Thêm `.bxstb,.bxph` vào `STU_SKIP` nên toàn bảng Stats + dòng mô tả
+  phase ("Phase 1 đánh Wakamo (Swimsuit)…") là chữ thường;
+  quét họ hai phase (Shiro/Kuro, Kaitengers/KAITEN, Monkey/Core,
+  Thân/Tay, giáp FRR) không nhãn nào còn link, link học sinh thật ở
+  đội gợi ý/lore giữ nguyên.
+- **EMPTY thẻ mở đầu trọn chữ (Sensei bắt ảnh Kaiten, gộp pkgL3):**
+  slot desktop rộng 53px, chữ EMPTY 13px rộng 47px bị mép nghiêng của
+  vỏ cắt thành EMPT (đo mép phải −1px). Hạ chữ EMPTY desktop xuống
+  11px (rộng 40px, cách hai mép 8/5px), điện thoại slot rộng hơn giữ
+  13px. Họ EMPTY mọi boss (Binah/Chesed/Hovercraft/Kaiten/Geburah)
+  cùng hình học slot nên sửa một chỗ là trọn cả họ.
+- **Tên cạnh số HP/ATK giữ nguyên, xếp thẳng hàng (Sensei đính chính
+  pkgL5, hủy yêu cầu gỡ tên ở pkgL4):** nhãn phase/bộ phận vẫn nằm kế
+  bên từng số, chữ thường không popup học sinh, căn hai cột ngay ngắn
+  — tên thẳng mép trái, số thẳng mép phải trong từng cột HP/ATK
+  (`.bxphp` space-between).
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932
+  sáng tối: 6 màn phạm vi vùng bấm <44 = 0 ở điện thoại, tràn ngang 0,
+  Boss desktop một màn, Changelog 2.0 mở đúng bản + số, regression bấm
+  chip PvP + tên học sinh mở sheet, 0 console/network lỗi. Chưa iPhone
+  Safari thật, chưa trọn `npm run check` (cây thiếu node_modules),
+  chưa Discord thật.
+
 ## 01/01/2027 · pkgK (Muse): Stats + đội gợi ý đủ 18 boss, Chokmah viết lại, Điểm dừng khóa UEP, vá pull() Discord
 
 - Nền pkgJ `85b94e1` live, cache `d=20270101-pkgK7` (ui.css + app.js, đuôi

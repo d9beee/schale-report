@@ -58,7 +58,7 @@ export async function openScreen(page, screen, theme) {
     try {
       localStorage.setItem('ba_terms_v1', '1');
       localStorage.setItem('ba_rbase', JSON.stringify('demo'));
-      localStorage.setItem('ba_clog', '1.7');
+      localStorage.setItem('ba_clog', '2.0');
     } catch {}
   });
   await page.clock.setFixedTime(new Date(t.time)); // chỉ cố định Date, các timer vẫn chạy

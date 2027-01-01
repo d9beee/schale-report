@@ -1302,6 +1302,8 @@ const bxStb=rows=>`<table class="mtx"><thead><tr><th>Độ khó</th><th>HP</th><
 // two-phase stats compressed into the same 3-column frame as one-phase: HP/ATK cells stack P1 over P2
 const bxStbM=(rows,hd)=>{const nm=s=>String(s||'').replace(/^Phase \d+\s*·?\s*/,'');
  const h=[nm((hd||[])[0]||'Shiro'),nm((hd||[])[1]||'Kuro')],ph=!hd||/^Phase/.test(hd[0]||'');
+ /* pkgL5 (Sensei): name labels stay beside the numbers, plain text
+    never a student link (.bxstb in STU_SKIP), aligned in two columns */
  const lab=ph?['P1','P2']:h.map(x=>x.replace(/^Giáp /,''));
  return `<p class="bxstcap">${ph?(h[0]&&h[1]?`P1 ${h[0]} · P2 ${h[1]}`:'P1 · P2'):`${h[0]} · ${h[1]}`}</p><table class="mtx bxstm"><thead><tr><th>Độ khó</th><th>HP</th><th>ATK</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td><span class="bxphp"><i>${lab[0]}</i>${r[1]}</span><span class="bxphp"><i>${lab[1]}</i>${r[3]}</span></td><td><span class="bxphp"><i>${lab[0]}</i>${r[2]}</span><span class="bxphp"><i>${lab[1]}</i>${r[4]}</span></td></tr>`).join('')}</tbody></table>`;};
 function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.ro[n]):'';
@@ -5485,7 +5487,7 @@ addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>700),{passive:t
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 // ===== make student names in plain text clickable (boss guides, notes, PvP, banners...) =====
-const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick,.nostu';
+const STU_SKIP='script,style,a,button,input,textarea,select,svg,canvas,nav,h1,#gm,[data-stu],.chip,.nm,.sc,.scard,.cast,.topbar,.ttabs,.calc-row,.sources,#bsel,.uepick,.nostu,.bxstb,.bxph'; /* pkgL2: boss Stats phase/part labels (Wakamo/Hovercraft...) are plain text, never student links */
 function wrapStu(root){if(!root)return;const re=new RegExp(STUSRC,'gu'),hits=[];
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:x=>{re.lastIndex=0;
   return re.test(x.nodeValue)&&!x.parentElement.closest(STU_SKIP)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
@@ -6938,7 +6940,15 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
 // ===== CHANGELOG (v1.0, 05/12): speaker button in the lobby corner (#lobbyCast) + popup #clog (index.html, css "CHANGELOG").
 // CLOG = newest first. The speaker wobbles until the newest version has been read (popup closed once; localStorage ba_clog).
 // Open: the box grows out of the speaker (0.5s), the splash holds ~1s, then shrinks into the header. Close: back into the speaker.
-(function(){const CLOG=[{v:'1.8',d:'28/12/2026',t:'Schale Report 1.8',l:[
+(function(){const CLOG=[{v:'2.0',d:'01/01/2027',t:'Schale Report 2.0',l:[
+ 'Mới: <b>đăng nhập Discord để đồng bộ Roster của tôi</b> giữa các máy. Trang chỉ xin quyền nhận diện tài khoản Discord, không xin email; roster trên máy và bản đã đồng bộ lệch nhau thì trang hỏi Sensei chọn bản nào giữ lại, không tự ghi đè. Không đăng nhập vẫn dùng bình thường như trước, xuất / nhập file roster vẫn còn nguyên.',
+ 'Đợt rà soát toàn trang cuối năm đã xong: <b>20 mục, 252 lỗi</b> (17 nặng, 109 trung bình, 126 nhẹ) được sửa theo 11 gói A–K. Nội dung viết cứng cho một roster mẫu nay đọc theo roster của chính Sensei, lịch dự đoán gắn nhãn rõ là dự đoán, và các chỗ từng mất dữ liệu hoặc lỗi im lặng nay báo rõ để Sensei xử lý.',
+ 'Mục <b>Học sinh</b>: đủ <b>285/285 em</b> có phần “Vì sao mạnh” viết rõ bộ kỹ năng, đất dụng kèm mức sử dụng raid, vì sao nên đầu tư và mốc UE nên dừng; nhãn trang bị của cả 285 em (855 ô) hiện đúng tên món thay cho Ô1 / Ô2 / Ô3.',
+ 'Mục <b>Cơ Chế Boss</b>: đủ <b>18/18 boss</b> có bảng chỉ số theo độ khó, đội gợi ý và thẻ mở đầu; hướng dẫn Chokmah viết lại thành 6 thẻ, sửa thời gian trận và luật đạn theo tầng. Ảnh minh họa cơ chế vẫn đang bổ sung dần, thẻ nào chưa có ảnh sẽ ghi rõ “Chưa có ảnh minh họa cơ chế”.',
+ 'Mục <b>Banner Global</b> và <b>TA / GA</b>: thẻ boss và thẻ lịch hiện thông tin ngay trên ảnh, tên boss đọc trọn, đếm ngược nằm một hàng; trên điện thoại hai mục này cuộn trang như cũ cho dễ đọc, máy tính giữ khung một màn hình. Bảng Điểm dừng ở Kế hoạch Đầu tư nay tự xếp theo mốc UE của từng em, khớp 31/31 em.',
+ 'Giao diện đồng bộ theo kiểu game: nút và bộ lọc nghiêng vỏ, chữ đứng thẳng; thẻ bỏ viền khung, phân tầng bằng bóng đổ; nút bấm màu trơn xanh / vàng / đỏ. Bản 2.0 này cũng kéo vùng bấm trên điện thoại của Banner, Học sinh, PvP, Nhiệm vụ, Kế hoạch Đầu tư và nút đội boss về chuẩn dễ chạm 44px.',
+ 'Cảm ơn Sensei đã dùng, góp ý và ủng hộ Schale Report suốt thời gian qua. Web vẫn đồng hành cùng AI và vẫn rất cần người kiểm duyệt nội dung Raid / Cơ Chế Boss — Sensei nào rành raid, muốn rà soát chung thì nhắn mình nhé.']},
+ {v:'1.8',d:'28/12/2026',t:'Schale Report 1.8',l:[
  'Mới: <b>MomoCall — nghe thoại học sinh kèm phụ đề tiếng Việt</b>. Đã có 21 em với 105 cuộc gọi và 1.047 đoạn thoại dịch đầy đủ; mỗi ngày lúc 02:00 giờ Việt Nam sẽ mở khóa thêm một em mới để Sensei nghe dần. Khi đang nghe thoại, voice của người trực sảnh tự tắt để hai giọng không chồng lên nhau.',
  'Mục <b>Học sinh</b> có thêm nút <b>Tất cả / Roster</b> ngay cạnh nút Lọc: chuyển sang Tất cả để xem cả những em Sensei chưa sở hữu, các em này có dấu \"Chưa có\" cho dễ nhận biết. Trang mặc định mở ở Roster và nhớ lựa chọn của Sensei cho lần sau; xem popup của em chưa có chỉ để tham khảo, không tự thêm em vào roster.',
  '<b>Lịch raid rõ hơn</b>: Final Restriction Release nay hiện mùa hiện tại cùng 2 mùa sắp tới, còn lịch Total Assault / Grand Assault hiện 4 mùa gần nhất. Cả hai lịch đều hiện đủ trên máy tính, tablet và điện thoại, không còn mục nào bị ẩn sau vuốt ngang.',
