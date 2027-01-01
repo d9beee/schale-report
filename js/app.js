@@ -926,11 +926,14 @@ const BOSSES3=[
   k:['Kokona','Hoshino (Swimsuit)','Suzumi (Magical)','Shiroko (Swimsuit)'],
   s:'Healer AoE gợi ý: Atsuko, Shigure (Hot Spring), Hanako, Natsu (Band). Mùa giáp đỏ mang DPS đạn đỏ, mùa giáp xanh mang DPS đạn xanh.'},
  // Final Restriction Release: Chokmah (Game8 JP 670860 Special / 661479 Heavy, read 01/12/2026)
- {n:'Chokmah',a:['special','heavy'],v:1,atk:'M',t:'Ngoài trời',d:5,time:'4:30',
-  ph:'Final Restriction Release (chế độ riêng, không thuộc TA/GA): leo tầng 1 → 124, giáp đổi giữa giáp xanh và giáp vàng theo mùa. Từ tầng 50 (giáp vàng) / 75 (giáp xanh) boss bắn đạn xanh.',
-  sk:[['must','Thanh Reactor & Sát thương theo thời gian (DoT)','Dưới thanh máu là thanh Reactor: <b>chỉ giảm khi trúng DoT</b> (Chill, Burn, Poison, Electrocute…). Giảm Reactor giúp boss <b>tăng sát thương và tỉ lệ chí mạng nhận vào</b>.','Bắt buộc mang người gây DoT: mùa giáp xanh dùng <b>Saori (Swimsuit)</b>, Azusa (Swimsuit), Chise, Saya; mùa giáp vàng dùng Marina (Qipao), Meru, Iori (Swimsuit). <b>Reijo</b> tăng mạnh damage Chill/Poison (dùng trước khi gắn DoT).'],
-      ['must','Vật cản (Cover) chặn đòn','Đòn đánh của Chokmah gây sát thương chí mạng nếu trúng trực tiếp vào học sinh. Vật cản <b>chặn hoàn toàn</b> các đòn này.','Đặt vật cản bằng <b>Hoshino (Armed)</b>, <b>Kirino (Swimsuit)</b>, Mimori (Swimsuit) hoặc Shizuko.'],
-      ['must','Phá máy bắn đá (Ballista) phía sau đội','Giữa trận xuất hiện Ballista ở phía sau đội (bên trái màn hình); <b>chỉ skill EX mới đánh trúng được</b>.','Phá Ballista để <b>trói Chokmah</b>, nhận <b>100% chắc chắn chí mạng</b> cả đội và <b>hồi lượng lớn Cost</b> — dồn hết EX vào lúc này.']],
+ {n:'Chokmah',a:['special','heavy'],v:1,atk:'M',t:'Ngoài trời',d:5,time:'5:00',
+  ph:'Final Restriction Release (chế độ riêng, không thuộc TA/GA): leo tầng 1 → 124 bằng đội 6 Striker + 4 Special, giáp đổi giữa giáp xanh và giáp vàng theo mùa. Tầng 1–74 boss bắn đạn thường, từ tầng 75 bắn đạn xanh ở cả hai mùa.',
+  sk:[['must','Thanh Reactor & Sát thương theo thời gian (DoT)','Từ tầng 75 boss giảm <b>rất mạnh mọi sát thương nhận vào</b> (số phần trăm các nguồn chưa thống nhất) và kháng sát thương chí mạng rất cao đầu trận nên chí mạng gần như vô ích. Dưới thanh máu là thanh Reactor: <b>chỉ giảm khi trúng DoT</b> (Chill, Burn, Poison, Electrocute…), DoT đúng hệ xả nhanh hơn. Mỗi lần Reactor về 0%, boss vào hồi trong 20 giây: kháng sát thương chí mạng giảm dần cộng dồn tối đa 6 lần, nhận thêm <b>Unstable Flame</b> tối đa 3 stack. Từ tầng 75 mỗi nhịp DoT còn gắn thêm sát thương nhận vào, tối đa 5 stack.','Bắt buộc mang người gây DoT: mùa giáp xanh dùng <b>Saori (Swimsuit)</b>, Azusa (Swimsuit), Chise; mùa giáp vàng dùng Marina (Qipao), Meru. <b>Reijo</b> tăng mạnh damage Chill/Poison, dùng trước khi gắn DoT.'],
+      ['must','Vật cản (Cover) chặn đòn','Chuỗi cầu lửa, bánh xe thép và lửa phun phase 2 bị <b>vật cản chặn lại</b>; mưa tên lửa thì không, nó nhắm cả học sinh lẫn vật cản. Học sinh <b>không tự nấp</b> sau vật cản có sẵn trên sân, chỉ vật cản do kỹ năng tạo/cấp mới dùng được.','Mang <b>hai nguồn vật cản</b>: <b>Hoshino (Armed)</b>, <b>Kirino (Swimsuit)</b>, Mimori (Swimsuit) hoặc Shizuko. Từ tầng 75 boss bắn đạn xanh, ưu tiên vật cản/tank giáp vàng hoặc đỏ.'],
+      ['must','Phá máy bắn đá (Ballista) phía sau đội','Tối đa 2 lần/trận, thiết bị điều khiển xuất hiện phía sau đội và <b>chỉ skill EX mới đánh trúng được</b>. Phá xuống dưới 1% HP: boss choáng, nhận thêm sát thương, mỗi Unstable Flame cộng thêm 25% (tối đa 3 stack), Striker được <b>tỉ lệ chí mạng tối đa 22 giây</b> và hồi Cost rất nhanh.','Chu trình tầng cao: <b>xả Reactor 3 lần tích đủ 3 Unstable Flame rồi mới kích Ballista</b>, giữ sẵn EX và buff để dồn vào cửa sổ này. Dùng EX rẻ, ổn định để phá thiết bị.'],
+      ['warn','Mưa tên lửa & cầu lửa','Mưa tên lửa nhắm tối đa 9 mục tiêu kể cả vật cản, nổ vùng tròn quanh từng mục tiêu: đứng chồng nhau là ăn chồng vùng nổ, tầng 100+ trúng hai vùng chồng nhau nhận thêm sát thương rất lớn. Chuỗi <b>20 cầu lửa</b> bắn về học sinh xa nhất, trúng vật cản thì bị chặn, trúng người thì kèm Bỏng kéo dài.','Tản đội hình, đừng tụm một chỗ. Giữ vật cản đứng chắn hướng cầu lửa và mang hồi máu/khiên cho đợt nổ vòng tròn kèm Bỏng.'],
+      ['warn','Bánh xe thép phá Ballista','Từ tầng 25, boss phá mọi vật cản rồi thả bánh xe thép chạy về phía Ballista trong 20 giây; xe tới nơi gây <b>50% HP Ballista</b>. Từ tầng 50 có <b>2 bánh xe</b>, mỗi chiếc gây 100% HP Ballista: một chiếc lọt qua là mất Ballista.','Đặt lại vật cản chắn đường xe ngay khi xe xuất hiện, tầng 50+ cần đủ hai vật cản cho hai chiếc xe.'],
+      ['tip','Phase 2 dưới 35% HP: giữ Reactor thấp','Dưới 35% HP boss phá toàn bộ vật cản, phun lửa hình quạt, Reactor không còn vào hồi mà càng thấp hồi càng nhanh. <b>Giữ Reactor dưới 70% thì boss nhận thêm 100% sát thương.</b> Một Striker rút lui làm Reactor tăng mạnh.','Phase 2 là cuộc đua: duy trì DoT liên tục, đặt lại vật cản, dồn sát thương và không để ai gục.']],
   k:['Saori (Swimsuit)','Reijo','Hoshino (Armed)','Kirino (Swimsuit)'],
   s:'Mùa giáp xanh dùng DPS đạn xanh (Shiroko*Terror); mùa giáp vàng dùng DPS đạn vàng (Neru (School), Mika).'},
  // Final Restriction Release: Tiphareth (Game8 JP 707231 Heavy / 684454 Elastic, read 01/12/2026)
@@ -1081,6 +1084,63 @@ const GUIDE={
    'Saori (Dress)':'DPS AoE đạn tím rất mạnh ở mùa giáp tím.','Erina':'Cấp khiên và buff ATK cho Tiphareth.'}}};
 // guide(b), the long right-hand column of the old boss page, was removed 06/12/2026: its parts now open from the boss page
 // (bxFlow popup = matchup + battle flow from GUIDE.fl, avatar labels = GUIDE.ro, the "must" checklist = the red cards)
+// ===== pkgK: Stats + suggested teams for the bosses that had none (audit 14: Stats 3/18, teams 9/18).
+// Stats cross-checked 01/01/2027 against at least two public databases per boss (HP/ATK by difficulty;
+// FRR = last floor of each block, both armor seasons). Teams: raid usage JP 29/12/2026 where the boss
+// has usage data, otherwise community guides; FRR teams are the 4+2 core of the real 6+4 formation.
+// Students not yet on Global are named in the team label. Unverified points are in _TEAM_NOTES.md.
+const BXK={
+ Drum:{op:['Niko','Ibuki (Swimsuit)','Aris (Armed)','Rio','Iroha (Swimsuit)']},
+ Binah:{stb:[['Normal','300.000','1.500'],['Hard','800.000','1.800'],['Very Hard','1.100.000','3.000'],['Hardcore','2.000.000','4.000'],['Extreme','4.500.000','8.000'],['Insane','7.700.000','20.000'],['Torment','23.000.000','30.000'],['Lunatic','50.000.000','30.000']]},
+ Chesed:{stb:[['Normal','80.000','10'],['Hard','311.000','10'],['Very Hard','504.000','10'],['Hardcore','780.000','10'],['Extreme','3.400.000','10'],['Insane','6.400.000','10'],['Torment','21.000.000','10']],
+  st:'ATK 10 là của chính Chesed: boss gần như không tự đánh, sát thương đến từ lính/drone/Goliath và đòn ATG.'},
+ Hod:{stb:[['Normal','80.000','700'],['Hard','125.000','1.050'],['Very Hard','300.000','1.575'],['Hardcore','480.000','2.363'],['Extreme','1.600.000','3.300'],['Insane','2.800.000','6.435'],['Torment','18.000.000','7.000'],['Lunatic','75.000.000','7.500']]},
+ Hovercraft:{stbh:['Wakamo','Hovercraft'],
+  stbm:[['Normal','30.000','350','100.000','380'],['Hard','100.000','700','300.000','760'],['Very Hard','500.000','1.200','1.000.000','900'],['Hardcore','1.250.000','2.500','2.000.000','1.150'],['Extreme','5.000.000','4.500','8.500.000','2.300'],['Insane','12.500.000','10.000','18.000.000','5.500'],['Torment','20.000.000','14.000','32.000.000','5.900'],['Lunatic','75.000.000','17.000','100.000.000','6.900']],
+  team:['Đội mẫu Torment, ngoài trời, giáp vàng (thường đánh 2 đội)',['Neru (School)','Fubuki','Hifumi','Eimi'],['Fuuka (New Year)','Himari']],
+  op:['Hifumi','Fuuka (New Year)','Himari','Neru (School)']},
+ Kaiten:{stbh:['Kaitengers','KAITEN'],
+  stbm:[['Normal','120.000','—','200.000','600'],['Hard','250.000','—','450.000','1.500'],['Very Hard','500.000','—','1.000.000','2.000'],['Hardcore','1.300.000','—','1.700.000','2.500'],['Extreme','5.000.000','—','7.500.000','3.500'],['Insane','6.000.000','—','10.000.000','8.750'],['Torment','40.000.000','—','30.000.000','16.000'],['Lunatic','230.000.000','—','120.000.000','16.000']],
+  st:'Phase 1 năm Kaitengers chung một thanh HP, ATK mỗi con khác nhau nên không ghi một số.'},
+ Hieronymus:{stb:[['Normal','400.000','500'],['Hard','900.000','900'],['Very Hard','1.350.000','1.400'],['Hardcore','2.500.000','2.300'],['Extreme','6.000.000','4.650'],['Insane','24.000.000','10.000'],['Torment','42.000.000','12.500'],['Lunatic','280.000.000','12.500']],
+  st:'Ống thánh vật có HP riêng: Extreme 35.000, Torment ống xanh 44.000 / ống tím 60.000, Lunatic 52.000–100.000.'},
+ Gregorius:{stb:[['Normal','1.000.000','150'],['Hard','3.000.000','250'],['Very Hard','6.000.000','400'],['Hardcore','10.000.000','550'],['Extreme','40.000.000','950'],['Insane','140.000.000','3.000'],['Torment','220.000.000','5.000'],['Lunatic','1.250.000.000','5.500']]},
+ Geburah:{stb:[['Normal','400.000','1.000'],['Hard','600.000','1.700'],['Very Hard','1.400.000','2.500'],['Hardcore','6.000.000','3.800'],['Extreme','26.000.000','6.000'],['Insane','87.000.000','12.000'],['Torment','134.000.000','18.000'],['Lunatic','175.000.000','23.500']]},
+ Nightmare:{stbh:['Monkey ×2','Core'],
+  stbm:[['Normal','50.000','200','200.000','200'],['Hard','75.000','300','350.000','300'],['Very Hard','200.000','500','800.000','500'],['Hardcore','350.000','800','2.400.000','800'],['Extreme','1.000.000','1.300','4.800.000','1.300'],['Insane','5.000.000','4.500','50.000.000','4.500'],['Torment','15.000.000','6.000','120.000.000','6.000'],['Lunatic','25.000.000','18.000','240.000.000','18.000']],
+  st:'Monkey ra hai đợt nên HP thật phải đánh cao hơn HP hiển thị. ATK chưa đối chiếu được nguồn thứ hai.',
+  team:['Đội mẫu Torment phase 1, giáp đỏ (dự đoán Global 02/2027)',['Hifumi (Racing)','Hina (Dress)','Hoshino (Armed)','Hoshino (Swimsuit)'],['Nagisa (Swimsuit)','Ibuki (Swimsuit)']],
+  op:['Hoshino (Swimsuit)','Ibuki (Swimsuit)','Nagisa (Swimsuit)','Hina (Dress)','Hifumi (Racing)']},
+ Shiro:{team:['Đội mẫu Torment, giáp gốc',['Hare (Camp)','Hoshino (Armed)','Aris (Armed)','Kayoko (New Year)'],['Kisaki','Nagisa (Swimsuit)']],
+  op:['Hare (Camp)','Kayoko (New Year)','Kisaki','Nagisa (Swimsuit)','Aris (Armed)']},
+ Perorodzilla:{team:['Đội mẫu Torment, giáp gốc',['Kanoe','Kei','Makoto (Swimsuit)','Hare (Camp)'],['Kisaki','Nagisa (Swimsuit)']],
+  op:['Hare (Camp)','Kei','Kisaki','Nagisa (Swimsuit)','Makoto (Swimsuit)']},
+ Goz:{stb:[['Normal','300.000','1.200'],['Hard','945.000','1.500'],['Very Hard','2.100.000','2.000'],['Hardcore','3.150.000','2.500'],['Extreme','13.000.000','4.000'],['Insane','30.000.000','10.000'],['Torment','50.000.000','14.000'],['Lunatic','200.000.000','18.200']]},
+ Kurokage:{stb:[['Normal','1.000.000','200'],['Hard','1.500.000','350'],['Very Hard','3.000.000','500'],['Hardcore','4.500.000','750'],['Extreme','18.000.000','1.250'],['Insane','46.000.000','4.500'],['Torment','70.000.000','8.000'],['Lunatic','159.600.000','11.200']],
+  st:'ATK Lunatic chưa đối chiếu được nguồn thứ hai.',
+  team:['Đội mẫu Torment, giáp tím, đô thị',['Hanako (Swimsuit)','Sena (Casual)','Atsuko','Aru (Dress)'],['Ako','Rio']],
+  op:['Sena (Casual)','Aru (Dress)','Ako','Hanako (Swimsuit)','Rio']},
+ Yesod:{stbh:['Thân','Tay ×2'],
+  stbm:[['Normal','60.000','1.250','35.000','1.000'],['Hard','100.000','2.000','55.000','1.500'],['Very Hard','210.000','2.500','140.000','2.000'],['Hardcore','650.000','5.000','350.000','3.500'],['Extreme','3.000.000','9.000','900.000','9.000'],['Insane','7.500.000','16.000','3.600.000','16.000'],['Torment','36.000.000','24.000','9.000.000','24.000'],['Lunatic','60.000.000','37.500','20.000.000','37.500']],
+  team:['Đội mẫu Torment phase 1, giáp tím',['Mika (Swimsuit)','Hanako (Swimsuit)','Seia (Swimsuit)','Kokona'],['Kisaki','Nagisa (Swimsuit)']],
+  op:['Seia (Swimsuit)','Nagisa (Swimsuit)','Kisaki','Mika (Swimsuit)','Hanako (Swimsuit)']},
+ Set:{stbh:['Giáp xanh','Giáp đỏ'],
+  stbm:[['Tầng 24','4.100.000','2.104','8.400.000','2.104'],['Tầng 49','21.996.000','4.459','24.998.400','4.459'],['Tầng 74','58.325.000','16.796','83.486.000','16.796'],['Tầng 99','82.885.000','22.724','128.471.750','22.724'],['Tầng 124','179.760.000','47.840','278.628.000','47.840']],
+  st:'HP/ATK ở tầng cuối mỗi khu, theo giáp của mùa.',
+  team:['Lõi FRR giáp xanh (trận thật 6+4)',['Shiroko*Terror','Kei','Kayoko (New Year)','Kokona'],['Shiroko (Swimsuit)','Nagisa (Swimsuit)']],
+  op:['Shiroko*Terror','Kei','Kayoko (New Year)','Shiroko (Swimsuit)','Nagisa (Swimsuit)']},
+ Chokmah:{stbh:['Giáp xanh','Giáp vàng'],
+  stbm:[['Tầng 24','4.261.334','2.191','4.261.334','2.191'],['Tầng 49','15.190.000','5.428','15.594.550','5.428'],['Tầng 74','65.038.735','10.772','69.347.642','10.772'],['Tầng 99','99.548.693','27.663','108.284.512','27.663'],['Tầng 124','216.140.000','58.240','235.395.292','58.240']],
+  st:'HP/ATK ở tầng cuối mỗi khu, theo giáp của mùa. DEF 650, kháng chí mạng rất cao đầu trận.',
+  team:['Lõi FRR giáp xanh (trận thật 6+4)',['Hoshino (Armed)','Saori (Swimsuit)','Aris (Armed)','Reijo'],['Kirino (Swimsuit)','Nagisa (Swimsuit)']],
+  op:['Reijo','Saori (Swimsuit)','Kirino (Swimsuit)','Nagisa (Swimsuit)','Aris (Armed)']},
+ Tiphareth:{stbh:['Giáp tím','Giáp vàng'],
+  stbm:[['Tầng 24','2.963.475','318','2.963.475','318'],['Tầng 49','31.038.268','499','31.863.886','499'],['Tầng 74','111.611.926','3.147','119.011.797','3.147'],['Tầng 99','176.104.183','7.359','186.717.047','7.359'],['Tầng 124','454.086.685','13.498','435.016.417','13.498']],
+  st:'HP/ATK ở tầng cuối mỗi khu, theo giáp của mùa.',
+  team:['Lõi FRR giáp tím (trận thật 6+4)',['Aoba','Yuuka (Track)','Nozomi','Hikari'],['Kisaki','Nagisa (Swimsuit)']],
+  op:['Yuuka (Track)','Hikari','Kisaki','Nagisa (Swimsuit)','Nozomi']}
+};
+BOSSES3.forEach(b=>{const x=BXK[b.n.split(' ')[0]];if(x)Object.assign(b,x);});
 // ===== substitute suggestions (owner 05/12/2026): each key / sample-team / opening-card student the visitor doesn't own gets ONE
 // owned student who does the same job. Order: the EX function tags (STAG: the card you play) > the other tags > same Striker /
 // Special > higher tier. A DPS needs a DPS of the same ammo. Nobody with that job: "nên mượn". Inferred, so the line says so.
@@ -1138,7 +1198,7 @@ const BXI={Binah:['BINAH_EXSKILL02','BINAH_EXSKILL03','BINAH_EXSKILL01','BINAH_P
  Yesod:['EN0013_Passive01','EN0013_EXSKILL01','EN0013_Passive02','EN0013_Insane_Passive01','EN0013_BlueCore_Passive01','EN0013_SupportDrone'],
  Drum:['EN0022_P1_PASSIVESKILL01','EN0022_1P_EXSKILL03','EN0022_P1_CONTROLLER_PASSIVESKILL01','EN0022_1P_EXSKILL01','EN0022_P2_STEELDRUM_PASSIVESKILL01','EN0022_2P_EXSKILL04','EN0022_P2_CRANE_PASSIVESKILL01','EN0022_COMMON_PASSIVESKILL01'],
  Set:['EN0008_Passive02','EN0008_Passive01','EN0008_EXSKILL02','EN0008_Passive03','EN0008_EXSKILL05','EN0008_EXSKILL04',''],
- Chokmah:['EN0009_PassiveSKILL01','EN0009_PassiveSKILL03','EN0009_Objext_A_PublicSKILL01'],
+ Chokmah:['EN0009_PassiveSKILL01','EN0009_PassiveSKILL03','EN0009_Objext_A_PublicSKILL01','EN0009_EXSKILL01','EN0009_EXSKILL02','EN0009_PassiveSKILL02'],
  Tiphareth:['','EN0011_PassiveSKILL01_SubCore','EN0011_PassiveSKILL02_SubCore','EN0011_PassiveSKILL03_SubCore','EN0011_EXSKILL01']};
 // BXL = boss profile under the mechanic grid (owner 06/12: fill the empty space with lore): [faction, origin, power, Fandom page].
 // Written from the in-game intro / SPTF analysis quoted on bluearchive.fandom.com (06/12/2026); keep it to facts the wiki states.
@@ -1241,7 +1301,9 @@ const bxMiss=b=>[...new Set([...b.k,...(b.team?[...b.team[1],...b.team[2]]:[]),.
 const bxStb=rows=>`<table class="mtx"><thead><tr><th>Độ khó</th><th>HP</th><th>ATK</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
 // two-phase stats compressed into the same 3-column frame as one-phase: HP/ATK cells stack P1 over P2
 const bxStbM=(rows,hd)=>{const nm=s=>String(s||'').replace(/^Phase \d+\s*·?\s*/,'');
- return `<p class="bxstcap">P1 ${nm((hd||[])[0]||'Shiro')} · P2 ${nm((hd||[])[1]||'Kuro')}</p><table class="mtx bxstm"><thead><tr><th>Độ khó</th><th>HP</th><th>ATK</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td><span class="bxphp"><i>P1</i>${r[1]}</span><span class="bxphp"><i>P2</i>${r[3]}</span></td><td><span class="bxphp"><i>P1</i>${r[2]}</span><span class="bxphp"><i>P2</i>${r[4]}</span></td></tr>`).join('')}</tbody></table>`;};
+ const h=[nm((hd||[])[0]||'Shiro'),nm((hd||[])[1]||'Kuro')],ph=!hd||/^Phase/.test(hd[0]||'');
+ const lab=ph?['P1','P2']:h.map(x=>x.replace(/^Giáp /,''));
+ return `<p class="bxstcap">${ph?(h[0]&&h[1]?`P1 ${h[0]} · P2 ${h[1]}`:'P1 · P2'):`${h[0]} · ${h[1]}`}</p><table class="mtx bxstm"><thead><tr><th>Độ khó</th><th>HP</th><th>ATK</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td><span class="bxphp"><i>${lab[0]}</i>${r[1]}</span><span class="bxphp"><i>${lab[1]}</i>${r[3]}</span></td><td><span class="bxphp"><i>${lab[0]}</i>${r[2]}</span><span class="bxphp"><i>${lab[1]}</i>${r[4]}</span></td></tr>`).join('')}</tbody></table>`;};
 function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.ro[n]):'';
  const inTeam=b.team?[...b.team[1],...b.team[2]]:[],keys=b.k.filter(n=>!inTeam.includes(n)),miss=bxMiss(b);
  // one grid for every mechanic (owner 06/12: no Bắt buộc / Cẩn thận / Mẹo sections); the kind = small dot bottom-right, legend on top
@@ -1285,7 +1347,7 @@ function bxSkill(k,i,from){const b=BOSSES3.find(x=>keyOf(x)===k),s=b&&b.sk[i];if
  apOpen(`<div class="bxpop ${c}" style="--k:${BXC[c]}">
   <div class="bxph2"><span class="bxpic"><img class="bxpi" src="${bxIc(k,i)}" alt="" onerror="bxIcErr(this,'${k}')"></span>
    <div class="bxptt"><h4 id="apT"><b>${nm2[0]}</b> - ${bxKind(k,i)}</h4><small>${b.n}${nm2.length>1?' · '+nm2.slice(1).join(' · '):''} · <b class="bxlab ${c}">${MX[c]}</b></small></div></div>
-  <div class="bxpm"${ZM?' data-zm="1"':''}>${m?bxMed(Array.isArray(m)?m[0]:m,ZM):`${bossImg(k,'Portrait','bxpmp')}<span class="bxpmn">Chưa có video minh họa</span>`}</div>${Array.isArray(m)&&m.length>1?`<div class="bxthumbs">${m.map((p,j)=>`<button type="button" data-bxm="${p}" class="${j===0?'on':''}" aria-label="Ảnh minh họa ${j+1}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+  <div class="bxpm"${ZM?' data-zm="1"':''}>${m?bxMed(Array.isArray(m)?m[0]:m,ZM):`${bossImg(k,'Portrait','bxpmp')}<span class="bxpmn">Chưa có ảnh minh họa cơ chế</span>`}</div>${Array.isArray(m)&&m.length>1?`<div class="bxthumbs">${m.map((p,j)=>`<button type="button" data-bxm="${p}" class="${j===0?'on':''}" aria-label="Ảnh minh họa ${j+1}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
   <div class="bxpt">${lite?`<div class="filters bxseg" role="group" aria-label="Mức chi tiết"><button type="button" data-bxv="full" class="${vm==='full'?'on':''}"><span class="tlab">Chi tiết</span></button><button type="button" data-bxv="lite" class="${vm==='lite'?'on':''}"><span class="tlab">Đơn giản</span></button></div>`:''}<div class="bxpd"${lite?` data-v="full"${vm!=='full'?' hidden':''}`:''}>${e}</div>${lite?`<div class="bxpd" data-v="lite"${vm!=='lite'?' hidden':''}>${e2}</div>`:''}
    ${f?`<div class="bxpf"${lite&&f2?` data-v="full"${vm!=='full'?' hidden':''}`:''}><b>Cách xử lý</b><div class="nostu">${f}</div>${noteKeys(f)}</div>`:''}${lite&&f2?`<div class="bxpf" data-v="lite"${vm!=='lite'?' hidden':''}><b>Cách xử lý</b><div class="nostu">${f2}</div>${noteKeys(f2)}</div>`:''}
    ${o.length>1?`<div class="filters bxpn" data-bk="${k}" data-i="${i}"><button type="button" data-bxs="-1" aria-label="Thẻ trước">‹</button><span>${j+1} / ${o.length}</span><button type="button" data-bxs="1" aria-label="Thẻ sau">›</button></div>`:''}</div></div>`,from);
@@ -3496,8 +3558,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
    if(Object.keys(d).length)R[n]=d;if(r.u!==u0||n in UEX)U[n]=r.u;});
   const G={};RALL.forEach(([n])=>{const r=M[n];if(r&&Array.isArray(r.g)&&r.g.some(Boolean))G[n]=r.g;});
   let gok=1;try{localStorage.setItem('ba_gear',JSON.stringify(G));}catch(e){gok=0;}
-  if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)||!gok){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return;}
-  dirty.clear();location.reload();};
+  if(!LS.set('ba_roster',R)||!LS.set('ba_ue',U)||!gok){alert('Trình duyệt đang chặn lưu dữ liệu, nên roster không được lưu.');return false;}
+  dirty.clear();location.reload();return true;};
  save.addEventListener('click',()=>{
   // pkgJ: saving with nobody owned wipes the saved roster — ask once at the destructive step
   if(!RALL.some(([n])=>D[n].o)&&RALL.some(([n])=>rget(n).o)
@@ -3526,7 +3588,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')skHideTip();});
     g:x.g?x.g.map(v=>cl(v,0,10)):[0,0,0]};fix(M[n],'u');});
   return {M,hit,unknown,bad};};
  window.__rosterApply=j=>{const r=parseRoster(j&&j.students);
-  if(!r||!r.hit||r.bad.length)return false;commit(r.M);return true;};
+  if(!r||!r.hit||r.bad.length)return false;return commit(r.M);};
  // file = the whole roster in plain JSON, readable and editable by hand
  document.getElementById('rexp').addEventListener('click',()=>{
   const out={app:'schale-report',v:1,date:new Date().toISOString().slice(0,10),students:D};
@@ -4967,6 +5029,11 @@ document.getElementById('m2').textContent=[...SSP,...SS].filter(x=>!x[1]).length
 {const all=[SSP,SS,S,A,BC].flat(),z0=all.filter(x=>!x[1]).length,m4=document.getElementById('m4');
  if(all.length)m4.textContent=`${z0} em chưa mở UE (${Math.round(z0/all.length*100)}% roster)`;
  else m4.parentElement.textContent='Roster đang trống nên biểu đồ chưa có số liệu UE.';} /* allstu1b: no NaN% on an empty roster */
+/* pkgK: the stop lanes follow UEP, the page's own UE target table — a name
+   whose UEP target changes moves to the matching lane instead of drifting. */
+document.querySelectorAll('.lane[data-t] .nm').forEach(el=>{const n=el.textContent.trim(),t=UEP[n]?UEP[n][0]:0;
+ const lane=document.querySelector(`.lane[data-t="${t}"] .names`);
+ if(lane&&el.parentElement!==lane)lane.append(el);});
 document.querySelectorAll('.lane[data-t] .nm').forEach(el=>{const n=el.textContent.trim(),t=+el.closest('.lane').dataset.t;
  if(OWN[n]>=t)el.textContent=n+' ✓';});
 document.querySelectorAll('.lane .nm').forEach(el=>{const n=el.textContent.replace(' ✓','').trim();el.insertAdjacentHTML('afterbegin',avImg(n,'av-s'));});
@@ -5309,9 +5376,13 @@ addEventListener('storage',e=>{if(e.key!=='ba_settings')return;
   return null;
  }
  function pull(cloud){
+  /* pkgK (Checker J): apply first and check the result — a malformed cloud
+     snapshot must not record ba_sync as if the pull had succeeded. */
+  if(!window.__rosterApply||!window.__rosterApply(cloud.data)){
+   setSync('Roster trên tài khoản không đọc được nên chưa lấy về. Roster trên máy vẫn nguyên.');
+   render(curUser);return;}
   LS.set('ba_sync',{ver:cloud.version,hash:hash(canon(cloud.data)),at:cloud.updatedAt});
   conflict=null;setSync('Đã lấy roster từ tài khoản, đang tải lại…');
-  if(window.__rosterApply)window.__rosterApply(cloud.data);
  }
  function askConflict(cloud){
   conflict=cloud;render(curUser);

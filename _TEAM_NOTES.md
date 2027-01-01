@@ -1,3 +1,52 @@
+## 01/01/2027 · pkgK (Muse): Stats + đội gợi ý đủ 18 boss, Chokmah viết lại, Điểm dừng khóa UEP, vá pull() Discord
+
+- Nền pkgJ `85b94e1` live, cache `d=20270101-pkgK7` (ui.css + app.js, đuôi
+  `v=` nối `-pkgK-pkgK2-pkgK3-pkgK4-pkgK5-pkgK6-pkgK7`; pkgK…pkgK6 là bản trước khi Sensei thêm mục dưới). Sensei bảo push pkgJ xong đến gói tiếp theo. Bốn file
+  chỉ đọc không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Stats đủ 18/18 boss** (trước 3/18): bổ sung bảng HP/ATK theo độ khó cho
+  15 boss thiếu, đối chiếu ít nhất hai nguồn công khai mỗi boss
+  (bluearchive.wiki + Fandom, thêm Wikiru/GachaCalculator/NamuWiki);
+  SchaleDB/Game8 JP không lộ bảng HP/ATK qua bản text nên chưa đối chiếu
+  được từ hai nguồn đó. Boss hai phase/bộ phận dùng bảng hai cột
+  (Hovercraft, Kaiten, Nightmare Train, Yesod), FRR Set/Chokmah/Tiphareth
+  ghi HP/ATK tầng cuối mỗi khu theo hai giáp mùa. Chú thích tại chỗ:
+  Chesed ATK 10 là của chính boss, Kaitengers chung thanh HP, Monkey ra
+  hai đợt, ATK Nightmare Train + ATK Lunatic Kurokage chưa có nguồn thứ hai.
+- **Đội gợi ý đủ 18/18** (trước 9/18): thêm đội mẫu 4+2 + thẻ mở đầu cho
+  Hovercraft, Nightmare Train, Shiro & Kuro, Perorodzilla, Kurokage,
+  Yesod, Set, Chokmah, Tiphareth. Ba boss có usage raid JP 29/12/2026
+  (Nightmare/Shiro/Perorodzilla) xếp theo usage; sáu boss còn lại theo
+  guide cộng đồng, chưa đối chiếu Game8 JP. FRR ghi rõ là lõi 4+2 của đội
+  thật 6+4; Nightmare Train + Hifumi (Racing) chưa ra Global, nhãn đội
+  ghi dự đoán. Thứ tự mở đầu suy từ vai trò/timeline, chưa chạy thử.
+- **Chokmah viết lại:** 3 thẻ đều Bắt buộc thành 6 thẻ (3 Bắt buộc,
+  2 Cẩn thận, 1 Mẹo); sửa thời gian trận 4:30 → 5:00, đạn boss từ tầng 75
+  là đạn xanh ở cả hai mùa giáp, Ballista là tỉ lệ chí mạng tối đa 22 giây
+  + hồi Cost (không phải +100% sát thương chí mạng), vật cản không chặn
+  mưa tên lửa và học sinh không tự nấp sau vật cản có sẵn. Điểm chưa
+  thống nhất nguồn: giảm sát thương tầng 75+ (50% hay 80%) không ghi số
+  chốt trên trang.
+- **Media cơ chế vẫn 3/18, ghi rõ chưa xong:** research 01/01/2027 không
+  tìm được nguồn ảnh cơ chế cho phép dùng lại chỉ bằng credit (guide cộng
+  đồng/Game8/Kamigame/Fandom đều không cấp phép; icon kỹ năng + chân dung
+  không phải ảnh cơ chế). Nhãn popup đổi thành "Chưa có ảnh minh họa cơ
+  chế" cho đúng. Hướng tiếp: xin phép tác giả guide cộng đồng hoặc tự
+  chụp trong game, Sensei chốt.
+- **Bảng Điểm dừng Đầu tư khóa theo UEP:** đo lại trên nền pkgJ đã khớp
+  31/31 em, 0 lệch (gói trước đã sửa 19/32 lệch của rà soát 09); nay tên
+  tự chuyển hàng theo mốc UEP nên UEP đổi là bảng đổi theo, không trôi lệch.
+- **Vá pull() đồng bộ Discord** (ghi nhận Checker J): áp roster trước và
+  kiểm giá trị trả về, snapshot cloud hỏng thì không ghi `ba_sync`, báo rõ
+  roster trên máy vẫn nguyên thay vì từ chối lặng.
+- **Điện thoại TA/GA + Banner trả về cuộn trang như cũ (Sensei chốt
+  01/01/2027 sau ảnh iPhone, gộp pkgK2/pkgK3):** mobile bỏ frame cố định một màn
+  và cuộn trong của pkgH/pkgI, cuộn cả trang như trước; desktop giữ nguyên
+  frame cố định + cuộn trong. Chỉ gỡ khóa chiều cao/cuộn ở ≤900px, thẻ
+  boss/lịch ảnh phủ kín và nội dung Banner giữ nguyên. Sensei bổ sung
+  12:04: dải nhân vật điện thoại hai mục cũng về cũ y chang PvP
+  (.cast.talk cao min(56vh,520px)), không giữ dải thu nhỏ 210/120px
+  của pkgH/pkgI.
+
 ## 01/01/2027 · pkgJ (Muse): WHY đợt 2 (48 em cuối) + Roster nhập file/gear/ô số
 
 - Nền pkgI `eb80314` live, cache `d=20270101-pkgJ` (ui.css + app.js, đuôi
