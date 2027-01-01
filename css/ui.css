@@ -2544,8 +2544,9 @@ html[data-theme=dark] .apb>.grab i{background:rgba(231,233,251,.5);box-shadow:no
 /* ===== bnv1: banner compactor — student rows in 2 columns on PC; on phones the window chips
    become one scrollable row and each review starts clamped to 2 lines with a Xem thêm button ===== */
 @media (min-width:1100px){
- #bcard{column-count:2;column-gap:22px}
- #bcard .bh,#bcard .bt{column-span:all}
+ /* pkgI: the 2 columns live on the inner scroll region, the date/countdown
+    rows above it stay fixed in the outer frame */
+ #bcard .bncols{column-count:2;column-gap:22px}
  #bcard .bs{border-bottom:0;padding:7px 0;min-width:0;break-inside:avoid}
 }
 .bmore{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:2px;padding:2px 0;background:none;border:0;color:var(--sky-ink);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
@@ -5297,4 +5298,46 @@ html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba
  #s-raid .bhdiscs.sm .lpill{width:22px;height:30px;margin:0}
  #s-raid .bhdiscs.sm .lpill :is(.tag,.ar)::before{width:20px!important;height:20px!important}
  #s-raid .bhdiscs.sm .bhtr{width:20px;height:20px;border-radius:6px}
+}
+
+/* ===== pkgI: Banner Global inner scroll (Sensei chốt mockup 01/01/2027).
+   Outer frame is exactly one screen and never scrolls: title, gacha/pyro
+   buttons, week tabs, date + countdown rows and the pyroxene pick line stay
+   fixed; only the student reviews (.bnscroll) scroll inside, with a visible
+   scrollbar. Same mechanism as TA/GA .bhscroll (pkgH2). Desktop keeps the
+   Sora cast column; phones keep the 170px cast strip and reserve the dock. */
+#s-banner.screen.on{height:calc(100vh - var(--tb));height:calc(100dvh - var(--tb));overflow:hidden}
+#s-banner .pane{min-height:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:18px}
+#s-banner #banners{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:0}
+#s-banner .live-top,#s-banner #bw,#s-banner .bpick{flex:none}
+#s-banner #bcard{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#s-banner #bcard .bh,#s-banner #bcard .bt{flex:none}
+#s-banner .bnscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:6px;scrollbar-width:thin;
+ scrollbar-color:rgba(11,107,203,.75) rgba(21,48,77,.10)}
+#s-banner .bnscroll::-webkit-scrollbar{width:10px;display:block}
+#s-banner .bnscroll::-webkit-scrollbar-track{background:rgba(21,48,77,.10);border-radius:99px}
+#s-banner .bnscroll::-webkit-scrollbar-thumb{background:rgba(11,107,203,.75);border-radius:99px;border:2px solid rgba(255,255,255,.35)}
+html[data-theme=dark] #s-banner .bnscroll{scrollbar-color:rgba(182,168,255,.55) transparent}
+html[data-theme=dark] #s-banner .bnscroll::-webkit-scrollbar-thumb{background:rgba(182,168,255,.45)}
+/* countdown on one line like the mockup meta row, so the fixed frame
+   leaves the reviews the most room */
+#s-banner #bcard .bt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+#s-banner #bcard .bcd{display:inline;font-size:var(--fs-lg)}
+@media (max-width:900px){
+ #s-banner.screen.on{grid-template-rows:auto minmax(0,1fr)}
+ /* phone: Sora strip shorter and every fixed row compact, so the review
+    scroll region keeps a usable height above the dock */
+ #s-banner .cast{height:120px;min-height:0;align-self:start}
+ #s-banner .pane{padding:10px 12px calc(82px + env(safe-area-inset-bottom))}
+ #s-banner #banners{padding:14px 14px 12px}
+ #s-banner #bupd{font-size:var(--fs-xs)}
+ #s-banner #bw{margin-bottom:var(--s2)}
+ #s-banner #bw>button{height:44px;min-height:44px!important}
+ #s-banner #bcard{padding:12px 14px}
+ #s-banner #bcard .bh{gap:6px;margin-bottom:6px}
+ #s-banner #bcard .bt{padding:6px 10px;font-size:var(--fs-xs)}
+ #s-banner #bcard .bcd{font-size:var(--fs-md)}
+ #s-banner .bpick{margin-top:8px;padding:8px 10px;font-size:var(--fs-xs)}
+ #s-banner .bnscroll{padding-right:2px}
 }

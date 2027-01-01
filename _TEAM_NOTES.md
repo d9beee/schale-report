@@ -1,3 +1,32 @@
+## 01/01/2027 · pkgI (Muse): Banner Global cuộn trong + WHY đợt 1 (48/96 em)
+
+- Nền pkgH4 `3b0df9a` live, cache `d=20270101-pkgI` (ui.css + app.js, đuôi
+  `v=` nối `-pkgI`). Sensei chốt làm chung một lượt Banner + WHY, một zip một
+  Checker. Bốn file chỉ đọc không sửa, không vào zip. Chưa push, chờ Checker
+  độc lập mới.
+- **Banner Global frame ngoài một màn, cuộn bên trong** (mockup Sensei chốt
+  rạng 01/01/2027, cùng cơ chế TA/GA `.bhscroll` pkgH2): tiêu đề đổi tiếng
+  Việt "Banner Global sắp tới", nút thử mở phong bì/pyroxene, tab ngày, hàng
+  ngày + đếm ngược (một hàng như mockup) và dòng "Đáng dành pyroxene nhất"
+  cố định; chỉ vùng đánh giá học sinh `.bnscroll` cuộn, thanh cuộn hiện rõ.
+  Cột 2 học sinh PC chuyển vào lớp trong `.bncols` (columns nằm ngay trong
+  vùng cuộn cao cố định sẽ tràn cột ngang bị cắt). Điện thoại: dải Sora
+  120px, hàng cố định thu gọn, chừa dock; vùng cuộn đo 176px (412) /
+  193px (430). Desktop Sora cột trái giữ nguyên.
+- **WHY "Vì sao mạnh" đợt 1: 48/96 em** đầu theo thứ tự trang (Hasumi
+  (Track) → Wakamo (Swimsuit)), còn 48 em đợt 2 (Akane (Bunny) → Izumi
+  (New Year)). Viết rõ kit cấp tối đa → đất dụng kèm % usage raid JP
+  29/12/2026 → verdict trung thực → mốc UE; số kit từ `data/skills.js`
+  24/12/2026, usage từ `data/usage.js`, không tên nguồn trên mặt trang
+  (web clean). Ngách cao nêu rõ: Wakamo (Swimsuit) Hod 64,09%, Izuna Drum
+  Crab 62,68%, Suzumi Hod 37,4%, Mimori Geburah 22,81–28,72%, Mari Drum
+  Crab 19%. Fill-only, không đè WHY cũ.
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932 sáng
+  tối: khung cố định 0px khi cuộn trong, bấm tab ngày thật, tràn ngang 0,
+  popup Mari/Izuna/Wakamo (Swimsuit) tab Meta & Raid hiện WHY đúng %,
+  regression TA/GA, 0 console/network lỗi. Chưa iPhone Safari thật, chưa
+  trọn `npm run check` (cây thiếu node_modules).
+
 ## 01/01/2027 · pkgH4 (Muse): tên boss lịch trắng viền đen theo Sensei thử
 
 - Nền pkgG8 `502f23b` + pkgH2 chưa push (Checker vòng 2 ĐẠT), cache
