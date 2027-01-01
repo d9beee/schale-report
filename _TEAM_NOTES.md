@@ -1,3 +1,47 @@
+## 01/01/2027 · kuro1/kuro2/kuro3 (Muse): Shiro & Kuro làm lại đội đủ 3 giáp
+
+- Nền icon4 (code chưa push, 17 icon PNG Sensei đã push nốt `2386f21`; cây
+  icon1-work), cache `d=20270101-kuro3` (ui.css + app.js, đuôi `v=` nối
+  `-kuro1-kuro2-kuro3`; kuro2 sửa hàng nút, kuro3 nén cột trái dưới).
+  Zip cộng dồn icon4 + kuro3: 4 file chép đè, không đóng lại
+  17 PNG. Bốn file chỉ đọc không sửa, không vào zip. Chưa push, chờ
+  Checker độc lập mới.
+- **Đội theo giáp thay đội mẫu 1 giáp:** tái dùng `teams[]` + popup
+  `bxTeams` của Drum Crab, nút/popup riêng Shiro ghi **Đội theo giáp**
+  (field `teamsLab`, boss khác giữ Đội độ khó). 11 mục Giáp đỏ → Giáp
+  xanh → Giáp tím: mỗi giáp có đội thật đã clear Insane của Sensei
+  (Giáp đỏ không mượn, Giáp xanh mượn Aris (Armed), Giáp tím mượn
+  Mika (Swimsuit), EX mở đầu đúng badge 1–5), đội phổ thông/meta và
+  Torment; meta Giáp xanh 2 lượt tách lượt 1 Aris mượn / lượt 2 Aris nhà.
+  Giáp đỏ + Giáp xanh tới Torment, Giáp tím chỉ Insane.
+- **Nguyên tắc xếp đội (Sensei 01/01/2027):** chỉ dealer/DPS core phải
+  đúng đạn khắc giáp; support/heal lệch màu đạn vẫn giữ nếu buff mạnh —
+  ghi rõ ở đội Giáp đỏ đã clear và popup Diễn biến (boss GA xoay giáp
+  không còn nói chỉ mang một hệ đạn).
+- Cột trái giữ đội Torment 1 lượt Giáp xanh, nhãn bỏ "giáp gốc", thẻ mở
+  đầu sửa theo timetable rút gọn Aris → Hoshino (Armed) → Kayoko
+  (New Year) → Hare (Camp) → Nagisa (Swimsuit) (chuỗi đầy đủ ghi trong
+  mục đội); cảnh báo meta điểm cao nhất dùng 2 lượt. Học sinh quan trọng
+  khác còn Kei + Yuuka (Track), lõi từng giáp ghi trong ghi chú từng đội.
+- Nguồn research 01/01/2027 (không ghi tên nguồn trên mặt trang, web
+  clean): YuzuTrends JP E37 usage, Kamigame, Game8 JP, AppMedia, Wikiru
+  mùa 37 — chi tiết `shiro-kuro-3-giap-research.md`. Chưa kiểm chứng ghi
+  rõ trên trang: EX đội Insane phổ thông Giáp đỏ, thứ tự EX meta Insane
+  Giáp xanh; biến thể khác nhau ghi riêng, không trộn.
+- **kuro2 sửa hàng nút đáy cột trái:** họ 3 nút Drum/Shiro mỗi nút ~92px
+  desktop, icon ngang + padding ép nhãn quấn từng từ (Đội theo / giáp).
+  Icon xếp trên, nhãn một hàng nowrap căn giữa, selector `#teams.bx`
+  thắng rule desktop phía sau; boss 2 nút không đổi.
+- **kuro3 nén cột trái Shiro desktop:** Checker kuro2 bắt docH 912/900
+  (17 boss còn lại 900) — dòng `.bxs` GA 3 giáp 4 dòng đẩy tràn 12px.
+  Rút dòng còn 2 dòng (vật cản đã có thẻ cơ chế riêng), quét 18 boss
+  desktop docH đều 900 sáng tối.
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932
+  sáng tối, bấm thật Đội theo giáp/Diễn biến, regression Drum giữ
+  Đội độ khó: 69 PASS, tràn ngang 0, nút đều cao 44px nhãn một hàng,
+  0 console/page error. Chưa iPhone
+  Safari thật, chưa trọn `npm run check` (cây thiếu node_modules).
+
 ## 01/01/2027 · icon1 (Muse): thêm icon game vào chỗ thiếu trước, bổ sung dần sau
 
 - Nền pkgL5 `e7044ca` live, cache `d=20270101-icon4` (ui.css + app.js, đuôi

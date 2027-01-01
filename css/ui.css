@@ -3729,8 +3729,14 @@ html[data-theme=dark] :is(.settabs,.inv-tabs,.inv-chips,.uepick,.sk-seg,#apop .b
 .apop .bxteams{margin-top:var(--s2);display:grid;gap:var(--s3)}
 .apop .bxteams h5{margin:0 0 6px;font-size:var(--fs-sm);color:var(--ink)}
 .apop .bxteams p{margin:6px 0 0;font-size:var(--fs-sm);line-height:1.55;color:var(--muted)}
-.bpage[data-key="Drum"] .bxbtn{flex-wrap:nowrap}
-.bpage[data-key="Drum"] .bxbtn button{flex:1 1 0;min-width:0;padding-inline:6px;font-size:var(--fs-xs);white-space:nowrap}
+/* kuro2: 3-button family (Drum/Shiro) — icon over a one-line label, so the
+   ~92px desktop button no longer wraps the label word by word; the ID
+   selector beats the later desktop .bxbtn padding/white-space rule */
+#teams.bx .bpage[data-key="Drum"] .bxbtn,#teams.bx .bpage[data-key="Shiro"] .bxbtn{flex-wrap:nowrap}
+#teams.bx .bpage[data-key="Drum"] .bxbtn button,#teams.bx .bpage[data-key="Shiro"] .bxbtn button{
+ flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ padding:6px 4px;font-size:var(--fs-xs);white-space:nowrap;line-height:1.15}
+#teams.bx .bpage[data-key="Drum"] .bxbtn button img.ic1,#teams.bx .bpage[data-key="Shiro"] .bxbtn button img.ic1{margin:0}
 
 /* ===== maint2: stale-data chip (DESIGN §15), reuses the .st.off palette ===== */
 .stale-chip{margin-left:6px;white-space:nowrap}
