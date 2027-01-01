@@ -1720,23 +1720,53 @@ setInterval(()=>{if(apop.hidden||document.hidden)return;const now=Date.now();
 // one listener for every pill on the page, capture phase: a pill inside a link row opens the popup, the link doesn't fire
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.lpill');if(!p)return;e.preventDefault();e.stopPropagation();
  if(p.dataset.pa)armorPop(p.dataset.pa,p.dataset.bk,p);else ammoPop(p.dataset.pt,p.dataset.bk,p);},true);
-document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('span.lpill');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.click();}});
+document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('span.lpill,span.bhtip');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.click();}});
 // pkgH (Sensei chốt 01/01/2027): icon-only row on the boss art — shield discs = season armor, sword discs =
 // counter ammo of the same colour, square tile = terrain. No pill frame, no armor/ammo words, no "khắc hệ" line.
 // Discs stay .lpill so the matchup popup listener above keeps working. Terrain is the season note's first
 // segment (this season's terrain, not every terrain the boss ever uses), else the boss page terrain.
 const bhTer={'Đô thị':'city','Ngoài trời':'desert','Trong nhà':'indoor'};
-const bhTerrain=b=>{const B=BOSSES3.find(x=>keyOf(x)===b.k),seg=((b.x||'').split(' · ')[0]||'').trim();
+/* taga1: terrain tile carries the same data-tip bubble as the armor/ammo discs
+   (hover, keyboard focus, tap pins it — see the tip1 block), not a native title */
+const bhTerrain=(b,sm)=>{const B=BOSSES3.find(x=>keyOf(x)===b.k),seg=((b.x||'').split(' · ')[0]||'').trim();
  const t=seg.split(' → ').every(s=>bhTer[s.trim()])?seg:(B?B.t.split(' · ')[0]:'');
+ const tg=sm?'span':'button',ex=sm?' sm" role="button" tabindex="0':'" type="button';
  return t.split(' → ').map(s=>s.trim()).filter(s=>bhTer[s])
-  .map(s=>`<img class="bhtr" src="Icons/badge/rp-tr-${bhTer[s]}.png" alt="${s}" title="${s}" loading="lazy">`)
+  .map(s=>`<${tg} class="bhtip${ex}" data-tip="${s}" aria-label="Địa hình: ${s}"><img class="bhtr" src="Icons/badge/rp-tr-${bhTer[s]}.png" alt="" loading="lazy"></${tg}>`)
   .join('<span class="bharr" aria-hidden="true">→</span>');};
 function bhDiscs(b,sm){const tg=sm?'span':'button',ex=sm?' sm" role="button" tabindex="0':'" type="button';
  const disc=(a,cls,lab)=>`<${tg} class="lpill${ex}" data-pa="${a}" data-bk="${b.k}" data-tip="${lab}" aria-label="${lab}: nên mang đạn gì"><span class="${cls}"></span></${tg}>`;
  return b.a.map(a=>disc(a,'ar '+AR[a][0],AR[a][1])).join('')
   +'<span class="bhsep" aria-hidden="true"></span>'
   +b.a.map(a=>disc(a,'tag '+AR[a][2],AR[a][3].replace(/^./,c=>c.toUpperCase())+' khắc '+AR[a][1].toLowerCase())).join('')
-  +'<span class="bhsep" aria-hidden="true"></span>'+bhTerrain(b);}
+  +'<span class="bhsep" aria-hidden="true"></span>'+bhTerrain(b,sm);}
+/* taga1: compact date + countdown pill in the hero's bottom-right corner
+   (Sensei mockup v3 01/01/2027) — replaces the full-width .when row under the
+   hero on TA/GA cards only; FRR/JFD keep whenHTML. The .cd span keeps the
+   one-second tick in renderLive's interval. */
+const bhWhen=(b,now)=>{const st=stOf(b,now),T=st[0]==='soon'?b.S:b.E;
+ const hm=d=>d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hour12:false});
+ const dm=d=>dshort(d).replace('-','/');
+ return `<div class="bhwhen"><span class="bhwd">${dm(b.S)} ${hm(b.S)} → ${dm(b.E)} ${hm(b.E)}</span>`
+  +(st[0]==='off'?'<span class="bhwc">Đã kết thúc</span>'
+   :`<span class="bhwc">${st[0]==='soon'?'Mở sau':'Còn lại'} <b class="cd" data-t="${T.getTime()}">${left(T-now)}</b></span>`)+'</div>';};
+/* taga1: GA season with several armors + a per-armor team list (teams[] labels
+   start "Giáp … ·") gets one core team per armor on the card, picked from the
+   same teams[] the boss popup reads — no second copy of the teams. Preference:
+   Torment 1 lượt ổn định/phổ thông, then Insane 1 lượt meta, then any
+   Torment 1 lượt, then any Insane 1 lượt. Bosses without per-armor teams
+   (Geburah/Goz/Kaiten/Binah today) keep the single B.team, no icons. */
+const bhCardTeams={};
+const bhArmorTeams=(B,b)=>{if(!B||!B.teams||b.m!=='GA'||!b.a||b.a.length<2)return null;
+ const score=t=>/Torment 1 lượt (ổn định|phổ thông)/.test(t)?4:/Insane 1 lượt meta/.test(t)?3
+  :/Torment 1 lượt/.test(t)?2:/Insane 1 lượt/.test(t)?1:0;
+ const out=b.a.map(a=>{const cand=B.teams.filter(t=>t[0].startsWith(AR[a][1]+' ·'));
+   return cand.length?[a,cand.slice().sort((x,y)=>score(y[0])-score(x[0]))[0]]:null;}).filter(Boolean);
+ return out.length>1?out:null;};
+const bhTeamLab=t=>'Đội lõi · '+t[0].replace(/^Giáp \S+( \S+)? · /,'').replace(/ \([^)]*\)$/,'');
+/* phone head has no room for the qualifier beside three 44px icons: the mockup
+   phone label drops it ("INSANE 1 LƯỢT"), full label stays in title */
+const bhTeamLabHTML=t=>bhTeamLab(t).replace(/ (ổn định|phổ thông|meta)$/,'<span class="bhteam-qual"> $1</span>');
 // focal point per boss = centre of the must-stay-visible box in js/bossfit.js (BFACE) as object-position %;
 // bossfit loads after app.js, so the centres are written out here (same table, converted)
 const bhFoc={Binah:'30% 50%',Chesed:'45% 45%',Hod:'35% 50%',Hovercraft:'55% 50%',Kaiten:'53% 50%',Hieronymus:'50% 50%',
@@ -1756,17 +1786,28 @@ function renderLive(){const now=new Date();
    return (cut.length>150?cut.split(' — ')[0]:cut)+(cut===s?'':'.');};
   const rules=[/Insane|Torment/.test(note)?note.replace(/^./,c=>c.toUpperCase()):'',
    ...must.map(s=>`<b>${s[1]}</b>${s[3]?`: ${short(s[3])}`:''}`)].filter(Boolean);
+  /* taga1: armor shield icons switch the core team in place (mockup v3);
+     default = the armor named in B.team (Shiro: Giáp xanh), else the first.
+     The team block is pinned to the prep box foot in CSS so both cards'
+     avatar rows sit on one line whatever the rules length (Sensei 01/01). */
+  const ats=bhArmorTeams(B,b);
+  if(ats)bhCardTeams[b.k]=ats;
+  const cur=ats?(ats.find(([a])=>B.team&&B.team[0].includes(AR[a][1]))||ats[0]):null;
+  const team=cur?cur[1]:B&&B.team;
+  const lab=cur?bhTeamLab(cur[1]):'Đội lõi'+(B&&B.team?' · '+B.team[0]:B?' · học sinh quan trọng':'');
+  const icons=ats?`<span class="bharmrow" role="group" aria-label="Đổi đội theo giáp">${ats.map(([a])=>
+   `<button type="button" class="bharm" data-armor="${a}" data-bk="${b.k}" aria-pressed="${a===cur[0]}" aria-label="Đội ${AR[a][1]}" title="Đội ${AR[a][1]}"><span class="ar ${AR[a][0]}"></span><span class="bhtick" aria-hidden="true"><img src="Icons/badge/rp-check-blue.png" alt=""></span></button>`).join('')}</span>`:'';
   return `<div class="lprep bhprep avo"><div class="k">Luật phải nhớ</div>
    ${rules.length?`<ul class="rl">${rules.map(r=>`<li>${r}</li>`).join('')}</ul>`:'<p class="lnote">Chưa có dữ liệu luật cho boss này trên trang.</p>'}
-   <div class="k">Đội lõi${B&&B.team?' · '+B.team[0]:B?' · học sinh quan trọng':''}</div>
-   ${B?(B.team?`<div class="keys">${B.team[1].map(nm).join('')}<span class="plus">+</span>${B.team[2].map(nm).join('')}</div>`
-    :`<div class="keys">${B.k.map(nm).join('')}</div>`):'<p class="lnote">Chưa có dữ liệu đội cho boss này trên trang.</p>'}</div>`;};
+   <div class="bhteam"><div class="k bhteamhead"><span class="bhteam-lab" title="${lab}">${cur?bhTeamLabHTML(cur[1]):lab}</span>${icons}</div>
+   ${B?(team?`<div class="keys bhteamrow">${team[1].map(nm).join('')}<span class="plus">+</span>${team[2].map(nm).join('')}</div>`
+    :`<div class="keys bhteamrow">${B.k.map(nm).join('')}</div>`):'<p class="lnote">Chưa có dữ liệu đội cho boss này trên trang.</p>'}</div></div>`;};
  document.getElementById('lgrid').innerHTML=MODES.map(([mode,title])=>{const b=pick(mode,now);if(!b)return '';
   return `<div class="lc has-avo bhc"><div class="lbg bhhero">${bhArt(b.k,'bhart')}
     <div class="bhtop"><span class="bhmode">${title}</span>${bhSt(b,now)}</div>
     <div class="bhident"><h3 class="lch">${bossImg(b.k,'Icon','lci')}<span class="lnm">${b.n}</span></h3>
-    <div class="bhdiscs" role="group" aria-label="Giáp, đạn khắc và khu vực của mùa">${bhDiscs(b)}</div></div></div>
-   ${whenHTML(b,now,'Chưa có lịch mùa tiếp theo trên wiki.')}${prep(b)}
+    <div class="bhdiscs" role="group" aria-label="Giáp, đạn khắc và khu vực của mùa">${bhDiscs(b)}</div></div>${bhWhen(b,now)}</div>
+   ${prep(b)}
    <button class="go" data-k="${b.k}">Xem cơ chế ${b.n} →</button></div>`}).join('');
  // the rest of the season list: the nearest four TA / GA seasons (one full row on desktop, two rows on tablet/phone);
  // full boss art fills the card, no fade, no mask (Sensei chốt 01/01/2027), edge bar red TA / blue GA
@@ -1779,6 +1820,16 @@ function renderLive(){const now=new Date();
    <span class="ld">${dd(x.S)} → ${dd(x.E)}</span></div>`;}).join('')+'</div>';
  document.getElementById('lupd').innerHTML='Giờ Việt Nam (UTC+7) · '+freshLine(window.LIVE&&window.LIVE.updated,"mùa đang mở là chính thức, mùa sắp tới ghi Dự đoán trên thẻ");}
 renderLive();
+/* taga1: armor icon tap swaps label + avatar row in place — no card re-render,
+   so focus stays on the icon and nothing moves (fixed head/row heights in CSS) */
+document.getElementById('lgrid').addEventListener('click',e=>{
+ const btn=e.target.closest('.bharm');if(!btn)return;
+ const ats=bhCardTeams[btn.dataset.bk],hit=ats&&ats.find(([a])=>a===btn.dataset.armor);if(!hit)return;
+ const box=btn.closest('.bhteam');if(!box)return;
+ box.querySelectorAll('.bharm').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+ const lab=bhTeamLab(hit[1]),labEl=box.querySelector('.bhteam-lab');
+ labEl.innerHTML=bhTeamLabHTML(hit[1]);labEl.title=lab;
+ box.querySelector('.bhteamrow').innerHTML=hit[1][1].map(nm).join('')+'<span class="plus">+</span>'+hit[1][2].map(nm).join('');});
 // countdowns tick once a second only while their screen is open and the tab is visible (they were running on every screen)
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-raid.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#lgrid .cd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=left(ms);});
@@ -1986,13 +2037,17 @@ function renderBan(){const now=new Date();banPrune(now);
      the skill-term tooltip; on touch, the first tap on a boss-team avatar pins
      its role label, the second tap opens the profile. */
 (function(){
- const HOSTS='.btag,.lpill,.avo .chip,#teams.bx .bxa,.sk-term';
+ const HOSTS='.btag,.lpill,.bhtip,.avo .chip,#teams.bx .bxa,.sk-term';
  let warmT=0,coolT=0;
  const cv=document.createElement('canvas').getContext('2d');
  const clampShift=el=>{const txt=el.dataset.tip||el.dataset.stu||'';if(!txt)return;
   cv.font='800 13px "Nunito Sans",sans-serif';
   const w=Math.min(260,Math.ceil(cv.measureText(txt).width)+26),r=el.getBoundingClientRect(),cx=r.left+r.width/2;
-  const want=Math.max(8+w/2,Math.min(cx,innerWidth-8-w/2));
+  /* taga1: a season/hero card clips its tooltip (overflow hidden), so clamp
+     inside that card too, not only the viewport */
+  const clip=el.closest('.ls,.bhhero'),br=clip?clip.getBoundingClientRect():null;
+  const lo=Math.max(8,br?br.left+4:8),hi=Math.min(innerWidth-8,br?br.right-4:innerWidth-8);
+  const want=Math.max(lo+w/2,Math.min(cx,hi-w/2));
   el.style.setProperty('--tipsh',(want-cx)+'px');};
  document.addEventListener('mouseover',e=>{const h=e.target.closest(HOSTS);if(!h||h.contains(e.relatedTarget))return;
   clearTimeout(coolT);clearTimeout(warmT);
@@ -2000,8 +2055,8 @@ function renderBan(){const now=new Date();banPrune(now);
  document.addEventListener('mouseout',e=>{const h=e.target.closest(HOSTS);if(!h||h.contains(e.relatedTarget))return;
   clearTimeout(warmT);clearTimeout(coolT);
   coolT=setTimeout(()=>document.body.classList.remove('tip-warm'),300);});
- document.addEventListener('mouseover',e=>{const h=e.target.closest('.lpill,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
- document.addEventListener('focusin',e=>{const h=e.target.closest('.lpill,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
+ document.addEventListener('mouseover',e=>{const h=e.target.closest('.lpill,.bhtip,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
+ document.addEventListener('focusin',e=>{const h=e.target.closest('.lpill,.bhtip,.avo .chip,#teams.bx .bxa');if(h)clampShift(h);});
  const noHover=matchMedia('(hover:none)');
  /* tip1b: WebKit/Safari does not fire click for a tap on a non-clickable area,
     so outside-close also listens on pointerdown (filter chat caught this on 430) */
@@ -2009,10 +2064,17 @@ function renderBan(){const now=new Date();banPrune(now);
   if(!e.target.closest('.btag'))document.querySelectorAll('.btag.tip-on').forEach(y=>{y.classList.remove('tip-on');y.blur();});
   if(!e.target.closest('#teams.bx .bxa')){document.querySelectorAll('#teams.bx .bxa.tip-on').forEach(y=>y.classList.remove('tip-on'));
    document.querySelectorAll('#teams.bx .bxrow.tip-open').forEach(y=>y.classList.remove('tip-open'));}
+  if(!e.target.closest('.bhtip'))document.querySelectorAll('.bhtip.tip-on').forEach(y=>{y.classList.remove('tip-on');y.blur();});
   if(!e.target.closest('details.qh'))document.querySelectorAll('details.qh[open]').forEach(d=>{d.open=false;});
   if(!e.target.closest('.sk-term')){const t=document.getElementById('sktip');if(t&&t.classList.contains('show'))skHideTip();}
  },true);
  document.addEventListener('click',e=>{
+  /* taga1: terrain tile has no popup — a tap pins its name bubble, next tap or outside tap closes */
+  const bht=e.target.closest('.bhtip');
+  if(bht){e.preventDefault();e.stopPropagation();if(!noHover.matches)return;clampShift(bht);
+   const on=bht.classList.contains('tip-on');
+   document.querySelectorAll('.bhtip.tip-on').forEach(y=>y.classList.remove('tip-on'));
+   if(!on)bht.classList.add('tip-on');else bht.blur();return;}
   const bxa=e.target.closest('#teams.bx .bxa');
   if(bxa&&noHover.matches&&!bxa.classList.contains('tip-on')){
    e.preventDefault();e.stopPropagation();clampShift(bxa);

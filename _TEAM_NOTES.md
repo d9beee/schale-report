@@ -1,3 +1,43 @@
+## 01/01/2027 · taga1 (Muse): icon giáp đổi đội TA/GA + pill ngày + tooltip địa hình
+
+- Nền kuro3 `5202b2b` (origin/main lúc bắt đầu), cache
+  `d=20270101-taga1` (ui.css + app.js, đuôi `v=` nối `-taga1`). Mockup
+  Sensei duyệt `workspace/mockups/ta-ga-chip-giap-20270101/` v3. Bốn file
+  chỉ đọc không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Icon giáp đổi đội:** mùa GA nhiều giáp có `teams[]` nhãn "Giáp … ·"
+  thì thẻ hiện ba khiên Giáp đỏ/xanh/tím cạnh dòng Đội lõi, canh phải;
+  đĩa nhìn 34px trong hộp bấm thật 44px, giáp đang chọn viền vàng + tích
+  (`rp-check-blue`), còn lại mờ, `aria-pressed`. Đội lõi mỗi giáp lấy từ
+  chính `teams[]` popup Đội theo giáp (ưu tiên Torment 1 lượt ổn định/phổ
+  thông → Insane 1 lượt meta → Torment 1 lượt → Insane 1 lượt), mặc định
+  giáp ghi trong `B.team` (Shiro & Kuro: Giáp xanh). Bấm đổi nhãn + hàng
+  avatar tại chỗ, không render lại thẻ, focus giữ nguyên, dịch chuyển 0px.
+  Hiện chỉ Shiro & Kuro có đội theo giáp nên chỉ thẻ này có icon;
+  Geburah/Goz/Kaiten/Binah chưa có `teams[]` theo giáp nên giữ một đội,
+  không icon thừa — có dữ liệu đội theo giáp là tự hiện, không sửa code.
+  Nhãn điện thoại bỏ chữ phụ (ổn định/phổ thông/meta) như mockup, nhãn
+  đầy đủ ở `title`.
+- **Hàng đội ngang bằng:** khối đội ghim đáy hộp Luật (`margin-top:auto`),
+  đầu khối + hàng avatar cao cố định; desktop hai thẻ 443×558, hàng avatar
+  cùng Y=599,7 lệch 0px (trước lệch 24px), docH=900 một màn.
+- **Pill ngày/đếm ngược** hai dòng góc dưới phải ảnh boss, bỏ hàng ngày
+  riêng dưới hero thẻ TA/GA (FRR/JFD giữ hàng cũ). Đếm ngược giữ `.cd`
+  nên vẫn tick mỗi giây. Thẻ desktop thật chỉ 443px (cột nhân vật bên
+  cạnh) hẹp hơn mockup nên đĩa hero thu 32→28px desktop, 24px điện thoại,
+  hộp bấm vẫn 44px — không thu thì pill đè đĩa. Hình học đĩa sửa tận khối
+  pkgH, gỡ rule `.bhc .when` đã chết, không chồng override.
+- **Tooltip địa hình** Đô thị/Ngoài trời/Trong nhà bỏ `title` gốc, dùng
+  bong bóng vàng `data-tip` như đĩa giáp/đạn: hover + focus desktop, chạm
+  ghim/chạm ngoài đóng điện thoại, cả hero lẫn thẻ lịch; click không theo
+  link thẻ lịch. Kẹp tooltip nay tính cả mép thẻ chứa (`.ls`/`.bhhero`)
+  vì thẻ cắt tràn — trước đó "Ngoài trời" bị cắt mép phải thẻ lịch.
+- Tự lọc Playwright desktop 1440×900 / Android 412×915 / WebKit thật
+  430×932 sáng tối, bấm thật đổi 3 giáp + tooltip + đĩa + avatar,
+  regression Cơ chế boss (popup 11 đội) + FRR: 298 phép đo đạt hết, tràn
+  ngang 0, 0 console/page error; BGM load-cancelled khi chuyển màn là lành
+  (file trả 200, Checker pkgH4 đã ghi nhận). Chưa iPhone Safari thật, chưa
+  trọn `npm run check` (clone thiếu node_modules).
+
 ## 01/01/2027 · kuro1/kuro2/kuro3 (Muse): Shiro & Kuro làm lại đội đủ 3 giáp
 
 - Nền icon4 (code chưa push, 17 icon PNG Sensei đã push nốt `2386f21`; cây

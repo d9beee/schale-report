@@ -5230,24 +5230,21 @@ html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba
 #s-raid .bhst.soon{background:#f7ead0;color:#6b4e0e}
 #s-raid .bhst.on{background:#dff5e3;color:#0f5c36}
 #s-raid .bhst.off{background:#e8edf5;color:#3a4b61}
-#s-raid .bhident{position:absolute;z-index:2;left:18px;right:18px;bottom:14px}
+#s-raid .bhident{position:absolute;z-index:2;left:14px;right:14px;bottom:14px}
 #s-raid .bhident .lch{margin:0;flex-wrap:nowrap}
 #s-raid .bhident .lci{width:54px;height:54px;border:2px solid rgba(255,255,255,.75);background:#101a30;object-fit:cover}
 #s-raid .bhident .lnm{font-size:1.9375rem;font-weight:900;color:#fff;line-height:1.1;
  -webkit-text-stroke:1.6px #12264d;paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,.65)}
-/* icon row: the disc is 32px, the button box is a real 44px target pulled
-   in by negative margins so the visible pitch stays the mockup's 38px */
-#s-raid .bhdiscs{display:flex;align-items:center;gap:6px;margin-top:11px;flex-wrap:nowrap}
-#s-raid .bhdiscs .lpill{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;margin:-6px -3px;padding:0;background:none;border:0;box-shadow:none}
-#s-raid .bhdiscs .lpill :is(.tag,.ar)::before{width:32px!important;height:32px!important; /* !important: beats shared .lpill disc 22px !important */box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
+/* icon row: the disc is 28px (taga1: shrunk from 32 so the date pill clears
+   the row on the real 443px card), the button box is a real 44px target
+   pulled in by negative margins so the visible pitch stays 30px */
+#s-raid .bhdiscs{display:flex;align-items:center;gap:0;margin-top:11px;flex-wrap:nowrap}
+#s-raid .bhdiscs .lpill{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;margin:-8px -7px;padding:0;background:none;border:0;box-shadow:none}
+#s-raid .bhdiscs .lpill :is(.tag,.ar)::before{width:28px!important;height:28px!important; /* !important: beats shared .lpill disc 22px !important */box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
 #s-raid .bhdiscs .lpill:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:50%}
-#s-raid .bhsep{width:1px;height:24px;flex:none;margin:0 4px;background:rgba(255,255,255,.35)}
-#s-raid .bhtr{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
+#s-raid .bhsep{width:1px;height:22px;flex:none;margin:0;background:rgba(255,255,255,.35)}
+#s-raid .bhtr{width:28px;height:28px;flex:none;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.4)}
 #s-raid .bharr{flex:none;color:#fff;font-weight:800;text-shadow:-1px 0 0 #12264d,1px 0 0 #12264d,0 -1px 0 #12264d,0 1px 0 #12264d}
-#s-raid .bhc .when{flex-wrap:nowrap;gap:6px;padding:6px 8px!important;font-size:.6875rem}
-#s-raid .bhc .when .wl{white-space:nowrap;gap:4px}
-#s-raid .bhc .when .wc{white-space:nowrap;margin-left:auto;font-size:.6875rem;gap:4px}
-#s-raid .bhc .when .cd{font-size:var(--fs-sm)}
 /* rules + core team, open under the hero */
 #s-raid .bhprep .rl li{margin:2px 0}
 #s-raid .bhprep .lnote{margin:0}
@@ -5285,7 +5282,6 @@ html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba
 #s-raid .bhdiscs.sm .lpill{width:28px;height:32px;margin:0}
 #s-raid .bhdiscs.sm .lpill :is(.tag,.ar)::before{width:24px!important;height:24px!important} /* !important: beats shared .lpill.sm disc 18px !important */
 #s-raid .bhdiscs.sm .bhsep{height:18px;margin:0}
-#s-raid .bhdiscs.sm .bhtr{width:24px;height:24px;border-radius:7px}
 @media (max-width:900px){
  #s-raid.screen.on{grid-template-rows:auto minmax(0,1fr)}
  #s-raid .cast{height:210px}
@@ -5293,9 +5289,10 @@ html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba
  #s-raid .bhscroll{padding-right:2px}
  #s-raid .bhc{--lpx:10px}
  #s-raid .bhhero{height:198px}
- #s-raid .bhc .when{flex-wrap:nowrap;font-size:.625rem;padding:6px 4px!important;gap:4px}
- #s-raid .bhc .when .wc{font-size:.625rem}
- #s-raid .bhc .when .cd{font-size:.75rem}
+ #s-raid .bhident{left:10px;right:10px}
+ #s-raid .bhdiscs .lpill{margin:-10px -10.5px}
+ #s-raid .bhdiscs .lpill :is(.tag,.ar)::before{width:24px!important;height:24px!important}
+ #s-raid .bhsep{height:20px}
  #s-raid .bhident .lci{width:46px;height:46px}
  #s-raid .bhident .lnm{font-size:1.5625rem}
  #s-raid .lsched .ls{min-height:140px;padding:10px 11px}
@@ -5303,7 +5300,6 @@ html[data-theme=dark] #s-raid .bhscroll::-webkit-scrollbar-thumb{background:rgba
  #s-raid .lsched .ls b{font-size:var(--fs-md)}
  #s-raid .bhdiscs.sm .lpill{width:22px;height:30px;margin:0}
  #s-raid .bhdiscs.sm .lpill :is(.tag,.ar)::before{width:20px!important;height:20px!important}
- #s-raid .bhdiscs.sm .bhtr{width:20px;height:20px;border-radius:6px}
 }
 
 /* ===== pkgI: Banner Global inner scroll (Sensei chốt mockup 01/01/2027).
@@ -5496,3 +5492,71 @@ html[data-theme=light] #tkAll img.ic1{filter:none}
  #tier .qrow #fopen{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){.pvexp img.pvarr{transition:none}}
+
+/* ===== taga1 (01/01/2027, Sensei mockup v3): TA/GA card armor team switch,
+   team rows level across both cards, date pill on the hero, terrain tooltip.
+   Real desktop card is 443px (cast column beside it), narrower than the
+   mockup card, so hero discs shrink 32->28px desktop / 24px phone (44px tap
+   box kept, negative margins) or the date pill would sit on the discs. */
+/* team block pinned to the prep foot: rules flex above it, avatar rows of
+   the two cards share one Y; head + row heights fixed so switching armor
+   moves nothing */
+#s-raid .bhprep{flex:1 1 auto}
+#s-raid .bhteam{margin-top:auto}
+#s-raid .bhteamhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+#s-raid .bhteam-lab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.6875rem;letter-spacing:.03em}
+#s-raid .bhteamrow{min-height:44px;align-content:flex-start}
+#s-raid .bharmrow{display:flex;gap:2px;flex:none}
+/* armor shield icon: 34px disc in a real 44px box, picked = yellow ring +
+   tick badge, the rest dimmed (state never by colour alone) */
+#s-raid .bharm{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;
+ margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;cursor:pointer}
+#s-raid .bharm .ar{font-size:0;gap:0}
+#s-raid .bharm .ar::before{width:34px;height:34px;opacity:.4;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.3)}
+#s-raid .bharm[aria-pressed="true"] .ar::before{opacity:1;box-shadow:0 0 0 3px #f5e94b,0 2px 5px rgba(0,0,0,.3)}
+#s-raid .bharm .bhtick{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;
+ background:#f5e94b;display:none;place-items:center;pointer-events:none}
+#s-raid .bharm .bhtick img{width:11px;height:11px;object-fit:contain;display:block}
+#s-raid .bharm[aria-pressed="true"] .bhtick{display:grid}
+#s-raid .bharm:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* date + countdown pill, hero bottom-right on the art */
+#s-raid .bhwhen{position:absolute;z-index:1;right:12px;bottom:12px;padding:7px 10px;border-radius:var(--r-md);
+ background:rgba(13,20,36,.82);border:1px solid rgba(255,255,255,.18);text-align:right;line-height:1.3;
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:none}
+#s-raid .bhwhen .bhwd{display:block;color:#ffb35c;font-size:var(--fs-xs);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+#s-raid .bhwhen .bhwc{display:block;color:#c8d4ee;font-size:var(--fs-sm);white-space:nowrap;font-variant-numeric:tabular-nums}
+#s-raid .bhwhen .bhwc .cd{color:#fff;font-size:var(--fs-md);font-weight:800}
+/* terrain tile shares the discs' pitch so the pill clears the row */
+#s-raid .bhtip{position:relative;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;
+ margin:-8px -7px;padding:0;border:0;border-radius:9px;background:none;box-shadow:none;color:inherit;cursor:pointer}
+#s-raid .bhtip:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+/* season list: same small box as the discs beside it, above the card link */
+#s-raid .bhdiscs.sm .bhtip{width:28px;height:32px;margin:0;pointer-events:auto}
+#s-raid .bhdiscs.sm .bhtr{width:24px;height:24px;border-radius:7px}
+/* terrain name bubble: the .lpill data-tip look, plus tap-pinned .tip-on */
+#s-raid .bhtip::after,#s-raid .bhtip::before{position:absolute;left:50%;z-index:6;pointer-events:none;opacity:0;
+ transition:opacity .14s ease,transform .22s cubic-bezier(.2,1.4,.4,1);transition-delay:.1s}
+#s-raid .bhtip::after{content:attr(data-tip);bottom:calc(100% + 9px);transform:translate(calc(-50% + var(--tipsh,0px)),5px) scale(.85);transform-origin:50% 100%;
+ background:#ffd84a;color:#0d162c;font-size:var(--fs-sm);font-weight:800;line-height:1.2;padding:4px 12px;border-radius:var(--r-pill);
+ box-shadow:0 3px 10px rgba(20,40,70,.25);white-space:nowrap}
+#s-raid .bhtip::before{content:"";bottom:calc(100% + 3px);transform:translate(-50%,5px);border:6px solid transparent;border-top-color:#ffd84a;border-bottom:0}
+#s-raid .bhtip:hover::after{opacity:1;transform:translate(calc(-50% + var(--tipsh,0px)),0) scale(1);transition-delay:var(--tip-in,.35s)}
+#s-raid .bhtip:hover::before{opacity:1;transform:translate(-50%,0);transition-delay:var(--tip-in,.35s)}
+#s-raid .bhtip:is(:focus,.tip-on)::after{opacity:1;transform:translate(calc(-50% + var(--tipsh,0px)),0) scale(1);transition-delay:0s}
+#s-raid .bhtip:is(:focus,.tip-on)::before{opacity:1;transform:translate(-50%,0);transition-delay:0s}
+@media (hover:none){
+ #s-raid .bhtip::after,#s-raid .bhtip::before{display:none}
+ #s-raid .bhtip.tip-on::after,#s-raid .bhtip.tip-on::before{display:block}
+}
+@media (max-width:900px){
+ #s-raid .bhtip{margin:-10px -10.5px}
+ #s-raid .bhteam-qual{display:none}
+ #s-raid .bhtr{width:24px;height:24px;border-radius:7px}
+ #s-raid .bhteam-lab{font-size:.625rem;letter-spacing:.01em}
+ #s-raid .bhwhen{right:8px;bottom:10px;padding:5px 8px}
+ #s-raid .bhwhen .bhwd{font-size:.625rem}
+ #s-raid .bhwhen .bhwc{font-size:.6875rem}
+ #s-raid .bhwhen .bhwc .cd{font-size:.75rem}
+ #s-raid .bhdiscs.sm .bhtip{width:22px;height:30px;margin:0}
+ #s-raid .bhdiscs.sm .bhtr{width:20px;height:20px;border-radius:6px}
+}
