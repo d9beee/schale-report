@@ -62,7 +62,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <link rel="preload" href="fonts/nunito-sans-vietnamese-italic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start CSS before third-party scripts so the loading surface is styled as early as possible. -->
 <link rel="stylesheet" href="css/base.css?d=20261230-ui2c&v=20261202-sdbic2-ds1-cr1-icf1-lic1-nz2-alt1-srch1-rem1-fil14-font1-uxg1-tab1-tab2-tab3-perf1-perf2">
-<link rel="stylesheet" href="css/ui.css?d=20270101-pkgL5">
+<link rel="stylesheet" href="css/ui.css?d=20270101-icon4">
 <!-- Chart.js is no longer loaded here: js/app.js fetches it only when the tier chart (Học sinh screen) comes into view -->
 </head>
 <body>
@@ -354,7 +354,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     </div>
     <div class="tk-list" id="tkList"></div>
     <div class="tk-foot"><p class="lnote" id="tkNote">Việc hằng ngày làm mới lúc 0:00 giờ Việt Nam, việc hằng tuần đặt lại thứ Hai. Số đếm và nút Hoàn thành tất cả chỉ tính việc đang cần làm.</p>
-      <button class="rf tk-all" id="tkAll" type="button">✓ Hoàn thành tất cả</button></div>
+      <button class="rf tk-all" id="tkAll" type="button"><img class="ic1" src="Icons/badge/rp-check-blue.png" alt="" aria-hidden="true">Hoàn thành tất cả</button></div>
   </section>
   </div>
 </div>
@@ -424,7 +424,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <input id="rq" type="search" placeholder="Tìm học sinh… (Hina Dress, Swimsuit)" aria-label="Tìm học sinh theo tên">
       <div class="filters" id="rfil"><button type="button" class="on" data-f="all"><span class="tlab">Tất cả</span></button><button type="button" data-f="no"><span class="tlab">Chưa có</span></button><button type="button" data-f="noue"><span class="tlab">Chưa UE</span></button><button type="button" data-f="ed"><span class="tlab">Đã sửa</span></button></div>
     </div>
-    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled>Lưu</button><button type="button" id="rexp">Xuất file</button><button type="button" id="rimp">Nhập file</button><button type="button" id="rscanj7">Quét ảnh/video</button><button type="button" id="rall">Có hết</button><button type="button" id="rnone">Bỏ hết</button><button type="button" id="rreset">Bắt đầu lại</button>
+    <div class="bnav rbar"><span id="rcnt"></span><button type="button" class="go" id="rsave" disabled><img class="ic1 icw" src="Icons/badge/rp-bookmark-white.png" alt="" aria-hidden="true">Lưu</button><button type="button" id="rexp"><img class="ic1 icw" src="Icons/badge/rp-arrow-up-right-white.png" alt="" aria-hidden="true">Xuất file</button><button type="button" id="rimp"><img class="ic1 icd" src="Icons/badge/rp-arrow-down-blue.png" alt="" aria-hidden="true">Nhập file</button><button type="button" id="rscanj7"><img class="ic1 icw" src="Icons/badge/rp-target-white.png" alt="" aria-hidden="true">Quét ảnh/video</button><button type="button" id="rall"><img class="ic1" src="Icons/badge/rp-check-blue.png" alt="" aria-hidden="true">Có hết</button><button type="button" id="rnone"><img class="ic1 icd" src="Icons/badge/rp-close-blue.png" alt="" aria-hidden="true">Bỏ hết</button><button type="button" id="rreset"><img class="ic1 icr" src="Icons/badge/rp-reset-red.png" alt="" aria-hidden="true">Bắt đầu lại</button>
       <input type="file" id="rfile" accept=".json,application/json" hidden></div>
     <p class="lnote">Mặc định mỗi em: Lv 90 · 5★ · kỹ năng EX 5, Normal / Passive / Sub 10. UE cần 5★, nên chọn dưới 5★ thì mốc UE tự về "Chưa UE". Bỏ dấu "Có" là em đó rời khỏi Tier list và hiện "chưa có · mượn" trong đội hình boss. Danh sách có đủ mọi học sinh đã ra ở JP; các em ngoài roster gốc mặc định là chưa có, đánh dấu "Có" rồi Lưu để thêm vào. "Có hết" / "Bỏ hết" chỉ áp cho các em đang hiện (theo ô tìm và bộ lọc). "Bắt đầu lại" xoá roster đã lưu trên máy này và hỏi lại: đăng nhập Discord hay vào với tư cách khách. Roster đã đồng bộ trên tài khoản không bị xóa.</p>
     <p class="note" id="rEmpty" hidden aria-live="polite"></p>
@@ -447,7 +447,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
       <div class="bsel" id="bsel"></div>
       <button type="button" class="bxar" id="bnext" aria-label="Boss sau">›</button>
       <span class="bxcnt" id="bcnt"></span>
-      <div class="filters bxref"><button type="button" data-bx="mtx">Khắc hệ</button><button type="button" data-bx="ord">Thẻ mở màn</button>
+      <div class="filters bxref"><button type="button" data-bx="mtx"><img class="ic1" src="Icons/badge/rp-shield-blue.png" alt="" aria-hidden="true">Khắc hệ</button><button type="button" data-bx="ord"><img class="ic1" src="Icons/badge/rp-star-burst.png" alt="" aria-hidden="true">Thẻ mở màn</button>
         <details class="qh"><summary aria-label="Cách đọc và nguồn" title="Cách đọc &amp; nguồn"><img loading="lazy" decoding="async" src="Icons/badge/rp-info.png" alt=""></summary>
           <div class="qhp"><p><b>Màu thẻ:</b> Bắt buộc = làm sai là gần như thua · Cẩn thận = bẫy dễ dính · Mẹo = tăng điểm, tối ưu. Bấm một thẻ để xem chi tiết và cách xử lý; trong popup dùng ‹ › hoặc phím mũi tên để qua thẻ khác.</p>
           <p><b>Avatar sáng</b> = học sinh bạn có, <b>mờ viền nét đứt</b> = chưa có (mượn của bạn bè / club hoặc xem gợi ý thay thế). Số ở góc avatar = thứ tự thẻ mở đầu, số viền nét đứt là thẻ thứ 4–5.</p>
@@ -542,12 +542,12 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
     <div class="ttabs" id="jfdTabs" role="tablist"><button type="button" role="tab" data-p="s" class="on"><span class="tlab">Mùa này</span></button><button type="button" role="tab" data-p="a"><span class="tlab">Cách chơi</span></button><button type="button" role="tab" data-p="b"><span class="tlab">Kiểu đề</span></button><button type="button" role="tab" data-p="d"><span class="tlab">Thưởng</span></button></div>
     <div class="jp" data-p="s"><div id="jfdNow"></div><div id="jfdTeam"></div></div>
     <div class="jp" data-p="a" hidden><div class="jgrid">
-      <div class="jk"><h4>🔓 Mở khóa</h4><p>Xong <b>Mission 5 Act 3</b> (Chương 5, màn 3) là vào được. Mỗi đợt mở <b>1 tuần</b>, giữa các đợt có vài tuần nghỉ.</p></div>
-      <div class="jk"><h4>🎫 Vé</h4><p>Mỗi ngày nhận <b>3 vé</b> lúc reset server; vé chưa dùng được giữ lại, tối đa <b>6 vé</b>. Chạy thử (nút xanh) <b>không tốn vé</b>.</p></div>
-      <div class="jk"><h4>📶 Chọn độ khó</h4><p>Có <b>4 phase</b> (địch Lv 25 · 40 · 65 · 78). Phase cao điểm cao hơn nhưng có thêm luật đặc biệt. Mẹo: chạy thử phase định đánh trước để xem đội có kịp giờ không.</p></div>
-      <div class="jk"><h4>👥 3 màn, 3 đội riêng</h4><p>Một lượt gồm <b>3 màn</b>, mỗi màn một đội. Học sinh đã ra trận ở màn trước <b>không dùng lại</b> được trong cùng lượt, nên cần đủ người cho 3 đội. Đánh thua thì học sinh vẫn dùng lại được.</p></div>
-      <div class="jk"><h4>⏱ Tính điểm</h4><p>Điểm mỗi màn theo <b>thời gian còn lại</b> và độ khó; cộng 3 màn thành tổng điểm. Điểm càng cao, càng nhiều coin.</p></div>
-      <div class="jk"><h4>🤝 Mượn &amp; quét</h4><p>Mượn học sinh của bạn trong club như ở raid. Đánh xong 1 lượt, các vé còn lại dùng để <b>quét</b> (sweep) mà không cần đánh lại.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic" src="Icons/badge/rp-level-up.png" alt="" aria-hidden="true">Mở khóa</h4><p>Xong <b>Mission 5 Act 3</b> (Chương 5, màn 3) là vào được. Mỗi đợt mở <b>1 tuần</b>, giữa các đợt có vài tuần nghỉ.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic wide" src="Icons/badge/rp-ticket-schedule.png" alt="" aria-hidden="true">Vé</h4><p>Mỗi ngày nhận <b>3 vé</b> lúc reset server; vé chưa dùng được giữ lại, tối đa <b>6 vé</b>. Chạy thử (nút xanh) <b>không tốn vé</b>.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic icd" src="Icons/badge/rp-boss-face.png" alt="" aria-hidden="true">Chọn độ khó</h4><p>Có <b>4 phase</b> (địch Lv 25 · 40 · 65 · 78). Phase cao điểm cao hơn nhưng có thêm luật đặc biệt. Mẹo: chạy thử phase định đánh trước để xem đội có kịp giờ không.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic" src="Icons/badge/rp-formation.png" alt="" aria-hidden="true">3 màn, 3 đội riêng</h4><p>Một lượt gồm <b>3 màn</b>, mỗi màn một đội. Học sinh đã ra trận ở màn trước <b>không dùng lại</b> được trong cùng lượt, nên cần đủ người cho 3 đội. Đánh thua thì học sinh vẫn dùng lại được.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic" src="Icons/badge/rp-clock-blue.png" alt="" aria-hidden="true">Tính điểm</h4><p>Điểm mỗi màn theo <b>thời gian còn lại</b> và độ khó; cộng 3 màn thành tổng điểm. Điểm càng cao, càng nhiều coin.</p></div>
+      <div class="jk"><h4><img class="ic1 jkic icw" src="Icons/badge/rp-swap.png" alt="" aria-hidden="true">Mượn &amp; quét</h4><p>Mượn học sinh của bạn trong club như ở raid. Đánh xong 1 lượt, các vé còn lại dùng để <b>quét</b> (sweep) mà không cần đánh lại.</p></div>
     </div></div>
     <div class="jp" data-p="b" hidden><div class="jgrid" id="jfdType"></div></div>
     <div class="jp" data-p="d" hidden><div id="jfdRw"></div></div>
@@ -801,7 +801,7 @@ html.booting,html.booting body,html.booting #boot{background:var(--bc)!important
 <script defer src="data/weapons.js?d=20261229-voice3&v=20261208-weap1-maint2-im2-voice3"></script>
 <script defer src="data/usage.js?d=20261223-maint1&v=20261215-use1"></script>
 <script defer src="data/pyro.js?v=20261229-pyro1"></script>
-<script defer src="js/app.js?d=20270101-pkgL5&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5-pkgF-pkgF2-pkgG-pkgG2-pkgG3-pkgG4-pkgG5-pkgG6-pkgG7-pkgG8-pkgH-pkgH2-pkgH3-pkgH4-pkgI-pkgJ-pkgK-pkgK2-pkgK3-pkgK4-pkgK5-pkgK6-pkgK7-pkgL-pkgL2-pkgL3-pkgL4-pkgL5"></script>
+<script defer src="js/app.js?d=20270101-icon4&v=20261207-ue2-tos4-bio1-sti1-por2-gr1-frr1-inv3-rp1-cl12-bx9-weap1-pyro1-pyro3-pyro4-pyro5-star1-bgm1-pero1-pero2-shiro1-pyro7-info1-use1-gtab1-use3-use5-use6-pero3-pero4-pero5-pero6-pero7-pero9-pero10-pero11-shiro2-shiro3-shiro4-shiro5-zoom1-qfix1-ban2-bnv1-pyro8-clog13-mob1-boot1-pvp1-ban3-bio1-why2-scan52-audit1-shimiko1-new1-new2-new3-new4-new5-new6-new7-new8-voice1-voice2-new9-new10-new11-new12-new13-fil1-fil2-fil3-fil4-fil5-fil6-fil7-fil8-fil9-fil10-fil11-fil12-fil13-clog14-new14-set1-new15-pyro9-gacha1-opt3-opt4-opt5-opt6-opt7-opt8-gacha12-gacha13-clog15-viet1-ban4-gacha14-gacha15-clog16-viet2-ski4-ski5-mot1-fil14-set5-mob2-font1-uxg1-tab1-tab2-tab3-perf1-uxg2-drum1-gc1-jfd1-maint1-maint2-hdr1-hdr2-perf2-uifix1-uifix2-uifix4-clog17-word1-im1-im1b-im1c-zon1-zon2-zon3-im2-tag1-tag3-tag4-hier1-hier1b-hier1c-hier1d-tip1c-mom3p-hl1b-disc1-disc1b-disc1c-disc2-clog18-voice3-pop2b-card1-card1b-card1c-duo1-ui1-ui1b-ui2c-ui3-ui3b-ui4-pkgA2-pkgB-pkgB2-pkgB3-pkgB4-pkgC-pkgD-pkgD2-pkgE5-pkgF-pkgF2-pkgG-pkgG2-pkgG3-pkgG4-pkgG5-pkgG6-pkgG7-pkgG8-pkgH-pkgH2-pkgH3-pkgH4-pkgI-pkgJ-pkgK-pkgK2-pkgK3-pkgK4-pkgK5-pkgK6-pkgK7-pkgL-pkgL2-pkgL3-pkgL4-pkgL5-icon1-icon2-icon3-icon4"></script>
 <script defer src="js/icons.js?d=20261209-mbx2&v=20261208-rp1"></script>
 <script defer src="js/compact.js?v=20261201-frr2-aud3c-fil14"></script>
 <script defer src="js/a11y.js?d=20261226-tap3b&v=202611281405-perf2"></script>

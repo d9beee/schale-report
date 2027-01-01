@@ -5443,3 +5443,50 @@ html[data-theme=dark] #s-banner .bnscroll::-webkit-scrollbar-thumb{background:rg
  #s-ue .linkbtn{min-height:44px;display:inline-flex;align-items:center}
  #teams.bx .bxempty{font-size:min(13px,3.4vw)} /* phone slots are wider, EMPTY keeps 13px */
 }
+
+/* ===== icon1 (01/01/2027, Sensei: add icons where missing first, supplement later):
+   search boxes, boss terrain/time pills, JFD headings, boss + roster action
+   buttons, claim-all, PvP expand + dialogue marker. No disc behind icons
+   (Sensei removed the navy circles 01/01/2027); glyphs recolour per theme. */
+img.ic1{width:18px;height:18px;object-fit:contain;flex:none;vertical-align:-3px;margin-right:6px;pointer-events:none;
+ filter:drop-shadow(0 1px 1px rgba(20,40,70,.35))}
+/* no disc behind any icon (Sensei 01/01/2027): white glyphs turn dark in the
+   light theme, dark glyphs brighten in the dark theme, reset goes white on red */
+html[data-theme=light] img.ic1.icw{filter:brightness(0) opacity(.72)}
+html[data-theme=dark] img.ic1.icd{filter:brightness(1.9) saturate(1.2)}
+img.ic1.icr{filter:brightness(0) invert(1)}
+/* search: fixed padding reserves the icon slot, controls beside move 0px */
+#tier .qrow input,#roster .tools input,#apop .gc-pick-q{padding-left:42px;
+ background-image:url(../Icons/badge/rp-search-navy.png);background-repeat:no-repeat;
+ background-position:14px center;background-size:18px}
+html[data-theme=dark] :is(#tier .qrow input,#roster .tools input,#apop .gc-pick-q){
+ background-image:url(../Icons/badge/rp-see-more.png)}
+#momo .momo-search .ic-d{display:none}
+html[data-theme=dark] #momo .momo-search .ic-l{display:none}
+html[data-theme=dark] #momo .momo-search .ic-d{display:block}
+/* boss pills + JFD headings */
+#teams.bx .bxmeta{display:inline-flex;align-items:center;gap:5px}
+#teams.bx .bxmeta img.ic1{width:16px;height:16px;margin:0}
+/* terrain pill is sky-soft in light, navy in dark: pin follows the icw theme rule */
+:is(#s-jfd,#s-frr) .jk h4 img.jkic{width:22px;height:22px;margin:0}
+:is(#s-jfd,#s-frr) .jk h4 img.jkic.wide{width:32px}
+/* claim-all: keep the blue check blue (the .rf light filter would navy it) */
+html[data-theme=light] #tkAll img.ic1{filter:none}
+#tkAll img.ic1{width:20px;height:20px;vertical-align:-4px}
+/* expand + dialogue markers: one marker, rotated by state, fixed size */
+.pvexp img.pvarr{width:16px;height:16px;object-fit:contain;flex:none;transform:rotate(-90deg);transition:transform .18s}
+.pvexp[aria-expanded=true] img.pvarr{transform:none}
+.dlg i img.dlgarr{width:14px;height:14px;object-fit:contain;display:block}
+@media (max-width:900px){
+ /* roster grid: smaller icons so labels keep one line in their column */
+ .rbar button{padding-inline:4px;font-size:var(--fs-xs)}
+ .rbar button img.ic1{width:14px;height:14px;margin-right:3px}
+ /* equal columns stay: the long scan label spans two, reset spans two on its row */
+ .rbar #rscanj7{grid-column:span 2}
+ .rbar #rreset{grid-column:span 2}
+ /* narrow student search: smaller icon slot + narrower neighbours so typed text is not cut */
+ #tier .qrow input{padding-left:34px;padding-right:8px;background-position:10px center;background-size:16px}
+ #tier .qrow #stuall{width:104px}
+ #tier .qrow #fopen{padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){.pvexp img.pvarr{transition:none}}

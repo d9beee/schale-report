@@ -1,3 +1,49 @@
+## 01/01/2027 · icon1 (Muse): thêm icon game vào chỗ thiếu trước, bổ sung dần sau
+
+- Nền pkgL5 `e7044ca` live, cache `d=20270101-icon4` (ui.css + app.js, đuôi
+  `v=` nối `-icon1-icon2-icon3-icon4`; icon1 Checker KHÔNG ĐẠT, icon2
+  Sensei yêu cầu bỏ đĩa tròn, icon3 Checker KHÔNG ĐẠT pill địa hình
+  sáng chìm pin trắng — không chép icon1/icon2/icon3). Sensei chốt: "đầu tiên là cứ thêm những icon vào chỗ
+  bị thiếu đi. rồi từ từ bổ sung thêm". Bốn file chỉ đọc không sửa, không
+  vào zip. Chưa push, chờ Checker độc lập mới.
+- **17 icon mới** chép vào `Icons/badge/` từ kho icon game Sensei gửi
+  (nhận diện bằng hình, đặt tên theo chức năng): search-navy, location-white,
+  clock-blue, level-up, ticket-schedule, boss-face, shop-24h, shield-blue,
+  star-burst, bookmark-white, arrow-up-right-white, arrow-down-blue,
+  target-white, check-blue, close-blue, reset-red, marker-down-grey.
+  Icon hộp xanh mở nắp là **Vật phẩm** (`rp-item-box`), không phải thư —
+  không dùng cho hòm thư góp ý.
+- **Bốn ô tìm kiếm** (Học sinh, Roster, chọn học sinh gacha, MomoTalk) có
+  icon kính lúp: sáng `rp-search-navy`, tối `rp-see-more` đã có trong repo;
+  padding cố định dự trữ chỗ icon, điều khiển dùng chung lệch 0px.
+- **Pill Cơ chế boss:** địa hình bỏ emoji 📍 (chưa có trong bảng đổi icon)
+  dùng `rp-location-white` (pin trắng, chuyển tối ở theme sáng); thời gian bỏ icon bảng ghi sai
+  nghĩa dùng `rp-clock-blue`.
+- **Tiêu đề JFD** Mở khóa/Vé/Chọn độ khó/3 màn 3 đội/Tính điểm/Mượn & quét/
+  Shop dùng lần lượt level-up/ticket-schedule/boss-face/formation/clock-blue/
+  swap/shop-24h, hết emoji hệ thống ở các tiêu đề này.
+- **Nút Cơ chế boss** Khắc hệ/Thẻ mở màn/Đội độ khó/Diễn biến/Gợi ý thay và
+  **hàng nút Roster** Lưu/Xuất file/Nhập file/Quét ảnh-video/Có hết/Bỏ hết/
+  Bắt đầu lại đều có icon; icon trắng (bookmark, mũi tên xuất, target, swap,
+  location) chuyển tối ở theme sáng để đọc được trên nút/pill sáng.
+- **Hoàn thành tất cả** dùng `rp-check-blue` thay glyph ✓; mở rộng PvP mùa
+  tới + mũi tên thoại dùng `rp-marker-down-grey` xoay theo trạng thái,
+  kích thước cố định không nhảy.
+- **Vòng icon4 sửa lỗi Checker vòng 3:** pill địa hình theme sáng nền
+  sky-soft chứ không navy, pin trắng chìm — bỏ ngoại lệ giữ trắng, pin
+  chuyển tối ở theme sáng như icon trắng khác, giữ trắng theme tối.
+- **Vòng icon3 (Sensei 01/01/2027): gỡ bỏ mọi vòng tròn/đĩa sau icon**
+  (đĩa navy icon trắng, đĩa sáng icon tối, đĩa trắng reset). Icon trắng
+  chuyển tối ở theme sáng, icon
+  tối tăng sáng ở theme tối, reset chuyển trắng trên nút đỏ.
+- **Vòng icon2 sửa 3 lỗi Checker vòng 1:** ô tìm Học sinh điện thoại thu
+  khe icon (padding 34px, icon 16px) + thu hẹp thanh Tất cả/Roster và nút
+  Lọc để chữ gõ không bị cắt; icon tối (mặt boss, mũi tên nhập, X bỏ hết)
+  tăng sáng ở theme tối (icon3 bỏ đĩa sáng); lưới nút Roster điện thoại trả về
+  cột đều, nút Quét ảnh/video và Bắt đầu lại mỗi nút chiếm hai cột.
+- Ngoài phạm vi vòng này: thanh trên/dock/Sảnh/icon i/FRONT-MIDDLE-BACK/họ
+  đóng-quay lại/Cài đặt/BGM/hòm thư góp ý/khung bong bóng — bổ sung dần sau.
+
 ## 01/01/2027 · pkgL (Muse): Changelog 2.0 + vùng bấm điện thoại về 0 nợ ở 6 màn
 
 - Nền pkgK7 `132b23b` live, cache `d=20270101-pkgL5` (ui.css + app.js, đuôi

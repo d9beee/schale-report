@@ -1315,7 +1315,7 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
  return `<div class="bpage" data-key="${k}" data-a="${bxArm(b).join(' ')}">
   <div class="bxh" style="--c:${AR[bxArm(b)[0]][4]}">
    <div class="bxhero">${bossImg(k,'Portrait','bxpor'+(k==='Set'?' tall':''))}<div class="bxht"><h3>${bossImg(k,'Icon','bxico')}<span>${b.n}</span></h3><span class="dif d${b.d}">${DIFF[b.d]}</span></div></div>
-   <div class="bxpills">${bxPills(b)}<span class="bxmeta">📍 ${b.t}</span><span class="bxmeta">⏱ ${b.time}</span>${b.v?'<span class="bxmeta">FRR</span>':''}</div>
+   <div class="bxpills">${bxPills(b)}<span class="bxmeta"><img class="ic1 icw" src="Icons/badge/rp-location-white.png" alt="" aria-hidden="true">${b.t}</span><span class="bxmeta"><img class="ic1" src="Icons/badge/rp-clock-blue.png" alt="" aria-hidden="true">${b.time}</span>${b.v?'<span class="bxmeta">FRR</span>':''}</div>
    ${bxSeasonLine(b)}<p class="bxph">${b.ph}</p></div>
   <div class="bxm">${(b.stb||b.stbm)?`<div class="bxtop"><div class="bxstb">${b.stbm?bxStbM(b.stbm,b.stbh):bxStb(b.stb)}${b.st?`<p class="bxstf">${b.st}</p>`:''}</div><div class="bxcards">${cards}</div></div>`:cards}${bxLore(k)}</div>
   <div class="bxt">
@@ -1323,7 +1323,7 @@ function bxPage(b){const k=keyOf(b),g=GUIDE[k]||{ro:{}},ro=n=>g.ro[n]?String(g.r
    ${b.op?`<div class="bxk">Thẻ mở đầu <button type="button" class="bxq" data-bx="ord" aria-label="Cách xếp thẻ mở đầu"><img src="Icons/badge/rp-info.png" alt=""></button></div><div class="bxrow bxop">${Array.from({length:5},(_,i)=>bxEx(b.op[i],i)).join('')}</div>`:''}
    ${keys.length?`<div class="bxk">${b.team?'Học sinh quan trọng khác':'Học sinh quan trọng'}</div><div class="bxrow">${keys.map(n=>bxAv(n,ro(n))).join('')}</div>`:''}
    ${b.s?`<p class="bxs">${b.s}</p>`:''}
-   <div class="filters bxbtn">${b.teams?'<button type="button" data-bx="teams">Đội độ khó</button>':''}<button type="button" data-bx="flow">${b.teams?'Diễn biến':'Diễn biến trận'}</button>${miss?`<button type="button" data-bx="alt">${b.teams?'Gợi ý thay':`Thiếu ${miss} em · gợi ý thay`}</button>`:''}</div>
+   <div class="filters bxbtn">${b.teams?'<button type="button" data-bx="teams"><img class="ic1" src="Icons/badge/rp-formation.png" alt="" aria-hidden="true">Đội độ khó</button>':''}<button type="button" data-bx="flow"><img class="ic1" src="Icons/badge/rp-clock-blue.png" alt="" aria-hidden="true">${b.teams?'Diễn biến':'Diễn biến trận'}</button>${miss?`<button type="button" data-bx="alt"><img class="ic1 icw" src="Icons/badge/rp-swap.png" alt="" aria-hidden="true">${b.teams?'Gợi ý thay':`Thiếu ${miss} em · gợi ý thay`}</button>`:''}</div>
   </div></div>`;}
 const BXEL=document.getElementById('bosses');BXEL.innerHTML=BOSSES3.map(bxPage).join('');
 
@@ -2753,7 +2753,7 @@ function renderPvpMeta(){const now=new Date(),s=PVS,N=PVN;
    <div class="lc pv-mean"><h4>Nghĩa là gì khi xếp đội</h4><ul class="rl">${s.mean.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div class="lc pv-miss"><h4>Học sinh meta bạn chưa có</h4><ul class="rl pvmiss" style="list-style:none;padding:0">${miss}</ul>
     ${'Hasumi (Swimsuit)' in OWN?'':'<div class="why">Hasumi (Swimsuit) là món đáng giá nhất nếu bạn muốn leo PvP: DPS mạnh nhất S11 và vẫn ở top SS của S12 bên JP.</div>'}</div>
-   <div class="lc pv-s12"><button class="pvexp" type="button" aria-expanded="false">Mùa tới: Season ${N.n} · ${N.t}<span class="pvarr">▸</span></button>
+   <div class="lc pv-s12"><button class="pvexp" type="button" aria-expanded="false">Mùa tới: Season ${N.n} · ${N.t}<img class="pvarr" src="Icons/badge/rp-marker-down-grey.png" alt="" aria-hidden="true"></button>
     <div class="pvexpbody" hidden><div class="row">JP đã mở ${N.jp} ("${N.bgm}"). Global chưa có ngày mở chính thức; khoảng tháng 2/2027 là dự đoán theo nhịp JP.</div>
      <ul class="rl">${N.rule.map(x=>`<li>${x}</li>`).join('')}</ul>
      <div class="pvk2">Top S12 JP (dữ liệu JP)</div><div class="chips">${N.top.map(pvSlim).join('')}</div>
@@ -2788,7 +2788,7 @@ document.addEventListener('click',e=>{
   more.textContent=open?'Thu gọn':'Xem thêm';return;}
  const exp=e.target.closest('.pvexp');
  if(exp){const body=exp.nextElementSibling,open=body.hidden;body.hidden=!open;
-  exp.setAttribute('aria-expanded',open);exp.querySelector('.pvarr').textContent=open?'▾':'▸';}});
+  exp.setAttribute('aria-expanded',open);}});
 setInterval(()=>{if(document.hidden||!document.querySelector('#s-pvp.on'))return;const now=Date.now();let flip=false;
  document.querySelectorAll('#pgrid .pcd').forEach(el=>{const ms=+el.dataset.t-now;if(ms<=0)flip=true;el.textContent=pvLeft(ms);});
  if(flip)renderPvp();},1000);
@@ -5514,7 +5514,7 @@ const CAST={home:['Hina (Dress)','Chào mừng trở lại, Sensei. Hôm nay mì
 document.querySelectorAll('.screen').forEach(s=>{const k=s.dataset.cast||'home',[n,t]=CAST[k]||[],c=s.querySelector('.cast');
  // TA/GA: Rin, Kế hoạch UE: Aoi, FRR: Plana (Spine, loaded later) beside the game's dialogue box; the CAST portrait only shows if the Spine files fail
  const TK={raid:'Nanagami Rin',frr:'Plana',ue:'Oki Aoi',tasks:'Iwabitsu Ayumu',banner:'Sora',pvp:'Yuraki Momoka'}[k];
- if(TK){c.classList.add('talk');c.innerHTML=`<div class="l2d"></div><div class="dlg"><b>${TK}</b><p></p><i>▼</i></div><div class="fx"></div>`;return;}
+ if(TK){c.classList.add('talk');c.innerHTML=`<div class="l2d"></div><div class="dlg"><b>${TK}</b><p></p><i><img class="dlgarr" src="Icons/badge/rp-marker-down-grey.png" alt="" aria-hidden="true"></i></div><div class="fx"></div>`;return;}
  // screens without a Live2D student on duty (Học sinh, Cơ chế boss, Joint Firing Drill): no static portrait any more, the content takes
  // the full width. To put a student here later: add a Spine entry in CH and the screen's key to TK above.
  if(k!=='home'){s.classList.add('nocast');c.remove();return;}
@@ -5826,7 +5826,7 @@ function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
    ${b.sch?`<p>Ô hồng <i class="jsb">+100%</i> trong đội gợi ý = học sinh ${b.sch.join(' / ')}, được buff đạn xanh ở phase 3–4.</p>`:''}</div>`;
  $('jfdTeam').innerHTML=on?jfdTeam(b,am):ended?`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đợt gần nhất đã kết thúc và chưa có lịch đợt mới trên trang.</p></div>`:`<div class="jk"><h4>🔒 Chưa có đợt mở</h4><p>Đội gợi ý chỉ hiện khi có đợt đang mở. Đợt sau mở ${VNs(b.S)}${b.p?', dự đoán theo lịch JP':''}.</p></div>`;
  let sum=0;$('jfdRw').innerHTML=`<div class="jgrid"><div class="jk"><h4>🪙 Nhận gì</h4><p>Xong một lượt là nhận <b>Firepower Exercise Coin</b> theo tổng điểm: xong lượt là có ít nhất 40 coin, tối đa <b>140 coin</b> ở 241.500 điểm.</p></div>
-  <div class="jk"><h4>🛒 Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
+  <div class="jk"><h4><img class="ic1 jkic" src="Icons/badge/rp-shop-24h.png" alt="" aria-hidden="true">Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
    ${JRW.map(([s,c])=>`<tr><td>${fmt(s)}</td><td>+${c}</td><td><b>${sum+=c}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
 // ===== JFD map (#jfdMap, 03/12 + jfd1 23/12, owner: background and three cards like the game's exercise select):
@@ -5974,7 +5974,7 @@ const UNLOCK={ok:false,q:null};
 const blocked=err=>!UNLOCK.ok&&(!err||err.name==='NotAllowedError');
 (function(){const cast=document.getElementById('lobbyCast');let who='Hina (Dress)',P=L2D[who];if(!cast||!P)return;
  cast.innerHTML=`<div class="l2d"></div><div class="fx"></div>
-  <div class="dlg"><b>Shittim Chest</b><p></p><i>▼</i></div>`;
+  <div class="dlg"><b>Shittim Chest</b><p></p><i><img class="dlgarr" src="Icons/badge/rp-marker-down-grey.png" alt="" aria-hidden="true"></i></div>`;
  const L=cast.querySelector('.l2d'),FX=cast.querySelector('.fx'),dlg=cast.querySelector('.dlg'),dp=dlg.querySelector('p'),img=()=>cast.querySelector('.spn')||cast.querySelector('.cpor'),Z=()=>{let z=null;try{z=P.live&&P.live();}catch(_){}return z||P.z;};
  // reminders taken from the report's live data, mixed into the normal lines
  function remind(){const now=new Date(),out=[],pl=who==='Plana',me=pl?'Plana':who==='Arona'?'Arona':'em';
@@ -7871,7 +7871,7 @@ stageTalk({sc:'#s-frr',cast:'frr',ch:'PlanaF',
     </nav>
     <div class="momo-listpane">
      <div class="momo-lhead"><b id="momoLhead">${tab==='unread'?'Tin chưa đọc ('+unreadN()+')':'Học sinh (21)'}</b>
-      <div class="momo-search"><input id="momoQ" type="search" placeholder="Tìm" aria-label="Tìm học sinh" value="${esc(query)}"></div>
+      <div class="momo-search"><img class="ic-l" src="Icons/badge/rp-search-navy.png" alt="" aria-hidden="true"><img class="ic-d" src="Icons/badge/rp-see-more.png" alt="" aria-hidden="true"><input id="momoQ" type="search" placeholder="Tìm" aria-label="Tìm học sinh" value="${esc(query)}"></div>
       <select id="momoSort" aria-label="Sắp xếp">
        <option value="recent"${sortBy==='recent'?' selected':''}>Tin mới</option>
        <option value="name"${sortBy==='name'?' selected':''}>Tên</option>
