@@ -1,3 +1,40 @@
+## 01/01/2027 · pkgJ (Muse): WHY đợt 2 (48 em cuối) + Roster nhập file/gear/ô số
+
+- Nền pkgI `eb80314` live, cache `d=20270101-pkgJ` (ui.css + app.js, đuôi
+  `v=` nối `-pkgJ`). Sensei bảo "Gói tiếp theo đi". Bốn file chỉ đọc không
+  sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **WHY "Vì sao mạnh" đợt 2: 48 em cuối** (Akane (Bunny) → Izumi
+  (New Year)); cộng đợt 1 pkgI thì 285/285 học sinh đều có WHY (SS+/SS
+  nằm ở hàng tier). Viết rõ kit cấp tối đa → đất dụng kèm % usage raid JP
+  29/12/2026 → verdict trung thực → mốc UE; cả 48 em mốc UE 0 trên trang
+  nên dòng UE nêu Passive+ ở UE2. Số kit từ `data/skills.js` 24/12/2026,
+  usage từ `data/usage.js`, không tên nguồn trên mặt trang (web clean).
+  Ngách cao nêu rõ: Karin Geburah giáp vàng 57,06%, Fubuki Hod 53,75%,
+  Shunling (Swimsuit) KAITEN giáp gốc 47,51% / Goz giáp gốc 40,73%,
+  Chihiro Hod 42,02%, Aris Perorodzilla 15,14%. Fill-only, không đè WHY cũ.
+- **Roster nhập file thay thật đúng chữ:** trước đây em không có trong file
+  giữ nguyên trạng thái hiện tại (kể cả sửa chưa lưu) nên "thay" thành
+  trộn; nay em thiếu trong file thành chưa có, sửa chưa lưu mất, câu hỏi
+  xác nhận nói rõ cả hai điều đó và đếm tên lạ trong file sẽ bị bỏ qua.
+  Dữ liệu hỏng (`o:"0"`, `k:[2]`, thiếu trường) từ chối cả file và nêu tên
+  em lỗi, không còn tự thành Có/max; `o:false` đọc đúng là chưa có.
+  Đồng bộ Discord dùng chung `parseRoster` nên snapshot cũng thay thật.
+- **Nhãn gear thật cho đủ 285 em:** bảng trang bị 3 ô mỗi em (đối chiếu
+  hàng G2 + `data/gear-cat.js`, 0 lệch) thay Ô1/Ô2/Ô3 của 116 em;
+  855/855 nhãn là Hat/Gloves/Shoes/Bag/Badge/Hairpin/Charm/Watch/Necklace.
+- **Ô số xóa trống không tự về 1:** xóa trống hoặc gõ chữ rồi rời ô thì
+  giữ giá trị cũ, không đánh dấu đã sửa; gõ số thật vẫn kẹp trần như cũ.
+- **Bỏ hết + Lưu hỏi lại:** Lưu khi không em nào đánh dấu Có mà roster đã
+  lưu đang có người thì hỏi xác nhận xóa sạch trước, hủy thì chưa lưu gì.
+- Tự lọc Playwright 1440×900 / Android 412×915 / WebKit thật 430×932 sáng
+  tối: WHY 285/285, nhãn gear 855/855 không Ô1/Ô2/Ô3, xóa/gõ chữ ô Lv giữ
+  90 và không dirty, kẹp 999→90, tràn ngang 0, 0 console/network lỗi.
+  Thao tác thật: sửa chưa lưu Ikumi rồi nhập file 1 em Aru → còn đúng
+  1/285, Ikumi mất; file hỏng bị từ chối nêu tên, roster không đổi;
+  Bỏ hết + Lưu hủy thì chưa lưu, đồng ý thì 0/285; popup Karin tab
+  Meta & Raid hiện WHY 57,06%. Chưa iPhone Safari thật, chưa trọn
+  `npm run check` (cây thiếu node_modules).
+
 ## 01/01/2027 · pkgI (Muse): Banner Global cuộn trong + WHY đợt 1 (48/96 em)
 
 - Nền pkgH4 `3b0df9a` live, cache `d=20270101-pkgI` (ui.css + app.js, đuôi
