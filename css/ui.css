@@ -1069,10 +1069,14 @@ html[data-theme=dark] :is(#s-jfd,#s-frr) .jk{background:rgba(255,255,255,.05);bo
 #s-jfd .jk ul{margin:0;padding-left:18px}
 /* stacked blocks (outside a grid) get a top gap; inside a grid the grid gap does it */
 #s-jfd .jk+.jk,#s-jfd .jgrid+.jk,#s-jfd .jk+.jgrid,#jfdTeam{margin-top:var(--s3)}
-/* student chips with role icon + terrain grade badge (aligned as one pill group) */
+/* student chips with role icon + terrain grade badge (aligned as one pill group).
+   The pill tint belongs to JFD name chips only: in the FRR avatar-only team the
+   .jc wrapper carries no name, so its tint read as a translucent ring round the
+   avatar (halo1). FRR keeps the padding, so avatar, badges and tap area stay put. */
 :is(#s-jfd,#s-frr) .chips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-:is(#s-jfd,#s-frr) .jc{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:var(--r-pill);background:rgba(255,255,255,.55);border:1px solid rgba(20,40,70,.08);line-height:1}
-html[data-theme=dark] :is(#s-jfd,#s-frr) .jc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+:is(#s-jfd,#s-frr) .jc{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:var(--r-pill);border:1px solid rgba(20,40,70,.08);line-height:1}
+#s-jfd .jc{background:rgba(255,255,255,.55)}
+html[data-theme=dark] #s-jfd .jc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 :is(#s-jfd,#s-frr) .jc .rlic{vertical-align:0;display:block}
 :is(#s-jfd,#s-frr) .jc .chip{margin:0}
 :is(#s-jfd,#s-frr) :is(.jgr,.jsb){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:800;font-style:normal;color:#fff;background:#64748b;

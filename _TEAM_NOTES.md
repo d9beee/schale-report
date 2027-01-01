@@ -1,3 +1,29 @@
+## 01/01/2027 · halo1 (Muse): xóa vòng tròn trong suốt quanh avatar đội FRR
+
+- Nền taga1 `3917473` (origin/main lúc bắt đầu), cache
+  `d=20270101-halo1` (chỉ ui.css; app.js không đổi). Bốn file chỉ đọc
+  không sửa, không vào zip. Chưa push, chờ Checker độc lập mới.
+- **Gốc lỗi (Sensei bắt lại 22:14 01/01/2027, ảnh 6 Striker/4 Special):**
+  không phải vòng avatar (đã bỏ ở ui2c/ui3) mà là nền pill của khung bọc
+  `.jc` sót lại. Rule chip tên JFD/FRR (`css/ui.css` khối `.jc`, selector
+  có ID) thắng `background:none` của `.avo .jc`; ở đội gợi ý FRR avatar-only
+  khung không còn tên nên nền trắng trong suốt (tối 6%, sáng 55%) bo pill
+  thành vòng tròn mờ bao avatar. Border đã trong suốt từ ui2c nên chỉ còn
+  nền là thấy được.
+- **Sửa tận khối canonical, không chồng override:** nền pill chỉ còn cho
+  chip tên `#s-jfd .jc`; khung `.jc` ở FRR giữ nguyên padding/border nên
+  avatar, badge vai/đạn/địa hình và vùng bấm đứng yên 0px. Quét họ hàng:
+  `.jc` trong `.avo` chỉ có ở đội FRR; avatar TA/GA không dùng `.jc`;
+  chip tên JFD giữ nguyên nền (đo bằng probe `.jc` trong `#s-jfd` vì JFD
+  đang giữa mùa, đội gợi ý không render).
+- Tự lọc Playwright desktop 1440×900 / Android 412×915 / WebKit thật
+  430×932 sáng tối, đo trước/sau cùng harness: nền `.jc` đội FRR từ
+  trắng 6%/55% về trong suốt cả 6 cấu hình, tọa độ khung/avatar/badge
+  lệch 0px so với trước, bấm avatar mở sheet học sinh, regression JFD +
+  TA/GA, tràn ngang 0, 0 console/page error (voice/BGM load-cancelled khi
+  chuyển màn là lành, file có thật). Chưa iPhone Safari thật, chưa trọn
+  `npm run check` (clone thiếu node_modules).
+
 ## 01/01/2027 · taga1 (Muse): icon giáp đổi đội TA/GA + pill ngày + tooltip địa hình
 
 - Nền kuro3 `5202b2b` (origin/main lúc bắt đầu), cache
