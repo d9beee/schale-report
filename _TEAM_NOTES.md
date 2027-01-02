@@ -1,3 +1,37 @@
+## 01/01/2027 · jfdbg3 (Muse): nền JFD desktop/mobile mới + mode cố định theo khu
+
+- Nền halo1 (origin/main taga1 `3917473` + gói halo1 chưa push), cache
+  `d=20270102-jfdbg3` (ui.css + app.js, đuôi `v=` nối `-jfdbg3`). Chép sau
+  halo1. Bốn file chỉ đọc không sửa, không vào zip. Chưa push, chờ Checker
+  độc lập mới.
+- **Nền mới Sensei chốt 01/01/2027:** desktop
+  `BG/BG_Joint_Firing_Drill_desktop.webp` (2560×1359, từ bản game-angle
+  Sensei upscale 4096×2174; vùng từng bị thẻ game che là tái dựng từ bản
+  đồ vuông, không bảo đảm từng tòa nhà giống asset gốc), điện thoại
+  `BG/BG_Joint_Firing_Drill_mobile.webp` (1080×2341, bản đồ vuông nối
+  thành phố trên/dưới rồi phóng 1,2 lần theo mockup Sensei duyệt; không
+  xoay/xếp dọc 3 khu). Ảnh vuông cũ giữ nguyên cho ô JFD ở Sảnh.
+- **Sắp xếp mode đúng game (Sensei bắt web sai 23:15 01/01/2027):** mode cố
+  định theo khu, không theo thứ tự lịch — sân vận động trái = Bắn súng,
+  nhà thi đấu giữa = Phòng thủ, sân tập phải = Đột phá/Hộ tống. Mùa đang
+  mở hiện "Mở diễn tập · Vào" ở khu của nó, đúng một mùa kế tiếp hiện tên
+  "Diễn tập tiếp theo · Thông tin" ở khu của nó, khu còn lại Coming soon
+  kể cả khi lịch đã có mùa xa hơn (giữ chốt 29/12/2026 hai thẻ Coming
+  soon giữa mùa). Trước đây mùa sắp tới luôn bị đặt thẻ trái nên Hộ tống
+  nằm sai sân vận động.
+- Đuôi thẻ chạm đúng khu cả desktop (1440/1280) lẫn điện thoại
+  412×915/WebKit 430×932 sáng tối; thẻ Hộ tống điện thoại lệch phải, đuôi
+  offset trái 30% để không đè thẻ giữa. Checker vòng 1 KHÔNG ĐẠT 3 chỗ,
+  vòng 2 sửa: nhãn "Diễn tập tiếp theo" thẻ giữa điện thoại canh phải +
+  nổi trên thẻ phải (trước bị che khi Hộ tống đang mở); mùa tiếp theo
+  trùng khu mùa đang mở (Đột phá → Hộ tống cùng sân tập) hiện nút thứ hai
+  "Tiếp theo / Hộ tống" hai hàng trên thẻ đang mở (vòng 3: nhãn một hàng tràn vỏ nút điện thoại, Checker vòng 2 bắt) thay vì biến mất; desktop hẹp
+  901px–tỉ lệ 5:4 bản đồ thành sân khấu giữa đúng tỉ lệ ảnh trên nền mờ
+  cùng ảnh, đuôi không trượt khỏi sân vận động. Tự lọc Playwright: trạng
+  thái hiện tại + giả lập ngày Bắn súng/Hộ tống/Phòng thủ/Đột phá đang mở
+  đều đúng khu, bấm Thông tin mở popup Hộ tống, 0 console/page error,
+  tràn ngang 0. Chưa iPhone Safari thật, chưa trọn `npm run check`.
+
 ## 01/01/2027 · halo1 (Muse): xóa vòng tròn trong suốt quanh avatar đội FRR
 
 - Nền taga1 `3917473` (origin/main lúc bắt đầu), cache

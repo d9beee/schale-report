@@ -5906,9 +5906,13 @@ function jfdFill(b,on){const $=id=>document.getElementById(id),am=jAmmo(b.a);
   <div class="jk"><h4><img class="ic1 jkic" src="Icons/badge/rp-shop-24h.png" alt="" aria-hidden="true">Shop</h4><p>Coin đổi được <b>mảnh (Eleph) của một số học sinh</b>, <b>Tailor Stone</b> và nguyên liệu kỹ năng. Hàng trong shop làm mới mỗi tháng; xem shop trong game để biết tháng này có eleph của học sinh nào.</p></div></div>
   <div class="jk"><h4>📈 Mốc điểm</h4><div class="tbl-wrap"><table class="jrw"><thead><tr><th>Điểm</th><th>Coin thêm</th><th>Cộng dồn</th></tr></thead><tbody>
    ${JRW.map(([s,c])=>`<tr><td>${fmt(s)}</td><td>+${c}</td><td><b>${sum+=c}</b></td></tr>`).join('')}</tbody></table></div></div>`;}
-// ===== JFD map (#jfdMap, 03/12 + jfd1 23/12, owner: background and three cards like the game's exercise select):
-// stadium = the open season ("Vào" opens its meta), hall = "Coming soon ???", sports field = the known next season
-// ("Thông tin" previews it). Icons: Icons/jfd/wiki/ = the wiki's own file names; a missing file just hides.
+// ===== JFD map (#jfdMap, 03/12 + jfd1 23/12 + jfdbg1 01/01/2027, owner: background and three cards like the game's
+// exercise select): the mode is fixed to its location, never to the calendar order - stadium (jl1) = Shooting,
+// hall (jl2) = Defense, sports field (jl3) = Assault / Escort. The open season's card says "Vào", the one next
+// season is named at its own location ("Diễn tập tiếp theo" + "Thông tin"), every other location is
+// "Coming soon ???" even when later seasons are already in the schedule (owner 29/12/2026 + game screenshot
+// 01/01/2027: Escort next on the field, stadium and hall Coming soon). Desktop background = the game-angle
+// reconstruction, phone = the portrait outpaint zoomed 1.2x (mockup approved 01/01/2027). Icons: Icons/jfd/wiki/.
 const JFE={Shooting:'EnemyInfo_Boxcat_Terror',Escort:'EnemyInfo_Avantgardekun_Millenium_AR',Defense:'EnemyInfo_Sweeper_Decagram_Taser_White',Assault:'EnemyInfo_Totem03_TimeAttack'};
 const JFVN={Shooting:'Diễn tập Bắn súng',Defense:'Diễn tập Phòng thủ',Assault:'Diễn tập Đột phá',Escort:'Diễn tập Hộ tống'};
 // jfd1 meta is tied to Shooting 16 (Outdoor, blue armor) only: a later Shooting season must not inherit these teams.
@@ -5955,19 +5959,29 @@ function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JAR
   ${metaHTML||`<h5 class="aph5">Đội gợi ý theo roster của bạn</h5>${jfdTeam(b,am)}`}
   <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
 function jfdMap(b,on,next){const m=document.getElementById('jfdMap');if(!m)return;
- const cs=`<div class="jloc jl2"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
- const nextCard=next?`<div class="jloc jl3"><div class="jcard lk next"><span class="jtag">Diễn tập tiếp theo</span>
-   <span class="jic">${jIc(JFE[next.t]||JFE.Shooting,'')}${JLK}</span><b>${JFVN[next.t]||next.t+' Drill'}</b>
-   <button type="button" class="rf jinfo jnext-info">Thông tin</button></div></div>`
-  :`<div class="jloc jl3"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
- m.innerHTML=`<div class="jmap-in"><img class="jmbg" src="BG/BG_Joint_Firing_Drill.webp" alt="">
-  <div class="jloc jl1"><div class="jcard${on?'':' lk'}"><span class="jtag">${on?'Mở diễn tập':new Date()>b.E?'Đã kết thúc · chưa có lịch mới':'Mùa tới'}</span>
-   <span class="jic">${jIc(JFE[b.t]||JFE.Shooting,'')}${on?'':JLK}</span><b>${JFVN[b.t]||b.t+' Drill'}</b>
-   <button type="button" class="${on?'go jenter':'rf jinfo'}">${on?'Vào':'Thông tin'}</button></div></div>${cs}${nextCard}</div>`;
- const enter=m.querySelector('.jenter,.jl1 .jinfo');
- if(enter)enter.addEventListener('click',e=>apOpen(jfdPop(b,on,on&&b.t==='Shooting'&&b.a==='special'&&b.g==='outdoor'&&b.n===16),e.currentTarget));
- const info=m.querySelector('.jnext-info');
- if(info&&next)info.addEventListener('click',e=>apOpen(jfdPop(next,false),e.currentTarget));}
+ const LOC={Shooting:'jl1',Defense:'jl2',Assault:'jl3',Escort:'jl3'};
+ const cards={};
+ const named=(x,state)=>{const loc=LOC[x.t];if(!loc)return;
+  if(cards[loc]){/* next season shares the open season's location (Assault -> Escort, both jl3):
+     keep its info reachable as a second button on the open card instead of dropping it */
+   cards[loc]=cards[loc].replace('</div></div>',
+    `<button type="button" class="rf jinfo jnext-info jnext-same" data-jpop="next">Tiếp theo<br>${(JFVN[x.t]||x.t).replace('Diễn tập ','')}</button></div></div>`);
+   return;}
+  cards[loc]=state==='on'
+   ?`<div class="jloc ${loc}"><div class="jcard"><span class="jtag">Mở diễn tập</span>
+     <span class="jic">${jIc(JFE[x.t]||JFE.Shooting,'')}</span><b>${JFVN[x.t]||x.t+' Drill'}</b>
+     <button type="button" class="go jenter" data-jpop="on">Vào</button></div></div>`
+   :`<div class="jloc ${loc}"><div class="jcard lk next"><span class="jtag">Diễn tập tiếp theo</span>
+     <span class="jic">${jIc(JFE[x.t]||JFE.Shooting,'')}${JLK}</span><b>${JFVN[x.t]||x.t+' Drill'}</b>
+     <button type="button" class="rf jinfo jnext-info" data-jpop="next">Thông tin</button></div></div>`;};
+ if(on){named(b,'on');if(next)named(next,'next');}
+ else if(new Date()<b.S)named(b,'next');
+ const cs=loc=>cards[loc]||`<div class="jloc ${loc}"><div class="jcard cs"><i>Coming<br>soon</i>${JLK}<b>???</b></div></div>`;
+ m.innerHTML=`<div class="jmap-in"><picture><source media="(max-width:900px)" srcset="BG/BG_Joint_Firing_Drill_mobile.webp"><img class="jmbg" src="BG/BG_Joint_Firing_Drill_desktop.webp" alt=""></picture>
+  ${cs('jl1')}${cs('jl2')}${cs('jl3')}</div>`;
+ m.querySelectorAll('[data-jpop]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.dataset.jpop==='on')apOpen(jfdPop(b,true,b.t==='Shooting'&&b.a==='special'&&b.g==='outdoor'&&b.n===16),btn);
+  else apOpen(jfdPop(on?next:b,false),btn);}));}
 // the screen: rebuilt when the season or its state changes, the line under the title ticks every second while it is open
 const jfdScr=(()=>{const s=document.getElementById('s-jfd');if(!s)return ()=>{};const cd=document.getElementById('jfdCd');let key='';
  const tabs=document.getElementById('jfdTabs'),P=[...s.querySelectorAll('.jp')];
