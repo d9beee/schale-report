@@ -1609,7 +1609,7 @@ let apFrom=null,apSwipeLock=false; // gacha5: while a pull is being opened the s
 function apClose(){apSwipeLock=false;if(apop.hidden)return;apop.classList.remove('in');setTimeout(()=>{apop.hidden=true;},180);if(apFrom){apFrom.focus({preventScroll:true});apFrom=null;}}
 function apOpen(html,from){const c=document.getElementById('apC');c.innerHTML=html;apFrom=from;
  // perf2: content-kind marker class on #apop (was #apop:has(.jmeta/.bxmtx/...))
- ['jmeta','bxmtx','bxpop','pyrow','scnpop','gacharow'].forEach(m=>apop.classList.toggle('mk-'+m,!!c.querySelector('.'+m)));
+ ['jpop','jmeta','bxmtx','bxpop','pyrow','scnpop','gacharow'].forEach(m=>apop.classList.toggle('mk-'+m,!!c.querySelector('.'+m)));
  apop.hidden=false;
  requestAnimationFrame(()=>{apop.classList.add('in');apop.querySelector('.apx').focus({preventScroll:true});});}
 // popup header: boss picture + name, or (no boss) the mode name only
@@ -5951,13 +5951,13 @@ function jfdPop(b,on,meta){const ru=[[JTER[b.g],'Địa hình: '+JFDG[b.g]],[JAR
    <div class="jcore">${JFMETA.core.map(([h,x])=>`<section><h6>${h}</h6><div class="chips">${x.map(pnm).join('')}</div></section>`).join('')}</div>
    <p class="lnote">Cập nhật 23/12/2026 · đối chiếu dữ liệu JP tháng 09/2026 (cùng địa hình, giáp và luật) với đội Global đã đánh thật ngày 22/12/2026. Đội JP có Suzumi (Magical) không đưa lên vì em chưa ra mắt Global ở thời điểm này.</p>
   </div>`:'';
- return `<div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${JFVN[b.t]||b.t+' Drill'}${b.n?' '+b.n:''}</h4></div></div>
+ return `<div class="jpop"><div class="aph" style="--c:${AR[b.a][4]}">${jIc(JFE[b.t]||JFE.Shooting,'','apic')}<div><small>Joint Firing Drill · ${on?'mùa này':'mùa tới'}</small><h4 id="apT">${JFVN[b.t]||b.t+' Drill'}${b.n?' '+b.n:''}</h4></div></div>
   ${whenHTML(b,new Date(),'')}
   <p class="lnote">${on?'Đang mở trong game.':'Lịch, giáp và địa hình là dự đoán theo JP, chưa xác nhận trong game.'}</p>
   <h5 class="aph5">Luật đặc biệt</h5><ul class="jrl">${ru.map(row).join('')}${row([JARI[b.a],'Mang '+AM[am][1]+' (200% lên '+AR[b.a][1].toLowerCase()+')'])}</ul>
   ${b.r?`<ul class="jrl">${b.r.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`:`<p class="lnote">${(JTYPE.find(x=>x[0]===b.t)||[])[2]||''} Luật phase chi tiết của đợt này chưa được công bố trên trang.</p>`}
   ${metaHTML||`<h5 class="aph5">Đội gợi ý theo roster của bạn</h5>${jfdTeam(b,am)}`}
-  <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul>`;}
+  <h5 class="aph5">Thưởng</h5><ul class="jrl">${row(['Item_Icon_TimeAttackCoin','Firepower Exercise Coin · tối đa 140 coin mỗi lượt'])}</ul></div>`;}
 function jfdMap(b,on,next){const m=document.getElementById('jfdMap');if(!m)return;
  const LOC={Shooting:'jl1',Defense:'jl2',Assault:'jl3',Escort:'jl3'};
  const cards={};

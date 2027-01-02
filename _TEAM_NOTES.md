@@ -1,3 +1,15 @@
+## 02/01/2027 · jfdpop4 (Muse): popup JFD rộng trên desktop
+
+- Nền origin/main jfdbg3 `14a0afe`, cache `d=20270102-jfdpop4`.
+- Sensei bắt popup Hộ tống nhỏ trên desktop rộng: chỉ mùa Bắn súng 16
+  meta được khung 920px (`mk-jmeta`), mùa khác rớt về khung popup mặc
+  định 400px, nội dung dài cuộn và chip cắt mép. Nay mọi popup mùa JFD
+  bọc `.jpop`, marker `mk-jpop`, desktop ≥901px rộng 1040px (meta Bắn súng 16 giữ 920px, vòng 2 sau Checker bắt thu hẹp + roster demo còn cuộn), luật đặc
+  biệt ba cột, đội gợi ý hai cột; điện thoại giữ sheet cũ. Tự lọc Playwright
+  desktop 1440/2560 popup trọn nội dung không cuộn cả roster demo, Android 412
+  giữ nguyên, 0 page error. Chưa iPhone Safari thật, chưa trọn
+  `npm run check`.
+
 ## 01/01/2027 · jfdbg3 (Muse): nền JFD desktop/mobile mới + mode cố định theo khu
 
 - Nền halo1 (origin/main taga1 `3917473` + gói halo1 chưa push), cache
